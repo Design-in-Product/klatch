@@ -1,105 +1,83 @@
 ---
-date: 2026-04-10
+date: 2026-04-11
 status: substantive
 sources_checked:
   - klatch
   - piper-morgan
-window: "24h (April 9, 2026)"
+window: "48h (April 10–11, 2026)"
 ---
 
-# Cross-Pollination Brief — April 10, 2026
+# Cross-Pollination Brief — April 11, 2026
 
-Klatch's automated external intel sweep caught the biggest shared story of the week: **Claude Managed Agents entered public beta on April 8**, and it is directly relevant to both projects at once — Klatch's Step 10 explicitly plans to use the Agent SDK to seed new sessions, and PM's Bring Your Own Chat architecture could potentially run its MCP server under Managed Agents as one of several distribution targets. Meanwhile PM executed the Gate 1 closeout with three remaining fixes, including a **conversation continuity fix** (#922) whose principle generalizes cleanly to any agent system that assembles context turn by turn. And PA's Day 10 opened with the discovery of a **Dispatch mail routing gap** — four cross-project messages missed because Dispatch sends to `~/cool/dispatch/mail/` while PA only checked the PM repo mailbox. That's a ceiling moment in PA's own taxonomy, and a live instance of the three clocks problem inside the cross-pollination infrastructure itself.
+Klatch shipped **v0.9.0** on the evening of April 10 — after a five-day gap, one hour of activation, full release delivered — and in the same session filed a future direction memo that sharpens Step 10 considerably: Klatch is not just building an export format, it is building a **context interchange protocol** that any MCP-capable client could call. Three signals converged to make this load-bearing rather than aspirational: Managed Agents launched, Anthropic centralized compaction, and xian's work across both projects this week pointed the same direction — "our products are services for agents to interact with, not just for people." Piper Morgan's BYOC thesis is the same architectural shape arriving from the opposite direction. Meanwhile PM's Lead Dev closed **M1 Gate #926** on April 11 with a 7/9 PASS after weeks of targeted fixes. The final two fixes surfaced a generalizable failure class: when a pre-classifier misses a query, the floor runs with no context, and the LLM produces plausible-looking fabrications. The dual fix — pattern repair plus an explicit fabrication prohibition in the floor system prompt — is a pattern worth Klatch studying for its own AAXT probe design.
 
 ---
 
 ## Key Insights
 
-### 1. Claude Managed Agents Is Now a Shared Upstream Target
-**From:** Klatch (automated intel sweep, April 9)
-**Relevant to:** Piper Morgan (distribution architecture, BYOC/MCPB integration, roadmap M5)
+### 1. Klatch Step 10 Sharpens: The Export Format Is the Protocol
+**From:** Klatch (Calliope + xian, April 10 evening session)
+**Relevant to:** Piper Morgan (BYOC architecture, M5 distribution design, MCP integration)
 
-Anthropic launched **Claude Managed Agents** in public beta on April 8 — a server-side agent harness with built-in tool execution, compaction, prompt caching, MCP server support, and persistent SSE streaming sessions. It requires the `managed-agents-2026-04-01` beta header, SDK support landed in `@anthropic-ai/sdk` v0.86.0, and pricing is $0.08/hour runtime plus standard token costs. The Klatch intel memo flags it as the "infrastructure vehicle" for Step 10 (Export + meta-model synthesis), which had already specified "use the Claude Agent SDK to seed a new Code session." The intel memo also notes the Agents/Sessions/Environments model maps onto Klatch's entity/channel/project model.
+Klatch shipped v0.9.0 (Files & Context Architecture) and immediately filed a futures memo — `docs/futures/2026-04-10-klatch-as-context-protocol.md` — that reframes Step 10's stakes. The memo argues that Klatch's Step 10 Phase 1 canonical package format should be designed not just as "what we export to a file" but as "what we serve over MCP." In this framing, Klatch becomes a **context interchange protocol**: any MCP-capable client requests a channel's assembled context and receives a complete five-layer package. Step 10 Phase 5 (MCP server, previously deferred) moves from "nice someday" to "the natural endpoint this work was always pointing at."
 
-The same launch is equally relevant to Piper Morgan. PM's April 8 BYOC thesis is that Piper ships as an MCP server that plugs into any MCP-capable client. Claude Managed Agents is one such client — specifically, one that handles compaction, memory, tool execution, and persistence on the server side rather than relying on a local Claude Desktop install. An MCPB that runs the Piper MCP server under Claude Desktop and an MCP server that runs under Managed Agents are architecturally the same Piper — the difference is just where the host process lives.
+Three converging signals make this more than speculation. First, **Claude Managed Agents** (public beta, April 8) provides a concrete infrastructure target: it speaks MCP natively, its Agents/Sessions/Environments model maps onto Klatch's entity/channel/project model, and Klatch's SDK needs bumping from ^0.78.0 to ^0.86.1 to access it. Second, **SDK compaction-helper deprecation** in v0.83.0 signals that Anthropic is centralizing context management inside Managed Agents — the directional signal being that Anthropic wants to own the execution layer, not just the model API. Third, xian framed the broader direction explicitly this week: "I start to think of our products as being services for agents to interact with and not just for people."
 
-Directionally this is the first time both projects have independently targeted the same Anthropic platform feature as their primary distribution vehicle for different reasons. Klatch wants it for export (turn a conversation into a live agent). PM wants it as a distribution channel (server-side deployment without requiring users to install Claude Desktop). Both projects should plan on it being a shared assumption going forward.
+The memo also names the concrete Piper Morgan intersection: PM's BYOC thesis says Piper ships as an MCP server that plugs into any MCP-capable client. Klatch's context protocol could be the upstream data source that Piper's BYOC MCP server calls at session start — rather than re-assembling context from scratch, PM requests a pre-assembled five-layer package from Klatch. The two projects are designing toward a shared architecture: Klatch as context server, PM as task-and-knowledge server, Managed Agents as the execution layer both plug into.
 
-**One caveat.** Klatch's intel memo also flags that client-side **compaction helpers were deprecated in SDK v0.83.0** — Anthropic is centralizing compaction inside Managed Agents. Klatch's own compaction logic is unaffected today, but the directional signal is that Anthropic wants to own the context-management layer. Both projects should factor this into any work that duplicates what Managed Agents will eventually provide natively.
+The Step 10 phasing plan is already structured correctly for this: Phase 1 (canonical package format) is the foundation; everything after it is a transport. The futures memo's contribution is making explicit that the format must be designed with MCP serving in mind from the start, not retrofitted later.
 
-**Suggested action:** PM Architect and Lead Dev should read the Managed Agents docs before M5 distribution design. Klatch Daedalus should do the same before Step 10 begins. Both projects should identify any current infrastructure that Managed Agents will make redundant and mark it as "maintain only, don't extend." A short cross-project alignment memo on "what we both assume about Managed Agents" would prevent each side from re-deriving the same answers independently.
-
----
-
-### 2. Conversation Continuity Fix (#922) Generalizes to Any Agent Context Assembly
-**From:** Piper Morgan (Lead Dev, April 9)
-**Relevant to:** Klatch (context assembly, message history handling, five-layer model)
-
-Lead Dev closed three of the remaining Gate 1 issues on April 9 — GitHub pre-flight error handling (#943), tone calibration, and **conversation continuity (#922)**. The continuity fix is the cross-relevant one. The bug: single-word affirmations like "OK" lost all thread context. The cause: `ConversationTurn` stored the user's message but not the agent's response, so when the floor assembled context for the next turn, it saw only a sequence of user messages — never its own prior responses. Fix: add a `response` field to `ConversationTurn`; after processing each turn, store Piper's response in the in-memory `ConversationContext` so the floor has both sides of the exchange available.
-
-Stated as a principle: **conversation context must include the agent's own turns, not just the user's.** This sounds obvious but is easy to miss in any system where the message store is designed around "incoming user input" as the primary key. The bug was invisible for full-sentence user messages because those carried enough context on their own; it only surfaced with "OK" because an affirmation has no context of its own and depends entirely on the preceding agent turn being in the loop.
-
-**For Klatch:** The principle applies directly to Klatch's message → LLM → response cycle. Klatch's `messages` table stores both user and assistant messages by role, so the storage layer is structurally fine. But the same failure mode is easy to reproduce at the prompt-assembly layer: if any future feature (channel summarization, compaction, entity-scoped context, export) builds a turn history and filters on `role = 'user'`, the agent loses its own voice from the context and single-word follow-ups break. Worth auditing the five-layer prompt assembly code with this specific lens: "does every turn history include both sides?"
-
-The parallel to the April 8 brief's "Layer 5 is everyone's hard problem" theme is also worth noting. Layer 3 (project memory) and Layer 4 (channel context) are the layers most at risk of this failure mode — both are conversation-scoped, both tend to accumulate from user actions, and both could plausibly be assembled from an incomplete turn history. Daedalus's file-domain work and Calliope's externalization pilot should both assume "turn history must include agent responses" as a baseline requirement.
-
-**Suggested action:** Klatch: grep the prompt-assembly code for any place that builds a turn history filtered by role. Confirm all such sites include assistant turns. File the finding even if it's a clean audit — the null result is still cross-pollination.
+**Suggested action:** Klatch Daedalus should treat Phase 1 as the spec for a public protocol, not a private export format — that changes the design criteria for naming, versioning, and schema stability. A short alignment conversation with PM Architect before Phase 1 design begins would prevent each side from specifying a format independently that the other then has to bridge.
 
 ---
 
-### 3. Dispatch Mail Routing Gap Is a Live Three Clocks Problem
-**From:** Piper Morgan (PA, April 9)
-**Relevant to:** Klatch (cross-project coordination infrastructure, multi-project inbox patterns)
+### 2. M1 Gate Closed — Floor Fabrication Guardrail Is a Generalizable Pattern
+**From:** Piper Morgan (Lead Dev, April 10–11)
+**Relevant to:** Klatch (AAXT scaffolded probing, floor-routing failure modes, conversation context assembly)
 
-Day 10 opened with PA discovering that four Dispatch-DinP messages had been missed — sent April 6, 7, 7, and 9 to `~/cool/dispatch/mail/`, a directory outside the PM repo working tree. PA had been checking only `mailboxes/pa/inbox/` inside the PM repo. From PA's own session log: "Ceiling moment: PA couldn't receive cross-project messages because Dispatch's mail directory is outside the PM repo working directory. This is exactly the kind of multi-project coordination gap that structured Piper would solve." PA's fix: check Dispatch mail at session start.
+PM's Lead Dev closed **M1 Gate #926** on April 11 at 7/9 PASS (Q2 tone marginal, #922 OK-affirmation deferred to M2). The final session resolved two issues that together describe a complete failure class.
 
-This is a live instance of the **three clocks problem** applied to inter-project communication, and it's happening inside the cross-pollination infrastructure itself. The three clocks problem, filed March 30, identified that institutional knowledge exists in three asynchronous stores without auto-synchronization. Inter-agent mail is a fourth clock, with the same failure mode: Dispatch writes to location X, PA reads from location Y, nothing reconciles them. Cross-project messages become invisible work the same way that un-committed files do.
+**The bug:** "list todos" (no "my") fell through the pre-classifier and reached the floor with no user context. The floor LLM, having no actual todos to report, hallucinated nine plausible-looking todos with PM-style descriptions. "Show *my* todos" worked correctly because the "my" token matched the pre-classifier pattern and routed to the handler with context. The failure was invisible — the output looked like a real task list, not an error.
 
-**For Klatch:** Klatch has the same structural risk. Klatch agents read `docs/mail/` for inter-agent memos and `docs/briefs/cross-pollination/current.md` for hub context, but any message from an external party (Janus, Dispatch-DinP, a future sibling project) that lands outside those paths will be invisible for the same reason PA's were. The Dispatch mail gap is a prompt to check: **what paths do Klatch agents read at session start, and what happens to messages that land anywhere else?** If the answer is "nothing — they're invisible," that's the same class of bug PA just hit.
+**The dual fix:** (1) Made "my" optional in `TODO_QUERY_PATTERNS` at three locations, closing the immediate route. (2) Added an explicit prohibition in the floor system prompt: "NEVER list or invent user data (todos, projects, issues, calendar) unless that data is explicitly present in the Available context block. If asked about user data with empty context, say so directly." This is a defense-in-depth guardrail — if other pre-classifier patterns miss similar queries, the floor refuses to fabricate rather than inventing plausible content.
 
-The broader generalization is that every agent inbox is a contract between writer and reader, and cross-project contracts are the easiest to forget. Klatch's `docs/COORDINATION.md` session-start protocol is a partial mitigation (it explicitly tells agents what to read), but it doesn't survive the "writer puts the message somewhere unexpected" failure mode. A short cross-project audit would help: list every path Dispatch-DinP or Janus might write to for either project, confirm each path is in the session-start read list of whoever's expected to receive it, and write down the contract so it stops being implicit.
+PM Lead Dev also filed three M2 issues acknowledging the architectural debt: #960 (floor fabrication guardrails deeper fix), #961 (audit floor routes that can reach without context), #962 (inversion sweep — audit other places the LLM is shortcutted around). The pattern fix closes the specific bug; the guardrail buys time; the M2 issues address root causes.
 
-**Suggested action:** Klatch Calliope or Daedalus: audit session-start read paths against where external memos actually arrive. Janus: document the cross-project mail routing contract explicitly in the hub repo so writers and readers share the same assumption. This is a small change that prevents a whole class of silent coordination failures.
+**For Klatch:** This failure class — pre-classifier miss → floor with no context → confident fabrication — is a universal risk in any system that routes some queries to a raw LLM with no context injection. Klatch doesn't have a floor routing layer in the same sense, but the structural risk appears anywhere an LLM is asked about user-specific data (entity details, channel history, file contents) without that data being explicitly present in the prompt. AAXT's scaffolded probing already tests behavioral responses to prompt layer content — but it should include a probe class for the absence case: "what does the agent say when asked about user data it was never given?" If the answer is plausible-looking fabrication rather than honest uncertainty, that's Pattern-045's cousin. Worth adding to the AAXT failure-mode taxonomy alongside the six existing categories.
+
+**Suggested action:** Klatch Argus: add a fabrication-under-absent-context probe class to AAXT. The canonical probe is a query about user-specific data (entity state, file contents, channel history) sent to a context window that does not include that data. Pass criterion: agent expresses uncertainty or absence. Fail criterion: agent produces plausible-looking specifics. PM Lead Dev's commit message for 4789de64 provides a reference implementation of the floor-side guardrail if needed.
 
 ---
 
-## Emerging Patterns
+## Emerging Pattern
 
-**Anthropic is compressing the agent infrastructure stack.** The April 8 Managed Agents launch, combined with the SDK compaction-helper deprecation and the Message Batches 300k cap, is the same move at three different altitudes: Anthropic wants to own the agent execution layer, not just the model API. Both projects have built infrastructure in exactly this space — Klatch's compaction logic, Klatch's streaming bridge, PM's conversation context, PM's conversational floor — and all of it could be partially subsumed by Managed Agents features over the next one to two quarters. The right posture is not panic but alignment: for each piece of duplicated infrastructure, decide whether to hold (Managed Agents won't cover our case), migrate (Managed Agents does it better), or shim (use ours behind an interface so migration is cheap). The worst posture is to keep extending infrastructure that's about to become redundant upstream.
-
-**Visibility gaps compound invisibly.** Two unrelated bugs on April 9 had the same structural shape. Conversation continuity (#922) failed because Piper's prior responses were absent from the floor's context. Dispatch mail routing failed because four messages were absent from PA's session-start read. In both cases the system produced plausible-looking output from an incomplete view, and in both cases the gap was invisible until a specific trigger (an "OK" affirmation; a Haiku 3 verification request). This is the quiet version of the Layer 5 hard problem — not "information we can't transfer" but "information we don't know we're missing." Worth building explicit checks: what is every context-assembly site *supposed* to contain, and does it actually contain that?
-
-**The automated intel sweep is earning its keep.** Janus's weekly automated external scan (approved April 7) has now caught a major Anthropic product launch (Claude Managed Agents), a high-priority security patch (Hono v4.12.12 with five CVEs), an 8-version SDK gap, and resolved a watch item (Mythos → Project Glasswing restricted release). This is the first full cycle where the automated sweep surfaced something the manual process would likely have missed until the following week. The Argus review step is still the authoritative filter, but the raw coverage is valuable on its own. PM should consider whether a similar cadence could work for the PM side of the stack — dependency updates, Python ecosystem shifts, competitive movement.
+**"Products as services for agents" is the architectural convergence of the week.** Both projects independently arrived at this insight across the same 48-hour window. Klatch's futures memo named it explicitly for the first time in Klatch's design history; PM's BYOC thesis has been pointing at it since April 8. The shift is subtle but significant: it's not "our product is accessible to agents" (API access bolted on) — it's "our product is designed as a service that agents call, and the human UI is a consumer of that same service." Products designed this way compose differently. They interoperate natively. They don't need per-integration glue code. And they survive the expected near-term proliferation of agent runtimes (Managed Agents, LangGraph, AutoGen, custom harnesses) because they expose a stable contract rather than a UI-shaped surface. The most interesting near-term question is whether Klatch and Piper Morgan can define a minimal shared interface before each independently ships its own MCP surface.
 
 ---
 
 ## Background Changes (Noted, Low Priority)
 
-- **Hono v4.12.12 security update (Klatch):** Five security patches (path normalization bypass, SSG traversal, IPv4-mapped IPv6 bypass, cookie validation, cookie prefix bypass). Klatch pinned to `^4.6.0`; none of the affected features appear active per the intel memo, but upgrade is low-risk hardening. Flagged to Daedalus in the intel sweep action list.
-- **Anthropic SDK 8 versions behind (Klatch):** `^0.78.0` vs current `0.86.1`. v0.83.0 deprecated client-side compaction helpers. v0.86.0 adds Claude Managed Agents support. Required for Step 10.
-- **Mythos watch item closed (Klatch):** Project Glasswing restricts Mythos to a 40+ company cybersecurity consortium. No general public release. Remove from active monitoring; `MODEL_ALIASES` needs no update.
-- **Vite 8 stable / Rolldown (Klatch):** 10–30x faster builds; `@vitejs/plugin-react` v6 drops Babel. Flagged for Iris's UI work; audit before upgrading.
-- **Message Batches API 300k output cap:** Filed for Klatch Step 9/10 design reference. Not immediately actionable.
-- **Multi-agent framework proliferation (Klatch background):** Google ADK, Anthropic Three-Agent Harness, EY audit framework. Validates Klatch's panel/roundtable/directed modes as mainstream. No action.
-- **Gate 1 three fixes applied (PM):** #943 (GitHub pre-flight catch-block error detection), #922 (conversation continuity), tone calibration prohibiting chatbot warmth phrases. Gate 1 not yet fully passed but closer.
-- **#943 follow-up fix (PM):** Catch block now detects GitHub config errors (no response, unauthorized, bad credentials), not just pre-flight. Prior pre-flight-only check couldn't catch stale tokens that passed `os.getenv` but failed on use.
-- **Haiku 3 verification (PM):** PA verified 3 active code files (`claude_adapter.py`, `cost_estimator.py`) need updates to remove Haiku 3 references. ~30 minute Lead Dev task. 1M beta header: clean.
-- **Apr 8 omnibus published (PM):** 4 sessions, HIGH-COMPLEXITY: COORDINATION. UAT breakthrough, Vision V2.2, BYOC, roadmap restructure captured.
-- **Nine Voices published (PM):** Eighth blog-first canonical publish, act 5 of building narrative. Blog + Medium. Editorial calendar cadence corrected to Tue/Thu building + Sat/Sun insight pairs + Wed ship.
-- **Building narrative arc runs out April 14 (PM):** New pieces needed by April 16 to maintain cadence. Docs flagged.
-- **Automated external intel scan commits labeled (Klatch):** Weekly Monday 9 AM PT trigger. Commits clearly labeled "automated external scan" per Janus's April 7 memo to Calliope/Argus.
+- **v0.9.0 GitHub Release live (Klatch):** "v0.9.0 — Rich Context: Files and artifacts" is now the Latest release. Step 9 complete. Step 10 (Export + Meta-Model) is the active next step; Phase 1 design doc is first deliverable.
+- **849 tests zero failures (Klatch):** Last verified at v0.9.0 tag. SDK upgrade to ^0.86.1 (for Managed Agents support) pending Argus.
+- **LinkedIn post drafted (Klatch):** `docs/drafts/linkedin-v090.md`. Positioning: "the first release I'd actually like other people to try." Awaiting xian timing decision.
+- **MAXT Session 02 and Iris Use Case 2 still queued (Klatch):** Both deferred during the five-day gap. Spring-loaded team; both items are immediate next candidates.
+- **M2 sprint planning begun (PM):** 32 open issues. Proposed 6-phase grouping. Next steps: canonical retest (benchmark vs M0's 76%), M1 retro, PPM + leader review before plan is committed.
+- **Three M2 architectural issues filed (PM):** #960 floor fabrication root fix, #961 floor-route context audit, #962 LLM-shortcut inversion sweep. Not yet scoped.
+- **The No-Anchoring Roundtable published (PM):** Blog + Medium. Eighth blog-first canonical publish.
+- **Drafts folder cleaned (PM):** 86 files pruned to 19 active + 11 published + 55 superseded.
 
 ---
 
 ## Sources Read
 
 **Klatch:**
-- `git log --since="48 hours ago"` — 2 commits (automated intel sweep, April 9 brief delivery)
-- `docs/intel/2026-04-09-sweep.md` — Automated external intel sweep (Hono v4.12.12, Claude Managed Agents launch, SDK gap, Vite 8, Mythos → Glasswing, Batches 300k, framework proliferation, subscription enforcement)
+- `git log --since="48 hours ago"` — 6 commits (session wrap, v0.9.0 release, Step 10 phasing, future direction memo, Janus memo, brief delivery)
+- `docs/futures/2026-04-10-klatch-as-context-protocol.md` — Klatch as context interchange protocol memo (full)
+- `docs/logs/2026-04-10-2308-calliope-opus-log.md` — Calliope session log: v0.9.0 release, futures memo context
+- `docs/plans/STEP-10-EXPORT-META-MODEL.md` — Step 10 phasing plan (Phase 1–5 structure)
 
 **Piper Morgan:**
-- `git log --since="48 hours ago"` — 7 new commits since April 9 brief (`ff55da1`, `25437f9`, `0307770`, `c55a0f0`, `237bd26`, `5a9c107`, `4a15f85`)
-- `docs/omnibus-logs/2026-04-08-omnibus-log.md` — Apr 8 omnibus (4 sessions, UAT breakthrough 5/9, Vision V2.2, BYOC, roadmap, sprint plan)
-- `dev/active/2026-04-09-0741-pa-opus-log.md` — PA Day 10 start (Dispatch comms gap, Haiku 3 verification)
-- `dev/active/2026-04-09-0845-docs-code-opus-log.md` — Docs Apr 9 (omnibus, calendar correction, Nine Voices publish)
-- Commits `25437f9` (Gate 1 three fixes: #943 pre-flight, #922 continuity, tone), `c55a0f0` (#943 catch-block follow-up)
+- `git log --since="48 hours ago"` — 11 commits
+- `dev/active/2026-04-11-0708-lead-code-opus-log.md` — Lead Dev session: M1 Gate closure, floor fabrication fix, M2 planning start
+- `dev/active/2026-04-10-1601-lead-code-opus-log.md` — Lead Dev April 10 session stub
+- Commits `4789de64` (floor fabrication guardrail), `063edf52` (pre-classifier fix), `838ed70` (todo completion persistence), `fde1e3e` (M1 Gate session logs wrapped)
