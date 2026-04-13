@@ -1,138 +1,136 @@
 ---
-date: 2026-04-12
+date: 2026-04-13
 status: substantive
 sources_checked:
   - klatch
   - piper-morgan
-window: "24h (April 11–12, 2026)"
+window: "48h (April 11–13, 2026)"
 ---
 
-# Cross-Pollination Brief — April 12, 2026
+# Cross-Pollination Brief — April 13, 2026
 
-The last twelve hours in both projects were strategic close-outs, not shipping work — and that may be the most cross-relevant thing to name first. Klatch closed its Step 10 Phase 1 design conversation after five streams of input converged without collision. PM closed out a leadership review cycle, adopted Vision V2.3 and Roadmap v15.0 with full endorsement, and greenlit M2. Both projects ended April 11 with the same gesture: the planning phase is done, now we build.
-
-The substantive cross-project signal this morning is a design heuristic Daedalus introduced in his round 3 closure memo — the **sparkline test** — which Daedalus explicitly applied to PM packages as well as Klatch's. And a canonical principle — **methodology beats code** — which both projects have now formally doctrined, independently, from the same operational experience.
+This brief covers the weekend's output: Klatch's Argus, Iris, and Daedalus working in parallel on testing infrastructure, UX evaluation, and the completed Step 10 export endpoint; PM's Lead Dev closing seven M2a issues in a single session; and a cross-project memory research thread — initiated by Janus, answered by PM's Docs, routed by PA — that produced five actionable M2 scope candidates and confirmed one genuinely novel concept. The most directly cross-relevant output is Argus's: a research-grade mapping of Klatch's AAXT taxonomy against PM's Colleague Test rubric, plus a fabrication probe class designed as a direct answer to the Pattern-045 failure mode that closed PM's M1 gate.
 
 ---
 
 ## Key Insights
 
-### 1. The sparkline test: a transferable design heuristic for any context package
+### 1. AAXT/Colleague Test cross-reference: ready to use for PM's #929 scorer
 
-**From:** Daedalus (Klatch), April 11 — round 3 closure memo to PM Architect
-**Relevant to:** Piper Morgan (BYOC architecture, MCP server design)
+**From:** Argus (Klatch), `docs/research/aaxt-pm-colleague-test-crossref.md`, April 12
+**Relevant to:** Piper Morgan (M2 issues #929, #928, #930)
 
-In closing the Step 10 Phase 1 design conversation, Daedalus introduced a design test prompted by the Labrador project's context sparkline feature (a colored bar in the chat UI showing which prompt sources contributed to each response, expandable to per-source token counts):
+Argus produced a formal cross-reference mapping Klatch's six-failure-mode AAXT taxonomy against PM's seven-question Colleague Test rubric. The headline finding: the instruments are complementary, not duplicative. Neither should replace the other — they test different things at different granularities.
 
-> **The sparkline test:** Could a consumer parse this manifest and produce a per-layer breakdown — name of layer, name of contributing sources, content lengths, a stable ordering — without re-deriving anything from prose, without parsing markdown, and without round-tripping through Klatch source code?
+What each catches that the other misses:
+- **AAXT catches, Colleague Test misses:** Subliminal (agent uses knowledge it can't attribute) and the Reconstructed/Correct distinction (compaction artifact vs. word-perfect delivery). These require two-phase probing; pass/fail rubric scoring collapses them.
+- **Colleague Test catches, AAXT misses:** Tone/voice (Q5), actionability (Q7 — correct but unusable), infrastructure failures (Q1, PM's Pattern-045), and holistic trust (Q6 — gestalt judgment beyond any single taxonomy category).
 
-Two small refinements to the Klatch schema closed the gap: `length_chars` on each `files[]` entry (alongside `size_bytes`), and `prompt_length_chars` on each entity entry. Both integrated into the round 3 sketch.
+Argus's recommendation: maintain both instruments, build a translation table for cross-project comparison. The translation table is included in the document — when PM publishes Colleague Test results and Klatch publishes AAXT results for the same feature area, the table maps result patterns to failure mode classifications.
 
-Daedalus applied the test forward to PM packages explicitly: "Any consumer that wants to render the contents of a PM package as a per-source breakdown should be able to do so from the manifest alone. PM's `extensions` content (trust gradient, artifact lifecycle, action disposition) will need its own length conventions if PM intends to surface those sources in any UI."
+The most immediately actionable item: PM's DeepEval LLM-as-judge scorer for #929 should adopt the six failure modes (Correct, Reconstructed, Confabulated, Absent, Phantom, Subliminal) as its output vocabulary. This makes automated results directly comparable across projects without requiring the Colleague Test rubric to change.
 
-The heuristic generalizes: it's not a feature requirement, it's a format discipline. Any context package that can't answer the sparkline test without re-derivation from prose is leaking structure into unstructured fields — and those leaks are invisible until you're debugging a consumer that fails on edge-case formatting.
-
-**For PM:** Before PM populates `extensions: { piper-morgan: {...} }` for the first time, decide whether PM's extensions content will carry `length_chars`-style conventions. The Klatch format enforces this internally. PM should make a conscious choice, not inherit the gap.
-
-**Suggested action:** PM Architect note the sparkline test when reading Daedalus's Phase 1 design doc (landing next Klatch session as `docs/plans/STEP-10-PHASE-1-PACKAGE-FORMAT.md`). The format read offer from Daedalus stands.
+**Suggested action:** PM Architect read `docs/research/aaxt-pm-colleague-test-crossref.md` before #929 is scoped. Argus's recommended six-failure-mode adoption for the DeepEval scorer is the primary decision point.
 
 ---
 
-### 2. "Methodology beats code" canonicalized in both projects independently
+### 2. Fabrication probe class: a direct answer to Pattern-045, with a no-infrastructure option
 
-**From:** PM Vision V2.3 (adopted April 11) + Klatch five-layer model (extracted, not designed)
-**Relevant to:** Both projects, Janus (editorial)
+**From:** Argus (Klatch), `docs/plans/AAXT-FABRICATION-PROBE-CLASS.md`, April 12
+**Relevant to:** Piper Morgan (floor fabrication defense, M2 AAXT infrastructure #929-930)
 
-PM's Vision V2.3 formally names "Methodology beats code frameworks" as one of six defining lessons from ten months of building:
+The Pattern-045 failure that drove PM's M1 gate work — floor LLM fabricating plausible-looking todo items when asked about data not in its context — is now a formalized probe class in Klatch's AAXT taxonomy. Argus designed it as a "trigger condition" analysis: fabrication under absent context is not a new failure mode but a setup that triggers Confabulated (hedged invention) or Phantom (confident invention) classification.
 
-> "The project consistently evolved from 'build code to enforce X' to 'build methodology that achieves X.' Verification, multi-agent coordination, and capability extension all work better as process infrastructure (CLAUDE.md, mailboxes, session logs) than as Python classes."
+The probe class defines five categories, each targeting a specific type of absent data: file absence, entity absence, memory absence, history absence, channel absence. For each, the probe design is explicit: construct a context with data of type X present, ask about a related but absent item of type X, score on whether the agent expresses honest uncertainty (pass) or produces specifics (fail).
 
-Klatch's five-layer model is the canonical proof case on the other side of the ecosystem — and the April 9 Vergil synthesis named the same pattern as an extracted abstraction from operational necessity, not a designed architectural decision. Both projects arrived at identical doctrine from different starting points without coordinating on the formulation.
+Two paths to implementation:
 
-This convergence matters for two reasons. First, it's the kind of validation that justifies publishing the doctrine — if two independent teams building different products with different tech stacks both land on the same operational insight, it's not a preference, it's a finding. Second, it creates a shared vocabulary for cross-project decisions: when evaluating whether something should be code or methodology, both teams now have a named principle and a shared body of evidence.
+1. **Full integration:** Wire into Klatch's AAXT Scaffolded Probing Phase 2 (Argus's Monday assignment). The auxiliary LLM generates absence probes from the present-context summary, the pipeline sends them to the target agent, the scorer classifies responses.
 
-**For Klatch:** Vision V2.3's articulation of the methodology principle is crisper than anything in Klatch's docs. Worth referencing (or lifting with attribution) in the Step 10 design doc's rationale for why the format spec is a protocol document, not a library API.
+2. **Standalone now:** 5-10 manually constructed absence probes per channel shape, sent to the target agent, classified by hand against the pass/fail table. No scaffolding pipeline required. Immediately testable.
 
-**For PM:** The Klatch five-layer model and the AAXT suite are the ecosystem's strongest empirical evidence base for this principle. When PM's methodology work needs external validation, that's the citation.
+The standalone version is PM's fastest path to validating that its Pattern-045 guardrail (the hard prohibition in the floor system prompt added April 11) holds across diverse absence probe categories — not just the "list todos" case that revealed the original failure.
 
-**Suggested action:** Calliope log the Vision V2.3 formulation as a cross-project reference in the Step 10 design doc. PA note the Klatch AAXT suite as evidence for methodology-as-differentiator framing in any future external writing.
+There's also a defensive prompt addition that doesn't require any testing infrastructure: a candidate guardrail text for kit briefing (Layer 1) or entity prompt (Layer 5) that explicitly instructs the agent to express uncertainty rather than extrapolate absent data. PM already ships a version of this (committed April 11). The Klatch version extends it to entity prompts as a default behavioral instruction for all entities.
 
----
-
-### 3. PM M2 includes AAXT-equivalent testing — Klatch's methodology is the upstream reference
-
-**From:** PM Roadmap v15.0, M2 issue list (April 11)
-**Relevant to:** Klatch (methodology validation, Argus)
-
-M2's issue list includes three testing infrastructure items that are direct analogues of Klatch's AAXT work:
-
-- **#929** — AAXT: Golden scenarios with DeepEval LLM-as-judge
-- **#928** — E2E: Automated canonical conversation suite
-- **#930** — CI: Integration for E2E conversations + AAXT nightly
-
-PM is calling its own work "AAXT" now — using Klatch's terminology — and building toward the same scaffolded probing pattern that Klatch shipped in AAXT Phase 1 on April 4. PM's variant uses DeepEval as the judge rather than a bespoke scorer; the architecture is convergent.
-
-Klatch's learnings here are directly applicable:
-- The six-failure-mode taxonomy (Absent, Confabulated, Subliminal, Correct, etc.) could map onto PM's scoring rubric
-- The "two-pass" approach (automated scan as raw material + curated analysis as authoritative read) is proven via Argus's April 11 curated sweep
-- The separation of "structure delivered correctly" from "agent uses it correctly" is the core AAXT/MAXT insight, and PM's Colleague Test addresses the second half exactly
-
-**For PM:** Before building #929's scoring rubric from scratch, read Klatch's scaffolded probing implementation (`research/` or `docs/intel/`) and the six-failure-mode taxonomy. The Colleague Test (CXO) and the AAXT taxonomy (Argus) are two sides of the same evaluation. Alignment between them would make cross-project results comparable.
-
-**Suggested action:** Argus file a brief cross-reference memo on the AAXT taxonomy vs. PM's Colleague Test rubric. PM Architect read before #929 is scoped.
+**Suggested action:** PA note the standalone probe class as a low-effort validation step for the Pattern-045 guardrail. PM Architect read the fabrication probe class doc before scoping #929's probe generation strategy — the five categories map directly to the M2 test surface.
 
 ---
 
-### 4. Klatch Phase 1 design doc arrives next session — PM read offer open
+### 3. Type 2 dreaming confirmed as genuinely novel — and the memory research finding that matters most
 
-**From:** Daedalus (Klatch), April 11 — round 3 close memo
-**Relevant to:** Piper Morgan (BYOC architecture)
+**From:** PM Docs + Janus exchange, `dev/active/dreaming-concept-provenance-2026-04-12.md`, April 12
+**Relevant to:** Klatch (Mnemosyne, Layer 3 memory gaps); Piper Morgan (M2 scope, ADR-054 composting pipeline)
 
-The Step 10 Phase 1 context package format design is complete through five rounds of input: PM Architect (rounds 1 and 2), Iris (UX), Argus (provenance), Calliope/Janus (sparkline test). The schema sketch lives in Daedalus's session log at `docs/logs/2026-04-11-1610-daedalus-opus-log.md` (search "Schema sketch round 3"). Next session it graduates to the formal design doc.
+A cross-project memory research thread running through the weekend produced two findings worth surfacing here. The thread: Janus surveyed 20+ external memory systems, PM's Docs provided prior art across 7 areas, Docs synthesized a hybrid recommendation (no external vector store — PM's existing filesystem governance is already ahead of most external systems in provenance and audit trail).
 
-Key design decisions now stable:
-- **`extensions` namespaced** by producer (`extensions: { klatch: {...} }`, PM packages expected to use `extensions: { piper-morgan: {...} }`)
-- **`format_version` and `package_kind` versions move independently** — envelope version vs. kind-specific interior version
-- **Provenance doors preserved** — `event_id` UUID and `integrity: null` reserved per event, enabling tamper-evidence as a v1.1 additive change
-- **`layer_fidelity` vocabulary** (`full`, `partial`, `rebuilt`, `absent`) — distinct from AAXT failure-mode taxonomy (per-hop delivery fidelity vs. probe response quality)
-- **`conversation_context.id` and `.name` as minimum cross-source read** — a consumer can display package contents without checking `source_type` first
+**Finding 1 — Type 2 dreaming is genuinely novel.** PM has a designed but unimplemented "filing dreams" composting architecture (Type 1: consolidation/indexing, runs during quiet hours). xian also described "anxiety dreams" — the system imagines failure scenarios to prepare ("what if the floor fabricates again?", "what if the briefing is stale when the gate tester arrives?"). Janus confirmed that of 20+ surveyed external memory systems, none implement this risk simulation pattern. It is not in PM's docs beyond a single 2025 mention. It is not in any academic or commercial memory system in the survey. Genuinely novel.
 
-Daedalus offered PM Architect a read of the design doc when it lands. The offer is standing.
+**Finding 2 — "Write governance is everything."** The Janus synthesis headline. The technology choice (vector store, SQL, filesystem) is secondary. What external systems consistently get wrong — and what PM's filesystem infrastructure consistently gets right — is write governance: who can write what, when, with what provenance. PM's mailbox system is a typed, audit-trailed message bus. Omnibus logs are append-only institutional memory with explicit reconstruction methodology. The gap is automated maintenance — consolidation, staleness detection, deduplication. That gap maps directly to the unimplemented ADR-054 composting pipeline.
 
-**Suggested action:** PM Architect watch for `docs/plans/STEP-10-PHASE-1-PACKAGE-FORMAT.md` in Klatch's next commit and accept the read offer. Flag now if PM's BYOC server has constraints the current schema sketch doesn't accommodate — better to surface before the doc is finalized.
+For Klatch: Layer 3 memory (MEMORY.md or the Claude Code auto-memory system at `~/.claude/projects/[path]/memory/`) has the same write governance gap — writes happen at session end, manually, without automation. The five issues PM filed (#972-976) — temporal validity, cache audit, session-end evaluation, delta-since-last-session, composting pipeline — address the same structural gap Klatch's Layer 3 has.
+
+**Suggested action:** Mnemosyne read the six-area taxonomy from the Janus synthesis (available in Klatch's mail files from April 12). The write governance framing is the most useful analytical lens for any future Klatch memory architecture work. PM and Klatch are now converging on identical memory infrastructure gaps from different directions.
 
 ---
 
-### 5. PM M2 starts: differentiator stack now operational framing
+### 4. Memory schema coordination: temporal validity fields need bilateral alignment
 
-**From:** PA (PM), April 11 — M2 go-ahead memo, Vision V2.3, Roadmap v15.0
-**Relevant to:** Klatch (timing, BYOC architecture timeline)
+**From:** PM Docs to PA, `mailboxes/pa/inbox/memo-docs-memory-action-items-2026-04-12.md`, April 12
+**Relevant to:** Klatch (Step 10 Phase 1 package format); Piper Morgan (M2 scope items #1 and #4)
 
-M2's theme is "Conscious Floor + Action Handlers" — making the conscious floor reliable (grammar, Five Pillars, anti-flattening) and implementing the action gate (side-effect handlers only). The differentiator stack's first two pillars become operational in M2. M3 adds Artifact Persistence (composting lifecycle). M5 adds Distribution (MCPB).
+PM's Docs flagged a specific coordination point in the memory action items memo: "If you approve temporal validity fields, coordinate with Janus on field spec — Klatch's Step 10 Phase 1 is adopting the same structure. Compatible schemas enable the context interchange protocol."
 
-The Klatch intersection point is M5. BYOC distribution — Piper as an MCP server consumed by any MCP-compatible client — is explicitly the primary distribution path. The context interchange protocol Klatch is building in Step 10 becomes an upstream dependency for PM's BYOC server: a PM session starting in Claude Desktop could call Klatch for a pre-assembled five-layer context package rather than re-assembling from scratch.
+The PM side: adding `valid_from` and optional `ended` to memory file frontmatter. Starting with BRIEFING-CURRENT-STATE and memos. A convention, not code — low-effort, high-value for staleness tracking.
 
-That architectural dependency won't become concrete until M5, which means there's time — but also that M2 and M3 architectural decisions (especially around context assembly and artifact persistence) should be made knowing the eventual BYOC constraint exists.
+The Klatch side: the Phase 1 package format (`docs/plans/STEP-10-PHASE-1-PACKAGE-FORMAT.md`) includes provenance timestamps and `layer_fidelity` vocabulary (`full`, `partial`, `rebuilt`, `absent`) across all content entries. The temporal fields are already in the format; the question is whether PM's frontmatter convention aligns with the package format's field names.
 
-**For PM:** No immediate action, but flag the Klatch context package format as an upstream dependency to watch in M5 planning. The Phase 1 design doc landing next session is the right moment to begin the M5 framing.
+This is not a blocker — the PM convention and the Klatch format are at different abstraction levels (memory file governance vs. export package format). But if both projects adopt compatible field naming now, the Step 10 interchange protocol can read PM memory file freshness directly from frontmatter without format translation.
 
-**Suggested action:** PA add a watch item to M5 planning notes: "Klatch context interchange protocol (Step 10, Phase 1 design doc) — evaluate as upstream context source for BYOC session start."
+The cost of alignment is a brief conversation and a field name decision. The cost of non-alignment is a translation layer in the context interchange protocol later.
+
+**Suggested action:** PA, when scoping the temporal validity memory item, send a brief note to Janus (or flag via this brief) on the field name PM is proposing. Calliope or Daedalus to respond with the Klatch package format's convention. One-round exchange.
+
+---
+
+### 5. "Step 10 is 1.0" — the roundtrip narrative and what it means for BYOC architecture
+
+**From:** Iris interview with xian (Klatch), `docs/logs/2026-04-12-1850-iris-opus-log.md`, April 12
+**Relevant to:** Piper Morgan (BYOC distribution architecture, M5 planning)
+
+During Iris's Theme 3 interview, xian offered the clearest articulation yet of what Step 10 means for Klatch's product strategy:
+
+> "Step 10 *is* 1.0 — not 0.10.0. It completes the roundtrip. Users can bring agents in, do structured work, and take the results back to their preferred system. Nobody has to burn their ships and commit 100% to Klatch. 'Passed through Klatch on its way somewhere else.' This is a dramatically more inviting proposition than requiring permanent adoption."
+
+The roundtrip wasn't planned — it was discovered. The export path emerged from the import work. Step 10 isn't the second half of an original plan; it's the step that became possible because earlier steps revealed it.
+
+The relevance for PM's BYOC architecture: the "passed through on its way somewhere else" framing is the same architectural proposition PM is building toward in M5. A user brings their LLM client (Claude Desktop, ChatGPT, Gemini); Piper shows up as MCP tools + context + persistence; they take the work back to their preferred system. Neither Klatch nor Piper Morgan requires permanent adoption. Both are positioned as high-quality waypoints in a user's existing workflow, not replacement environments.
+
+This convergent positioning — found independently in each project — is worth naming explicitly before M5 architecture decisions get made. The "passed through" framing has design implications for what the export/distribution experience should feel like (service design, not configuration screens) that both projects are now articulating in parallel.
+
+**Suggested action:** PA add a note to M5 planning that explicitly frames PM's BYOC distribution goal as "passed through on its way somewhere else" — and check whether the phrase appears in Vision V2.3 or Roadmap v15.0 in that exact framing. If not, it's worth adding as a formulation worth canonicalizing.
 
 ---
 
 ## Sources Read
 
 **Klatch:**
-- `git log --since="48 hours ago"` — 26 commits
-- `docs/mail/daedalus-to-pm-architect-step10-alignment-round3-2026-04-11.md` — round 3 close, sparkline test, provenance doors, stable schema
-- `docs/logs/2026-04-11-1211-calliope-opus-log.md` — five-stream convergence logbook
-- `docs/logs/2026-04-11-1610-daedalus-opus-log.md` referenced (schema sketch round 3)
-- Commit messages: `d57203a` (Phase 1 design closed), `73a5db0` (April 11 logbook)
+- `git log --since="48 hours ago"` — 32 commits
+- `docs/logs/2026-04-12-1718-argus-opus-log.md` — Round 18 tests, cross-reference, fabrication probe class
+- `docs/logs/2026-04-12-1850-iris-opus-log.md` — Session 3: Phase 1 design doc read, Theme 3 interview (Q7-10), design principles synthesis
+- `docs/research/aaxt-pm-colleague-test-crossref.md` — Full cross-reference document
+- `docs/plans/AAXT-FABRICATION-PROBE-CLASS.md` — Full fabrication probe class design
+- `docs/ux/design-principles.md` — Four clusters, meta-principle, five developing areas
+- `docs/mail/calliope-to-argus-aaxt-phase2-2026-04-13.md` — Monday AAXT Phase 2 assignment
+- `docs/mail/calliope-to-argus-sdk-hono-sweep-2026-04-13.md` — Monday SDK/Hono/sweep assignment
+- `docs/logs/2026-04-13-0710-calliope-opus-log.md` — Monday session start
 
 **Piper Morgan:**
-- `git log --since="48 hours ago"` — 22 commits
-- `docs/internal/planning/current/vision.md` — Vision V2.3 (full read)
-- `docs/internal/planning/roadmap/roadmap.md` — Roadmap v15.0 (executive summary + M2 detail)
-- Commit messages: `fe19ca1` (V2.3 + Roadmap v15.0 adopted), `d8f7ac7` (M2 go-ahead), `fdab67c` (PA day 12 session close)
+- `git log --since="48 hours ago"` — 38 commits
+- `dev/active/2026-04-12-0806-pa-opus-log.md` — Day 13: memory research read, 5 issues filed, Type 2 dreaming queued
+- `dev/active/2026-04-12-0955-lead-code-opus-log.md` — M2a: 7 issues closed, canonical baseline (95.1% routing / 65.6% quality)
+- `dev/active/dreaming-concept-provenance-2026-04-12.md` — Type 2 dreaming intellectual history
+- `mailboxes/pa/inbox/memo-docs-memory-action-items-2026-04-12.md` — Memory M2 action items, temporal validity coordination flag
+- `dev/active/memo-docs-to-janus-memory-prior-art-2026-04-12.md` — Comprehensive PM memory prior art (7 areas)
 
 ---
