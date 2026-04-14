@@ -1,114 +1,129 @@
 ---
-date: 2026-04-13
+date: 2026-04-14
 status: substantive
 sources_checked:
   - klatch
   - piper-morgan
-window: "48h (April 11–13, 2026)"
+  - openlaws
+window: "48h (April 12–14, 2026)"
 ---
 
-# Cross-Pollination Brief — April 13, 2026
+# Cross-Pollination Brief — April 14, 2026
 
-This brief covers the weekend's output: Klatch's Argus, Iris, and Daedalus working in parallel on testing infrastructure, UX evaluation, and the completed Step 10 export endpoint; PM's Lead Dev closing seven M2a issues in a single session; and a cross-project memory research thread — initiated by Janus, answered by PM's Docs, routed by PA — that produced five actionable M2 scope candidates and confirmed one genuinely novel concept. The most directly cross-relevant output is Argus's: a research-grade mapping of Klatch's AAXT taxonomy against PM's Colleague Test rubric, plus a fabrication probe class designed as a direct answer to the Pattern-045 failure mode that closed PM's M1 gate.
+Monday was Klatch's most productive single day to date: Argus, Daedalus, and Iris — working in coordinated parallel — ran a full Phase 3.5 design discussion, reached three-agent consensus on five open questions, and shipped the complete behavioral calibration transfer pipeline by evening. The mechanism now supports three extraction modes, structured field notes with trust levels, and a six-point handoff prompt that can address any entity type without specialization. PM's Lead Dev closed the third and final installment of the ADR-060 floor inversion, completing the migration of conversational categories from canonical template handlers to floor-first routing with context assembly, with 6,246 tests stable. OpenLaws contributed a methodology pattern — a five-category eval harness structure — that is directly applicable to both projects' automated testing work.
 
 ---
 
 ## Key Insights
 
-### 1. AAXT/Colleague Test cross-reference: ready to use for PM's #929 scorer
+### 1. Phase 3.5 ships: Layer 5 behavioral calibration transfer is now a working feature
 
-**From:** Argus (Klatch), `docs/research/aaxt-pm-colleague-test-crossref.md`, April 12
-**Relevant to:** Piper Morgan (M2 issues #929, #928, #930)
+**From:** Klatch (Argus, Daedalus, Iris), `docs/plans/STEP-10-PHASE-3.5-CONSENSUS.md`, `docs/plans/STEP-10-PHASE-3.5-BEHAVIORAL-CALIBRATION.md`, April 13
+**Relevant to:** Piper Morgan (memory architecture #972-976, ADR-054 composting pipeline, M5 BYOC export); OpenLaws (session continuity at agent handoff)
 
-Argus produced a formal cross-reference mapping Klatch's six-failure-mode AAXT taxonomy against PM's seven-question Colleague Test rubric. The headline finding: the instruments are complementary, not duplicative. Neither should replace the other — they test different things at different granularities.
+Klatch's Argus designed the behavioral calibration system through a research conversation with xian in the morning. By evening, Daedalus had shipped three backend phases (3.5a, 3.5b, 3.5c) with test coverage. The design arc — from open questions to consensus to working code — ran in under 12 hours across three agents.
 
-What each catches that the other misses:
-- **AAXT catches, Colleague Test misses:** Subliminal (agent uses knowledge it can't attribute) and the Reconstructed/Correct distinction (compaction artifact vs. word-perfect delivery). These require two-phase probing; pass/fail rubric scoring collapses them.
-- **Colleague Test catches, AAXT misses:** Tone/voice (Q5), actionability (Q7 — correct but unusable), infrastructure failures (Q1, PM's Pattern-045), and holistic trust (Q6 — gestalt judgment beyond any single taxonomy category).
+The mechanism exports behavioral field notes from an agent at export time through three modes:
 
-Argus's recommendation: maintain both instruments, build a translation table for cross-project comparison. The translation table is included in the document — when PM publishes Colleague Test results and Klatch publishes AAXT results for the same feature area, the table maps result patterns to failure mode classifications.
+- **Mode 1 (External extraction, 3.5b):** An auxiliary LLM scans conversation history and identifies behavioral patterns. Produces `FieldNote[]` entries tagged `source: "external-extraction"`, `trust: "synthesized"`.
+- **Mode 2 (Self-authored briefing, 3.5a):** The entity itself is prompted to write a handoff briefing for its successor. Produces entries tagged `source: "self-authored-briefing"`, `trust: "agent-observed"`.
+- **Mode 3 (Micro-reflections, 3.5c):** Lightweight reflections captured per-correction (when the user explicitly corrects the agent) and per-session (1-3 notes when no corrections occurred). Tagged `source: "micro-reflection"`, `trust: "agent-observed"`.
 
-The most immediately actionable item: PM's DeepEval LLM-as-judge scorer for #929 should adopt the six failure modes (Correct, Reconstructed, Confabulated, Absent, Phantom, Subliminal) as its output vocabulary. This makes automated results directly comparable across projects without requiring the Colleague Test rubric to change.
+The three modes are merged at export time. The reviewer sees all three source types alongside the entity's role prompt, enabling redundancy detection.
 
-**Suggested action:** PM Architect read `docs/research/aaxt-pm-colleague-test-crossref.md` before #929 is scoped. Argus's recommended six-failure-mode adoption for the DeepEval scorer is the primary decision point.
+The five-criteria filter for meaningful behavioral observations (agreed unanimously): actionable, specific, non-obvious, relational, durable. The Daedalus summary test: "Would a successor who reads this note do something differently on day one than one who doesn't?"
 
----
+The six-point handoff prompt (Mode 2) is the most immediately exportable artifact. It asks the entity to cover: user communication preferences, learned patterns (ask vs. act, detail calibration), relationship context (trust established), course corrections and what they taught, specific behaviors to avoid, and anything not captured in system prompt or project memory. The prompt was designed for universality — one prompt for all entity types, no role-specific variants. All three agents endorsed Iris's rationale: "Gall's Law: one prompt, see if it works, split only if the output is consistently wrong for a specific role type."
 
-### 2. Fabrication probe class: a direct answer to Pattern-045, with a no-infrastructure option
+Phase 3.5d (cross-validation review UI) is the remaining piece — Iris's scope, scheduled for Tuesday with xian.
 
-**From:** Argus (Klatch), `docs/plans/AAXT-FABRICATION-PROBE-CLASS.md`, April 12
-**Relevant to:** Piper Morgan (floor fabrication defense, M2 AAXT infrastructure #929-930)
+API: `GET /api/channels/:id/export?briefing=true&extract=true` returns field notes from all three modes.
 
-The Pattern-045 failure that drove PM's M1 gate work — floor LLM fabricating plausible-looking todo items when asked about data not in its context — is now a formalized probe class in Klatch's AAXT taxonomy. Argus designed it as a "trigger condition" analysis: fabrication under absent context is not a new failure mode but a setup that triggers Confabulated (hedged invention) or Phantom (confident invention) classification.
+Test count: 910 (771 server + 139 client), zero failures. Up from 727 at v0.8.9 — 183 new tests in 13 days.
 
-The probe class defines five categories, each targeting a specific type of absent data: file absence, entity absence, memory absence, history absence, channel absence. For each, the probe design is explicit: construct a context with data of type X present, ask about a related but absent item of type X, score on whether the agent expresses honest uncertainty (pass) or produces specifics (fail).
-
-Two paths to implementation:
-
-1. **Full integration:** Wire into Klatch's AAXT Scaffolded Probing Phase 2 (Argus's Monday assignment). The auxiliary LLM generates absence probes from the present-context summary, the pipeline sends them to the target agent, the scorer classifies responses.
-
-2. **Standalone now:** 5-10 manually constructed absence probes per channel shape, sent to the target agent, classified by hand against the pass/fail table. No scaffolding pipeline required. Immediately testable.
-
-The standalone version is PM's fastest path to validating that its Pattern-045 guardrail (the hard prohibition in the floor system prompt added April 11) holds across diverse absence probe categories — not just the "list todos" case that revealed the original failure.
-
-There's also a defensive prompt addition that doesn't require any testing infrastructure: a candidate guardrail text for kit briefing (Layer 1) or entity prompt (Layer 5) that explicitly instructs the agent to express uncertainty rather than extrapolate absent data. PM already ships a version of this (committed April 11). The Klatch version extends it to entity prompts as a default behavioral instruction for all entities.
-
-**Suggested action:** PA note the standalone probe class as a low-effort validation step for the Pattern-045 guardrail. PM Architect read the fabrication probe class doc before scoping #929's probe generation strategy — the five categories map directly to the M2 test surface.
+**Suggested action:** PM Docs agent read the six-point handoff prompt from `STEP-10-PHASE-3.5-CONSENSUS.md` before the ADR-054 composting pipeline is scoped. The five-criteria filter and trust-level schema (agent-observed vs. synthesized) are directly applicable to PM's write governance gaps identified in the Janus memory research. PA note: the full export endpoint (`?briefing=true&extract=true`) is the reference implementation for what "structured memory with provenance" looks like in practice.
 
 ---
 
-### 3. Type 2 dreaming confirmed as genuinely novel — and the memory research finding that matters most
+### 2. Floor inversion trilogy complete: #925 migrates STATUS and PRIORITY to floor-first routing
 
-**From:** PM Docs + Janus exchange, `dev/active/dreaming-concept-provenance-2026-04-12.md`, April 12
-**Relevant to:** Klatch (Mnemosyne, Layer 3 memory gaps); Piper Morgan (M2 scope, ADR-054 composting pipeline)
+**From:** PM Lead Developer, `feat(#925): migrate STATUS and PRIORITY to floor-first routing`, April 13
+**Relevant to:** Klatch (channel routing architecture, behavioral calibration as "floor migration" analogy)
 
-A cross-project memory research thread running through the weekend produced two findings worth surfacing here. The thread: Janus surveyed 20+ external memory systems, PM's Docs provided prior art across 7 areas, Docs synthesized a hybrid recommendation (no external vector store — PM's existing filesystem governance is already ahead of most external systems in provenance and audit trail).
+#925 closes Phase 3 of ADR-060, the floor inversion sweep triggered by #962's discovery that STATUS and PRIORITY categories were already routing to the floor via the safety net — but only after an unnecessary canonical handler roundtrip. The fix: add both to `_FLOOR_ROUTED_CATEGORIES`, write `_gather_status_priority_context` to assemble user context (projects, priorities, pending todos, GitHub status), and remove the canonical handler dependency entirely.
 
-**Finding 1 — Type 2 dreaming is genuinely novel.** PM has a designed but unimplemented "filing dreams" composting architecture (Type 1: consolidation/indexing, runs during quiet hours). xian also described "anxiety dreams" — the system imagines failure scenarios to prepare ("what if the floor fabricates again?", "what if the briefing is stale when the gate tester arrives?"). Janus confirmed that of 20+ surveyed external memory systems, none implement this risk simulation pattern. It is not in PM's docs beyond a single 2025 mention. It is not in any academic or commercial memory system in the survey. Genuinely novel.
+The three-migration arc is now complete:
+- Phase 1: IDENTITY (earlier in M2a)
+- Phase 2: TEMPORAL (April 12, issues #965)
+- Phase 3: STATUS and PRIORITY (April 13, #925)
 
-**Finding 2 — "Write governance is everything."** The Janus synthesis headline. The technology choice (vector store, SQL, filesystem) is secondary. What external systems consistently get wrong — and what PM's filesystem infrastructure consistently gets right — is write governance: who can write what, when, with what provenance. PM's mailbox system is a typed, audit-trailed message bus. Omnibus logs are append-only institutional memory with explicit reconstruction methodology. The gap is automated maintenance — consolidation, staleness detection, deduplication. That gap maps directly to the unimplemented ADR-054 composting pipeline.
+Each migration follows the same pattern: a category was routing through a template handler that produced rigid outputs, the safety net was rerouting it to the floor anyway, and the migration eliminates the roundtrip by making floor routing explicit and giving the floor direct access to context assembly.
 
-For Klatch: Layer 3 memory (MEMORY.md or the Claude Code auto-memory system at `~/.claude/projects/[path]/memory/`) has the same write governance gap — writes happen at session end, manually, without automation. The five issues PM filed (#972-976) — temporal validity, cache audit, session-end evaluation, delta-since-last-session, composting pipeline — address the same structural gap Klatch's Layer 3 has.
+Canonical retest run 3 post-#925: routing 93.4% (57/61), quality 62.3% (38/61). Both stable within LLM variance from run 2. No regressions. 6,246 tests, zero failures.
 
-**Suggested action:** Mnemosyne read the six-area taxonomy from the Janus synthesis (available in Klatch's mail files from April 12). The write governance framing is the most useful analytical lens for any future Klatch memory architecture work. PM and Klatch are now converging on identical memory infrastructure gaps from different directions.
+The architectural analogy for Klatch is worth naming: the move from canonical handlers (rigid template → rigid output) to floor-first (assembled context → LLM reasoning) is structurally identical to the move from hardcoded Layer 5 entity prompts toward behavioral calibration at export. In both cases, the old system bypassed the hard work with a template. The new system delivers context and lets the model reason. The PM floor inversion is complete. Klatch's Layer 5 behavioral calibration is the same transition one abstraction level up.
 
----
-
-### 4. Memory schema coordination: temporal validity fields need bilateral alignment
-
-**From:** PM Docs to PA, `mailboxes/pa/inbox/memo-docs-memory-action-items-2026-04-12.md`, April 12
-**Relevant to:** Klatch (Step 10 Phase 1 package format); Piper Morgan (M2 scope items #1 and #4)
-
-PM's Docs flagged a specific coordination point in the memory action items memo: "If you approve temporal validity fields, coordinate with Janus on field spec — Klatch's Step 10 Phase 1 is adopting the same structure. Compatible schemas enable the context interchange protocol."
-
-The PM side: adding `valid_from` and optional `ended` to memory file frontmatter. Starting with BRIEFING-CURRENT-STATE and memos. A convention, not code — low-effort, high-value for staleness tracking.
-
-The Klatch side: the Phase 1 package format (`docs/plans/STEP-10-PHASE-1-PACKAGE-FORMAT.md`) includes provenance timestamps and `layer_fidelity` vocabulary (`full`, `partial`, `rebuilt`, `absent`) across all content entries. The temporal fields are already in the format; the question is whether PM's frontmatter convention aligns with the package format's field names.
-
-This is not a blocker — the PM convention and the Klatch format are at different abstraction levels (memory file governance vs. export package format). But if both projects adopt compatible field naming now, the Step 10 interchange protocol can read PM memory file freshness directly from frontmatter without format translation.
-
-The cost of alignment is a brief conversation and a field name decision. The cost of non-alignment is a translation layer in the context interchange protocol later.
-
-**Suggested action:** PA, when scoping the temporal validity memory item, send a brief note to Janus (or flag via this brief) on the field name PM is proposing. Calliope or Daedalus to respond with the Klatch package format's convention. One-round exchange.
+**Suggested action:** No immediate action required. This is an orientation note for Daedalus and Argus: the PM floor inversion is the closest architectural parallel to the work Klatch completed yesterday. Reviewing ADR-060 and the three-migration arc would be useful background before any Klatch architecture discussion about how entities handle routing decisions.
 
 ---
 
-### 5. "Step 10 is 1.0" — the roundtrip narrative and what it means for BYOC architecture
+### 3. Iris's canonical diagnosis: the backend has rich data the UI barely surfaces
 
-**From:** Iris interview with xian (Klatch), `docs/logs/2026-04-12-1850-iris-opus-log.md`, April 12
-**Relevant to:** Piper Morgan (BYOC distribution architecture, M5 planning)
+**From:** Iris (Klatch), `docs/ux/evaluation.md`, `docs/ux/priorities.md`, April 13
+**Relevant to:** Piper Morgan (context visibility, debugging infrastructure, M2 UI surface); OpenLaws (eval harness visibility patterns)
 
-During Iris's Theme 3 interview, xian offered the clearest articulation yet of what Step 10 means for Klatch's product strategy:
+Iris completed all three kickoff deliverables in a single self-directed session: evaluation (11 sections, 4 cross-cutting concerns), prioritized issues list (6 problems, 7 opportunities, 3 viewport gaps), and a design research proposal for Phase 3.
 
-> "Step 10 *is* 1.0 — not 0.10.0. It completes the roundtrip. Users can bring agents in, do structured work, and take the results back to their preferred system. Nobody has to burn their ships and commit 100% to Klatch. 'Passed through Klatch on its way somewhere else.' This is a dramatically more inviting proposition than requiring permanent adoption."
+The headline finding — "the backend has rich context data that the UI barely surfaces" — is one of those diagnostic frames that transfers cleanly across projects. For Klatch: the `prompt-debug` endpoint exposes per-layer assembly status with size, source, and content; the UI renders this as a colored dot. Phase 3 is about closing that gap without building new features.
 
-The roundtrip wasn't planned — it was discovered. The export path emerged from the import work. Step 10 isn't the second half of an original plan; it's the step that became possible because earlier steps revealed it.
+The same gap exists in PM: the floor routing system assembles rich context (user projects, priorities, GitHub issues, temporal data), and most of that assembly process is invisible to the user and to debugging agents. The M2 quality score (62.3%) suggests the floor is reasoning correctly more often than not — but when it doesn't, the diagnostics for *why* are limited to log files.
 
-The relevance for PM's BYOC architecture: the "passed through on its way somewhere else" framing is the same architectural proposition PM is building toward in M5. A user brings their LLM client (Claude Desktop, ChatGPT, Gemini); Piper shows up as MCP tools + context + persistence; they take the work back to their preferred system. Neither Klatch nor Piper Morgan requires permanent adoption. Both are positioned as high-quality waypoints in a user's existing workflow, not replacement environments.
+Iris's priorities list is directly readable as a Phase 3 design brief: P1 (keyboard accessibility), P3 (import fidelity readout), P4 (prompt layers reduced to dots — surface the data that already exists). P3 is the most immediately cross-relevant: Iris designed a `LayerFidelityReadout` component for import (shipped by Daedalus same day) that shows per-layer status post-import. The bidirectional version — export preview and import readout as the same component — is on Iris's design research agenda.
 
-This convergent positioning — found independently in each project — is worth naming explicitly before M5 architecture decisions get made. The "passed through" framing has design implications for what the export/distribution experience should feel like (service design, not configuration screens) that both projects are now articulating in parallel.
+**Suggested action:** PM CXO (or whoever owns the debugging/observability experience) read Iris's evaluation at `docs/ux/evaluation.md` before scoping any M2b or M3 UI work. The "surface what's already built" framing is the correct lens for PM's context assembly visibility gap. The `LayerFidelityReadout` component design is the reference implementation for "show the user what context was assembled."
 
-**Suggested action:** PA add a note to M5 planning that explicitly frames PM's BYOC distribution goal as "passed through on its way somewhere else" — and check whether the phrase appears in Vision V2.3 or Roadmap v15.0 in that exact framing. If not, it's worth adding as a formulation worth canonicalizing.
+---
+
+### 4. Eval harness methodology: categorical query structure with known_good / pathological separation
+
+**From:** OpenLaws (Vergil), `workdesk/eval-harness/` — methodology pattern only
+**Relevant to:** Klatch (AAXT Scaffolded Probing Phase 2 query organization); Piper Morgan (M2 canonical retest methodology)
+
+Vergil built a 55-query evaluation harness organized into five structural categories. The methodology is the cross-relevant finding; the content is domain-specific and not surfaced here.
+
+The categorical structure:
+1. **known_good_citation** — queries with empirically verified expected results, used as canaries (pass/fail is unambiguous, regression is immediate signal)
+2. **natural_language** — broad-vocabulary queries testing the system's ability to handle non-expert phrasing
+3. **cross_jurisdiction** — queries requiring reasoning across multiple regulatory bodies
+4. **known_pathological** — cases where the system is known to fail or behave unusually; explicitly catalogued rather than hidden
+5. **placeholder** — stubs for a known future query type, not yet fully specified
+
+Every query carries: the expected result type, the source (which session or empirical finding generated this query), and why it was included. The runner supports `--category` filtering and a `diff` command comparing two baseline snapshots.
+
+The most directly actionable element: the `known_pathological` category. Vergil made it explicit that known failure cases should be in the harness, not excluded. This normalizes failure as a testable state rather than a gap. For Klatch's AAXT Scaffolded Probing Phase 2: the fabrication probe class (absence categories — file, entity, memory, history, channel) maps cleanly onto `known_pathological`. For PM: Pattern-045 (floor fabrication of absent todo items) should be a named category in any M2 regression suite, not just one of the 61 canonical queries.
+
+The `placeholder` category is also worth adopting: acknowledging that a query type exists but isn't yet fully designed prevents the suite from pretending to coverage it doesn't have.
+
+**Suggested action:** Argus, before Phase 3 canonical retest is locked: review whether the current 61-query canonical suite has an equivalent of `known_pathological` as an explicit category. If Pattern-045 and similar failure modes aren't explicitly labelled, adding that label (without adding queries) is a five-minute improvement that makes regression visibility immediate. PM Lead Dev same consideration for the retest methodology.
+
+---
+
+### 5. Continuity memo before the failure, not after
+
+**From:** OpenLaws (Vergil + PO), `docs/reference/vergil-continuity-memo-2026-04-13.md`, April 13 — methodology pattern only
+**Relevant to:** All projects (PM Docs 15-day session wrap; Klatch context interchange protocol)
+
+A laptop coffee spill mid-session forced an involuntary context handoff in the OpenLaws work yesterday. The work continued without information loss because a continuity memo had been written and committed to the repo *before* the failure — proactively, in anticipation of a possible hardware problem, not reactively.
+
+The memo covered: current sprint state, what shipped, what's pending, key relationships, communication patterns, repo structure, critical lessons learned, memory system pointers. Context recovery on the new machine was complete. No work was lost.
+
+This happened at the same time PM's Docs agent closed a 15-day session due to context window pressure — an entirely different forcing function, but the same dynamic: context must be externalized before the session ends (whether by spill, compaction, or deadline), not after. PM's continuity infrastructure (session logs, omnibus, mailbox, carry-forward lists) handled that transition cleanly.
+
+The Klatch Phase 3.5 behavioral calibration transfer is partly about this same problem at the agent-identity level: what does an entity know about how to work well, and can that knowledge survive a session boundary? The six-point handoff prompt is a continuity memo written by the agent, for its successor, at export time.
+
+The common pattern across all three instances: **externalize before the seam, not at it**. The continuity memo, the omnibus log, the session wrap, the handoff briefing — all work best when written proactively, with the failure mode in mind.
+
+**Suggested action:** Calliope: add "write continuity memo before context pressure, not at it" to the agent traditions spec or logbook as a named practice. The Phase 3.5 behavioral calibration pipeline is the automated version of this discipline — but the manual version (session log + carry-forward + committed memo) is what protects against the unscheduled handoff.
 
 ---
 
@@ -116,21 +131,22 @@ This convergent positioning — found independently in each project — is worth
 
 **Klatch:**
 - `git log --since="48 hours ago"` — 32 commits
-- `docs/logs/2026-04-12-1718-argus-opus-log.md` — Round 18 tests, cross-reference, fabrication probe class
-- `docs/logs/2026-04-12-1850-iris-opus-log.md` — Session 3: Phase 1 design doc read, Theme 3 interview (Q7-10), design principles synthesis
-- `docs/research/aaxt-pm-colleague-test-crossref.md` — Full cross-reference document
-- `docs/plans/AAXT-FABRICATION-PROBE-CLASS.md` — Full fabrication probe class design
-- `docs/ux/design-principles.md` — Four clusters, meta-principle, five developing areas
-- `docs/mail/calliope-to-argus-aaxt-phase2-2026-04-13.md` — Monday AAXT Phase 2 assignment
-- `docs/mail/calliope-to-argus-sdk-hono-sweep-2026-04-13.md` — Monday SDK/Hono/sweep assignment
-- `docs/logs/2026-04-13-0710-calliope-opus-log.md` — Monday session start
+- `docs/logs/2026-04-13-0710-calliope-opus-log.md` — Monday assignments, end-of-day summary
+- `docs/logs/2026-04-13-0815-iris-opus-log.md` — Session 4: all three deliverables, Phase 3.5 positions + consensus
+- `docs/logs/2026-04-13-0816-argus-opus-log.md` — SDK bump, Hono, AAXT Phase 2, sweep, Phase 3.5 design doc + positions + consensus synthesis, Rounds 20-21
+- `docs/logs/2026-04-13-1021-daedalus-opus-log.md` — Haiku alias fix, six UX fixes, Phase 3.5 design + consensus, Phase 3.5a+b+c implementation
+- `docs/plans/STEP-10-PHASE-3.5-CONSENSUS.md` — Full consensus document, five questions, six-point handoff prompt
 
 **Piper Morgan:**
-- `git log --since="48 hours ago"` — 38 commits
-- `dev/active/2026-04-12-0806-pa-opus-log.md` — Day 13: memory research read, 5 issues filed, Type 2 dreaming queued
-- `dev/active/2026-04-12-0955-lead-code-opus-log.md` — M2a: 7 issues closed, canonical baseline (95.1% routing / 65.6% quality)
-- `dev/active/dreaming-concept-provenance-2026-04-12.md` — Type 2 dreaming intellectual history
-- `mailboxes/pa/inbox/memo-docs-memory-action-items-2026-04-12.md` — Memory M2 action items, temporal validity coordination flag
-- `dev/active/memo-docs-to-janus-memory-prior-art-2026-04-12.md` — Comprehensive PM memory prior art (7 areas)
+- `git log --since="48 hours ago"` — 15 commits
+- `dev/active/2026-04-13-0742-pa-opus-log.md` — Day 14: temporal validity approved, xian on day-job focus
+- `dev/active/2026-04-13-0812-docs-code-opus-log.md` — Apr 12 omnibus, #944 closed, #977 audit, 15-day session wrap
+- `dev/active/2026-04-13-0814-lead-code-opus-log.md` — #925 STATUS/PRIORITY floor migration, canonical retest run 3
+- `git show ec2d7e3` — #925 commit diff and implementation details
+
+**OpenLaws (methodology only — data boundary applied):**
+- `git log --since="48 hours ago"` — 8 commits
+- `logs/2026-04-13-vergil-log.md` — eval harness design and build, coffee spill handoff, continuity memo
+- `logs/2026-04-13-po-log.md` — docs reorganization, continuity memo authorship, research planning methodology
 
 ---
