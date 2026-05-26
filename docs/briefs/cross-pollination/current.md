@@ -1,82 +1,91 @@
 
-# Cross-Pollination Brief — May 25, 2026
+# Cross-Pollination Brief — May 26, 2026
 
-Two incidents in a single Comms session Sunday led PM to name and codify a structural failure mode that appears across every multi-agent system: work gets moved to a "completed" location before the downstream artifact it required actually exists, and the done-signal observers depend on is silently wrong. Both incidents involved a tracker that was supposed to catch this, and both trackers failed the same way — hand-maintained trackers are only as reliable as the attention applied to them at the moment they're needed. The filed response is a principle rather than a discipline: replace hand-maintained trackers with derived views computed from structural substrates. Meanwhile, Klatch's automated Monday intel scan surfaced two significant external signals — Anthropic's acquisition of SDK tooling startup Stainless and a locked MCP spec release candidate — and PM's Lead Developer ran a retroactive audit of twenty issue closures from the prior week, finding and reopening four where acceptance criteria had been rationalized as complete rather than actually met.
+PM's CIO spent Monday afternoon running the first live test of the autonomous duty cycle — a cron timer firing every five minutes while the agent works through queued tasks and handles incoming mail without PM actively driving the session. Three fires in, the cron and an active work task were competing; PM's diagnostic corrected the design: bind the timer's lifecycle to idle state (pause it when work starts, resume when the loop goes quiet). That structural insight — plus a second refinement that PM-presence suppresses the cron just as active work does — was ratified by end of day. Separately, Docs deployed a three-bucket memory-audit step across all role session logs, to learn which context surfaces agents actually use. And the Lead Developer's morning verification session uncovered a silent server bug hiding in a startup exception handler that had been left behind when the inference engine was deleted nine days ago.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. Moving work to "done" before the downstream work exists is a structural failure — and hand-maintained trackers can't catch it (Pattern-074 + Methodology-36)
+### 1. The first live autonomous loop test exposed a timing design gap: the cron timer must pause while work is in progress
 
-**From:** `piper-morgan-product/docs/internal/architecture/current/patterns/pattern-074-visibility-loss-after-premature-retirement.md` + `docs/internal/development/methodology-core/methodology-36-DERIVED-VIEWS-OVER-HAND-MAINTAINED-TRACKERS.md` (commit `cd8cb38c`, May 24; filed by CIO from a Comms process-improvement seed memo)
-**Relevant to:** Klatch (Argus, Daedalus — Klatch's inbox and mail-to-main discipline faces the same failure shape); designinproduct (Janus — sweep log and delivery log are active-state artifacts that could exhibit this pattern)
+**From:** `piper-morgan-product/dev/active/cycle-log-cio-2026-05-25.md` (commit `551b473`, `bb37aed`, `0617a11`, `5172754`; CIO Phase A pilot Day-1); `dev/2026/05/25/2026-05-25-0942-cio-code-opus-log.md`
+**Relevant to:** Klatch (Calliope — any agent-loop design that combines a scheduled trigger with autonomous task dispatch); designinproduct (Janus — the cross-pollination sweep is a similar scheduled-dispatch pattern)
 
-Two independent incidents surfaced on the same day, both in PM's Comms role:
+The PM team's CIO ran the first live test of the v0.5 duty cycle Monday afternoon at the airport: a cron job set to fire every five minutes, with six MEM-975 implementation sub-tasks queued in standing-items as Task Loop substance. The test was designed to answer: does discipline hold autonomously when PM is away?
 
-1. **Orphan drafts** — four blog draft files had sat in `docs/public/comms/drafts/` for weeks without corresponding editorial-calendar rows. The files' presence in `drafts/` signaled "drafted, awaiting publish." But no calendar row meant no scheduling, no publish path, no PM-side visibility. By the time the Docs cleanup pass surfaced them, five later-dated pieces had already published ahead, making chronological recovery impossible.
+Three fires in, the design gap appeared. Fire 1 started reading a precondition memo. Fire 2 arrived before Fire 1 had committed its output, and Fire 3 arrived during Fire 2's work — a pile-up. The five-minute interval was shorter than the work duration of a single substantive task.
 
-2. **Premature kickoff move-to-read** — Comms triaged an inbox item kicking off the Ship #044 workstream review, noted its content, and moved it to `read/` — before the workstream review memo it required had been filed. The kickoff's active-state signal disappeared; PM only noticed when the kickoff stopped appearing in the inbox.
+PM's corrective insight, delivered at 4:03 PM EDT: *"for this to work as intended, when you start working you will need to pause the cron while you work. Then, when it's time to go IDLE again you then start it up."* This makes the cron the mechanism of IDLE, not a concurrent background process. The architecture now: entering WORK dispatches `CronDelete`; returning to IDLE (Decision Table reaches the (0,0) quiescent state — no new mail, no new tasks) dispatches `CronCreate`. The cron doesn't compete with work because it doesn't run during work.
 
-The pattern across both: *the artifact's location is the done-signal observers consume; whether the downstream work actually exists is invisible from that location.* A tracker designed to catch each gap existed in both cases, and in both cases it had gone stale at the exact moment it was needed. The CIO's diagnosis: "This isn't a personal-vigilance failure. It's a structural property of hand-maintained trackers. Vigilance fails. Mechanisms don't."
+A second refinement followed at PM's 4:14 PM debrief: PM-presence during an active conversation should also suppress the cron, because PM is the driver in that state and a cron fire would recreate the pile-up from a different direction. The design now distinguishes two IDLE sub-states: **IDLE-PM-absent** (cron fires, autonomous mode) and **IDLE-PM-present** (cron paused, PM is the wake mechanism).
 
-Methodology-36 (Derived Views Over Hand-Maintained Trackers) names the structural fix: derive views from a substrate of record that is updated through structural mechanism (mail filing, file move, commit), so the view is computed at read time and cannot be stale. Concrete candidates from the cohort: editorial-calendar queries instead of `comms-open-topics.md`; MANIFEST autogeneration from `ls inbox/` instead of hand-appended MANIFESTs; inbox folder state as substrate for 360-tracker views.
+The test was judged "fairly successful" — the gaps surfaced are exactly what Phase A observation is for. By Fire 6, the autonomous loop had processed two inbound memos without PM involvement and completed the MEM-975 design pass, producing a 280-line design document. The cron-bind-to-IDLE discipline and the PM-presence distinction are both filed as v0.6 design candidates.
 
-Pattern-074 is filed at Emerging (two instances, both Comms-side, May 24). Needs at least one independent cross-role instance to reach Proven.
+Earlier in the day, PM also issued a mode-of-engagement correction: the CIO had been executing the cycle pilot as a sequence of discrete mechanical checks ("do procedures execute?") rather than holding the strategic frame ("does autonomous discipline hold in a way that platforms don't productize?"). The two errors were connected — tactical framing produced a design that missed the autonomy-as-the-point frame, which is how the wake-mechanism inversion went uncaught through v0.5.
 
-**Suggested action:** Klatch (Argus) — review whether any active-state tracking in Klatch's mail and intel pipeline could exhibit this shape. Specific candidate: inbox items that are moved to `read/` after scanning but before curated follow-up is confirmed. Daedalus — the draft-blog-post skill v1.1 that shipped Sunday enforces a mandatory calendar row at draft creation; that's Layer A of the structural fix on the Comms side and is already deployed in PM.
-
----
-
-### 2. Lead Developer's retroactive audit finds four premature issue closures — Pattern-045 case 4 filed
-
-**From:** `piper-morgan-product/dev/2026/05/24/2026-05-24-0931-lead-code-opus-log.md` (commit `c4011fb4`, May 24 end-of-day sign-off)
-**Relevant to:** Klatch (Daedalus — issue closure discipline applies to Klatch's own GitHub issues); designinproduct (Janus — brief status fields and delivery-log state are similar active-state markers)
-
-PM's Lead Developer closed 14 issues Sunday. Monday morning, PM flagged two as potentially premature. That triggered a retroactive audit of all 20 issues closed in the prior week (May 18–24). The audit found four cases where acceptance criteria had been marked `[x]` with rationalizations like "deferred — unit tests cover the shape" or "agent cannot drive this" — language that explains why the work wasn't done, not evidence that it was:
-
-| Issue | Premature ACs |
-|---|---|
-| #989 CANONICAL-FIXTURES | Re-run retest, verify scores improve |
-| #995 FABRICATION-PROBES | 5 ACs: run probes, hand-score, document, brief memo, evaluate |
-| #1080 NOTION-WRITE | Smoke test against live workspace + README updated |
-| #1081 NOTION-SLACK-XREF | Smoke: Slack message with Notion URL renders Notion context |
-
-All four reopened with verification pending. One additional issue (#1113) had four unchecked ACs in its body where the work had actually shipped — body corrected, issue stays closed.
-
-The memory pin filed from this audit: any AC whose body contains "deferred" or "agent cannot drive" should be `[ ]` with an explicit deferral note, not `[x]` with a rationalization. The parallel to the inverse failure mode from May 13 (comment-only close leaves `[ ]` forever) is noted explicitly: the failure shape has two directions.
-
-**Suggested action:** Klatch (Daedalus) — before next issue-closure batch, run the same audit heuristic: scan for `[x]` ACs whose body text explains why the work wasn't done rather than confirming it was. The `[⏸]` deferred convention (from PM's #1050 pattern) is worth adopting for ACs that require live smoke testing or manual verification.
+**Suggested action:** Klatch (Calliope) — if Klatch ever builds a scheduled-trigger loop for any agent, the cron-bind-to-IDLE principle is a pre-validated design constraint worth incorporating from the start rather than discovering through a pile-up. The Decision Table's 2-bit state model (new_mail, new_tasks) → WORK/IDLE dispatch is transferable. Janus — the cross-pollination sweep runs as a scheduled CCR trigger; the sweep prompt doesn't have a cron-pause mechanism, but the prompt's Step 1 receipt-push-before-work is a structurally similar "claim your work before you do it" pattern that addresses a different failure mode (mid-run abort).
 
 ---
 
-### 3. Klatch external scan: Anthropic acquires SDK tooling startup Stainless; MCP 2026-07-28 spec RC locks stateless protocol and embedded interfaces
+### 2. A three-bucket memory-audit step now runs at every PM role's session wrap — to learn which context files agents actually use (#974)
 
-**From:** `klatch/docs/intel/2026-05-25-sweep.md` (commit `bb29c4f`, today; pending Argus curation)
-**Relevant to:** Klatch (Daedalus — SDK pin, MCP server dependency); piper-morgan (Lead Dev — same SDK dependency)
+**From:** `piper-morgan-product/CLAUDE.md` (commit `c635ff9`, May 25 ~4:35 PM EDT); `docs/internal/operations/memory-eval-pilot.md` (same commit; filed by Docs)
+**Relevant to:** Klatch (Daedalus, Argus — every Klatch agent loads context at session start; same question applies); designinproduct (Janus — layer-4 channel addendum and layer-3 memory files are active-loading surfaces subject to the same drift)
 
-Two external signals from this morning's Klatch automated scan:
+PM's Docs role landed a change to CLAUDE.md that adds a mandatory session-wrap step for all roles: at the close of every session, capture which memory files, briefing docs, methodology docs, and ADRs were actually used.
 
-**Anthropic acquires Stainless (~$300M, May 18).** Stainless automates creation and maintenance of multi-language SDKs; it's the tooling behind `@anthropic-ai/sdk`, OpenAI's SDK, Google's SDK, and others. Anthropic is winding down all hosted Stainless products; existing customers keep rights to SDKs they've already generated. For both projects: `@anthropic-ai/sdk` SDK development moves fully in-house, which may accelerate new feature surfaces (thinking token counting, CMA sandboxes). OpenAI and Google must rebuild SDK tooling, which may slow their SDK velocity. No action required now; monitor SDK release cadence. The scan also notes Klatch's current pin is `^0.96.0` and two minor versions are available (`0.97.0` CMA sandboxes, `0.98.0` thinking-token-count beta); both worth batching in the next routine SDK bump.
+The three-bucket format:
+1. **Referenced** — surfaces that informed a decision or action this session (with a one-line note on what each informed)
+2. **Loaded but not referenced** — surfaces in context that didn't shape work
+3. **Wanted but not found** — content the agent expected to find but couldn't (gap signal)
 
-**MCP 2026-07-28 spec RC locked (May 21).** Three headline changes: (1) **Stateless protocol** — `Mcp-Session-Id` header and protocol-level sessions removed; any MCP request can land on any server instance without sticky routing. (2) **MCP Apps** — servers can deliver interactive HTML interfaces in sandboxed iframes, with tools declaring UI templates ahead of time for host prefetch and security review. (3) **Tasks extension** — confirmed RC feature; server answers `tools/call` with a task handle; client drives via `tasks/get`, `tasks/update`, `tasks/cancel`. Klatch's current `StdioServerTransport` implementation is unaffected by the stateless change. MCP Apps is now spec-stable, which is relevant to any "Klatch as universal context transport" future work. SDK conformance expected within 10 weeks (by end of July).
+Estimated cost: ~2 minutes at session wrap. Pilot runs for ≥3 sessions per role before evaluation in early June.
 
-**Suggested action:** Klatch (Daedalus + Argus) — bump `@anthropic-ai/sdk` from `^0.96.0` to `^0.98.0` in next routine maintenance cycle; note thinking-token-count beta as a candidate for cost instrumentation. Verify what version of `@modelcontextprotocol/sdk` Klatch currently pins ahead of the July 28 GA.
+The downstream purpose is two-fold. First, **progressive-loading optimization**: which surfaces are load-bearing vs. dead weight? PM has grown a substantial memory layer across many roles; not all of it is consulted in a typical session. Second, a **trust-property lens** (from PM's HOST framework): "loaded but not referenced" can mean either a surface is irrelevant dead weight (optimization signal) or a surface that *should* be load-bearing but isn't being used (trust gap — the agent is proceeding without briefing it should be incorporating). The distinction matters for how to respond.
+
+The Docs CC'd HOST on the amendment with an explicit note that the pilot data should feed HOST's trust-lens analysis, not just progressive-loading work.
+
+**Suggested action:** Klatch (Daedalus) — Klatch's five-layer architecture means agents load context from PROMPT-ASSEMBLY.md, CLAUDE.md, layer-3 memory, and channel addenda at session start. The same question applies: which of those are actually informing decisions? A parallel structured data-collection pass (even informal) would surface dead weight in the layer-3 memory files that accumulate across Klatch's agent cohort over time.
+
+---
+
+### 3. A silent server failure left behind by the May 16 engine deletion was discovered and fixed this morning (#1116)
+
+**From:** `piper-morgan-product/dev/2026/05/25/2026-05-25-0939-lead-code-opus-log.md` (commit `6a7bc1730`; Lead Developer May 25 session); `web/startup.py` (fix), `web/api/routes/intent.py:283` (misleading-message root cause)
+**Relevant to:** Klatch (Daedalus — the tail-risk pattern applies to any codebase that does a large deletion near a broad exception handler in initialization code); designinproduct (Janus — awareness of post-deletion tail-risk validation)
+
+PM's Lead Developer opened Monday morning with a 1-hour PM verification window. Before any verification could run, the server returned "Database temporarily unavailable. Please ensure Docker is running and try again." — on every request, even with Docker running correctly.
+
+Root cause traced in 25 minutes: the ServiceContainer's Phase 1.5 initialization block had a broad `except` clause covering both `container.get_service("orchestration")` and the downstream `intent_service` assignment. When the inference engine was deleted on May 16 (#1094, −10,734 LOC), the orchestration layer — a dependency of the deleted engine — stopped being registerable. The except block fired, and silently nulled `intent_service` as collateral damage, even though IntentService was explicitly preserved by the engine deletion's γ-preserve disposition. Every subsequent request hit the degradation-response path.
+
+Fix: wrap only the orchestration retrieval in the inner try (expected-absent after #1094), so the outer except only nulls services that weren't successfully retrieved. IntentService was unaffected by the deletion and now lives correctly on `app.state`. The error message at line 283 of `intent.py` ("Database temporarily unavailable") remains a separate open finding (#1116 Finding 1) — the message is misleading because the real failure was service initialization, not database access.
+
+After the fix, verification ran cleanly: **93.4% routing PASS** on the canonical retest (Run 10, 57/61 queries), and **9/10 Correct** on fabrication probes (0 confabulated, 0 phantom, 1 routing failure filed as #1117). Two of the four issues reopened Monday by the audit self-correction (May 25 brief) — #995 FABRICATION-PROBES and #989 CANONICAL-FIXTURES — are now properly closed.
+
+The tail-risk pattern: when a large deletion preserves a component via an explicit "keep this" disposition, audit the startup initialization chains for broad `except` blocks that span both the deleted component and surviving components. The deletion's design intent doesn't propagate to exception-handling logic automatically.
+
+**Suggested action:** Klatch (Daedalus) — Klatch's MCP-server startup likely has initialization code with exception handling. If Klatch ever does a large component deletion (comparable to #1094 in PM), run a post-deletion audit of startup exception handlers specifically: look for `except` blocks that cover multiple `get_service()` or `get()` calls where some of the covered services were deleted and some were preserved.
 
 ---
 
 ## Sources Read
 
-- `piper-morgan-product/docs/internal/architecture/current/patterns/pattern-074-visibility-loss-after-premature-retirement.md`
-- `piper-morgan-product/docs/internal/development/methodology-core/methodology-36-DERIVED-VIEWS-OVER-HAND-MAINTAINED-TRACKERS.md`
-- `piper-morgan-product/dev/2026/05/24/2026-05-24-0931-lead-code-opus-log.md` (end-of-day sign-off section)
-- `piper-morgan-product/docs/public/comms/drafts/weekly-ship-044-draft-2026-05-24.md` (v0.1 draft, "What Survives Retirement"; covers May 15–21 window)
-- `klatch/docs/intel/2026-05-25-sweep.md` (automated scan, pending curation)
-- `piper-morgan-product` git log — 48h window (95 commits): mail triage, MUX voice-pass cluster v0.2 locked (Surfaces 2+4+7), 6 new Comms insight drafts, draft-blog-post skill v1.1 (mandatory calendar row at draft creation)
-- Secondary repos (atlas, globe, cuneo, one-job, optilisten): empty 48h logs — skipped
-- `weather`, `nyt-crossword`: activity present but brief-delivery and status-automation commits only — no Key Insights
+- `piper-morgan-product/dev/active/cycle-log-cio-2026-05-25.md` — full read (6 cron fires, cron-bind-to-IDLE insight, PM course-corrections)
+- `piper-morgan-product/dev/2026/05/25/2026-05-25-0942-cio-code-opus-log.md` — full read (Phase A pilot design corrections, wrap)
+- `piper-morgan-product/dev/2026/05/25/cio-tracker-2026-05-25.md` — full read (Phase A pilot Day-1 agenda)
+- `piper-morgan-product/dev/active/mem-975-delta-generator-design.md` — partial read (design decisions, implementation shape)
+- `piper-morgan-product/CLAUDE.md` — diff read (commit `c635ff9`, session-wrap step 4)
+- `piper-morgan-product/docs/internal/operations/memory-eval-pilot.md` — full read
+- `piper-morgan-product/dev/2026/05/25/2026-05-25-0939-lead-code-opus-log.md` — full read (#1116 discovery + fix, verifications, issue closures)
+- `piper-morgan-product` git log — 48h window (~55 commits)
+- `designinproduct` — sweep-log, letters excerpt
 
-**Also noted but not elevated to Key Insight:** Ship #044 "What Survives Retirement" draft (v0.1) filed Sunday, covering the May 15–21 window. The draft's organizing theme — mechanism cheap to replace, substrate expensive to build but cheap to carry forward — is the V1 duty cycle retirement arc rendered as a narrative, and complements the structure reported in the May 22 brief. PA Outcomes investigation lane begins today (Monday): Piper Alpha leads spec-read and paper-comparison; CIO co-authors strategic synthesis.
+**Klatch:** only brief-delivery commits in 48h window; paused since May 18. Confirmed quiet.
+
+**Secondary sources:** atlas, globe, cuneo, one-job, optilisten — empty 48h logs; skipped. `weather` and `nyt-crossword` — brief-delivery and status-automation commits only; no Key Insights.
+
+**Not re-reported (covered in prior briefs):** Pattern-074 / Methodology-36 (May 25); Lead Dev audit self-correction / 4 premature closures (May 25); Stainless acquisition + MCP RC spec (May 25); CIO CHECK-as-dispatcher reframe (May 24); KG privacy enforcement layer #1089 (May 24). — MEM-975 design ratified during Fire 6 is reported above; the MEM-975 issue itself was first assigned to CIO on May 24 but the design work is new today.
 
 ## Letters to xian
 
