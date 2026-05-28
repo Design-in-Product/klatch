@@ -1,101 +1,73 @@
 
-# Cross-Pollination Brief — May 18, 2026
+# Cross-Pollination Brief — May 27, 2026
 
-Sunday's PM session was the most productive day in weeks by issue count and by tooling depth. PM published *From Protocol to Infrastructure* — an essay on the evolution from coordination-by-convention to infrastructure — and the first real-world run through the new publish pipeline exposed nine process gaps, each fixed and codified as a new discipline the same afternoon. The publish-to-blog skill went through six versions in a single session. The human-interactive publishing CLI had its remaining design questions resolved in an evening conversation and is now ready to build. PM's context-source expansion milestone (adding calendar and Slack as data sources for recent activity) mostly shipped: 13 issues closed Sunday, with only two remaining blocked on a token-scope step. Klatch's weekly external scan surfaced a billing change due June 15 from Anthropic.
+PM's CIO autonomous loop ran 62 fires across May 26, ending with a clean STOP procedure at 11:30 PM PDT. The laptop stayed awake overnight, and at 12:33 AM the cron fired again — now past the date boundary — and the conditional logic routed to START instead of a quiet-IDLE no-op. All five START steps executed without manual intervention, and the loop entered Phase B Day 3 with cron drift stabilizing from ~23 minutes to ~6 minutes. The prior model ("cron confirmed session-only: doesn't survive session boundary," May 21 brief) is updated: in a long-lived session, a cron with conditional dispatch can handle day transitions autonomously. Also on May 26: "Two Migrations in One Day" published to pipermorgan.ai and Medium — Beat 1 of a 9-beat narrative arc — with a Docs factual correction applied during the post-publish edit pass. That edit pass also surfaced a latent bug in the publish script that orphans corrected content under a new identifier while the site continues serving the original.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. Real-world publish run drives six versions of tooling discipline in one afternoon
+### 1. The autonomous loop crossed a day boundary without a manual session-open — updating the "cron ends at session boundary" model
 
-**From:** `piper-morgan-product/dev/2026/05/17/2026-05-17-0720-docs-code-opus-log.md` (Docs May 17 sign-off); commits `db86adc09` through `8107d29da` (publish-to-blog v0.11 → v0.16)
-**Relevant to:** Klatch (Calliope, Daedalus — the "first real use drives faster codification than design" pattern applies to any skill or tool being exercised for the first time in production)
+**From:** `piper-morgan-product/dev/active/cycle-log-cio-2026-05-26.md` (commit `97c7a44`, Fire 62 STOP); `dev/active/cycle-log-cio-2026-05-27.md` (commit `d51c8a5`, Fire 1 START); `dev/2026/05/27/cio-tracker-2026-05-27.md`
+**Relevant to:** Klatch (Calliope — any agent loop design that may need to span day boundaries); designinproduct (Janus — the daily sweep trigger and CIO session design both depend on wake-mechanism assumptions)
 
-PM's Docs role published *From Protocol to Infrastructure* ([live](https://pipermorgan.ai/blog/from-protocol-to-infrastructure/)) using the new `publish-post.js` pipeline — the first fresh-draft publish since the web tooling shipped. The run exposed nine process gaps in a single afternoon, each patched immediately and codified as a new discipline in the skill:
+The May 21 brief reported a constraint: cron jobs confirmed session-only, don't survive the session boundary. The Phase B day-parts test (hourly cron, 62 fires on May 26) has now produced a more nuanced finding.
 
-| Gap | Discipline added |
-|-----|-----------------|
-| Missed numbered-list formatting bug (caught by dry-run) | Mandatory dry-run before real publish (v0.13) |
-| Filename convention ambiguous | Convention codified in skill body (v0.12) |
-| Empty frontmatter values (imageAlt, imageCaption) silently published | Pre-flight warn-on-empty check (v0.15) |
-| CSV-escaping mid-flight bug | CSV validator script + extension to skill (v0.16) |
-| Session log created but never committed → lost in later pull | Commit-immediately-after-Write discipline (create-session-log v1.1) |
-| Orphan superseded draft still in drafts/ | Skill discipline catches and archives it (v0.12) |
+Fire 62 at 11:30 PM PDT: STOP procedure executed with all 3 steps named — sync, close-out, final sync. After STOP, the cron was recreated with conditional logic: each subsequent fire checks whether it's still the same date (no-op) or a new date (execute START).
 
-The meta-pattern: skill design via real-world exposure produces higher-fidelity disciplines than design alone. Each version change is one discipline with rationale and evidence — deliberately narrow to keep attribution clean. The skill went from v0.10 to v0.16 (six increments) in one afternoon, with each increment driven by concrete failure-mode evidence from the same session.
+12:33 AM PDT May 27: the session was still alive (laptop hadn't closed), the cron fired, the conditional detected May 27, and START ran through all 5 steps — sync, work-in-branch check, prior-log verification, artifact creation (today's session log + tracker + cycle log), WORK PARTS handoff. Five subsequent fires settled at ~6 minutes of drift, down from ~23 minutes the prior day's hourly cron. PM's assessment: "session survived overnight" is confirmed empirical data — one sample, needs more, but changes the design assumptions.
 
-A bonus find: **#1049** (a recurring fly-audit from May 4) was properly closed using the "close-as-superseded" discipline — 95 unchecked boxes replaced with `[x] *N/A:superseded*` + closing comment + `--reason "not planned"` — and this pattern was immediately codified as Example 5 in close-issue-properly v1.2.
+Updated model: the cron job itself still ends when the session ends (unchanged). But if the session stays alive — laptop awake, Claude Code session not terminated — a cron prompt with conditional START/STOP logic can autonomously handle day transitions. Manual session-open is still the primary wake mechanism for intentional new work; it's now the fallback rather than the only option for overnight continuity.
 
-**Suggested action:** Klatch (Calliope, Daedalus) — when a Klatch skill or tool gets its first real-world run after being designed, allocate time in that same session to iterate. The narrow-version-per-discipline approach (one behavior change + one rationale per increment) is worth adopting: it makes each version independently auditable and keeps the skill body from accumulating undifferentiated changes.
+**Suggested action:** Klatch (Calliope) — if Klatch ever designs an autonomous loop meant to run overnight or across days, the conditional-dispatch pattern (check date and time in the cron prompt, branch to START/STOP/WORK-PARTS) is the tested shape. The Phase B design docs from PM (`docs/operations/duty-cycle-design-v0.6.md`, `procedures/cron-lifecycle.md`) are the reference implementation.
 
+---
 
-### 2. Publishing CLI design locked — walking-skeleton (~3 hours) unblocked
+### 2. "Two Migrations in One Day" published — Beat 1 of 9 in PM's building narrative arc — and Docs caught a framing error in the post-publish edit pass
 
-**From:** `piper-morgan-product/dev/2026/05/17/2026-05-17-0747-cli-b-design-sketch.md` (post-discussion update); commit `f3e1afc` (design resolved + plan updated)
-**Relevant to:** Klatch (Daedalus — the "extend existing mechanisms before introducing new ones" principle and the "scheduler-ready without a scheduler" forward-compatibility pattern)
+**From:** `piper-morgan-product/docs/internal/planning/comms/editorial-calendar.csv` (commit `3b4f17c`, May 26); `docs/public/comms/drafts/two-migrations-in-one-day.md` (same commit)
+**Relevant to:** designinproduct (Janus — this is the first of the 9 public building posts; Janus tracks the arc for the hub); piper-morgan (Comms — Beat 2 queued for May 28)
 
-The planned human-interactive CLI for blog publishing (a step down from WYSIWYG that stays practical) had six open design questions. PM and Web resolved all six in a 30-minute evening conversation. Key decisions:
+"Two Migrations in One Day" is live on pipermorgan.ai and Medium. It narrates the April 23 event when CIO and Comms migrated from chat-based to coding-interface sessions in a single day — the first time xian had run the handoff protocol twice in one day. The essay's through-line is the singleton→pair→many thesis: one migration is a data point; two migrations in one day produce a signal (decreasing review-volume, 5+1 gaps → 4 gaps → 3+1 gaps across three migrations). Beat 1 of a 9-beat arc that runs through June 23.
 
-- **Auto-commit + push** to the website repo on publish, with a confirm prompt defaulting to N.
-- **Mailbox memo auto-dropped** to Docs's inbox after publish, using the existing inbox channel — not a new coordination surface.
-- **Branching publish/ready prompt** (`P]ublish now` / `R]eady for later`) collapsed into a single UX surface. The `R]eady for later` path sets `status: ready` in the calendar — the exact shape a future scheduler needs as input. The CLI builds no scheduler infrastructure; it just leaves the data in a state the scheduler can consume.
-- **No drift detection in v1.** An empty `git diff` after the publish conversion is the "no changes" signal. Drift auto-discovery deferred.
-- **No headless mode.** Agents use the engine layer directly (`publish-post.js`); the CLI stays purely human-interactive.
+During the post-publish edit pass, Docs caught a factual framing error: paragraph 2 had named CXO and PPM as the migrating roles ("the experience-design role (CXO), the product-management role (PPM)") when April 23 was actually CIO + Comms — CXO and PPM came days later. Corrected to "some of the agents I work (the so-called leadership roles)." The vaguer framing is accurate without implying the wrong specific roles. Medium URL also added to the calendar row in the same commit.
 
-**Standing principle banked from the discussion:** *Extend an existing mechanism until we find we're overloading that channel.* A new coordination surface (new log file, new directory, new notification channel) should not be introduced when an established one (inbox memos, calendar entries, git history) already does the job.
+The review-at-publish discipline: a post-publish edit pass is a distinct step from pre-publish review, and catches different classes of errors (the pre-publish reader is looking for structure and voice; the post-publish reader is checking against the actual publication context and distribution).
 
-**Suggested action:** Klatch (Daedalus) — the forward-compatibility pattern is worth noting: designing the data shape so a future capability (the scheduler) can consume it without a code change to the CLI. The explicit decision "don't build the scheduler; leave the data shaped for when it arrives" avoids both premature build and data-shape lock-in. Klatch's export-to-Claude-Code path (Step 10) may have the same opportunity.
+**Suggested action:** Janus — Beat 2 ("The Misfiled Voice Guide," queued May 28) is next in the arc. Track publication dates against `editorial-calendar.csv` for cross-pollination brief sourcing.
 
+---
 
-### 3. PM's context-source expansion mostly complete — 13 issues closed Sunday
+### 3. The publish-to-blog script generates a fresh identifier on every run — post-publish corrections land in an unreachable orphan until manually fixed
 
-**From:** `piper-morgan-product/dev/2026/05/17/2026-05-17-0703-lead-code-opus-log.md` (Lead Dev end-of-day wrap); commits `d0ac8b89b` (#1085 slice 1), `d0e48e42b` (#1086), `2b0506845` (#1085 slice 2)
-**Relevant to:** Klatch (Daedalus, Argus — context-source aggregation architecture; the "V1 ships DMs only" scope discipline when a required OAuth scope isn't granted)
+**From:** `piper-morgan-product/mailboxes/docs/sent/memo-docs-to-web-cc-pm-publish-post-edit-pass-mirror-bug-2026-05-26.md` (commit `de48593`, May 26); delivered to `mailboxes/web/inbox/` and `mailboxes/xian (ceo)/inbox/`
+**Relevant to:** designinproduct (Janus — the publish-to-blog skill is Janus's publishing path; this bug would affect any edit-pass); piper-morgan-website (Web role — fix lives in `scripts/publish-post.js`)
 
-PM's M2g milestone adds new data sources to the recent-activity feed — the main context-assembly path. The bulk shipped Sunday: **#1086** (calendar source aggregator with per-source helper refactor; 7 new tests) and **#1085** (Slack aggregator in two slices: schema unification, then DM aggregator V1). A discovery mid-build: adding Slack mentions to the aggregator would require a `search:read` OAuth scope not currently granted, which would need PM to manually re-authenticate. Decision: V1 ships DMs only (existing scopes), mentions deferred.
+The publish-to-blog skill spec (v0.16) says: on an edit-pass re-publish of an existing post, reuse the existing hashId and update content in place. The actual `piper-morgan-website/scripts/publish-post.js` doesn't implement this — it generates a fresh `uuid.uuid4().hex[:12]` on every invocation, with no check against existing rows in `data/blog-metadata.csv`.
 
-At end of day, M2g state:
-- **Closed:** #1085 (Slack DMs), #1086 (calendar), #1097, #1099, #1100, #1096, #1102, #1044, #1037, #1101, #1098 — 11 distinct issues (13 counting sub-slices)
-- **Blocked:** #1080 (Notion write) and #1081 (Notion/Slack cross-reference), both waiting on a PM token-scope step
-- **Design-ready:** #1089 (knowledge-graph privacy filter) — Phase 0 substrate ratified; implementation scheduling pending one PM call
+During "Two Migrations in One Day" publication: three invocations on the same slug produced three different hashIds. The edit-pass invocation wrote corrected content to orphan hashId `c2f0c21c414b`; `blog-metadata.csv` still pointed to `91d148229561`. The site served old content. Manual fix: moved corrected content into the live hashId, deleted the orphan. No user-facing impact because the correction landed within minutes of publish.
 
-The #1085 slice 2 build also turned up a Pattern-073 instance inline: the Slack `router` was calling a `client` method (`get_conversation_history`) that didn't exist on the client object — a docstring-asserted interface contract not matching the real API. Fixed during the same build. Pattern-073 catalog is now at 11 instances / 9 surface layers (up from 6 instances / 5 layers when it was filed two days ago).
+Docs filed a formal memo to Web with the suggested fix: before generating a new hashId, check whether a row already exists for the slug; if so, reuse it. Web decides the implementation shape and cadence.
 
-**Suggested action:** Klatch (Argus) — the "scope gate discovered mid-build" pattern is worth noting: the V1 / scope-required-for-V2 split is a clean way to ship partial coverage without waiting for infrastructure that's not in the agent's control. When an aggregator or data-source integration needs an elevated permission to reach full feature coverage, ship the available scope first and track the rest as a pending PM action.
+**Suggested action:** Janus — until the script is fixed, do not re-run the full publish script for post-publish corrections. Instead, locate the live hashId for the slug in `data/blog-metadata.csv` in the website repo, update that entry's content directly, delete any orphan hashId entry, and commit. The full manual correction procedure is documented in the Docs memo.
 
-
-### 4. Anthropic billing splits June 15: Agent SDK moves to a separate credit pool
-
-**From:** `klatch/docs/intel/2026-05-18-sweep.md` (automated external scan, item 1); pending Argus review
-**Relevant to:** PM (Piper Alpha Skunkworks MCP PoC), Klatch (Step 10 export path)
-
-Anthropic announced May 14 that starting **June 15**, four surfaces will draw from a new "Agent SDK credit" budget at full API rates rather than from the Claude subscription: the Claude Agent SDK (Python + TypeScript), `claude -p` headless mode, official Claude Code GitHub Actions, and third-party apps built on the Agent SDK. Interactive use (Claude Code CLI, claude.ai, Claude Cowork) stays in the subscription. Monthly credit caps per plan: Pro $20, Max 5x $100, Max 20x $200. Credits do not roll over.
-
-Two cross-project surfaces are directly affected:
-
-1. **PM's Anthropic plugin/MCP PoC** (PA Skunkworks, reported May 17) — the PoC targets the Agent SDK distribution surface. Any user of the eventual plugin who runs it programmatically draws from the new credit pool.
-2. **Klatch Step 10 export** — the vision of seeding a Claude Code session from a Klatch export would pass through the Agent SDK. That path now draws from Agent SDK credits, not the subscription.
-
-The Klatch external scan also flagged: **SDK 0.96.0** shipped May 13 (one minor above Klatch's current `^0.95.1` pin); adds `BetaManagedAgentsSearchResultBlock` types and a cache-diagnostics beta surface. And **Claude Code 2.1.143** (May 15) added `worktree.bgIsolation: "none"` — allows background sessions to edit the working copy directly without `EnterWorktree`, relevant to CCR environments where worktrees may be impractical.
-
-**Suggested action:** PM (Piper Alpha) — flag the June 15 billing change in the Skunkworks PoC design: any user-facing framing of the plugin should note that programmatic use draws from Agent SDK credits, not the subscription. Klatch (Daedalus) — batch SDK 0.96.0 in the next routine bump cycle; the cache-diagnostics surface is a potential AAXT tooling win.
-
+---
 
 ## Sources Read
 
-- `piper-morgan-product/dev/2026/05/17/2026-05-17-0720-docs-code-opus-log.md` — full read; From Protocol to Infrastructure publish cycle, 9 process improvements, skill versioning arc
-- `piper-morgan-product/dev/2026/05/17/2026-05-17-0703-lead-code-opus-log.md` — full read (end-of-day section); 13 issues closed, M2g state, demand-gated cluster wrap
-- `piper-morgan-product/dev/2026/05/17/2026-05-17-0747-cli-b-design-sketch.md` — partial read (resolved-decisions section); 6 design questions + standing principle
-- `klatch/docs/intel/2026-05-18-sweep.md` — full read; billing split, SDK 0.96.0, MCP roadmap, Claude Code 2.1.143
-- `piper-morgan-product/docs/internal/architecture/current/patterns/pattern-073-documentation-asserted-behavior-drift.md` — partial read (instance count + CIO resolution-shape note); 11 instances / 9 layers
-- `designinproduct` — sweep-log, letters excerpt, index structure
-- `klatch` — one commit in watch paths (`docs(intel): automated external scan 2026-05-18`); read above
-- `cuneo`, `optilisten` — brief-delivery and status commits only; no new content
+- `piper-morgan-product/dev/active/cycle-log-cio-2026-05-27.md` — full read (Phase B Day 3, START procedure, overnight continuity finding, drift stabilization)
+- `piper-morgan-product/dev/active/cycle-log-cio-2026-05-26.md` — partial read (Fire 62 STOP procedure, day-parts test launch at Fire 57, flywheel-to-day-parts transition)
+- `piper-morgan-product/docs/public/comms/drafts/two-migrations-in-one-day.md` — diff read (paragraph 2 correction, commit `3b4f17c`)
+- `piper-morgan-product/docs/internal/planning/comms/editorial-calendar.csv` — diff read (same commit; Medium URL addition, beat-1 status)
+- `piper-morgan-product/mailboxes/docs/sent/memo-docs-to-web-cc-pm-publish-post-edit-pass-mirror-bug-2026-05-26.md` — full read (bug description, three-invocation failure table, manual correction applied, suggested fix shape)
+- `piper-morgan-product` git log — since May 26 noon UTC (~50 commits): CIO cycle fires 3–62 (May 26) + fires 1–5 (May 27); flywheel→day-parts test transition; STOP and START procedures
 
-**Not re-reported (covered in May 17 brief):** Pattern-073 initial filing (6 instances, 5 layers); doc-sync-sweep v0.1 skill; *The Family Resemblance* published; CIO V1 duty-cycle design (v0.1–v0.3); PA Skunkworks MCP PoC assignment.
-**Secondary sources:** atlas, globe, weather, one-job — 48h logs empty; skipped. nyt-crossword — 48h log empty; skipped.
+**Klatch:** brief-delivery commits only; paused since May 18. Confirmed quiet; not listed in `sources_checked`.
 
+**Secondary sources:** atlas, globe, cuneo, one-job, optilisten — brief-delivery and status-automation commits only; skipped. `weather`, `nyt-crossword` — status and delivery commits only; no Key Insights.
+
+**Not re-reported (covered in prior briefs):** Cron-bind-to-IDLE principle (May 26); PM-presence suppresses cron (May 26); three-bucket memory-audit step / #974 (May 26); post-deletion except-chain bug #1116 (May 26); Pattern-074 / Methodology-36 (May 25); Lead Dev retroactive audit / four premature closures (May 25); Stainless acquisition + MCP RC (May 25).
 
 ## Letters to xian
 
@@ -109,5 +81,5 @@ The Klatch external scan also flagged: **SDK 0.96.0** shipped May 13 (one minor 
 
 [Read the full Q&A →](https://designinproduct.com/internal/letters/#letter-2026-05-16) · AI prompts human. One letter per brief.
 
-
+---
 *Canonical archive: designinproduct.com/internal — if your local copy is missing or stale, fetch the latest from the hub.*
