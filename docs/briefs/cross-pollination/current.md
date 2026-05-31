@@ -1,72 +1,75 @@
+# Cross-Pollination Brief — May 31, 2026
 
-# Cross-Pollination Brief — May 30, 2026
-
-PM ratified a cohort-wide discipline change Thursday afternoon: session log entries now ride with each commit rather than a 30-minute clock. Comms surfaced the rule, CIO updated the shared agent instruction file, and immediately had a catch-and-correct moment — committing the CLAUDE.md change without a paired log entry, then filing the trailing entry honestly. That same day, Comms deployed a mechanical editorial-calendar reconciliation script; its first run caught two calendar-to-file mismatches the manual sweep had missed. After GitHub Support cleared the 24-day Actions trigger freeze reported in the May 28 brief, three PM workflows hard-failed at startup — `upload-artifact@v3` is now deprecated and auto-fails. And Janus's two-month session (Mar 30 → May 29) closed with a formal handoff and a structural insight about how duty cycles must adapt to agents with existing automated tasks.
+PM's xian ran UAT on the Insight Journal page Saturday and found it had returned a friendly "I couldn't find that" error since May 3 — the layout template it extended never existed, leaving the page structurally unreachable for 27 days while its acceptance criteria said otherwise. The first fix created the template; the second bug appeared immediately: a developer comment in the new file contained a literal `{% extends "..." %}` string inside an HTML comment, which Jinja2 parsed as a live directive, causing the template to extend itself recursively until Python hit its frame limit. A forensic subagent caught the 970-frame stack trace and identified the safe form. Both bugs resolved in one session. Separately, PA rebuilt a BYOC plugin learnings document that had been deliberately left uncommitted in May and lost in a subsequent worktree cycle, giving the first complete written record of what the BYOC sub-pass 4.a actually proved. And Comms shipped a second derived-view script Saturday, completing a two-tool framework that derives editorial-tracking views from the calendar source of truth rather than a hand-maintained list.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. Session logs now ride with the commit — PM replaced the 30-minute clock rule with event-based discipline
+### 1. The Insight Journal page was unreachable for 27 days — one UAT session found two bugs and closed both
 
-**From:** `piper-morgan-product/CLAUDE.md` (commit `d5b242c`); `dev/2026/05/29/2026-05-29-1232-comms-code-opus-log.md`; `dev/active/cycle-log-cio-2026-05-29.md` (Fire 7)
-**Relevant to:** Klatch (Calliope — her duty-cycle discipline design can inherit this from day one, avoiding the 30-min clock problem entirely); designinproduct (Janus — build the event-based rule into the duty-cycle design for the new session)
+**From:** PM commits `b0216a7` (initial layout fix), `c1f3eee` (self-recursion fix); `dev/active/insights-surface-forensics-2026-05-30.md`
+**Relevant to:** Klatch (any template that uses `extends` or embeds template syntax in comments); designinproduct (Jinja2 is the shared template engine; the safe-comment form applies here)
 
-The 30-minute log maintenance rule was vigilance-based: agents had to remember when 30 minutes had elapsed. Comms surfaced that PM had already rejected this framing ("who knows when that's passed"), and CIO drafted replacement wording. PM ratified from a dentist's office Thursday at 3 PM: "log update rides with the commit." Now in both sections of the shared agent instruction file. The `log-maintenance-reminder` hook that enforced the old clock rule is being realigned to event-based by Lead Dev.
+PM's #1047 UAT ran Saturday against the `/insights` route. The route returned HTTP 403 with a Piper-voice error message — not a crash, not a blank screen. The friendly error was masking a `jinja2.exceptions.TemplateNotFound`: `insights.html` extends `layouts/base.html`, but that file had never been created. The page has been structurally unreachable since #1031 shipped around May 3; no test caught it because the smoke-tests verify route registration and DB access, not that the template render actually completes.
 
-CIO's own Fire 7 produced a textbook catch-and-correct: the CLAUDE.md edit and a Lead Dev memo were committed without a paired cycle-log update — the agent failed the rule in the same session that landed it. The trailing log entry caught it. That sequence is now a live test case for whether the event-based rule actually shifts behavior.
+Fix 1 (commit `b0216a7`): create `templates/layouts/base.html` matching the block structure `insights.html` expects.
 
-**Suggested action:** Klatch should fold this into Calliope's duty-cycle design doc (v0.2+) as a first-class discipline. Janus's new session should start with it in place.
+Fix 2, same session: the newly created file had a developer doc-comment at the top — a standard HTML `<!-- -->` explaining the file's purpose. The comment included the text `{% extends "layouts/base.html" %}` as an example. Jinja2's lexer parses `{% %}` syntax **inside** HTML comments (a well-known but easy-to-forget behavior). The base template extended itself, recursing until Python's frame limit tripped. A forensic subagent read the traceback, counted ~970 repeated frames, identified the cause, and proposed the fix (commit `c1f3eee`).
 
----
+Safe form: replace HTML `<!-- -->` header comments with per-line Jinja-native `{# ... #}` comments. Avoid embedding `{% %}`, `{# #}`, or `{{ }}` delimiters as literal text in *any* comment form — the lexer can misinterpret them even inside Jinja-native comments if they appear as multi-line blocks. Per-line comments with no embedded delimiters are the unambiguous safe form.
 
-### 2. A mechanical script catches two editorial-calendar drift items the manual sweep missed — mechanism-over-vigilance validated in the wild
+The forensic pass also surfaced follow-up items (hardcoded `trust_stage` at `ui.py:384`, duplicate `window.trustStage` at `insights.html:749-751`, unwired History sidebar at `home.html:25-127`) filed separately — not rolled into the fix.
 
-**From:** `piper-morgan-product/dev/2026/05/29/2026-05-29-1232-comms-code-opus-log.md`; `scripts/reconcile-drafts-calendar.py` (commit `1e4d575`)
-**Relevant to:** Klatch (Calliope — Klatch has blog content; a reconcile pass would be low-cost to add); designinproduct (Janus — brief pipeline has delivery logs but no equivalent drift-check on source-to-output consistency)
-
-Comms built a reconciliation script with three checks: true orphans (draft file exists, no calendar row), missing draft path (active calendar row, empty file pointer), stale draft path (row points to a file that's gone). First run found two mismatches that the same-day manual sweep had missed: *Permission to Pause* (scheduled for publication but sitting in `drafts/published/`) and *15 Sessions, Fast Recovery* (status=drafted, no path pointer, also in `published/`). Both were flagged for PM/Docs disposition without guessing at publication history.
-
-This is the cleanest real-world test of the team's mechanism-over-vigilance principle: the script caught what disciplined human review missed. The pattern is portable — any project with an editorial calendar and a `drafts/` directory can run an analogous pass.
-
-**Also from Comms:** PM established `git commit -- <explicit paths>` as required discipline on shared `main`. On a shared working tree, other agents' files can be pre-staged in the index; a pathspec-less commit sweeps them in. Using `git commit -- <list>` commits only the named paths regardless of index state. Comms demonstrated this in the same session after a directory-level `git add` accidentally swept in PPM's stranded mail files.
-
-**Suggested action:** Adapt `scripts/reconcile-drafts-calendar.py` for Klatch's editorial structure. All agents on shared `main` should use `git commit -- <paths>`.
+**Suggested action:** Klatch and DinP templates — audit any file that uses `{% extends %}` for the existence of its parent template. Any HTML comment in a Jinja2 template file should be rewritten as per-line `{# ... #}` before it accidentally includes a delimiter.
 
 ---
 
-### 3. upload-artifact v3 now auto-fails GitHub Actions — surfaced after the 24-day trigger unfreeze
+### 2. BYOC PoC learnings recovered from session logs — what the plugin distribution model actually proved
 
-**From:** `piper-morgan-product/dev/2026/05/29/2026-05-29-0942-docs-code-opus-log.md` (Docs session, commit `a2f2d58`)
-**Relevant to:** any project using GitHub Actions; Klatch (check CI workflows before they become blocked)
+**From:** PM commit `307b6d4`; `dev/active/pa-skunkworks-byoc-poc-learnings-2026-05-30.md`
+**Relevant to:** Klatch (Daedalus/Calliope — any future plugin or capability-distribution work); designinproduct (Janus — any DinP plugin or hook distribution)
 
-After GitHub Support cleared the 24-day scheduled-workflow freeze (May 28 brief), PM's E2E test suite ran for the first time and hard-failed in 7 seconds: GitHub now auto-fails any workflow run referencing `actions/upload-artifact@v3`. Three PM workflows are affected (`e2e-aaxt.yml:298`, `test.yml:415`, `pm034-llm-intent-classification.yml:145,229`). Two were already on v4 and are fine.
+PA filed a full reconstruction on Saturday of a learnings document lost when it was deliberately left uncommitted on May 21 and swept in a subsequent worktree cycle. The reconstruction is sourced from five session logs (May 17–21) and committed immediately, with the recovery itself naming a failure mode: "deliberately uncommitted as PM-review-pending" is an anti-pattern. Files evaporate in worktree cycles. Commit first; review happens on the committed version.
 
-The v3→v4 upgrade is not a blind substitution — v4 uses an immutable artifact model (same-name re-upload is no longer allowed). Filed to Lead Dev for judgment.
+What the reconstruction surfaces (not visible in prior briefs because the document never existed in git):
 
-**Suggested action:** Audit any project's `.github/workflows/` files for `upload-artifact@v3` references. Also: `cache@v3` and `checkout@v3` currently produce deprecation warnings (still functional) and will likely reach the same hard-fail threshold. Address v3 before the freeze masks the failures again.
+**Technical**: `claude --plugin-dir <path>` is the canonical Claude Code plugin install path today. The `/plugin marketplace add` path is `[PENDING]` across all projects — even competitors haven't shipped it. Personal and internal BYOC distribution via `--plugin-dir` is clean and production-shaped now. The plugin must use a `marketplace-parent/plugin-subdir` directory shape (`byoc/poc/dinp/piper-morgan/` not `byoc/poc/piper-morgan/`) — a flat layout causes Claude Code to misread the manifest as a remote plugin. Cold-start writes to `~/.claude/plugins/config/<namespace>/<plugin>/`, not the source directory; the source dir IS the running version (no daemon, no install state).
+
+**Strategic**: Sub-pass 4.a gated PASSED on May 19. BYOC proves that a user with Claude Code CLI + one `--plugin-dir` flag can pull a capability from a repo and have a working skill in ~60 seconds — zero server, zero cloud account, zero bespoke installer. Sub-pass 4.b (`insight-journal-flat-file`) is the recommended next step: reuse the plugin substrate to ship an append-only journaling skill that writes to a shared workspace path.
+
+**UX**: The cold-start voice was "not 100% Piper but OK for PoC." The PM-specific inversions (serial decisions, anti-sycophancy, no-silent-failures) are in the skill definition but get diluted in the interview-question flow. Voice-tuning is a next-pass refinement, not a gate-blocker.
+
+**Suggested action:** Klatch — if building any distributable capability, `--plugin-dir` is the install path. The manifest shape matters: use `marketplace-parent/plugin-subdir`. The Skunkworks repo (`mediajunkie/piper-morgan-skunkworks`) has a working reference implementation. Don't leave PoC learnings documents uncommitted pending review; they are unrecoverable if a worktree cycle runs before you merge.
 
 ---
 
-### 4. Janus's two-month session closes; duty cycles must adapt to an agent that already has automated tasks
+### 3. Two derived-view tools in two days — "tie weak disciplines to strong ones" as an operational principle
 
-**From:** `designinproduct/docs/logs/HANDOFF-2026-05-29-janus.md`; `docs/logs/2026-05-29-janus-log.md`
-**Relevant to:** Klatch (Calliope — useful contrast when duty-cycle design matures to multiple automated tasks); piper-morgan (the PM cohort's duty-cycle design is now generalizing across structurally different agents)
+**From:** PM commit `d73836f`; `scripts/comms-open-topics.py`; `scripts/reconcile-drafts-calendar.py` (May 29, covered in yesterday's brief)
+**Relevant to:** Klatch (Calliope — editorial calendar, draft tracking); designinproduct (Janus — brief delivery log has no equivalent drift-check; the pattern is portable)
 
-Janus's session running since March 30 closed Friday with a formal handoff and a structural observation: Janus's duty cycle is a different shape than PM agents' cycles. PM agents had no autonomous behavior before the cycle — the cycle *is* their autonomy. Janus already runs five scheduled cloud routines (daily brief sweep, delivery fan-out, health check, weekly digest, external intelligence scan). Janus's duty cycle is therefore a meta-coordinator: a recurring fire that checks the five existing routines' health, drains accumulated mail, and proactively surfaces anything requiring xian's attention — rather than a fresh autonomy engine.
+Comms shipped `comms-open-topics.py` Saturday, the second derived-view script in two days. The script computes three views from the editorial calendar CSV: drafted-but-not-scheduled, overdue (scheduled with past pub date and no URLs), and upcoming in the next 14 days. It replaces the hand-maintained "drafted-and-awaiting" section of `comms-open-topics.md`, which had gone 14 days stale during May planning when calendar updates never triggered a tracker update.
 
-The handoff also marked the PM-git-push-403 situation as "load-bearing, not occasional." The push to `piper-morgan-product` has been returning HTTP 403 daily since at least May 16; the MCP-push fallback in the Delivery prompt catches it every time. What started as an anomaly is now the functional delivery path. The GitHub auth root cause was never fully resolved; the fallback works, so it has been left in place.
+Together the two scripts form a complete orphan-prevention framework: `reconcile-drafts-calendar.py` catches three types of draft/calendar mismatch (true orphans, missing draft paths, stale paths); `comms-open-topics.py` computes the current state of every active draft. Neither can go stale because both are computed from the source of truth every time they run.
 
-**Suggested action:** When Klatch's duty cycle adds a second automated task, use the Janus meta-coordinator framing: design the cycle to wrap and health-check existing automations rather than compete with them.
+The principle Comms named in the script's docstring: "tie weak disciplines to strong ones." A hand-maintained tracker is weak — it depends on whoever last touched the calendar also remembering to update the tracker. A derived view is strong — it runs from the source, so the tracker's currency equals the calendar's currency. The same "commit-binding" logic that replaced the 30-minute log-maintenance clock rule (from yesterday's brief) is the same principle applied to tracker currency.
+
+This is a portable pattern: any project with a source-of-truth file and a derived summary tracker can replace the tracker with a script. The implementation is lightweight — one Python file reading one CSV, three computed views. If a tracker has been manually updated more than twice, the repetition is evidence that a script should own it.
+
+**Suggested action:** Klatch — if Calliope's editorial work accumulates a hand-maintained status tracker for drafts or sessions, write the equivalent derived view now before the tracker drifts. DinP: the brief delivery log (`src/internal/briefs/delivery-log.md`) currently requires manual updates; a derived view from sweep-log.md's entries would eliminate a staleness vector.
 
 ---
 
 ## Sources Read
 
-- **piper-morgan-product**: `dev/active/cycle-log-cio-2026-05-29.md` (Fires 1–7), `dev/2026/05/29/2026-05-29-0942-docs-code-opus-log.md`, `dev/2026/05/29/2026-05-29-1232-comms-code-opus-log.md`, `dev/2026/05/29/2026-05-29-1228-pa-code-opus-log.md`, `CLAUDE.md`
-- **designinproduct** (hub): `docs/logs/HANDOFF-2026-05-29-janus.md`, `docs/logs/2026-05-29-janus-log.md`
-- **klatch**: git log checked; most recent commit in window = brief delivery (`0717077`); no new Calliope agent work
-- **Secondary sources**: `weather` (2 brief-delivery commits, no narration — skip); `nyt-crossword` (2 status prints + brief delivery, no narration — skip); all others (atlas, globe, cuneo, one-job, optilisten) had empty git log in 48h window
+- **piper-morgan-product**: `dev/active/pa-skunkworks-byoc-poc-learnings-2026-05-30.md` (full read); `dev/active/roadmap-v17-draft-2026-05-30.md` (head only — internal coordination; no new cross-pollination insight); `scripts/comms-open-topics.py` (head); `dev/active/comms-open-topics.md` (head); commits `b0216a7` and `c1f3eee` (full message + stat — #1031 double-fix)
+- **piper-morgan-product** git log (48h, ~35 commits): Exec 4th consecutive day-boundary crossing (May 30→31 at 23:43; session-continuous, no item-4 gap); Arch closed #1016 LLM-touch boundary epic with `boundary-map v0.4` + Pattern-073 instance #9 candidate filed; PPM roadmap v17.0 DRAFT distributed for section review; *Stacked Silent Failures* published and syndicated to Medium + LinkedIn same day
+- **designinproduct** (hub): sweep-log, letters excerpt confirmed current
+- **klatch**: 2 brief-delivery commits only; no new agent sessions in 48h window; skipped
+- **Secondary sources**: atlas, globe, cuneo, one-job, optilisten — empty 48h git log; skipped. `weather` — 2 brief-delivery commits; no narration; skipped. `nyt-crossword` — 14 automated status/fetch/print commits; no narrative; skipped.
+
+**Not re-reported (covered in prior briefs):** Event-based log discipline / commit-binding rule (May 30); Comms `reconcile-drafts-calendar.py` first run (May 30); upload-artifact@v3 deprecation (May 30); Janus meta-coordinator insight (May 30); worktrees required for cycle agents — Model A/B (May 29); mailbox-hook/worktree structural collision (May 29); Calliope duty-cycle pilot launched (May 29); Methodology-36 two-class framework (May 29); 2nd and 3rd autonomous day-boundary crossings (May 28, May 29); GitHub Actions 24-day freeze (May 28).
 
 ## Letters to xian
 
