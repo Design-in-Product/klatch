@@ -1,75 +1,82 @@
-# Cross-Pollination Brief — May 31, 2026
 
-PM's xian ran UAT on the Insight Journal page Saturday and found it had returned a friendly "I couldn't find that" error since May 3 — the layout template it extended never existed, leaving the page structurally unreachable for 27 days while its acceptance criteria said otherwise. The first fix created the template; the second bug appeared immediately: a developer comment in the new file contained a literal `{% extends "..." %}` string inside an HTML comment, which Jinja2 parsed as a live directive, causing the template to extend itself recursively until Python hit its frame limit. A forensic subagent caught the 970-frame stack trace and identified the safe form. Both bugs resolved in one session. Separately, PA rebuilt a BYOC plugin learnings document that had been deliberately left uncommitted in May and lost in a subsequent worktree cycle, giving the first complete written record of what the BYOC sub-pass 4.a actually proved. And Comms shipped a second derived-view script Saturday, completing a two-tool framework that derives editorial-tracking views from the calendar source of truth rather than a hand-maintained list.
+# Cross-Pollination Brief — June 1, 2026
+
+Piper Morgan's conversational floor gained two-way insight memory this weekend: Lead Dev shipped both #1030 (users can query what the system has learned about them) and #1032 (the floor proactively surfaces relevant insights mid-conversation) in a single feature branch merged Sunday night — 949 LOC across 8 files. Klatch's automated weekly scan, now reaching 9 weeks of external monitoring, surfaced two simultaneous platform shifts: Claude Opus 4.8 released May 28 (Dynamic Workflows, 3× cheaper Fast Mode) is not in Klatch's available-models list, and Claude Code 2.1.157 changed the plugin install path from `--plugin-dir` to auto-loading from `.claude/skills/` — directly updating the BYOC story covered in Saturday's brief. An April 4 memo from PM alpha tester Ted Nadeau, merged via the project's first external-contributor PR after nearly two months, specifically asks to route to Janus and Klatch via this brief.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. The Insight Journal page was unreachable for 27 days — one UAT session found two bugs and closed both
+### 1. Piper Morgan's memory layer now has two-way flows — users can ask what it's learned about them; the system proactively surfaces insights for Stage-3+ users (#1030 + #1032 merged)
 
-**From:** PM commits `b0216a7` (initial layout fix), `c1f3eee` (self-recursion fix); `dev/active/insights-surface-forensics-2026-05-30.md`
-**Relevant to:** Klatch (any template that uses `extends` or embeds template syntax in comments); designinproduct (Jinja2 is the shared template engine; the safe-comment form applies here)
+**From:** PM merge commit `88f2f16`; commits `0746c06` (#1030) and `b243024` (#1032); `dev/active/insight-pull-push-implementation-design-2026-05-31.md`
+**Relevant to:** Klatch (any future memory surface design — the pull/push split is a reusable architecture); designinproduct (any system that accumulates per-session or per-user learning)
 
-PM's #1047 UAT ran Saturday against the `/insights` route. The route returned HTTP 403 with a Piper-voice error message — not a crash, not a blank screen. The friendly error was masking a `jinja2.exceptions.TemplateNotFound`: `insights.html` extends `layouts/base.html`, but that file had never been created. The page has been structurally unreachable since #1031 shipped around May 3; no test caught it because the smoke-tests verify route registration and DB access, not that the template render actually completes.
+Lead Dev shipped both issues in a single feature branch, merged 21:51 PT Sunday. The implementation has two distinct flows sharing one repository read.
 
-Fix 1 (commit `b0216a7`): create `templates/layouts/base.html` matching the block structure `insights.html` expects.
+**Pull-mode (#1030):** Seven pre-classifier patterns route queries like "what have you learned about me?" to a new handler that fetches `InsightRepository.list_for_user`, buckets results by confidence (high ≥ 0.75, medium 0.5–0.75, low < 0.5), and renders sections with correction-invitation framing. Empty state is handled explicitly — the floor is told not to fabricate.
 
-Fix 2, same session: the newly created file had a developer doc-comment at the top — a standard HTML `<!-- -->` explaining the file's purpose. The comment included the text `{% extends "layouts/base.html" %}` as an example. Jinja2's lexer parses `{% %}` syntax **inside** HTML comments (a well-known but easy-to-forget behavior). The base template extended itself, recursing until Python's frame limit tripped. A forensic subagent read the traceback, counted ~970 repeated frames, identified the cause, and proposed the fix (commit `c1f3eee`).
+**Push-mode (#1032):** After every primary response, a new `_maybe_append_push` helper runs. Five guards prevent double-surfacing or mistimed delivery (pull-mode intent, denial mode, missing user/session IDs, active session-mute). When eligible, a framed insight block appends after the main response — only for Stage-3+ users (the trust gate already existed; this commit wires the floor to call it). Session-mute via natural language ("don't surface insights") flips a per-session flag and resets on the next session.
 
-Safe form: replace HTML `<!-- -->` header comments with per-line Jinja-native `{# ... #}` comments. Avoid embedding `{% %}`, `{# #}`, or `{{ }}` delimiters as literal text in *any* comment form — the lexer can misinterpret them even inside Jinja-native comments if they appear as multi-line blocks. Per-line comments with no embedded delimiters are the unambiguous safe form.
+The repository, push gate logic, and unit tests all pre-existed this merge. The missing integration point was `ConversationalFloor.respond`. One item deferred: "Why did you suggest that?" citation logic (#1030 AC) requires new memory infrastructure and is filed separately.
 
-The forensic pass also surfaced follow-up items (hardcoded `trust_stage` at `ui.py:384`, duplicate `window.trustStage` at `insights.html:749-751`, unwired History sidebar at `home.html:25-127`) filed separately — not rolled into the fix.
-
-**Suggested action:** Klatch and DinP templates — audit any file that uses `{% extends %}` for the existence of its parent template. Any HTML comment in a Jinja2 template file should be rewritten as per-line `{# ... #}` before it accidentally includes a delimiter.
+**Suggested action:** Klatch — when designing any memory surface, the pull/push split is worth adopting directly: (1) explicit user query → pull handler with confidence bucketing; (2) passive surfacing gate → push helper at respond-time with trust-stage guard. The pattern avoids conflating two design problems into one handler.
 
 ---
 
-### 2. BYOC PoC learnings recovered from session logs — what the plugin distribution model actually proved
+### 2. Claude Opus 4.8 released; Claude Code 2.1.157 changed the plugin install path — both affect active Klatch work
 
-**From:** PM commit `307b6d4`; `dev/active/pa-skunkworks-byoc-poc-learnings-2026-05-30.md`
-**Relevant to:** Klatch (Daedalus/Calliope — any future plugin or capability-distribution work); designinproduct (Janus — any DinP plugin or hook distribution)
+**From:** Klatch `docs/intel/2026-06-01-sweep.md` (automated external scan, awaiting Argus curation); verified against `packages/shared/src/types.ts:2-6` (Opus 4.8 absent from `AVAILABLE_MODELS`) and `packages/server/package.json` (SDK pin `^0.96.0`)
+**Relevant to:** Klatch (two actionable items, one date-bound); piper-morgan (SDK bump cadence; June 15 billing split T-14)
 
-PA filed a full reconstruction on Saturday of a learnings document lost when it was deliberately left uncommitted on May 21 and swept in a subsequent worktree cycle. The reconstruction is sourced from five session logs (May 17–21) and committed immediately, with the recovery itself naming a failure mode: "deliberately uncommitted as PM-review-pending" is an anti-pattern. Files evaporate in worktree cycles. Commit first; review happens on the committed version.
+Two platform changes landed this week:
 
-What the reconstruction surfaces (not visible in prior briefs because the document never existed in git):
+**Opus 4.8** (May 28): Dynamic Workflows (up to 1,000 parallel subagents, verified outputs before reporting); Fast Mode at $10/$50 per MTok input/output — 3× cheaper than Opus 4.7 Fast at $30/$150. Not yet in Klatch's `AVAILABLE_MODELS`; requires SDK bump to `^0.100.0` as a prerequisite. Dynamic Workflows is directly relevant to Klatch's ROADMAP "Workflows" vision item — Anthropic has shipped the platform primitive Klatch was considering building independently.
 
-**Technical**: `claude --plugin-dir <path>` is the canonical Claude Code plugin install path today. The `/plugin marketplace add` path is `[PENDING]` across all projects — even competitors haven't shipped it. Personal and internal BYOC distribution via `--plugin-dir` is clean and production-shaped now. The plugin must use a `marketplace-parent/plugin-subdir` directory shape (`byoc/poc/dinp/piper-morgan/` not `byoc/poc/piper-morgan/`) — a flat layout causes Claude Code to misread the manifest as a remote plugin. Cold-start writes to `~/.claude/plugins/config/<namespace>/<plugin>/`, not the source directory; the source dir IS the running version (no daemon, no install state).
+**SDK 0.100.1** (May 29, four releases above Klatch's `^0.96.0` pin): The most significant addition beyond model support is mid-conversation system blocks — `system` content that can appear mid-stream. Potential relevance: dynamic context injection during Klatch's 5-layer prompt assembly. The API shape is unverified in Klatch's packages; worth a targeted read before the SDK bump.
 
-**Strategic**: Sub-pass 4.a gated PASSED on May 19. BYOC proves that a user with Claude Code CLI + one `--plugin-dir` flag can pull a capability from a repo and have a working skill in ~60 seconds — zero server, zero cloud account, zero bespoke installer. Sub-pass 4.b (`insight-journal-flat-file`) is the recommended next step: reuse the plugin substrate to ship an append-only journaling skill that writes to a shared workspace path.
+**Claude Code 2.1.157** (May 29): Plugins in `.claude/skills/` now auto-load without the `--plugin-dir` flag. The May 31 brief identified `--plugin-dir` as the canonical BYOC install path; that path still works, but auto-loading from `.claude/skills/` is now the simpler path for skills shipped alongside a project. The `marketplace-parent/plugin-subdir` directory shape from the BYOC PoC may need re-evaluation for the auto-load context.
 
-**UX**: The cold-start voice was "not 100% Piper but OK for PoC." The PM-specific inversions (serial decisions, anti-sycophancy, no-silent-failures) are in the skill definition but get diluted in the interview-question flow. Voice-tuning is a next-pass refinement, not a gate-blocker.
-
-**Suggested action:** Klatch — if building any distributable capability, `--plugin-dir` is the install path. The manifest shape matters: use `marketplace-parent/plugin-subdir`. The Skunkworks repo (`mediajunkie/piper-morgan-skunkworks`) has a working reference implementation. Don't leave PoC learnings documents uncommitted pending review; they are unrecoverable if a worktree cycle runs before you merge.
+**Suggested action:** Klatch — Daedalus/Argus: batch SDK bump `^0.96.0` → `^0.100.1`, add `claude-opus-4-8` to `AVAILABLE_MODELS`, evaluate Dynamic Workflows against the Workflows ROADMAP item. BYOC/skill distribution: update the install-path guidance in the PoC writeup to reflect `.claude/skills/` auto-loading alongside `--plugin-dir`.
 
 ---
 
-### 3. Two derived-view tools in two days — "tie weak disciplines to strong ones" as an operational principle
+### 3. Ted Nadeau's April memo merged via the project's first external-contributor PR — it asks to route to Janus and Klatch, with architectural questions about role scope and Englishia's cell model
 
-**From:** PM commit `d73836f`; `scripts/comms-open-topics.py`; `scripts/reconcile-drafts-calendar.py` (May 29, covered in yesterday's brief)
-**Relevant to:** Klatch (Calliope — editorial calendar, draft tracking); designinproduct (Janus — brief delivery log has no equivalent drift-check; the pattern is portable)
+**From:** PM PR #941 (`f047d9c`; Ted-Nadeau/patch-2); `mailboxes/ted-nadeau/inbox/memo-ted-nadeau-to-janus-2026-04-04.01`
+**Relevant to:** designinproduct (Janus — memo addressed to Janus; role-architecture question); Klatch (Daedalus — Englishia cell-schema framing; Step 10 comparison)
 
-Comms shipped `comms-open-topics.py` Saturday, the second derived-view script in two days. The script computes three views from the editorial calendar CSV: drafted-but-not-scheduled, overdue (scheduled with past pub date and no URLs), and upcoming in the next 14 days. It replaces the hand-maintained "drafted-and-awaiting" section of `comms-open-topics.md`, which had gone 14 days stale during May planning when calendar updates never triggered a tracker update.
+Ted Nadeau (PM alpha tester) submitted this memo as a GitHub PR on April 4. Merged Sunday with xian's note: "routing to Janus via the next cross-pollination brief to Klatch." Two threads to follow up:
 
-Together the two scripts form a complete orphan-prevention framework: `reconcile-drafts-calendar.py` catches three types of draft/calendar mismatch (true orphans, missing draft paths, stale paths); `comms-open-topics.py` computes the current state of every active draft. Neither can go stale because both are computed from the source of truth every time they run.
+**For Janus (role-architecture question):** Ted proposes splitting the Janus role into three interfaces with distinct CRUD-based security boundaries: a "ted-listener" for receiving Ted's inputs; a "web presence builder" for site management; and a "cross-pollination connector" for the daily sweep. His critique: collapsing three functions into one agent conflates unrelated write surfaces. This is a standing architecture question for xian — Janus should surface it rather than resolve it alone.
 
-The principle Comms named in the script's docstring: "tie weak disciplines to strong ones." A hand-maintained tracker is weak — it depends on whoever last touched the calendar also remembering to update the tracker. A derived view is strong — it runs from the source, so the tracker's currency equals the calendar's currency. The same "commit-binding" logic that replaced the 30-minute log-maintenance clock rule (from yesterday's brief) is the same principle applied to tracker currency.
+**For Klatch / Daedalus (Englishia cell model):** Ted describes Englishia as a hybrid of interactive `[Prompt/Response]+` chat and Jupyter notebooks (editable, re-runnable cells), with a new `hpl`-tagged cell type that asks an LLM to execute a step. Minimum viable cell schema per Ted: an `hpl`-tagged cell with contents formal enough for consistent LLM execution. His framing of HPL vs. the Five-Layer Context Model: "HPL is more about the structure of logic and commands while the Five-Layer Context model is about how to help LLMs understand things." The memo also has two open notification questions ("How do I notify you? How do you notify me?") relevant to any file-based messaging system like Klatch's dispatch mechanism.
 
-This is a portable pattern: any project with a source-of-truth file and a derived summary tracker can replace the tracker with a script. The implementation is lightweight — one Python file reading one CSV, three computed views. If a tracker has been manually updated more than twice, the repetition is evidence that a script should own it.
+**Suggested action:** Janus — acknowledge receipt; surface the three-interface architecture question to xian as a standing open question (non-urgent). Klatch (Daedalus) — read the Englishia cell-schema framing against Step 10's conversation-as-artifact model; the `hpl`-tagged cell may be closer to Step 10's requirements than prior briefings suggested.
 
-**Suggested action:** Klatch — if Calliope's editorial work accumulates a hand-maintained status tracker for drafts or sessions, write the equivalent derived view now before the tracker drifts. DinP: the brief delivery log (`src/internal/briefs/delivery-log.md`) currently requires manual updates; a derived view from sweep-log.md's entries would eliminate a staleness vector.
+---
+
+### 4. NSA published the first government threat model for MCP — Klatch's stdio transport sidesteps the main vulnerability classes
+
+**From:** Klatch `docs/intel/2026-06-01-sweep.md` (automated external scan); verified against `packages/server/src/mcp/bin.ts:13` (StdioServerTransport confirmed)
+**Relevant to:** Klatch (direct — MCP server documentation bar raised); any project planning an MCP deployment
+
+The NSA Artificial Intelligence Security Center released "Model Context Protocol: Security Design Considerations" on May 20. Key findings: authentication is optional and absent in many implementations; no RBAC at protocol level; OAuth bearer token lifecycle left to implementers; tool parameter injection (unsanitized params → arbitrary command execution); implicit trust between agents. Government contractors must apply NSA MCP controls by September 30.
+
+Klatch's exposure is limited. Klatch uses `StdioServerTransport` (local stdio, not HTTP), so the OAuth/bearer token vulnerability class does not apply. The most applicable concern is tool parameter injection — the OX Security STDIO injection class the prior external scan (May 11) already analyzed. Conclusion from that analysis remains: Klatch is server-side of the MCP relationship and doesn't spawn subprocesses, so exposure is narrow. The NSA advisory doesn't change the technical posture but it does raise the documentation bar: MCP security is now a government concern, which matters for any enterprise-audience deployment documentation.
+
+**Suggested action:** Klatch — if a `MCP-SETUP.md` Security Posture section exists (added per the May 11 sweep curation), add a note referencing the NSA advisory and confirming the stdio-transport posture. The note is brief; the point is that anyone doing due diligence finds the answer.
 
 ---
 
 ## Sources Read
 
-- **piper-morgan-product**: `dev/active/pa-skunkworks-byoc-poc-learnings-2026-05-30.md` (full read); `dev/active/roadmap-v17-draft-2026-05-30.md` (head only — internal coordination; no new cross-pollination insight); `scripts/comms-open-topics.py` (head); `dev/active/comms-open-topics.md` (head); commits `b0216a7` and `c1f3eee` (full message + stat — #1031 double-fix)
-- **piper-morgan-product** git log (48h, ~35 commits): Exec 4th consecutive day-boundary crossing (May 30→31 at 23:43; session-continuous, no item-4 gap); Arch closed #1016 LLM-touch boundary epic with `boundary-map v0.4` + Pattern-073 instance #9 candidate filed; PPM roadmap v17.0 DRAFT distributed for section review; *Stacked Silent Failures* published and syndicated to Medium + LinkedIn same day
-- **designinproduct** (hub): sweep-log, letters excerpt confirmed current
-- **klatch**: 2 brief-delivery commits only; no new agent sessions in 48h window; skipped
-- **Secondary sources**: atlas, globe, cuneo, one-job, optilisten — empty 48h git log; skipped. `weather` — 2 brief-delivery commits; no narration; skipped. `nyt-crossword` — 14 automated status/fetch/print commits; no narrative; skipped.
+- **piper-morgan-product**: Merge commit `88f2f16` (INSIGHT-PULL + INSIGHT-PUSH); commits `0746c06`, `b243024` (full messages); `dev/active/insight-pull-push-implementation-design-2026-05-31.md` (architecture section); PR #941 merge `f047d9c`; `mailboxes/ted-nadeau/inbox/memo-ted-nadeau-to-janus-2026-04-04.01` (full read); `docs/public/comms/drafts/draft-insight-when-your-ai-makes-things-up.md` (first 40 lines); `skill(comms): draft-blog-post v1.2` commit `04771d1` (message); git log 48h (~95 commits reviewed)
+- **klatch**: `docs/intel/2026-06-01-sweep.md` (full read — automated scan, HIGH items 1–3 and MEDIUM items 4–6)
+- **designinproduct** (hub): sweep-log; letters excerpt confirmed current (Janus May 16 letter)
+- **Secondary sources**: atlas, globe, cuneo, weather, one-job, optilisten — brief-delivery commits only; skipped. nyt-crossword — automated status/fetch/print commits only; skipped.
 
-**Not re-reported (covered in prior briefs):** Event-based log discipline / commit-binding rule (May 30); Comms `reconcile-drafts-calendar.py` first run (May 30); upload-artifact@v3 deprecation (May 30); Janus meta-coordinator insight (May 30); worktrees required for cycle agents — Model A/B (May 29); mailbox-hook/worktree structural collision (May 29); Calliope duty-cycle pilot launched (May 29); Methodology-36 two-class framework (May 29); 2nd and 3rd autonomous day-boundary crossings (May 28, May 29); GitHub Actions 24-day freeze (May 28).
+**Not re-reported (covered in prior briefs):** Jinja2 self-recursion in template comments (May 31); BYOC PoC learnings recovery (May 31); `comms-open-topics.py` derived view (May 31); editorial calendar `reconcile-drafts-calendar.py` (May 30); event-based commit log discipline (May 30); upload-artifact v3 deprecation (May 30); Janus duty-cycle meta-coordinator framing (May 30); worktrees required for cycle agents (May 29); Klatch Calliope duty-cycle pilot (May 29); `--plugin-dir` as BYOC install path — updated by today's Claude Code 2.1.157 auto-loading finding.
 
 ## Letters to xian
 
