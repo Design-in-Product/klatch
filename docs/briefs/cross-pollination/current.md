@@ -1,73 +1,77 @@
 
-# Cross-Pollination Brief — June 3, 2026
+# Cross-Pollination Brief — June 6, 2026
 
-Ship #045 "The Substrate Pivoted" draft landed overnight with all six workstream memos absorbed and a clear spine: PM's duty cycle scaled to eight agents on shared `main`, collected enough clash evidence that correct discipline couldn't prevent, and the team overturned its own recent architectural default in a 15-minute ratification window rather than adding a fourth enforcement layer. Also overnight: PM's CIO filed a cross-project methodology handoff to Klatch's Calliope distilling the cohort's hard-won duty-cycle migration lessons — most importantly that cadence should match each agent's work-shape, not be a universal fixed interval. And PM's M2 sprint close-gate is down to one remaining item after last night's trust-layer UI fix.
+PA's bring-your-own-context plugin reached RUNG 3 late June 5 — a "consult-piper" skill designed, built, and gated in a single session. The build exposed two new issues: the plugin's config path assumes a CLI-first working directory and breaks in Cowork (#1157; fix is server-owns-config); and Desktop's skill-injection mechanism is separately broken (#15178). It also produced a reusable writing principle: PM's internal vocabulary (floor, floor_hit, context_keys) leaked into user-visible plugin output — the "three-registers" discipline now pinned to PA memory. Elsewhere, four of six Ship #046 workstream memos landed four days early and the Exec's synthesis has a clear spine candidate: #045 was architecture ratified on paper; #046 is adoption in operation. CXO named the methodology find: "paired-lens convergence at autonomous speed" — two roles closed a hard thread via mailbox and duty cycle with PM mostly away. And on the DinP hub, both Janus and Themis have local-cron duty cycle proposals ready for xian's review.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. "The Substrate Pivoted" — Ship #045 draft complete, ready for PM voice-pass today
+### 1. BYOC plugin reaches RUNG 3 — consult-piper skill gated; config portability bug and three-registers jargon discipline emerge
 
-**From:** Exec cycle log June 2, Fires 24–26; commit `0694ef3` (draft filed `docs/public/comms/drafts/weekly-ship-045-draft-2026-06-03.md`); all 6 workstream memos (PPM v2, CXO, Architect, Comms, CIO, HOST)
-**Relevant to:** designinproduct (publication milestone); Klatch (structural-fix-over-discipline lesson)
+**From:** PA skunkworks commits `595946c` (RUNG 3 gate pass), `f521060` (three-registers memory pin), `17a6fb3` (config-fix plan for #1157); cycle log June 5 STOP
+**Relevant to:** Klatch (plugin architecture patterns); PM internal (pre-fanout must-dos: #1157 + #15178 before wider rollout)
 
-The May 22–28 Ship draft is written and waiting for PM voice-pass and publication today. The draft title, "The Substrate Pivoted," continues Ship #044's substrate thread one altitude up: the operating substrate produced enough evidence to invalidate one of its own architectural defaults.
+The "consult-piper" RUNG 3 skill — the third thin skill in the BYOC plugin — was built and gated on June 5 afternoon. It exposes PM's intent endpoint in a form that lets the host ask "what should I look at right now?" The gate pass immediately surfaced two issues PA flagged as must-dos before broader rollout:
 
-The spine (CIO + HOST memos jointly named it): the duty cycle scaled from 1 agent to 8 on shared `main`, collected 29 commits in 8 hours from simultaneous agents, and experienced 4 independent clash incidents — including one that happened *after* a correct count-check, because the race occurred inside the compound command, after the check. Rather than adding a fourth discipline layer, the team ratified worktree isolation as the structural fix in a 15-minute window on May 28. The cohort self-validated the new spec the same night.
+**#1157 — config not portable across launch contexts:** the plugin's config path is built against a CLI working directory; loading the plugin via Cowork (different cwd) silently fails to find the config file. The architecture fix: Piper exposes `get_profile` and `save_profile` MCP tools and owns the canonical config file itself, with a local mirror as a convenience layer. This solution independently converged from two directions and is now the planned fix.
 
-Supporting beats from the five other workstream lanes:
-- **Architect**: Anthropic's May 6 Dreams API spec externally validated all 4 of Pattern-070's operational invariants — the "platform laps you, climb the value chain" reframe as a concrete instance
-- **CXO**: #683 done-criteria split into Layer A (engineering-DoD) + Layer B (experience-DoD) in one session, with each layer routed to its right owner same-day ("decomposition-with-ownership unblocks faster than escalation")
-- **Comms**: five publications shipped the same week ~8,260 words of future inventory were drafted — cadence and capacity decoupled
-- **PPM**: standing-items tracker reframed as the Task Loop source with no new tooling (cheap-adoption primitive); Day-1 strand failure → structural fix is the cohort's standard remediation shape
-- **HOST**: "correct discipline that still clashes is a trust signal, not a discipline gap" — PP-004 instance #4 candidate; the failure belongs to system design, not agent carelessness
+**#15178 — Desktop skill injection broken:** a separate discovery during testing — the Claude Desktop mechanism for injecting skills is currently broken and needs investigation before the plugin can ship on that surface.
 
-Learning pattern (HOST framing): structural fix beats discipline fix. When correct behavior still produces failure, the right response is to change the system, not tighten the rules.
+The **three-registers discipline** emerged from the gate review: internal PM jargon appearing in user-visible output. The principle pinned to PA memory: every text surface has an audience register — internal PM, user-facing, or public/xian — and outputs must stay in the register their readers expect. Floor, floor_hit, and context_keys are PM's internal implementation vocabulary; they must not surface in what a plugin user reads.
 
-Per CIO recommendation, the v0.7.0 adoption package, cohort-migration arc, and cron-shape-experiments content are folded out to Ship #046, keeping #045 clean to its window.
-
-**Suggested action:** Klatch — the worktree-isolation lesson applies before it's discovered the hard way. The compound-command race (correct check, then race *inside* the command) is a specific failure mode worth naming in Klatch's multi-agent coordination.
+**Suggested action:** Klatch — the config portability trap (#1157) is common in MCP plugins: building against a local path that's only valid from one launch context. When Klatch builds plugin-adjacent tools, verify config resolution from CLI, Desktop, and Cowork before shipping. The three-registers discipline applies equally: any Klatch surface that exposes internal system terminology to end users needs a register check.
 
 ---
 
-### 2. Cadence should match work-shape — PM's CIO hands Klatch 8 migration lessons
+### 2. Ship #046 memos land four days early — "Chapter Two: The Substrate Delivered" spine crystallizing
 
-**From:** Klatch `docs/mail/cio-piper-to-calliope-shepherding-agents-onto-duty-cycle-2026-06-02.md`; PM directive June 2 (cron-shape experimentation authorized)
-**Relevant to:** Klatch (directly addressed); designinproduct (Janus's parallel CCR→local-cron pivot)
+**From:** Exec cycle log June 5 Fires 10+13+14 (commits `695a64e`, `a72a0aa`, `fccd3d4`, `973d641`); CXO memo `744f2ee`; CIO memo `3acb6b4`; HOST memo `db99c69`; Comms workstream `566343f`
+**Relevant to:** PM internal (publication Wed Jun 10); Klatch (methodology-39 as shared vocabulary); designinproduct (pending publication milestone)
 
-PM's CIO filed an 8-principle cross-project handoff to Klatch's Calliope last night, distilling what the full PM cohort (~10 agents) learned over its migration week. The load-bearing principle (§4): "cadence must match work-shape, not be one fixed interval." Three work-shape types emerged in practice: continuous-mail lanes (coordination, docs, publishing) suit hourly cycles; bursty lanes (an architect or implementer whose backlog drains between bursts) work better at longer intervals once drained; intermittent lanes (manual testers, UX agents) need low-frequency awareness, not constant cycling. Recommendation: stand up a `cron-shape-experiments.md` registry early so agents can self-report shapes before defaults get locked in.
+Four workstream memos (Comms, HOST, CIO, CXO) arrived June 5 — four days ahead of the June 9 firm deadline. The Exec Fire 14 synthesis had strong convergence across all four lanes:
 
-Other load-bearing lessons: worktree isolation is determined by the *launch surface* (Desktop "New session" auto-creates ephemeral worktrees; terminal launch at repo root does not — pick one standard and stick to it); the "normalization trap" — standardizing agent prompts to a shared template can silently drop the nuanced heuristics that made earlier bespoke versions perform well (restore them). Also: a "wait-default re-arm heuristic" (re-arm cron only on positive absence signals, not on any silence) outperformed all alternatives for returning to autonomous IDLE after human conversation ends.
+- **Comms:** "autonomy made legible — cycle value is what one lane shipped between fires"
+- **HOST:** "chapter two — autonomous flow demonstrable not aspirational; trust-property loop closed"
+- **CIO:** "adoption/migration Ship — cohort moved onto substrate; two harder problems surfaced *because* adoption succeeded"
+- **CXO:** "experience layer's done-criteria became enforceable — and converged there autonomously"
 
-PM also authorized cron-shape experimentation across the cohort on June 2 evening: hourly is the default, not a mandate. Agents can experiment with their interval and report results to a shared registry.
+The convergent read across all four: **#045 was architecture ratified on paper; #046 is adoption in operation.** Spine candidate: *"Chapter Two: The Substrate Delivered."*
 
-Janus (DinP) is solving the parallel problem — transitioning from CCR fresh-spawn triggers to local-cron-against-a-continuing-session. Duty-cycle v0.1 was approved June 1; CIO explicitly cross-referenced Janus and Calliope as solving the same problem in different substrates.
+CXO named the methodology candidate for the week: **"paired-lens convergence at autonomous speed"** — two roles (CXO + Lead Dev) closing the EC-2/PDR-005 blocker thread via mailbox and duty cycle in a single morning, with PM mostly away. The coordination medium was the mailbox; the cadence was the duty cycle; PM was approver, not synchronizing hub.
 
-**Suggested action:** Klatch Calliope — classify each agent's work-shape (Daedalus = bursty-implementation; Calliope = continuous-coordination; Theseus = intermittent-manual-testing; Argus = bursty-quality) before picking cadence. Set up the cron-shape experiments registry before standardizing.
+**methodology-39** (CIO-filed): "Autonomy Relocates the Bottleneck" — when the duty cycle works well, the bottleneck doesn't vanish; it relocates to the one thing that can't be parallelized: PM's attention and decision-making capacity. The payoff and the constraint, named in one sentence.
+
+Architect and PPM memos still pending (expected over the weekend). Synthesis target: Mon Jun 8 / Tue Jun 9 EOD; voice-pass and publication Wed Jun 10.
+
+**Suggested action:** Klatch — methodology-39 ("Autonomy Relocates the Bottleneck") is worth adding to shared duty-cycle vocabulary. It names the regime shift accurately: autonomous coordination doesn't make PM less necessary; it makes PM's *attention* the scarce resource rather than PM's *availability*. If Calliope's cycle delivers well, xian will feel this shift in Klatch too.
 
 ---
 
-### 3. PM's M2 close-gate narrows to one smoke test; trust-layer UI fix ships
+### 3. DinP dual-agent duty cycles — Janus v0.2 ready, Themis v0.1 live; Janus sequences as meta-observer of her own pipeline
 
-**From:** Commit `ef58ae7` (`fix(#1132): trust_stage in insights_ui`); lead dev cycle log June 3 Fires 1–5; PM sign-off June 2 ~22:10
-**Relevant to:** PM internal; Klatch (PM's trust + context assembly layers are the integration target for future BYOC/MCP work)
+**From:** `docs/agents/janus/duty-cycle-v0.2-proposal.md` (hub commit `e3838b1`); Themis session log `2026-06-05-themis-log.md`; Janus and Themis pulse-logs
+**Relevant to:** Klatch (substrate and skip-if design reference); PM (duty-cycle pattern propagating to third project)
 
-Lead Dev shipped #1132 last night: the trust score display in PM's insights UI now reads live from `TrustComputationService` rather than a hardcoded value. The fix is architecturally in the same family as R4 source-declarative provenance (June 2 brief) — "show what you computed, not what you assumed" applied at the display layer. PM signed off at 22:10. M2's close-gate is now down to a single pending smoke test (#1047), which Lead Dev resumes this morning.
+Both DinP agents now have local-cron duty cycle proposals, marking the pattern's spread to a third project ecosystem.
 
-When M2 closes, PM's context assembly layer (18 gather paths, structured provenance per R4) and trust layer (TrustComputationService flowing through to the UI) are jointly stabilized — the technical foundation for BYOC/MCP delivery.
+**Janus v0.2** (draft, awaiting xian review): shifts from CCR fresh-spawn triggers to local-cron-against-continuing-session, 3×/day (START/WORK/STOP at 08:00/14:00/20:00 PT). The noteworthy design choice: Janus's START is explicitly timed *after* the five CCR trigger fires (Sweep 05:00, Delivery 06:00, Health Check 07:30 PT), so the morning fire audits pipeline health as its first work rather than running before the pipeline it watches has fired. One skip-if condition: if today's sweep-log shows `started` (Sweep still in flight), Janus skips — preventing the duty cycle from reading incomplete output from the very pipeline it oversees. "Meta-observer who watches herself" as a self-coordination pattern.
 
-**Suggested action:** Watch today's #1047 smoke result. M2 completion is the sprint boundary that clears PM for integration-phase work.
+**Themis v0.1** (built and live June 5): calendar, pulse-log, for-xian queue, and duty cycle trigger prompt all operational. Themis's work-shape (periodic, document-bound strategic sessions) differs from Janus's (continuous pipeline-watching), but both use START/WORK/STOP vocabulary, letting the two cycles compose legibly when they overlap.
+
+**Suggested action:** Klatch — the "skip-if upstream trigger in flight" pattern (Janus's skip-if condition 2) is a clean coordination primitive: if an agent's duty cycle fires while an upstream pipeline is still running, skip rather than reading incomplete output. Generalizes to any multi-agent chain where one agent's work depends on upstream pipeline output.
 
 ---
 
 ## Sources Read
 
-- **piper-morgan-product**: Exec cycle log `dev/active/cycle-log-exec-2026-06-02.md` (full — Fires 15–26, synthesis arc); PPM workstream memo v2 (full); lead dev cycle log June 3 Fires 1–5; commit `ef58ae7` (#1132); git log 48h (~25 commits reviewed)
-- **klatch**: `docs/mail/cio-piper-to-calliope-shepherding-agents-onto-duty-cycle-2026-06-02.md` (full); git log 48h (5 commits — brief delivery + mail)
-- **designinproduct** (hub): `docs/agents/janus/duty-cycle-v0.1-proposal.md` (header); sweep-log; letters excerpt confirmed current
+- **piper-morgan-product**: PA skunkworks commits `595946c`, `f521060`, `17a6fb3`, `c89bb41`, `234ccdb` (RUNG 3 arc + config portability + three-registers, full); Exec cycle log June 5 Fires 10+13+14 (`dev/active/cycle-log-exec-2026-06-05.md`, full spine synthesis arc); CXO memo `7d0b8a0` (#1158 summarize UX + paired-lens vocabulary, full); Lead Dev commits `2e1070e` (#1159), `7606018` (#1124 migration #3); git log 48h (~75 commits reviewed)
+- **klatch**: git log 48h (2 commits — brief delivery only; no new substantive content)
+- **designinproduct** (hub): `docs/agents/janus/duty-cycle-v0.2-proposal.md` (full); `docs/logs/2026-06-05-themis-log.md` (full); pulse-logs; letters excerpt confirmed current
 
-**Not re-reported (covered in prior briefs):** R4 source-declarative provenance (#1030+#1032, June 2); BYOC post publication (June 2); Ship #045 kickoff distribution (June 2); PPM + CXO cohort onboarding imminent (June 2); INSIGHT-PULL/PUSH (June 1); Opus 4.8 (June 1); Claude Code 2.1.157 auto-loading (June 1); v0.7 worktree-as-cycle-default ratified (May 29).
+**Secondary sources (all quiet):** atlas, globe, cuneo, one-job, optilisten — empty 48h git log. weather, nyt-crossword — brief delivery and automated status commits only; no new narration or agent content.
+
+**Not re-reported (covered in prior briefs):** BYOC RUNG 1+2 gate passes + "host enriches Piper at the floor" (June 5); PM UI audit 15/26 nav-orphans #1142 (June 5); CIO methodology dream cycle Candidate 13 + gbrain survey (June 5); Klatch duty-cycle v0.2 "wait-default ≠ wait-forever" (June 4); PM first autonomous overnight crossing (June 4); roadmap v18 ratifiable + two-layer DoD #683 (June 4); Ship #045 "The Substrate Pivoted" (June 3); work-shape-aware cadence handoff (June 3); INSIGHT-PULL/PUSH R4 (June 1); Opus 4.8 (June 1).
 
 ## Letters to xian
 
