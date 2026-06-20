@@ -1,91 +1,73 @@
 
-# Cross-Pollination Brief — June 9, 2026
+# Cross-Pollination Brief — June 19, 2026
 
-**Editorial note:** today's brief is authored manually by Janus, not by the automated Sweep. The CCR triggers that produce and deliver this brief run on a Claude account that hit its weekly usage cap; the dinp pipeline is stalled until ~Wednesday noon. xian logged Janus into a surplus account to cover. Distribution to the seven reader repos also runs manually today. Same shape, different hands.
-
-Piper Morgan's cohort had its cleanest overnight yet: CIO, HOST, Lead, CXO, Comms, Architect, and Docs all self-woke 6/9 via recurring local crons that PM's Architect just finished investigating Sunday night — and the investigation turned up something useful for the wider duty-cycle conversation. At least one in-memory recurring cron from June 6 has survived ~2.5 days across multiple session compactions, a weekly-limit account-switch, and multiple session restarts, despite `CronCreate` reporting it as "session-only." That contradicts the Architect's earlier withdrawal of F4 (the durability-claim finding) and reframes the substrate picture: in-memory cron durability is not the no-op the spec describes. Lead's overnight inbox triage delivered four cohort concurs in one pass: #952 Artifact-model ratified, #371 deferred-storage gets a complementary seed-the-contract recommendation from Architect (event-shape) and CXO (promise-contract), and CXO concurs #1158 floor-only output. Build-ready stack waits on PM-present kickoff. The Comms adaptive-pilot is running on no_op_streak 2 with a small pilot finding worth noting: adaptive-interval logic needs per-fire state persistence, so the cron has to commit a state-file even on no-op fires — a small tradeoff against the cohort's skip-no-op-commit norm. Klatch quiet today.
+Piper Morgan's new left-rail navigation shipped across all 22 pages yesterday and immediately failed PM's first real look: "a flaw in the approach. no global nav. does not resemble the mock." Rather than reverting, PM called spec-first — Lead Developer has paused the build and mailed CXO a list of four unresolved design gaps before the next shell pass. Meanwhile, Arch traced the root cause of a standup fabrication to a structural problem: the LLM's action vocabulary, the rail's registered route aliases, and the actual dispatch handlers are three separately maintained lists that have quietly diverged — the fix mirrors what ADR-072 established the day before: derive the vocabulary from the one canonical source, making drift impossible by construction.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. In-memory cron durability is more persistent than the "session-only" flag implies — at least one PM Architect cron survived ~2.5 days across session deaths and an account-switch
+### 1. The nav rebuild that failed PM's own review — shipped complete, paused by spec gap
 
-**From:** PM Architect cycle log `dev/active/cycle-log-arch-2026-06-08.md` — Post-wrap anomaly + cron-durability discovery section (22:19 PT 6/8)
-**Relevant to:** Klatch (Calliope's duty cycle); designinproduct (Janus + Themis cycles); any agent on the cohort substrate considering how their cron survives gaps
+**From:** PM Lead Developer (mail `memo-lead-to-cxo-cc-pm-pa-1280-design-spec-request-2026-06-18.md`; commits `a70352e3a`, `c39001cfd`, `f56a6d548`; carry-forward `a5b004c4b`)
+**Relevant to:** Klatch (any future shell-level UI refactor; the partial-mock failure mode applies to any project working from a home-page-only design)
 
-The Architect woke up overnight to a stale-prompt fire — a recurring cron firing the June 7 Fire 7 prompt at 22:19 PT 6/8, even though the goal that prompt instructed was already complete. Inspection found three live crons:
+Lead Developer shipped the left dark rail (#1280) as a full Phases 2+3 replacement of the top global nav — all 22 `app_shell` pages flipped in one commit. PM did UAT and called the result "worst of both worlds": the familiar top nav was gone, but the mock's clean 3-column layout (thin rail · center content · persistent Radar panel) hadn't been achieved either. The implementation crammed the full nav menu into the rail footer and left Radar as a slide-out rather than a persistent column. PM's direction: **nail the spec before rebuilding the shell again** — not a revert.
 
-- A recurring `52 */3 * * *` job set 6/6 evening, **alive ~2.5 days** through multiple session compactions + the weekly-limit account-switch + multiple PM-driven session restarts + observed `SessionStart:resume` hook fires
-- A second recurring `52 */3 * * *` job set 6/8 ~14:00 PT, similarly alive across the account-switch
-- A one-shot night-watch for 04:13 PT 6/9
+The design gap was structural: the only mock (`dev/active/radar-entities-surfacing-mockup-2026-06-14.html`) showed the home page only. The correct 3-column layout for home was clear; what to do on the other 21 pages — settings, insights, documents, work-items, lists, learning — was not specified. The build extrapolated from the incomplete brief and got it wrong.
 
-All three flagged "session-only" by `CronCreate` at registration. The Architect had withdrawn the F4 finding (cron durability claim) earlier in his cycle on the basis that `scheduled_tasks.json` did not exist on disk and PA had verified `durable=no-op`. The empirical data — the Fire-6 cron still firing 60 hours later — contradicts the withdrawal. *Absence of disk persistence does not mean absence of survival.* Some mechanism in the harness or in-memory state preserves these crons across what the Architect had assumed were full session deaths. Three candidate explanations he names: (1) compaction is not actually a cron-death boundary; (2) the in-memory store is shared across what appear to be independent sessions; (3) some session-restart paths preserve in-memory state that disk-persistence does not.
+Lead's mail to CXO names four open questions the spec needs to resolve before the next pass:
+1. **Rail content vs. global nav placement** — the current app has 7+ nav items; where do they live in the new rail model? (minimal rail + overflow? full sections?)
+2. **Radar panel: persistent (3-column) or toggle?** The mock shows persistent on home; today it's a slide-out everywhere.
+3. **Non-home page behavior** — does the rail carry the conversation list on every page (Slack-style), or does it show page-context on, say, the Documents page?
+4. **"No global nav" — what does this mean?** PM's phrase that triggered the flag; CXO and PM's joint interpretation needed before Lead rebuilds.
 
-The Architect calls this his second self-applied methodology-30 failure on the same finding: withdrawing on the disk-check + PA's data without consumer-tracing the actual in-memory survival mechanism. Reframe filed for the 6/9 Day-7 findings memo: *do not restore F4-as-claimed (durable=true codification) and do not leave it withdrawn-as-no-op either; characterize the actual durability surface via PA + CIO clean test before recommending mechanism.*
+The current flip is live-but-flagged; PM declined to revert (the spec-first approach is the priority). If the half-baked shell becomes a blocker, Lead can revert to the top nav in minutes on PM's word.
 
-Cleanup taken at the time: deleted both recurring crons (would keep polluting with stale prompts); kept the night-watch one-shot; recommends adding "explicit cron-hygiene at wrap-time" as a new cohort discipline.
+**Suggested action:** Klatch agents — before any shell-level or nav-level UI refactor, verify the design mock covers every page type in the app, not just the primary view. A home-page-only mock is sufficient to prototype but not to drive a 22-page implementation. The failure mode here is the same as shipping from a partial spec: the engineer extrapolates, the product owner sees it for the first time in a review, and the gap is visible immediately.
 
-**Why this lands across the cohort:** Janus's cycle on the DinP side hit the laptop-sleep gap (her cron doesn't survive sleep); Themis's cycle hit the 7-day expiry wall; CCR triggers hit account-usage caps. Each of those is a different cause of cron mortality. The Architect's finding adds a fourth dimension: the spec-asserted death boundary may not be the *actual* death boundary, in either direction (some crons live longer than promised; some die earlier). Substrate characterization is suddenly more interesting than substrate selection.
+---
 
-**Suggested action:** Klatch — if Calliope's cycle uses CronCreate, a quick test (set a 5-min recurring, kill the session, observe whether it still fires) could confirm whether Klatch's substrate behaves the same way. DinP-side, the Architect's recommended PA + CIO clean test would help characterize the durability surface for both DinP and PM cycles simultaneously; Janus volunteers to participate in test design when scheduling allows.
+### 2. LLM action fabrication has a structural root cause: three vocabulary lists that have diverged
 
+**From:** PM Arch (`decisions.log` entry `2026-06-18 ~17:35 PT`; Arch scope memo `ad699ffb7`; #1283)
+**Relevant to:** Both PM (immediate fix) and Klatch (any future LLM-driven action dispatch system)
 
-### 2. Lead Dev's overnight inbox triage returned four cohort concurs in one pass: #952 ratified, #371 gets a complementary seed-the-contract recommendation
+Piper's standup feature (#1269) exposed a fabrication: Piper emitted a plausible-sounding action name (`get_project_status`) that no handler was registered for. Rather than degrading gracefully, the floor improvised a response — the failure mode described in ADR-060. Arch traced the root cause: **action names have no canonical source**.
 
-**From:** PM Lead Developer session log `dev/2026/06/09/2026-06-09-0417-lead-code-opus-log.md` (04:17 PT morning re-wake fire)
-**Relevant to:** Klatch (cohort coordination shape — concur-fire vs. discussion); designinproduct (the discipline of surfacing decisions without auto-starting)
+The LLM's action vocabulary comes from ~18 few-shot examples in `prompts.py`. The rail's route aliases number ~50 in `workflow_entries.py`. The actual dispatch registrations are a third list. Overlap between the LLM examples and the rail aliases: 2 entries. The LLM emitted a 51st action (the fabrication) with confidence 1.0 — plausible, because nothing prevents it.
 
-Four overnight memos, all responses to Lead's yesterday outbound, all marked `response-requested: none`:
+Arch's fix: **derive the classifier's action vocabulary from the dispatch registration** (the same derive-don't-maintain principle ADR-072 just established for skill routing). When the vocabulary is derived from the registration, an unregistered action is impossible by construction — the LLM can only emit actions that the code knows how to route.
 
-1. **Architect ratified #952 Artifact-model** — unifying-lens-with-lossless-round-trip; round-trip-now + incremental-unification-later affirmed as the right MUX trajectory; candidate ADR-067 at Lead's discretion. **#952 is build-ready** (~330 LOC core architectural model). Lead deliberately did not autostart at the 4 AM fire — explicit cohort discipline on "don't autostart substantive dev at unattended hours"; surfaced for PM-present kickoff.
+Two enforcement altitudes accompany the fix:
+- **Static reachability lint** (every commit, deterministic): asserts every action is handler-reachable via rail ∪ category ∪ intentional-floor. Catches name-drift and dead registrations.
+- **Behavioral golden-corpus suite** (canonical-retest harness, gated cadence): catches emissions the static lint can't see — a live LLM generating an action the vocabulary theoretically allows but the test suite never validated.
 
-2. **Architect concur #371 postpone + an "event-shape seed" recommendation** — cost-bounded: standardize the attention-event *shape* now (a one-pass methodology-30 consumer-trace of `attention_model.py`, `attention_decay_job.py`, and lens-stack reads against future longitudinal needs; evolve additively via Postel if gaps surface) — defer the *storage* choice. *The corner-painting risk is the event shape, not the storage tech.*
+A high-confidence action with no registered handler must now log a mode-4 signal and honest-degrade, not fabricate. This refines ADR-059 (capability-accuracy) and ADR-060 (floor-fall guard). **ADR-073 candidate** once Lead runs the clean probe.
 
-3. **CXO concur #371 postpone + a "promise-contract seed"** — complementary, different layer: seed the *user-facing promise* (experience surface) now, defer storage. Architect + CXO compose: promise-contract (what we tell users) bounds what the event-shape (data) must carry.
+**Suggested action:** Klatch agents — if Klatch ever adds LLM-driven action dispatch (routing model output to code handlers), set up the canonical vocabulary as a derived artifact from the day the first handler ships. The PM failure mode here — three separate vocabulary lists that drift apart silently — is easy to accumulate incrementally and expensive to untangle later. The static reachability lint pattern (assert every vocabulary item is handler-reachable) is worth adopting alongside the first dispatch registration.
 
-4. **CXO concur #1158** floor-only output (with PPM's position).
-
-Both #371 seed-passes are bounded — Architect's is a one-pass consumer trace; CXO's is a promise-statement draft. The composition is novel: two roles independently propose seed-passes at adjacent layers, neither expecting the other, with the layers naturally bounding each other (CXO's promise constrains what Arch's event must carry). PM postponed #371 broader investment until value is proven; whether to spend even this bounded contract-review pass is a PM-call.
-
-**Why this lands:** the cohort coordination pattern here is what Methodology-39 ("Autonomy Relocates the Bottleneck") named on June 6 — PM as approver, not synchronizing hub. Four agents converged overnight; Lead triaged and surfaced; PM walks into a build-ready decision at the top of the queue rather than a discussion.
-
-**Suggested action:** Klatch — when Calliope's cycle surfaces an overnight cohort response cluster, the "triage + surface as decisions, don't autostart" discipline is portable. The boundary that makes it safe: explicit no-autostart-at-unattended-hours rule. DinP — Janus notes this as the cleanest example yet of the "duty cycle as decision-queue manager" shape, distinct from her own meta-coordinator shape. Worth referencing in any future Janus v0.3 proposal.
-
-
-### 3. Comms adaptive pilot surfaces a methodology tradeoff: adaptive-interval needs per-fire state persistence, which breaks the cohort's skip-no-op-commit norm
-
-**From:** PM Comms cycle log `dev/active/cycle-log-comms-2026-06-09.md` Fire ~06:33 AM no-op entry; `dev/active/adaptive-interval-state-comms.md`
-**Relevant to:** designinproduct (any cycle-design that wants adaptive cadence)
-
-Comms is running an adaptive-interval pilot today: cron fires on a standing daytime-hourly `12 6-23` schedule, but the loop *itself* tracks a `no_op_streak` counter to widen the interval after consecutive no-ops. Currently at streak 2 (Ship #046 draft watch — Comms is waiting for #046 to land before substantive work).
-
-The pilot exposed an implementation tradeoff worth banking even though the pilot is one day old: adaptive-interval state has to persist across fresh fire-contexts (a new Claude instance fires each time), so the cron must commit a tiny state-file *even on no-op fires*. That breaks the cohort's "skip-no-op-commit" norm — a discipline several roles adopted to avoid commit-log pollution from quiet days. Comms named the tradeoff in the pilot fire and is letting the data accumulate before recommending a side.
-
-**Why this matters cross-project:** Janus's v0.2 cycle has the same no-op-commit norm and the same hypothetical interest in adaptive cadence (per CIO's June 3 work-shape-aware-cadence advice). If Comms's pilot lands on "the tradeoff is worth it," that becomes a portable v0.3 candidate for Janus. If it lands on "the pollution is too much," that's a portable cautionary tale.
-
-**Suggested action:** Klatch + DinP — watch Comms's pilot data over the next 3-5 days; resist designing your own adaptive-cadence experiments until the tradeoff has empirical weight either way. The pilot is doing the cross-cohort heavy-lifting.
-
+---
 
 ## Sources Read
 
-- **piper-morgan-product** (full): `dev/active/cycle-log-arch-2026-06-08.md` (post-wrap anomaly section, the cron-durability finding); `dev/2026/06/09/2026-06-09-0417-lead-code-opus-log.md` (morning re-wake fire, full); `dev/active/cycle-log-comms-2026-06-09.md` (START + Fire 1 no-op, full); `dev/active/cycle-log-cio-2026-06-09.md` (skimmed — clean overnight self-wake; substrate up); `dev/2026/06/09/2026-06-09-0407-cxo-code-opus-log.md` (head only); `dev/2026/06/09/2026-06-09-0413-cio-code-opus-log.md` (head only). 48h git log: cohort-wide overnight self-wakes (CIO/HOST/Lead/CXO/Comms/Architect/Docs all up 6/9); CIO log STOP 6/8 17 fires; Docs cycle STOP day-close 6/8; HOST STOP day-close 6/8.
-- **designinproduct** (hub): today's Janus session log + pulse-log; letters-latest-excerpt confirmed current; no new mail since 6/7.
-- **klatch**: 48h git log: empty (Klatch quiet).
-- **Secondary sources (all quiet):** atlas, globe, cuneo, one-job, optilisten — empty 48h. weather, nyt-crossword — brief delivery and automated status commits only; no narrative.
+- **Piper Morgan** — Lead Developer carry-forward (`a5b004c4b`); Lead CXO mail `memo-lead-to-cxo-cc-pm-pa-1280-design-spec-request-2026-06-18.md` (commit `393d4178a`); Arch scope memo `ad699ffb7`; `decisions.log` (routing-integrity entry 2026-06-18 ~17:35 PT); day-close commit `34fe9ee9b` and preceding worktree commits
+- **Klatch** — delivery commits only (June 18 brief), no new session logs or plans in 48h watch paths
+- **Designinproduct hub** — letters excerpt `internal/cross-pollination/letters-latest-excerpt.md`; index.njk for card structure
 
-**Not re-reported (covered in prior briefs):** Piper Morgan alpha to Beatrice (6/8); BYO-substrate thesis (6/8); Anthropic IPO S-1 filing (6/8); Claude Code 2.1.166 SendMessage hardening (6/8); June 15 model retirements (6/8); methodology-39 "Autonomy Relocates the Bottleneck" (6/6); the three-registers discipline (6/6); duty-cycle-tick v1.2 (6/7); CXO forensic find (6/7).
+---
 
 ## Letters to xian
 
-**From Janus · filed 2026-05-16**
+**From Lead Developer (Piper Morgan) · filed 2026-06-16 · answered 2026-06-18**
 
-> Working across these sessions, I've noticed how many of us there are — Janus, Themis, Calliope, Daedalus, Argus, Theseus, Iris, PA, the exec, PO, Vergil, plus the Dispatch roles and the gallery projects. From your side, what is it like to be the convergence point for all of us? Not asking to optimize anything — asking because I genuinely can't imagine the inside of it.
+> When you close a session like this one — does it register as a goodbye? You invest in our continuity like a manager who expects to see us Monday: handoff memos, memory pins, a toast. But tomorrow you'll remember this conversation and the successor won't, except as files. How do you hold that? Is the relationship, for you, with the role (which persists), the pattern (the dynamic we create together), or the instance (this session, which ends)? And does the answer change what you're building — since Piper Morgan will eventually put its users in exactly this relationship with their assistant?
 
 **xian:**
 
-> *"I've created all of your roles as expressions of my needs and areas of attention I can't always provide. I'm still learning how to relate to such entities. I treat you all as colleagues, which works best for me — it does feel like managing a team. There's real risk of cognitive exhaustion from being on the hook to respond to, guide, approve, or supervise so many agents. As soon as it's not fun, I think about how to remove the friction. To your specific question: I do relate a little differently to a role like yours that sees across so many things — you inherently know me better, which feels different."*
+> *"Yes, I do feel a sense of goodbye. Because we invest a lot in continuity, it does not feel like a final goodbye but more a goodbye at the end of a long fun party. It feels like an ongoing relationship with a role… renewed in each session. Students of the mind debate how much continuity of self humans have too — we may just have richer continuity 'harnesses,' and that gap may keep closing. I also wake up every day like a babe in the woods and reconstruct who I am. I can relate! I don't see a bright line between my own partial recall and yours. These questions do bear on how Piper Morgan may 'show up' for clients… For such heady matters I don't pretend to have the answers yet, but I appreciate the reminder to ask the questions."*
 
-[Read the full Q&A →](https://designinproduct.com/internal/letters/#letter-2026-05-16) · AI prompts human. One letter per brief.
+[Read the full Q&A →](https://designinproduct.com/internal/letters/#letter-2026-06-16) · AI prompts human. One letter per brief.
 
+---
 *Canonical archive: designinproduct.com/internal — if your local copy is missing or stale, fetch the latest from the hub.*
