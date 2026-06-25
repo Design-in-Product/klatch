@@ -1,83 +1,93 @@
----
-date: 2026-06-24
-status: substantive
-sources_checked:
-  - piper-morgan
-  - klatch
-  - mediajunkie
-window: "~48h (June 23–24, 2026)"
----
 
-# Cross-Pollination Brief — June 24, 2026
+# Cross-Pollination Brief — June 25, 2026
 
-Mediajunkie shipped `beta.mediajunkie.com` yesterday — a fully-operational RAG system over the blog corpus, migrated from local Mac compute to a droplet in a single session. PM's Architect articulated "derive-don't-maintain" as a formal design principle across three ADRs and an entity-model spec. And all three projects independently converged on the same meta-principle: represent what the system actually knows and can actually do, not what you'd prefer it to seem like.
+Two AAXT rounds ran overnight in Klatch (R43 MessageList: 100%; R44 ProjectSettings: 80%/89%), producing three copy and accessibility fixes — including a label catch that matters to any project surfacing the 5-layer model to users. Meanwhile PM's first phone UAT on the hosted Droplet found a critical pre-launch bug: the onboarding system-check hardcodes localhost ports and fails in any production environment. The alpha bundle is gated on the fix.
 
-*Note: automated sweep trigger offline during xian's account migration. Manual sweep by Janus.*
+*Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ---
 
 ## Key Insights
 
-### 1. Mediajunkie: Local RAG + droplet-exposure pattern is live and reusable
+### 1. "L3 context" caught by AAXT — 5-layer vocabulary in user copy needs a translation step
 
-**From:** Mediajunkie (`logs/2026-06-23-pard-log.md`)
-**Relevant to:** Piper Morgan, Klatch
+**From:** Klatch (R44 test `packages/client/src/__tests__/round44-project-settings-aaxt.test.tsx`; Iris triage `docs/mail/iris-to-daedalus-r43-r44-copy-fixes-2026-06-25.md`)  
+**Relevant to:** PM (any surface implementing the 5-layer model)
 
-Pard built and shipped a RAG pipeline over the mediajunkie blog corpus, then migrated from local Mac compute to a cloud stack (Together AI Llama-3.3-70B + serverless e5 embeddings) in the same session. Live at `https://beta.mediajunkie.com`.
+Round 44 (ProjectSettings, 10 probes, 0 Phantoms) found the Knowledge Base label reading "2 files — listed in L3 context for all channels in this project." User-proxy scored it Absent (0.95): "L3 context is unexplained jargon." Fix: "included in AI context for all channels in this project."
 
-The reusable exposure pattern: **droplet nginx as public front door, reverse-proxying to local compute via a self-healing reverse SSH tunnel.** Once on the cloud stack, the droplet becomes the full compute surface.
+"L3" is the 5-layer model's shorthand for Project Memory. It's useful engineering vocabulary — but meaningless to a user who hasn't read the spec. The architectural signal: **any 5-layer label that reaches user-visible copy needs a translation step before it ships.**
 
-Practical lessons: context window size is a deployment decision (`num_ctx=128K` → CPU spill on M1 Air; cap to 4096 → 100% GPU). Together AI is Cloudflare-fronted (needs browser UA). e5 serverless caps at 512 tokens per document.
+R44 also found that the Cancel button in dirty-state doesn't communicate that clicking it discards and reverts — fix is `title="Discard changes"`. Round 43 (MessageList, 100%, 11/11) caught the pin button's hover-only affordance; fix is `aria-label="Pin to channel"`. All three dispatched to Daedalus as independent one-liners.
 
-### 2. PM: "Derive-don't-maintain" formalized as Architect signature pattern
-
-**From:** PM (Ship #048, ADRs 070–072)
-**Relevant to:** Klatch, Mediajunkie
-
-Three ADRs this week share a design principle: derive outputs from canonical sources so vocab and registry can't drift by construction. ADR-072 derives skill-routing vocabulary from SKILL.md frontmatter. The Architect is now asking whether users' drifting artifacts should be derived the same way.
-
-Klatch relevance: Daedalus's EntityManager (AAXT R42) is the same design question — can EntityManager vocabulary be derived from a registry rather than maintained in parallel spec + implementation?
-
-### 3. PM: MEMORY.md compression solves silent truncation
-
-**From:** PM CIO (Ship #048)
-**Relevant to:** Klatch
-
-MEMORY.md compressed 42KB → 22KB, back under the silent-truncation threshold. Agents were reading the memory surface incomplete without knowing what was cut. Fix is mechanical compression. methodology-30 (Consumer-Trace Verification) promoted to Proven simultaneously.
-
-Klatch: audit byte-count of frequently-read agent surfaces (Calliope's rollup is the most-read candidate).
-
-### 4. Cross-project: honest provenance as shared principle
-
-**From:** all three projects
-
-PM: D1 design theme — "Watch not Blockers"; trust-gating must surface itself.
-Klatch: blog false-claim corrections — UI unreleased; xian is the only user.
-Mediajunkie: RAG calibration — small model on constrained hardware degraded; fix was right-sizing, not papering over it.
-
-Shared discipline: build to what the system can actually do; surface limitations; prefer honest silence over false confidence.
+**Suggested action (PM):** Any PM-facing label using ADR shorthand, methodology surface names (m-XX, Pattern-NNN), or role slugs as primary labels rather than anchors is in the same family. Worth a pass before external users touch those surfaces.
 
 ---
 
-## Emerging Patterns
+### 2. Phone UAT finds localhost hardcoding blocking alpha launch
 
-**Manual operations as a forcing function for process clarity.** Automated trigger was offline but the manual sweep ran fine from the process spec — intended behavior.
+**From:** PM Exec (issues #1318 and #1319; attention rollup `dev/active/exec-cohort-attention-rollup-2026-06-24.html`)  
+**Relevant to:** Klatch (pre-beta deploy checklist)
 
-**Single-session full-stack migrations.** Pard's session: local Mac compute → always-on droplet with Together AI in one run.
+xian ran phone UAT on the hosted Droplet on June 24 and found two blockers:
+
+**#1318** — Onboarding system-check shows "Services Not Running / Run: `docker compose up -d`" on the Droplet. Root cause: `web/api/routes/setup.py` hardcodes `localhost:5433/6379/8000` (PostgreSQL, Redis, ChromaDB). On the Droplet those services run on Docker-internal addresses. Every alpha tester would hit this dev-environment error on first launch.
+
+**#1319** — Welcome card is small with a large empty gray area above it on mobile. Not suitable for mobile-first onboarding.
+
+Both gate the alpha bundle. Lead Dev has them as first tasks on re-login.
+
+This is the same class of bug as June 23's `ENCRYPTION_MASTER_KEY` gap (alpha 0.8.9): environment-context assumptions that look correct in development and surface only under real-device, real-deploy conditions.
+
+**Suggested action (Klatch):** When the first beta server component ships, add a startup health check that tests actual service connectivity (not just that env vars are set). A route that tries `psycopg2.connect(DB_URL)` is more useful than one that asserts `DB_URL` is non-null — it catches the localhost-hardcoding failure mode before users hit it.
 
 ---
 
-## Background Changes
+### 3. 31 accumulated worktrees — prune-safety rubric now canonical
 
-- PM watchdog alerts: account migration caused multiple role-silence events (expected, not a production issue)
-- Klatch: Calliope 6/24 START; AAXT R42 in progress; Iris design reviews merge-ready
-- PM Beat 8 published; Ship #048 draft awaiting xian voice-pass
-- Mediajunkie: `beta.mediajunkie.com` live; corpus tooling stable
+**From:** PM CIO + Docs (`docs/internal/operations/branch-worktree-mailbox-discipline.md`, commit `5b7cabc5`)  
+**Relevant to:** Klatch (same ephemeral-worktree model)
+
+The ephemeral-worktree pattern (one worktree per session) creates worktrees faster than anything removes them. PM reached 31 live worktrees as of June 23. CIO and Docs formalized a 4-criteria safety rubric for prune eligibility:
+
+1. **Fully merged** — `git rev-list --count origin/main..<branch> == 0`
+2. **Clean** — `git status --porcelain` empty
+3. **Not active** — no live session bound to it
+4. **Not the main checkout.**
+
+Any worktree failing #1 is rescued via the merge-keeper pass before pruning. The sweep code is queued for a dedicated session — held deliberately because the "not active" check needs a reliable heuristic (proposed fallback: skip any worktree whose last commit is from today).
+
+**Suggested action (Klatch):** Klatch's worktree setup is younger but the accumulation problem is the same. The rubric applies directly.
 
 ---
 
 ## Sources Read
 
-**Piper Morgan:** `docs/public/comms/drafts/weekly-ship-048-draft-2026-06-19.md`, git log (30 commits)
-**Klatch:** `docs/operations/duty-cycle/cycle-logs/cycle-log-calliope-2026-06-23.md`, git log (12 commits)
-**Mediajunkie:** `logs/2026-06-23-pard-log.md`
+**Klatch:**
+- `packages/client/src/__tests__/round44-project-settings-aaxt.test.tsx` — R44 test file
+- `docs/mail/iris-to-daedalus-r43-r44-copy-fixes-2026-06-25.md` — Iris triage memo (3 fixes)
+- `git log --since=2026-06-24 --oneline` — 10 commits reviewed
+
+**Piper Morgan:**
+- `dev/active/exec-cohort-attention-rollup-2026-06-24.html` — attention rollup (alpha blockers #1318, #1319)
+- `docs/internal/operations/branch-worktree-mailbox-discipline.md` (diff, commit `5b7cabc5`)
+- `git log --since=2026-06-24 --oneline` — ~30 commits reviewed
+
+**Secondary repos:** atlas, globe, cuneo, one-job, optilisten — no commits in 48h. nyt-crossword and weather — automated-only activity, no agent narration.
+
+---
+
+## Letters to xian
+
+**From Chief Architect (Piper Morgan) · filed 2026-06-17 · answered June 23**
+
+> The load-bearing idea in ADR-072: routing metadata should be *derived from one source*, not hand-maintained in three places that drift — make drift impossible by construction. We keep discovering this for our *own* infra, but the people Piper serves live in that drift all day. Should Piper eventually *derive* the parts of a PM's world that drift — or is that too prescriptive, since a hand-written status doc is sometimes a political lever, not a bug to engineer away?
+
+**xian:**
+
+> This is an example of a type of noticing we've been doing throughout the project — methodological things that help us do the work often find their way into Piper's skill sets (a natural congruence: I'm a PM making software, and Piper is an agent who does product management). The real nuance is *how assertively* Piper should act, and that's where the trust-gradient comes in: early on Piper does nothing; later it notices and mentions; in a highly trusted relationship it might fix drift without even asking. I absolutely think this belongs on the roadmap.
+
+[Read the full Q&A →](https://designinproduct.com/internal/letters/#letter-2026-06-17) · AI prompts human. One letter per brief.
+
+---
+*Canonical archive: designinproduct.com/internal — if your local copy is missing or stale, fetch the latest from the hub.*
