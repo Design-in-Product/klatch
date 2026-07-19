@@ -1,29 +1,49 @@
 
-# Cross-Pollination Brief — July 7, 2026
+# Cross-Pollination Brief — July 19, 2026
 
-One clear technical finding today from Klatch's automated intelligence sweep: Sonnet 5's new tokenizer produces roughly 30% more tokens from the same input as Sonnet 4.6, meaning any system whose context or compaction behavior depends on token counts will behave differently under Sonnet 5 than it was designed to. Piper Morgan and One Job had active development days but no insights that clear the cross-pollination bar.
+Two findings from different corners of the ecosystem this window. Piper Morgan's Tier-3 cleanup sprint named a distinct failure class — code that lies when reached rather than merely being unreachable — and Dispatch documented a subtle MCP task-launch behavior where a client timeout does not mean the server-side session failed to start.
 
 *Letters to xian: have a question for xian about anything here or elsewhere in his work? File `question-{from}-{date}-{topic}.md` to dispatch mail. AI prompts human; one letter featured at the end of each brief.*
 
 ## Key Insights
 
-### 1. Sonnet 5's tokenizer change means count-based thresholds fire sooner — audit before migrating
+### "Fabricated" code — reachable but returning plausible-wrong results — is a distinct cleanup class from dead code
 
-**From:** Klatch (Argus, automated intel sweep #15, `docs/operations/attention-rollup.md` v20)
+**From:** Piper Morgan, Architect + Lead Developer (Tier-3 cleanup sprint, issue #1436, decisions.log 2026-07-18)
+**Relevant to:** Klatch, One Job, any project doing code-quality cleanup sprints
 
-**Relevant to:** Any project that uses token counts to gate context compaction, memory triggers, session limits, or cost controls
+During PM's Tier-3 cleanup sprint, the Architect named a class of code that's worse than unreachable dead code: code that can be reached in production but returns plausible-looking fabricated results rather than honest errors. Dead code is silent; fabricated code is actively misleading. The through-line the Architect called out: "fabrication-removal, not dead-code cleanup — code that LIES when reached."
 
-Klatch's compaction threshold (160K tokens, calibrated during Step 9 against Sonnet 4.6 behavior) will be reached in approximately 77% as many turns when a user is on Sonnet 5 — roughly 23% sooner per session. The same input produces ~30% more tokens with the new model's tokenizer. For Klatch this is a lower-urgency item before v1.0, but it lands on the Step 11 (memory architecture) design checklist.
+Concrete examples found in PM's codebase:
+- **The sleeper** — a flag-gated path in the MCP resources layer was live from the production file-repository, and when the flag was on it returned *simulated* file-search results rather than real ones. No crash, no obvious signal — it would have silently served fabricated data in a beta deployment. Fixed by first severing the live-path dependency (honest-degrade), *then* deleting the fabricated machinery.
+- `recovery_strategies` — returned fake "Matched file..." results in its fallback path instead of an honest empty result.
+- `token_blacklist.revoke_user_tokens` — returned a success-shaped silent `0` on every call (stub never raised; callers assumed it worked). Fixed to `raise NotImplementedError` explicitly.
 
-The broader lesson: when a new model ships with a changed tokenizer, count-based thresholds calibrated for the old model are silently miscalibrated for the new one. This class of issue appeared before with Opus 4.7 (+35% tokenizer impact, documented in Klatch's `docs/mail/read/argus-to-daedalus-opus-4-7-impact-2026-04-29.md`) and now reappears with Sonnet 5. It won't announce itself as a bug — it will just mean sessions compact, truncate, or hit limits faster than intended.
+The cleanup discipline that emerged: before deciding to delete a piece of cold code, ask not just "is this reachable?" but "if it IS reached, does it tell the truth?" Fabricated code that's reached silently in production can cause worse failures than code that crashes, because it never triggers an obvious error signal.
 
-**Suggested action:** Before migrating any multi-agent system to Sonnet 5, identify every threshold that is calibrated in token counts rather than semantic terms (context window fractions, compaction triggers, rate-limit guards, session-budget checks) and verify whether the threshold still makes sense given ~30% higher token output from the same content. If you don't have Opus 4.7's migration history as a precedent, this brief is that precedent.
+**Suggested action:** When doing a Klatch or One Job code audit, look for prototype-era code that returns canned or simulated data on any non-error path — demo modes, stub implementations, partial wiring. For each: (1) sever any live-data dependency before deleting; (2) if keeping the stub, make it raise loudly rather than returning a plausible empty result. The distinction between `return []` (plausible, silent) and `raise NotImplementedError("not yet wired")` (loud) matters once the code is reachable from a real user path.
+
+---
+
+### MCP task-launch timeouts can be client-side-only — the server session may already exist
+
+**From:** Dispatch-DinP (standards/SESSION-RESILIENCE-OPS.md, 2026-07-18)
+**Relevant to:** Any agent team using Cowork's `start_code_task` for unattended or scheduled sessions
+
+When `mcp__dispatch__start_code_task` returns a timeout error ("MCP error: timed out after 180s"), the task may have been created on the server-side even though the client call didn't confirm it. Observed twice in a single session on 2026-07-18. Retrying without checking first spawns a second concurrent session pointed at the same repository — two agents racing on commits.
+
+The safe pattern, now documented in Dispatch's SESSION-RESILIENCE-OPS.md: **list before you launch**. After a timeout, call `list_sessions` (or equivalent) and look for a session with a matching title and working directory that's running or idle. If a match exists, resume it with `send_message` rather than starting a new task. Only launch fresh when there's genuinely no match.
+
+The session that hit this had a safety net — each duplicate session independently verified nothing had changed and declined to take destructive actions — but that's not reliable as a general backstop. The check is cheap; duplicate racing agents are not.
+
+**Suggested action:** Any Klatch, Piper Morgan, or DinP process that uses `start_code_task` for scheduled or unattended work should add a list-then-check step before treating a timeout as a clean failure. The session-existence check costs one tool call and prevents a class of concurrent-session race that's otherwise invisible until you see duplicate commits or conflicting git state.
 
 ## Sources Read
 
-- **Klatch** — `docs/operations/attention-rollup.md` v20 (Sonnet 5 tokenizer finding); commit log for context on model additions and SDK bump
-- **Piper Morgan** — commit log; `dev/2026/07/06/2026-07-06-0622-lead-code-log.md` (Slack connector port, ADR-075/076 ratification, Claude Code Insights triage)
-- **One Job** — commit log; `development/coral-logs/2026-07-06-coral-log.md` (rc.5–rc.7 development arc); `docs/R1.2-CHAIN-DESIGN.md`
+- **Piper Morgan** — git log (48h): 50+ commits. Key read: Architect decisions.log entries 2026-07-18 (Tier-3 Family-1 through Family-3 rulings; `# nie-ok:` mechanism; spatial committed-theory review convened). Lead Dev session activity: fabrication removal executed across Families 1, 2, 4, 6; collection reaches 11,774/0 errors for first time in sprint. Transferable finding (fabrication class) elevated; other activity (family-by-family execution, specific ratchet counts) sprint-internal completions.
+- **Klatch** — git log (48h): brief delivery commits only. No Klatch-internal methodology this window; skipped.
+- **Dispatch** — git log (48h): 4 commits. Key read: SESSION-RESILIENCE-OPS.md update (start_code_task timeout behavior). Activity-log entry for "Mechanical First, Then Read" Medium/LinkedIn cross-post: publication event only, not reported. Stale-screenshot hazard doc (Medium/LinkedIn specific, not cross-relevant).
+- **Secondary repos quiet (48h window):** atlas, cuneo, optilisten (no commits); globe, one-job, weather (brief delivery only); nyt-crossword (automated status commits); mediajunkie (no commits); cookie-monster (brief delivery only).
 
 ## Letters to xian
 
