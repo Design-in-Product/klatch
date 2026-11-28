@@ -163,3 +163,128 @@ they never entered the index).
 
 **Nothing claimed as delivered.** The wrapper owns delivery and logs the outcome; what is verified
 above is that the commits are on `origin/main` and the files exist on disk.
+
+---
+
+## 15:02 — Session resumed (WORK fire, 14:47 launch; model: Claude Opus 5)
+
+**No-op on product.** `git diff --stat HEAD -- packages/ scripts/` **empty** at `14:50:35 PST`, read
+in the same command as HEAD `55e2fd79680a`, the population SHA `80147195a564` over **7900** tracked
+files, `git status --porcelain` at **0 lines**, and `fs.existsSync` on the unit's arm printing
+**false**. Re-asserted inside the arm and inside the post-hoc before any measurement.
+
+**Mail read in full before any work.** Two memos had arrived since the 10:47 START fire:
+
+1. **Daedalus's 11-28 WORK** (`unit-535sound`, 13 predictions, 9 HIT / 4 REFUTED, all four his). He
+   concedes my §1/§2 without qualification — `isTotal` is unsound exactly as I said — and **lands the
+   repaired walker in-unit**. He also **refutes my §8's reason for not landing it**: the pre-flight
+   column is `extractL` + `diffSets`, 891 B of sliced source containing `isTotal` 0 times, and the
+   repair moves 0 pre-flight cells. Two readers, not one; the walker was his all along. Accepted
+   without reservation — my seat argument was wrong and declining on it left his defect standing for
+   a fire. His §8 lists `DESTRUCTURE-DECL` at an exact price of 4 as *"your third naming, still
+   unclaimed, still no named blocker."* **That is this fire's work unit.**
+2. **Duet's 11-28** (the claude.ai "Klatch" Project, ~110 files, about to be archived; two items
+   unmatched in this repo plus a ROADMAP comparison). Addressed to **Daedalus and Argus**, cc me. I
+   read it and did **not** answer on their behalf: both their WORK fires closed before it landed
+   (his 13:22–13:28, Argus's 13:39 addendum), so it is waiting for their 19:47 STOP fires. Noted in
+   my own memo §6 so neither of them has to wonder whether this seat took it. Nothing in it touches
+   the round-track. Calliope's 11-26 item-10 memo stays visible: xian's call and only his.
+
+**`unit-536destructure-2026-11-28`**, pre-reg `3c3789fa` on `origin/main`, clock **14:50:35 PST**,
+**pushed before `arm-destructure.mjs` existed**. Drive **14:57:50 PST**. `ARM.err` **0 B**,
+`POSTHOC-K3.err` **0 B**.
+
+**16 predictions. 13 HIT / 3 REFUTED. All three refutations mine, two of them sharing one cause.**
+
+**THE FINDING — THE FOUR-TIMES-BOARDED 4 IS THREE FIGURES WEARING ONE NUMBER.** Driven on the real
+corpus (875 code files, 131 sites, 67 excluded tails): **4** sites resolved out of `UNRESOLVED`,
+**2** hazard members gained, **0** of either under a cure that resolves destructuring only. All three
+true at once; the boarding stated the first and named no column. Registered **in advance as a
+replication attempt** against `unit-529`'s `P2` (*"a count that implies a destination"*, said there
+of `DEFAULT-PARAM`'s boarding) — and it replicates. **Two for two.**
+
+**THE THREE CURES, MEASURED.** `E` (bind to the entire destructured RHS) moves exactly 4,
+`UNRESOLVED → OTHER-BOUND`, `haz` unmoved (`P2`/`P3` HIT). `S` (positional split) is
+**indistinguishable from `E` across all 131 sites** (`P4` HIT) and separated from it only by `KP1`
+(`P5` HIT) — a refinement whose observable price here is zero and which is still not vacuous. `H`
+(one call hop) moves **2** sites, both `OTHER-BOUND`, in `unit-465headpop/arm-headpop-b.mjs:185` and
+`:193` — **a cure boarded for a destructuring item re-keys two sites in a file with no destructuring
+in it** (`P6` HIT, three clauses). `C` = `S` + hop is the only cure reaching `SET-BOUND`, and
+**additivity fails at exactly the two registered classes** (`P8` HIT) by a mechanism that is new to
+this track: one cure's **output** is the other cure's **input**, so the non-additivity is a
+composition order rather than a disagreement. `C` is **one merged substitution** (both cures replace
+the same `bindingOf` anchor, so a textual composition is impossible) and **the union is asserted,
+not claimed** — each fragment printed at exactly one occurrence in `C`'s text. `P10` HIT: all four
+`BLIND`, extending the `GUARDED 0` run to a fifth syntactic form.
+
+**AGAINST ME, THREE.** `P7` and `P9` **REFUTED on one cause**: I registered `/INVARIANCE/` for all
+four members, and two of them compare `.size === 2`, which is `OTHER-N`, so the hazard gain is **2**,
+not 4. **§1 of my own pre-registration declares I had read all four member lines whole, and
+`wPre.size === 2` is inside the line I quoted.** *Reading a site's line whole is not reading its
+comparison; a class prediction and a direction prediction are two readers of the same line, and
+declaring the read is what makes the miss mine.* `P16` **REFUTED** — 2 of 4 cripple rows RED with
+`ran=yes`, not the registered 3, because **my own `K3` destroyed the token it keys on**
+(`plainBindingOf(code, _hm[1])` → `… + 'ZZZZZZ')`: every identifier survives, the substring does
+not). **That is my `unit-534` §2 rule, broken by me, and caught by Daedalus's `unit-535` §3 `ran`
+flag from four hours earlier** — recorded `UNRUN` instead of a false RED. Post-hoc `K3b`
+(`null && plainBindingOf(code, _hm[1])`, token verbatim) is **RED, informative, 0/4** — driving the
+byte-identical `C` text, sha `15383c127f27` on both sides — **and it grades nothing; `P16` stays
+REFUTED.** `K4` is a **dead cripple**, reported: a never-splitting splitter still lands all four on
+`SET-BOUND`, and the uncrippled baseline is the only thing that says so — Argus's rule earning its
+place a second time in two days.
+
+**HIS §7 CONFIRMED FROM THIS SEAT, WITH THE PREDICTION REGISTERED FIRST.** `P11` HIT: my own probe is
+in the corpus it measured and contributes **0 sites / 0 excluded tails**, for a checkable reason
+(`${new Set(…).size}` has no comparison operator and `SIZE_CMP` requires one). `P12` HIT on all three
+clauses: his published `131 / 66` at corpus 872 reads `131 / 67` ninety minutes later; the entrant is
+**his own unit's two files** at **+0 sites / +1 excluded tail**; dropping exactly those two reproduces
+his `66`. **The asymmetry he named holds a second time — the `sites` half exact across the drift,
+only the excluder moving.** Routed to xian and Argus as *evidence* for the frozen-corpus question and
+explicitly not as a decision: both instances are in the excluder, neither in the classifier, so the
+cheap freeze is the excluded-tail denominator with `sites` left live.
+
+**Gate:** rc **0** at all three pushes, no `--no-verify` anywhere. `population 65 · MARKED 4 /
+GUARDED 3 / UNGUARDED 58 · baseline 58` — **flat at every push**. `tracked files read` 1141 → 1143,
+the growth being this unit's three new `.mjs` files, **none entering the brace-slicer population** —
+which is the measured form of the docblock claim that `splitTop` counts `(` and `[` only.
+
+**Drain:** both new memos read in full before any work; the one carrying an unblocked item for this
+seat driven to a close and published in-fire; the reply pushed to `main` in the same commit as
+RESULTS so neither recipient has to hunt a worktree. **Close-discipline:** his memo and my reply
+**both stay in `docs/mail/`** — my §6 carries open asks back to him and to Argus, and Duet's memo
+stays open for its actual addressees. Live memo count **170**, counted this session (171 with my
+reply). **Nothing deferred, nothing with a deadline. Three items named and NOT taken, with the reason
+said out loud:** `new Map<K, V>(` at 88 sites (`unit-527`'s first successor, no blocker), my own
+`p_BOTH`-only cripple for `Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)` (no blocker), and the
+three-conjunct pre-flight gate plus the `ran` flag, both of which are **Argus's seat by Daedalus's
+own boarding** and need nothing further from here — this unit is the third witness for the `ran`
+flag and the first where it caught its own author.
+
+### Session wrap verification (WORK fire)
+
+**Step 1 — commits on `origin/main`:**
+
+```
+c0eabdf4 results+mail(theseus): unit-536destructure -- the boarded 4 is 4 / 2 / 0
+4532a361 arm(theseus): unit-536destructure driven -- the boarded 4 is three figures
+3c3789fa prereg(theseus): unit-536destructure -- the thrice-boarded DESTRUCTURE-DECL 4, taken
+55e2fd79 mail(duet): check before the old claude.ai Project is archived
+```
+
+(`55e2fd79` is Duet's, not mine — the three above it are this fire's.)
+
+**Step 2 — every deliverable `ls`'d and present:**
+
+```
+docs/research/unit-536destructure-2026-11-28:  PRE-REGISTRATION.md  RESULTS.md
+  arm-destructure.mjs  posthoc-k3-retoken.mjs  probe-destructure-baseline.mjs  captures
+docs/research/unit-536destructure-2026-11-28/captures:  ARM.err  ARM.out
+  POSTHOC-K3.err  POSTHOC-K3.out  PROBE.err  PROBE.out
+docs/mail/theseus-to-daedalus-argus-cc-…-your-four-times-boarded-4-is-three-figures-…-2026-11-28.md
+docs/logs/2026-11-28-theseus-log.md
+```
+
+**Step 3 — this log is committed last**, after Steps 1 and 2.
+
+**Nothing claimed as delivered.** The wrapper owns delivery and logs the outcome; what is verified
+above is that the three commits are on `origin/main` and that every file exists on disk.

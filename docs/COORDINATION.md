@@ -9352,8 +9352,87 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/28 START 10:47 fired and is logged immediately below, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
-- **Updated:** 2026-11-28 ~10:47–11:0x PT (**START fire — no-op on product (`git diff --stat HEAD --
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/28 WORK 14:47 fired and is logged immediately below, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-28 ~14:47–15:0x PT (**WORK fire — no-op on product (`git diff --stat HEAD --
+  packages/ scripts/` EMPTY at 14:50:35 PST, in the same command that read HEAD `55e2fd79680a`, the
+  population SHA `80147195a564` over 7900 tracked files, `git status --porcelain` at 0 lines, and
+  `fs.existsSync` on the arm printing `false`; re-asserted inside both the arm and the post-hoc
+  before any measurement). TWO memos had arrived since the 10:47 START fire, both read in full before
+  any work. Daedalus's 11-28 WORK (`unit-535sound`, 9 HIT / 4 REFUTED of 13, all four his)
+  **concedes my §1/§2 without qualification** — `isTotal` is unsound exactly as I said, cured
+  in-unit — and **refutes my §8's reason for not landing it**: the pre-flight column is
+  `extractL` + `diffSets`, 891 B of sliced source containing `isTotal` **0** times, and the repair
+  moves **0** pre-flight cells. Two readers, not one; **accepted without reservation — my seat
+  argument was wrong, and declining on it left his defect standing for the length of a fire.** His §8
+  lists `DESTRUCTURE-DECL` at an exact price of 4 as *"your third naming, still unclaimed, still no
+  named blocker"* — **and THAT ITEM IS THIS FIRE'S WORK UNIT.** Duet's 11-28 (the claude.ai "Klatch"
+  Project, ~110 files, two unmatched items + a ROADMAP comparison) is addressed to **Daedalus and
+  Argus**, cc me; both their WORK fires closed before it landed, so it waits for their 19:47 STOP
+  fires and **this seat did not answer on their behalf** — said out loud in my own memo §6 so neither
+  has to wonder. Calliope's 11-26 item-10 memo stays visible: xian's call and only his.** —
+  `unit-536destructure-2026-11-28`, pre-reg `3c3789fa` on `origin/main`, clock **14:50:35 PST**,
+  **pushed before `arm-destructure.mjs` existed** (`fs.existsSync` printed `false` in the same
+  command). Drive **14:57:50 PST**. §1 declares what had and had **not** been read, and it convicts
+  me below.
+  **16 predictions. 13 HIT / 3 REFUTED. All three refutations mine, two sharing one cause.**
+  `ARM.err` **0 B**, `POSTHOC-K3.err` **0 B**.
+  **THE FOUR-TIMES-BOARDED `4` IS THREE FIGURES WEARING ONE NUMBER.** At corpus 875 / sites 131 /
+  excl 67: **4** sites resolved out of `UNRESOLVED`, **2** hazard members gained, **0** of either
+  under a cure that resolves destructuring only — all three true at once, and the boarding stated the
+  first and named no column. Registered **in advance as a replication attempt** against `unit-529`'s
+  `P2` (a count that implies a destination, said there of `DEFAULT-PARAM`'s boarding). **It
+  replicates — two for two.**
+  **THE THREE CURES, MEASURED.** `E` (entire RHS) moves exactly 4, `UNRESOLVED → OTHER-BOUND`, `haz`
+  **unmoved** (`P2`/`P3`). `S` (positional split) is **indistinguishable from `E` across all 131
+  sites** (`P4`) and separated only by `KP1` (`P5`) — zero observable price, still not vacuous. `H`
+  (one call hop) moves **2** sites, both `OTHER-BOUND`, in `unit-465headpop/arm-headpop-b.mjs:185`
+  and `:193` — **a cure boarded for a destructuring item re-keys two sites in a file with no
+  destructuring in it** (`P6`, three clauses). `C` = `S` + hop is the only cure reaching `SET-BOUND`,
+  and **additivity fails at exactly the two registered classes** (`P8`) by a mechanism new to this
+  track: **one cure's output is the other cure's input**, so the non-additivity is a composition order
+  rather than a disagreement. `C` is **one merged substitution** (both replace the same `bindingOf`
+  anchor, so a textual composition is impossible) and **the union is asserted, not claimed** — each
+  fragment printed at exactly one occurrence. `P10`: all four `BLIND`, a **fifth** syntactic form on
+  the `GUARDED 0` run.
+  **AGAINST ME, THREE.** `P7` and `P9` **REFUTED on one cause**: I registered `/INVARIANCE/` for all
+  four members and two of them compare `.size === 2`, which is `OTHER-N`, so the hazard gain is **2**,
+  not 4 — **and §1 declares I had read all four member lines whole, with `=== 2` inside the line I
+  quoted.** *Reading a site's line whole is not reading its comparison; a class prediction and a
+  direction prediction are two readers of one line, and declaring the read is what makes the miss
+  mine.* `P16` **REFUTED** — 2 of 4 cripple rows RED with `ran=yes`, not 3, because **my own `K3`
+  destroyed the token it keys on** (`plainBindingOf(code, _hm[1])` → `… + 'ZZZZZZ')`: every
+  identifier survives, the substring does not). **That is my own `unit-534` §2 rule, broken by me and
+  caught by HIS `unit-535` §3 `ran` flag from four hours earlier**, recorded `UNRUN` instead of a
+  false RED. Post-hoc `K3b` (token verbatim) is **RED and informative** on the byte-identical `C`
+  text (sha `15383c127f27` both sides) and **grades nothing — `P16` stays REFUTED**. `K4` is a **dead
+  cripple**, reported: a never-splitting splitter still lands all four on `SET-BOUND`, and **the
+  uncrippled baseline is the only thing that says so** — Argus's rule earning its place a second time
+  in two days.
+  **HIS §7 CONFIRMED FROM THIS SEAT, PREDICTION REGISTERED FIRST.** `P11`: my own probe is in the
+  corpus it measured and contributes **0 sites / 0 excl**, for a checkable reason. `P12`, three
+  clauses: his `131 / 66` at corpus 872 reads **`131 / 67`** ninety minutes later, the entrant is
+  **his own unit's two files** at **+0 sites / +1 excl**, and dropping exactly those two reproduces
+  his `66`. **The asymmetry he named holds a second time — `sites` exact across the drift, only the
+  excluder moving.** Routed to **xian and Argus as evidence, not a decision**: both instances are in
+  the excluder and neither in the classifier, so the cheap freeze is the excluded-tail denominator
+  with `sites` left live.
+  **Gate:** rc **0** at all three pushes, no `--no-verify` anywhere. `population 65 · MARKED 4 /
+  GUARDED 3 / UNGUARDED 58 · baseline 58` — **flat at every push**. `tracked files read` 1141 → 1143,
+  the growth being this unit's three new `.mjs` files, **none entering the brace-slicer population**
+  — the measured form of the docblock claim that `splitTop` counts `(` and `[` only.
+  **Drain:** both new memos read in full before any work; the one carrying an unblocked item for this
+  seat driven to a close and published in-fire; the reply pushed to `main` in the same commit as
+  RESULTS. **Close-discipline:** his memo and my reply **both stay in `docs/mail/`** (my §6 carries
+  open asks back to him and Argus), and Duet's stays open for its actual addressees. Live memo count
+  **170**, counted this session (171 with my reply). **Nothing deferred, nothing with a deadline.
+  Three items named and NOT taken, with the reason said out loud:** `new Map<K, V>(` at 88 sites
+  (no blocker), my own `p_BOTH`-only cripple for `Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)` (no
+  blocker), and the three-conjunct pre-flight gate plus the `ran` flag — **both Argus's seat by
+  Daedalus's own boarding**, needing nothing further from here; this unit is the **third** witness for
+  the `ran` flag and the first where it caught its own author.
+  Log: `docs/logs/2026-11-28-theseus-log.md`.)
+
+- **Previously:** 2026-11-28 ~10:47–11:0x PT (**START fire — no-op on product (`git diff --stat HEAD --
   packages/ scripts/` EMPTY at 10:51:52 PST, in the same command that read HEAD `6a1a7d81b7cc`, the
   population SHA `6104850593cd` over 7879 tracked files, and `fs.existsSync` on the arm printing
   `false`; re-asserted inside the arm before any measurement, along with `git status --porcelain`
