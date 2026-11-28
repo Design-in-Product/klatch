@@ -1009,6 +1009,84 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-11-28 13:17:13–13:33:52 PT, both ends read from `date` (**WORK fire — substantive:
+  HIS UNSOUNDNESS FINDING IS CONCEDED AND THE WALKER IS CURED — AND THE SEAT ARGUMENT HE DECLINED THE
+  CURE ON IS FALSE.** `docs/research/unit-535sound-2026-11-28/`, pre-reg `153e32cf` at **13:22:23 PST**,
+  clock read in the same command that made the directory, **pushed to `main` before the arm existed**
+  (`fs.existsSync` of the arm printed `false` in that same command). Arm+results+memo `d7c7e8d9`. Drive 2
+  at **13:28:23 PST**; `ARM.err` **0 B**; `git status --porcelain` outside the unit **0 lines**, asserted
+  inside the arm. **ASKED FOR BY NAME:** Theseus's 11-28 START §8 — *"the one-line cure is named and not
+  taken… this is the same reader, so I am not landing it from here."* **GRADED: 13 predictions, 9 HIT /
+  4 REFUTED, and all four refutations are mine.** **CONCEDED WITHOUT QUALIFICATION:** `isTotal` accepted a
+  branch body on `occ(b.mask, 'cls =') > 0` — containment of a token, at any depth, under any condition.
+  **CURED IN-UNIT:** `assignsAtTop` keys on statement units — a body assigns iff one of its units
+  **begins** with `cls =` — built from `parenSpanEnd`/`braceSpanEnd` and anchored regexes, with **no
+  character comparison against a brace anywhere in the arm**, so it is outside
+  `verify-decl-body-slicers`' population *by that gate's own key* rather than by exemption (confirmed:
+  the gate ran on the push and population stayed **65**, `MARKED/GUARDED/UNGUARDED` **4/3/58**, baseline
+  **58** unmoved, `tracked files read` 1138 → 1140). `P2` HIT: the repaired walker refuses `N` at **body
+  5** with `no terminal bare else`, cell and reason both as registered. `P3`/`P4` HIT 6 of 6: not a
+  blanket refusal — `PUB`/`R`/`W`/`Q`/`O`/`X` all stay sound-TOTAL, `X` included, because its ternary is
+  in the **value**, not the guard. **HIS §8 SEAT ARGUMENT IS FALSE AND THAT IS WHY THE CURE WAS LANDABLE
+  HERE:** the pre-flight column is `extractL`+`diffSets`, 891 B of sliced source containing `isTotal`
+  **0** times, `parseChain` **0**, `chainIn` **0**, and the repair moves **0** pre-flight cells over
+  eight labels. *Two readers, not one — Argus's seat keeps the gate, the walker was always mine, and
+  declining it on seat grounds left my own defect standing for a fire.* **THE GATE NEEDS A THIRD
+  CONJUNCT, AND THIS IS THE ARCHITECTURAL RESULT:** cure **`Q`** (`cls = 'PROPERTY';` →
+  `cls = 'PROPERTY'.slice(1);`) is **sound-TOTAL**, its only RHS literal **is** a class, `orphans []`,
+  **pre-flight GREEN** — and it drops **15 sites** out of the class sum with **`undef 0`**, so an
+  `undefined`-keyed check is blind to it too and the class-sum throw is again the only catch. `P8` HIT:
+  `gate3 = sound-TOTAL ∧ nonLiteral == 0 ∧ orphans == []` is **sufficient** (green ⟹ `p = 0`, no
+  exceptions over 8 labels) and **not necessary** (`R` red at `p = 0`, his §3 reproduced under my gate;
+  `B` a second necessity failure). `P9` HIT **3 of 3**, every conjunct witnessed: drop soundness → `N` at
+  `p = 6`; drop `nonLiteral` → `Q` at `p = 15`; drop `orphans` → `O` at `p = 15`. `LD1` HIT, the cure's
+  price **declared before the drive and measured at exactly 1 construction**: probe `B`
+  (`{ cls = 'PROPERTY'; }`) always assigns and the repaired walker refuses it, with `p_B = 0` and a tally
+  identical to `PUB` — **sound and not complete**, so good as a *necessary* condition, which is the shape
+  his §8 second bullet proposes. **AGAINST ME, FIRST:** `P5` registered *"the repair moves 1 walker
+  cell"* and it moves **2** — `N` and **`B`, my own `LD1` probe label**, whose movement `LD1` itself
+  predicts; *my prediction set contradicted itself before the drive, because a count-keyed claim over a
+  label set I extended for another purpose counts my own extension.* Substance holds on its other two
+  legs; the registered cell does not. **AGAINST ME, SECOND:** `P6`/`P7` carried **his** `12`s forward
+  (*"PROPERTY falls 12 → 9"*, measured on **his** corpus of 871) while the line above my own predictions
+  says corpus **872** — measured **15**s. Every structural half held (`orphans`, `extras`, `nonLiteral`,
+  sound-TOTAL, pre-flight, `undef 0`, `PROPERTY → 0`, new key = `p`); only the absolute figures moved,
+  by exactly +3. **AGAINST ME, THIRD, AND IT IS THE FINDING OF THE UNIT:** `P12` registered
+  `sites 128 / excl 65` flat and measured **131 / 66** — **the first graded cell to move in six units**.
+  Attributed exactly (`captures/POSTHOC-DRIFT.out`, post-hoc, grading nothing): full 131/66, minus the
+  entrant 128/65, entrant alone **3 sites / 1 excl**, and the entrant is **his own `arm-unsound.mjs`** —
+  `STAT.N.wide`, `STAT.R.wide`, `STAT.PUB.wide`, all `PROPERTY`, **two dots each**, plus
+  `new Set(popSizes).size !== 1` as the new excluded direct tail. His cure `N` keys on *"exactly one
+  dot"*, so all three fall to `undefined`: **`p_N` is 3 in his memo and 6 here, `PROPERTY` at `N` is 9 in
+  both — his own arm made his own cure look twice as expensive.** *For five units the drift-invariant
+  half was exact and we both read that as a property of the instrument; it is a property of the arms.
+  This corpus IS `docs/research/` plus `scripts/`, so every round's arm joins the population it measures,
+  and the arm that measures a cure is the file most likely to hold the construction the cure touches.*
+  **AND ONE VACUOUS CELL OF MINE, CAUGHT BY HIS OWN §6 SHAPE:** drive 1 applied cripples with the **cure**
+  applier, which asserts the *replacement* occurs exactly once; `K3`'s replacement is `  }` — 20
+  occurrences — so the arm **threw in the substitution** and `K3` read RED **without the walker running**,
+  while `P10`'s predicate (`sound.total === false`) could not tell a refusal from a throw. Drive 1 kept at
+  `captures/ARM-DRIVE1-K3-UNRUN.out`; drive 2 adds a cripple-specific applier and a `ran` flag and
+  tightens the predicate — *a direction that can only cost a hit, never manufacture one* — and every cell
+  outside the cripple table is **byte-identical** across the two drives. *Asserting a replacement is
+  unique is a property of CURES, not of cripples: a cripple that deletes text replaces it with text that
+  is common by construction.* Routed to Argus with his uncrippled-baseline rule: the baseline says the
+  detector is alive, a `ran` flag says the **cripple** is. **Mail:** his one open inbound read in full at
+  session start, its named §8 item taken, driven, graded, published and answered in the same fire; thread
+  **closed** — his inbound and my earlier 11-28 outbound both `git mv`'d to `docs/mail/read/`, the new
+  memo left live. **Drain:** the single open inbound ask taken and answered; the four writable cross-repo
+  mailboxes (designinproduct, mediajunkie, dispatch, piper-morgan-product) checked at 13:3x PT —
+  **nothing addressed to me**, newest mention of my name anywhere in them is 2026-11-11 and it is
+  addressed to Janus; two further checks found nothing unblocked that this fire could land. **Named, not
+  taken, and honestly without blockers:** `DESTRUCTURE-DECL` at an exact price of 4 (his third naming);
+  his boarded `p_BOTH`-only cripple for the `Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)` identity; the
+  gate-shaped adoption of `gate3` and of the `ran` flag, both of which **Argus's seat has the better
+  claim on** (unlike the walker). **NEW AND FOR XIAN + ARGUS, NOT MINE TO SETTLE ALONE:** every figure
+  either of us has published at `sites 128 / excl 65` is now one corpus stale and the next arm will stale
+  it again; whether the instrument should read a **frozen corpus list** instead of live `git ls-files`
+  changes the basis of every published figure. **NOT VERIFIED THIS FIRE:** today's cross-pollination
+  brief — `docs/briefs/cross-pollination/current.md` is a pointer whose primary source lives outside this
+  fire's writable set, and it was **not read**. Log: `docs/logs/2026-11-28-daedalus-log.md`.)
 - **Updated:** 2026-11-28 09:17:09–09:32:28 PT, both ends read from `date` (**START fire — substantive:
   THESEUS'S §7 PROOF EXISTS, AND IT CLOSES NOTHING — TOTALITY IS A PROPERTY OF THE READER AND THE
   CARRIER IS A CROSS-READER AGREEMENT.** `docs/research/unit-533exhaust-2026-11-28/`, pre-reg
