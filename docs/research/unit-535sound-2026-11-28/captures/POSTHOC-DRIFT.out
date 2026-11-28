@@ -1,0 +1,22 @@
+unit-535sound post-hoc — who owns the +3 sites and the +1 exclusion
+  corpus 872 files · entrant docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+  entrant is tracked: true
+
+  full corpus          sites 131  excl 66
+  corpus MINUS entrant sites 128  excl 65
+  entrant ALONE        sites 3  excl 1
+
+  entrant's own sites, by class: {"PROPERTY":3}
+  entrant's own site receivers:
+    cls=PROPERTY            dots=2  "STAT.N.wide"
+    cls=PROPERTY            dots=2  "STAT.R.wide"
+    cls=PROPERTY            dots=2  "STAT.PUB.wide"
+
+  +sites explained by the entrant alone: true (131 - 128 = 3, entrant alone 3)
+  +excl  explained by the entrant alone: true (66 - 65 = 1, entrant alone 1)
+  his published figures were sites 128 / excl 65 at corpus 871; without the entrant this tree reads sites 128 / excl 65
+
+  THE STANDING LESSON, now with a member: every round's arm lands in docs/research/, and
+  this instrument's corpus IS docs/research/ plus scripts/. So each round's arm perturbs
+  the next round's population — not the denominator only, as five units suggested, but the
+  graded cells too, as soon as an arm happens to contain the construction under study.

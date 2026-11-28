@@ -1,0 +1,99 @@
+unit-535sound — the walker is mine, the repair is landable, and the gate still needs a third conjunct
+  HEAD 153e32cfece6 · clock 2026-11-28 13:26:54 PST · pre-reg 153e32cf
+  instrument slice 5737 B sha 5ad083c341b1 · defect present 1x
+  corpus 872 files · CLASSES 10
+
+§1 static — old walker vs repaired walker, and the two gate columns
+  label  chain sha      OLD   SOUND  |L|  nonLit  orphans               pre-flight  gate3
+  PUB    7afb92320891   yes   yes    10   0       []                    GREEN       GREEN
+  N      65731818cdb8   yes   no     10   0       []                    GREEN       RED
+  R      0f37342a9b41   yes   yes    10   0       [MAP-EXPR-SEEDED]     RED         RED
+  W      7afb92320891   yes   yes    10   0       []                    GREEN       GREEN
+  Q      0643158a37b3   yes   yes    10   1       []                    GREEN       RED
+  O      c1c39e00579c   yes   yes    10   0       [PROPERTY-SEEDED]     RED         RED
+  X      4b4a8ec94397   yes   yes    12   1       [(),SET-BOUND-SEEDED] RED         RED
+  B      2e77793202d6   yes   no     10   0       []                    GREEN       RED
+
+  why, where a walker refuses:
+    SOUND N     body 5: no terminal bare else
+    SOUND B     body 5: no statement-level assignment and no chain (1 units, none heads with an assignment)
+
+§2 drive — armA over the corpus
+  label  |M|    S      p      undef   excl   gate3
+  PUB    131    131    0      0       66     GREEN
+  N      131    125    6      6       66     RED
+  R      131    131    0      0       66     RED
+  W      83     83     0      0       32     GREEN
+  Q      131    116    15     0       66     RED
+  O      131    116    15     0       66     RED
+  X      131    106    25     0       66     RED
+  B      131    131    0      0       66     RED
+
+  class               PUB   N     R     W     Q     O     X     B     
+   SET-BOUND          36    36    36    18    36    36    11    36    
+   SET-EXPR           0     0     0     0     0     0     0     0     
+   MAP-BOUND          11    11    11    6     11    11    11    11    
+   MAP-EXPR           0     0     0     0     0     0     0     0     
+   OTHER-BOUND        34    34    34    28    34    34    34    34    
+   UNRESOLVED         7     7     7     7     7     7     7     7     
+   PROPERTY           15    9     15    14    0     0     15    15    
+   CALL               21    21    21    3     21    21    21    21    
+   RECEIVER-UNKEYED   7     7     7     7     7     7     7     7     
+   SET-TAIL-DIRECT    0     0     0     0     0     0     0     0     
+  *<undefined>        0     6     0     0     0     0     0     0     
+  *ROPERTY            0     0     0     0     15    0     0     0     
+  *PROPERTY-SEEDED    0     0     0     0     0     15    0     0     
+  *SET-BOUND-SEEDED   0     0     0     0     0     0     25    0     
+  * = not in CLASSES, so not counted by S
+
+§3 cripples on the REPAIRED walker — baseline first, every cripple property-keyed
+  SOUND  OLD   token  name                                    why (sound)
+  GREEN  GREEN kept   B0 UNCRIPPLED baseline (PUB)            bare else · 8 bodies
+  RED    GREEN kept   K1 PROPERTY body guarded (his N edit)   body 5: no terminal bare else
+  RED    GREEN kept   K2 PROPERTY assignment behind &&        body 5: no statement-level assignment and no chain (1 units, none heads with an assignment)
+  RED    RED   -      K3 terminal bare else DELETED           threw: K3 terminal bare else DELETED: replacement occurs 20 times, not once
+
+§4 the two readers, as source text
+  occurrences of isTotal      inside the sliced extractL+diffSets text: 0
+  occurrences of parseChain   inside the sliced extractL+diffSets text: 0
+  occurrences of chainIn      inside the sliced extractL+diffSets text: 0
+  reader slice 891 B sha 497a2c87b0e8
+  walker cells moved by the repair: 2 (N,B)
+  pre-flight cells moved by the repair: 0 — the column is computed by extractL+diffSets, which name neither walker
+
+§5 predictions, as registered
+  HIT     P1    his §1 reproduces: the ORIGINAL isTotal says total at N
+          old(N) total=true why="bare else · 8 bodies"
+  HIT     P2    the REPAIRED walker refuses N at body 5 with "no terminal bare else"
+          sound(N) total=false why="body 5: no terminal bare else"
+  HIT     P3    the repair is not a blanket refusal: sound-TOTAL with 8 bodies at PUB, R, W, Q, O (5 of 5)
+          PUB=true/bare else · 8 bodies · R=true/bare else · 8 bodies · W=true/bare else · 8 bodies · Q=true/bare else · 8 bodies · O=true/bare else · 8 bodies
+  HIT     P4    sound-TOTAL at X too — the ternary is in the value, not the guard
+          sound(X) total=true why="bare else · 8 bodies"
+  REFUTED P5    his §8 seat claim is FALSE: the repair moves 1 walker cell and 0 pre-flight cells, and the reader names neither walker
+          walker moved=[N,B] · cross-refs isTotal:0 parseChain:0 chainIn:0 · pre-flight column=[GGRGGRRG] computed without either walker
+  REFUTED P6    Q: orphans [] · nonLiteral 1 · sound-TOTAL · pre-flight GREEN · |M| 128 S 116 p 12 undef 0 · PROPERTY 12→0 · ROPERTY 12
+          orph=[] extras=[] nonLit=1 sound=true pf=true |M|=131 S=116 p=15 undef=0 PROPERTY 15→0 ROPERTY=15
+  REFUTED P7    O: orphans [PROPERTY-SEEDED] · nonLiteral 0 · sound-TOTAL · pre-flight RED · |M| 128 S 116 p 12 undef 0
+          orph=[PROPERTY-SEEDED] nonLit=0 sound=true pf=false |M|=131 S=116 p=15 undef=0
+  HIT     P8    gate3 is SUFFICIENT (green ⟹ p=0, no exceptions) and NOT NECESSARY (R is red at p=0)
+          sufficiency violations=[] · necessity violations=[R,B] · R gate3=RED p_R=0
+  HIT     P9    each conjunct is load-bearing, 3 of 3 witnessed: N (soundness), Q (nonLiteral), O (orphans)
+          drop soundness → N admitted at p=6 (true) · drop nonLiteral → Q admitted at p=15 (true) · drop orphans → O admitted at p=15 (true)
+  HIT     P10   cripple table on the repaired walker: baseline GREEN, K1/K2/K3 RED, 4 of 4, and no cripple deletes the token
+          B0=GREEN/token:true · K1=RED/token:true · K2=RED/token:true · K3=RED/token:null
+  HIT     P11   the ORIGINAL walker is GREEN on K1 and K2 and RED on K3 — both token-keyed blindnesses exhibited, structural half intact
+          B0=GREEN · K1=GREEN · K2=GREEN · K3=RED
+  REFUTED P12   drift attributed: corpus 872 (his 871 + his own arm-unsound.mjs), sites 128 and excl 65 flat
+          corpus=872 sites=131 excl=66
+
+§6 LD1 — the declared price of the cure, measured
+  HIT     LD1   B (bare nested block) always assigns: repaired walker REFUSES it, old walker accepts it, and p = 0
+          sound(B)=false why="body 5: no statement-level assignment and no chain (1 units, none heads with an assignment)" · old(B)=true · p_B=0 · tally identical to PUB=true
+        price: 1 construction, named before the drive. The repaired walker is SOUND and NOT
+        COMPLETE, so it is usable as a necessary condition — which is the shape his §8 proposes.
+
+GRADED: 13 predictions, 9 HIT / 4 REFUTED
+  refuted: P5, P6, P7, P12
+
+git status --porcelain outside docs/research/unit-535sound-2026-11-28: 0 lines
