@@ -1,0 +1,148 @@
+=== unit-536destructure ARM ======================================================
+  pre-registration   3c3789fa (on origin/main before this file existed)
+  clock              2026-11-28 14:57:50 PST
+  HEAD               3c3789fae197
+  tracked files      7904   listing sha 3c3f8d6cd446
+  git status outside this unit   0 lines
+  packages/ + scripts/ diff     ""
+  frozen slice       7893 B  sha 37455314472e
+  bucketer slices    PARAM 64 B  DETECT 1034 B sha 425916052cbc
+  DESTR_SRC          "^[ \\t]*(?:export\\s+)?(?:const|let|var)\\s*\\[([^\\]\\n]*)\\]\\s*=\\s*(.*)$"
+  text PUB  7893   B  sha 37455314472e
+  text E    8260   B  sha 7a641f26a8b9
+  text S    8628   B  sha b22430f731e9
+  text H    8120   B  sha 2dbee27c5957
+  text C    8880   B  sha 15383c127f27
+  C is one MERGED substitution; the union with S and H is asserted, not claimed:
+    fragment DESTR_HEAD   in C 1  in S 1  in H 0
+    fragment HOP body     in C 1  in S 0  in H 0
+  population agreement  875 / 875 / 875 / 875 / 875
+
+─── KP / KN cells, all five labels ──────────────────────────────────────────────
+  OK   K0  regression: a plain bound Set is SET-BOUND under all five
+         want PUB=SET-BOUND/INVARIANCE/BLIND  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=SET-BOUND/INVARIANCE/BLIND  C=SET-BOUND/INVARIANCE/BLIND
+         got  PUB=SET-BOUND/INVARIANCE/BLIND  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=SET-BOUND/INVARIANCE/BLIND  C=SET-BOUND/INVARIANCE/BLIND
+  OK   KP1 P5: positional — kpA is kpOther. E is WRONG (whole-RHS grain), S and C are right
+         want PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=OTHER-BOUND/INVARIANCE
+         got  PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=OTHER-BOUND/INVARIANCE
+  OK   KP2 P5: same declaration, kpB — SET-BOUND under E, S and C
+         want PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+         got  PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+  OK   KN3 P13: OBJECT destructuring is out of scope under all five
+         want PUB=UNRESOLVED/INVARIANCE  E=UNRESOLVED/INVARIANCE  S=UNRESOLVED/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=UNRESOLVED/INVARIANCE
+         got  PUB=UNRESOLVED/INVARIANCE  E=UNRESOLVED/INVARIANCE  S=UNRESOLVED/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=UNRESOLVED/INVARIANCE
+  OK   KN4 P14: non-literal destructured RHS — whole RHS under E/S, hopped under C
+         want PUB=UNRESOLVED/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+         got  PUB=UNRESOLVED/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+  OK   KP5 P15: LD2 PRICED — brace-blind splitter mis-assigns kpQ, and S is WRONG
+         want PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+         got  PUB=UNRESOLVED/INVARIANCE  E=SET-BOUND/INVARIANCE/BLIND  S=SET-BOUND/INVARIANCE/BLIND  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+  OK   KP6 H alone: a name bound to a call whose callee returns a Set — only H and C reach it
+         want PUB=OTHER-BOUND/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=SET-BOUND/INVARIANCE/BLIND  C=SET-BOUND/INVARIANCE/BLIND
+         got  PUB=OTHER-BOUND/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=SET-BOUND/INVARIANCE/BLIND  C=SET-BOUND/INVARIANCE/BLIND
+  KP/KN failures: 0
+
+─── the real corpus ─────────────────────────────────────────────────────────────
+  corpus 875 code files
+  label  sites   excl   haz   guard
+  PUB    131     67     4     {"BLIND":4}
+  E      131     67     4     {"BLIND":4}
+  S      131     67     4     {"BLIND":4}
+  H      131     67     4     {"BLIND":4}
+  C      131     67     6     {"BLIND":6}
+
+  class               PUB    E      S      H      C      
+  SET-BOUND           36     36     36     38     42     
+  SET-EXPR            0      0      0      0      0      
+  MAP-BOUND           11     11     11     11     11     
+  MAP-EXPR            0      0      0      0      0      
+  OTHER-BOUND         34     38     38     32     32     
+  UNRESOLVED          7      3      3      7      3      
+  CALL                21     21     21     21     21     
+  PROPERTY            15     15     15     15     15     
+  RECEIVER-UNKEYED    7      7      7      7      7      
+  SET-TAIL-DIRECT     0      0      0      0      0      
+
+  UNRESOLVED under PUB: 7   bucket tally:
+    DEFAULT-PARAM          2
+    DESTRUCTURE-DECL       4
+    PARAM-NO-DEFAULT       1
+    ASSIGNED-ELSEWHERE     0
+    NO-DETECTOR            0
+    UNREADABLE             0
+  the 4 DESTRUCTURE-DECL members, keyed under every label:
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291:wPre
+      PUB=UNRESOLVED/OTHER-N  E=OTHER-BOUND/OTHER-N  S=OTHER-BOUND/OTHER-N  H=UNRESOLVED/OTHER-N  C=SET-BOUND/OTHER-N/BLIND
+      bindLine PUB=null E=290 S=290 H=null C=290
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292:wPost
+      PUB=UNRESOLVED/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+      bindLine PUB=null E=290 S=290 H=null C=290
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPre
+      PUB=UNRESOLVED/OTHER-N  E=OTHER-BOUND/OTHER-N  S=OTHER-BOUND/OTHER-N  H=UNRESOLVED/OTHER-N  C=SET-BOUND/OTHER-N/BLIND
+      bindLine PUB=null E=290 S=290 H=null C=290
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPost
+      PUB=UNRESOLVED/INVARIANCE  E=OTHER-BOUND/INVARIANCE  S=OTHER-BOUND/INVARIANCE  H=UNRESOLVED/INVARIANCE  C=SET-BOUND/INVARIANCE/BLIND
+      bindLine PUB=null E=290 S=290 H=null C=290
+
+─── per-site diffs against PUB ──────────────────────────────────────────────────
+  PUB → E   4 site(s) differ
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291:wPre                    UNRESOLVED/OTHER-N → OTHER-BOUND/OTHER-N  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292:wPost                   UNRESOLVED/INVARIANCE → OTHER-BOUND/INVARIANCE  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPre                    UNRESOLVED/OTHER-N → OTHER-BOUND/OTHER-N  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPost                   UNRESOLVED/INVARIANCE → OTHER-BOUND/INVARIANCE  bindLine null→290
+  PUB → S   4 site(s) differ
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291:wPre                    UNRESOLVED/OTHER-N → OTHER-BOUND/OTHER-N  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292:wPost                   UNRESOLVED/INVARIANCE → OTHER-BOUND/INVARIANCE  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPre                    UNRESOLVED/OTHER-N → OTHER-BOUND/OTHER-N  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPost                   UNRESOLVED/INVARIANCE → OTHER-BOUND/INVARIANCE  bindLine null→290
+  PUB → H   2 site(s) differ
+      docs/research/unit-465headpop-2026-11-14/arm-headpop-b.mjs:185:defFiles                      OTHER-BOUND/EMPTY → SET-BOUND/EMPTY/BLIND  bindLine 170→170
+      docs/research/unit-465headpop-2026-11-14/arm-headpop-b.mjs:193:defFiles                      OTHER-BOUND/OTHER-N → SET-BOUND/OTHER-N/BLIND  bindLine 170→170
+  PUB → C   6 site(s) differ
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291:wPre                    UNRESOLVED/OTHER-N → SET-BOUND/OTHER-N/BLIND  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292:wPost                   UNRESOLVED/INVARIANCE → SET-BOUND/INVARIANCE/BLIND  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPre                    UNRESOLVED/OTHER-N → SET-BOUND/OTHER-N/BLIND  bindLine null→290
+      docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306:wPost                   UNRESOLVED/INVARIANCE → SET-BOUND/INVARIANCE/BLIND  bindLine null→290
+      docs/research/unit-465headpop-2026-11-14/arm-headpop-b.mjs:185:defFiles                      OTHER-BOUND/EMPTY → SET-BOUND/EMPTY/BLIND  bindLine 170→170
+      docs/research/unit-465headpop-2026-11-14/arm-headpop-b.mjs:193:defFiles                      OTHER-BOUND/OTHER-N → SET-BOUND/OTHER-N/BLIND  bindLine 170→170
+  E   → S   0 site(s) differ  (P4: 0 expected)
+
+─── P8: additivity of S and H against the measured C ────────────────────────────
+  class               PUB   ΔS    ΔH    additive  C     agree
+  SET-BOUND           36    +0    +2    38        42    NO
+  SET-EXPR            0     +0    +0    0         0     yes
+  MAP-BOUND           11    +0    +0    11        11    yes
+  MAP-EXPR            0     +0    +0    0         0     yes
+  OTHER-BOUND         34    +4    -2    36        32    NO
+  UNRESOLVED          7     -4    +0    3         3     yes
+  CALL                21    +0    +0    21        21    yes
+  PROPERTY            15    +0    +0    15        15    yes
+  RECEIVER-UNKEYED    7     +0    +0    7         7     yes
+  SET-TAIL-DIRECT     0     +0    +0    0         0     yes
+  classes where addition fails: 2 — ["SET-BOUND","OTHER-BOUND"]
+
+─── cripple table (uncrippled baseline + ran flag + token kept) ─────────────────
+  verdict ran  token           id / note
+  GREEN   yes  n/a             B0 UNCRIPPLED baseline (C itself)
+            4/4 SET-BOUND
+  RED     yes  kept            K1 destructure loop never returns (guarded true)
+            0/4 SET-BOUND; classes {"UNRESOLVED":4}
+  RED     yes  kept            K2 positional length check made unsatisfiable
+            0/4 SET-BOUND; classes {"OTHER-BOUND":4}
+  UNRUN   NO   LOST            K3 hop looks up a name that cannot exist
+            THREW: the cripple removed the token its detector keys on
+  GREEN   yes  n/a (argument)  K4 splitTop replaced by a never-splitting splitter (argument-level)
+            4/4 SET-BOUND
+
+─── P11 / P12: drift attribution ────────────────────────────────────────────────
+  this unit's probe in the corpus it measured: true
+  unit-535's two files in the corpus:          ["docs/research/unit-535sound-2026-11-28/arm-sound.mjs","docs/research/unit-535sound-2026-11-28/posthoc-attribute-drift.mjs"]
+  corpus                            files  sites  excl
+  full                              875    131    67
+  minus my probe                    874    131    67
+  minus unit-535's two              873    131    66
+  minus both                        872    131    66
+  my probe's own contribution:      sites 0  excl 0
+  unit-535's own contribution:      sites 0  excl 1
+
+=== END ARM ====================================================================
