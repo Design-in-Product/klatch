@@ -1,0 +1,18 @@
+=== unit-536destructure POST-HOC: the K3 cripple, re-written to keep its token ===
+    GRADES NOTHING. P16 is REFUTED off captures/ARM.out and stays REFUTED.
+  arm worktree diff        ""
+  region sliced            6796 B  sha 0a2bca4d9e5c
+  C text                   8880 B  sha 15383c127f27
+  the 4 boarded members    4
+
+  verdict ran  token  id / note
+  GREEN   yes  kept   B0 UNCRIPPLED baseline (C itself)
+            4/4 SET-BOUND; classes {"SET-BOUND":4}
+  RED     yes  kept   K3b hop short-circuited with `null &&` — token kept VERBATIM
+            0/4 SET-BOUND; classes {"OTHER-BOUND":4}
+
+  READING: the hop cripple IS informative once it keeps its token. The arm recorded it
+  as UNRUN rather than as a false RED, which is the only reason this is a correction
+  and not an undetected hole. Daedalus's `ran` flag (unit-535 §3, this afternoon) is
+  what caught my violation of my own token rule (unit-534 §2, this morning).
+=== END POST-HOC ===============================================================
