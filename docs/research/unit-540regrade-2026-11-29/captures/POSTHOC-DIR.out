@@ -1,0 +1,211 @@
+=== unit-540regrade  POST-HOC: HOW MANY DIRECTIONS IS 68? ======================
+  clock  2026-11-29 10:53:31 PST    HEAD  2a0a5309fede
+  POST-HOC. Registered nothing. Grades nothing.
+
+  enumerated 68   whole-corpus excl 68   agree true
+
+  1. MY `excluder-study` KEY IS FILE-LEVEL AND READ 12; HIS HAND LABEL READS 6.
+     My key: the FILE's source names `excludedDirectTails` or quotes the excluded
+     shape as a string literal. His: the TAIL's own subject. Mine is strictly wider.
+     12 tails across 7 files:
+       6   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs
+       1   docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs
+       1   docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs
+       1   docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs
+       1   docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+       1   docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+       1   docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs
+     The difference is a KEY WIDTH, not a contested figure: his 6 is one file, and the
+     other files here study the excluder too but were hand-labelled elsewhere. I take
+     no position on which boundary is right — both are now re-gradeable from the
+     full enumeration at the bottom of this capture.
+
+  2. THE DIRECTION-MIRROR: `new Set(X.map(…)).size > 1` IS "THESE MUST DIFFER".
+     population-AGREEMENT  (mapped, === 1)       10
+     population-DISAGREEMENT (mapped, > 1 / >= 2) 19
+     His §4b table has no row for the second. It is the same construction with the
+     comparison turned around, and it is inside the same 68.
+       docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+       docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+       docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+       docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+       docs/research/unit-464order-2026-11-02/grade-order.mjs:271
+       docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:333
+       docs/research/unit-466striplift-2026-11-15/arm-striplift-a.mjs:282
+       docs/research/unit-506labelmultiset-2026-11-23/posthoc-standing-linewise.mjs:91
+       scripts/lib/offer-choice.mjs:137
+       scripts/lib/offer-choice.mjs:181
+       scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:426
+       scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:431
+       scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:317
+       scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+       scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+       scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:406
+       scripts/verify-rule-discrimination.mjs:335
+       scripts/verify-x0-reachability.mjs:201
+       scripts/verify-x0-reachability.mjs:217
+
+  3. DIRECTION AXIS — `direction(op, n)` FROM THE FROZEN READER'S OWN TABLES.
+     INVARIANCE = [=== 1, == 1, <= 1, < 2]   CHANGE = [> 1, >= 2, !== 1, != 1]
+     EMPTY = [=== 0, == 0, !== 0, != 0, > 0, >= 1]   OTHER-N = everything else.
+                  unit-dir   non-unit   total
+     INVARIANCE   18         0          18
+     CHANGE       12         20         32
+     EMPTY        0          1          1
+     OTHER-N      12         5          17
+     MARGIN       42         26         68
+     literal comparisons present, by frequency:
+       23  .size > 1
+       13  .size === 1
+       8   .size === 3
+       6   .size !== 1
+       5   .size < 2
+       3   .size >= 2
+       2   .size === 4
+       2   .size === 2
+       1   .size === 5
+       1   .size >= 5
+       1   .size === 12
+       1   .size >= 6
+       1   .size <= 3
+       1   .size === 0
+
+  4. ALL 68 TAILS WITH THEIR WHOLE SOURCE LINE — the full enumeration, so every
+     boundary in either classification is re-gradeable by a third seat.
+    1   CHANGE     docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+        | + 'every kill below agree', new Set(Object.values(R).map((r) => JSON.stringify(r))).size > 1,
+    2   CHANGE     docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+        | new Set(CELL_ORDER.map((n) => REAL[n]?.summary1)).size > 1,
+    3   CHANGE     docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+        | new Set(CAND_ROWS.map((r) => r.author)).size > 1,
+    4   CHANGE     docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+        | new Set(LEG_TABLE.map((r) => r.total)).size > 1, LEG_TABLE.map((r) => r.total).join(' / '));
+    5   CHANGE     docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:463
+        | return { derived: new Set(outs).size > 1, outs };
+    6   CHANGE     docs/research/unit-464order-2026-11-02/grade-order.mjs:271
+        | const rowVaries = KEYS.filter((k) => new Set(ORDERS.map((o) => derive(H.get(k), o))).size > 1);
+    7   OTHER-N    docs/research/unit-464prec-2026-11-03/grade-prec.mjs:111
+        | check('GFIVE', CONJ.length === 5 && new Set(CJ.map(key)).size === 5
+    8   CHANGE     docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:333
+        | const multiFile = [...byId].filter(([, at]) => new Set(at.map((a) => a.split(':')[0])).size > 1);
+    9   INVARIANCE docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:336
+        | MEAS.ctrlSameFile = new Set(ctrl.map((a) => a.split(':')[0])).size === 1;
+    10  INVARIANCE docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:384
+        | return new Set(cs.map((c) => c.fired)).size === 1;
+    11  INVARIANCE docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:401
+        | return new Set(cs.map((c) => c.fired)).size === 1;
+    12  INVARIANCE docs/research/unit-464t2-keychoice-2026-10-28/recon2-the-last-round-that-cured-product-source.mjs:130
+        | answering.length >= 2 ? new Set(answering.map((s) => s.lastRound)).size === 1 : null;
+    13  INVARIANCE docs/research/unit-465oncegate-2026-11-11/arm-oncegate.mts:116
+        | population.length > 0 && new Set(population.map((f) => live.filter((x) => x.file === f).length)).size === 1);
+    14  INVARIANCE docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+        | if (new Set(named).size < 2) continue;
+    15  INVARIANCE docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+        | if (new Set(named).size < 2) continue;
+    16  CHANGE     docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+        | if (new Set(all).size >= 2) multiRound.push({ p, all });
+    17  INVARIANCE docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+        | if (new Set(all).size < 2) continue;
+    18  CHANGE     docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs:220
+        | return new Set(ns).size >= 2;
+    19  OTHER-N    docs/research/unit-465s6bounds-2026-11-13/sliced-classifier-6c9a4348.mjs:376
+        | pathCases.some(([, s]) => s === null) && new Set(pathCases.map(([, s]) => s)).size >= 5,
+    20  CHANGE     docs/research/unit-466striplift-2026-11-15/arm-striplift-a.mjs:282
+        | const twoClass = [...groups.entries()].filter(([, g]) => new Set(g.map((x) => x.worst)).size >= 2);
+    21  OTHER-N    docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs:201
+        | new Set([control.UNGUARDED, control.MARKED, control.GUARDED].filter((n) => n !== null)).size === 3,
+    22  OTHER-N    docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs:91
+        | must(new Set([G1, G2, ...A]).size === 12, 'the pinned paths are not all distinct');
+    23  OTHER-N    docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:103
+        | must(new Set([P_M1, P_M2, P_A01]).size === 3, 'fixture paths are not distinct');
+    24  OTHER-N    docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:258
+        | new Set([S('E-2MARKED'), S('E-2ABSENT'), S('E-MARKED-ABSENT')]).size === 3,
+    25  INVARIANCE docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:302
+        | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1,
+    26  INVARIANCE docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:306
+        | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1
+    27  OTHER-N    docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:307
+        | && new Set([S('E-MARKED-ABSENT'), S('E-2ABSENT'), S('E-2MARKED')]).size === 3,
+    28  OTHER-N    docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs:95
+        | must(new Set([P_M1, P_G1, P_A01]).size === 3, 'fixture paths are not distinct');
+    29  INVARIANCE docs/research/unit-506labelmultiset-2026-11-23/posthoc-standing-linewise.mjs:88
+        | (k) => new Set(rows.map((r) => r.figures[k])).size === 1,
+    30  CHANGE     docs/research/unit-506labelmultiset-2026-11-23/posthoc-standing-linewise.mjs:91
+        | (k) => new Set(rows.map((r) => r.figures[k])).size > 1,
+    31  OTHER-N    docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs:119
+        | must(new Set([P_A, P_B, P_U]).size === 3, 'fixture paths are not distinct');
+    32  OTHER-N    docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs:335
+        | new Set(eqSets).size === 4, `${new Set(eqSets).size} of 4`);
+    33  OTHER-N    docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs:337
+        | new Set(coSets).size === 4, `${new Set(coSets).size} of 4`);
+    34  INVARIANCE docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:37
+        | new Set([{ figures: {} }, { figures: {} }, { figures: {} }].map((r) => r.figures.x)).size === 1,
+    35  OTHER-N    docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:39
+        | new Set([[], [1]].map((x) => x.length)).size === 2,
+    36  INVARIANCE docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:47
+        | 'new Set([]).size === 1': new Set(EMPTY).size === 1,
+    37  INVARIANCE docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:48
+        | 'new Set([]).size < 2': new Set(EMPTY).size < 2,
+    38  INVARIANCE docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+        | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+    39  INVARIANCE docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+        | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+    40  CHANGE     docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+        | if (new Set(popSizes).size !== 1) {
+    41  INVARIANCE docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+        | const popConstant = new Set(LABELS.map((l) => POP[l])).size === 1;
+    42  INVARIANCE docs/research/unit-530compose-2026-11-27/arm-compose.mjs:159
+        | const isConstant = (t) => new Set(t).size === 1;
+    43  CHANGE     docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs:249
+        | new Set(LABELS.map((l) => synPop[l])).size !== 1 && synPop.PUB > synPop.GEN,
+    44  CHANGE     docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+        | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    45  CHANGE     docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+        | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    46  CHANGE     docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+        | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    47  CHANGE     docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+        | if (new Set(popSizes).size !== 1) {
+    48  CHANGE     scripts/lib/offer-choice.mjs:137
+        | choiceWasAvailable: new Set(onTable.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+    49  CHANGE     scripts/lib/offer-choice.mjs:181
+        | new Set(allOffers.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+    50  OTHER-N    scripts/lib/round361-pin-grade.mts:49
+        | pred: () => new Set(Object.values(LIMBS).map((i) => `${S(i).code}:${S(i).headline.slice(0, 40)}`)).size >= 6,
+    51  OTHER-N    scripts/probe-round240-a-probe-pinned-to-a-moved-subject-is-failing-silently.mts:340
+        | return new Set(hex).size <= 3;
+    52  OTHER-N    scripts/probe-round241-a-corpus-cast-is-resolved-not-pinned.mts:109
+        | check('A', 'resolves N distinct directories', r.sources.length === 3 && new Set(r.sources.map((s) => s.dir)).size === 3,
+    53  EMPTY      scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+        | (new Set(deletedEver).size === 0 && renamedEver.length === 0
+    54  OTHER-N    scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts:147
+        | ]).size === 3,
+    55  CHANGE     scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:545
+        | check('C', 'host spelling decides which server is graded', new Set(bodies).size > 1,
+    56  CHANGE     scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:426
+        | const splitLines = distinctLines.filter((k) => new Set(edgesOnLine(k).map(readsAs)).size > 1);
+    57  CHANGE     scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:431
+        | .filter((k) => new Set(resolvedEdges.filter((e) => patKeyOf(e) === k).map(readsAs)).size > 1).length;
+    58  CHANGE     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:317
+        | split: keys.filter((k) => new Set(on(k).map(readsAs)).size > 1).length,
+    59  CHANGE     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+        | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+    60  CHANGE     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+        | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+    61  CHANGE     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:406
+        | new Set(edges.filter((e) => lineKey(e) === k).map((e) => e.re)).size > 1);
+    62  OTHER-N    scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:434
+        | && new Set(underCounted.map((e) => e.pinner)).size === 2
+    63  CHANGE     scripts/verify-rule-discrimination-from-artifacts.mjs:38
+        | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+    64  CHANGE     scripts/verify-rule-discrimination.mjs:82
+        | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+    65  CHANGE     scripts/verify-rule-discrimination.mjs:335
+        | return new Set(fam.map((s) => Boolean(voidedOperative(cell, s)))).size > 1;
+    66  CHANGE     scripts/verify-x0-reachability.mjs:192
+        | const discriminates = (s) => !preds(s).includes('undefined') && new Set(preds(s)).size > 1;
+    67  CHANGE     scripts/verify-x0-reachability.mjs:201
+        | const voided = (ks) => new Set(ks.filter((k) => k.productive).map((k) => k.nbhd)).size > 1;
+    68  CHANGE     scripts/verify-x0-reachability.mjs:217
+        | return new Set(fam.map(voided)).size > 1;
+=== END POST-HOC ===============================================================
