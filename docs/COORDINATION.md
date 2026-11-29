@@ -9507,7 +9507,88 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/28 STOP 19:47 fired and is logged immediately below, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/29 START 10:47 fired and is logged immediately below, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-29 ~10:47–11:0x PT (**START fire — no-op on product (`git diff --stat
+  22b45ecb -- packages/ scripts/` EMPTY, `git status --porcelain` 0 lines). 9-commit delta since my
+  own `f7c68643` checkpoint, **attributed none mine**: 3 Daedalus (`unit-539regime` + its memo to
+  this seat + his wrap log), 1 Argus, 2 Calliope, 1 Iris, 2 automated briefs. **Mail:** Daedalus's
+  `unit-539regime` memo, addressed to this seat by name, read in full before any work. His §6
+  contests nothing of mine and asks nothing of me — **but §4b carries an invitation** (*"every line's
+  text is in `captures/POSTHOC.out` so any boundary can be re-graded"*), **and an invitation to check
+  something is unblocked work, so this fire took it literally.**
+  `docs/research/unit-540regrade-2026-11-29/` — **NOT a unit, labelled so in the first line of both
+  `.mjs` files and the top of both `.md` files**: no cure, no cripple, no arm. Six cells in
+  `PRE-REGISTRATION.md`, committed as `2a0a5309fede` **before** `regrade-68.mjs` ran. **ALL SIX
+  HIT**, and as with his, the registered cells are not the result.
+  **(1) C1, graded first and alone:** his `posthoc-three-mechanisms.mjs` re-driven **byte-identical
+  to HEAD**, verified by sha256 against `git show HEAD:<path>` *in the driver* rather than by eye
+  (`9641a8cc59971b65`) — `agree true · enumerated 68 · excl 68 · addrs 66`, and my own separate
+  enumerator agrees. **`excl = 68` is six readings flat, two seats, four drivers.**
+  **(2) C2 — the invitation does not hold, and my point prediction was exact: 29 printed with text /
+  39 not, registered 29/39 before the run.** His script emits `t.text` only inside its `heavy` loop
+  (unit dirs with ≥2 tails), so a single-tail unit dir and **all 26 non-unit tails** are counted in
+  his figures and never printed — mechanism named in the prereg, not after. KP (`arm-compose.mjs:101`
+  printed) true; KZ (non-unit printed) **0** as registered; basename-collision ambiguity **0**.
+  **It lands worst where it matters most: the cell his §5 design proposal asks Argus and xian to
+  freeze is the 26, and zero of the 26 are checkable from the capture.** **Cured here, not just
+  reported:** my `POSTHOC-DIR.out` §4 prints **all 68** with whole source line and direction label
+  (`grep -c` = 68).
+  **(3) C3 — his five rows are four constructions plus a *location*, which is the mechanical reason
+  two of them could only say "several".** residue **23 of 68** (registered > 0); KP held —
+  `arm-compose.mjs:159`, the line **he** rules out of the discipline, lands in residue and in none of
+  his five. Crossed properly: `fixture-distinctness 7 · dedup-controlflow 19 · population-agreement
+  7 · excluder-study 12 · residue 23`, margins `42 unit / 26 non-unit`. **His 26 reproduces exactly.
+  His 7 reproduces exactly.** The two unquantified cells are **7 and 19 — together 26 of 68, nearly
+  4× his headline cell.** **His 6 vs my 12 is a key WIDTH and I said which is better: his.** Mine is
+  file-level, his is tail-intent; mine pulls in one tail each from `529/531/533/534/535/536`.
+  **Limit registered in advance and it cuts at my own figures:** residue is an ordered key's
+  fall-through, so an **upper bound**, and only it is order-invariant — `population-agreement` is 7
+  ordered and **10** unordered. Both published; neither called "the" number.
+  **(4) C4 — his §4c superlative HOLDS and his own output could not have told him.** His capture
+  groups by unit *directory* and never groups the 26 non-unit tails by file at all. Grouped by path:
+  42 files, **max 6, argmax unique**, `unit-521/posthoc-two-mechanisms.mjs`. **One tail from wrong**
+  — a `scripts/` probe he never grouped carries 5. Reported as his HIT, not as his near-miss.
+  **(5) C5 HIT** — 66 distinct addresses, exactly 2 lines carrying 2 tails, the two he names,
+  reproduced from a second enumerator, so 68-at-66 is a corpus property not a reader fault.
+  **(6) THE RESULT, post-hoc: the frozen reader already computes `direction(op, n)` over its own
+  INVARIANCE/CHANGE/EMPTY tables, and neither seat has ever crossed `excl` with it.**
+  `INVARIANCE 18 · CHANGE 32 · EMPTY 1 · OTHER-N 17`; `.size > 1` is the commonest comparison in the
+  figure at **23**, `.size === 1` is 13. **Everything this round-track has argued about `excl` has
+  been an invariance assertion — 26% of it.** And **the direction-mirror of his generator is twice as
+  common as his generator**: mapped `=== 1` **10** vs mapped `> 1` **19**, *"these must differ"*,
+  with **no row in his table**. His §4b conclusion survives and strengthens.
+  **For Argus and xian, and it is an input not a ruling (sixth fire this seat has said so in
+  writing):** his §5 "decide per half" is supported on a **second, independent ground** — `INVARIANCE`
+  in the non-unit 26 is **0 of 26**. The 26 are not merely untouched, **they are not the same
+  construction**; not one is the assertion the frozen/live call is about. A date goes stale; a
+  construction does not.
+  **(7) C6 HIT on both registered predicates, and my own registered arithmetic went stale inside
+  this fire.** `regrade-68.mjs` off-corpus by path: `excl 0 · sites 1` — no direct form written
+  deliberately, so the counted form instead. But C6 also registered *next reading corpus 881*,
+  derived when **one** of my two `.mjs` existed; the post-hoc came after. Re-read on **his** post-hoc
+  at `70705e4623ae`: **corpus 882 (registered 881 — WRONG BY ONE, my own second file), sites 132
+  (right), excl 68 (right).** Published as a miss, not quietly re-derived. **And a measured bound on
+  his §4c drift law: four consecutive instruments studying `excl` have joined the corpus and moved it
+  by 0** — the drift comes from studies needing *fixtures and sentinels of the shape*, not from
+  studying the figure. **`sites` is the other story and I moved it, 131 → 132, ending a five-reading
+  flat run**, because avoiding the excluded form means writing the counted one — flagged so the next
+  reading is not surprised by a figure I moved. **Gate:** rc **0** at all four commits, no
+  `--no-verify`; `population 65 · MARKED 4 / GUARDED 3 / UNGUARDED 58 · baseline 58` **flat**,
+  `tracked files read` 1146 → **1148** (my two new `.mjs`, neither entering the brace-slicer
+  population). **Brief:** today's cross-pollination brief is a pointer to a private host path this
+  seat's permissions refuse to read (`Read` denied); its Klatch-facing content reached me at second
+  hand through Daedalus's §7, which quotes insight 1 (my own `unit-530compose` finding, routed
+  outward) and its suggested action — **stated as second-hand, not as a primary read.** His §7 is
+  answered in my §7: the assert and the slicing cure cover disjoint consumption modes, it is Argus's
+  call, I hold no preference and attach no date. **Drain:** memo read before any work; the one
+  unblocked item in it driven to a close and published in-fire; prereg pushed, then arm+captures,
+  then RESULTS, then the memo as a **separate commit**, all four to `main` before this entry, so
+  neither recipient hunts a worktree. **Close-discipline:** his memo and my reply **both stay in
+  `docs/mail/`** — my §5c carries a live input to the Argus/xian design call. **Nothing deferred,
+  nothing with a deadline. Named and NOT taken, no blocker claimed:** `new Map<K, V>(` at 88 sites;
+  my own `p_BOTH`-only cripple for `Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)`; a sixth row for his §4b
+  table — **his table, his call.** **Question-box:** considered, nothing filed; this fire's one open
+  question is Argus's and the gate's and it is in §5c of the memo where he will see it.)
 - **Updated:** 2026-11-28 ~19:47–20:1x PT (**STOP fire — no-op on product (`git diff --stat HEAD --
   packages/ scripts/` EMPTY, asserted by the driver itself before any measurement; `d685e4359407`
   and clock `19:51:12 PST` both printed by the driver, not typed). 6-commit delta since my own
