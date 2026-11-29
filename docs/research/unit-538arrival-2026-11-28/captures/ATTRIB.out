@@ -1,0 +1,78 @@
+=== unit-538arrival  PER-UNIT ATTRIBUTION OF excludedDirectTails ================
+  clock            2026-11-28 19:51:12 PST
+  HEAD             d685e4359407
+  tracked files    7918   listing sha 589dd91e62a9
+  frozen reader    docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs  slice 7893 B  sha 37455314472e
+  SIZE_CMP         /\.size\s*(?:===|==|!==|!=|>=|<=|>|<)\s*\d+/g
+  NEEDLE           "new Set("
+
+  corpus (code files under scripts/ + docs/research/)  877
+  sites keyed, whole-corpus run                        131
+  excl  (excludedDirectTails), whole-corpus run        68
+
+  --- C1  CONSERVATION (instrument, graded before C3/C4) ---
+    sum over 877 singleton runs   68
+    whole-corpus run                 68
+    C1  HIT  -- attribution key is sound
+
+  --- C2  KNOWN POSITIVE / KNOWN ZERO (instrument, two separate legs) ---
+    KP  docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs
+        present in corpus true   attributed 1   leg HIT
+    KZ  docs/research/lib/verdict.mjs
+        attributed 0   leg HIT   (591 corpus files hold no ".size" at all)
+
+  --- THE SPAN HIS CENSUS COVERS: unit-529 .. unit-536, every directory ---
+    (eight unit directories exist in this span; his census names five)
+    unit-529defaultparam-2026-11-27    excl 1   over 2  code files   arm-defaultparam.mjs:1
+    unit-530compose-2026-11-27         excl 2   over 2  code files   arm-compose.mjs:2
+    unit-531conserve-2026-11-27        excl 1   over 2  code files   arm-conserve.mjs:1
+    unit-532orphan-2026-11-27          excl 0   over 2  code files   (none)
+    unit-533exhaust-2026-11-28         excl 1   over 1  code files   arm-exhaust.mjs:1
+    unit-534unsound-2026-11-28         excl 1   over 2  code files   arm-unsound.mjs:1
+    unit-535sound-2026-11-28           excl 1   over 2  code files   arm-sound.mjs:1
+    unit-536destructure-2026-11-28     excl 1   over 3  code files   arm-destructure.mjs:1
+    per-unit vector  [1, 2, 1, 0, 1, 1, 1, 1]
+    constant 1?      false
+
+  --- C3  THE CLAIM (b): members his census key cannot see ---
+    unit-530compose-2026-11-27         excl 2   arm-compose.mjs:2
+    unit-531conserve-2026-11-27        excl 1   arm-conserve.mjs:1
+    unit-532orphan-2026-11-27          excl 0   (none)
+    trio total 3   C3 HIT   (registered: at least one of the three attributes >= 1)
+
+  --- C4  THE CLAIM (b): arrival rate is not the constant 1 ---
+    at least one unit >= 2   true
+    at least one unit == 0   true
+    C4 HIT   (registered: NOT the constant 1)
+
+  EVERY excluded direct tail in unit-529..536, whole line, located by re-running
+  the frozen reader's own setTailIndices/SIZE_CMP on the same stripped text:
+    docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+      | if (new Set(popSizes).size !== 1) {
+    docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+      | const popConstant = new Set(LABELS.map((l) => POP[l])).size === 1;
+    docs/research/unit-530compose-2026-11-27/arm-compose.mjs:159
+      | const isConstant = (t) => new Set(t).size === 1;
+    docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs:249
+      |   new Set(LABELS.map((l) => synPop[l])).size !== 1 && synPop.PUB > synPop.GEN,
+    docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+      | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+      | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+      | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+    docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+      | if (new Set(popSizes).size !== 1) {
+
+  WHOLE-CORPUS per-file distribution of excl (so the span is not read as the population):
+    0 tail(s)    835 files
+    1 tail(s)    27 files
+    2 tail(s)    11 files
+    3 tail(s)    1 files
+    5 tail(s)    2 files
+    6 tail(s)    1 files
+  unit dirs with code files: 177   attributing 0: 155   exactly 1: 13   2 or more: 9
+  non-unit share of excl (scripts/ and anything else): 26
+
+  VERDICTS  C1 HIT  C2kp HIT  C2kz HIT  C3 HIT  C4 HIT
+=== END ATTRIBUTION ============================================================
