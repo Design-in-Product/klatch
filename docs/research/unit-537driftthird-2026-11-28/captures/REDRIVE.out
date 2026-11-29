@@ -1,0 +1,58 @@
+=== unit-536destructure BASELINE PROBE ==========================================
+  clock            2026-11-28 17:24:27 PST
+  HEAD             998cfca8f150
+  tracked files    7914   listing sha aaac9483d53b
+  frozen reader    docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs  slice 7893 B  sha 37455314472e
+  bucketer slices  PARAM 64 B sha fa6e8ee5642c  DETECT 1034 B sha 425916052cbc
+  PARAM_SRC        "[(,]\\s*NAME\\s*(?::[^=,)\\n]*)?=\\s*(.*)$"
+  ORDER            ["DEFAULT-PARAM","DESTRUCTURE-DECL","PARAM-NO-DEFAULT","ASSIGNED-ELSEWHERE"]
+
+  corpus (code files under scripts/ + docs/research/)  877
+  sites keyed                                          131
+  excluded direct new Set(...) tails                   68
+  class tally:
+    CALL                 21
+    MAP-BOUND            11
+    OTHER-BOUND          34
+    PROPERTY             15
+    RECEIVER-UNKEYED     7
+    SET-BOUND            36
+    UNRESOLVED           7
+
+  UNRESOLVED under the frozen reader: 7
+  bucket tally (fall-through buckets printed even at 0):
+    DEFAULT-PARAM          2
+    DESTRUCTURE-DECL       4
+    PARAM-NO-DEFAULT       1
+    ASSIGNED-ELSEWHERE     0
+    NO-DETECTOR            0
+    UNREADABLE             0
+
+  EVERY UNRESOLVED site, whole line, no display field:
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291  receiver=wPre  BUCKET=DESTRUCTURE-DECL  fired=[DESTRUCTURE-DECL]
+      | const p4 = wPre.size === 2 && wPre.has('LANDS') && wPre.has('REFUTED')
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292  receiver=wPost  BUCKET=DESTRUCTURE-DECL  fired=[DESTRUCTURE-DECL]
+      |   && wPost.size === 1 && wPost.has('LANDS')
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306  receiver=wPre  BUCKET=DESTRUCTURE-DECL  fired=[DESTRUCTURE-DECL]
+      | const p4Threshold = wPre.size === 2 && wPost.size === 1 && wPost.has('LANDS');
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306  receiver=wPost  BUCKET=DESTRUCTURE-DECL  fired=[DESTRUCTURE-DECL]
+      | const p4Threshold = wPre.size === 2 && wPost.size === 1 && wPost.has('LANDS');
+    docs/research/unit-503stalelabelwidth-2026-11-22/derive-stale-entry-cost.mjs:75  receiver=s  BUCKET=PARAM-NO-DEFAULT  fired=[PARAM-NO-DEFAULT]
+      |   Object.entries(byLabel).map(([k, s]) => [k, s.size === 1 ? [...s][0] : [...s]]),
+    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:188  receiver=seen  BUCKET=DEFAULT-PARAM  fired=[DEFAULT-PARAM,ASSIGNED-ELSEWHERE]
+      |   if (CORPUS_CTX_RE.test(stripComments(read(rel)))) return { direct: seen.size === 1, via: seen.size === 1 ? null : rel };
+    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:188  receiver=seen  BUCKET=DEFAULT-PARAM  fired=[DEFAULT-PARAM,ASSIGNED-ELSEWHERE]
+      |   if (CORPUS_CTX_RE.test(stripComments(read(rel)))) return { direct: seen.size === 1, via: seen.size === 1 ? null : rel };
+
+  the DESTRUCTURE-DECL members, with the declaration line that buckets them:
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:291  receiver=wPre  decl line 289
+      decl |   .map((r) => r.p2Word));
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:292  receiver=wPost  decl line 289
+      decl |   .map((r) => r.p2Word));
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306  receiver=wPre  decl line 289
+      decl |   .map((r) => r.p2Word));
+    docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs:306  receiver=wPost  decl line 289
+      decl |   .map((r) => r.p2Word));
+  DESTRUCTURE-DECL members: 4
+  distinct files holding them: 1
+=== END PROBE ==================================================================
