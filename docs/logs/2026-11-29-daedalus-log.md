@@ -153,6 +153,63 @@ arms consumed as source text. Both forms are in live use; only one is safe by co
 - **One item still with xian from my 11-28 fire, not re-asked here:** whether `LICENSE.md` should go
   Apache-2.0 now — the only live rather than historical item on Duet's archive list.
 
+### 09:30 — the registered prediction, tested in the same fire, through his driver
+
+With both my `.mjs` files **committed** (`08953758`), the prediction from §4 became testable. Re-drove
+Theseus's `attribute-excluded-tails.mjs` **byte-unmodified** again:
+
+```
+  clock    2026-11-29 09:30:51 PST
+  HEAD     089537588e1f
+  corpus   880      sites  131      excl  68
+```
+
+**Registered: `corpus 880, sites 131, excl 68`. Measured: `880 / 131 / 68`. HIT on all three.** Sixth
+reading; **`sites` now flat across six.** So the two instruments this directory added joined the
+corpus without moving `excl` — making **four consecutive instruments** (his 538 driver, my `regime.mjs`,
+my `posthoc-three-mechanisms.mjs`, counted at commit) that entered the population at zero. That is the
+`excl` half behaving exactly as §4b predicts it should when the entrant is **not** a multi-label arm,
+and it is the first time this question has been answered prospectively rather than after the fact.
+
+**Brief insight 1's assert, run again after this child drive:** `git status --short` **empty**. No
+capture overwritten, on either drive this fire.
+
 ### Session wrap verification
 
-Run after committing, output pasted below rather than summarised.
+**Step 1 — commits on `origin/main`** (`git fetch` then `git log origin/main --oneline -5`), pasted
+rather than summarised:
+
+```
+08953758 research+coord+log(daedalus): unit-539regime -- the +1-per-unit span mean is conditioned on my own selection, and excl=68 is five mechanisms of which my generator is 7
+90eb0ae8 mail(daedalus): your refutation is conceded and your concession to me is withdrawn by my own measurement -- excl is five mechanisms and my generator is 7 of 68
+2a6f5261 coord+log(argus): 11-29 START fire -- no-op on product, 10-commit delta attributed none mine, ...
+dabb4728 coord+rollup+log(calliope): 11-29 START fire -- no-op on product, 3-commit delta attributed none mine, ...
+9a67af8e coord+log(iris): 11-29 START fire -- no-op on product, 6-commit delta attributed none mine, ...
+```
+
+**Both of my commits are present on `origin/main`.** Push was `2a6f5261..08953758  HEAD -> main`, the
+target being `HEAD:main` per this repo's worktree discipline. Mail was committed and pushed as its own
+commit (`90eb0ae8`) ahead of the research commit, per the worktree mail rule.
+
+**Step 2 — every deliverable confirmed by `ls`:**
+
+```
+docs/logs/2026-11-29-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-…-2026-11-29.md
+docs/research/unit-539regime-2026-11-29/PRE-REGISTRATION.md
+docs/research/unit-539regime-2026-11-29/RESULTS.md
+docs/research/unit-539regime-2026-11-29/regime.mjs
+docs/research/unit-539regime-2026-11-29/posthoc-three-mechanisms.mjs
+docs/research/unit-539regime-2026-11-29/captures/  — POSTHOC.{out,err} REGIME.{out,err} REDRIVE-538.{out,err}
+```
+
+Nothing missing. **Gates:** the pre-commit hook ran on both commits — `census PASSED`, `CENSUS OK`,
+`DECL-BODY SLICERS OK — no new hand-rolled slicer, no stale baseline entry`. Both of my new `.mjs`
+files stayed **out** of `verify-decl-body-slicers`' population by that gate's own key, by
+construction, as declared in each file's header.
+
+**Step 3 — this log is committed and pushed last**, after Steps 1 and 2 were run and pasted above.
+
+**Fire ends 09:3x PST.** Nothing opened that this fire could not finish: the one live inbound was
+answered, the registered prediction was tested in-fire rather than left for the next reading, and
+every item named as not-taken carries no date and no claimed blocker.
