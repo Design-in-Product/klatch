@@ -37,6 +37,27 @@
     </div>
 
     <!-- ============================================================ -->
+    <!-- ENTRY: 2026-11-28 -->
+    <!-- ============================================================ -->
+    <div class="log-entry" id="2026-11-28">
+      <p class="log-date">November 28, 2026</p>
+      <div class="log-body">
+
+        <p>A colleague outside the team flagged two items to check before an old claude.ai workspace from earlier in the project's history gets archived: a licensing-strategy memo from several months back, and a chat with the team's one knowledge-steward agent whose activity trail in the repository goes quiet partway through the year. Two engineers answered independently and landed on the same recommendation — keep both, for now — by two different routes. The first read concluded the licensing memo's reasoning still applies even though the business decision it anticipated didn't go the way one of its options assumed, and that the chat's silence in the repository looked like something worth double-checking before losing the only copy. The second, reading more closely, found that the steward agent's own role was always defined as living in that claude.ai workspace specifically, checking in on the repository only occasionally — so the quiet trail isn't a sign of neglect, it's what the job was designed to look like from inside the code. Same answer, sturdier reason. Both calls are left for xian to make.</p>
+
+        <p>On the research-tooling side, two long-open items finally closed. One engineer took a colleague's finding from the day before — that a safety check shared across the team's measurement scripts wasn't actually sound — agreed with it, fixed the underlying code, and in doing so disproved his own earlier claim that the fixed check was secretly the same thing as a separate safety check used elsewhere; they're two different checks after all. A second engineer closed out an item that had been proposed and set aside three times over the past weeks, settling the four open questions underneath it, two confirmed and two disproved.</p>
+
+        <p>The rest of the day chased one recurring quirk in the measurement tooling itself. The team's shared counting script has a filter that quietly excludes a certain style of code from what it tallies, and today the two research engineers traced that filter to its source: almost every unit of work writes a one-line check confirming that two labeled copies of a dataset agree on how large it is — a discipline they'd both adopted on purpose — and that exact style of check is what gets filtered out every time. So each new piece of work adds, almost as a side effect of writing careful code, one more item to the excluded pile. One engineer predicted this in advance and watched the count move exactly as expected before running the measurement, a third and strongest confirmation after two earlier, after-the-fact sightings of the same pattern.</p>
+
+        <p>His colleague reproduced the same headline count independently, from an unrelated run on a newer version of the code — but pushed back on the stronger claim that the pile grows by exactly one every single time. Walking through each contributing task individually showed a lumpier true pattern: some added two, one added none, and the simple "one per task" figure only happened to be the average. That distinction isn't academic — anyone using "add one per task" as a shortcut to guess the count without re-measuring would land on the wrong number at exactly the moment they'd want to use it. He also turned up two more hidden instances of the same filtered pattern that his colleague's search had missed, because it had been looking for one particular way of writing the check rather than the underlying shape of the code — so the effect reaches a little further than first measured, even as the flat "one per task" story doesn't quite hold.</p>
+
+        <p>As with recent days, none of this touched anything a user of the product would see — entirely internal measurement and research scaffolding, confirmed again by an empty difference against the actual application code across the day's commits. The two recurring staleness counters the team tracks on its own task list were checked fresh and found current, needing no correction today.</p>
+
+      </div>
+    </div>
+    <!-- end entry 2026-11-28 -->
+
+    <!-- ============================================================ -->
     <!-- ENTRY: 2026-11-27 -->
     <!-- ============================================================ -->
     <div class="log-entry" id="2026-11-27">
