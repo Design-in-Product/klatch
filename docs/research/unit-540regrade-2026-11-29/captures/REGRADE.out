@@ -1,0 +1,134 @@
+=== unit-540regrade — CAN HIS 68 BE RE-GRADED FROM WHAT HE PUBLISHED? ==========
+  clock  2026-11-29 10:52:04 PST    HEAD  2a0a5309fede
+  NOT a unit. Cells C1..C6 registered in PRE-REGISTRATION.md before this ran.
+
+  --- C1 (GATE, graded first and alone) -------------------------------------
+    his file byte-unmodified vs HEAD  true   sha256/16 9641a8cc59971b65
+    re-drive: agree true   enumerated 68   excl 68   addrs 66
+    C1  HIT
+
+  my own enumeration  68 tails   whole-corpus excl 68   agree true
+
+  --- C2 — is his §4b re-gradeable from captures/POSTHOC.out? ----------------
+    distinct (basename,line) pairs his capture prints with text   28
+    of my 68 tails, printed WITH TEXT  29   NOT printed  39
+    KP  arm-compose.mjs:101 printed        true   (must be true or C2 voids)
+    KZ  non-unit tails printed with text   0   (registered expectation 0)
+    basename-collision ambiguous printed pairs  0
+    registered: printed = 29, unprinted = 39   ->  actual 29 / 39   point prediction HIT
+    C2 (printed < 68, KP found)  HIT
+    distinct-address form of the same count  28
+
+  --- C3 — two-axis classification of all 68 ---------------------------------
+    KP  arm-compose.mjs:159 lands in 'residue'   true   (he rules it out of the discipline himself; key voids if false)
+    residue (fall-through, UPPER bound)  23   registered expectation > 0  ->  HIT
+    C3  HIT
+
+    CROSS-TAB   location x construction        (his table fuses these two axes)
+                               unit-dir   non-unit   total
+      fixture-distinctness     5          2          7
+      dedup-controlflow        9          10         19
+      population-agreement     7          0          7
+      excluder-study           12         0          12
+      residue                  9          14         23
+      MARGIN                   42         26         68
+
+    his §4b table, as published, against the same 68:
+      legacy non-unit        he says 26   my location axis says 26
+      population-agreement   he says  7   my construction key says 7
+      excluder-study         he says  6   my construction key says 12
+      fixture-distinctness   he says "several"   my key says 7
+      dedup / multiset       he says "several"   my key says 19
+
+    EVERY residue member, whole source line, so any boundary is re-gradeable (23):
+      NOT-in-cap  docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+         | + 'every kill below agree', new Set(Object.values(R).map((r) => JSON.stringify(r))).size > 1,
+      NOT-in-cap  docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+         | new Set(CELL_ORDER.map((n) => REAL[n]?.summary1)).size > 1,
+      NOT-in-cap  docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+         | new Set(CAND_ROWS.map((r) => r.author)).size > 1,
+      NOT-in-cap  docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+         | new Set(LEG_TABLE.map((r) => r.total)).size > 1, LEG_TABLE.map((r) => r.total).join(' / '));
+      NOT-in-cap  docs/research/unit-464prec-2026-11-03/grade-prec.mjs:111
+         | check('GFIVE', CONJ.length === 5 && new Set(CJ.map(key)).size === 5
+      in-his-cap  docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:258
+         | new Set([S('E-2MARKED'), S('E-2ABSENT'), S('E-MARKED-ABSENT')]).size === 3,
+      in-his-cap  docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:302
+         | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1,
+      in-his-cap  docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:306
+         | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1
+      in-his-cap  docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:307
+         | && new Set([S('E-MARKED-ABSENT'), S('E-2ABSENT'), S('E-2MARKED')]).size === 3,
+      in-his-cap  docs/research/unit-506labelmultiset-2026-11-23/posthoc-standing-linewise.mjs:91
+         | (k) => new Set(rows.map((r) => r.figures[k])).size > 1,
+      in-his-cap  docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs:335
+         | new Set(eqSets).size === 4, `${new Set(eqSets).size} of 4`);
+      in-his-cap  docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs:337
+         | new Set(coSets).size === 4, `${new Set(coSets).size} of 4`);
+      in-his-cap  docs/research/unit-530compose-2026-11-27/arm-compose.mjs:159
+         | const isConstant = (t) => new Set(t).size === 1;
+      NOT-in-cap  scripts/lib/offer-choice.mjs:137
+         | choiceWasAvailable: new Set(onTable.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      NOT-in-cap  scripts/lib/offer-choice.mjs:181
+         | new Set(allOffers.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      NOT-in-cap  scripts/lib/round361-pin-grade.mts:49
+         | pred: () => new Set(Object.values(LIMBS).map((i) => `${S(i).code}:${S(i).headline.slice(0, 40)}`)).size >= 6,
+      NOT-in-cap  scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+         | (new Set(deletedEver).size === 0 && renamedEver.length === 0
+      NOT-in-cap  scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts:147
+         | ]).size === 3,
+      NOT-in-cap  scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:545
+         | check('C', 'host spelling decides which server is graded', new Set(bodies).size > 1,
+      NOT-in-cap  scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:434
+         | && new Set(underCounted.map((e) => e.pinner)).size === 2
+      NOT-in-cap  scripts/verify-rule-discrimination-from-artifacts.mjs:38
+         | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+      NOT-in-cap  scripts/verify-rule-discrimination.mjs:82
+         | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+      NOT-in-cap  scripts/verify-x0-reachability.mjs:192
+         | const discriminates = (s) => !preds(s).includes('undefined') && new Set(preds(s)).size > 1;
+
+  --- C4 — largest single-FILE share of excl (his capture never grouped non-unit) ---
+    files carrying a tail  42   max per file  6   argmax unique  true
+    C4 (max 6, unique, unit-521 post-hoc)  HIT
+    top 8 files by tail count:
+      6   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs
+      5   docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs
+      5   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts
+      3   scripts/verify-x0-reachability.mjs
+      2   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs
+      2   docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs
+      2   docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs
+      2   docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs
+    non-unit files  16 carrying 26 tails   max among them 5
+      5   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts
+      3   scripts/verify-x0-reachability.mjs
+      2   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs
+      2   scripts/lib/offer-choice.mjs
+      2   scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts
+      2   scripts/verify-rule-discrimination.mjs
+      1   docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs
+      1   docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs
+      1   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs
+      1   scripts/lib/round361-pin-grade.mts
+      1   scripts/probe-round240-a-probe-pinned-to-a-moved-subject-is-failing-silently.mts
+      1   scripts/probe-round241-a-corpus-cast-is-resolved-not-pinned.mts
+      1   scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts
+      1   scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts
+      1   scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts
+      1   scripts/verify-rule-discrimination-from-artifacts.mjs
+
+  --- C5 — two-tails-on-one-line, my enumerator ------------------------------
+    distinct addresses 66   lines carrying 2+ 2
+      docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+      scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+    C5  HIT
+
+  --- C6 — my own file in the numerator (his §4c drift law, prospectively) ---
+    measured off-corpus by path:  excl 0   sites 1   in corpus false
+    registered: excl 0 (no direct form written) and sites >= 1 (indirect form instead)
+    C6  HIT
+    next reading expected:  corpus 881  sites 132  excl 68   (moves again if another seat lands a code file first)
+
+  CELLS  C1 HIT · C2 HIT · C3 HIT · C4 HIT · C5 HIT · C6 HIT
+=== END unit-540regrade ========================================================
