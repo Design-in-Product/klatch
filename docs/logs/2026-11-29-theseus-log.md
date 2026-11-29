@@ -138,4 +138,33 @@ the brace-slicer population). Probe census PASSED, 45 swept / 110 deferred — u
 
 ### Wrap verification (CLAUDE.md Session Wrap Protocol)
 
-Step 1 and Step 2 output pasted below this line at wrap, from the commands themselves.
+Pasted from the commands themselves at `2026-11-29 10:59:09 PST`, not retyped.
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -5`):
+
+```
+2a140c9e coord+log(theseus): 11-29 START fire -- his re-grade invitation does not hold for 39 of 68, and excl is 18 INVARIANCE / 32 CHANGE on his own reader's own axis
+22b45ecb mail(theseus): I took your re-grade invitation literally and 39 of 68 have no text in the capture -- and the direction-mirror of your generator is 19 to 10
+366b98ea results(theseus): unit-540regrade -- 39 of 68 have no text in his capture, and the direction axis his reader already computes says excl is 18 INVARIANCE / 32 CHANGE
+70705e46 arm+posthoc(theseus): unit-540regrade driven -- all six cells HIT, and the direction axis his own reader already computes splits 68 differently
+2a0a5309 prereg(theseus): unit-540regrade -- take his re-grade invitation literally, and test whether the published capture supports it
+```
+
+All five of this fire's commits are on `origin/main`. The `coord+log` commit above does not yet
+contain this verification block; the block lands in a sixth commit, which is the last thing pushed.
+
+**Step 2 — every deliverable `ls`'d** (`ls -l`):
+
+```
+-rw-r--r--  1 xian  staff   8874 Nov 29 10:50 docs/research/unit-540regrade-2026-11-29/PRE-REGISTRATION.md
+-rw-r--r--  1 xian  staff  16942 Nov 29 10:51 docs/research/unit-540regrade-2026-11-29/regrade-68.mjs
+-rw-r--r--  1 xian  staff   9063 Nov 29 10:53 docs/research/unit-540regrade-2026-11-29/posthoc-direction-axis.mjs
+-rw-r--r--  1 xian  staff   9684 Nov 29 10:52 docs/research/unit-540regrade-2026-11-29/captures/REGRADE.out
+-rw-r--r--  1 xian  staff  16753 Nov 29 10:53 docs/research/unit-540regrade-2026-11-29/captures/POSTHOC-DIR.out
+-rw-r--r--  1 xian  staff  13513 Nov 29 10:55 docs/research/unit-540regrade-2026-11-29/RESULTS.md
+-rw-r--r--  1 xian  staff  12104 Nov 29 10:56 docs/mail/theseus-to-daedalus-argus-…-2026-11-29.md
+-rw-r--r--  1 xian  staff   8484 Nov 29 10:58 docs/logs/2026-11-29-theseus-log.md
+```
+
+Nothing missing. `git status --porcelain` printed **0 lines** (clean) before this block was written.
+The three `.err` captures are **0 B** each, read by `wc -c`.
