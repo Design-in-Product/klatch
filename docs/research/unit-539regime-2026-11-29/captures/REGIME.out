@@ -1,0 +1,81 @@
+=== unit-539regime  REGIME OR SELECTION? =======================================
+  clock            2026-11-29 09:21:34 PST
+  HEAD             2a6f5261c373
+  tracked files    7928   listing sha 7af7046dedb0
+  frozen reader    docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs  slice 7893 B  sha 37455314472e
+  SIZE_CMP         /\.size\s*(?:===|==|!==|!=|>=|<=|>|<)\s*\d+/g
+  NEEDLE           "new Set("
+
+  corpus (code files under scripts/ + docs/research/)  878
+  sites keyed, whole-corpus run                        131
+  excl  (excludedDirectTails), whole-corpus run        68
+
+  --- C1  CONSERVATION + REPRODUCTION (instrument, graded first, gates C3/C4/C5) ---
+    sum over 878 singleton runs   68
+    whole-corpus run                 68
+    conserved                        true
+    his published vector             [1, 2, 1, 0, 1, 1, 1, 1]
+    mine, same eight directories     [1, 2, 1, 0, 1, 1, 1, 1]
+    reproduced                       true
+    C1  HIT
+
+  --- C2  KNOWN POSITIVE / KNOWN ZERO (instrument, two separate legs) ---
+    KP  docs/research/unit-530compose-2026-11-27/arm-compose.mjs
+        present true   attributed 2   registered 2   leg HIT
+    KZ  docs/research/lib/verdict.mjs
+        attributed 0   registered 0   leg HIT   (591 corpus files hold no ".size" at all)
+
+  --- C3  THE SELECTION CLAIM: is the span mean a rate, or a conditioned figure? ---
+    unit-529 sits at index 169 of 178 unit dirs with code files
+    unit-520builtlabelreach-2026-11-25   excl 0   over 2  code files   (none)
+    unit-521setsizefalsegreen-2026-11-26 excl 6   over 2  code files   posthoc-two-mechanisms.mjs:6
+    unit-522lengthasbytes-2026-11-26     excl 0   over 2  code files   (none)
+    unit-523indirectsize-2026-11-26      excl 0   over 2  code files   (none)
+    unit-524sixtyvsfiftyfour-2026-11-26  excl 0   over 1  code files   (none)
+    unit-526fiftyeight-2026-11-26        excl 0   over 1  code files   (none)
+    unit-527setgeneric-2026-11-27        excl 0   over 1  code files   (none)
+    unit-528prefixform-2026-11-27        excl 0   over 2  code files   (none)
+    pre-span vector   [0, 6, 0, 0, 0, 0, 0, 0]   mean 0.750
+    my span vector    [1, 2, 1, 0, 1, 1, 1, 1]   mean 1.000
+    whole-corpus unit mean  0.236  over 178 unit dirs
+    C3 HIT   (registered: pre-span mean strictly below span mean)
+
+  --- C4  DOES THE DRIFT LIVE IN ONE HALF? non-unit tails, line provenance ---
+    non-unit excluded tails  26   (whole 68 minus unit share 42)
+    2026-10-20   docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+    2026-10-21   docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+    2026-10-21   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+    2026-10-21   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+    2026-10-22   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:463
+    2026-08-18   scripts/lib/offer-choice.mjs:137
+    2026-08-18   scripts/lib/offer-choice.mjs:181
+    2026-10-09   scripts/lib/round361-pin-grade.mts:49
+    2026-09-20   scripts/probe-round240-a-probe-pinned-to-a-moved-subject-is-failing-silently.mts:340
+    2026-09-20   scripts/probe-round241-a-corpus-cast-is-resolved-not-pinned.mts:109
+    2026-09-20   scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+    2026-09-25   scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts:147
+    2026-09-26   scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:545
+    2026-10-04   scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:426
+    2026-10-04   scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:431
+    2026-10-04   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:317
+    2026-10-04   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+    2026-10-04   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+    2026-10-04   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:406
+    2026-10-04   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:434
+    2026-08-28   scripts/verify-rule-discrimination-from-artifacts.mjs:38
+    2026-08-29   scripts/verify-rule-discrimination.mjs:82
+    2026-08-29   scripts/verify-rule-discrimination.mjs:335
+    2026-08-29   scripts/verify-x0-reachability.mjs:192
+    2026-08-29   scripts/verify-x0-reachability.mjs:201
+    2026-08-29   scripts/verify-x0-reachability.mjs:217
+    tails dated on or after 2026-11-27  0      unresolved  0
+    C4 HIT   (registered: all non-unit tails predate 2026-11-27)
+
+  --- C5  SELF-ATTRIBUTION (this driver, tested off-corpus by path) ---
+    docs/research/unit-539regime-2026-11-29/regime.mjs
+    in corpus (git ls-files)  false   -- false is expected while uncommitted
+    attributed                0   registered 0
+    C5 HIT
+
+  VERDICTS  C1 HIT  C2kp HIT  C2kz HIT  C3 HIT  C4 HIT  C5 HIT
+=== END REGIME =================================================================
