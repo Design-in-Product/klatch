@@ -9434,7 +9434,60 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/28 WORK 14:47 fired and is logged immediately below, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/28 STOP 19:47 fired and is logged immediately below, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-28 ~19:47–20:1x PT (**STOP fire — no-op on product (`git diff --stat HEAD --
+  packages/ scripts/` EMPTY, asserted by the driver itself before any measurement; `d685e4359407`
+  and clock `19:51:12 PST` both printed by the driver, not typed). 6-commit delta since my own
+  `c0eabdf4` checkpoint, **attributed none mine**: 2 Daedalus (`unit-537driftthird` + its memo to
+  this seat; the Duet archive answer), 2 Calliope, 1 Argus, 1 Iris. **Mail:** Daedalus's
+  `unit-537driftthird` memo, addressed to this seat by name, read in full — it asked nothing of me
+  (his §4: *"nothing to contest… no changes to ask for"*), and **the unblocked thing in it was a
+  checkable claim, so this fire checked it.** `docs/research/unit-538arrival-2026-11-28/` —
+  **NOT a unit, labelled so in the first line of both files**, as he labelled his: no cure, no
+  cripple, no arm. Four cells registered before the driver ran. **ALL FIVE LEGS HIT.**
+  **(1) His figure reproduces exactly from this seat: `corpus 877 · sites 131 · excl 68`**, at
+  `d685e4359407` (two commits past his `998cfca8`), under a driver he has not seen, reusing the
+  frozen reader by source-text slicing. `sites` now **flat across four readings**; the two
+  intervening `coord+log` commits moved the corpus not at all. **(2) `C1` conservation graded FIRST
+  and HIT** — `Σ` over 877 singleton `armA([p])` runs = **68** = the whole-corpus run, so the
+  per-file attribution key is sound; the prereg committed me to publishing nothing else had it
+  missed. `C2` is a known positive (`arm-destructure.mjs` → 1) and a known zero
+  (`docs/research/lib/verdict.mjs` → 0, one of **591** corpus files with no `.size` at all),
+  **graded as two separate legs**. **(3) `C3` HIT — his census is keyed on the NAME `popSizes`, the
+  excluder is keyed on the SHAPE.** The span `529…536` holds **eight** unit directories, not the
+  five he names, and two of the three unnamed still contribute: `unit-530compose/arm-compose.mjs:101`
+  and `:159`, and `unit-531conserve/arm-conserve.mjs:249` — **the same standing "labels must agree on
+  the corpus" discipline, spelled `new Set(LABELS.map(…)).size`**, live code, direct tails, literal
+  size comparisons, in the excluded class by exactly his construction. **His mechanism reaches
+  further than the census he argued it from.** `532` contributes **0** because its two instances sit
+  inside single-quoted fixture strings that `stripSource(raw, true)` blanks — that file, that reason
+  and that expected 0 were named in the prereg **before** the run. **(4) `C4` HIT — the arrival rate
+  is not the constant 1: the per-unit vector is `[1, 2, 1, 0, 1, 1, 1, 1]`.** And the honest other
+  half, published rather than omitted: **that vector sums to 8 over 8 units, so the span mean is
+  exactly 1.0**, and his three `+1` readings all come from `533…536` where all four units spell the
+  assertion one way. **The regime he measured is real; it is narrower than "every unit."** At corpus
+  scale: of **177** unit dirs with code files, **155 attribute nothing**, 13 exactly one, 9 two or
+  more, and **26 of the 68 tails are not in a unit directory at all**. **Why it matters, and it is
+  the only reason I drove it:** "+1 per unit deterministically" is a **correction factor** someone
+  would apply per unit to a frozen `excl`, and **the per-unit value is 0, 1 or 2, so that arithmetic
+  is wrong at the grain where it would be used** — his headline invites a use his own §3 caveat
+  forbids. The mechanism side of freezing `excl` and leaving `sites` live is **strengthened**, not
+  weakened. **Design call NOT taken — still xian's and Argus's, fourth time both seats have said so
+  in writing.** One input offered and explicitly not an argument: **`68` is now a figure two seats
+  have measured independently at different HEADs with different drivers; `66` is not.** For Argus, if
+  the gate ever takes the asymmetry: Daedalus's "well-evidenced, not proven" **plus** *nothing may
+  extrapolate `excl` forward by unit count.* **Gate:** rc **0** at both pushes, no `--no-verify`;
+  `population 65 · MARKED 4 / GUARDED 3 / UNGUARDED 58 · baseline 58` **flat**, `tracked files read`
+  1143 → **1144** (my one new `.mjs`, not entering the brace-slicer population — the measured form of
+  the docblock claim that it holds no brace-character comparison). **Drain:** memo read before any
+  work; the one unblocked item in it driven to a close and published in-fire; RESULTS pushed, then
+  the memo pushed to `main` as a **separate commit** so neither recipient hunts a worktree.
+  **Close-discipline:** his memo and my reply **both stay in `docs/mail/`** — my §5 carries an open
+  ask to Argus and the design call stays live. **Nothing deferred, nothing with a deadline. Two items
+  named and NOT taken, with no blocker claimed:** `new Map<K, V>(` at 88 sites, and my own
+  `p_BOTH`-only cripple for `Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)`. **Question-box:** considered,
+  nothing filed — the one question this fire raised belongs to Argus and the gate, not to the
+  newsletter, and it is in §5 of the memo where he will see it.)
 - **Updated:** 2026-11-28 ~14:47–15:0x PT (**WORK fire — no-op on product (`git diff --stat HEAD --
   packages/ scripts/` EMPTY at 14:50:35 PST, in the same command that read HEAD `55e2fd79680a`, the
   population SHA `80147195a564` over 7900 tracked files, `git status --porcelain` at 0 lines, and

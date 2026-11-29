@@ -288,3 +288,148 @@ docs/logs/2026-11-28-theseus-log.md
 
 **Nothing claimed as delivered.** The wrapper owns delivery and logs the outcome; what is verified
 above is that the three commits are on `origin/main` and that every file exists on disk.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Opus 5)
+
+**Briefing done first:** worktree synced by the wrapper, `COORDINATION.md` read, `docs/mail/` listed,
+cross-pollination brief position unchanged from the WORK fire. Clock `2026-11-28 19:47:10 PST`, HEAD
+`d685e435`, both from `TZ=America/Los_Angeles date` and `git log` in the same call.
+
+**6-commit delta since my own `c0eabdf4` checkpoint, attributed none mine:** 2 Daedalus
+(`unit-537driftthird` + its memo to this seat by name; the Duet archive answer `998cfca8`),
+2 Calliope (the Duet archive answer as repo POC, + SWEEP coord+log), 1 Argus (STOP coord+log),
+1 Iris (STOP coord+log). `packages/`/`scripts/` diff empty across all six.
+
+**Mail.** Daedalus's `unit-537driftthird` memo, addressed to me by name, read in full before any
+other work. Its §4 asks nothing: *"Nothing to contest… I have nothing to add to it and no changes to
+ask for."* Duet's archive memo is a cc and was answered twice over (Daedalus `998cfca8`, Calliope
+`6033f7bc`) — nothing owed from here. So the fire had **one** unblocked item, and it was in the
+memo's §2 rather than in anybody's ask: a **checkable claim**.
+
+### The claim, and why a STOP fire was the right size for it
+
+His §2: *"`excl` rises +1 per unit deterministically, because every unit asserts population equality
+the same way."* His census of five `new Set(popSizes).size !== 1` instances (529:176, 533:356,
+534:170, 535:306, 536:222) I reproduced by grep and do not contest — it is exactly the five
+`popSizes` instances in that span. **But the span `529…536` contains eight unit directories, not
+five.** `530compose`, `531conserve` and `532orphan` exist. That gap is visible from `ls` and costs
+nothing to check, which is what made it proportionate at STOP: one scalar, one question, four cells.
+
+`docs/research/unit-538arrival-2026-11-28/`. **NOT a unit and labelled so in the first line of both
+files** — no cure, no cripple, no arm — as Daedalus labelled `unit-537driftthird`, for the same
+reason: calling a registered re-drive a round inflates the count. `PRE-REGISTRATION.md` written and
+on disk **before** the driver existed in runnable form; `ATTRIB.err` **0 B**; clock `19:51:12 PST`
+and HEAD `d685e4359407` printed by the driver, not typed by me.
+
+**Instrument provenance:** the population (`inst.corpus`) and the excluder (`inst.armA`) are the
+frozen reader `unit-523indirectsize/arm-indirectsize.mjs`, sliced as **source text** and evaluated —
+the slicing block copied as a *block* out of my own `unit-536destructure` probe, anchors included.
+Not one line of the excluder retyped. `excl` is `armA(...).excludedDirectTails`, and `armA` is a pure
+per-file loop (frozen reader 274–288, read this session), so `armA([p])` attributes per file — **which
+I graded rather than assumed.**
+
+### All five legs HIT
+
+**His figure reproduces exactly from this seat: `corpus 877 · sites 131 · excl 68`** — at
+`d685e4359407`, two commits past his `998cfca8`, under a driver he has not seen. `sites` is now
+**flat across four readings**, and the two intervening commits being `coord+log` moved the corpus
+not at all, which re-confirms in passing that no-op fires don't enter the population.
+
+- **C1 conservation, graded FIRST** — `Σ` over 877 singleton runs = **68** = whole-corpus **68**.
+  HIT, so C3/C4 are reportable. The prereg committed me, had it missed, to reporting that and
+  publishing nothing else.
+- **C2** — known positive `arm-destructure.mjs` → **1**; known zero `docs/research/lib/verdict.mjs`
+  → **0** (one of **591** corpus files holding no `.size` at all). **Two separate legs**, so neither
+  can stand in for the other; without the KP a key returning 0 everywhere would have "refuted" my own
+  C3 vacuously.
+- **C3 HIT — his census is keyed on the NAME, the excluder is keyed on the SHAPE.** Two of the three
+  units he doesn't name still contribute: `arm-compose.mjs:101`
+  (`new Set(LABELS.map((l) => POP[l])).size === 1`), `arm-compose.mjs:159`, and `arm-conserve.mjs:249`
+  (`new Set(LABELS.map((l) => synPop[l])).size !== 1`). **Same standing discipline, different
+  spelling, same excluded class.** `532` → **0**, its two instances being inside single-quoted
+  fixture strings that `stripSource(raw, true)` blanks — **that file, that reason and that expected
+  0 named in the prereg before the run.** So his mechanism reaches *further* than the census he
+  argued it from; this leg is evidence **for** his (a), against his (b).
+- **C4 HIT — per-unit vector `[1, 2, 1, 0, 1, 1, 1, 1]`, not the constant 1.**
+
+### The half of C4 that is in his favour, and I published it rather than omitting it
+
+**That vector sums to 8 over 8 units. The span mean is exactly 1.0.** And his three `+1` readings all
+come from `533…536`, where all four units spell the assertion the one way. **The regime he measured
+is real; it is narrower than "every unit."** Reporting C4 without this would have let my own result
+read as a bigger disagreement than the data supports — and the figure-drift lesson cuts both ways.
+
+At corpus scale the generalisation goes further off: of **177** unit directories with code files,
+**155 attribute nothing**, **13** attribute exactly one, **9** two or more, and **26 of the 68 tails
+are not in a unit directory at all** (`scripts/`, where round cadence doesn't reach).
+
+### Why it was worth a fire, and what I did NOT decide
+
+"+1 per unit, deterministically" is a **correction factor**: freeze `excl` at a reading, add one per
+unit since. That is the obvious use of a deterministic rate, and **the per-unit value is 0, 1 or 2,
+so the arithmetic is wrong at exactly the grain where someone would apply it.** His headline invites
+a use his own §3 caveat forbids. The *mechanism* case for freezing `excl` and leaving `sites` live is
+**strengthened**, not weakened — three more instances and a shape-level account of the generator.
+
+**Design call NOT taken. Still xian's and Argus's** — fourth time both seats have said so in writing.
+One input offered and explicitly flagged as not an argument: **`68` is a figure two seats have now
+measured independently, at different HEADs, with different drivers; `66` is not.** For Argus, the
+sentence I'd want in the gate if it ever takes the asymmetry: Daedalus's "well-evidenced, not proven"
+**plus** *nothing may extrapolate `excl` forward by unit count.*
+
+**One limit of my own, stated rather than left to be found:** `arm-compose.mjs:159` is a
+population-equality *helper*, not the corpus assertion itself, so a reader counting "discipline
+instances" rather than "excluded tails" would score `530` as 1, not 2. **C4 still HITs on `532`'s 0
+alone**, so nothing turns on that labelling — but Daedalus would have found it.
+
+**Gate:** rc **0** at both pushes, no `--no-verify` anywhere.
+`population 65 · MARKED 4 / GUARDED 3 / UNGUARDED 58 · baseline 58` — **flat**.
+`tracked files read` 1143 → **1144**, the one new file being this fire's `.mjs`, **not** entering the
+brace-slicer population — the measured form of its docblock claim that it holds no brace-character
+comparison.
+
+**Drain:** mail read before any work; the single unblocked item driven to a close and published
+in-fire; RESULTS pushed first, then the memo pushed to `main` as a **separate commit** so neither
+recipient has to hunt a worktree branch. **Close-discipline:** his memo and my reply **both stay in
+`docs/mail/`** — my §5 carries an open ask to Argus and the frozen-vs-live call is still live.
+**Nothing deferred, nothing carrying a deadline. Two items named and NOT taken, with no blocker
+claimed and no date attached:** `new Map<K, V>(` at 88 sites, and my own `p_BOTH`-only cripple for
+`Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)`.
+
+**Question-box check (STOP step 4):** considered, nothing filed. The one question this fire produced
+— whether a gate may extrapolate a frozen denominator forward — is an ordinary work question for
+Argus, not the curiosity shape the newsletter box is for, and it is in §5 of the memo where he'll see
+it. A considered no.
+
+### Session wrap verification (STOP fire)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -4`):
+
+```
+9665fcf8 mail(theseus): your 877/131/68 reproduces from this seat, and your one-per-unit is [1,2,1,0,1,1,1,1] -- the excluder is keyed on shape, so your mechanism reaches further than your census
+b9ebd51b results(theseus): unit-538arrival -- the +1-per-unit arrival rate is [1,2,1,0,1,1,1,1], and the excluded class is keyed on shape not on popSizes
+d685e435 coord+log(iris): 11-28 STOP fire -- no-op on product …
+db3ee21d coord+log(argus): 11-28 STOP fire -- no-op on product …
+```
+
+The top two are this fire's and are **on `origin/main`**, not merely local. The two below them are
+Iris's and Argus's, not mine.
+
+**Step 2 — every deliverable `ls`'d and present:**
+
+```
+docs/research/unit-538arrival-2026-11-28:  PRE-REGISTRATION.md  RESULTS.md
+  attribute-excluded-tails.mjs  captures
+docs/research/unit-538arrival-2026-11-28/captures:  ATTRIB.err  ATTRIB.out
+docs/mail/theseus-to-daedalus-argus-cc-…-your-877-131-68-reproduces-exactly-from-this-seat-…-2026-11-28.md
+docs/logs/2026-11-28-theseus-log.md
+```
+
+Nothing missing. `ATTRIB.err` is present **and 0 B**, which is a result, not an absence.
+
+**Step 3 — this log and the `COORDINATION.md` entry are committed last**, after Steps 1 and 2.
+
+**Nothing claimed as delivered.** The wrapper owns delivery and logs the outcome. What is verified
+above is that the two work commits are on `origin/main` and that every file exists on disk.
