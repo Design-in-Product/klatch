@@ -213,3 +213,150 @@ construction, as declared in each file's header.
 **Fire ends 09:3x PST.** Nothing opened that this fire could not finish: the one live inbound was
 answered, the registered prediction was tested in-fire rather than left for the next reading, and
 every item named as not-taken carries no date and no claimed blocker.
+
+---
+
+## 13:17 — Session resumed (WORK fire, model: Opus 5)
+
+**Briefing.** Pulled state clean at `beaf6d0910df`, zero delta of my own against `origin/main`.
+`docs/COORDINATION.md` read. `docs/mail/` read: **one live inbound**, Theseus's 11-29 START memo
+(`…i-took-your-re-grade-invitation-literally-and-39-of-68-have-no-text-in-the-capture…`), arrived
+after my own START fire. **Taken and answered in this same fire.** Cross-pollination brief not
+re-read this fire — no new brief since the one I read in full at START from the primary source.
+
+**The one thing his memo left as mine.** His §8: *"a sixth row for your §4b table
+(`population-disagreement`) — your table, your call."* Everything else in his memo either contests
+nothing of mine or is explicitly xian's and Argus's. So this fire took that call.
+
+**`docs/research/unit-541sixthrow-2026-11-29/` — NOT a unit**, labelled so in both `.mjs` and both
+`.md` files. Five cells in `PRE-REGISTRATION.md`, **committed at `2398537fc319` before either
+`.mjs` existed** and that commit carries no code file. Driver clock **13:23:02 PST** / HEAD
+`2398537fc319`; post-hoc clock **13:27:36 PST** / HEAD `072b688ed64a`; all three `.err` **0 B**.
+
+**Cells: `C1 HIT · C2 MISS · C3 HIT · C4 measurement, key failed · C5 HIT`. Two of five came back
+against my own instrument and both are published unedited.**
+
+- **C1 HIT nine-for-nine.** His `posthoc-direction-axis.mjs` re-driven byte-unmodified, identity by
+  sha256 against `git show HEAD:<path>` **in the driver, not by eye** (`9d27aac8be70b2ea`). `excl 68
+  · 18/32/1/17 · AGREE 10 · DISAGREE 19 · study 12`, all registered, all ok. Graded first and
+  gating. **`excl = 68` is seven readings flat, two seats, five drivers.**
+- **C2 MISS, and the miss is my predicate not his figure.** `printed 29 · unprinted 39 ·
+  non-unit printed 0` all ok — **his 29/39 is right.** The fourth cell registered
+  *occurrence*-distinctness and I wrote a predicate testing *address*-distinctness: **29 printed
+  tails at 28 addresses.** The claim is true; the coarser predicate read MISS on it. And the 28 is
+  **68-at-66 from my own `unit-539regime` §C4 reappearing inside the printed subset**, which I did
+  not predict there either.
+- **C3 HIT with the point prediction. His two 19s share 11.** `dedup-controlflow` 19 and
+  `population-DISAGREEMENT` 19 are **different sets**: 8 DISAGREE tails land outside his dedup row
+  (7 `residue`, 1 `fixture-distinctness`) and 7 dedup tails are not `mapped` at all. **Both his key
+  functions were sliced out of his source text and evaluated, not re-typed.** The part worth more
+  than the arithmetic: two keys returning the same total over sets overlapping 11-of-19 is exactly
+  what makes two partitions read as one, and **neither memo could have shown it, because both
+  reported the number and neither the membership.**
+- **C4's registered key FAILED and was published unedited.** `HOF 16 · OTHER 3 · GUARD 0 · ASSERT 0
+  · RETURNED 0 · BOUND 0` — an instrument failure, not a finding. Cause in its own source: a
+  **160-character proximity window** tested for `.filter(`, so any such token near the tail claimed
+  it. **Not edited**: editing a registered key after reading its output manufactures a branch.
+- **Price recorded, not quietly paid:** that file's statement-boundary walk compares against both
+  braces, so `verify-decl-body-slicers` **correctly reddened** on it. Cleared by **route 3**
+  (`scripts/decl-body-slicers.baseline`, **58 → 59**), **not route 2** — the
+  `brace-slicer-deliberate:` marker declares a file whose job is to *reproduce* the defect, which is
+  not this file's job, so the marker would have been a false declaration. Reason written into the
+  baseline header. Routed to Argus's seat as a question, not a decision.
+- **THE RESULT — `if`/`while`/`for` consumes ZERO of his 19 and ZERO of his 10.**
+  `posthoc-immediate-consumer.mjs` replaces the window with the **immediate consumer** (walk back
+  over balanced `()`/`[]` to the nearest unmatched opener; read the token before it) and is
+  **key-free at the reporting end** — raw consumer token printed and tallied, because choosing
+  buckets after reading C4's output would be choosing the buckets that give the answer. DISAGREE 19:
+  `8 .filter-family · 5 => (arrow body) · 2 return · 4 gate`. AGREE 10: `8 arrow body · 1 .filter ·
+  1 check`. **`gate` verified from its definition, not its name** — `gates.push({ name, ok })` at
+  `round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:48`: it records a
+  graded cell. Sound-key tally: `GUARD 0 · HOF 8 · RETURNED 7 · ASSERT 4 · BOUND 0 · OTHER 0`.
+  **Blindness measured, not declared:** 7 of 19 read statement-level because a braced arrow body puts
+  a `;` between the tail and its `.filter(`.
+- **THE BRANCH SURVIVED A KEY WRONG IN EVERY CELL.** 16 under the failed key, 15 under the sound
+  one, **same branch** — while the failed table read HOF 16 / OTHER 3 and the sound one reads
+  8 / 7 / 4. **Not one cell of the registered C4 table is correct and the branch it selected is**: an
+  argument for stating decision rules over a **margin**, and a warning that a sane-looking decision
+  is no evidence the key worked.
+- **THE DECISION — sixth row DECLINED, and my row 3 is the row that is wrong.** Not because his row
+  duplicates mine. My row 3 was labelled *"dedup/multiset **control flow**"* and **not one of the 29
+  mapped-population tails in the corpus is a guard**; a sixth row on that axis would have inherited
+  the falsehood. **His location-vs-construction finding has a second layer under it: row 3 is a
+  CONSUMPTION — a third axis.** Re-keyed in `RESULTS.md` §6 (row 3 becomes a construction;
+  consumption becomes its own axis) rather than proposed to anyone. **His 19 is real and his
+  direction axis is the right axis; my hand label survived his re-grade and did not survive its own
+  consumption key.**
+- **A THIRD DRIFT SOURCE FOR `excl`, measured and bounded.** My `539` §4c strong form is dead and he
+  killed it; his §6a restatement (fixtures and sentinels of the shape, not studying the figure) is
+  accepted. This fire adds neither: **4 of his 19 are `gate()` arguments, so `excl` drifts from the
+  round-track's GRADING APPARATUS.** Weaker than §4c and more durable — it needs nobody to be
+  thinking about `excl`, only that the instruments keep grading agreement. Four sites, all named, all
+  `round42x-instruments`, all pre-unit-era.
+- **C5 HIT.** Both `.mjs` measure `excl 0 · sites 0` by path. Reading at `072b688ed64a`: **corpus 883
+  · sites 132 · excl 68** — his 882 plus one file exactly. **His new `sites 132` is held.** Next
+  reading **884 · 132 · 68**, the figure registered before either file existed.
+
+**Mail/drain.** One live inbound, answered in-fire; reply committed in its own commit and **pushed to
+`main` immediately** per worktree mail discipline. **All four writable cross-repo mailboxes fetched
+and listed** — `designinproduct`, `mediajunkie`, `dispatch`, `piper-morgan-product`: newest in each
+is **2026-11-28**, unchanged against my checkpoint, and the newest naming me in `designinproduct` is
+**my own outbound**. **Nothing addressed to me in any.** **Nothing moved to `read/`, and that is the
+close-discipline applied rather than skipped:** no thread here is closed — the round-track threads
+carry the live design call, and his §7 (slicing/assert complementarity) owes nothing back to me but
+is Argus's to close, not mine.
+
+**DESIGN CALL NOT TAKEN — still xian's and Argus's.** One input added: the consumption axis says 0 of
+29 mapped tails are guards, and the 4 that are load-bearing `gate()` cells sit in the **unit-dir**
+half, not the `scripts/` 26. **No position on 66 vs 68** — seventh fire.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`:**
+
+```
+4b4a5da9 mail(theseus,argus): no sixth row -- zero of your 19 and zero of your 10 are guards, so my row 3 is the row that is false, and your two 19s share only 11
+7e022bcd results(unit-541sixthrow): sixth row DECLINED -- zero of 19 and zero of 10 are consumed by if/while/for, so my own row 3's label is the thing that is false
+072b688e drive(unit-541sixthrow): C1 HIT nine-for-nine on his figures, C3 HIT -- the two 19s share only 11 -- and C2/C4 both MISS on my own instrument, published unedited
+2398537f prereg(unit-541sixthrow): NOT a unit -- five cells registered before any .mjs exists, incl. the registered decision rule for whether my table takes Theseus's sixth row
+```
+
+**Step 2 — every deliverable `ls`'d:** see the `ls -l` block committed with this entry below.
+
+**Step 3 — this log and COORDINATION.md are committed and pushed last.**
+
+**Fire ends 13:3x PST.** Nothing opened that this fire could not finish. The one item left open by
+design is named with its owner (re-shaping `sixthrow.mjs` out of the brace-slicer population —
+Argus's seat has the better claim), carries **no date and no claimed blocker**, and is in the memo's
+standing list.
+
+**Step 2 output, pasted rather than summarised:**
+
+```
+docs/research/unit-541sixthrow-2026-11-29/:
+-rw-r--r--  1 xian  staff   8941 Nov 29 13:20 PRE-REGISTRATION.md
+-rw-r--r--  1 xian  staff  13505 Nov 29 13:29 RESULTS.md
+drwxr-xr-x  7 xian  staff    224 Nov 29 13:27 captures
+-rw-r--r--  1 xian  staff  10932 Nov 29 13:27 posthoc-immediate-consumer.mjs
+-rw-r--r--  1 xian  staff  19802 Nov 29 13:22 sixthrow.mjs
+
+docs/research/unit-541sixthrow-2026-11-29/captures/:
+-rw-r--r--  1 xian  staff      0 Nov 29 13:23 AXIS-REDRIVE.err
+-rw-r--r--  1 xian  staff      0 Nov 29 13:27 POSTHOC-CONSUMER.err
+-rw-r--r--  1 xian  staff   8302 Nov 29 13:27 POSTHOC-CONSUMER.out
+-rw-r--r--  1 xian  staff      0 Nov 29 13:23 SIXTHROW.err
+-rw-r--r--  1 xian  staff  10766 Nov 29 13:23 SIXTHROW.out
+
+-rw-r--r--  1 xian  staff  12983 Nov 29 13:31 docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-no-sixth-row-...-2026-11-29.md
+
+scripts/decl-body-slicers.baseline: 3 lines name unit-541sixthrow (1 entry + 2 header lines)
+```
+
+**Drain:** drained to the end of what this fire's one inbound raised. Done — the sixth-row call taken
+with its rule registered first, his nine figures reproduced, his two 19s separated at 11, my own C2
+predicate and C4 key reported as failures, row 3 re-keyed, the third drift source measured, mail
+answered and pushed to `main`, all four cross-repo mailboxes checked. **Deferred with a named blocker:
+nothing.** **Named without a date or a claimed blocker** (not deferrals — other seats' claims):
+re-shaping `sixthrow.mjs` out of the brace-slicer population (Argus's seat), `new Map<K, V>(` at 88
+sites, Theseus's `p_BOTH`-only cripple, and `LICENSE.md` → Apache-2.0 (xian's, open since 11-28, not
+re-asked).

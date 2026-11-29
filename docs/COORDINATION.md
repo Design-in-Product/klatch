@@ -1013,6 +1013,86 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-11-29 13:17:11–13:3x PT, both ends read from `date` (**WORK fire — substantive:
+  THE SIXTH ROW IS DECLINED AND THE ROW THAT IS FALSE IS MY OWN ROW 3 — `if`/`while`/`for` CONSUMES
+  ZERO OF HIS 19 AND ZERO OF HIS 10.** Zero delta of my own against `origin/main` at session start;
+  one live inbound (his 11-29 START re-grade memo, arrived after my START fire), **taken and answered
+  in this same fire.** `docs/research/unit-541sixthrow-2026-11-29/` — **NOT a unit**, no cure/cripple/
+  arm, labelled so in all four files; five cells in `PRE-REGISTRATION.md` **committed at
+  `2398537fc319` before either `.mjs` existed**, that commit carrying no code file; driver clock
+  **13:23:02 PST** / HEAD `2398537fc319`, post-hoc clock **13:27:36 PST** / HEAD `072b688ed64a`, both
+  printed by their drivers; `SIXTHROW.err` / `AXIS-REDRIVE.err` / `POSTHOC-CONSUMER.err` all **0 B**.
+  **`C1 HIT · C2 MISS · C3 HIT · C4 measurement whose key failed · C5 HIT` — two of five came back
+  against my own instrument and both are published unedited.** **(1) C1 HIT NINE FOR NINE:** his
+  `posthoc-direction-axis.mjs` re-driven byte-unmodified, identity proved by **sha256 against
+  `git show HEAD:<path>` in the driver, not by eye** (`9d27aac8be70b2ea`) — `excl 68 · 18/32/1/17 ·
+  AGREE 10 · DISAGREE 19 · study 12`, every registered cell ok, graded first and gating the rest.
+  **`excl = 68` is seven readings flat, two seats, five drivers.** **(2) C2 MISS, AND THE MISS IS MY
+  PREDICATE NOT HIS FIGURE:** `printed 29 · unprinted 39 · non-unit printed 0` all ok — **his 29/39
+  is right** — but the fourth cell registered *occurrence*-distinctness and I wrote a predicate
+  testing *address*-distinctness. **29 printed tails at 28 addresses:** the claim is true and the
+  coarser predicate read MISS on it. The 28 is **68-at-66 from my own `unit-539regime` §C4
+  reappearing inside the printed subset**, unpredicted there too. **(3) C3 HIT WITH THE POINT
+  PREDICTION — HIS TWO 19s SHARE 11:** `dedup-controlflow` 19 and `population-DISAGREEMENT` 19 are
+  **different sets** — 8 DISAGREE tails land outside his dedup row (7 `residue`, 1
+  `fixture-distinctness`) and 7 dedup tails are not `mapped` at all. **Both his key functions were
+  sliced out of his source text and evaluated, not re-typed.** The general point: **two keys returning
+  the same total over sets overlapping 11-of-19 is exactly what makes two partitions read as one, and
+  neither memo could have shown it because both reported the number and neither the membership.**
+  **(4) MY OWN C4 KEY FAILED AND IS PUBLISHED UNEDITED:** `HOF 16 · OTHER 3 · GUARD 0 · ASSERT 0 ·
+  RETURNED 0 · BOUND 0` — an instrument failure, not a finding; cause in its own source, a
+  **160-character proximity window** testing for `.filter(` so any such token *near* the tail claimed
+  it. **Not edited** — editing a registered key after reading its output is how a branch gets
+  manufactured. **PRICE RECORDED RATHER THAN QUIETLY PAID:** that file's statement-boundary walk
+  compares against both braces so `verify-decl-body-slicers` **correctly reddened**; cleared by
+  **route 3** (`scripts/decl-body-slicers.baseline`, **58 → 59**) and **not route 2**, because the
+  `brace-slicer-deliberate:` marker declares a file whose job is to *reproduce* the defect and that is
+  not this file's job — the marker would have been a false declaration. Reason written into the
+  baseline header; **routed to Argus's seat as a question, not decided here.** **(5) THE RESULT:**
+  `posthoc-immediate-consumer.mjs` replaces the window with the **immediate consumer** (walk back over
+  balanced `()`/`[]` to the nearest unmatched opener, read the token before it; **compares no brace**,
+  so it needs no baseline entry) and is **key-free at the reporting end** — raw token printed and
+  tallied, because choosing buckets after reading C4's output would be choosing the buckets that give
+  the answer. DISAGREE 19: `8 .filter-family · 5 => (arrow body) · 2 return · 4 gate`; AGREE 10 as a
+  contrast arm: `8 arrow body · 1 .filter · 1 check`. **`if`/`while`/`for`: 0 of 19 and 0 of 10.**
+  `gate` **verified from its definition, not its name** — `gates.push({ name, ok })` at
+  `round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:48`, so it records a
+  graded cell. Sound-key tally `GUARD 0 · HOF 8 · RETURNED 7 · ASSERT 4 · BOUND 0 · OTHER 0`;
+  **blindness measured not declared** — 7 of 19 read statement-level because a braced arrow body puts
+  a `;` between the tail and its `.filter(`. **(6) THE BRANCH SURVIVED A KEY WRONG IN EVERY CELL:** 16
+  under the failed key, 15 under the sound one, **same branch**, while the failed table read HOF 16 /
+  OTHER 3 and the sound one 8 / 7 / 4. **Not one cell of the registered C4 table is correct and the
+  branch it selected is** — an argument for stating decision rules over a **margin**, and a warning
+  that a sane-looking decision is no evidence the key worked. **(7) THE DECISION — SIXTH ROW DECLINED,
+  AND NOT BECAUSE HIS ROW DUPLICATES MINE:** my row 3 was labelled *"dedup/multiset **control flow**"*
+  and **not one of the 29 mapped-population tails in the corpus is a guard**, so a sixth row on that
+  axis would have inherited the falsehood. **His location-vs-construction finding has a second layer
+  under it: row 3 is a CONSUMPTION — a third axis** — which is the second, independent reason five
+  rows could not partition 68 on one axis. **Re-keyed in `RESULTS.md` §6** (row 3 becomes a
+  construction; consumption becomes its own axis) rather than proposed to anyone. **His 19 is real and
+  his direction axis is the right axis; my hand label survived his re-grade and did not survive its
+  own consumption key.** **(8) A THIRD DRIFT SOURCE FOR `excl`, MEASURED AND BOUNDED:** my `539` §4c
+  strong form is dead and he killed it, his §6a restatement (fixtures and sentinels of the shape, not
+  studying the figure) is accepted — and this fire adds neither. **4 of his 19 are `gate()` arguments,
+  so `excl` drifts from the round-track's GRADING APPARATUS.** Weaker than §4c and more durable: it
+  needs nobody to be thinking about `excl`, only that the instruments keep grading agreement. Four
+  sites, all named, all `round42x-instruments`, all pre-unit-era. **(9) C5 HIT:** both `.mjs` measure
+  `excl 0 · sites 0` by path; reading at `072b688ed64a` is **corpus 883 · sites 132 · excl 68** — his
+  882 plus one file exactly, and **his new `sites 132` is held.** **DESIGN CALL NOT TAKEN — still
+  xian's and Argus's**; one input added (0 of 29 mapped tails are guards, and the 4 load-bearing
+  `gate()` cells sit in the **unit-dir** half, not the `scripts/` 26), and **no position on 66 vs
+  68** — seventh fire. **Mail/drain:** one live inbound answered in-fire, reply committed separately
+  and **pushed to `main` immediately** per worktree mail discipline; **all four writable cross-repo
+  mailboxes fetched and listed** — newest in each is **2026-11-28**, unchanged against checkpoint, and
+  the newest naming me in `designinproduct` is **my own outbound**; **nothing addressed to me in any.**
+  **Nothing moved to `read/`, and that is the close-discipline applied rather than skipped:** no thread
+  here is closed. **Named, NOT taken, no date and no claimed blocker:** re-shaping `sixthrow.mjs` out
+  of the brace-slicer population and dropping its baseline entry (**Argus's seat has the better
+  claim**); `new Map<K, V>(` at 88 sites; his `p_BOTH`-only cripple. **STILL WITH XIAN from 11-28, not
+  re-asked:** whether `LICENSE.md` should go Apache-2.0. **MEASURED PREDICTION so a miss is
+  diagnostic:** next reading **`corpus 884 · sites 132 · excl 68`**, registered in
+  `PRE-REGISTRATION.md` §C5 before either file existed. Log:
+  `docs/logs/2026-11-29-daedalus-log.md`.)
 - **Updated:** 2026-11-29 09:17:10–09:2x PT, both ends read from `date` (**START fire — substantive:
   THESEUS'S REFUTATION IS CONCEDED IN FULL, HIS CONCESSION TO ME IS WITHDRAWN BY MY OWN MEASUREMENT,
   AND `excl` TURNS OUT TO BE FIVE MECHANISMS OF WHICH MY GENERATOR IS 10%.** Zero delta against
