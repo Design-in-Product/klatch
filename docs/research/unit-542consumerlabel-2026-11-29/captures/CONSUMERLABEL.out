@@ -1,0 +1,281 @@
+=== unit-542consumerlabel — NOT a unit =========================================
+  clock  2026-11-29 14:55:58 PST    HEAD  fd278e42d822
+  Seven cells registered in PRE-REGISTRATION.md at fd278e42d822, before this file.
+
+  --- byte identity of the subject files (sha256 vs `git show HEAD:<path>`) ----
+    [ok  ] bytes:consumer                     b0f4b71b35660bf9  10932 B  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    [ok  ] bytes:sixthrow                     82c3e4a5f6c78ccd  19802 B  docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs
+    [ok  ] bytes:axis                         9d27aac8be70b2ea  9063 B  docs/research/unit-540regrade-2026-11-29/posthoc-direction-axis.mjs
+    [ok  ] bytes:regrade                      859574e41819c0a0  16942 B  docs/research/unit-540regrade-2026-11-29/regrade-68.mjs
+    [ok  ] bytes:frozen                       35e4499011319bad  27131 B  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+
+  === C1 — GATE: his figures reproduce from this seat ========================
+    [ok  ] C1 tails enumerated 68             got 68
+    [ok  ] C1 whole-corpus excl 68            got 68
+    [ok  ] C1 agree                           
+    [ok  ] C1 DISAGREE 19                     got 19
+    [ok  ] C1 AGREE 10                        got 10
+    his DISAGREE raw tally, re-driven here:
+      5   .filter
+      5   => (arrow body)
+      4   gate
+      2   return
+      1   distinctLines.filter
+      1   keys.filter
+      1   KEYS.filter
+    his AGREE raw tally, re-driven here:
+      8   => (arrow body)
+      1   .filter
+      1   check
+    [ok  ] C1 DISAGREE tally exact            
+    [ok  ] C1 AGREE tally exact               
+    [ok  ] C1 statement-level 7 of 19         got 7
+    [ok  ] C1 statement-level 8 of 10         got 8
+    [ok  ] C1 guard 0 of 19                   got 0
+    [ok  ] C1 guard 0 of 10                   got 0
+
+  C1 HIT — every cell above ok
+
+  === C2 — can his key return a GUARD at all? ===============================
+    Fixtures are single-quoted literals: `stripSource(raw, true)` blanks them, so
+    this cell adds 0 to `excl`. His `consumerOf` is the SLICED one, byte for byte.
+    [ok  ] C2 KP-IF -> if                     got token "if" kind CALL-ARG
+    [ok  ] C2 KP-WHILE -> while               got token "while" kind CALL-ARG
+    [MISS] C2 KP-FOR -> for                   got token "(statement, no head keyword)" kind STATEMENT-LEVEL
+    [MISS] C2 KN-FILTER -> .filter            got token "xs.filter" kind CALL-ARG
+    EVERY FIXTURE, verbatim, so a third seat can re-drive it:
+      KP-IF      want if       got if                             CALL-ARG
+          | if (new Set(xs.map(f)).size > 1) { body(); }
+          | head: if (
+      KP-WHILE   want while    got while                          CALL-ARG
+          | while (new Set(xs).size > 1) { body(); }
+          | head: while (
+      KP-FOR     want for      got (statement, no head keyword)   STATEMENT-LEVEL
+          | for (; new Set(xs).size > 1 ;) { body(); }
+          | head: new Set(xs)
+      KN-FILTER  want .filter  got xs.filter                      CALL-ARG
+          | const a = xs.filter((k) => new Set(g(k)).size > 1);
+          | head: const a = xs.filter(
+    as registered: KP-IF, KP-WHILE
+    NOT as registered: KP-FOR, KN-FILTER
+
+  === C3 — the label, and the test order it depends on =======================
+    HIS LINE, captured from the slice (not typed):
+      token: arrow ? '=> (arrow body)' : (kw ? kw[1] : '(statement, no head keyword)'),
+    THE ONE SUBSTITUTION — both label literals carried over, skeleton is mine:
+      token: kw ? kw[1] : (arrow ? '=> (arrow body)' : '(statement, no head keyword)'),
+    slice 1539 B -> 1539 B   delta 0   substitutions 1
+
+  --- C3a — the two tails on one line (2 found) ------------------
+      at 23140    his return               swapped return               scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+      at 23181    his => (arrow body)      swapped return               scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+    [ok  ] C3a two tails on that line         got 2
+    [ok  ] C3a his two labels differ          return / => (arrow body)
+    [ok  ] C3a both heads start `return`      return / return
+
+  --- C3b — DISAGREE statement-level members, his label vs swapped --------
+      FLIP  => (arrow body)      -> return                         scripts/lib/offer-choice.mjs:137
+      FLIP  => (arrow body)      -> return                         scripts/lib/offer-choice.mjs:181
+            return               -> return                         scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+      FLIP  => (arrow body)      -> return                         scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+      FLIP  => (arrow body)      -> return                         scripts/verify-rule-discrimination.mjs:335
+      FLIP  => (arrow body)      -> const                          scripts/verify-x0-reachability.mjs:201
+            return               -> return                         scripts/verify-x0-reachability.mjs:217
+
+  --- C3b — AGREE statement-level members, his label vs swapped --------
+            => (arrow body)      -> => (arrow body)                docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:336
+      FLIP  => (arrow body)      -> return                         docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:384
+      FLIP  => (arrow body)      -> return                         docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:401
+      FLIP  => (arrow body)      -> const                          docs/research/unit-464t2-keychoice-2026-10-28/recon2-the-last-round-that-cured-product-source.mjs:130
+      FLIP  => (arrow body)      -> const                          docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:302
+      FLIP  => (arrow body)      -> const                          docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:306
+            => (arrow body)      -> => (arrow body)                docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:37
+      FLIP  => (arrow body)      -> const                          docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+
+    re-keyed DISAGREE tally (swapped order):
+      6   return
+      5   .filter
+      4   gate
+      1   const
+      1   distinctLines.filter
+      1   keys.filter
+      1   KEYS.filter
+    re-keyed AGREE tally (swapped order):
+      4   const
+      2   => (arrow body)
+      2   return
+      1   .filter
+      1   check
+    [ok  ] C3b DISAGREE flips 5 of 7          got 5 of 7
+    [MISS] C3b AGREE flips 8 of 8             got 6 of 8
+    [ok  ] C3b re-keyed DISAGREE tally        
+    [ok  ] C3b arrow 0 in DISAGREE            got 0
+    [MISS] C3b arrow 0 in AGREE               got 2
+    [ok  ] C3b arrow-labelled members 13      got 13
+
+  --- C3c — of the arrow-labelled members, which name a real arrow body? ---
+      false label       swapped -> return                     scripts/lib/offer-choice.mjs:137
+          | choiceWasAvailable: new Set(onTable.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      false label       swapped -> return                     scripts/lib/offer-choice.mjs:181
+          | new Set(allOffers.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      false label       swapped -> return                     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+      false label       swapped -> return                     scripts/verify-rule-discrimination.mjs:335
+          | return new Set(fam.map((s) => Boolean(voidedOperative(cell, s)))).size > 1;
+      false label       swapped -> const                      scripts/verify-x0-reachability.mjs:201
+          | const voided = (ks) => new Set(ks.filter((k) => k.productive).map((k) => k.nbhd)).size > 1;
+      false label       swapped -> => (arrow body)            docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:336
+          | MEAS.ctrlSameFile = new Set(ctrl.map((a) => a.split(':')[0])).size === 1;
+      false label       swapped -> return                     docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:384
+          | return new Set(cs.map((c) => c.fired)).size === 1;
+      false label       swapped -> return                     docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:401
+          | return new Set(cs.map((c) => c.fired)).size === 1;
+      false label       swapped -> const                      docs/research/unit-464t2-keychoice-2026-10-28/recon2-the-last-round-that-cured-product-source.mjs:130
+          | answering.length >= 2 ? new Set(answering.map((s) => s.lastRound)).size === 1 : null;
+      false label       swapped -> const                      docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:302
+          | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1,
+      false label       swapped -> const                      docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:306
+          | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1
+      false label       swapped -> => (arrow body)            docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:37
+          | new Set([{ figures: {} }, { figures: {} }, { figures: {} }].map((r) => r.figures.x)).size === 1,
+      false label       swapped -> const                      docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+          | const popConstant = new Set(LABELS.map((l) => POP[l])).size === 1;
+    [MISS] C3c real arrow bodies 1 of 13      got 0 of 13
+    [MISS] C3c false labels 12 of 13          got 13
+
+  --- C3d — does the DECLARED mechanism (a BRACED arrow body) fit anyone? ---
+    [ok  ] C3d braced arrow bodies 0 of 7     got 0
+    [ok  ] C3d braced arrow bodies 0 of 8     got 0
+    his declared reach accounts for 0 of 15 statement-level members
+
+  === C4 — his key over ALL 68, not only the 29 he passed through it =========
+      19  => (arrow body)
+      9   if
+      6   .filter
+      6   check
+      5   must
+      4   gate
+      4   return
+      3   ( (grouping, no callee)
+      3   const
+      2   [ (grouping, no callee)
+      2   grade
+      1   (statement, no head keyword)
+      1   cell
+      1   distinctLines.filter
+      1   keys.filter
+      1   KEYS.filter
+    if/while/for over all 68: 9
+      docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+          | if (new Set(named).size < 2) continue;
+      docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+          | if (new Set(named).size < 2) continue;
+      docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+          | if (new Set(all).size >= 2) multiRound.push({ p, all });
+      docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+          | if (new Set(all).size < 2) continue;
+      docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+          | if (new Set(popSizes).size !== 1) {
+      docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+          | if (new Set(popSizes).size !== 1) {
+    [MISS] C4 if/while/for 0 of 68            got 9
+
+  === C5 — his intersection figure, under my own set arithmetic ==============
+    dedup-controlflow 19   population-DISAGREEMENT 19   intersection 11
+    DISAGREE outside the dedup row: 8
+      1   fixture-distinctness
+      7   residue
+    dedup-controlflow tails not `mapped` at all: 8
+    [ok  ] C5 intersection 11                 got 11
+    [ok  ] C5 DISAGREE outside dedup 8        got 8
+    [ok  ] C5 outside split 7 residue / 1 fixture residue 7 fixture 1
+    [MISS] C5 dedup not mapped 7              got 8
+
+  === C6 — the four `gate(` consumers: path class and arrival order ==========
+      2026-10-20   round42x docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+      2026-10-21   round42x docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+      2026-10-21   round42x docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+      2026-10-21   round42x docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+    earliest `docs/research/unit-*` addition: 2026-10-27   (236 unit directories tracked)
+    [ok  ] C6 four gate sites                 got 4 in 3 files
+    [ok  ] C6 all four in round42x            
+    [ok  ] C6 all four predate the unit era   max 2026-10-21 < 2026-10-27
+
+  === POST-HOC — receiver spelling splits one consumer across four rows ======
+    REGISTERED NOTHING. GRADES NOTHING. Noticed while reading C1's own output:
+    `IDENT` includes `.`, so the token carries the RECEIVER. The same consumer
+    therefore appears under as many tokens as it has receiver spellings.
+    DISAGREE 19, swapped order AND receiver-normalised:
+      8   .filter
+      6   return
+      4   gate
+      1   const
+    his top row was `.filter 5`, tied with `=> (arrow body) 5`; normalised it is `.filter 8`
+
+  === C7 — self-check ========================================================
+    SELF  excl 1  sites 0  in corpus false  docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs
+    [MISS] C7 self excl 0                     got 1
+    [ok  ] C7 self sites 0                    got 0
+    reading at THIS HEAD: corpus 884  sites 132  excl 68
+    his §9 registered next reading: corpus 884 · sites 132 · excl 68
+    [ok  ] C7 sites 132 flat                  got 132
+    [ok  ] C7 excl 68 flat                    got 68
+
+  === EVERY GATE, in order ===================================================
+    ok    bytes:consumer
+    ok    bytes:sixthrow
+    ok    bytes:axis
+    ok    bytes:regrade
+    ok    bytes:frozen
+    ok    C1 tails enumerated 68
+    ok    C1 whole-corpus excl 68
+    ok    C1 agree
+    ok    C1 DISAGREE 19
+    ok    C1 AGREE 10
+    ok    C1 DISAGREE tally exact
+    ok    C1 AGREE tally exact
+    ok    C1 statement-level 7 of 19
+    ok    C1 statement-level 8 of 10
+    ok    C1 guard 0 of 19
+    ok    C1 guard 0 of 10
+    ok    C2 KP-IF -> if
+    ok    C2 KP-WHILE -> while
+    MISS  C2 KP-FOR -> for
+    MISS  C2 KN-FILTER -> .filter
+    ok    C3a two tails on that line
+    ok    C3a his two labels differ
+    ok    C3a both heads start `return`
+    ok    C3b DISAGREE flips 5 of 7
+    MISS  C3b AGREE flips 8 of 8
+    ok    C3b re-keyed DISAGREE tally
+    ok    C3b arrow 0 in DISAGREE
+    MISS  C3b arrow 0 in AGREE
+    ok    C3b arrow-labelled members 13
+    MISS  C3c real arrow bodies 1 of 13
+    MISS  C3c false labels 12 of 13
+    ok    C3d braced arrow bodies 0 of 7
+    ok    C3d braced arrow bodies 0 of 8
+    MISS  C4 if/while/for 0 of 68
+    ok    C5 intersection 11
+    ok    C5 DISAGREE outside dedup 8
+    ok    C5 outside split 7 residue / 1 fixture
+    MISS  C5 dedup not mapped 7
+    ok    C6 four gate sites
+    ok    C6 all four in round42x
+    ok    C6 all four predate the unit era
+    MISS  C7 self excl 0
+    ok    C7 self sites 0
+    ok    C7 sites 132 flat
+    ok    C7 excl 68 flat
+
+  gates 45   ok 36   MISS 9
+  MISSED: C2 KP-FOR -> for, C2 KN-FILTER -> .filter, C3b AGREE flips 8 of 8, C3b arrow 0 in AGREE, C3c real arrow bodies 1 of 13, C3c false labels 12 of 13, C4 if/while/for 0 of 68, C5 dedup not mapped 7, C7 self excl 0
+=== END unit-542consumerlabel ==================================================
