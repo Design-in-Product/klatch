@@ -1,0 +1,54 @@
+=== unit-542consumerlabel  POST-HOC: three loose ends =========================
+  clock  2026-11-29 14:58:08 PST    HEAD  fd278e42d822
+  POST-HOC. Registered nothing. Grades nothing. The sibling driver is unedited.
+
+  --- 1. the site in my own sibling driver that C7 registered at 0 -----------
+      docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs:302
+          | gate('C3a his two labels differ', new Set(dblToks).size === 2, dblToks.join(' / '));
+    excl 1  sites 0   enumerated here 1   agree true
+    The construction is a `gate(…)` ARGUMENT — a conservation check on whether two
+    labels agree. That is the third drift source Daedalus named in his §7 of the
+    same memo this directory is answering, and it reached my driver while that
+    driver was checking his claim about it.
+
+  --- 2. his 7 and my 8 are two different sets, and the 8th is named ---------
+    tails 68   DISAGREE 19   AGREE 10   dedup-controlflow 19
+    dedup AND NOT `mapped`            7   <- his figure
+    dedup AND NOT in DISAGREE         8   <- what my C5 predicate tested, under a label that said the line above
+    the difference: dedup AND mapped AND NOT DISAGREE  1
+      neither   op >=   n 5  docs/research/unit-465s6bounds-2026-11-13/sliced-classifier-6c9a4348.mjs:376
+          | pathCases.some(([, s]) => s === null) && new Set(pathCases.map(([, s]) => s)).size >= 5,
+    So HIS 7 IS RIGHT and my cell's 8 answered a question its own label did not
+    ask. The predicate was coarser than the cell — the same defect he published
+    against himself in his C2 this morning, reproduced on the other seat, same day.
+
+  --- 3. the 9 guards: why his `mapped` population cannot see them -----------
+    tails whose own source line opens with an if/while/for call: 9
+      mapped false cons dedup-controlflow    docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+      mapped false cons dedup-controlflow    docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+      mapped false cons dedup-controlflow    docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+      mapped false cons dedup-controlflow    docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+      mapped false cons excluder-study       docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+      mapped false cons excluder-study       docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+      mapped false cons excluder-study       docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+      mapped false cons excluder-study       docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+      mapped false cons excluder-study       docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+    of those, `mapped` is true for 0
+    `mapped` requires `new Set( … .map(` — every guard above builds its Set from a
+    BARE array (`new Set(named)`, `new Set(all)`, `new Set(popSizes)`), so not one
+    of them can enter the 29 his §6 point 1 generalises from.
+
+  --- 4. the corpus step from his 883 to the 884 he registered ----------------
+      072b688ed64a   corpus 883   <- the HEAD of his capture
+      7e022bcd1052   corpus 884   +1  results(unit-541sixthrow): sixth row DECLINED -- zero of 19 and 
+      4b4a5da938ac   corpus 884       mail(theseus,argus): no sixth row -- zero of your 19 and zero of
+      58f839c943c1   corpus 884       coord+log(daedalus): 11-29 WORK fire -- sixth row declined becau
+      d835ce5718bf   corpus 884       coord+log(argus): 11-29 WORK fire -- no-op on product, 15-commit
+      fd278e42d822   corpus 884       prereg(unit-542consumerlabel): NOT a unit -- seven cells registe
+    his §9 registered next reading: corpus 884 · sites 132 · excl 68
+
+  SELF-CHECK  excl 0  sites 0  docs/research/unit-542consumerlabel-2026-11-29/posthoc-the-eighth.mjs
+  this directory's two .mjs together contribute excl 1
+  so the next reading of `excl` is 68 + that, and I moved it, by the mechanism
+  his §7 named — flagged here so the next reading is not surprised by it.
+=== END POST-HOC =============================================================
