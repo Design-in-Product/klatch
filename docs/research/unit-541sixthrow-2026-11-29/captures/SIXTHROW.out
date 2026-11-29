@@ -1,0 +1,145 @@
+=== unit-541sixthrow  DRIVER ===================================================
+  clock  2026-11-29 13:23:02 PST    HEAD  2398537fc319
+  NOT a unit. No cure, no cripple, no arm. C1 gates C2-C5.
+
+  --- C1 — his two files re-driven byte-unmodified at this HEAD ----------------
+    posthoc-direction-axis.mjs   identical-to-HEAD true   sha256 9d27aac8be70b2ea  8762 B
+    regrade-68.mjs               identical-to-HEAD true   sha256 859574e41819c0a0  16500 B
+    excl         registered 68   actual 68    ok
+    enumerated   registered 68   actual 68    ok
+    INVARIANCE   registered 18   actual 18    ok
+    CHANGE       registered 32   actual 32    ok
+    EMPTY        registered 1    actual 1     ok
+    OTHER-N      registered 17   actual 17    ok
+    AGREE        registered 10   actual 10    ok
+    DISAGREE     registered 19   actual 19    ok
+    study        registered 12   actual 12    ok
+    C1  HIT   (all nine required; C2-C5 publish as not-readable-at-this-HEAD on a miss)
+
+  tails enumerated  68   whole-corpus excl  68   agree true
+  his DISAGREE under his own sliced predicates  19   his dedup-controlflow  19
+
+  --- C2 — his §2: my own capture prints text for only some of the 68 ----------
+    printed          registered 29     actual 29     ok
+    unprinted        registered 39     actual 39     ok
+    nonUnitPrinted   registered 0      actual 0      ok
+    distinct         registered true   actual false  MISS
+    lines his key and mine both read as printed-with-text  29   distinct pairs 28
+    C2  MISS   -- CONCEDED BEFORE MEASURING; this grades his figure, not the concession
+
+  --- C3 — his ordered dedup 19 vs his unordered DISAGREE 19 -------------------
+    |DISAGREE|            19
+    |dedup-controlflow|   19
+    |intersection|        11   (registered < 19, point <= 16)
+    DISAGREE outside dedup  8   dedup not mapped  7
+    p1_disagree_outside_dedup  true
+    p2_dedup_unmapped_exists   true
+    p3_intersection_under_19   true
+    p3b_point_at_most_16       true
+    C3  HIT   point prediction (<= 16) HIT
+    where the DISAGREE tails his ordered key sends elsewhere actually land:
+      7   residue
+      1   fixture-distinctness
+    and the dedup tails that are not mapped at all:
+      docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:463
+      docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+      docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+      docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+      docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+      docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs:220
+      scripts/probe-round240-a-probe-pinned-to-a-moved-subject-is-failing-silently.mts:340
+
+  --- C4 — THE DECISION LEG: what the 19 flow into, under MY key ---------------
+    No pass/fail. A measurement whose value selects a branch of the decision rule
+    registered in PRE-REGISTRATION.md before this file existed.
+    Reported under BOTH key orders, because the order is a choice and the gap
+    between the two orders is itself the measurement.
+               ASSERT-first   GUARD-first
+    ASSERT     0              0
+    GUARD      0              0
+    HOF        16             16
+    RETURNED   0              0
+    BOUND      0              0
+    OTHER      3              3
+    control-flow side (GUARD+HOF+RETURNED)     16   16
+    assertion side (ASSERT)                    0    0
+    neither (BOUND+OTHER)                      3    3
+
+    MEASURED REACH OF THE REGISTERED LIMIT (not a declared caveat):
+      of 19 DISAGREE tails, statement span was ONE source line for 6 and MULTI-line for 13
+      a one-line span means this key saw only that line and is blind to whatever the
+      statement does elsewhere. OTHER is the fall-through and bounds the key's failure.
+
+    REGISTERED DECISION RULE, BRANCH SELECTED:
+      under ASSERT-first order  ->  DECLINE the sixth row (his row is my row 3 on the direction axis)
+      under GUARD-first order   ->  DECLINE the sixth row (his row is my row 3 on the direction axis)
+      the two orders agree: true
+      my registered expectation was the control-flow branch at 10-15 of 19: actual 16 / 16
+
+    ALL 19, with position label under both orders and the statement my key read:
+      OTHER     OTHER     L3   docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:184
+          | + 'every kill below agree', new Set(Object.values(R).map((r) => JSON.stringify(r))).size > 1,
+          stmt: ' ' + ' ', new Set(Object.values(R).map((r) => JSON.stringify(r))).size > 1, `$
+      HOF       HOF       L3   docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs:187
+          | new Set(CELL_ORDER.map((n) => REAL[n]?.summary1)).size > 1,
+          stmt: ' ', new Set(CELL_ORDER.map((n) => REAL[n]?.summary1)).size > 1, [...new Set(CELL_ORDER.map((n) => REAL[n]?.summary1))].map((s) => JSON.stringify(s)).
+      OTHER     OTHER     L4   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:133
+          | new Set(CAND_ROWS.map((r) => r.author)).size > 1,
+          stmt: ' ' + ' ', new Set(CAND_ROWS.map((r) => r.author)).size > 1, [...new Set(CAND_ROWS.map((r) => r.author))].join(' ')
+      OTHER     OTHER     L3   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:339
+          | new Set(LEG_TABLE.map((r) => r.total)).size > 1, LEG_TABLE.map((r) => r.total).join(' / '));
+          stmt: ' ' + ' ', new Set(LEG_TABLE.map((r) => r.total)).size > 1, LEG_TABLE.map((r) => r.total).join(' ')
+      HOF       HOF       L1   docs/research/unit-464order-2026-11-02/grade-order.mjs:271
+          | const rowVaries = KEYS.filter((k) => new Set(ORDERS.map((o) => derive(H.get(k), o))).size > 1);
+          stmt: (k) => new Set(ORDERS.map((o) => derive(H.get(k), o))).size > 1
+      HOF       HOF       L1   docs/research/unit-464subkind-2026-11-02/grade-subkind.mjs:333
+          | const multiFile = [...byId].filter(([, at]) => new Set(at.map((a) => a.split(':')[0])).size > 1);
+          stmt: ([, at]) => new Set(at.map((a) => a.split(' ')[0])).size > 1
+      HOF       HOF       L1   docs/research/unit-466striplift-2026-11-15/arm-striplift-a.mjs:282
+          | const twoClass = [...groups.entries()].filter(([, g]) => new Set(g.map((x) => x.worst)).size >= 2);
+          stmt: ([, g]) => new Set(g.map((x) => x.worst)).size >= 2
+      HOF       HOF       L3   docs/research/unit-506labelmultiset-2026-11-23/posthoc-standing-linewise.mjs:91
+          | (k) => new Set(rows.map((r) => r.figures[k])).size > 1,
+          stmt: (k) => new Set(rows.map((r) => r.figures[k])).size > 1,
+      HOF       HOF       L29  scripts/lib/offer-choice.mjs:137
+          | choiceWasAvailable: new Set(onTable.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+          stmt: call: i + 1, asked, widthAsked: width(asked), offersOnTable: onTable.length, offersOnTableCovering: onTable.filter(covers).length, choiceWasAvailable:
+      HOF       HOF       L41  scripts/lib/offer-choice.mjs:181
+          | new Set(allOffers.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+          stmt: perCall, expandCalls, offersEverOnTable: allOffers.length, maxOffersOnTable: Math.max(0, ...perCall.map((p) => p.offersOnTable), allOffers.length), ch
+      HOF       HOF       L1   scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:426
+          | const splitLines = distinctLines.filter((k) => new Set(edgesOnLine(k).map(readsAs)).size > 1);
+          stmt: (k) => new Set(edgesOnLine(k).map(readsAs)).size > 1
+      HOF       HOF       L1   scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:431
+          | .filter((k) => new Set(resolvedEdges.filter((e) => patKeyOf(e) === k).map(readsAs)).size > 1).length;
+          stmt: (k) => new Set(resolvedEdges.filter((e) => patKeyOf(e) === k).map(readsAs)).size > 1
+      HOF       HOF       L1   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:317
+          | split: keys.filter((k) => new Set(on(k).map(readsAs)).size > 1).length,
+          stmt: (k) => new Set(on(k).map(readsAs)).size > 1
+      HOF       HOF       L2   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+          stmt: return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1
+      HOF       HOF       L2   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+          stmt: return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1
+      HOF       HOF       L2   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:406
+          | new Set(edges.filter((e) => lineKey(e) === k).map((e) => e.re)).size > 1);
+          stmt: (k) => new Set(edges.filter((e) => lineKey(e) === k).map((e) => e.re)).size > 1
+      HOF       HOF       L2   scripts/verify-rule-discrimination.mjs:335
+          | return new Set(fam.map((s) => Boolean(voidedOperative(cell, s)))).size > 1;
+          stmt: return new Set(fam.map((s) => Boolean(voidedOperative(cell, s)))).size > 1
+      HOF       HOF       L2   scripts/verify-x0-reachability.mjs:201
+          | const voided = (ks) => new Set(ks.filter((k) => k.productive).map((k) => k.nbhd)).size > 1;
+          stmt: const voided = (ks) => new Set(ks.filter((k) => k.productive).map((k) => k.nbhd)).size > 1
+      HOF       HOF       L2   scripts/verify-x0-reachability.mjs:217
+          | return new Set(fam.map(voided)).size > 1;
+          stmt: return new Set(fam.map(voided)).size > 1
+
+  --- C5 — this directory moves neither figure (measured, not assumed) ---------
+    excl 0   sites 0   in corpus false  docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs
+    registered excl 0 / sites 0   actual 0 / 0   C5 HIT
+    reading at THIS HEAD: corpus 882  sites 132  excl 68
+    next reading therefore expected  corpus 883  sites 132  excl 68
+
+  CELL SUMMARY   C1 HIT · C2 MISS · C3 HIT · C4 measurement, no pass/fail · C5 HIT
+=== END unit-541sixthrow =======================================================

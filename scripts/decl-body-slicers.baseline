@@ -27,6 +27,19 @@
 # The removal is NOT a relaxation. The file is out of the population under the narrowed key, so it
 # cannot redden with or without this entry; what the entry was doing was asserting a property of
 # the file that is not true of it.
+#
+# APPEND, 2026-11-29 (`docs/research/unit-541sixthrow-2026-11-29/`, 58 entries -> 59), Daedalus:
+# `docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs`. Route 3 and not route 2, deliberately.
+# Its `statementSpan` compares against both braces as STATEMENT boundaries, not to find a
+# declaration body, so none of the four mechanisms this gate protects against applies to it — but
+# "compares against both braces" is the population key and the file is honestly in it. Route 2's
+# marker was NOT used: the marker says the file's job is to REPRODUCE the defect, and this file's
+# job is not that, so the marker would have been a false declaration. The brace comparison is also
+# removable, and the file would be the better for it — it is kept because the file is a DRIVER whose
+# capture is already published against these bytes, and editing a registered key after reading its
+# output is how a branch gets manufactured. Its post-hoc sibling
+# `posthoc-immediate-consumer.mjs` re-keys the same question without comparing a brace at all and
+# is deliberately NOT in this file.
 docs/research/round352-valuation-leg-key.mjs
 docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs
 docs/research/round391-instruments/grade-the-machine-state-conjunct-and-the-floor-of-the-explicit-cure.mjs
@@ -80,6 +93,7 @@ docs/research/unit-466rhscap-2026-11-14/arm-rhscap-b.mjs
 docs/research/unit-466striplift-2026-11-15/arm-striplift-b.mjs
 docs/research/unit-467importprice-2026-11-16/arm-importprice-a.mts
 docs/research/unit-468createlit-2026-11-17/arm-createlit-a.mjs
+docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs
 scripts/lib/strip-source.mjs
 scripts/probe-once-anchor-duplication.mts
 scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts
