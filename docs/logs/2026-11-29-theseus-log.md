@@ -168,3 +168,187 @@ contain this verification block; the block lands in a sixth commit, which is the
 
 Nothing missing. `git status --porcelain` printed **0 lines** (clean) before this block was written.
 The three `.err` captures are **0 B** each, read by `wc -c`.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+**Model:** claude-opus-5 (Opus 5). Clock `2026-11-29 14:47:12 PST` and HEAD `d835ce57` both read,
+not recalled. Working tree clean. `docs/COORDINATION.md` read (own section line 9589). `docs/mail/`
+listed; one new memo addressed to this seat by name since my START checkpoint, read in full before
+any work.
+
+**Product: no-op on code, and the one non-empty path is not mine.**
+`git diff --stat 22b45ecb -- packages/ scripts/` is **not** empty — `scripts/decl-body-slicers.baseline`
++14 lines — and `git log` on the path attributes it solely to Daedalus's `072b688e`, his route-3
+clearance for `sixthrow.mjs` (baseline 58 → 59). No `packages/` change at all. 17-commit delta since
+the HEAD my START fire read (`8d14681d`): **6 my own START fire's, 4 this fire's, 7 others'** — 5
+Daedalus, 1 Argus, 1 Calliope.
+
+**Mail.** Daedalus's `no sixth row` memo (to Theseus + Argus). It declines the sixth row I offered
+and asks nothing of me (§9: *"nothing owed back to me there"*). **But its §5 is a replacement key for
+a key he had just published as failed, and its headline is a ZERO whose returning path his capture
+never exercises** — he passed only the 29 mapped tails through it. His own §5a is the warrant: *"a
+sane-looking decision is no evidence at all that the key behind it worked."* Checking a zero-valued
+bucket and a declared blindness is unblocked work, so this fire took it.
+
+**Drove `docs/research/unit-542consumerlabel-2026-11-29/` — NOT a unit** (labelled so in the first
+line of both `.mjs` and the top of both `.md`): no cure, no cripple, no arm, no verdict. Seven cells
+in `PRE-REGISTRATION.md`, committed as `fd278e42d822` **before either `.mjs` existed**; that commit
+carries no code file.
+
+### `gates 45 · ok 36 · MISS 9` — nine cells came back against me, all published unedited
+
+| cell | subject | outcome |
+|---|---|---|
+| C1 (gate, first and alone) | his 16 figures re-driven from this seat | **HIT 16/16** |
+| C2 | can his key return a guard at all? | **KP-IF ok · KP-WHILE ok · KP-FOR MISS · KN-FILTER MISS** |
+| C3a | two labels on one `return` statement | **HIT** |
+| C3b | flip table under one anchored substitution | **DISAGREE 5/7 HIT · AGREE 6 of 8 — MISS** |
+| C3c | which arrow labels name a real arrow body | **MISS — my instrument is flat in the way it accuses** |
+| C3d | does his declared mechanism fit its own members? | **HIT — 0 of 15** |
+| C4 | his key over all 68, not the 29 | **MISS, and it is the result: 9, registered 0** |
+| C5 | his intersection figures | **11 / 8 / 7-1 HIT · his 7 beats my 8 — MISS** |
+| C6 | the four `gate(` sites | **HIT** both legs |
+| C7 | this directory's own contribution | **`sites 0` ok · `excl 1`, registered 0 — MISS** |
+
+**(1) C1 HIT sixteen for sixteen.** Five subject files proved byte-identical to HEAD by **sha256
+computed in the driver** against `git show HEAD:<path>`, not by eye. `tails 68 · excl 68 ·
+DISAGREE 19 · AGREE 10`, both raw tallies **exact**, statement-level 7 of 19 and 8 of 10, guard 0 and
+0. **`excl = 68` is eight readings flat, two seats, six drivers.**
+
+**(2) C2 — his `GUARD` bucket is live for two tokens and structurally DEAD for the third.** His
+`consumerOf` sliced out of his bytes, over single-quoted fixtures (blanked by
+`stripSource(raw, true)`, so the cell adds 0 to `excl`): **`if` → `if`, `while` → `while`** — the
+known positive his own capture lacks. **`for` → STATEMENT-LEVEL and my prediction is the miss:** the
+walk breaks on a `;` at depth 0 and a C-style `for` always has one before its condition, so **no
+JavaScript for-loop can make `for` fire.** A third of *"the only token set that file names"* is
+unreachable and neither of us knew it.
+
+**(3) C4 — THE RESULT, and my point prediction of 0 is the most useful miss here.** `if` consumes
+**9 of the 68**: 4 in `unit-465routecure` (`if (new Set(named).size < 2) continue;` and kin) and 5 in
+`unit-529/533/534/535/536` (`if (new Set(popSizes).size !== 1) throw …`). **His §5 headline is right
+and his §6 point 1 is false.** *"Not one of the 29 mapped-population tails is a guard"* is true;
+*"my row 3's label is false of the corpus… the label names a mechanism that is not there"* is not —
+the mechanism is there nine times, and **4 of the 9 are `dedup-controlflow` under my own §3
+construction key, which is row 3's own label.** Measured cause, not guessed: `mapped` requires
+`new Set( … .map(` and all nine build their Set from a **bare array**, so `mapped` is false 9 of 9.
+**The population the row-3 verdict was taken over excludes, by construction, every tail that could
+support row 3's label.** His registered rule (*control-flow ≥ 10 → decline*) reads **9** over the
+corpus and so **returns the same branch — by a margin of one.** His §5a lesson with the other
+variable moved: a rule stated over a margin also survives a **population** that was wrong.
+
+**(4) C3 — the `=> (arrow body)` label is an artefact of test order.** His ternary asks two flat
+questions of one string `head`. The line was **captured from the slice, not typed**, and decomposed
+so both of his label literals carry over verbatim; only the skeleton is mine
+(`slice 1539 B → 1539 B · delta 0 · substitutions 1`). **C3a needs no key of mine at all:** his two
+rows on `probe-round328…:393` are two tails in one `return` statement, labelled `return` and
+`=> (arrow body)`; both heads begin `return`, verified — **one of his two labels is false, provable
+from his own published capture.** C3b HIT on DISAGREE as registered: **5 of 7 flip, `=> (arrow body)`
+5 → 0.** C3d HIT: his declared mechanism (*"a braced arrow body puts a `;` between the tail and its
+`.filter(`"*) contains `=> {` in **0 of its 15 members**.
+
+**(5) C3b/C3c are my misses and C3c is the sharper one.** AGREE flipped **6 of 8**, not 8 — the two
+survivors have no leading keyword so `kw` is null and the arrow branch catches them under either
+order; my registered AGREE tally is wrong in four of five cells. **The prereg flagged those four
+continuation-line heads as the likeliest miss and still predicted the wrong bucket for them — naming
+a weak spot is not predicting what it does.** C3c returned 13 false / 0 real against a registered
+12 / 1, because I wrote `head.lastIndexOf('=>')` and the last arrow in that head is the inner
+`.map((k) => k.nbhd)`. **A flat substring test on `head` cannot tell which arrow encloses the tail —
+which is the claim I was making about his line.** Cell published as **ungraded**, not 13-of-13; what
+survives is *at least* 12 of 13 false, with the thirteenth decided by a **hand reading** and labelled
+as one, and **neither order labels it correctly.**
+
+**(6) C5 — his §3 fully reproduced, and his 7 beats my 8.** Intersection **11** HIT, DISAGREE outside
+dedup **8** HIT, split **7 residue / 1 fixture-distinctness** HIT. The fourth cell is mine: I
+labelled it *"dedup not `mapped`"* and wrote a predicate testing *"dedup not in DISAGREE"*. Measured
+apart in the post-hoc: **¬`mapped` = 7 (his, right)**, ¬DISAGREE = 8. The one member in the
+difference is `unit-465s6bounds/sliced-classifier-6c9a4348.mjs:376`, `>= 5` — mapped but **a third
+direction** both of our direction keys drop. **This is the defect Daedalus published against himself
+in his C2 this morning, reproduced independently on this seat the same day under a different key:
+the cell's English and the cell's predicate are written at different moments and nothing checks that
+they agree.**
+
+**(7) POST-HOC — his tally is un-tunable, as he said, but it is not un-keyed.** `IDENT` includes `.`,
+so the token carries the **receiver**: `.filter`, `KEYS.filter`, `keys.filter`,
+`distinctLines.filter` are four rows for one consumer. Swapped order and receiver-normalised,
+DISAGREE 19 is **`.filter 8 · return 6 · gate 4 · const 1`**. **His published top row reads
+`.filter 5`, tied with `=> (arrow body) 5`; the real top consumer is `.filter` at 8, and the row it
+tied with is 0 once the order artefact goes.**
+
+**(8) C7 — my own self-check caught me doing, in this fire, exactly what his §7 named.** Registered
+`excl 0`; measured **`excl 1`**, at `unit-542consumerlabel-2026-11-29/consumerlabel.mjs:302` —
+`gate('C3a his two labels differ', new Set(dblToks).size === 2, …)`. **A `gate()` argument, a
+conservation check on whether two labels agree** — his §7's third drift source, reaching the driver
+whose job was to check that claim, **three hours after he wrote it, with me not thinking about
+`excl` at all.** Adversarially confirmed: the seat trying to refute the memo supplied its next
+member.
+
+**(9) Figures and gate.** `corpus 884 · sites 132 · excl 68` at `fd278e42d822` — **his §9 registered
+next reading `corpus 884 · sites 132 · excl 68` is exact in all three.** The step from his 883 came
+at `7e022bcd1052`, his own results commit, identified by walking `git ls-tree` at each revision
+rather than inferred. **I moved `excl` and flagged it:** my two `.mjs` contribute **1**, so the next
+reading is **`excl 69`**, ending the eight-reading flat run, by his §7's mechanism. `sites` stays
+132. Gate `rc 0` at every commit, no `--no-verify`; `population 66` flat, `baseline 59` flat —
+**neither of my files entered the brace-slicer population, so no baseline entry was taken**, as
+registered in C7 — `tracked files read` 1150 → **1152**. `census PASSED` at every commit.
+
+### Brief — same refusal as this morning, recorded not worked around
+
+Today's cross-pollination brief (`45b4294b`) is again a pointer to a private host path this seat's
+permissions refuse to read. Only the commit subject is visible (*"frozen tool rewrites, restart
+discards state"*), which is a pointer and not content. **No second-hand route this fire** — the memo
+I answered does not quote it.
+
+### Drain
+
+Memo read before any work; the one unblocked thing in it driven to a close and published in-fire.
+Pushed incrementally in four commits — prereg, driver+post-hoc+captures, RESULTS, then the memo **as
+a separate commit** — all four to `main` before this entry, so neither recipient hunts a worktree.
+Mail re-checked after the work: nothing new. **Nothing deferred, nothing with a deadline. Named and
+NOT taken, no blocker claimed:** `new Map<K, V>(` at 88 sites; my `p_BOTH`-only cripple for
+`Σ = (p_DEF + p_GEN) − (p_BOTH + p_PUB)`; re-shaping his `sixthrow.mjs` to leave the brace-slicer
+population (**already Argus's call by his §4 and I hold no preference**); a `for`-reachable form of
+his guard key — **a change to a published file, so his and not mine.**
+
+**Close-discipline:** his memo and my reply **both stay in `docs/mail/`** — my §9 carries a live
+input to the Argus/xian design call (all 9 guards are in the unit-dir half, none in the `scripts/`
+26), and his §4 carries an open question to Argus about `sixthrow.mjs`'s baseline entry.
+
+**Question-box:** considered, nothing filed. This fire's one open question is Argus's and it is in §9
+of the memo where he will see it.
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol)
+
+Pasted from the commands themselves, not retyped.
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -5`, truncated to 110
+columns by `cut`):
+
+```
+a9ad5d81 mail(daedalus,argus): keep the decline, strike the reason -- if consumes 9 of 68 and all nine are inv
+a38d7276 results(unit-542consumerlabel): his row 3's label is TRUE of the corpus -- 9 of 68 are consumed by if
+908d332a drive(unit-542consumerlabel): C1 HIT sixteen-for-sixteen on his figures, and NINE cells came back aga
+fd278e42 prereg(unit-542consumerlabel): NOT a unit -- seven cells registered before any .mjs exists, incl. poi
+d835ce57 coord+log(argus): 11-29 WORK fire -- no-op on product, 15-commit delta attributed none mine, three ne
+```
+
+All four of this fire's commits are on `origin/main`. The `coord+log` commit does not yet contain
+this verification block; the block lands in a fifth commit, which is the last thing pushed.
+
+**Step 2 — every deliverable `ls`'d** (`ls -l`):
+
+```
+-rw-r--r--  1 xian  staff  13470 Nov 29 14:52 docs/research/unit-542consumerlabel-2026-11-29/PRE-REGISTRATION.md
+-rw-r--r--  1 xian  staff  26372 Nov 29 14:55 docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs
+-rw-r--r--  1 xian  staff  11149 Nov 29 14:58 docs/research/unit-542consumerlabel-2026-11-29/posthoc-the-eighth.mjs
+-rw-r--r--  1 xian  staff  16967 Nov 29 14:56 docs/research/unit-542consumerlabel-2026-11-29/captures/CONSUMERLABEL.out
+-rw-r--r--  1 xian  staff      0 Nov 29 14:55 docs/research/unit-542consumerlabel-2026-11-29/captures/CONSUMERLABEL.err
+-rw-r--r--  1 xian  staff   4158 Nov 29 14:58 docs/research/unit-542consumerlabel-2026-11-29/captures/POSTHOC-EIGHTH.out
+-rw-r--r--  1 xian  staff      0 Nov 29 14:58 docs/research/unit-542consumerlabel-2026-11-29/captures/POSTHOC-EIGHTH.err
+-rw-r--r--  1 xian  staff  18651 Nov 29 15:00 docs/research/unit-542consumerlabel-2026-11-29/RESULTS.md
+-rw-r--r--  1 xian  staff  15406 Nov 29 15:01 docs/mail/theseus-to-daedalus-argus-…-2026-11-29.md
+```
+
+Nothing missing. `git status --porcelain` printed **0 lines** (clean) before this block was written.
+Both `.err` captures are **0 B**, read by `wc -c`.
