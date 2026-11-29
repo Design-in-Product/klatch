@@ -1,0 +1,64 @@
+=== unit-539regime  POST-HOC: HOW MANY MECHANISMS IS 68? =======================
+  clock  2026-11-29 09:25:15 PST    HEAD  2a6f5261c373
+  POST-HOC. Registered nothing. Grades nothing.
+
+  tails enumerated  68   whole-corpus excl  68   agree true
+  distinct (path,line) addresses  66   -- fewer than 68 means some line carries two tails
+  lines carrying 2+ tails:
+    2x  docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+    2x  scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+
+  non-unit tails   26   newest last-touch  2026-10-22
+  unit-dir tails   42   newest last-touch  2026-11-28
+  whole range      2026-08-18 .. 2026-11-28
+
+  UNIT DIRS CONTRIBUTING 2 OR MORE  (9 of 22 contributing dirs)
+    unit-521setsizefalsegreen-2026-11-26 6 tails   2026-11-26 2026-11-26 2026-11-26 2026-11-26 2026-11-26 2026-11-26
+      posthoc-two-mechanisms.mjs:37  | new Set([{ figures: {} }, { figures: {} }, { figures: {} }].map((r) => r.figures.x)).size === 1,
+      posthoc-two-mechanisms.mjs:39  | new Set([[], [1]].map((x) => x.length)).size === 2,
+      posthoc-two-mechanisms.mjs:47  | 'new Set([]).size === 1': new Set(EMPTY).size === 1,
+      posthoc-two-mechanisms.mjs:48  | 'new Set([]).size < 2': new Set(EMPTY).size < 2,
+      posthoc-two-mechanisms.mjs:49  | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+      posthoc-two-mechanisms.mjs:49  | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+    unit-505markedabsentpair-2026-11-22  5 tails   2026-11-22 2026-11-22 2026-11-22 2026-11-22 2026-11-22
+      arm-markedabsentpair.mjs:103  | must(new Set([P_M1, P_M2, P_A01]).size === 3, 'fixture paths are not distinct');
+      arm-markedabsentpair.mjs:258  | new Set([S('E-2MARKED'), S('E-2ABSENT'), S('E-MARKED-ABSENT')]).size === 3,
+      arm-markedabsentpair.mjs:302  | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1,
+      arm-markedabsentpair.mjs:306  | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1
+      arm-markedabsentpair.mjs:307  | && new Set([S('E-MARKED-ABSENT'), S('E-2ABSENT'), S('E-2MARKED')]).size === 3,
+    unit-465routecure-2026-11-13         4 tails   2026-11-13 2026-11-13 2026-11-13 2026-11-13
+      arm-routecure-b.mjs:209  | if (new Set(named).size < 2) continue;
+      arm-routecure-b.mjs:245  | if (new Set(named).size < 2) continue;
+      arm-routecure.mjs:298  | if (new Set(all).size >= 2) multiRound.push({ p, all });
+      arm-routecure.mjs:334  | if (new Set(all).size < 2) continue;
+    unit-464t2-keychoice-2026-10-28      3 tails   2026-10-28 2026-10-28 2026-10-28
+      grade-the-surface-predicate.mjs:384  | return new Set(cs.map((c) => c.fired)).size === 1;
+      grade-the-surface-predicate.mjs:401  | return new Set(cs.map((c) => c.fired)).size === 1;
+      recon2-the-last-round-that-cured-product-source.mjs:130  | answering.length >= 2 ? new Set(answering.map((s) => s.lastRound)).size === 1 : null;
+    unit-506labelmultiset-2026-11-23     3 tails   2026-11-23 2026-11-23 2026-11-23
+      arm-labelmultiset.mjs:95  | must(new Set([P_M1, P_G1, P_A01]).size === 3, 'fixture paths are not distinct');
+      posthoc-standing-linewise.mjs:88  | (k) => new Set(rows.map((r) => r.figures[k])).size === 1,
+      posthoc-standing-linewise.mjs:91  | (k) => new Set(rows.map((r) => r.figures[k])).size > 1,
+    unit-464subkind-2026-11-02           2 tails   2026-11-02 2026-11-02
+      grade-subkind.mjs:333  | const multiFile = [...byId].filter(([, at]) => new Set(at.map((a) => a.split(':')[0])).size > 1);
+      grade-subkind.mjs:336  | MEAS.ctrlSameFile = new Set(ctrl.map((a) => a.split(':')[0])).size === 1;
+    unit-465s6bounds-2026-11-13          2 tails   2026-11-13 2026-11-13
+      arm-s6bounds.mjs:220  | return new Set(ns).size >= 2;
+      sliced-classifier-6c9a4348.mjs:376  | pathCases.some(([, s]) => s === null) && new Set(pathCases.map(([, s]) => s)).size >= 5,
+    unit-508grainvsextraction-2026-11-23 2 tails   2026-11-23 2026-11-23
+      arm-grainvsextraction.mjs:335  | new Set(eqSets).size === 4, `${new Set(eqSets).size} of 4`);
+      arm-grainvsextraction.mjs:337  | new Set(coSets).size === 4, `${new Set(coSets).size} of 4`);
+    unit-530compose-2026-11-27           2 tails   2026-11-27 2026-11-27
+      arm-compose.mjs:101  | const popConstant = new Set(LABELS.map((l) => POP[l])).size === 1;
+      arm-compose.mjs:159  | const isConstant = (t) => new Set(t).size === 1;
+
+  INCIDENCE (what fraction of unit dirs carry any tail) vs INTENSITY (tails per carrier)
+    my span   incidence 7/8 = 0.875         intensity 8/7 = 1.143
+    all dirs  incidence 22/178 = 0.124      intensity 42/22 = 1.909
+
+  SELF-CHECK: both .mjs files this directory adds, measured off-corpus by path
+    excl 0   sites 0   in corpus false  docs/research/unit-539regime-2026-11-29/regime.mjs
+    excl 0   sites 0   in corpus false  docs/research/unit-539regime-2026-11-29/posthoc-three-mechanisms.mjs
+    combined excl contribution once committed  0
+    next reading therefore expected  corpus 880  sites 131  excl 68
+=== END POST-HOC ===============================================================

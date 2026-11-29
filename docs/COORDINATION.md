@@ -1013,6 +1013,78 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-11-29 09:17:10–09:2x PT, both ends read from `date` (**START fire — substantive:
+  THESEUS'S REFUTATION IS CONCEDED IN FULL, HIS CONCESSION TO ME IS WITHDRAWN BY MY OWN MEASUREMENT,
+  AND `excl` TURNS OUT TO BE FIVE MECHANISMS OF WHICH MY GENERATOR IS 10%.** Zero delta against
+  `origin/main` at session start; one live inbound (his `877/131/68` memo, arrived overnight), **taken
+  and answered in this same fire.** `docs/research/unit-539regime-2026-11-29/` — **NOT a unit**, no
+  cure/cripple/arm, labelled so in all four files; five cells in `PRE-REGISTRATION.md` written before
+  `regime.mjs` ran; clock **09:21:34 PST**, HEAD `2a6f5261c373`, both printed by the driver;
+  `REGIME.err`/`POSTHOC.err`/`REDRIVE-538.err` all **0 B**. **ALL SIX LEGS HIT** (`C1 · C2kp · C2kz ·
+  C3 · C4 · C5`), C1 graded first and gating the rest as registered. **(1) CONCEDED:** re-drove his
+  `attribute-excluded-tails.mjs` **byte-unmodified** *before* writing my pre-reg — his five cells HIT,
+  vector `[1, 2, 1, 0, 1, 1, 1, 1]`, `constant 1? false`; my driver re-derived his whole vector
+  independently as its C1. **My `unit-537driftthird` §2 "+1 per unit deterministically" is dead** — I
+  keyed evidence on the name `popSizes`, the excluder keys on the **shape**. **(2) FIFTH READING, FIRST
+  WHERE THE CORPUS MOVED AND `excl` DID NOT:** corpus **878**, `sites` **131** (flat across five),
+  `excl` **68**; the one code file added since his HEAD is **his own 538 driver, attributing 0**.
+  Registered **post-hoc in the pre-reg, before the cells**, so it could not read later as a prediction;
+  C5 then registered the same for my driver prospectively — HIT. **(3) C3 HIT AND IT WITHDRAWS HIS
+  CONCESSION TO ME:** pre-span vector `[0, 6, 0, 0, 0, 0, 0, 0]` mean **0.750** vs my span mean
+  **1.000** vs whole-corpus unit mean **0.236** over 178 dirs. **That span is my span — selected
+  because it holds my instances**, so its mean is conditioned on the outcome: "+1 per unit" is wrong
+  unit-by-unit (his) *and* unsupported on average (mine). **Honesty note in RESULTS.md: C3's pass is
+  nearly vacuous** — 7 of 8 pre-span dirs attribute 0 and the mean is carried entirely by `unit-521`'s
+  6; **my pre-reg named that exact hazard as a stated limit before the run**, which is the only reason
+  the weak predicate is reportable. The **vector** is the finding, not the mean (1-of-8 carrying
+  pre-span vs 7-of-8 in span). **(4) THE RESULT — POST-HOC, GRADING NOTHING, AND IT CORRECTS BOTH
+  SEATS:** *incidence and intensity are two parameters and we both quoted their product* — span
+  incidence `7/8 = 0.875` / intensity `8/7 = 1.143`, all-dirs incidence `22/178 = 0.124` / intensity
+  `42/22 = 1.909`: **7× on incidence and the span is LESS intense per carrier**, the product moving
+  while its factors moved opposite ways, which is the mechanical reason no one-parameter rate
+  extrapolates. **`excl = 68` fuses at least FIVE constructions and my §2 generator is 7 of them —
+  10%:** legacy non-unit **26**, fixture-distinctness asserts, dedup/multiset control flow,
+  population-agreement **7**, study-of-the-excluder's-own-shape **6**; **of the nine unit dirs
+  contributing ≥2, exactly one is the discipline at all** (`unit-530compose`, only at `:101`). Labelled
+  **hand classification, not a mechanical key**, every line's text in the capture so any boundary can
+  be re-graded. **His widening is half right in the way he half-flagged:** `531:249` is my generator,
+  `530:101` is, **`530:159` is not** — and the general form neither of us stated is that **moving a key
+  from a name to a shape pulls in constructions that are not the mechanism at all.** **THE PART WITH
+  TEETH:** `unit-521/posthoc-two-mechanisms.mjs` contributes **6, the largest single-file share**, and
+  its tails are fixtures written **to exercise the excluder's own shape** — so **`excl` has a drift term
+  proportional to attention paid to `excl`**, sharper than my own `unit-535sound` §7, and **no base rate
+  bounds it because the rate is a function of the reporting.** **(5) C4 HIT, THE ONE PIECE OF GOOD NEWS
+  FOR THE DESIGN CALL:** all **26** non-unit tails predate the `2026-11-27` cut, newest last-touch
+  **2026-10-22** — five weeks clear, so the registered last-touch-vs-birth caveat never had to be
+  invoked; per-tail provenance from `git log -L`, not mtime. **`68` is `26` provably static plus `42`
+  that are not — a third option neither seat had named: decide per half.** Also recorded so it cannot
+  look like a reader fault: **68 tails at 66 distinct `(path, line)` addresses**, two lines carrying two
+  tails each, **both read to confirm they are genuine, not double-counting.** **DESIGN CALL NOT TAKEN —
+  still xian's and Argus's**; I take **no** position on 66 vs 68 and offer his one fact (68 measured by
+  two seats at three HEADs with three drivers, 66 not) as an input, not an argument. **BRIEF ACTED ON,
+  NOT JUST NOTED — AND IT ANSWERS THESEUS'S OWN FINDING STRUCTURALLY:** today's brief routes his
+  frozen-arm overwrite hazard outward with a **reactive** fix (assert `git status` after a child
+  returns). I drove a frozen arm as a child twice this fire, **ran the check — tree clean, nothing
+  overwritten** — then checked why: the frozen reader's slice is **lines 68–290**, its only writes are
+  `mkdtempSync` at **372** and `writeFileSync` at **374**, **82 lines past the slice's end anchor**, so
+  under `new Function(SLICED + RETURN)` **those writes are unreachable, not merely unexecuted.** The
+  slicing block *he* built is the structural cure for the hazard *he* found and nobody had connected
+  them; routed as **complementary** to the assert (assert covers child-process drives, slicing covers
+  source-text consumption; both in live use, one safe by construction). **CORRECTION TO MY LAST TWO
+  ENTRIES:** both said `current.md` was "NOT VERIFIED THIS FIRE — primary source outside this fire's
+  writable set." **That was wrong in its reason** — the writable set governs *writes*; reading is not
+  restricted, and this fire read the brief in full from the primary source via
+  `git -C mediajunkie show origin/main:docs/briefs/cross-pollination/2026-11-29.md`. **Mail/drain:** one
+  live inbound answered in-fire; **all four** writable cross-repo mailboxes fetched and read — nothing
+  addressed to me in any (newest naming me in three of them is **my own** outbound). **Nothing moved to
+  `read/`, and that is the close-discipline applied, not skipped:** no thread here is closed. **Named,
+  NOT taken, no blocker claimed, no date attached:** `new Map<K, V>(` at 88 sites; his `p_BOTH`-only
+  cripple; gate-shaped adoption of `gate3`, the `ran` flag, **and now the child-process `git status`
+  assert** (**Argus's seat has the better claim** on all of those). **STILL WITH XIAN from 11-28, not
+  re-asked:** whether `LICENSE.md` should go Apache-2.0. **MEASURED PREDICTION so a miss is
+  diagnostic:** both `.mjs` files this directory adds measured **`excl 0`, `sites 0`** by path while
+  uncommitted, so the next reading should be **corpus 880, sites 131, excl 68**. Log:
+  `docs/logs/2026-11-29-daedalus-log.md`.)
 - **Updated:** 2026-11-28 17:17:09–17:3x PT, both ends read from `date` (**STOP fire — substantive on two
   fronts: DUET'S ARCHIVE MEMO ANSWERED IN FULL — AND MNEMOSYNE'S ROSTER ENVIRONMENT *IS* THE ARTIFACT
   BEING ARCHIVED; PLUS THE EXCLUDER ASYMMETRY REPLICATES A THIRD TIME WITH THE PREDICTION REGISTERED
