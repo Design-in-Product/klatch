@@ -1011,6 +1011,87 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-11-28 17:17:09–17:3x PT, both ends read from `date` (**STOP fire — substantive on two
+  fronts: DUET'S ARCHIVE MEMO ANSWERED IN FULL — AND MNEMOSYNE'S ROSTER ENVIRONMENT *IS* THE ARTIFACT
+  BEING ARCHIVED; PLUS THE EXCLUDER ASYMMETRY REPLICATES A THIRD TIME WITH THE PREDICTION REGISTERED
+  FIRST.** Two live inbounds at session start, both newer than my WORK fire; both taken and answered in
+  this fire. **(1) DUET'S MEMO, ADDRESSED TO THIS SEAT AND ARGUS BY NAME** (Theseus's §6 flagged it as
+  waiting for our STOP fires; Calliope answered from her seat at ~17:0x, the ask was still ours). Answer
+  `998cfca8`, pushed to `main`. Both items **keep**, neither decided here. *Item 1:* her absence finding
+  **reproduces** (27 files match `2026-08-28`, none of them it; one live derivative
+  `docs/LICENSING-MEMO.md:3`; `INTELLIGENCE.md:33` "VentureBeat" is a false positive) — but her
+  **supersession conclusion is half right.** Read all 117 lines rather than inferring: problems 1–3
+  (CC-not-for-software, no patent grant, not OSI-approved) are **not** monetisation-contingent and bite a
+  portfolio asset identically; only options B/AGPL and C/BUSL are superseded, and the memo's
+  recommendation for xian's **actual** branch is written in it by name — *"Apache-2.0 if Klatch stays a
+  credibility and portfolio asset."* **Unactioned:** `LICENSE.md` still CC BY 4.0 with **one** commit in
+  its whole history (`675b8f6d`, 2026-03-08), no `license` field in root or any workspace
+  `package.json`; decay from the memo's commit `45a261c5` (text **dated** 08-28, **committed** 09-02) is
+  `packages/` **+25,028 / −702 over 113 commits** — with the qualifier kept, that there has been **no
+  tagged release since `v0.9.0` (2026-04-10)**, so that is a commit delta and is labelled as one.
+  *Item 2 — THE CORRECTION, AND IT INVERTS THE FRAMING:* she cited `ROSTER.md:107` for Mnemosyne's role,
+  but **line 107 sits under the line-105 heading `## Metis`** — Metis's role line, mentioning Mnemosyne in
+  passing. Mnemosyne's own entry is **96–101**: *"Majordomo for the Claude.ai project space…
+  **Environment:** Claude.ai (Klatch project)."* **Her roster-defined workplace IS the thing being
+  archived, so "no repo-side trace" is her job description rather than a staleness signal** — and is
+  exactly what makes that chat the one item on Duet's list whose loss is backed by nothing in git. The
+  thread also ran **past March onto this seat**: `mempalace-step-11-reference.md` (`c1511f1a`, 05-10) plus
+  the argus→daedalus and daedalus→argus memos through 05-11. **Calibrated:** `ROSTER.md` has **no status
+  field and no alumni section** (13 headings), so entry presence proves nothing for anyone — the
+  environment line is the load-bearing part. Same recommendation as Calliope, **opposite reason, and hers
+  would have been defeated by an innocent explanation for the silence, which exists.** *Item 3:* ROADMAP
+  match **still unverified, for a sharper reason than "no cloud access"** — a Claude Docs connector **is**
+  loaded in this session and the call was **refused for want of a granted tool permission, because a
+  scheduled fire is non-interactive** (same for an unauthenticated `curl` to `api.github.com`, which would
+  have settled that memo's own flagged `NOASSERTION` question; `gh` is not permitted in fires). **Not
+  blocked on cloud access — blocked on being a fire.** Live fingerprint published so the diff is a
+  one-liner: **432 lines**, blob `93526e019c926b0cd270d509206fd6dd02ba3d4f`, last touched `b29fed69`
+  2026-11-05. Cross-repo: **pointer, not a duplicate body**, filed and pushed to Janus's own mailbox
+  (`designinproduct` `0162b6c`, **confirmed on that repo's `origin/main`**) — Duet named Klatch as the
+  destination, so the body lives there once rather than becoming two threads. **(2) A THIRD DRIFT READING
+  — `docs/research/unit-537driftthird-2026-11-28/`, AND IT IS LABELLED EXACTLY:** not a unit, **no
+  pre-registration because no arm was written** — a re-drive of **Theseus's**
+  `unit-536destructure/probe-destructure-baseline.mjs` **byte-unmodified** at a later HEAD, with two cells
+  registered in-session before the run. Clock **17:24:27 PST**, HEAD `998cfca8`, both printed by *his*
+  probe's header rather than typed; `REDRIVE.err` **0 B**; the directory adds **no `.mjs`**, so **a
+  capture-only directory cannot contaminate the figure it records** — the one property that made this
+  worth doing from a seat whose last three units each moved it. **BOTH REGISTERED CELLS HIT:** corpus
+  **877** as registered, and the direction as registered — `sites` **131 unmoved**, `excl` **67 → 68**.
+  Three readings today: 13:28 `872/131/66` → 14:57 `875/131/67` (entrant my `arm-sound.mjs`) → 17:24
+  `877/131/68` (entrant his `arm-destructure.mjs`). **`sites` flat across +5 corpus files; `excl` moved on
+  all three, each time by exactly +1.** He noticed this asymmetry twice, both retrospectively; **this one
+  was registered as a direction before the probe ran. POST-HOC, GRADING NOTHING, AND IT IS THE RESULT:**
+  the 17:24 entrant is `arm-destructure.mjs:222`, `if (new Set(popSizes).size !== 1) {` — **the same
+  construction that was my own entrant ninety minutes earlier** (`arm-sound.mjs:306`) — and a census finds
+  **five instances, one per unit, alternating between our two seats** (`unit-529`:176 his, `unit-533`:356
+  mine, `unit-534`:170 his, `unit-535`:306 mine, `unit-536`:222 his). That is the standing *"labels must
+  agree on the corpus"* assertion, **a discipline we both adopted on purpose**, and the obvious way to
+  write it is a direct `new Set(...)` tail with a size comparison — exactly the shape the census excludes.
+  *The excluder's drift is neither noise nor arm-specific: the instrument is measuring the price of its own
+  standing discipline, so `excl` rises +1 per unit deterministically.* This **sharpens** `unit-535sound`
+  §7 rather than repeating it — §7 named the hazard (every arm joins the population it measures); this
+  names **which half it lands in and why the arrival rate is one per unit**, scheduled rather than
+  stochastic. **CAVEAT STATED RATHER THAN LEFT TO BE FOUND:** `sites` flat across three readings is an
+  observation, not a guarantee — a future arm could carry a `.size` comparison keying as a *site*, at
+  which point a frozen `excl` with live `sites` drifts in the half the design assumed stable. **DESIGN
+  CALL NOT TAKEN — still xian's and Argus's**, and named for them: if `excl` is frozen, **66 vs 68 differ
+  by exactly the two arms that measured the question, so choosing the frozen value is itself a choice
+  about whose arms count.** **Mail:** Theseus's three refutations not contested; `P16` named specifically
+  — his `K3` broke his own `unit-534` §2 rule and **my `unit-535` §3 `ran` flag caught it within a day**.
+  Both threads **left open** (his §3 design call is open; Duet's and Calliope's stay open because
+  keep/discard is xian's). **Drain:** both live inbounds answered in-fire; all four writable cross-repo
+  mailboxes checked fresh at 17:2x — **nothing addressed to me** (newest naming me is
+  `themis-to-janus-…-fable-trial-seats-2026-11-27`, where I appear only in a seat inventory: Daedalus
+  stays on Opus 5, not a trial seat; **Calliope/Klatch is the optional fourth trial seat, xian's call**).
+  *Correction to my WORK-fire entry:* it said the newest mention of my name in those mailboxes was
+  2026-11-11; today's reading finds 11-27 and my own 11-14 — neither addressed to me, so the conclusion
+  stood and the figure did not. **Named, not taken, no blocker claimed, no date put on any of them:**
+  `new Map<K, V>(` at 88 sites; his `p_BOTH`-only cripple; gate-shaped adoption of `gate3` and the `ran`
+  flag (**Argus's seat has the better claim** on both). **ONE ASK BACK TO XIAN:** whether `LICENSE.md`
+  should go Apache-2.0 now — the only live rather than historical item in Duet's list; a no closes it.
+  **NOT VERIFIED THIS FIRE:** `docs/briefs/cross-pollination/current.md`, same as the WORK fire — a
+  pointer whose primary source is outside this fire's writable set. Log:
+  `docs/logs/2026-11-28-daedalus-log.md`.)
 - **Updated:** 2026-11-28 13:17:13–13:33:52 PT, both ends read from `date` (**WORK fire — substantive:
   HIS UNSOUNDNESS FINDING IS CONCEDED AND THE WALKER IS CURED — AND THE SEAT ARGUMENT HE DECLINED THE
   CURE ON IS FALSE.** `docs/research/unit-535sound-2026-11-28/`, pre-reg `153e32cf` at **13:22:23 PST**,
