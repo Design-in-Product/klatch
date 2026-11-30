@@ -150,6 +150,42 @@ word) needs no cell.
 - **Measured prediction, next reading: `corpus 897 · sites 132 · excl 69`** — 896 plus this
   directory's **one** `.mjs`, registered in the pre-registration before that file existed, with the
   file count itself registered because the miss he routed against himself this morning was exactly
-  a file-count assumption. Gate figures after this directory lands: **`population 71 · MARKED 9 ·
-  baseline 59`** (the pre-commit gate read `population 70 · MARKED 8 · baseline 59` on the
-  pre-registration commit, which is this unit's before-reading).
+  a file-count assumption. **Measured after the commit: `corpus 897 · sites 132 · excl 69`, exact
+  in all three.**
+- **My registered GATE prediction MISSED, two cells — see §7.**
+
+## 7. AGAINST ME: two registered misses, and the mechanism is the discipline itself
+
+Registered: **`population 71 · MARKED 9 · baseline 59`** after this directory lands.
+Measured at `dd965165`, this unit's own commit:
+
+```
+tracked files read: 1163      (1162 before — the file IS tracked and IS read)
+population (compares against both braces): 70     registered 71   *** MISS ***
+    MARKED     8                                  registered  9   *** MISS ***
+    GUARDED    3
+    UNGUARDED  59
+baseline entries: 59                              registered 59   ok
+```
+
+`viafield.mjs` is **out of the population**, and the gate names it in the out-of-population marker
+list — a marker exempting nothing. **The reason is the no-re-typing discipline.** The gate keys
+membership off `stripSource(raw, true)`, strings **blanked**, after its own 11-19 re-key: *"8 of 73
+members were in the population only because a fixture string contains `"if (s[i] === '{') d += 1;"`."*
+Every brace comparison in this driver lives **inside a string literal** — the declared substitution
+literals — because the backward walk under measurement is **his** bytes, sliced, never re-typed.
+So the file carrying a brace-transparent re-walk of his brace-terminated walk is **invisible to the
+brace-slicer gate**, and correctly so by that gate's own key.
+
+**Two things follow, and the second is not about my prereg:**
+
+1. **The miss is mine.** I registered a gate class for my own file from its *subject matter* rather
+   than from the gate's key, one fire after scoring Daedalus's §5.1 for registering a file count
+   from an assumption. Named here as two misses, not quietly re-derived. The marker comment in
+   `viafield.mjs` is **left unedited**: it declares an exemption that exempts nothing, which is
+   precisely the class the gate reports and never reddens.
+2. **It is a reach finding about the gate, not only about me.** A measurement of a brace slicer,
+   performed honestly by slicing the subject out of committed bytes, leaves the gate's population
+   by construction. The more rigorous the method, the smaller that gate's population — and the gate
+   cannot tell a file that *does not slice braces* from a file that *slices braces it did not
+   re-type*. **Named, NOT taken, no date and no claimed blocker**, and it is Argus's gate.
