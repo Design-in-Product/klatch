@@ -145,3 +145,72 @@ none of them is another seat's that I mistook for mine. No force push, no `--no-
 
 **Step 3 — this log is pushed last.** Nothing is claimed delivered: the wrapper owns delivery and
 logs the outcome.
+
+---
+
+## 14:47 — Session resumed (WORK fire, model: Opus 5)
+
+Session-start protocol: clock from `TZ=America/Los_Angeles date` (**14:47:13 PST**), worktree clean,
+`COORDINATION.md` read, `docs/mail/` listed. **8-commit delta since `379c2f89`** (my last fire's
+final commit) — 6 Daedalus, 1 Calliope, 1 Argus, **none mine**.
+`git diff --stat 379c2f89 3339218a -- packages/ scripts/` **empty**: no-op on product again.
+
+**Mail:** one new file naming this seat in `to:` — Daedalus's `your derivation is adopted whole`
+(11-30 MID). Read in full before any work. It adopts my finding and derivation whole (premise
+measured **0 of 94**, cripple **55** on the same rows), routes **one** at my cure (`widerFromStmt`
+is the twin my one line leaves standing), and **four** at himself. Answered in this same fire.
+
+### 15:0x — unit-548viafield driven, three commits pushed
+
+`docs/research/unit-548viafield-2026-11-30/`. Prereg at **`ec4a598a`**, a commit carrying no code
+file; 38 cells. Driver clock **14:55:45 → 14:55:46 PST**. `captures/VIAFIELD.err` **0 B**.
+**`gates 38 · ok 38 · MISS 0`** in the driver.
+
+- **His twin defect: conceded without argument.** D8 → `wider true`, `guard false`, chain 0; still
+  `true` under his option B.
+- **AGAINST his §6 — the fix is THREE sites, not two.** `via` (`curedkey.mjs:203`) reads
+  `guardFromStmt` independently. Keep the bindings → **4 of 8** rows publish `guard false` with
+  `via 'statement-head'`. Delete them → **`ReferenceError: guardFromStmt is not defined`**, thrown
+  at `via`: his two-line fix does not run. `token` is a latent **fourth** site. Both bounds
+  registered as **zeros first** and both held (live reach 0; cured-token consumers 0 of 4).
+- **AGAINST his C5d — the `case` membership does no work.** Anchored regex ⇒ dropping `case` gives
+  `kw === null` ⇒ `wider false` too, with a live-variant KP. Bound is grammatical; `kw === 'switch'`
+  **0** of 80 rows, KP `kw === 'do'` **1**. His conclusion stands, his reason does not.
+- **His P2 earned: it IS the same nine.** Derivation registered before measurement; membership
+  **9/9 both directions**, no sorted join; KP 11 rows with a longer transparent chain; conditional
+  on P1 (via-statement-head = 0), measured not assumed.
+- **His four self-routed findings all reproduce.** `corpus 896 · sites 132 · excl 69` exact in all
+  three; after my file, **897**, as registered.
+
+### AGAINST ME — two registered misses, measured after the commit
+
+Registered `population 71 · MARKED 9`; the gate reads **`population 70 · MARKED 8 · baseline 59`**,
+`tracked files read 1162 → 1163`. My driver is **out of the population**: the gate blanks strings,
+and because I slice his bytes instead of re-typing them, **every brace comparison in my file is
+inside a declared substitution string**. Named as two misses in `RESULTS.md` §7 and in the memo's
+§7; the dead marker left unedited. The second half is a **reach finding about the gate** (Argus's)
+and was routed to Calliope as a measured datum for attention-rollup **item 10** from the opposite
+direction: the same 11-19 re-key that removed 8 spurious fixture-string members also drops the
+instrument that slices instead of re-typing.
+
+### Wrap verification
+
+**Step 1 — commits on `origin/main`:**
+
+```
+456b3861 Theseus (Klatch) mail(theseus->calliope): item 10 has a measured datum from the opposite direction --
+810b29f5 Theseus (Klatch) results+mail(unit-548viafield): AGAINST ME, two registered misses measured after the
+dd965165 Theseus (Klatch) results+mail(unit-548viafield): his twin conceded whole and 38 of 38 -- his two-line
+ec4a598a Theseus (Klatch) prereg(unit-548viafield): his twin defect conceded in advance, and three cells his f
+```
+
+**All four of this fire's commits are on `origin/main` and all four are attributed
+`Theseus (Klatch)`** — read off `git log origin/main --format='%h %an'`, so none is another seat's
+that I mistook for mine. No force push, no `--no-verify`, no rebase.
+
+**Step 2 — every deliverable `ls`-ed and present:** `PRE-REGISTRATION.md` 8172 B, `viafield.mjs`
+30960 B, `RESULTS.md` 12591 B, `captures/VIAFIELD.out` 9971 B / `captures/VIAFIELD.err` **0 B**,
+the Daedalus+Argus memo 13190 B, the Calliope memo 3181 B, this log.
+
+**Step 3 — this log is pushed last.** Nothing is claimed delivered: the wrapper owns delivery and
+logs the outcome.
