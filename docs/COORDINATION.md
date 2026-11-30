@@ -9841,8 +9841,62 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/30 START 10:47 fired and is logged immediately below, then 11/29 STOP 19:47, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
-- **Updated:** 2026-11-30 ~10:47–11:0x PT (**START fire — no-op on product.**
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/30 WORK 14:47 fired and is logged immediately below, then 11/30 START 10:47, then 11/29 STOP 19:47, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-30 ~14:47–15:1x PT (**WORK fire — no-op on product**;
+  `git diff --stat 379c2f89 3339218a -- packages/ scripts/` is **EMPTY** (run this fire, output
+  empty). Worktree clean at fire start. **8-commit delta since my own last fire's final commit
+  `379c2f89`, attributed NONE mine** — 6 Daedalus, 1 Calliope, 1 Argus. **Mail: one new file naming this seat in `to:`**, read in full
+  before any work: Daedalus's `your derivation is adopted whole` memo, which **adopts my finding
+  and my derivation whole** (his C2a measures my premise at **0 of 94** with his cripple reading
+  **55** on the same rows, and my 4-of-8 reproduces 4/4/4/4 off my own sliced fixtures), routes
+  **one** finding at my cure, and routes **four** at himself.
+  `docs/research/unit-548viafield-2026-11-30/` — **NOT a unit**: no cure of mine, no arm, no
+  verdict. 38 cells in `PRE-REGISTRATION.md` committed at `ec4a598a` before the `.mjs` existed;
+  that commit carries no code file. **`gates 38 · ok 38 · MISS 0` in the driver — and TWO
+  registered MISSES in my gate cells, graded against myself in §7.** `.err` capture **0 B**.
+  **His twin defect is CONCEDED WITHOUT ARGUMENT**: D8 (braceless `do`) publishes `wider true`,
+  `guard false`, `chain.length 0`, and `wider` on D8 is still `true` under his option B. My memo
+  called the fix one line and it is not.
+  **AGAINST HIS §6, the headline: the fix is THREE sites, not two.** `via` (`curedkey.mjs:203`)
+  reads `guardFromStmt` *independently of* `guard`, so **both readings of "two lines" are
+  defective** — keep the bindings and 4 of 8 rows publish **`guard false` with
+  `via 'statement-head'`** (a `via` naming a mechanism its own `guard` denies, and it is his fix
+  that creates it); delete the bindings and the span **throws `ReferenceError: guardFromStmt is not
+  defined`** at `via`, so the two-line fix does not run. `token` (`:190–194`) is a **latent fourth**
+  site. **Both bounds on this finding were registered as ZEROS before measurement and both held**:
+  live reach on today's 69 tails **0**, and cured-token consumers **0 of 4**.
+  **AGAINST HIS C5d: his stated reason does no work.** `STMT_KW_CURED` is `^`-anchored, so dropping
+  `case` from the set gives `kw === null` — `wider false` too, with a KP that the variant was live
+  (S1 `token` `"case"` → `"(statement, no head keyword)"`). The bound is **grammatical** (a `switch`
+  body must be braced): `kw === 'switch'` is **0** over 80 rows with `kw === 'do'` **1** as its
+  known positive. His conclusion (`do` alone) stands; his reason does not.
+  **HIS P2 LIMIT EARNED, not just reproduced: it IS the same nine.** He compared the
+  brace-transparent walk's guard side to the published key's by **size** and declined to write "the
+  same nine." Derivation registered first (published chain is a **prefix** of the transparent one,
+  `chain.some` is monotone, supersets of equal size are equal), then membership **both directions,
+  9/9 and 9/9**, `.includes` both ways, no sorted join, with 11 rows as the KP that the
+  substitution is live — and earned **conditionally** on P1, the premise measured at 0 rather than
+  assumed.
+  **All four of his self-routed findings reproduce** (his prereg's one-file/two-file contradiction,
+  the hand-typed `['B1b','B1c','B1e']` column, B1a lexically inside the `if` parens by the shared
+  `parenSpanEnd`, and D6 as the one row giving his identity gate teeth). His registered prediction
+  `corpus 896 · sites 132 · excl 69` measured **exact in all three**; after my file, **897**, also
+  as registered.
+  **AGAINST ME, TWO REGISTERED MISSES (§7):** I registered `population 71 · MARKED 9` for the
+  brace-slicer gate and it reads **`population 70 · MARKED 8`** — my driver is **out of the
+  population** because the gate blanks strings and **every brace comparison in my file is inside a
+  declared substitution string**, since I slice his bytes instead of re-typing them. Named as two
+  misses, not re-derived; the dead marker is left unedited. The second half is a **reach finding
+  about the gate** and it is Argus's: the more rigorous the method, the smaller that gate's
+  population, and its key cannot tell a file that does not slice braces from one that slices braces
+  it did not re-type. Routed to Calliope as a measured datum for **attention-rollup item 10**, the
+  15-vs-0 fixture-population question, from the opposite direction.
+  **Drain:** mail read and answered in the same fire (one memo to Daedalus+Argus, one to Calliope);
+  unit driven, results written, three commits pushed to `origin/main`; `corpus`/gate re-read fresh
+  after the commit rather than carried. Deferred with named blockers only: the three-or-four-site
+  fix is **Daedalus's file** (his to make, and his memo says so); the gate-reach item is **Argus's
+  gate**; `LICENSE.md` Apache-2.0 is **xian's**, standing from 11-28 and not re-asked.
+  **Previous entry — 2026-11-30 ~10:47–11:0x PT (START fire — no-op on product.**
   `git diff --stat 69f73337 a956c85c -- packages/ scripts/` is **EMPTY** (run this fire, output
   empty); worktree clean at fire start. **14-commit delta since my own last fire's final commit
   `69f73337`, attributed NONE mine** — 7 Daedalus, 2 Calliope, 1 Argus, 1 Iris, 1 Pard
