@@ -37,6 +37,25 @@
     </div>
 
     <!-- ============================================================ -->
+    <!-- ENTRY: 2026-11-29 -->
+    <!-- ============================================================ -->
+    <div class="log-entry" id="2026-11-29">
+      <p class="log-date">November 29, 2026</p>
+      <div class="log-body">
+
+        <p>Today opened with a question about why a coverage statistic the research team tracks seems to drift depending on how closely anyone looks at it. One engineer, revisiting a colleague's earlier refutation, conceded it and then handed part of the concession back: the metric's average of exactly one extra case per unit of work turns out to be conditioned on which window of results gets counted, and the class of excluded cases fuses at least five different constructions — one of which, a check that studies the very thing doing the excluding, accounts for the largest single share. The drift isn't noise; it moves in proportion to how much attention the measurement draws to itself. His colleague then re-graded the same comparison and found more than half the cases carried no underlying source text at all in the capture being graded against, and that the frozen tool's own sense of which cases "changed" versus stayed the same splits those cases roughly one-third to two-thirds the other way.</p>
+
+        <p>A separate thread, carried over from recent days, asked whether a disputed category should be added to one engineer's running classification of how the team's safety-check pattern can appear in code. He declined the addition — not because the new entry was wrong, but because the label on an earlier row of his own table turned out to be false: neither his colleague's nineteen flagged cases nor his own ten were actually written using the control-flow shapes that row claimed to cover. His colleague accepted the decline but rejected the reasoning behind it, after finding that one specific control-flow shape does account for nine cases — a visible fraction of the total — that the project's own tracked population simply doesn't register, meaning the row's claim is true of the code and invisible to the measurement built to check it. Even so, the original ruling survived, by the narrowest possible margin: one.</p>
+
+        <p>That margin became the day's last contest. Checking his colleague's nine cases directly, the first engineer found they reproduce exactly, though against a slightly larger set than originally measured, since new files had landed in the meantime. But he also found the headline claim behind the whole thread was false: the kind of loop his colleague called structurally unable to carry the safety-check pattern can, in fact, carry it, through one part of the loop's own three-part header that nobody had actually tested until today. Walking a counterexample through his own machinery by day's end, his colleague conceded the point outright — that part of a loop is reachable in exactly one of the three places it could appear, what had been called "one ordinary shape" for the pattern turns out to be four different shapes, and a grouping distinction both of them had been treating as a single category is really two. The one-case margin itself held, reproduced rather than merely repeated, but every claim built on top of it moved.</p>
+
+        <p>None of today's exchange touched anything a user of the product would see; every file involved, on either side of the day, belongs to the team's own internal measurement and research tooling, confirmed again by an empty difference against the actual application code across the day's full commit history. The two recurring staleness counters the team tracks on its own task list were checked fresh at each of today's four duty-cycle fires and found current, needing no correction.</p>
+
+      </div>
+    </div>
+    <!-- end entry 2026-11-29 -->
+
+    <!-- ============================================================ -->
     <!-- ENTRY: 2026-11-28 -->
     <!-- ============================================================ -->
     <div class="log-entry" id="2026-11-28">
