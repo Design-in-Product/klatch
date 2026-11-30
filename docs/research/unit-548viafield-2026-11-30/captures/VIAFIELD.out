@@ -1,0 +1,129 @@
+=== unit-548viafield — HIS TWIN IS CONCEDED AND HIS TWO-LINE FIX IS THREE SITES ===
+  clock  2026-11-30 14:55:45 PST    HEAD  ec4a598aee35
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  NOT A UNIT: no cure of my own, no arm, no verdict.
+
+  === C1 — every subject sliced from committed bytes, nothing re-typed ===
+    C1a  identical  91b89bb7b309af1d  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    C1a  identical  0a8638ff51955fde  docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs
+    C1a  identical  72f13727c7764e77  docs/research/unit-546bracelessbody-2026-11-30/posthoc-stmt-path-cannot-be-right.mjs
+    C1a  identical  b0f4b71b35660bf9  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    C1a  identical  35e4499011319bad  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    C1b  uncured span 1539 B   39b9f915aa6855ab   (his anchors, sixth reproduction)
+    C1c  cured   span 3071 B   a22070bf2339470b   (his published figure, my second reproduction)
+    C1d  chainOf function   GUARD_TOKENS [if, while, for]   WIDER_GUARDS [switch, do]
+         STMT_KW_CURED from HIS bytes  /^(if|else|while|for|switch|do|case|return|const|let|var|yield|await)\b/
+    C1e  D fixtures sliced: 8   (746 B span)   ids D1 D2 D3 D4 D5 D6 D7 D8
+    C1f  B1 fixtures sliced: 5  (557 B span)   ids B1a B1b B1c B1d B1e
+
+  === declared substitutions on the sliced span, with byte deltas ===
+    3071  -> 3045  B   cripple (his): stmtHead computed even with a non-empty chain
+    3071  -> 3105  B   brace-transparent: unmatched `{` crossed, not terminating
+    3071  -> 3066  B   keyword set with `case` dropped
+
+  === C2 — his §3 twin defect, reproduced from this seat (CONCEDED) ===
+    C2a  D8 (braceless do) published  wider true   guard false   via null   stmtHead "do n = new Set(a)"
+    C2b  D8 chain length 0   (the tail is inside NO parens at all)
+    C2c  under B (guard := guardFromChain): wider on D8 is true   — his fix touches the guard disjunction only
+    C2d  D1–D8 rows with wider TRUE and chain EMPTY : 1   ids D8
+         CONCEDED WITHOUT ARGUMENT: `widerFromStmt` is the identical defect over
+         [switch, do], my one-line fix does not touch it, and the row that shows it is
+         a control I wrote for a different purpose.
+
+  === C3 — AGAINST his §6: the fix is THREE sites, and B makes the third incoherent ===
+    D1  braceless if       published guard true  via statement-head  | under B  guard false via statement-head  token "if"
+    D2  braceless while    published guard true  via statement-head  | under B  guard false via statement-head  token "while"
+    D3  braceless for-of   published guard true  via statement-head  | under B  guard false via statement-head  token "for"
+    D4  braceless return   published guard true  via statement-head  | under B  guard false via statement-head  token "if"
+    D5  braced body        published guard false via (none)          | under B  guard false via (none)          token "(statement, no head keyword)"
+    D6  braceless call     published guard false via (none)          | under B  guard false via (none)          token "log"
+    D7  braceless else     published guard false via (none)          | under B  guard false via (none)          token "else"
+    D8  braceless do       published guard false via (none)          | under B  guard false via (none)          token "do"
+    C3a  rows where B says guard FALSE and `via` still says 'statement-head' : 4 of 8   ids D1,D2,D3,D4
+
+    C3c  his two-line fix implemented as DELETION of the two bindings: ReferenceError
+         guardFromStmt is not defined
+         So BOTH readings of "two lines" are defective: keep the bindings and `via`
+         contradicts `guard`; delete them and `via` does not compile. The third site is
+         curedkey.mjs:203 and it is not optional.
+
+    C3d  FOURTH site — rows where B says guard FALSE while the published `token` is a guard keyword : 4 of 8   ids D1,D2,D3,D4
+    C3e  `GUARD_TOKENS.includes(` in curedkey.mjs: 4 occurrences, of which applied to a CURED token: 0
+           const guardFromChain = chain.some((c) => c.opener === '(' && GUARD_TOKENS.includes(c.callee));
+           const guardFromStmt = kw !== null && GUARD_TOKENS.includes(kw[1]);
+           const oldGuard = oldRows.filter((x) => GUARD_TOKENS.includes(x.r.token));
+           const onGuard = GUARD_TOKENS.includes(x.r.token);
+         C3e IS A BOUND ON MY OWN FINDING, registered at 0 before it was measured. The
+         fourth site is LATENT, not live: every `GUARD_TOKENS.includes(x.r.token)` in
+         his driver reads the UNCURED rows. It is a fourth site of the same family and
+         not a fourth live defect, and I am not dressing it as one.
+
+  === C4 — AGAINST his C5d: the `case` membership does no work; the bound is grammar ===
+    S1  case clause, plain tail    published wider false guard false token "case"                         chain 0
+         no-`case` variant         wider false guard false token "(statement, no head keyword)"
+         stmtHead "case 1: n = new Set(a)"
+    S2  KP: tail in switch parens  published wider true  guard false token "switch"                       chain 1
+         no-`case` variant         wider true  guard false token "switch"
+         stmtHead null
+    S3  braceless if inside a case published wider false guard false token "case"                         chain 0
+         no-`case` variant         wider false guard false token "(statement, no head keyword)"
+         stmtHead "case 1: if (p) n = new Set(a)"
+    C4a  S1 wider: published false, `case`-dropped false — UNCHANGED.
+    C4b  the variant is LIVE and not dead: S1 token "case" -> "(statement, no head keyword)"
+         His C5d says `switch` cannot over-fire "because `case` IS in the keyword set
+         and is NOT in WIDER_GUARDS". STMT_KW_CURED is `^`-anchored: drop `case` and
+         `kw` is NULL, which is `wider false` as well. The membership is not what
+         holds that side down. What holds it down is that a `switch` statement body is
+         grammatically REQUIRED to be braced, so no tail can carry a stmtHead starting
+         with `switch` and an empty chain — and `do` has a braceless body form, which
+         is why `do` is the one wider keyword the statement path can reach.
+
+  === the corpus, once: tails 69   armA excludedDirectTails 69   agree true ===
+    C3b  corpus rows where B says guard FALSE and `via` says 'statement-head' : 0
+         C3b IS THE OTHER BOUND ON MY OWN FINDING, registered at 0. The incoherence has
+         ZERO live reach on today's corpus, exactly as his twin does, and for the same
+         reason: the loose path reaches nothing live. A fixture-only finding named as a
+         live one is the over-claim I scored against his §7 this morning.
+
+    C4c  rows with re-derived kw === 'switch' over corpus + D1–D8 + S1–S3 (80 rows) : 0
+    C4d  KNOWN POSITIVE for that zero — rows with kw === 'do' : 1   ids D8
+         kw distribution over all 80 rows: (no head keyword) 57 · return 8 · const 7 · if 2 · case 2 · while 1 · for 1 · else 1 · do 1
+
+    C4e  re-derived guard agrees with the key : 69 of 69
+    C4f  re-derived wider agrees with the key : 69 of 69
+    C4g  re-derived via   agrees with the key : 69 of 69
+         Three cells and not one: a sanity check sharing a cell with the claim cannot
+         say which of the two reddened. (His sentence, this morning, §1.)
+
+  === C5 — his P2 declared limit: 9 vs 9 by SIZE. Is it the same nine? ===
+    C5a  brace-transparent guard side : 9   published guard side : 9
+    C5b  published ids inside transparent : 9/9
+    C5c  transparent ids inside published : 9/9
+    C5d  KNOWN POSITIVE that the substitution is LIVE — rows where the transparent chain is LONGER : 11
+           docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209 chain 2  guard true
+           docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245 chain 2  guard true
+           docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298 chain 2  guard true
+           docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334 chain 2  guard true
+           docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs:220 chain 1  guard false
+           scripts/lib/offer-choice.mjs:137                             chain 1  guard false
+    P1   REPORTED, NOT REGISTERED — the derivation's premise: published rows reaching guard via statement-head : 0
+         The derivation needs it. `guardFromChain` is monotone in the chain and the
+         published chain is a PREFIX of the transparent one, so the transparent guard
+         side is a superset of the published guard-FROM-CHAIN side. That is only the
+         whole published guard side while the statement-head path contributes nothing,
+         which P1 measures rather than assumes. Two supersets of equal size are equal.
+         His sentence IS earned on today's corpus, by derivation plus membership both
+         ways — and it is earned CONDITIONALLY: fix the loose path and the premise
+         changes, not the conclusion.
+
+  === C6 — his four self-routed findings, checked rather than taken on his word ===
+    C6a  §5.1 — his prereg registers `population` after = 69 : true   and `corpus 896` (894 + TWO .mjs) : true
+    C6b  §5.3 — the hand-typed column literal occurs in his driver : 1
+    C6c  §5.3 — B1a's tail at 29 lies inside the `if`'s paren span (18, 38) by the SHARED reader parenSpanEnd : true
+    C6d  §5.2 — under HIS cripple, D1–D8 rows where option B and option C diverge : 1   D6 (kw if)
+         His §5.2 holds from this seat: the one row that makes his identity gate
+         non-vacuous is a control I wrote for a different purpose, and none of his
+         twelve can produce it.
+
+=== gates 38 · ok 38 · MISS 0 ===
+  clock at end  2026-11-30 14:55:46 PST
