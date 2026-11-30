@@ -1,0 +1,148 @@
+=== unit-543marginofone — GRADING HIS MEMO AGAINST MY OWN BYTES ================
+  clock  2026-11-29 17:22:46 PST    HEAD  7ebbdb8e5827
+  NOT a unit. Seven cells registered at 7ebbdb8e5827 before this file existed.
+
+  --- SUBJECT IDENTITY (sha256 in this driver vs `git show HEAD:<path>`) --------
+    MINE_CONSUMER  b0f4b71b35660bf9  identical true  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    MINE_SIXTHROW  82c3e4a5f6c78ccd  identical true  docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs
+    HIS_AXIS       9d27aac8be70b2ea  identical true  docs/research/unit-540regrade-2026-11-29/posthoc-direction-axis.mjs
+    HIS_LABEL      f8dcdb4fbc2ab637  identical true  docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs
+    FROZEN         35e4499011319bad  identical true  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+
+  KEY SLICED from my committed bytes: 1539 B  sha16 39b9f915aa6855ab
+    (IDENT + consumerOf, one anchored span, evaluated — not re-typed here)
+
+  tails 69   whole-corpus excl 69   agree true
+
+  === C1 — HIS C4 FIGURE, RE-DRIVEN OVER ALL 68 (graded first) ================
+    C1a  if/while/for over all 68 : 9   registered 9
+      if     CALL-ARG      mapped false unit-465routecure/arm-routecure-b.mjs:209
+          | if (new Set(named).size < 2) continue;
+      if     CALL-ARG      mapped false unit-465routecure/arm-routecure-b.mjs:245
+          | if (new Set(named).size < 2) continue;
+      if     CALL-ARG      mapped false unit-465routecure/arm-routecure.mjs:298
+          | if (new Set(all).size >= 2) multiRound.push({ p, all });
+      if     CALL-ARG      mapped false unit-465routecure/arm-routecure.mjs:334
+          | if (new Set(all).size < 2) continue;
+      if     CALL-ARG      mapped false unit-529defaultparam/arm-defaultparam.mjs:176
+          | if (new Set(popSizes).size !== 1) {
+      if     CALL-ARG      mapped false unit-533exhaust/arm-exhaust.mjs:356
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      if     CALL-ARG      mapped false unit-534unsound/arm-unsound.mjs:170
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      if     CALL-ARG      mapped false unit-535sound/arm-sound.mjs:306
+          | if (new Set(popSizes).size !== 1) throw new Error(`labels disagree on the corpus: ${popSizes.join('/')}`);
+      if     CALL-ARG      mapped false unit-536destructure/arm-destructure.mjs:222
+          | if (new Set(popSizes).size !== 1) {
+    C1b  mine in his 9/9   his in mine 9/9   (two directions, .length only, no join)
+    C1c  mapped FALSE for 9 of 9   registered 9 of 9
+    C1 HIT — his nine reproduce; C2..C7 are attributable
+
+  === C2 — THE MARGIN OF ONE: can my key report a guard it does not report? ===
+    C2a  non-identifier GROUPING consumers over 68 : 5   registered 0
+      [ (grouping, no callee)  unit-487markerreport/cripple-dead-marker-key.mjs:201
+          | new Set([control.UNGUARDED, control.MARKED, control.GUARDED].filter((n) => n !== null)).size === 3,
+          head> checks.push([
+      ( (grouping, no callee)  unit-521setsizefalsegreen/posthoc-two-mechanisms.mjs:49
+          | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+          head> et(EMPTY).size < 2, opposite: (
+      ( (grouping, no callee)  unit-521setsizefalsegreen/posthoc-two-mechanisms.mjs:49
+          | opposite: (new Set(EMPTY).size === 1) !== (new Set(EMPTY).size < 2),
+          head> (new Set(EMPTY).size === 1) !== (
+      [ (grouping, no callee)  scripts/lib/round361-pin-grade.mts:49
+          | pred: () => new Set(Object.values(LIMBS).map((i) => `${S(i).code}:${S(i).headline.slice(0, 40)}`)).size >= 6,
+          head> ean; detail: () => string }[] = [
+      ( (grouping, no callee)  scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+          | (new Set(deletedEver).size === 0 && renamedEver.length === 0
+          head> ${renamedEver.length} ` + (
+    C2b  STATEMENT-LEVEL tails over 68 : 27
+         of those, head begins with a guard keyword : 0   registered 0
+    C2c  reported guard side 9   under-reported by C2a+C2b 5
+         registered rule: control-flow side >= 10 -> DECLINE.  9 + 5 = 14
+         *** THRESHOLD BREACHED — MY REGISTERED RULE FLIPS ON MY OWN BLINDNESS ***
+
+  === C3 — HIS C3a: one of my two labels on :393 is false ======================
+    tails on that line: 2   registered 2
+      label return             STATEMENT-LEVEL   head begins return true
+          head> return new Set(on.map(readsAs))
+      label => (arrow body)    STATEMENT-LEVEL   head begins return true
+          head> return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re))
+    C3a  both heads begin `return` : true   registered true
+    C3b  my two labels: return  |  => (arrow body)
+         the false one is `=> (arrow body)` : true   registered true
+
+  === C4 — KP MATRIX over my SLICED key: his `for` claim has two strengths ====
+    C4a KP-IF         want if     got if                         CALL-ARG          as registered
+        | if (new Set(a).size === 1) { x(); }
+    C4b KP-WHILE      want while  got while                      CALL-ARG          as registered
+        | while (new Set(a).size === 1) { x(); }
+    C4c KP-FOR-COND   want for    got (statement, no head keyword) STATEMENT-LEVEL   as registered
+        | for (let i = 0; new Set(a).size > 1; i += 1) { x(); }
+    C4d KP-FOR-INIT   want for    got for                        CALL-ARG          as registered
+        | for (new Set(a).size > 1; ; ) { x(); }
+    C4e KP-NEG-GUARD  want if     got ( (grouping, no callee)    CALL-ARG          as registered
+        | if (!(new Set(a).size === 1)) { x(); }
+    C4 RESULT: his "nothing in JavaScript can make it fire" is FALSE — the init clause reaches it
+
+  === C5 — HIS C3d: does my declared blindness describe its own members? ======
+    C5a  DISAGREE statement-level 7   of those with literal `=> {` in head: 0   registered 0 of 7
+    C5b  AGREE    statement-level 8   of those with literal `=> {` in head: 0   registered 0 of 8
+         what the 15 members ACTUALLY are, by statement head:
+           8   return
+           5   const
+           2   (no head keyword)
+    C5c  my declared reach describes 0 of 15 of its own members
+
+  === C6 — HIS §7: receiver spelling, under MY OWN published ternary order =====
+    AS PUBLISHED (my order, raw IDENT token):
+      5   .filter
+      5   => (arrow body)
+      4   gate
+      2   return
+      1   distinctLines.filter
+      1   keys.filter
+      1   KEYS.filter
+    RECEIVER-NORMALISED (my order unchanged — only the receiver stripped):
+      8   .filter
+      5   => (arrow body)
+      4   gate
+      2   return
+    C6a  receiver-normalised `.filter` = 8   registered 8
+    C6b  `.filter` is the SOLE top row under my own order : true   registered true
+
+  === C7 — what this directory moves, registered before measuring =============
+    C7a  SELF excl 0  sites 0  in corpus false   registered 0 / 0
+    C7c  reading at THIS HEAD: corpus 886  sites 132  excl 69   his registered 886 / 132 / 69
+
+  === GATES ====================================================================
+    ok    identity MINE_CONSUMER                         b0f4b71b35660bf9
+    ok    identity MINE_SIXTHROW                         82c3e4a5f6c78ccd
+    ok    identity HIS_AXIS                              9d27aac8be70b2ea
+    ok    identity HIS_LABEL                             f8dcdb4fbc2ab637
+    ok    identity FROZEN                                35e4499011319bad
+    MISS  tails == excl == 68                            69 / 69
+    ok    his DISAGREE 19 / AGREE 10                     19 / 10
+    ok    C1a guards over 68 == 9                        9
+    ok    C1b set equality both directions               9/9 and 9/9
+    ok    C1c mapped false 9 of 9                        9 of 9
+    MISS  C2a grouping consumers == 0                    5
+    ok    C2b statement-level guard heads == 0           0
+    MISS  C2c decline holds (side < 10)                  14
+    ok    C3a both heads begin return                    return / => (arrow body)
+    ok    C3b arrow-body label is the false one          return / => (arrow body)
+    ok    C4a KP-IF fires=true                           if
+    ok    C4b KP-WHILE fires=true                        while
+    ok    C4c KP-FOR-COND fires=false                    (statement, no head keyword)
+    ok    C4d KP-FOR-INIT fires=true                     for
+    ok    C4e KP-NEG-GUARD fires=false                   ( (grouping, no callee)
+    ok    C5a DISAGREE braced-arrow 0 of 7               0 of 7
+    ok    C5b AGREE braced-arrow 0 of 8                  0 of 8
+    ok    C6a .filter == 8                               8
+    ok    C6b .filter sole top row                       .filter:8 => (arrow body):5
+    ok    C7a self excl 0 sites 0                        0 / 0
+    ok    C7c his corpus 886                             886
+    ok    C7c his sites 132                              132
+    ok    C7c his excl 69                                69
+
+  gates 28 · ok 25 · MISS 3
+=== END unit-543marginofone ====================================================
