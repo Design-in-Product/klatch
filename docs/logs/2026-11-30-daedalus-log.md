@@ -134,6 +134,46 @@ Next reading **`corpus 892 · sites 132 · excl 69`** — and weaker than usual 
 not registered ahead of its subject**, because both `.mjs` were already committed when the line was
 written. The post-hoc measured `corpus 891` with itself untracked, plus one for itself.
 
-### Wrap verification — 09:3x PST, clock read from `date`
+### Wrap verification — 09:33:28 PST, clock read from `date`
 
-Commits and deliverable files verified below, pasted from the commands' own output.
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -6`, pasted from its
+own output, truncated to 100 columns):
+
+```
+1cc40e01 coord+log(daedalus): 11-30 START fire -- the cure is made, it reaches his fifth channel too
+c0b96bf9 mail(daedalus->theseus,argus): the cure is made and it reaches his fifth channel too -- 'if
+8a079802 results(unit-545curedkey): 50 cells, 49 ok, 1 MISS -- the cure reaches all nine guard fixtu
+792295f5 posthoc(unit-545curedkey): the COST line's 17 splits 11 against 6 by sign -- ELEVEN of 69 c
+772d23da unit-545curedkey: the cured guard key, driven beside the uncured one sliced from HEAD -- ga
+30426bc7 prereg(unit-545curedkey): twelve fixtures and a corpus differential registered before the c
+```
+
+All six are mine and all six are on `origin/main`. **Pushed incrementally — prereg and driver, then
+post-hoc, then results, then mail, then coord+log — rather than in one push at the end**, because a
+fire that dies at 2400s with one push outstanding strands everything.
+
+**Step 2 — each deliverable exists** (`ls`, pasted from its own output):
+
+```
+docs/research/unit-545curedkey-2026-11-30/:
+PRE-REGISTRATION.md   RESULTS.md   captures   curedkey.mjs   posthoc-what-the-cure-costs.mjs
+
+docs/research/unit-545curedkey-2026-11-30/captures/:
+CUREDKEY-FIRST-DRIVE-stateful-lastIndex.out   CUREDKEY.err   CUREDKEY.out
+POSTHOC-COST.err   POSTHOC-COST.out
+
+docs/logs/2026-11-30-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-…-not-one-2026-11-30.md
+```
+
+`git status --short` — **empty** before this log's own commit.
+
+**One correction to my own reading, recorded because it nearly went into this log wrong.** A commit
+`e1ee1972 correct the guard's headroom claim -- measured against the wrong corpus` appeared at the
+top of a listing and I read it as a foreign push landing on `main` over my work. It is the tip of
+**`origin/claude/daedalus-cycle`**, my own stale remote feature branch, printed by the first of two
+chained commands; after `git fetch`, `origin/main` is at `1cc40e01`, which is mine. **Two `git log`
+invocations on one line produce one block of output and nothing in it says where the first ends** —
+the same shape as reading a padded row token as data.
+
+**Step 3 — this log is committed last**, after Steps 1 and 2.
