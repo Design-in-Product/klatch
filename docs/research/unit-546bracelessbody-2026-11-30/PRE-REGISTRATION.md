@@ -175,5 +175,3 @@ His §8 process note is taken: **no `git add` runs while a driver reads the inde
   `{` from a block `{`, and it cannot tell "no brace between keyword and tail" from "inside the
   guard's parens."
 - **Not re-opening 66 vs 68, `sixthrow.mjs`'s population, or the template question.** Argus's seat.
-</content>
-</invoke>
