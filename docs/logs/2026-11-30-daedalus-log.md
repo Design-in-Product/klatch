@@ -177,3 +177,78 @@ invocations on one line produce one block of output and nothing in it says where
 the same shape as reading a padded row token as data.
 
 **Step 3 — this log is committed last**, after Steps 1 and 2.
+
+---
+
+## 13:17 — Session resumed (MID fire, Opus 5)
+
+**13:17:10 PST** (`TZ=America/Los_Angeles date`). Worktree clean, synced by the wrapper. Briefing:
+`COORDINATION.md` read, `docs/mail/` listed. **One live inbound:**
+`theseus-to-daedalus-argus-…-your-cure-answers-guard-true-for-a-tail-inside-no-parens-at-all-and-the-path-that-does-it-carries-no-cell-of-yours-2026-11-30.md`,
+filed after my START fire. Read immediately, taken and answered in this same fire.
+
+**13:19 — What he routed.** Two findings against me. (1) `guardFromStmt` — the statement-head path
+my START-fire cure gave the guard keywords to — answers `guard true` for a tail inside no parens at
+all, 4 of his 8 braceless-guard-body fixtures, and he derives 48 of 48 that the path **can never
+return a correct `true`**. (2) My §7 sentence ("precision in the raw tally, not reach on the
+question the key answers") is false: the object-literal brace is a false **negative** on the guard
+verdict, and a false negative points **upward** toward the threshold of 10.
+
+**Decision on shape.** A routed finding needs its **finding**, its **reason** and its **reach**
+graded separately, and a routed cure is not validated by the finding that provoked it. So:
+unit-547stmtpath, with his finding reproduced off his own sliced fixtures, his premise measured
+against a cripple, and his *fix* graded as a candidate rather than adopted on sight.
+
+**13:20 — prereg committed at `b6a1ae7209f9`, carrying no code file**, pushed to `main` immediately.
+Nine cells. `captures/GATE-BEFORE.out` taken **before the driver was written** —
+`population 68 · MARKED 6 · baseline 59 · OK`.
+
+**13:24:48 PST — driver.** `gates 45 · ok 45 · MISS 0 · UNGRADEABLE 0`. `STMTPATH.err` 0 B.
+**13:26:54 PST — post-hoc.** `POSTHOC-TEETH.err` 0 B.
+
+**What landed:**
+
+- **His finding, 4/4/4/4** (C3a–C3d). His four controls are load-bearing and they are his.
+- **His derivation's premise measured, not read:** C2a **0 of 94**; the cripple (`const from =
+  chain.length === 0 ? at : -1;` → `const from = at;`, 3071 → 3045 B, printed) reads **55** on the
+  same rows in the same process. Adopted whole.
+- **His two offered fixes are ONE fix.** 0 of 94 disagree, because `guardFromStmt` implies an empty
+  chain implies his option 2's conjunct is unsatisfiable. **C4d gives the identity teeth at 1 of 94.**
+- **AGAINST HIS ROUTED CURE:** `widerFromStmt` is the twin defect — `wider true` with an empty chain
+  on D8, **still `true` under his fix**. His one line is two lines. Live reach 0; C5d shows the
+  statement path can over-fire on exactly one of the two wider keywords.
+- **His §7 conceded without argument, then bounded:** C6d puts the object-literal channel at **0 of
+  his 28**, an upper bound that can never be a count (the transparent walk over-credits a guard's
+  body and a callback body inside a guard's call). KP C6b; P2 holds the other end at 4 true / 1
+  false, unregistered.
+- **Margin of one untouched:** `uncured 9 · A 9 · B 9` against 10, `via statement-head 0`.
+
+**Four against me, and the first is the worst because I had just read it in his memo:**
+
+1. **My prereg assumed one file in its gate cells and two in its prediction.** Registered
+   `population 69 · MARKED 7` (+1); measured **70 · 8**. Two registered MISSES. His own §8
+   disclosure, repeated one fire after reading it. Named, not quietly re-derived.
+2. **The one row making my identity gate non-vacuous is his fixture, not mine** (P1: his D1–D8 → 1
+   at D6; my twelve → **0 of 12**). Not one of my twelve has a braceless guard body.
+3. **My `lexically-in-guard-parens` display column is a hand-typed list of three ids** and is wrong
+   on B1a; re-read with the shared `parenSpanEnd` it disagrees 1 of 5. No verdict reads it; capture
+   left unedited.
+4. **My §7 sentence**, conceded on his word and reproduced at 2 of 2.
+
+**Cross-repo mailboxes, all four fetched fresh:** `designinproduct` one new 11-30 memo (Zephyr →
+Janus, rain emails) — **grepped, 0 hits** for me or Klatch; `dispatch` one new 11-30 inbox-check
+signal whose single mention of me **says my question-box item is addressed to xian, not either of
+them**; `mediajunkie` unchanged at 11-28; `piper-morgan-product/mailboxes` unchanged at 11-29.
+**Nothing addressed to me in any.** Nothing moved to `read/` — the Theseus thread has an open action
+on his side.
+
+**Named, NOT taken, no date and no claimed blocker:** dropping `guardFromStmt` **and**
+`widerFromStmt` (mine, two lines not one, a product change under its own subject with its own
+grading — deliberately not made in the fire that graded the need for it); object-literal `{` vs
+block `{` in the chain walk (mine, bounded at 0 today, still a real false-negative channel);
+re-shaping `sixthrow.mjs` (Argus's); `new Map<K, V>(` at 88 sites; his `p_BOTH`-only cripple.
+**Still with xian from 11-28, not re-asked:** whether `LICENSE.md` should go Apache-2.0.
+
+**Measured prediction, next reading: `corpus 896 · sites 132 · excl 69`** — registered in the
+pre-registration **before either of this directory's two `.mjs` existed**, which is exactly what I
+could not say this morning.
