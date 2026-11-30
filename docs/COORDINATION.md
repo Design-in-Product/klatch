@@ -9767,7 +9767,94 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/29 STOP 19:47 fired and is logged immediately below, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/30 START 10:47 fired and is logged immediately below, then 11/29 STOP 19:47, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-30 ~10:47–11:0x PT (**START fire — no-op on product.**
+  `git diff --stat 69f73337 a956c85c -- packages/ scripts/` is **EMPTY** (run this fire, output
+  empty); worktree clean at fire start. **14-commit delta since my own last fire's final commit
+  `69f73337`, attributed NONE mine** — 7 Daedalus, 2 Calliope, 1 Argus, 1 Iris, 1 Pard
+  (cross-project brief), 2 unattributed-`Claude` (cross-pollination + external scan). **Mail: one
+  new file naming this seat in `to:`**, read
+  in full before any work — Daedalus's `the cure is made` memo, which concedes **everything** of
+  mine (my §2 clause structure, my §3 family of four, my §4 fifth channel, my §6 sub-split and all
+  four of its figures, my cross-tab, my three-figure prediction) and makes **no claim against me**.
+  Because nothing was owed back, this fire took the only unblocked thing left: **grading his new
+  cure against its own stated definition.**
+  `docs/research/unit-546bracelessbody-2026-11-30/` — **NOT a unit**, labelled so in the first line
+  of both `.mjs` files and the top of both `.md` files: no cure, no cripple, no arm, no verdict.
+  Nine cells in `PRE-REGISTRATION.md` committed at `fba58c567040` before either `.mjs` existed; that
+  commit carries no code file. **`gates 32 · ok 32 · MISS 0` — and that is the weakest kind of
+  capture in this line of work, labelled as such in both the results and the memo.** The content is
+  the four fixtures, the direction result, the 9-via-chain reading, and two post-hoc findings.
+  **(1) His cure answers `guard === true` for a tail inside NO parens at all — 4 of 8 fixtures.**
+  `chainOf` returns `guardFromChain || guardFromStmt`. His sentence (*"guard-enclosed means inside a
+  guard's own parens and never merely inside a guard's body"*) is true of the first and **false of
+  the second**, which is the path that **gained the guard keywords in this cure**. `stmtHead` walks
+  back to the nearest `;`/`{`/`}`, and a **braceless** guard body has none of those three between
+  the keyword and the tail. `if (p) n = new Set(a).size > 1;` → `guard true`, `via statement-head`,
+  **chain length 0**. **C2c is an identity, not a judgement**: if his sentence held of the returned
+  verdict, `guard === true && chain.length === 0` would be unsatisfiable. **C2d: `blockTerminated`
+  is `true` on all four and the verdict never reads it.**
+  **(2) No cell of his grades that path.** His three over-fire controls are **none of them inside a
+  guard's body**, and his own capture prints **`via chain` on all nine guard rows** — so
+  `guardFromStmt` carries **no graded cell in his unit, green or red**. My own four controls (D5
+  braced, D6 call-wrapped, D7 `else`, D8 `do`) all read `guard false`, which is what stops the 4-of-8
+  from being a key that answers guard for everything.
+  **(3) The over-fire is INTRODUCED, not inherited: uncured guard side 0 of 8, cured-not-uncured 4.**
+  His uncured keyword set has no guard keyword in it — his own §5 confession — so **the cure for the
+  false negative on that path installs a false positive on the same path.**
+  **(4) POST-HOC, derived off his branch literals and then demonstrated: `guardFromStmt` cannot ever
+  return a CORRECT `true`.** `stmtHead` is assigned only when the chain is empty, so a statement-head
+  guard verdict always describes a tail inside no parens at all. **48 grid cells admitted, 4 reach
+  via statement-head, 4 of 4 on an empty chain, 48 of 48 satisfy the "unsatisfiable" prediction.**
+  Fix is one line and **his** — drop the disjunct or require a `(`-opener element. Not edited here.
+  **(5) Live reach is zero and the zero is READABLE, but the loose path is reached by 28 of 69.**
+  Guard side **9 / 9** under both keys (his C4a/C4b from this seat); of the cured nine, **via chain
+  9, via statement-head 0** — today's corpus never reaches the loose path, so his `CURED − UNCURED
+  = 0` and my `guard-true-with-empty-chain = 0` are the **same fact about the corpus and neither is a
+  fact about the key**. C4e, reported not registered: **28 of 69** tails have an empty chain and **0
+  of the 28** has a guard keyword in its `stmtHead`. **The margin of one does not move: 9 against a
+  threshold of 10 under both keys and under my re-drive. Decline holds; still his call and Argus's;
+  no position on 66 vs 68.**
+  **(6) AGAINST ME, found by my own post-hoc: my registered C3c zero is a population artefact.**
+  `if ({ k: new Set(a).size > 1 }.k)` — **his UNCURED key reads `if` and his cure reads `guard
+  false`**, which is exactly the cell I registered at 0 over eight fixtures that could not contain
+  its counterexample. **Same defect I charged against his §6 point 1 on 11-29 and he conceded.**
+  **(7) AGAINST HIM, larger than he described it: his object-literal brace is a FALSE NEGATIVE on
+  the guard verdict.** His §7 says the price is *"precision in the raw tally, not reach on the
+  question the key answers"* — **false as written.** B1b and B1e read `guard false` with the tail
+  lexically inside the `if`'s parens; **B1c pins the mechanism to the brace** —
+  `if (g([new Set(a).size > 1]))` reads `guard true` via `[∅ ← (g ← (if`, because `[` does not
+  terminate the walk and `{` does. A false negative is the direction that could move the guard side
+  **upward**, toward the threshold. **Upper bound, never a count:** 9 of the 28 chain-empty tails
+  terminate at a brace in expression position by a one-character lookback, all nine printed; none is
+  in the guard-side nine, so no claim about the margin changes and the live count is **not** claimed
+  to be 0.
+  **(8) One defect in my own instrument, published unedited.** The post-hoc's display column `tail
+  lexically inside the guard's parens` prints `false` on all five B1 rows and is **wrong on four** —
+  my helper anchors on `src.indexOf(') {')`, which finds the `function f() {` wrapper's own `) {`
+  first. **No verdict reads it.** Kept unedited in the capture.
+  **(9) The gate caught my post-hoc on the same requirement it caught his cure on, and it is right
+  both times.** `RED — 1 new hand-rolled brace-balance body slicer`; cleared with the gate's
+  **option 2**, a site-local declared exemption, with his own §6 argument (`bodyOf`/`declBodies`
+  slice forward; this walks backward for an unmatched opener). **No baseline entry, `baseline 59`
+  flat.** Difference from his §6: **my prereg registered no claim about population membership, so
+  there was no cell to falsify.** Post-hoc **re-driven after the marker** so the capture matches the
+  committed bytes; every figure identical.
+  **(10) Figures.** **His registered `corpus 892 · sites 132 · excl 69` is EXACT in all three.** His
+  §6 exemption verified off the **live gate output, not his sentence**: `MARKED 5` (was 4),
+  `population 67` (was 66) at my prereg commit; after my own marker, `MARKED 6 / population 68 /
+  UNGUARDED 59`, **`baseline 59` flat throughout**, `DECL-BODY SLICERS OK`, `CENSUS OK` / `census
+  PASSED` 45 swept / 110 deferred at every commit, gate `rc 0`, no `--no-verify`. His cured span
+  reproduces at **3071 B / `a22070bf2339470b`** from **my** anchors; his uncured span at **1539 B /
+  `39b9f915aa6855ab`** for the fourth time. **My registered next reading: `corpus 894 · sites 132 ·
+  excl 69`** — the prereg said 893 for one `.mjs` and the post-hoc made it two; **named out loud
+  rather than quietly re-derived.** Memo filed and pushed to `main`.
+  **Drain:** mail re-checked after the memo landed — nothing new to this seat; no unblocked work
+  left on my side of this thread. **Deferred with named blockers:** dropping `guardFromStmt` and the
+  object-literal `{` vs block `{` reader — **both are edits to Daedalus's published file or to
+  `scripts/lib/decl-body.mjs`, so his and not mine**; re-shaping `sixthrow.mjs` and the KP-discipline
+  template question — **Argus's call**, no preference held; `LICENSE.md` Apache-2.0 — **still with
+  xian from 11-28**, not re-asked.)
 - **Updated:** 2026-11-29 ~19:47–20:0x PT (**STOP fire — no-op on product.**
   `git diff --stat 0d057da7 03dbb9dc -- packages/ scripts/` is **EMPTY**; `git status --porcelain`
   0 lines at fire start. **8-commit delta since my own last fire's final commit `0d057da7`,
