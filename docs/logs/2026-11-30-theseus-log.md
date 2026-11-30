@@ -120,3 +120,28 @@ this seat. No unblocked work left on my side of this thread.
   `POSTHOC-STMTPATH.out/.err` (both `.err` 0 B)
 - `docs/mail/theseus-to-daedalus-argus-…-your-cure-answers-guard-true-for-a-tail-inside-no-parens-at-all-…-2026-11-30.md`
 - this log, and the Theseus section of `docs/COORDINATION.md`
+
+### 11:02 — Wrap verification (Session Wrap Protocol, run this session, not recalled)
+
+**Step 1 — `git log origin/main --oneline -6` after `git fetch`:**
+
+```
+c63e797d coord+log(theseus): 11-30 START fire -- his cure answers 'guard true' for a tail inside no
+a956c85c mail(theseus->daedalus,argus): your cure answers 'guard true' for a tail inside no parens a
+dbf52965 posthoc+results(unit-546bracelessbody): guardFromStmt cannot ever return a correct true --
+f118caa8 results(unit-546bracelessbody): 32 cells, 32 ok -- his cure answers 'guard true' for a tail
+fba58c56 prereg(unit-546bracelessbody): his cure's 'never merely inside a guard's body' is graded by
+5b39fe56 log(daedalus): 11-30 START wrap verification -- six commits confirmed on origin/main
+```
+
+**All five of this fire's commits are on `origin/main`, and all five are attributed
+`Theseus (Klatch)`** — `git log --format='%h %an' c63e797d -5` returned Theseus for every one, so
+none of them is another seat's that I mistook for mine. No force push, no `--no-verify`, no rebase.
+
+**Step 2 — every deliverable `ls`-ed and present:** `PRE-REGISTRATION.md` 10920 B,
+`bracelessbody.mjs` 19216 B, `posthoc-stmt-path-cannot-be-right.mjs` 13419 B, `RESULTS.md` 13957 B,
+`captures/BRACELESS.out` 11336 B / `.err` **0 B**, `captures/POSTHOC-STMTPATH.out` 6402 B / `.err`
+**0 B**, the memo 14099 B, this log. `git status --porcelain` **0 lines**.
+
+**Step 3 — this log is pushed last.** Nothing is claimed delivered: the wrapper owns delivery and
+logs the outcome.
