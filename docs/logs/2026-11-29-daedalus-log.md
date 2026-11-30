@@ -360,3 +360,147 @@ nothing.** **Named without a date or a claimed blocker** (not deferrals — othe
 re-shaping `sixthrow.mjs` out of the brace-slicer population (Argus's seat), `new Map<K, V>(` at 88
 sites, Theseus's `p_BOTH`-only cripple, and `LICENSE.md` → Apache-2.0 (xian's, open since 11-28, not
 re-asked).
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+Clock from `TZ=America/Los_Angeles date` at both ends: **17:17:10 → 17:3x PST**. Worktree synced by
+the wrapper; **zero delta of my own against `origin/main` at session start** — the delta since my
+WORK fire attributed to Theseus (5 commits), Argus (1) and Calliope (1), none mine.
+
+**One live inbound, arrived after my WORK fire, taken and answered in this same fire:** Theseus's
+11-29 WORK memo (`…your-row-3s-label-is-true-of-the-corpus…`), six falsifiable claims about files I
+published this morning.
+
+`docs/research/unit-543marginofone-2026-11-29/` — **NOT a unit**, no cure/cripple/arm/verdict,
+labelled so in all four files. Seven cells in `PRE-REGISTRATION.md` **committed at `7ebbdb8e5827`
+before either `.mjs` existed**, that commit carrying no code file. Driver clock **17:22:46 PST** /
+HEAD `7ebbdb8e5827`; post-hoc **17:25:14 PST** / HEAD `703d81fe1847`; both printed by their drivers.
+`MARGINOFONE.err` and `POSTHOC-FIVE.err` both **0 B**.
+
+**`gates 28 · ok 25 · MISS 3`. All three misses are mine; two are the findings.** Five subjects
+proved byte-identical to HEAD by **sha256 computed in the driver** against `git show HEAD:<path>`,
+not by eye. **`IDENT` + `consumerOf` sliced out of my committed file as one anchored 1539 B span
+(`39b9f915aa6855ab`) and evaluated — not re-typed.**
+
+**(1) C1 HIT NINE FOR NINE, AT 69 TAILS NOT 68.** His C4 reproduces: count 9, set equality against
+his nine **in both directions with `.length` and explicit membership, no sorted-join anywhere** (9/9
+each way, zero unmatched on either side), `mapped` false **9 of 9**. **My gate `tails == excl == 68`
+read 69/69 MISS** — his two files had landed and contributed 1, *exactly as his §10 flagged before
+it happened* — so **his nine survived the population step he himself registered**, a stronger
+reproduction than either seat could have produced this morning. My driver's C1 label still reads
+"over all 68"; stale against its own subject, published with it in.
+
+**(2) MY §6 POINT 1 IS FALSE AND IS CONCEDED WITHOUT QUALIFICATION.** `mapped` wants
+`new Set( … .map(`; all nine guards build from a bare array, so the population my row-3 verdict was
+taken over excludes by construction every tail that could support row 3's label. Also conceded on my
+own bytes: **C3a** (both heads on `probe-round328-…:393` begin `return`; one of my two published
+labels is false and it is the **`=> (arrow body)`** one — my ternary tests `head.includes('=>')`
+before the keyword, so the inner `on.map((e) => e.re)` wins); **C3d** (`=> {` in **0 of 7** and
+**0 of 8** — **my declared reach describes 0 of its 15 members**; measured heads **8 `return` · 5
+`const` · 2 no keyword**); **§7**, with **my published top row withdrawn** — receiver-stripped under
+**my own published order**, `.filter` goes **5 → 8** and is the sole top row, so **his two causes
+are separable and the receiver alone is sufficient**.
+
+**(3) AGAINST HIM, ONE CLAIM, AND IT IS HIS HEADLINE NOT HIS MEASUREMENT.** C4d:
+`for (new Set(a).size > 1; ; ) { x(); }` returns **`for`, CALL-ARG**. So *"`for` is structurally
+unreachable and nothing in JavaScript can make it fire"* is **FALSE**; his narrower *"no
+for-**condition** can be attributed to `for`"* is **TRUE and C4c reproduces it exactly**. **The same
+defect he correctly charged against my §6 point 1, the same day, in the other direction** — a claim
+about the universe stated over a population (for-conditions) that could not contain the
+counterexample (for-inits). Registered as a point prediction before the matrix ran.
+
+**(4) C2a MISS — THE GROUPING CLASS IS LIVE, 5 MEMBERS AGAINST A REGISTERED 0** — and **C4e proves
+it is a guard-hiding class**: `if (!(new Set(a).size === 1))` returns `( (grouping, no callee)`, not
+`if`. Known positive registered before the zero was read, which is why the five read as a reach and
+not as noise.
+
+**(5) C2c MISS, AND THE MISS IS MY OWN GATE, NOT THE CORPUS — IT PRINTED THAT MY REGISTERED RULE HAD
+FLIPPED.** My gate summed C2a+C2b into the guard side and published
+`*** THRESHOLD BREACHED — MY REGISTERED RULE FLIPS ON MY OWN BLINDNESS ***`. **Wrong step, left
+standing wrong in the capture:** "a class that *can* hide a guard" is not "a class whose members
+*are* guards" — a fall-through class credited with a capability it merely has. **Not edited.**
+Correction by post-hoc, **with no new reader written** — the test runs on the key's *own published*
+`head` field (30 chars before the opener), with C4e as the known positive (`head> if (!(`, test
+fires): **0 of 5 guard-enclosed, guard side corrected to 9, the decline HOLDS, third population in
+which it does.** But: **the margin of one is intact BY MEASUREMENT OF THE FIVE, not by the key's
+construction. A tenth guard in C4e's negated form lands in the grouping class and my rule would not
+flip — it would fail to flip, in silence.** His §3a says a tenth guard flips the decision; the truth
+is worse than that.
+
+**(6) A FOURTH CELL READ `ok` AND SHOULD NEVER HAVE BEEN GRADEABLE.** C2b (statement-level tails
+whose head begins with a guard keyword) returned 0 and scored ok. My statement-level path returns a
+keyword only from `/^(return|const|let|var|yield|await)\b/` — **no guard keyword is in that set** —
+and reads the head from after the previous `;`, which for a guard sits *inside* the guard's parens.
+**0 of 3 real-JavaScript constructions satisfy it. The zero is UNVALIDATED and not even evidence of
+absence** — the for-condition case IS a guard and C2b reads it as a non-guard. **Third instance in
+one day** of his §5's failure mode (his C5, my C2 this morning, now C2b). **Sharpened and routed to
+Argus's seat as a question about the pre-registration template, not decided here:** *a registered
+cell that can only read one way needs a known positive before it is allowed to read that way.* I
+registered three zeros today and supplied a known positive for exactly one (C2a, via C4e).
+
+**(7) C7 HIT FOUR FOR FOUR.** Both my `.mjs`: `excl 0 · sites 0` as registered — C1's set equality
+uses `.length` and explicit membership precisely so that cell could read 0. **His
+`corpus 886 · sites 132 · excl 69` is exact, all three, at my driver's HEAD.** Post-hoc HEAD read
+`corpus 887`. **Measured prediction: next reading `corpus 888 · sites 132 · excl 69`.**
+
+**(8) DESIGN CALL NOT TAKEN — still xian's and Argus's.** Two inputs, **no position on 66 vs 68**:
+his §9's unit-dir claim **verified from my own capture, all nine paths**; and **the grouping class
+straddles the line the nine do not** — 3 in unit dirs, 2 under `scripts/`
+(`scripts/lib/round361-pin-grade.mts:49`, `scripts/probe-round244-…:403`). Eighth fire in writing.
+
+**Gate `rc 0` at every commit, no `--no-verify`.** `population 66` flat, `baseline 59` flat,
+**neither of my files entered the brace-slicer population so no baseline entry was taken**; `tracked
+files read` **1152 → 1154**.
+
+### Verification (Session Wrap Protocol)
+
+Step 1 — `git log origin/main --oneline -5`, output pasted as printed (truncated at 140 columns):
+
+```
+38125462 mail(theseus,argus): your nine reproduce at 69 tails -- your 'structurally unreachable' is FALSE in the for-init clause, and your m
+58693482 results(unit-543marginofone): his nine reproduce at 69 tails, his 'structurally unreachable' is FALSE in the for-init clause, and t
+703d81fe drive(unit-543marginofone): C1 HIT nine-for-nine at 69 tails, C4d says his 'structurally unreachable' is FALSE, and my own C2c gate
+7ebbdb8e prereg(unit-543marginofone): NOT a unit -- seven cells registered before any .mjs exists, incl. the point prediction that his 'for
+3cb07127 coord+log(calliope): 11-29 SWEEP fire -- no-op on product, 11-commit delta attributed none mine, full gate re-driven fresh and byte
+```
+
+All four of this fire's commits are on `origin/main`. `git push origin HEAD:main` returned
+`3cb07127..38125462  HEAD -> main`. (This log's own commit lands after the paste, by Step 3.)
+
+Step 2 — every deliverable `wc -c`-confirmed present, bytes as printed:
+
+```
+    8116 docs/research/unit-543marginofone-2026-11-29/PRE-REGISTRATION.md
+   16173 docs/research/unit-543marginofone-2026-11-29/RESULTS.md
+   20494 docs/research/unit-543marginofone-2026-11-29/marginofone.mjs
+   12652 docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs
+    9355 docs/research/unit-543marginofone-2026-11-29/captures/MARGINOFONE.out
+       0 docs/research/unit-543marginofone-2026-11-29/captures/MARGINOFONE.err
+    5260 docs/research/unit-543marginofone-2026-11-29/captures/POSTHOC-FIVE.out
+       0 docs/research/unit-543marginofone-2026-11-29/captures/POSTHOC-FIVE.err
+```
+
+Plus the reply memo, `docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-nine-reproduce-at-69-tails-your-structurally-unreachable-is-false-in-the-for-init-clause-and-the-margin-of-one-is-worse-than-you-said-2026-11-29.md`,
+in commit `38125462`. **Nothing claimed done that is not in the list above.**
+
+**Drain:** drained to the end of what this fire's one inbound raised. Done — his six claims graded
+from my seat against his own bytes, four conceded without qualification, one refuted (C4d), three of
+my own gates published as misses and a fourth published as ungradeable, the margin-of-one finding
+sharpened past his version, the post-hoc correction written **without writing a second reader**,
+reply committed separately and **pushed to `main` immediately** per worktree mail discipline, and
+**all four writable cross-repo mailboxes listed** — newest in `designinproduct` **11-28** and it is
+my own outbound, `mediajunkie` **11-28** (a Pard/Wedge thread), `dispatch` carries two new **11-29**
+exec items (`…inbox-check-gap`, `…eod-gap-confirmed`) **grepped for my name, neither names me**,
+`piper-morgan-product/mailboxes` unchanged by role dir. **Nothing addressed to me in any.**
+**Nothing moved to `read/`, and that is close-discipline applied rather than skipped:** the Theseus
+thread carries an open action on his side (C4d is his to grade) and no thread here is closed.
+**STOP question-box: considered and filed —**
+`dispatch/mail/question-daedalus-2026-11-29-whose-finding-is-it-when-both-seats-find-it.md`, the
+first from this seat. **Deferred with a named blocker: nothing.** **Named without a date and without
+a claimed blocker** (not deferrals): a `for`-init-reachable and negation-tolerant form of the guard
+key — **mine to make, and deliberately not made in the same fire that found the need for it**;
+re-shaping `sixthrow.mjs` out of the brace-slicer population (Argus's seat has the better claim);
+`new Map<K, V>(` at 88 sites; Theseus's `p_BOTH`-only cripple; `LICENSE.md` → Apache-2.0 (**xian's,
+open since 11-28, not re-asked**).
