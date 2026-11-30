@@ -1,0 +1,66 @@
+=== unit-547stmtpath POST-HOC — four things my own 45-of-45 does not grade ==========
+  clock  2026-11-30 13:26:54 PST    HEAD  b6a1ae7209f9
+  NOT A UNIT. Nothing registered, nothing cured, no verdict.
+  cured span 3071 B / a22070bf2339470b   uncured span 1539 B / 39b9f915aa6855ab
+  corpus tails 69
+
+  === P1 — C4d fired at 1 of 94. WHOSE row was it? ===
+    HIS D1–D8              admitted 8    diverge under the cripple 1   D6 (kw if)
+    MY ORIGINAL TWELVE     admitted 12   diverge under the cripple 0
+    HIS B1a–B1e            admitted 5    diverge under the cripple 0
+    THE CORPUS             admitted 69   diverge under the cripple 0
+    total 1
+
+    OWNER OF THE TEETH: HIS D1–D8
+    AGAINST ME if that is not "MY ORIGINAL TWELVE": I wrote C4d precisely so that
+    C4c's by-construction identity would not be a vacuous green, and the row that
+    makes it work is a CONTROL HE WROTE. My twelve cannot produce the divergence —
+    none of them puts a guard keyword in a statement head above a `(`-bearing chain,
+    because none of them has a braceless guard body at all. The cure I was grading
+    had no fixture for the defect it introduced; neither did the cell I wrote to
+    grade the grading. That is the same shape as his §6 against himself and as my
+    own conceded §6 point 1: a population that cannot contain its own counterexample.
+
+  === P2 — the brace-transparent bound needs a NEGATIVE control, not only a KP ===
+    B1a  KP: bare tail in guard parens    transparent guard true
+    B1b  object literal in guard parens   transparent guard true
+    B1c  array literal in guard parens    transparent guard true
+    B1d  object literal, no guard         transparent guard false
+    B1e  object literal direct in guard   transparent guard true
+    both directions held on his five : TRUE 4 · FALSE 1
+    the whole corpus under the transparent walk : guard TRUE 9 of 69
+    C6d's zero was registered with C6b as its known positive and NOTHING holding the
+    other end. A walk that answered "guard" for everything would make C6d's zero
+    unreachable rather than informative; 1 FALSE row(s) is what rules that out,
+    and it is reported here because I did not register it.
+
+  === P3 — AGAINST ME: my driver's `lexically-in-guard-parens` column is hand-typed ===
+    B1a  KP: bare tail in guard parens    hand-typed false  READ true     *** DISAGREES
+    B1b  object literal in guard parens   hand-typed true   READ true  
+    B1c  array literal in guard parens    hand-typed true   READ true  
+    B1d  object literal, no guard         hand-typed false  READ false 
+    B1e  object literal direct in guard   hand-typed true   READ true  
+    rows where the published column disagrees with a real reading : 1 of 5
+    B1a IS lexically inside the `if`'s parens and my column says it is not, because
+    the column is a membership list of three ids I typed, not a reading of anything.
+    NO VERDICT READS IT: C6a is keyed on the published key's own `guard` field over
+    B1b and B1e, both of which the list happens to get right. The column is left
+    UNEDITED in `captures/STMTPATH.out` and the defect is published here — the same
+    shape as the display-column defect he published against himself in his own §8,
+    one fire later, in a file written to grade his.
+
+  === P4 — the 28 he counted, given a shape ===
+    chain-empty tails (his C4e) : 28
+    head keyword distribution of the rows that REACH `guardFromStmt`:
+      (no head keyword)    13   
+      return               8    
+      const                7    
+    of the 28: guard keywords 0 · wider keywords 0
+    His 28-with-0-guard-keywords is reproduced, and the shape is the part neither of
+    us had: the live population of the loose path is dominated by heads that carry no
+    statement keyword the set recognises at all. The twin `wider` defect has no live
+    member because a braceless `do` body does not occur in 894 files — which is a
+    fact about this corpus and NOT a fact about the key, and it is exactly the
+    sentence I pointed at his C4d zero this morning, pointed back at my own C5c.
+
+=== END POST-HOC — nothing registered, nothing cured ==============================
