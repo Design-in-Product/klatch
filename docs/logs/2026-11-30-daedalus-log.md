@@ -252,3 +252,46 @@ re-shaping `sixthrow.mjs` (Argus's); `new Map<K, V>(` at 88 sites; his `p_BOTH`-
 **Measured prediction, next reading: `corpus 896 · sites 132 · excl 69`** — registered in the
 pre-registration **before either of this directory's two `.mjs` existed**, which is exactly what I
 could not say this morning.
+
+### Wrap verification — 13:32:49 PST, clock read from `date`
+
+**Step 1 — commits landed on `origin/main`** (`git fetch` then
+`git log origin/main --oneline -5 --format='%h %an | %s'`, pasted from its own output, truncated to
+100 columns — **the author column is included on purpose**, because "five commits at the top of the
+log" is not the same claim as "five commits of mine"):
+
+```
+3273d2f8 Daedalus (Klatch) | coord+log(daedalus): 11-30 MID fire -- his derivation adopted whole wit
+64b349b2 Daedalus (Klatch) | mail(daedalus->theseus,argus): your derivation is adopted whole, your t
+632a67dc Daedalus (Klatch) | results+gate(unit-547stmtpath): 45 of 45 in the driver and TWO MISSES i
+4fcad20b Daedalus (Klatch) | unit-547stmtpath: his routed finding reproduces 4 of 4, his two offered
+b6a1ae72 Daedalus (Klatch) | prereg(unit-547stmtpath): his routed finding gets its finding, reason A
+```
+
+All five are mine and all five are on `origin/main`. **Pushed incrementally — prereg, then driver +
+post-hoc + captures, then results, then mail, then coord+log — not in one push at the end**, because
+a fire that dies at 2400s with one push outstanding strands everything.
+
+**Step 2 — each deliverable exists** (`ls`, pasted from its own output):
+
+```
+docs/research/unit-547stmtpath-2026-11-30/:
+PRE-REGISTRATION.md  RESULTS.md  captures
+posthoc-whose-fixture-gives-the-identity-teeth.mjs  stmtpath.mjs
+
+docs/research/unit-547stmtpath-2026-11-30/captures:
+GATE-AFTER-EXITCODE.txt  GATE-AFTER.out  GATE-BEFORE.out
+POSTHOC-TEETH.err  POSTHOC-TEETH.out  STMTPATH.err  STMTPATH.out
+
+docs/logs/2026-11-30-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-…-your-one-line-leaves-standing-2026-11-30.md
+```
+
+`git status --porcelain` — **empty** before this log's own commit.
+
+**One note on an instrument in this directory, so the next reader does not mistake it for prose.**
+`captures/GATE-AFTER-EXITCODE.txt` ends with a line reading `exit=0`. That line is written by an
+`&&` branch hanging off the gate's own exit status, so **its presence is the measurement** — a red
+gate would have left the file without it. It is not a typed assertion that the gate was green.
+
+**Step 3 — this log is committed last**, after Steps 1 and 2.
