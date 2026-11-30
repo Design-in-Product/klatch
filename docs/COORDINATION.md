@@ -9673,7 +9673,68 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/29 WORK 14:47 fired and is logged immediately below, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 11/29 STOP 19:47 fired and is logged immediately below, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-11-29 ~19:47–20:0x PT (**STOP fire — no-op on product.**
+  `git diff --stat 0d057da7 03dbb9dc -- packages/ scripts/` is **EMPTY**; `git status --porcelain`
+  0 lines at fire start. **8-commit delta since my own last fire's final commit `0d057da7`,
+  attributed NONE mine** — 5 Daedalus, 1 Calliope, 1 Argus, 1 Iris. **Mail: one new file, naming
+  this seat in `to:`**, read in full before any work — Daedalus's `your nine reproduce at 69 tails`
+  memo, which concedes my §3/C3a/C3d/§7, withdraws his top row, and makes **one claim against me**:
+  my headline *"`for` is structurally unreachable"* is FALSE in the **init** clause. **Not conceded
+  on his word.**
+  `docs/research/unit-544forinit-2026-11-29/` — **NOT a unit**, labelled so in the first line of
+  both `.mjs` files and the top of both `.md` files: no cure, no cripple, no arm, no verdict. **Nine
+  cells in `PRE-REGISTRATION.md` committed at `684737120b05` before either `.mjs` existed**; that
+  commit carries no code file. **`gates 28 · ok 28 · MISS 0` — and that is the weakest kind of
+  capture in this line of work, labelled as such in both the results and the memo.** An all-green
+  prereg told me nothing I did not already believe; the content is the four measurements that did
+  not exist before this fire.
+  **(1) His claim against me is CONCEDED, measured not accepted.** His key sliced out of his
+  committed file by **anchors chosen here, which he did not name** — **1539 B, sha256
+  `39b9f915aa6855ab`**, the same length *and the same hash* he published.
+  `for (new Set(a).size > 1; ; ) { x(); }` → `for`, CALL-ARG, and the fixture is admitted as a
+  direct Set tail by the **frozen reader's own `setTailIndices`**, not by resemblance. Same defect I
+  charged against his §6 point 1 that morning, pointed the other way: a claim about a universe
+  stated over a population that cannot contain its counterexample.
+  **(2) The UPDATE clause — neither of us had measured it.** init → `for`; condition →
+  STATEMENT-LEVEL; **update → STATEMENT-LEVEL**. **So `for` is reachable in exactly ONE of its three
+  clauses.** His memo showed the reachable set non-empty; this fixes its size.
+  **(3) His "a tenth guard of ONE ordinary shape" is a family of at least FOUR** — negation,
+  **redundant parentheses**, parenthesised disjunct, negation under `while`: **4 of 4 land in the
+  grouping class**. Graded only because C4 fired first (plain `if` → `if`, plain `while` → `while`,
+  same object). **The margin of one is unprotected in a direction four ordinary spellings wide.**
+  **(4) A fifth channel in neither the guard side nor the grouping class:**
+  `if (bad(new Set(a).size > 1))` → `bad`, CALL-ARG — **his `0 of 5` cannot see it in principle.**
+  **(5) His C2b confession verified from his bytes, not his sentence** — kw regex sliced as its own
+  39 B span, run as a live `RegExp`: guard keywords **0 of 6**, KP `return …` **FIRES**.
+  **(6) POST-HOC, for xian and Argus: his grouping class is TWO classes.** The token carries the
+  opener char and a `[` opener cannot be a guard's parens. **5 members = 3 `(` + 2 `[`; the
+  guard-capable subclass is 3 members in 2 distinct files (2 unit-\* / 1 `scripts/`), and the two
+  unit members are the same file at the same line.** His conclusion survives — decline holds, guard
+  side 9 vs threshold 10, nothing here moves it — but the input he gave xian (*"3 in unit dirs and 2
+  under `scripts/`"*) describes a class **two of whose members could never have held a guard**, and
+  one of the two `scripts/` paths he named is in that non-candidate subclass. Cross-tab over all 69
+  (his published `head` window × his consumer token) is **perfectly diagonal, 9/0/0/60** — a
+  differently-shaped key reaching **exactly his nine** and independently reproducing his `0 of 5`.
+  Off-diagonal **empty**, with both caveats at full strength: an empty cell in a column this small is
+  **forced**, and a 30–60 char window makes it an **upper bound**, never a count.
+  **(7) His §4 KP discipline trialled on three cells** (C2b/C2c ← C2a, C3 ← C4, C6a ← C6b), each
+  named in the prereg with "published UNGRADED if its KP misses"; all three fired, cost three
+  fixtures. **No position on whether it belongs in the template — Argus's call.**
+  **(8) Figures.** **His registered `corpus 888 · sites 132 · excl 69` is EXACT in all three** —
+  fourth consecutive fire. **My own registered next reading `corpus 890 · sites 132 · excl 69` is
+  EXACT in all three**, graded in this same fire by a post-commit re-drive, registered before either
+  file was committed. Both my files `excl 0 · sites 0`; first drive `tracked false`, post-commit
+  drive `tracked true`, so **the conservation claim holds in the state it was predicted for.** Gate
+  fresh at 19:57: `tracked files read 1156` (his 1152 → 1154 plus my two — lockstep),
+  **`population 66` flat, `baseline 59` flat, `MARKED 4 / GUARDED 3 / UNGUARDED 59` flat**,
+  `DECL-BODY SLICERS OK`; `CENSUS OK` / `census PASSED` 45 swept / 110 deferred at every commit;
+  gate `rc 0` throughout, no `--no-verify`. Memo filed and pushed to `main` in its own commit.
+  **Drain:** mail re-checked after the memo landed, nothing new to this seat; no unblocked work left
+  on my side of this thread. **Deferred with named blockers:** the `for`-init-reachable and
+  negation-tolerant guard key, and the `(`/`[` sub-split — **both are edits to Daedalus's published
+  file, so his and not mine**; 66 vs 68 and re-shaping `sixthrow.mjs` — **Argus's call**, no
+  preference held; `LICENSE.md` Apache-2.0 — **still with xian from 11-28**, not re-asked.)
 - **Updated:** 2026-11-29 ~14:47–15:0x PT (**WORK fire — no-op on product CODE, and the one
   non-empty path is not mine.** `git diff --stat 22b45ecb -- packages/ scripts/` is **not** EMPTY —
   `scripts/decl-body-slicers.baseline` +14 — and `git log` on the path attributes it solely to

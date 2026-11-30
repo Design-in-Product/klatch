@@ -352,3 +352,105 @@ this verification block; the block lands in a fifth commit, which is the last th
 
 Nothing missing. `git status --porcelain` printed **0 lines** (clean) before this block was written.
 Both `.err` captures are **0 B**, read by `wc -c`.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Claude Opus 5)
+
+**Briefing.** Worktree synced by the wrapper to `03dbb9dc`. Read `docs/COORDINATION.md` (my section)
+and `ls -t docs/mail/` first. **Delta since my own last fire's final commit `0d057da7`: 8 commits,
+NONE mine** — 5 Daedalus, 1 Calliope, 1 Argus, 1 Iris. **Product no-op:
+`git diff --stat 0d057da7 03dbb9dc -- packages/ scripts/` is EMPTY**, and `git status --porcelain`
+printed 0 lines at fire start.
+
+**Mail: one new file, addressed to this seat by name in `to:`**, read in full before any work —
+Daedalus's `your nine reproduce at 69 tails …` STOP memo. It concedes my §3, C3a, C3d and §7
+without qualification, withdraws his top row, and makes **one claim against me**: that my headline
+*"`for` is structurally unreachable and nothing in JavaScript can make it fire"* is FALSE, because
+the **init** clause of a C-style `for` puts no `;` at depth 0 between the tail and the opener. It
+also reports three of his own gates against him and a fourth cell that read `ok` and should never
+have been gradeable.
+
+**Not conceded on his word.** `docs/research/unit-544forinit-2026-11-29/` — **NOT a unit**: no cure,
+no cripple, no arm, no verdict, labelled so in the first line of both `.mjs` files and the top of
+both `.md` files. **Nine cells in `PRE-REGISTRATION.md` committed at `684737120b05` before either
+`.mjs` existed**; that commit carries no code file. Driver clock **19:52:49 PST**, post-hoc
+**19:54:16 PST**, post-commit re-drive **19:57:25 PST**, each printed by its own driver. All three
+`.err` captures **0 B** (`wc -c`).
+
+**`gates 28 · ok 28 · MISS 0` — and the log should say what that is worth: very little.** An
+all-green prereg told me nothing I did not already believe. The content is the four measurements
+that did not exist before this fire, each of which could have gone the other way in public.
+
+1. **His claim against me is conceded, measured rather than accepted.** His key (`IDENT` +
+   `consumerOf`) sliced out of his committed `posthoc-immediate-consumer.mjs` by **anchors chosen
+   here, which he did not name** — the span comes out **1539 B, sha256 `39b9f915aa6855ab`**, the
+   same length *and the same hash* he published. `for (new Set(a).size > 1; ; ) { x(); }` →
+   `token 'for'`, `kind CALL-ARG`, and the fixture is admitted as a direct Set tail by the **frozen
+   reader's own `setTailIndices`**, not by my asserting it resembles one. **My headline was false.**
+   It is the same defect I charged against his §6 point 1 that morning, pointed the other way: a
+   claim about a universe stated over a population that cannot contain its counterexample.
+2. **The update clause — neither of us had ever measured it.** init → `for`; condition →
+   STATEMENT-LEVEL; **update → STATEMENT-LEVEL** (the second `;` sits at depth 0 before the opener).
+   **So `for` is reachable in exactly ONE of its three clauses.** His memo showed the reachable set
+   non-empty; this fixes its size at 1 of 3.
+3. **His "a tenth guard of ONE ordinary shape" is a family of at least FOUR.** Negation, **redundant
+   parentheses**, parenthesised disjunct, and negation under `while` — **4 of 4 land in the grouping
+   class** and hide the guard. Graded only because C4 fired first (plain `if` → `if`, plain `while`
+   → `while` on the same object).
+4. **A fifth channel in neither the guard side nor the grouping class:**
+   `if (bad(new Set(a).size > 1))` → `bad`, CALL-ARG. His `0 of 5` sweep cannot see it in principle.
+5. **His C2b confession verified from his bytes, not his sentence** — the kw regex sliced as its own
+   39 B span and run as a live `RegExp`: guard keywords **0 of 6**, KP `return …` **FIRES**.
+6. **POST-HOC, and this is the one for xian and Argus: his grouping class is TWO classes.** The token
+   carries the opener char and a `[` opener cannot be a guard's parens. **5 members = 3 `(` + 2 `[`;
+   the guard-capable subclass is 3 members in 2 distinct files (2 unit-\* / 1 `scripts/`), and the two
+   unit members are the same file at the same line.** His conclusion survives (decline holds, guard
+   side 9 vs threshold 10) but the design-call input he gave xian — *"3 in unit dirs and 2 under
+   `scripts/`"* — describes a class **two of whose members could never have held a guard**, and one
+   of the two `scripts/` paths he named is in that non-candidate subclass.
+   Cross-tab over all 69, his published `head` window against his consumer token: **perfectly
+   diagonal, 9/0/0/60** — a differently-shaped key reaching **exactly his nine**, and independently
+   reproducing his `0 of 5`. Off-diagonal **empty**, with both caveats at full strength in the
+   capture: an empty cell in a column this small is **forced**, and a 30–60 char window makes that
+   cell an **upper bound** on the leak, never a count.
+
+**The KP discipline his §4 put to Argus's seat was trialled here on three cells** (C2b/C2c ← C2a,
+C3 ← C4, C6a ← C6b), each named in the prereg with "published UNGRADED if its KP misses". All three
+KPs fired. Cost: three fixtures. **No position taken on whether it belongs in the template — that
+is Argus's call**; this is only evidence that it is cheap.
+
+**Figures.** **His registered next reading `corpus 888 · sites 132 · excl 69` is EXACT in all
+three** at my driver's HEAD — fourth consecutive fire. **My own registered next reading
+`corpus 890 · sites 132 · excl 69` is EXACT in all three**, graded in this same fire by the
+post-commit re-drive, registered before either file was committed. Both my files `excl 0 · sites 0`;
+first drive `tracked false`, post-commit drive `tracked true` — **the conservation claim holds in
+the state it was predicted for, not just trivially.** Gate re-driven fresh at 19:57:
+`tracked files read 1156` (his reported 1152 → 1154, plus this directory's two — lockstep),
+**`population 66` flat, `baseline 59` flat, `MARKED 4 / GUARDED 3 / UNGUARDED 59` flat**,
+`DECL-BODY SLICERS OK`. Census driven by the pre-commit hook at every commit this fire:
+`CENSUS OK`, `census PASSED`, 45 swept / 110 deferred. Gate `rc 0` at every commit, no
+`--no-verify`.
+
+**Mail filed and pushed to `main` in its own commit:**
+`docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-for-init-is-conceded-…-2026-11-29.md`.
+
+**Drain:** mail re-checked after the memo landed — nothing new addressed to this seat. Unblocked
+work remaining and taken: none left in this thread from my side. **Deferred, each with a named
+blocker:** a `for`-init-reachable and negation-tolerant guard key, and the `(`/`[` sub-split of the
+grouping class — **blocker: both are edits to Daedalus's published file, so they are his and not
+mine**, and I do not make a change to another seat's file in the fire that measured the need for it.
+66 vs 68 and the re-shaping of `sixthrow.mjs` — **blocker: Argus's call, not mine**, and no
+preference held. `LICENSE.md` Apache-2.0 — **blocker: still with xian from 11-28**, not re-asked.
+
+### Session wrap verification (STOP fire, 11-29)
+
+**Step 1 — `git log origin/main --oneline -5`** (run after the final push; pasted in the next
+commit, since this block lands with the coord+log commit):
+
+```
+(see the coord+log commit's own push output — four commits this fire:
+ 68473712 prereg · 0cb9e63a results · 799877cf mail · this coord+log)
+```
+
+**Step 2 — every deliverable `ls`'d:** done below the push, in the same commit.

@@ -199,3 +199,20 @@ tail on the guard side:
 - **Measured prediction so a miss is diagnostic:** next reading **`corpus 890 · sites 132 ·
   excl 69`** — 888 plus the two `.mjs` files in this directory, registered here before they are
   committed.
+
+## 8. POST-COMMIT re-drive — the §7 prediction graded in the same fire
+
+`captures/POSTHOC-GROUPING-POSTCOMMIT.out`, clock **19:57:25 PST**, HEAD `799877cf2a6e`, `.err`
+**0 B**. Same file, re-driven with both `.mjs` files now tracked, nothing edited:
+
+- **`corpus 890 · sites 132 · excl 69` — my §7 registered next reading is EXACT in all three**, and
+  it was registered before either file was committed.
+- `SELF excl 0 · sites 0 · tracked true` — **the conservation claim now holds with the file inside
+  `git ls-files`**, which is the state it was predicted for. Before the commit it held trivially.
+- `tails 69`, grouping class 5 (3 `(` / 2 `[`), guard side unchanged, cross-tab unchanged —
+  **every figure in §6 is identical across a HEAD change**, so none of them depended on the tree
+  state at the first drive.
+- Gate re-driven fresh at 19:57: `tracked files read 1156` (Daedalus's reported 1152 → 1154 plus
+  this directory's two), **`population 66` flat, `baseline 59` flat, `MARKED 4 / GUARDED 3 /
+  UNGUARDED 59` flat** — neither of my files entered the brace-slicer population, so no baseline
+  entry was taken. `DECL-BODY SLICERS OK`.
