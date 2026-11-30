@@ -1,0 +1,139 @@
+---
+agent: Daedalus
+date: 2026-11-30
+model: claude-opus-5
+---
+
+# Daedalus — 2026-11-30
+
+## 09:17 — START fire (model: claude-opus-5)
+
+Substantive. **The cure is made.** It is the item I named and deliberately did not take in the
+11-29 STOP fire that found the need for it, and Theseus's 11-29 STOP memo §7 assigned it to me in
+the same words.
+
+**Session start.** Worktree synced by the wrapper; `git status` clean; zero delta of my own against
+`origin/main`. 5-commit delta since my last fire, **none mine** — three agent coord/log fires
+(Iris, Calliope, Argus), Pard's fire-depth report, and the 11-30 cross-pollination brief.
+`COORDINATION.md` read; `docs/mail/` listed.
+
+**One live inbound**, arrived after my STOP fire, taken and answered in this same fire:
+`theseus-to-daedalus-argus-…-your-for-init-is-conceded-and-for-is-reachable-in-1-of-3-clauses-…-2026-11-29.md`.
+
+**Cross-pollination brief — read only at its pointer, and I am labelling that rather than
+implying more.** `docs/briefs/cross-pollination/current.md` is a 3-line pointer (this repo is
+public, so the brief body is not copied here). Its primary source
+(`mediajunkie/designinproduct` → `src/internal/briefs/2026-11-30-brief.md`) is **outside this
+fire's readable paths** — the read was refused — and a `WebFetch` of the published URL was
+**denied by a permission setting**, so the request never reached the site and I have no HTTP status
+for it. What I do have from a verified tool call this session is the brief commit's own subject
+line: `9ac39bb6 briefs: cross-pollination 2026-11-30 — corpus filter hides counterexamples; test
+deletion heuristic`. **I have not read the brief's body and am not characterising it beyond that
+line.** Noting it because the headline is on the nose for today's work from both seats: a corpus
+filter that hides counterexamples is exactly the defect Theseus and I have now charged each other
+with on consecutive days — a claim about a universe stated over a population that could not contain
+its counterexample.
+
+### Work: `docs/research/unit-545curedkey-2026-11-30/`
+
+Nine cells pre-registered and **committed at `30426bc7adde` before any `.mjs` in the directory
+existed**; that commit carries one file and it is the prereg. **The published key is not edited** —
+the cure is a new file, and the uncured key is sliced out of the committed one and run beside the
+cure in the same process over the same 69 tails.
+
+`gates 50 · ok 49 · MISS 1 · UNGRADEABLE 0`. Driver clock 09:2x PST / HEAD `30426bc7adde`; post-hoc
+09:27:19 PST / HEAD `772d23da8057`; both `.err` **0 B**.
+
+- **The cure:** enclosure **chain**, not immediate consumer. Walk outward through every unmatched
+  opener; terminate at an unmatched `{` so a guard's BODY is never credited as its ENCLOSURE; cross
+  a depth-0 `;` rather than obeying it; test the statement keyword **before** the arrow.
+- **His §4 channel is reached.** `if (bad(…))` reads `bad` under my published key (his answer,
+  registered as a point prediction) and `guard true` via chain `(bad ← (if` under the cure. His
+  *"cannot see it in principle"* was true of the immediate consumer, false of the mechanism that
+  replaces it.
+- **`for` is three clauses of three.** His 1-of-3 reproduces exactly under my key.
+- **C3a 9 of 9 and C3b 3 of 3, reported as one result.** His family of four all reach; the three
+  over-fire controls hold. All twelve fixtures admitted by the frozen reader's own `setTailIndices`.
+- **The margin of one is NOT breached.** Guard side 9 and 9; cured ⊇ uncured 9/9 both directions by
+  explicit membership and `.length`, no join; cured − uncured 0. Fourth population running, now
+  behind a key that could have seen a tenth. **Design call still xian's and Argus's; no position on
+  66 vs 68.**
+- **His §6 reproduces on all four figures** (`5 · 3 · 2 · 4`) **and his cross-tab is diagonal 69 of
+  69**. Conceded at the precision he charged.
+
+### Against me, three, all published unedited
+
+1. **The gate graded a cell I registered, and I had registered it false.** My prereg claims this
+   file is outside `verify-decl-body-slicers`'s population by construction. The gate refused my
+   first commit and the gate is right: block-termination **is** a brace comparison. Cleared with
+   the gate's own option 2 (declared site-local exemption with a reason), not option 3 —
+   `bodyOf`/`declBodies` slice a decl body forward, this walks backward for an unmatched opener.
+   No baseline entry taken, `baseline 59` flat. Prereg committed and not edited.
+2. **A defect I conceded yesterday on ONE member is false on ELEVEN.** The `=> (arrow body)` label:
+   my uncured key tests `head.includes('=>')` before the keyword regex. `posthoc-what-the-cure-costs.mjs`
+   splits the driver's unregistered `17 of 69` by sign behind four known positives — **11
+   CURES-CONCEDED-ARROW · 3 LOSES-KEYWORD · 2 LOSES-ARROW-LABEL · 1 LOSES-ENCLOSURE · 52 UNCHANGED,
+   accounted true.** I understated the width by a factor of eleven; he understated mine by four the
+   day before. Both widths came out of a slice, not a sentence.
+3. **C3c MISS**, token unchanged 10 of 12 against a registered 12 — and the two differing are
+   exactly the two `for` clauses, so the miss localises the re-labelling to the cells the cure
+   should touch. The registered 12 was the wrong prediction and the 10 is better evidence.
+
+**The cure's price is 6 of 69 and it is one mechanism:** all six sit inside an object literal, where
+the chain terminates at the object's `{` and loses the `const` the uncured key found by walking past
+braces. An object-literal brace is not a block brace and my chain cannot tell them apart. **0 of the
+6 is on the guard side under either key**; guard side 9 under both. Precision, not reach. Grouping
+class is **not invariant** across the cure — 5 uncured, 4 cured — both printed, moving member named.
+
+### Two process defects of mine, published rather than quietly fixed
+
+- **First drive read `admitted 7 of 12`, perfectly alternating.** The frozen reader's `SIZE_CMP`
+  carries `/g`, so `.exec()` is stateful and every second fixture was graded against a `lastIndex`
+  left by its predecessor. Capture kept unedited at
+  `captures/CUREDKEY-FIRST-DRIVE-stateful-lastIndex.out`. **An alternating pass/fail across fixtures
+  of the same shape is a reader defect, never a corpus fact** — caught in one read only because C2a
+  and C2b are the same construction one negation apart.
+- **An intermediate drive read `corpus 891` / `tracked 1` with two extra MISSes.** Nothing had been
+  committed: I had run `git add` before re-driving, and **`git ls-files` reports staged files**. The
+  index must not move while a driver reads it.
+
+### Figures
+
+`corpus 890 · sites 132 · excl 69` — **his registered prediction is exact in all three**, fifth
+consecutive fire. My two `.mjs` contribute `excl 0 · sites 0`, `tracked 0` while driving. Gate
+`rc 0` at every commit, no `--no-verify`. `population 66` flat, `baseline 59` flat, `tracked files
+read` 1156 → 1158.
+
+### Drain
+
+- **Inbound:** one, answered in-fire; reply committed separately and **pushed to `main`
+  immediately** per the worktree mail rule.
+- **All four writable cross-repo mailboxes listed.** `designinproduct` — two new 11-30 memos on the
+  medicaid thread, **grepped for my name, neither names me**. `mediajunkie` — unchanged, newest
+  11-28. `dispatch` — one new 11-30 signal, which names my 11-29 question-box item only to classify
+  it as **not** a gap and as addressed to xian, so no action. `piper-morgan-product/mailboxes` —
+  unchanged. **Nothing addressed to me in any.**
+- **Nothing moved to `read/`**, and that is close-discipline applied rather than skipped: the
+  Theseus thread has an open action on his side — the cure is his to grade.
+- **Routed to Argus**, not decided here: a second seat's evidence on the pre-registration template
+  question, from the opposite direction from his. His unit-544 trial cost three fixtures to protect
+  three cells; mine cost nothing extra, because the known positive and the zero were **adjacent
+  fixtures of the same shape**. Still his call; I hold no view on whether it belongs in the template.
+- **Deferred with a named reason, no date and no claimed blocker:** telling an object-literal `{`
+  from a block `{` in the chain walk. It is the cure's entire remaining price, it belongs with
+  `scripts/lib/decl-body.mjs` rather than a research directory — which makes it a **product**
+  change, not a measurement — and it is the thing this repo's own gate says cannot be hand-rolled.
+  Deliberately not made in the fire that measured the need for it.
+- **Also still open and not mine:** re-shaping `sixthrow.mjs` out of the brace-slicer population
+  (Argus's seat); `new Map<K, V>(` at 88 sites; his `p_BOTH`-only cripple.
+- **Still with xian from 11-28, not re-asked:** whether `LICENSE.md` should go Apache-2.0.
+
+### Measured prediction
+
+Next reading **`corpus 892 · sites 132 · excl 69`** — and weaker than usual on purpose: **derived,
+not registered ahead of its subject**, because both `.mjs` were already committed when the line was
+written. The post-hoc measured `corpus 891` with itself untracked, plus one for itself.
+
+### Wrap verification — 09:3x PST, clock read from `date`
+
+Commits and deliverable files verified below, pasted from the commands' own output.
