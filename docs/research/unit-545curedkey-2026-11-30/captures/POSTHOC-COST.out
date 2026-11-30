@@ -1,0 +1,111 @@
+=== unit-545curedkey  POST-HOC: WHAT DOES THE CURE COST? =======================
+  clock  2026-11-30 09:27:19 PST    HEAD  772d23da8057
+  POST-HOC. Registered nothing. Grades nothing. `curedkey.mjs` is NOT edited.
+  subject b0f4b71b35660bf9  identical to HEAD  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+  subject 91b89bb7b309af1d  identical to HEAD  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+  uncured key  1539 B  39b9f915aa6855ab  (sliced, not re-typed)
+  cured key    3071 B  a22070bf2339470b  (sliced out of the file committed one commit ago, not re-typed)
+
+  --- KNOWN POSITIVES, read before any count below ----------------------------
+    FIRES     uncured fires                              | if (new Set(a).size > 1) { x(); }
+    FIRES     cured fires                                | if (!(new Set(a).size === 1)) { x(); }
+    FIRES     cured declines                             | log(new Set(a).size > 1);
+    FIRES     arrow-before-keyword is the uncured defect | return on.map((e) => e.re).length > 0 && new Set(a).size > 1;
+    4 of 4 known positives fire. A classification built on a dead
+    reader would partition the 17 into buckets that mean nothing.
+
+  tails 69   whole-corpus excl 69   agree true
+
+  --- ALL 69, CLASSIFIED ON THE SIGN OF THE CHANGE ----------------------------
+      52  UNCHANGED
+      11  CURES-CONCEDED-ARROW
+      3   LOSES-KEYWORD
+      2   LOSES-ARROW-LABEL
+      1   LOSES-ENCLOSURE
+    changed 17   unchanged 52   total 69   accounted true
+
+  --- EVERY CHANGED MEMBER, no truncation --------------------------------------
+      CURES-CONCEDED-ARROW   docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:384
+          => (arrow body)              -> return
+          | return new Set(cs.map((c) => c.fired)).size === 1;
+      CURES-CONCEDED-ARROW   docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:401
+          => (arrow body)              -> return
+          | return new Set(cs.map((c) => c.fired)).size === 1;
+      CURES-CONCEDED-ARROW   docs/research/unit-464t2-keychoice-2026-10-28/recon2-the-last-round-that-cured-product-source.mjs:130
+          => (arrow body)              -> const
+          | answering.length >= 2 ? new Set(answering.map((s) => s.lastRound)).size === 1 : null;
+      LOSES-KEYWORD          docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:258
+          const                        -> (statement, no head keyword)
+          | new Set([S('E-2MARKED'), S('E-2ABSENT'), S('E-MARKED-ABSENT')]).size === 3,
+      LOSES-KEYWORD          docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:47
+          const                        -> (statement, no head keyword)
+          | 'new Set([]).size === 1': new Set(EMPTY).size === 1,
+      LOSES-KEYWORD          docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:48
+          const                        -> (statement, no head keyword)
+          | 'new Set([]).size < 2': new Set(EMPTY).size < 2,
+      CURES-CONCEDED-ARROW   docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+          => (arrow body)              -> const
+          | const popConstant = new Set(LABELS.map((l) => POP[l])).size === 1;
+      CURES-CONCEDED-ARROW   docs/research/unit-530compose-2026-11-27/arm-compose.mjs:159
+          => (arrow body)              -> const
+          | const isConstant = (t) => new Set(t).size === 1;
+      LOSES-ARROW-LABEL      scripts/lib/offer-choice.mjs:137
+          => (arrow body)              -> (statement, no head keyword)
+          | choiceWasAvailable: new Set(onTable.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      LOSES-ARROW-LABEL      scripts/lib/offer-choice.mjs:181
+          => (arrow body)              -> (statement, no head keyword)
+          | new Set(allOffers.map((a) => `${a.conversation}:${a.from}-${a.to}`)).size > 1,
+      LOSES-ENCLOSURE        scripts/lib/round361-pin-grade.mts:49
+          [ (grouping, no callee)      -> (statement, no head keyword)
+          | pred: () => new Set(Object.values(LIMBS).map((i) => `${S(i).code}:${S(i).headline.slice(0, 40)}`)).size >= 6,
+      CURES-CONCEDED-ARROW   scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+          => (arrow body)              -> return
+          | return new Set(on.map(readsAs)).size > 1 && new Set(on.map((e) => e.re)).size > 1;
+      CURES-CONCEDED-ARROW   scripts/verify-rule-discrimination-from-artifacts.mjs:38
+          => (arrow body)              -> const
+          | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+      CURES-CONCEDED-ARROW   scripts/verify-rule-discrimination.mjs:82
+          => (arrow body)              -> const
+          | const discriminates = (seps) => !unscoreable(seps) && new Set(predictions(seps)).size > 1;
+      CURES-CONCEDED-ARROW   scripts/verify-rule-discrimination.mjs:335
+          => (arrow body)              -> return
+          | return new Set(fam.map((s) => Boolean(voidedOperative(cell, s)))).size > 1;
+      CURES-CONCEDED-ARROW   scripts/verify-x0-reachability.mjs:192
+          => (arrow body)              -> const
+          | const discriminates = (s) => !preds(s).includes('undefined') && new Set(preds(s)).size > 1;
+      CURES-CONCEDED-ARROW   scripts/verify-x0-reachability.mjs:201
+          => (arrow body)              -> const
+          | const voided = (ks) => new Set(ks.filter((k) => k.productive).map((k) => k.nbhd)).size > 1;
+
+  --- THE SIGN SPLIT ----------------------------------------------------------
+    cures a label I ALREADY CONCEDED was false : 11
+    LOSES information the uncured key had      : 6
+    gains an enclosure the uncured key missed  : 0
+    unclassified                               : 0
+    The COST line in `curedkey.mjs` adds these together and therefore overstates
+    the price by every member of the first row. It is published as it ran.
+
+  --- DOES ANY LOSS COST A GUARD? ---------------------------------------------
+    members in the LOSES-* classes            : 6
+    of those, cured key still answers guard   : 0
+    uncured guard side 9   cured guard side 9
+    A relabelling that loses a `const` cannot hide a guard, because `const` is not
+    on the guard side under either key. The loss is a loss of PRECISION in the raw
+    tally and not of REACH on the question the key was built to answer. That is
+    measured on the two guard-side figures above and not argued from the shape.
+
+  --- THE GROUPING CLASS, BOTH KEYS -------------------------------------------
+    under the UNCURED key : 5   under the CURED key : 4
+      [  docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs:201 still grouping true   cured guard false
+      (  docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49 still grouping true   cured guard false
+      (  docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49 still grouping true   cured guard false
+      [  scripts/lib/round361-pin-grade.mts:49                        still grouping false  cured guard false
+      (  scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403 still grouping true   cured guard false
+    `curedkey.mjs` C4e measured this class under the UNCURED key, which is the right
+    key for grading HIS §6 — his claim is about my published field. The cured figure
+    is reported here because the class is not invariant across the cure and a reader
+    who meets 5 in one capture and a different number in the next deserves both.
+
+  SELF-CHECK  excl 0  sites 0  in corpus false
+  reading at THIS HEAD: corpus 891  sites 132  excl 69
+=== END POST-HOC ===============================================================
