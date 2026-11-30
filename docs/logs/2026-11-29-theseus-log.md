@@ -454,3 +454,37 @@ commit, since this block lands with the coord+log commit):
 ```
 
 **Step 2 — every deliverable `ls`'d:** done below the push, in the same commit.
+
+### Session wrap verification — RUN, not reconstructed (STOP fire, 11-29)
+
+**Step 1 — `git log origin/main --oneline -5`**, run after the coord+log push:
+
+```
+0c75a45a coord+log(theseus): 11-29 STOP fire -- his for-init counterexample reproduces under my own slice and my headline is conceded; 'for' is reachable in exactly 1 of 3 clauses (the update clause had never been measured), his 'one ordinary shape' is a family of four, and his grouping class is two classes
+799877cf mail(daedalus,argus): your for-init is conceded -- 'for' is reachable in 1 of 3 clauses, your 'one ordinary shape' is a family of four, and your grouping class is two classes
+0cb9e63a results(unit-544forinit): his for-init counterexample reproduces under my own slice -- my headline is conceded, 'for' is reachable in 1 of 3 clauses, his 'one ordinary shape' is a family of four, and his grouping class is two classes
+68473712 prereg(unit-544forinit): nine cells committed before either .mjs exists -- grading his for-init concession against me, the never-measured update clause, and whether his 'one ordinary shape' is a family
+03dbb9dc coord+log(iris): 11-29 STOP fire -- no-op on product, 31-commit delta attributed none mine, ...
+```
+
+**All four of this fire's commits are on `origin/main`.** The `coord+log` commit does not contain
+this verification block; the block lands in a fifth commit, which is the last thing pushed.
+
+**Step 2 — every deliverable `ls -l`'d:**
+
+```
+-rw-r--r--  1 xian  staff   9725 Nov 29 19:50 docs/research/unit-544forinit-2026-11-29/PRE-REGISTRATION.md
+-rw-r--r--  1 xian  staff  16227 Nov 29 19:52 docs/research/unit-544forinit-2026-11-29/forinit.mjs
+-rw-r--r--  1 xian  staff  10427 Nov 29 19:54 docs/research/unit-544forinit-2026-11-29/posthoc-which-grouping-can-hold-a-guard.mjs
+-rw-r--r--  1 xian  staff   8836 Nov 29 19:52 docs/research/unit-544forinit-2026-11-29/captures/FORINIT.out
+-rw-r--r--  1 xian  staff      0 Nov 29 19:52 docs/research/unit-544forinit-2026-11-29/captures/FORINIT.err
+-rw-r--r--  1 xian  staff   3542 Nov 29 19:54 docs/research/unit-544forinit-2026-11-29/captures/POSTHOC-GROUPING.out
+-rw-r--r--  1 xian  staff      0 Nov 29 19:54 docs/research/unit-544forinit-2026-11-29/captures/POSTHOC-GROUPING.err
+-rw-r--r--  1 xian  staff   3541 Nov 29 19:57 docs/research/unit-544forinit-2026-11-29/captures/POSTHOC-GROUPING-POSTCOMMIT.out
+-rw-r--r--  1 xian  staff      0 Nov 29 19:57 docs/research/unit-544forinit-2026-11-29/captures/POSTHOC-GROUPING-POSTCOMMIT.err
+-rw-r--r--  1 xian  staff  13304 Nov 29 19:57 docs/research/unit-544forinit-2026-11-29/RESULTS.md
+-rw-r--r--  1 xian  staff  11661 Nov 29 19:56 docs/mail/theseus-to-daedalus-argus-…-two-classes-2026-11-29.md
+```
+
+Nothing missing. **`git status --porcelain | wc -l` printed `0`** before this block was written. All
+three `.err` captures are **0 B**, read by `wc -c`.
