@@ -1,0 +1,183 @@
+=== unit-545curedkey — THE CURED GUARD KEY, BESIDE THE UNCURED ONE ==============
+  clock  2026-11-30 09:23:50 PST    HEAD  30426bc7adde
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  The published key is NOT edited. It is sliced from HEAD and run in this process.
+
+  === C1 — the slice is my own committed bytes (gates C2..C5) ===
+    C1a  worktree b0f4b71b35660bf9   HEAD b0f4b71b35660bf9
+    C1b  span 1539 B   sha256 39b9f915aa6855ab
+         (Theseus reproduced the same length AND hash from anchors he chose himself)
+    frozen reader  35e4499011319bad  (identical to HEAD)
+
+  === C2 / C3 — twelve fixtures: UNCURED (sliced from HEAD) vs CURED ===
+  Every fixture is admitted by the FROZEN reader's own setTailIndices first. A
+  fixture it does not admit is NOT a member of the population and its row is
+  published UNGRADEABLE — a known positive must carry the property, not resemble it.
+
+    C2a  plain if        | if (new Set(a).size > 1) { x(); }
+         UNCURED  if                         CALL-ARG          registered if  ok
+         CURED    if                         CALL-ARG          guard true  registered true  ok  via chain
+         chain    (if   semis crossed 0   block-terminated false
+    C2b  negation        NOT ADMITTED — UNGRADEABLE
+
+    C2c  extra parens    | if ((new Set(a).size > 1)) { x(); }
+         UNCURED  ( (grouping, no callee)    CALL-ARG          registered ( (grouping, no callee)  ok
+         CURED    ( (grouping, no callee)    CALL-ARG          guard true  registered true  ok  via chain
+         chain    (∅  ←  (if   semis crossed 0   block-terminated false
+    C2d  paren disjunct  NOT ADMITTED — UNGRADEABLE
+
+    C2e  while negation  | while (!(new Set(a).size === 1)) { x(); }
+         UNCURED  ( (grouping, no callee)    CALL-ARG          registered ( (grouping, no callee)  ok
+         CURED    ( (grouping, no callee)    CALL-ARG          guard true  registered true  ok  via chain
+         chain    (∅  ←  (while   semis crossed 0   block-terminated false
+    C2f  for-init        NOT ADMITTED — UNGRADEABLE
+
+    C2g  for-condition   | for (let i = 0; new Set(a).size > 1; ) { x(); }
+         UNCURED  (statement, no head keyword) STATEMENT-LEVEL   registered (statement, no head keyword)  ok
+         CURED    for                        CALL-ARG          guard true  registered true  ok  via chain
+         chain    (for   semis crossed 1   block-terminated false
+    C2h  for-update      NOT ADMITTED — UNGRADEABLE
+
+    C2i  call-wrapped    | if (bad(new Set(a).size > 1)) { x(); }
+         UNCURED  bad                        CALL-ARG          registered bad  ok
+         CURED    bad                        CALL-ARG          guard true  registered true  ok  via chain
+         chain    (bad  ←  (if   semis crossed 0   block-terminated false
+    C2j  declaration     NOT ADMITTED — UNGRADEABLE
+
+    C2k  plain call      | log(new Set(a).size > 1);
+         UNCURED  log                        CALL-ARG          registered log  ok
+         CURED    log                        CALL-ARG          guard false registered false  ok
+         chain    (log   semis crossed 0   block-terminated false
+
+    C2l  bracket literal | checks.push([new Set(a).size > 1]);
+         UNCURED  [ (grouping, no callee)    INDEX-OR-LITERAL  registered [ (grouping, no callee)  ok
+         CURED    [ (grouping, no callee)    INDEX-OR-LITERAL  guard false registered false  ok
+         chain    [∅  ←  (checks.push   semis crossed 0   block-terminated false
+
+    C2m  admitted 7 of 12
+    C3a  guard TRUE for the nine guard fixtures : 5 of 9
+    C3b  guard FALSE for the three controls     : 2 of 3
+         C3b IS THE CELL THAT DECIDES WHETHER THIS IS A CURE OR A FLOOD. A key that
+         answered "guard" for everything would score 9 of 9 on C3a and be strictly
+         worse than the defect it replaces. C3a and C3b are ONE result.
+    C3c  immediate-consumer token identical to UNCURED : 6 of 12
+    C3d  opener character present on every chain element : 7 of 12
+
+  === C4 — the corpus, both keys, same run, same tails ===
+    tails enumerated 69   whole-corpus excl 69   agree true
+
+    C4a  UNCURED guard side (token in if/while/for) : 9
+           if     docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+           if     docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+           if     docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+           if     docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+           if     docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+           if     docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+           if     docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+           if     docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+           if     docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+
+    C4b  CURED guard side : 9   registered 9
+    C4c  UNCURED ids inside CURED : 9/9    CURED ids inside UNCURED : 9/9   (two directions, .length only, no join)
+    C4d  CURED − UNCURED : 0   registered 0
+           The cure moves NOTHING on today's corpus. That zero is readable only
+           because C3a fired in this same process on this same sliced object: a
+           corpus zero out of a dead cure cannot be told from a cured corpus.
+
+    C4e  grouping class 5   `(` openers 3   `[` openers 2   distinct files 4
+           [  docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs:201 cured guard false
+              outward chain  [∅  ←  (checks.push   block-terminated false
+           (  docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49 cured guard false
+              outward chain  (∅   block-terminated true
+           (  docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49 cured guard false
+              outward chain  (∅   block-terminated true
+           [  scripts/lib/round361-pin-grade.mts:49                          cured guard false
+              outward chain     block-terminated true
+           (  scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403 cured guard false
+              outward chain  (∅  ←  (meas   block-terminated false
+         His §6 holds or does not on these four figures. A `[` opener is an index or
+         an array literal and cannot be a guard's parens, so two of the five could
+         never have carried the property the straddle he reported is about.
+
+    C4f  his cross-tab, re-driven over my own published `head` field:
+                              token on guard side   token NOT on guard side
+           guard kw in head    9                     0
+           no guard kw in head 0                     60
+         `head` is a 30-to-60-character window, so the top-right cell is an UPPER
+         BOUND on the leak and can never be a count of it — the same proximity
+         over-reporting that killed my unit-541 C4 key. An empty cell in a column
+         this small is forced, and he said so himself at full strength.
+
+    COST — REPORTED, NOT REGISTERED: corpus tails whose immediate-consumer label the
+    cure CHANGES : 17 of 69
+           => (arrow body)            -> return                     docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:384
+           => (arrow body)            -> return                     docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs:401
+           => (arrow body)            -> const                      docs/research/unit-464t2-keychoice-2026-10-28/recon2-the-last-round-that-cured-product-source.mjs:130
+           const                      -> (statement, no head keyword) docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:258
+           const                      -> (statement, no head keyword) docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:47
+           const                      -> (statement, no head keyword) docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:48
+           => (arrow body)            -> const                      docs/research/unit-530compose-2026-11-27/arm-compose.mjs:101
+           => (arrow body)            -> const                      docs/research/unit-530compose-2026-11-27/arm-compose.mjs:159
+           => (arrow body)            -> (statement, no head keyword) scripts/lib/offer-choice.mjs:137
+           => (arrow body)            -> (statement, no head keyword) scripts/lib/offer-choice.mjs:181
+           [ (grouping, no callee)    -> (statement, no head keyword) scripts/lib/round361-pin-grade.mts:49
+           => (arrow body)            -> return                     scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:393
+         A cure that re-labels the published raw tally has a price, and the price is
+         measured here rather than argued. The two `for` clauses are re-labelled BY
+         DESIGN; anything else in this list is a cost neither seat predicted.
+
+  === C5 — figures ===
+    C5a  reading at this HEAD: corpus 890  sites 132  excl 69
+         his registered prediction: corpus 890 · sites 132 · excl 69
+    C5b  SELF  excl 0  sites 0  in corpus false
+    C5c  tracked .mjs in this directory while the driver runs : 0
+
+  === REGISTERED CELLS ==========================================================
+    ok    C1a         subject byte-identical to git show HEAD          got true       want true
+    ok    C1b         sliced key span bytes                            got 1539       want 1539
+    ok    C1b         sliced key span sha256 prefix                    got 39b9f915aa6855ab want 39b9f915aa6855ab
+    ok    C2a-old     uncured answer for plain if                      got if         want if
+    ok    C2a-cured   cured guard verdict for plain if                 got true       want true
+    ok    C2c-old     uncured answer for extra parens                  got ( (grouping, no callee) want ( (grouping, no callee)
+    ok    C2c-cured   cured guard verdict for extra parens             got true       want true
+    ok    C2e-old     uncured answer for while negation                got ( (grouping, no callee) want ( (grouping, no callee)
+    ok    C2e-cured   cured guard verdict for while negation           got true       want true
+    ok    C2g-old     uncured answer for for-condition                 got (statement, no head keyword) want (statement, no head keyword)
+    ok    C2g-cured   cured guard verdict for for-condition            got true       want true
+    ok    C2i-old     uncured answer for call-wrapped                  got bad        want bad
+    ok    C2i-cured   cured guard verdict for call-wrapped             got true       want true
+    ok    C2k-old     uncured answer for plain call                    got log        want log
+    ok    C2k-cured   cured guard verdict for plain call               got false      want false
+    ok    C2l-old     uncured answer for bracket literal               got [ (grouping, no callee) want [ (grouping, no callee)
+    ok    C2l-cured   cured guard verdict for bracket literal          got false      want false
+    MISS  C2m         fixtures admitted by setTailIndices              got 7          want 12
+    MISS  C3a         guard true for the nine                          got 5          want 9
+    MISS  C3b         guard false for the three controls               got 2          want 3
+    MISS  C3c         immediate-consumer token unchanged               got 6          want 12
+    MISS  C3d         opener on every chain element                    got 7          want 12
+    ok    C4a         uncured guard side                               got 9          want 9
+    ok    C4b         cured guard side                                 got 9          want 9
+    ok    C4c         cured set contains the uncured set               got true       want true
+    ok    C4d         members the cure gains on the corpus             got 0          want 0
+    ok    C4e         grouping class members                           got 5          want 5
+    ok    C4e         grouping `(` openers                             got 3          want 3
+    ok    C4e         grouping `[` openers                             got 2          want 2
+    ok    C4e         grouping distinct files                          got 4          want 4
+    ok    C4f         cross-tab guard/guard                            got 9          want 9
+    ok    C4f         cross-tab guard-kw/not-guard-side                got 0          want 0
+    ok    C4f         cross-tab no-kw/guard-side                       got 0          want 0
+    ok    C4f         cross-tab no-kw/not-guard-side                   got 60         want 60
+    ok    C5a         his predicted corpus                             got 890        want 890
+    ok    C5a         his predicted sites                              got 132        want 132
+    ok    C5a         his predicted excl                               got 69         want 69
+    ok    C5b         self excl                                        got 0          want 0
+    ok    C5b         self sites                                       got 0          want 0
+    ok    C5c         this directory's .mjs tracked while driving      got 0          want 0
+    UNGRADEABLE  C2b negation — frozen reader does not admit it as a direct Set tail
+    UNGRADEABLE  C2d paren disjunct — frozen reader does not admit it as a direct Set tail
+    UNGRADEABLE  C2f for-init — frozen reader does not admit it as a direct Set tail
+    UNGRADEABLE  C2h for-update — frozen reader does not admit it as a direct Set tail
+    UNGRADEABLE  C2j declaration — frozen reader does not admit it as a direct Set tail
+
+  gates 40 · ok 35 · MISS 5 · UNGRADEABLE 5
+=== END unit-545curedkey =======================================================
