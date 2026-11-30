@@ -1,0 +1,202 @@
+=== unit-547stmtpath — HIS FINDING, HIS REASON, AND HIS CURE, GRADED SEPARATELY ====
+  clock  2026-11-30 13:24:48 PST    HEAD  b6a1ae7209f9
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  Neither published file is edited. Both keys and all fixtures are SLICED.
+
+  === C1 — every subject byte-identical to HEAD, every fixture a slice ===
+    91b89bb7b309af1d  identical  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    0a8638ff51955fde  identical  docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs
+    72f13727c7764e77  identical  docs/research/unit-546bracelessbody-2026-11-30/posthoc-stmt-path-cannot-be-right.mjs
+    35e4499011319bad  identical  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    b0f4b71b35660bf9  identical  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+
+    C1b/C1c  cured span 3071 B   sha256 a22070bf2339470b
+             (his §0 figure, from his own anchors — second reproduction, mine)
+             uncured span 1539 B   sha256 39b9f915aa6855ab   (fifth reproduction)
+    C1e  his D fixtures 8 of 8 · his B1 fixtures 5 of 5   — sliced from his files, not one re-typed
+
+  === THE CRIPPLE — the derivation's premise, removed on purpose ===
+    FROM  const from = chain.length === 0 ? at : -1;
+    TO    const from = at;
+    site occurrences 1   span 3071 B -> 3045 B   delta -26 B
+    This is the ONE fact his derivation turns on: `stmtHead` assigned only on an empty
+    chain. With it removed, `guardFromStmt` becomes satisfiable WITH a chain, which is
+    what makes C2a's zero and C4c's identity readable instead of vacuous.
+
+  === C3 — his finding, reproduced: the published key on HIS eight fixtures ===
+
+    D1  braceless if       | function f() { if (p) n = new Set(a).size > 1; }
+         A (published)  guard true  via statement-head chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw if
+         chain  (none)     stmtHead  "if (p) n = new Set(a)"
+
+    D2  braceless while    | function f() { while (p) n = new Set(a).size > 1; }
+         A (published)  guard true  via statement-head chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw while
+         chain  (none)     stmtHead  "while (p) n = new Set(a)"
+
+    D3  braceless for-of   | function f() { for (const x of a) n = new Set(x).size > 1; }
+         A (published)  guard true  via statement-head chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw for
+         chain  (none)     stmtHead  "for (const x of a) n = new Set(x)"
+
+    D4  braceless return   | function f() { if (p) return new Set(a).size > 1; }
+         A (published)  guard true  via statement-head chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw if
+         chain  (none)     stmtHead  "if (p) return new Set(a)"
+
+    D5  braced body        | function f() { if (p) { n = new Set(a).size > 1; } }
+         A (published)  guard false via null           chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw null
+         chain  (none)     stmtHead  "n = new Set(a)"
+
+    D6  braceless call     | function f() { if (p) log(new Set(a).size > 1); }
+         A (published)  guard false via null           chain len 1  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw (no stmtHead)
+         chain  (log     stmtHead  null
+
+    D7  braceless else     | function f() { if (p) y(); else n = new Set(a).size > 1; }
+         A (published)  guard false via null           chain len 0  block-terminated true  wider false
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw else
+         chain  (none)     stmtHead  "else n = new Set(a)"
+
+    D8  braceless do       | function f() { do n = new Set(a).size > 1; while (p); }
+         A (published)  guard false via null           chain len 0  block-terminated true  wider true
+         B (drop stmt)  guard false    C (require `(`)  guard false    kw do
+         chain  (none)     stmtHead  "do n = new Set(a)"
+
+    C3a  A guard TRUE on D1–D4 (his defect rows)      : 4 of 4
+    C3b  A guard FALSE on D5–D8 (his controls)        : 4 of 4
+    C3c  of those trues, chain.length === 0           : 4 of 4
+    C3d  of those trues, blockTerminated === true     : 4 of 4
+         His four controls are load-bearing and they are HIS: without D5–D8 the 4-of-8
+         cannot be told from a key that answers "guard" for everything.
+
+    C4a  B guard TRUE on D1–D8 : 0        C4b  C guard TRUE on D1–D8 : 0
+
+  === C5 — `widerFromStmt`, the twin defect his fix does not touch ===
+    C5a  D8 braceless `do`: wider true   chain len 0   kw do   widerFromStmt true
+    C5b  under B (his fix): wider true  — his one line touches the GUARD
+         disjunction only, so the identical over-fire on `['switch', 'do']` survives
+         it. His memo calls the fix one line; the defect is two.
+    C5d  W2 `switch`/`case` braceless body: wider false   kw case   chain len 0
+         stmtHead "case 1: n = new Set(a)" — `case` IS in the keyword set and
+         is NOT in WIDER_GUARDS, so of the two wider keywords the statement path can
+         over-fire on exactly one. The reach of the twin defect is `do`, alone.
+
+  === C6 — his §7, CONCEDED, and then bounded rather than only conceded ===
+    My §7 said the cure's remaining price was "precision in the raw tally, not reach on
+    the question the key answers". That is FALSE as written and he is right: the
+    object-literal `{` terminates the walk, so a tail genuinely inside a guard's parens
+    reads guard FALSE — a false NEGATIVE, pointing UPWARD toward the threshold of 10.
+    I named the wrong direction and the wrong axis. Conceded without argument.
+
+    B1a  KP: bare tail in guard parens    A guard true  chain (if                        lexically-in-guard-parens false
+         brace-transparent chain  (if  ←  {∅   -> guard true
+    B1b  object literal in guard parens   A guard false chain (none)                     lexically-in-guard-parens true
+         brace-transparent chain  {∅  ←  (g  ←  (if  ←  {∅   -> guard true
+    B1c  array literal in guard parens    A guard true  chain [∅  ←  (g  ←  (if          lexically-in-guard-parens true
+         brace-transparent chain  [∅  ←  (g  ←  (if  ←  {∅   -> guard true
+    B1d  object literal, no guard         A guard false chain (none)                     lexically-in-guard-parens false
+         brace-transparent chain  {∅  ←  {∅   -> guard false
+    B1e  object literal direct in guard   A guard false chain (none)                     lexically-in-guard-parens true
+         brace-transparent chain  {∅  ←  (if  ←  {∅   -> guard true
+
+    C6a  B1b and B1e read guard FALSE with the tail inside the `if`'s parens : 2 of 2
+    C6b  KNOWN POSITIVE — brace-transparent re-walk reads guard TRUE on B1e : true
+
+  === the corpus — one enumeration, every key, the same tails ===
+    tails 69   whole-corpus excl 69   agree true
+
+  === C2 — the derivation's premise, measured, with the cripple as known positive ===
+    population: his 8 + his 5 + my original 12 + the corpus = 94 rows
+    C2a  PUBLISHED key, rows with stmtHead non-null AND chain non-empty : 0
+    C2b  CRIPPLE, same rows, same process                              : 55
+         C2a alone is a zero out of a key nobody has shown can report anything else.
+         C2b is what makes it a measurement: the SAME counter, the SAME rows, one
+         declared substitution apart.
+    C2c  re-derived guard / wider / via agree with the key's own fields : 69 / 69 / 69 of 69
+         Graded as its own cell, not conjoined with C2a: a sanity check sharing a cell
+         with the claim cannot say which of the two reddened.
+
+  === C4c / C4d — his two fixes are ONE fix, and the identity has teeth ===
+    C4c  rows where B and C disagree, PUBLISHED key : 0 of 94
+    C4d  rows where B and C disagree, CRIPPLE       : 1 of 94
+           *** DIVERGES  B false C true  kw if       chain (log
+         `guardFromStmt` implies an empty chain implies `chain.some(c => c.opener ===
+         "(")` is false, so C's second disjunct is UNSATISFIABLE and C *is* B. C4c is
+         an identity, not a result; C4d is the only reason it can be read as one.
+
+    C5c  corpus tails with wider TRUE and an empty chain : 0
+         (corpus tails with widerFromStmt set at all    : 0)
+         This zero is readable because C5a fired four fixtures earlier in this same
+         process on this same sliced object — and for no other reason.
+
+    C6c  corpus tails with an empty chain (his C4e)   : 28
+    C6d  of those, reaching a guard `(` under the brace-transparent re-walk : 0
+         C6d IS AN UPPER BOUND AND CAN NEVER BE A COUNT. The transparent walk
+         over-credits TWO channels by construction: a tail inside a guard's BODY,
+         which my header deliberately excludes, and a tail inside a CALLBACK body
+         sitting inside a guard's call parens. Neither is guard-enclosure.
+         A bound of 0 settles the margin question for the item I named and did not
+         take: no correct discrimination of the object-literal brace can move the
+         guard side on TODAY'S corpus, because nothing is behind the brace to find.
+         It says nothing about tomorrow's, and nothing about the item's worth.
+
+    guard side — UNCURED 9   A 9   B 9   threshold 10   margin of one intact true
+    of A's guard side, via statement-head : 0   via chain : 9   (his C4c, reproduced)
+
+  === C7 — figures ===
+    C7a  corpus 894   sites 132   excl 69
+    C7d/e  SELF excl 0  sites 0  in corpus false
+    C7f  tracked .mjs in this directory while the driver runs : 0
+
+  === REGISTERED CELLS ==========================================================
+    ok    C1a      curedkey.mjs identical to HEAD                       got true     want true
+    ok    C1d      bracelessbody.mjs identical to HEAD                  got true     want true
+    ok    C1d      his post-hoc identical to HEAD                       got true     want true
+    ok    C1d      frozen reader identical to HEAD                      got true     want true
+    ok    C1d      uncured key file identical to HEAD                   got true     want true
+    ok    C1b      cured span bytes (his figure, his anchors)           got 3071     want 3071
+    ok    C1c      cured span sha256 prefix                             got a22070bf2339470b want a22070bf2339470b
+    ok    C1b      uncured span bytes                                   got 1539     want 1539
+    ok    C1c      uncured span sha256 prefix                           got 39b9f915aa6855ab want 39b9f915aa6855ab
+    ok    C1e      D fixtures recovered by slice                        got 8        want 8
+    ok    C1e      B1 fixtures recovered by slice                       got 5        want 5
+    ok    CR       cripple substitution site occurs exactly once in the slice got 1        want 1
+    ok    C3a      A guard true on his four defect rows                 got 4        want 4
+    ok    C3b      A guard false on his four controls                   got 4        want 4
+    ok    C3c      his C2c identity: true with an empty chain           got 4        want 4
+    ok    C3d      his C2d: blockTerminated true and never read         got 4        want 4
+    ok    C4a      B (drop guardFromStmt) guard true on his eight       got 0        want 0
+    ok    C4b      C (require a `(`-opener) guard true on his eight     got 0        want 0
+    ok    C5a      published key: wider true with an empty chain on D8  got true     want true
+    ok    C5b      his fix leaves wider true on D8                      got true     want true
+    ok    C5d      W2 switch/case: wider false                          got false    want false
+    ok    C6a      his two false negatives reproduce                    got 2        want 2
+    ok    C6b      known positive for the bound, before its corpus zero got true     want true
+    ok    CORPUS   tail enumeration agrees with the whole-corpus figure got true     want true
+    ok    C1e      ORIG12 fixtures recovered by slice                   got 12       want 12
+    ok    C2a      premise holds: no row has a stmtHead and a chain     got 0        want 0
+    ok    C2b      cripple produces the state the premise forbids       got true     want true
+    ok    C2c      re-derived guard matches the key                     got 69       want 69
+    ok    C2c      re-derived wider matches the key                     got 69       want 69
+    ok    C2c      re-derived via matches the key                       got 69       want 69
+    ok    C4c      B and C are the same key on every row                got 0        want 0
+    ok    C4d      under the cripple they diverge                       got true     want true
+    ok    C5c      live reach of the wider-statement over-fire          got 0        want 0
+    ok    C6c      his chain-empty figure, from this seat               got 28       want 28
+    ok    C6d      UPPER BOUND on the object-literal channel's reach    got 0        want 0
+    ok    MARGIN   uncured guard side                                   got 9        want 9
+    ok    MARGIN   A guard side                                         got 9        want 9
+    ok    MARGIN   B guard side — his fix costs nothing live            got 9        want 9
+    ok    MARGIN   A guard side via the loose path                      got 0        want 0
+    ok    C7a      corpus                                               got 894      want 894
+    ok    C7b      sites                                                got 132      want 132
+    ok    C7c      excl                                                 got 69       want 69
+    ok    C7d      self excl contribution                               got 0        want 0
+    ok    C7e      self sites contribution                              got 0        want 0
+    ok    C7f      this directory's .mjs tracked while driving          got 0        want 0
+
+  gates 45 · ok 45 · MISS 0 · UNGRADEABLE 0
+=== END unit-547stmtpath =======================================================
