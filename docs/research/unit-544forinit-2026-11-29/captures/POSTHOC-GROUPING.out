@@ -1,0 +1,56 @@
+=== unit-544forinit  POST-HOC: WHICH grouping members could hold a guard? ======
+  clock  2026-11-29 19:54:16 PST    HEAD  684737120b05
+  POST-HOC. Registered nothing. Grades nothing. No new reader; his published fields.
+
+  sha256 b0f4b71b35660bf9  identical-to-HEAD true  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+  sha256 35e4499011319bad  identical-to-HEAD true  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+  his key span 1539 B  sha256 39b9f915aa6855ab  (sliced, not re-typed)
+
+  tails 69
+
+  --- (a) the grouping class, by OPENER -------------------------------------------
+    members 5   `(` openers 3   `[` openers 2   accounted true
+      [ (grouping, no callee)    INDEX-OR-LITERAL  docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs:201
+          head> checks.push([
+      ( (grouping, no callee)    CALL-ARG          docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+          head> et(EMPTY).size < 2, opposite: (
+      ( (grouping, no callee)    CALL-ARG          docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+          head> (new Set(EMPTY).size === 1) !== (
+      [ (grouping, no callee)    INDEX-OR-LITERAL  scripts/lib/round361-pin-grade.mts:49
+          head> ean; detail: () => string }[] = [
+      ( (grouping, no callee)    CALL-ARG          scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+          head> ${renamedEver.length} ` + (
+
+    A `[` opener is an index or an array literal. It is not a guard's parens, so the
+    guard-capable subclass is the `(` openers only:
+      guard-capable (`(`)  3 members in 2 distinct file(s)  — 2 unit-* / 1 scripts/
+      not guard-capable (`[`)  2 members in 2 distinct file(s)  — 1 unit-* / 1 scripts/
+    whole class, distinct files: 4  (5 members are not 5 files)
+
+  --- (b) KP for the head scan, before the cross-tab is read ----------------------
+      his C4e form     head> if (!(                   -> FIRES `if`
+      plain return     head> return new Set(a)        -> no match
+      a .filter head   head> distinctLines.filter(    -> no match
+    Fires on the guard head and not on the two non-guard heads, so the zero cells
+    below are measurements and the nonzero ones are not an artefact of a dead scan.
+
+  --- (b) cross-tab over all 69: guard keyword in head × guard token --------------
+                               token on guard side   token NOT on guard side
+      guard kw in head         9                     0
+      no guard kw in head      0                     60
+      total 69  (of 69)
+
+    OFF-DIAGONAL EMPTY. No tail in the corpus has a guard keyword in its head while
+    being reported off the guard side. The leak C5 proves REACHABLE has, at this
+    HEAD, zero corpus members by this window — and an empty cell in a column this
+    small is forced, not informative about the mechanism.
+
+    LIMIT, stated at full strength: `head` is a 30-to-60-character window. A guard
+    keyword inside it does not prove the guard encloses the tail. This is the same
+    proximity over-reporting that made his unit-541 C4 key fail. The off-diagonal is
+    an UPPER BOUND on the leak and can never be a count of it.
+
+  --- self-check -----------------------------------------------------------------
+    SELF  excl 0  sites 0  tracked false
+    whole corpus 888  sites 132  excl 69
+=== END unit-544forinit POST-HOC ===============================================

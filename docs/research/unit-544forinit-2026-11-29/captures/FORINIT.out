@@ -1,0 +1,151 @@
+=== unit-544forinit  — his for-init concession, graded from his bytes ==========
+  clock  2026-11-29 19:52:49 PST    HEAD  684737120b05
+  NOT a unit. No cure, no cripple, no arm, no verdict. Nine cells pre-registered.
+
+  === subject integrity ======================================================
+    sha256 b0f4b71b35660bf9  identical-to-HEAD true  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    sha256 35e4499011319bad  identical-to-HEAD true  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+
+  === what was sliced, not re-typed ==========================================
+    his key span       1539 B  sha256 39b9f915aa6855ab
+    his kw regex span  39 B  /^(return|const|let|var|yield|await)\b/
+    typeof consumerOf  function   KW_RE instanceof RegExp  true
+
+  === C1 — his for-init counterexample =======================================
+      C1 for-init    want? see gate   got `for`                      CALL-ARG          direct-tail true
+          | for (new Set(a).size > 1; ; ) { x(); }
+          head> for (
+    ok    C1 token is `for`                              got `for`
+    ok    C1 kind is CALL-ARG                            got CALL-ARG
+    ok    C1 fixture is a direct Set tail                got true
+
+  === C2 — the three `for` clauses, measured apart ===========================
+      C2b condition  want? see gate   got `(statement, no head keyword)` STATEMENT-LEVEL   direct-tail true
+          | for (let i = 0; new Set(a).size > 1; i += 1) { x(); }
+          head> new Set(a)
+      C2c update     want? see gate   got `(statement, no head keyword)` STATEMENT-LEVEL   direct-tail true
+          | for (let i = 0; ; new Set(a).size > 1) { x(); }
+          head> new Set(a)
+    ok    C2a KP: `for` is reachable at all              got `for`
+    ok    C2b condition is STATEMENT-LEVEL               got STATEMENT-LEVEL
+    ok    C2b condition token is not `for`               got `(statement, no head keyword)`
+    ok    C2c update is STATEMENT-LEVEL                  got STATEMENT-LEVEL
+    ok    C2c update token is not `for`                  got `(statement, no head keyword)`
+    => reachable in 1 of the 3 clauses: init `for`  condition `(statement, no head keyword)`  update `(statement, no head keyword)`
+
+  === C4 — KP: plain guards must read as guards under this same key ==========
+      C4 if plain    want? see gate   got `if`                       CALL-ARG          direct-tail true
+          | if (new Set(a).size === 1) { x(); }
+          head> if (
+      C4 while plain want? see gate   got `while`                    CALL-ARG          direct-tail true
+          | while (new Set(a).size !== 1) { x(); }
+          head> while (
+    ok    C4 plain `if` reads `if`                       got `if`
+    ok    C4 plain `while` reads `while`                 got `while`
+
+  === C3 — the guard-hiding family ===========================================
+      G1 negation    want? see gate   got `( (grouping, no callee)`  CALL-ARG          direct-tail true
+          | if (!(new Set(a).size === 1)) { x(); }
+          head> if (!(
+      G2 extra parens want? see gate   got `( (grouping, no callee)`  CALL-ARG          direct-tail true
+          | if ((new Set(a).size > 1)) { x(); }
+          head> if ((
+      G3 paren disjunct want? see gate   got `( (grouping, no callee)`  CALL-ARG          direct-tail true
+          | if (flag || (new Set(a).size > 1)) { x(); }
+          head> if (flag || (
+      G4 while negation want? see gate   got `( (grouping, no callee)`  CALL-ARG          direct-tail true
+          | while (!(new Set(a).size === 1)) { x(); }
+          head> while (!(
+    ok    C3 all 4 hide the guard                        4 of 4 hidden
+    ok    C3 all 4 land in grouping class                4 of 4
+    his §3 names ONE ordinary shape (G1). Measured family size: 4
+
+  === C5 — guard-enclosed, reported under an ordinary identifier =============
+      C5 call-wrapped want? see gate   got `bad`                      CALL-ARG          direct-tail true
+          | if (bad(new Set(a).size > 1)) { x(); }
+          head> if (bad(
+    ok    C5 token is `bad`                              got `bad`
+    ok    C5 kind is CALL-ARG                            got CALL-ARG
+    ok    C5 not in grouping class                       got `bad`
+    ok    C5 not on the guard side                       got `bad`
+
+  === C6 — his statement-level keyword set ===================================
+      if       head> if (new Set(a).size > 1              -> no match
+      while    head> while (new Set(a).size > 1           -> no match
+      for      head> for (new Set(a).size > 1             -> no match
+      else     head> else (new Set(a).size > 1            -> no match
+      switch   head> switch (new Set(a).size > 1          -> no match
+      case     head> case (new Set(a).size > 1            -> no match
+      KP: head> return new Set(a).size > 1           -> FIRES `return`
+    ok    C6b KP: the sliced regex fires at all          `return`
+    ok    C6a 0 of 6 guard keywords match                0 of 6 fired
+
+  === C7 — the corpus, under his key =========================================
+    tails enumerated 69   whole-corpus excl 69   agree true
+    grouping class  5   EVERY MEMBER:
+      [ (grouping, no callee)    docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs:201
+      ( (grouping, no callee)    docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+      ( (grouping, no callee)    docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:49
+      [ (grouping, no callee)    scripts/lib/round361-pin-grade.mts:49
+      ( (grouping, no callee)    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:403
+    guard side      9   EVERY MEMBER:
+      if       docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+      if       docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+      if       docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+      if       docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+      if       docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+      if       docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+      if       docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+      if       docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+      if       docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+    ok    C7a grouping class is 5                        got 5
+    ok    C7b split 3 unit / 2 scripts                   got 3 unit / 2 scripts
+    ok    C7c guard side is 9                            got 9
+    ok    C7c all 9 under unit-*                         9 of 9
+    ok    C7d none of the 9 is `for`                     0 are `for`
+
+  === C8 — standing figures ==================================================
+    reading at THIS HEAD: corpus 888  sites 132  excl 69
+    his §6 registered next reading: corpus 888 · sites 132 · excl 69
+    this driver tracked at run time: false
+    ok    C8a sites 132                                  got 132
+    ok    C8b excl 69                                    got 69
+    ok    C8c corpus 888                                 got 888
+
+  === C9 — self-check (the instrument that caught me in unit-542) ============
+    SELF  excl 0  sites 0  docs/research/unit-544forinit-2026-11-29/forinit.mjs
+    ok    C9a self excl 0                                got 0
+    ok    C9b self sites 0                               got 0
+
+  === EVERY GATE, in order ===================================================
+    ok    C1 token is `for`
+    ok    C1 kind is CALL-ARG
+    ok    C1 fixture is a direct Set tail
+    ok    C2a KP: `for` is reachable at all
+    ok    C2b condition is STATEMENT-LEVEL
+    ok    C2b condition token is not `for`
+    ok    C2c update is STATEMENT-LEVEL
+    ok    C2c update token is not `for`
+    ok    C4 plain `if` reads `if`
+    ok    C4 plain `while` reads `while`
+    ok    C3 all 4 hide the guard
+    ok    C3 all 4 land in grouping class
+    ok    C5 token is `bad`
+    ok    C5 kind is CALL-ARG
+    ok    C5 not in grouping class
+    ok    C5 not on the guard side
+    ok    C6b KP: the sliced regex fires at all
+    ok    C6a 0 of 6 guard keywords match
+    ok    C7a grouping class is 5
+    ok    C7b split 3 unit / 2 scripts
+    ok    C7c guard side is 9
+    ok    C7c all 9 under unit-*
+    ok    C7d none of the 9 is `for`
+    ok    C8a sites 132
+    ok    C8b excl 69
+    ok    C8c corpus 888
+    ok    C9a self excl 0
+    ok    C9b self sites 0
+
+  gates 28   ok 28   MISS 0
+=== END unit-544forinit ========================================================
