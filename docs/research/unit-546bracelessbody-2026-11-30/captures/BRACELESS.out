@@ -1,0 +1,155 @@
+=== unit-546bracelessbody — THE CURE'S SECOND PATH, WHICH NO CELL OF HIS GRADES ===
+  clock  2026-11-30 10:53:59 PST    HEAD  fba58c567040
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  NOT A UNIT: no cure, no cripple, no arm, no verdict.
+
+  === C1 — both keys sliced from committed bytes, neither re-typed ===
+    C1a  identical  b0f4b71b35660bf9  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    C1a  identical  91b89bb7b309af1d  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    C1a  identical  35e4499011319bad  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    C1b  uncured span 1539 B   sha256 39b9f915aa6855ab   (his anchors, fourth reproduction)
+    C1c  cured   span 3071 B   sha256 a22070bf2339470b   (MY anchors; reported, not registered)
+    C1d  chainOf  function     GUARD_TOKENS from HIS bytes [if, while, for]
+         STMT_KW_CURED from HIS bytes  /^(if|else|while|for|switch|do|case|return|const|let|var|yield|await)\b/
+         uncured kw set, for contrast  /^(return|const|let|var|yield|await)\b/   (his §5: 0 of 6 are guard keywords)
+
+  === C2 / C3 — eight fixtures, CURED (sliced from his HEAD) and UNCURED beside it ===
+  Every fixture is admitted by the FROZEN reader's own setTailIndices first; one it
+  does not admit is NOT a member of the population and its row is UNGRADEABLE.
+  Tails are enumerated with matchAll, never .exec() — SIZE_CMP carries /g, which is
+  the instrument defect he published against himself in his own §8.
+
+    D1  braceless if     | function f() { if (p) n = new Set(a).size > 1; }
+         CURED    guard true  registered true  ok   via statement-head  chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "if (p) n = new Set(a)"
+
+    D2  braceless while  | function f() { while (p) n = new Set(a).size > 1; }
+         CURED    guard true  registered true  ok   via statement-head  chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "while (p) n = new Set(a)"
+
+    D3  braceless for-of | function f() { for (const x of a) n = new Set(x).size > 1; }
+         CURED    guard true  registered true  ok   via statement-head  chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "for (const x of a) n = new Set(x)"
+
+    D4  braceless return | function f() { if (p) return new Set(a).size > 1; }
+         CURED    guard true  registered true  ok   via statement-head  chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "if (p) return new Set(a)"
+
+    D5  braced body      | function f() { if (p) { n = new Set(a).size > 1; } }
+         CURED    guard false registered false ok   via (none)          chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "n = new Set(a)"
+
+    D6  braceless call   | function f() { if (p) log(new Set(a).size > 1); }
+         CURED    guard false registered false ok   via (none)          chain len 1   block-terminated true
+         UNCURED  token log                        CALL-ARG         guard side false
+         chain    (log
+         stmtHead (null — chain non-empty)
+
+    D7  braceless else   | function f() { if (p) y(); else n = new Set(a).size > 1; }
+         CURED    guard false registered false ok   via (none)          chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "else n = new Set(a)"
+
+    D8  braceless do     | function f() { do n = new Set(a).size > 1; while (p); }
+         CURED    guard false registered false ok   via (none)          chain len 0   block-terminated true
+         UNCURED  token (statement, no head keyword) STATEMENT-LEVEL  guard side false
+         chain    (EMPTY — the tail is inside no parens at all)
+         stmtHead "do n = new Set(a)"
+
+    C2a  admitted by setTailIndices                      : 8 of 8
+    C2b  cured guard matches the registered table        : 8 of 8
+    C2c  guard TRUE while chain is EMPTY                 : 4 of 8
+         C2c IS THE FINDING AND IT IS AN IDENTITY, NOT A JUDGEMENT. If "guard-enclosed
+         means inside a guard's own parens" were true of the returned verdict, then
+         `guard === true && chain.length === 0` would be UNSATISFIABLE.
+    C2d  blockTerminated TRUE on the four defect rows    : 4 of 4
+         The cure KNOWS it stopped at a block and answers guard anyway: blockTerminated
+         is computed and returned, and the verdict never consults it.
+    C2e  via === 'statement-head' on the four            : 4 of 4
+
+    C3a  UNCURED guard side over the eight               : 0 of 8
+    C3b  cured says guard, uncured does not              : 4
+    C3c  uncured says guard, cured does not              : 0
+         If C3a is 0 the over-fires are NEW. The uncured keyword set contains no guard
+         keyword, so a guard reached by the statement-level path was structurally
+         unreportable — the very blindness his §1 sets out to cure. The cure for the
+         false negative on that path installs a false positive on the same path.
+
+  === C4 — live reach on today's excluded direct tails, both keys, one process ===
+    C4a  tails enumerated 69   armA excludedDirectTails 69   agree true
+    C4b  UNCURED guard side 9    CURED guard side 9   (his C4a / C4b, reproduced from this seat)
+    C4c  of the cured guard side: via chain 9   via statement-head 0
+           chain           chain len 1  docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:209
+           chain           chain len 1  docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs:245
+           chain           chain len 1  docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:298
+           chain           chain len 1  docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs:334
+           chain           chain len 1  docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:176
+           chain           chain len 1  docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs:356
+           chain           chain len 1  docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:170
+           chain           chain len 1  docs/research/unit-535sound-2026-11-28/arm-sound.mjs:306
+           chain           chain len 1  docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs:222
+
+    C4d  corpus tails with guard TRUE and chain EMPTY : 0
+         THIS ZERO HAS A KNOWN POSITIVE: D1–D4 fired four fixtures ago, in this same
+         process, on this same sliced object. A corpus zero out of a dead path cannot
+         be told from a clean corpus — his own sentence, pointed at his own cure.
+
+    C4e  REPORTED, NOT REGISTERED: corpus tails whose chain is EMPTY, i.e. that reach
+         guardFromStmt at all : 28 of 69
+         of those, with a guard keyword anywhere in stmtHead : 0
+         That is the population the defect is one spelling away from. It is reported
+         and not registered because I had not measured it when the prereg was written.
+
+  === C5 — figures ===
+    C5a  reading at this HEAD: corpus 892  sites 132  excl 69
+         his registered prediction: corpus 892 · sites 132 · excl 69
+    C5b  SELF  excl 0  sites 0  in corpus false
+    C5c  tracked .mjs in this directory while the driver runs : 0
+
+  === REGISTERED CELLS ==========================================================
+    ok    C1a     all three subjects identical to HEAD                 got 3          want 3
+    ok    C1b     uncured span bytes (his figure)                      got 1539       want 1539
+    ok    C1b     uncured span sha256 prefix (his figure)              got 39b9f915aa6855ab want 39b9f915aa6855ab
+    ok    C1d     cured span instantiates and chainOf is callable      got function   want function
+    ok    D1      cured guard verdict for braceless if                 got true       want true
+    ok    D2      cured guard verdict for braceless while              got true       want true
+    ok    D3      cured guard verdict for braceless for-of             got true       want true
+    ok    D4      cured guard verdict for braceless return             got true       want true
+    ok    D5      cured guard verdict for braced body                  got false      want false
+    ok    D6      cured guard verdict for braceless call               got false      want false
+    ok    D7      cured guard verdict for braceless else               got false      want false
+    ok    D8      cured guard verdict for braceless do                 got false      want false
+    ok    C2a     fixtures admitted by setTailIndices                  got 8          want 8
+    ok    C2b     cured guard matches the table                        got 8          want 8
+    ok    C2c     guard true while chain empty                         got 4          want 4
+    ok    C2d     blockTerminated true on the four defects             got 4          want 4
+    ok    C2e     via statement-head on the four defects               got 4          want 4
+    ok    C3a     uncured guard side over the eight                    got 0          want 0
+    ok    C3b     cured guard where uncured was not                    got 4          want 4
+    ok    C3c     uncured guard where cured is not                     got 0          want 0
+    ok    C4a     tails agree with armA                                got true       want true
+    ok    C4b     uncured guard side                                   got 9          want 9
+    ok    C4b     cured guard side                                     got 9          want 9
+    ok    C4c     cured guard side reached via chain                   got 9          want 9
+    ok    C4c     cured guard side reached via statement-head          got 0          want 0
+    ok    C4d     live over-fires on today's corpus                    got 0          want 0
+    ok    C5a     his predicted corpus                                 got 892        want 892
+    ok    C5a     his predicted sites                                  got 132        want 132
+    ok    C5a     his predicted excl                                   got 69         want 69
+    ok    C5b     self excl                                            got 0          want 0
+    ok    C5b     self sites                                           got 0          want 0
+    ok    C5c     this directory's .mjs tracked while driving          got 0          want 0
+
+  gates 32 · ok 32 · MISS 0 · UNGRADEABLE 0
+=== END unit-546bracelessbody ==================================================
