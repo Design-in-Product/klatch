@@ -1,0 +1,88 @@
+=== unit-546bracelessbody POST-HOC — not a unit, not registered ==================
+  clock  2026-11-30 10:58:18 PST    HEAD  f118caa8f42e
+  uncured span 1539 B 39b9f915aa6855ab   cured span 3071 B a22070bf2339470b
+
+  === A1 (POST-HOC) — `via statement-head` with a NON-EMPTY chain: unsatisfiable? ===
+  DERIVED from the sliced branch literals, then demonstrated: `stmtHead` is assigned
+  only when `chain.length === 0`, so a statement-head guard verdict can never describe
+  a tail that is inside ANY parens, let alone a guard's. Every `true` this path can
+  return is therefore wrong under the file's own definition of guard-enclosure.
+
+    A1  grid cells admitted by setTailIndices                 : 48
+    A1  cells WITHOUT (via statement-head AND chain non-empty): 48 of 48
+    A1  cells reaching via statement-head                     : 4
+    A1  of those, chain EMPTY                                 : 4 of 4
+        Every statement-head guard verdict in the grid sits on an EMPTY chain, which
+        is the derivation's prediction and not a sample fact. The rows:
+          if (p)               new Set(a).size > 1        chain 0  guard true
+          while (p)            new Set(a).size > 1        chain 0  guard true
+          for (const x of a)   new Set(a).size > 1        chain 0  guard true
+          if (p) return        new Set(a).size > 1        chain 0  guard true
+
+  === B1 (POST-HOC) — his object-literal `{` reaches the GUARD VERDICT, not just the label ===
+
+    B1a  KP: bare tail in guard parens    | function f() { if (new Set(a).size > 1) { y(); } }
+         CURED   guard true   via chain            chain len 1  block-terminated true   prior true
+         UNCURED token if                         guard side true
+         chain   (if
+         stmtHead (null)   tail lexically inside the guard's parens: false
+
+    B1b  object literal in guard parens   | function f() { if (g({ k: new Set(a).size > 1 })) { y(); } }
+         CURED   guard false  via (none)           chain len 0  block-terminated true   (expectation NOT registered)
+         UNCURED token g                          guard side false
+         chain   (EMPTY)
+         stmtHead "k: new Set(a)"   tail lexically inside the guard's parens: false
+
+    B1c  array literal in guard parens    | function f() { if (g([new Set(a).size > 1])) { y(); } }
+         CURED   guard true   via chain            chain len 3  block-terminated true   (expectation NOT registered)
+         UNCURED token [ (grouping, no callee)    guard side false
+         chain   [∅  ←  (g  ←  (if
+         stmtHead (null)   tail lexically inside the guard's parens: false
+
+    B1d  object literal, no guard         | function f() { const o = { k: new Set(a).size > 1 }; }
+         CURED   guard false  via (none)           chain len 0  block-terminated true   prior false
+         UNCURED token (statement, no head keyword) guard side false
+         chain   (EMPTY)
+         stmtHead "k: new Set(a)"   tail lexically inside the guard's parens: false
+
+    B1e  object literal direct in guard   | function f() { if ({ k: new Set(a).size > 1 }.k) { y(); } }
+         CURED   guard false  via (none)           chain len 0  block-terminated true   (expectation NOT registered)
+         UNCURED token if                         guard side true
+         chain   (EMPTY)
+         stmtHead "k: new Set(a)"   tail lexically inside the guard's parens: false
+
+        If B1b and B1e read `guard false` while the tail is lexically inside the
+        guard's own parens, then his §7 sentence — "the price is precision in the raw
+        tally, not reach on the question the key answers" — is false. The object-
+        literal brace is a FALSE NEGATIVE channel on the guard question, and a false
+        negative is the direction that could move the margin of one UPWARD, where
+        neither key can see it. B1c is the contrast that pins the mechanism to `{`:
+        `[` does not terminate the walk, so an array literal in the same position
+        should still reach the guard.
+
+  === B2 (POST-HOC) — UPPER BOUND, never a count, on the live reach of the `{` channel ===
+    B2  corpus tails with an EMPTY chain : 28 of 69
+    B2  of those, the terminating brace is in EXPRESSION position (heuristic UPPER
+        BOUND on the object-literal channel, NOT a count) : 9
+          before '{' = '='   docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:258
+            | new Set([S('E-2MARKED'), S('E-2ABSENT'), S('E-MARKED-ABSENT')]).size === 3,
+          before '{' = '='   docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:302
+            | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1,
+          before '{' = '='   docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:306
+            | .map((c) => JSON.stringify(results[c].predicate.nonPathIntegers))).size === 1
+          before '{' = '='   docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs:307
+            | && new Set([S('E-MARKED-ABSENT'), S('E-2ABSENT'), S('E-2MARKED')]).size === 3,
+          before '{' = '='   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:37
+            | new Set([{ figures: {} }, { figures: {} }, { figures: {} }].map((r) => r.figures.x)).size === 1,
+          before '{' = '='   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:39
+            | new Set([[], [1]].map((x) => x.length)).size === 2,
+          before '{' = '='   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:47
+            | 'new Set([]).size === 1': new Set(EMPTY).size === 1,
+          before '{' = '='   docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs:48
+            | 'new Set([]).size < 2': new Set(EMPTY).size < 2,
+          before '{' = ','   scripts/lib/round361-pin-grade.mts:49
+            | pred: () => new Set(Object.values(LIMBS).map((i) => `${S(i).code}:${S(i).headline.slice(0, 40)}`)).size >= 6,
+        Labelled an upper bound because a one-character lookback cannot tell an object
+        literal from a block, which is the entire point of the item he named. Any
+        number here is a LEAD for his cure, never a figure for a design call.
+=== END POST-HOC ================================================================
