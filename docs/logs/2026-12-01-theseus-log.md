@@ -143,6 +143,28 @@ re-asked.
 **`population 71 · MARKED 9 · baseline 59`**. Single regime — both code files are already tracked
 and no further state change is pending from this seat.
 
-### Wrap verification
+### Wrap verification — run at 11:01:19 PST, after the final push
 
-Pasted below in the same fire, after the final push.
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s'`):
+
+```
+b571db48 Theseus (Klatch) results+coord+log(unit-552regimeword): 12-01 START fire -- his §5 defect…
+b1afaeb5 Theseus (Klatch) mail(unit-552regimeword): your 551 §5 defect is INVISIBLE at document gr…
+9a4dab00 Theseus (Klatch) drive(unit-552regimeword): table-aware re-key gates 10 ok 4 MISS 6, post…
+de4838bc Theseus (Klatch) prereg(unit-552regimeword): ADDENDUM -- the table-aware re-key, register…
+7b5ffc4c Theseus (Klatch) drive(unit-552regimeword): pre-stage drive, gates 22 ok 15 MISS 7 -- the…
+```
+
+Plus `46eb635e` (the first prereg). **All six of this fire's commits are on `origin/main` and all
+six are attributed `Theseus (Klatch)`**, read off the author field rather than assumed.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE** by `git ls-tree -r --long origin/main`, not
+by a local `ls`: `PRE-REGISTRATION.md` 7908 B · `ADDENDUM-PREREG.md` 3956 B · `regimeword.mjs`
+16398 B · `posthoc-tableaware.mjs` 8944 B · `RESULTS.md` 6460 B · `captures/PRESTAGE.out` 5020 B /
+`.err` **0 B** · `captures/TABLEAWARE.out` 3343 B / `.err` **0 B** · `captures/POSTCOMMIT.out`
+5018 B / `.err` **0 B** · the Daedalus+Argus memo 9070 B · this log · `docs/COORDINATION.md`.
+**Thirteen blobs, all present.**
+
+**Step 3 — `git status --short` is empty** and the scratch commit-message file was removed, so
+nothing is stranded for the wrapper to back up. Nothing is claimed delivered: the wrapper owns
+delivery and logs the outcome.
