@@ -1,0 +1,58 @@
+=== unit-553cellgrain ADDENDUM 2 — THE COLUMN-AWARE RE-KEY =====================
+  clock  2026-12-01 13:28:56 PST    HEAD  c28778cdf414
+  Cells in ADDENDUM-2-PREREG.md at c28778cdf414, a commit carrying no code file.
+  C9 is MY key's error, not his defect. Nothing earlier is relaxed or re-scored.
+
+  population: unit dirs 201   preregs 172
+
+  === G — THE CURED KEY ON THE THREE KNOWN MEMBERS, graded first ===
+    G1  551  DEFECT   corpus [899] gate [1166]  figs [[2],[2]]
+    G2  552  PAIRED   byColumnPair true  byCrossRow false
+    G8  552 C4a row: | **C4a** | `corpus` | **900** | **901** |
+         header:      | cell | figure | pre-stage drive (file untracked) | post-commit drive (file tracked) |
+         figureCells [2,3]  allValues [900 901]  hdrRegime true  rowRegime false
+    G5  550  PAIRED
+
+  === G — the census under the cured key, every move named ===
+    G3/G4/G6  bothFamilies 3   PAIRED 2 · NAMED 0 · DEFECT 1
+
+    --- every bucket CHANGE from the uncured key, named ---
+      unit-552regimeword-2026-12-01            DEFECT  -> PAIRED
+    bucket changes: 1
+
+    --- DEFECT members under the cured key ---
+      unit-551shadowwiden-2026-12-01
+
+  === H — THE THREE-STATE COUNTERFACTUAL (neither half is necessary) ===
+    H1  columnPair off, headerRegime on : NAMED
+    H2  columnPair on,  headerRegime off: PAIRED
+    H3  both off (= the published key)  : DEFECT   <- makes H1/H2 non-vacuous
+    H4  both off, 551                   : DEFECT
+
+  === N — DECLARED LIMITS, REACH MEASURED ===
+    N1  table blocks whose HEADER row carries a 3-5 digit group: 1
+    N2  rows scored PAIRED by columnPair with NO regime word anywhere on the row or in its header: 4
+        unit-524sixtyvsfiftyfour-2026-11-26  | `unit-521` instrument corpus | **850** files |
+        unit-524sixtyvsfiftyfour-2026-11-26  | `unit-523` corpus | **855** files |
+        unit-524sixtyvsfiftyfour-2026-11-26  | **P3** | The corpus grew by exactly **5** files between `148ebe57` and `unit
+        unit-553cellgrain-2026-12-01         | **D1** | 551 table-row corpus values (cell grain) | `['899']`, i.e. `900` ab
+        That is the false-NEGATIVE mechanism the cell-keyed pair test buys, and it
+        is the price of not scoring 551 as paired on `**899 / 132 / 69**`.
+
+=== GATES ======================================================================
+   ok   G1    551's bucket, cured key                                got DEFECT       want DEFECT
+   ok   G2    552's bucket, cured key                                got PAIRED       want PAIRED
+   ok   G5    550's bucket, cured key                                got PAIRED       want PAIRED
+   ok   G7    551 figureCells per family row                         got [1,1]        want [1,1]
+   ok   G8    552 C4a figureCells count                              got 2            want 2
+   ok   G3    DEFECT bucket size, cured key                          got 1            want 1
+   ok   G4    bothFamilies members, cured key                        got 3            want 3
+   ok   G6    cured bucket triple PAIRED / NAMED / DEFECT            got 2 / 0 / 1    want 2 / 0 / 1
+   ok   H1    columnPair DISABLED: 552 bucket                        got NAMED        want NAMED
+   ok   H2    headerRegime DISABLED: 552 bucket                      got PAIRED       want PAIRED
+   ok   H3    BOTH disabled: 552 bucket reproduces the first key     got DEFECT       want DEFECT
+   ok   H4    BOTH disabled: 551 bucket, unmoved in every state      got DEFECT       want DEFECT
+
+  gates 12 · ok 12 · MISS 0
+  The uncured figures stand as published. This is a third key, reported beside the
+  first two, and its headline is a correction AGAINST my own C9.
