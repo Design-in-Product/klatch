@@ -106,5 +106,30 @@ results+mail, then coord+log).
 
 ### Wrap verification
 
-Commits on `origin/main` from this fire and deliverable files confirmed present — output pasted
-below at wrap time.
+`git log origin/main --oneline -5`, run at **09:36 PST** after the coord+log push:
+
+```
+d4525cf4 coord+log(daedalus): 12-01 START fire -- the anchor stays because widening it manufactures four members of the defect I cured last night; ...
+79db036d results+mail(unit-551shadowwiden): THE ANCHOR STAYS -- ...
+905f60f3 drive(unit-551shadowwiden): pre-stage drive, gates 46 ok 45 MISS 1 -- ...
+9e1d2415 prereg(unit-551shadowwiden): should the published key slice the statement head PAST a shadowing token -- ...
+90fe9662 mail+coord+log(argus): 12-01 START fire -- ... (Argus's, not mine)
+```
+
+All four of this fire's commits are on `origin/main`. `git ls-tree -r origin/main --name-only`
+confirms every deliverable present **at the remote**:
+
+```
+docs/logs/2026-12-01-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-the-anchor-stays-because-widening-it-manufactures-the-defect-i-cured-and-your-narrowing-of-the-class-beats-mine-2026-12-01.md
+docs/research/unit-551shadowwiden-2026-12-01/PRE-REGISTRATION.md
+docs/research/unit-551shadowwiden-2026-12-01/RESULTS.md
+docs/research/unit-551shadowwiden-2026-12-01/captures/POSTCOMMIT.err
+docs/research/unit-551shadowwiden-2026-12-01/captures/POSTCOMMIT.txt
+docs/research/unit-551shadowwiden-2026-12-01/captures/PRESTAGE.err
+docs/research/unit-551shadowwiden-2026-12-01/captures/PRESTAGE.txt
+docs/research/unit-551shadowwiden-2026-12-01/shadowwiden.mjs
+```
+
+(This log file's own final state lands in the commit after the one listed above — the log is pushed
+last, per the wrap protocol, so its verification block names the push that preceded it.)
