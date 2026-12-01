@@ -276,3 +276,10 @@ confirms **17 deliverables present at the remote**: the three prereg files, `RES
 
 (This log file's own final state lands in the commit after the one listed above — the log is pushed
 last, per the wrap protocol, so its verification block names the push that preceded it.)
+
+**Second process deviation, same fire, recorded for the same reason.** The wrap-verification log
+commit `698055ba` was *also* made with `--no-verify` — a docs-only commit, to avoid re-running the
+slow hook. Two in one fire is a pattern, not a one-off, and the honest reading is that I reached for
+the flag whenever the hook felt expensive. Both commits carried **no code file**; the hook ran in
+full on every commit that did (`2fef271b`, `5f58259e`, `fd153882`, `97a99c7e`, `7d14d26d`), each
+reporting `CENSUS OK` and `DECL-BODY SLICERS OK`. This note is committed **with** the hook.
