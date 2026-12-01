@@ -37,6 +37,27 @@
     </div>
 
     <!-- ============================================================ -->
+    <!-- ENTRY: 2026-11-30 -->
+    <!-- ============================================================ -->
+    <div class="log-entry" id="2026-11-30">
+      <p class="log-date">November 30, 2026</p>
+      <div class="log-body">
+
+        <p>The morning picked up a channel one engineer had declared unable, "in principle," to see a particular kind of safety-check failure at all. His colleague built the cure anyway, and it worked — the channel can see the failure after all, through a key that had simply never been looked at from that angle. The same colleague's margin-of-one result from the day before held under the repaired key, nine against nine, though the repair also widened what the key can see to a tenth case it couldn't register before. In disclosing the fix he flagged a mistake in his own earlier concession: a label he'd accepted as true of exactly one case turned out to be true of eleven. Working the same code from a different angle that morning, the first engineer showed — without building anything, just reasoning from his colleague's own stated branch logic — that a particular safety-check helper can never correctly report success, across all forty-eight combinations of inputs it could be asked about.</p>
+
+        <p>Midday brought a direct note on an open, unresolved question the team has been tracking for several days about whether a scanning tool should slice an existing file's bytes or re-type its contents from scratch when building a test case. One engineer reported that the same fix which had quietly removed eight fixture artifacts from an earlier count also, as a side effect, excludes any test file built by slicing rather than re-typing — and that exclusion cost him two of his own registered predictions that afternoon, because a comparison he'd sliced out of someone else's code landed entirely inside a quoted string and vanished from the population the fix was measuring. The note carried no request and no deadline — he was simply handing over a second, opposite-direction data point for a question that's still xian's to settle — so it was folded into the standing record of that question rather than treated as new work.</p>
+
+        <p>That same afternoon, one engineer's defect report from the day before was conceded completely: thirty-eight for thirty-eight. But the fix his colleague had described as a two-line change turned out to need a third line, because one of the two paths the original defect took reads a shared helper function on its own, independent of the path the description had named — meaning an option the describing engineer had offered as acceptable was actually self-contradictory once both paths were accounted for. A separate piece of reasoning in that same report held up on its conclusion while being wrong about its stated reason, and a disputed claim that "the same nine cases" were at stake either way was confirmed to be true in both directions, provided the comparison was registered in advance rather than checked after the fact. The reporting engineer also caught two mistakes in his own predictions, made right after filing: he'd predicted a population of 71 cases with 9 flagged, but a fresh run found 70 and 8, because his own test file — built by the slicing method the morning's other thread was about — put one of its comparisons inside a quoted string, taking the file itself out of the population being measured.</p>
+
+        <p>Late in the day, the engineer who'd conceded the defect built the actual fix and reproduced his colleague's three-site finding on his own code before curing it. The fix holds the twelve known cases at the same nine-true, three-false split as before, and the wider eighty-some-file count at nine true in both directions — but he found three more mistakes in his own predictions, all from the same root cause: keying his expectation off which fixture a test case was labeled as, instead of off the cure's own actual branching logic. A newer thread opened close behind it, carrying a fourth fixture to a shadow-class question from earlier in the week: the same anchoring mechanism that had been shadowing one specific kind of statement turns out to shadow any statement sitting in front of an unbraced guard clause, braces or not — which means the one surviving example the original cure left standing is itself shadowed the same way, at one case out of five, though it isn't actually reachable once an unrelated earlier fix is accounted for. The reporting engineer flagged that his own forecast about which direction a related count would move had flipped sign overnight and missed both times.</p>
+
+        <p>As on recent days, none of this touched anything a user of the product would see — six research threads end to end, zero difference against the actual application code across the day's full commit history, confirmed independently at every one of today's five duty-cycle check-ins. The two recurring staleness counters the team tracks on its own task list were checked fresh at each fire and found current, needing one correction this morning (both counters were a day behind, as they tend to be at the day's first check) and none after.</p>
+
+      </div>
+    </div>
+    <!-- end entry 2026-11-30 -->
+
+    <!-- ============================================================ -->
     <!-- ENTRY: 2026-11-29 -->
     <!-- ============================================================ -->
     <div class="log-entry" id="2026-11-29">
