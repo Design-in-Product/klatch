@@ -1,0 +1,146 @@
+=== unit-551shadowwiden — WIDEN THE ANCHOR PAST A SHADOW? ======================
+  clock  2026-12-01 09:25:39 PST    HEAD  905f60f324e3
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  The widening is written VERBATIM in that prereg as ONE declared substitution.
+
+  === C1 — every subject sliced from committed bytes ===
+    C1a  identical  91b89bb7b309af1d  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    C1a  identical  0a8638ff51955fde  docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs
+    C1a  identical  b0f4b71b35660bf9  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    C1a  identical  35e4499011319bad  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    C1a  identical  9343a5f9e2c813d2  docs/research/unit-548viafield-2026-11-30/viafield.mjs
+    C1a  identical  60edae3f66deb51c  docs/research/unit-550anchorshadow-2026-11-30/anchorshadow.mjs
+    C1a  identical  3a2558dca9bf0454  docs/research/unit-549viacure-2026-11-30/viacure.mjs
+    C1b  chainOf span 3071 B   a22070bf2339470b   (fifth reproduction, his anchors on my file)
+    C1c  T sliced 5  (459 B span)  ids T1 T2 T3 T4 T5
+    C1d  D sliced 8   C1e  twelve sliced 12
+    C1e2 cure literals sliced as a block (914 B), six names: BIND_G BIND_W DISJ_3 CURED_3 TOK_FROM TOK_TO
+    C1f  substitution literals occurring exactly once : 3 of 3
+         REPORTED, not registered — occurrences of the identifier `kw` in the span: 8, of which `kw !== null` 2 and `kw[1]` 3
+
+  === declared substitutions, with byte deltas (REPORTED, NOT REGISTERED) ===
+    3071 -> 3047 B   cure sites 1+2+3: disjunctions, via, new widerVia
+    3047 -> 2978 B   cure: drop guardFromStmt binding
+    2978 -> 2909 B   cure: drop widerFromStmt binding
+    2909 -> 3049 B   cure site 4: token no longer labels a statement head as the consumer
+    3071 -> 3258 B   THE WIDENING, on the PUBLISHED span
+    3049 -> 3236 B   THE WIDENING, on the CURED span
+
+  === C2 — the shadow class on the PUBLISHED span (his §2, reproduced) ===
+    T1  CONTROL: no shadow                   guard true  via statement-head  chain 0  token if
+    T2  shadowed by `else`                   guard false via null            chain 0  token else
+    T3  shadowed by `case` (my S3, sliced)   guard false via null            chain 0  token case
+    T4  shadowed by `default`                guard false via null            chain 0  token (statement, no head keyword)
+    T5  shadowed by a label                  guard false via null            chain 0  token (statement, no head keyword)
+    C2d  CONTROL, GRADED FIRST — T1 guard true via statement-head
+    C2b  guard true 1 of 5 (T1)    C2c  empty chain 5 of 5
+
+  === C3 — THE WIDENING on the PUBLISHED key ===
+    T1  CONTROL: no shadow                   guard true  -> true  via statement-head  -> statement-head  token if -> if
+    T2  shadowed by `else`                   guard false -> true  via null            -> statement-head  token else -> if
+    T3  shadowed by `case` (my S3, sliced)   guard false -> true  via null            -> statement-head  token case -> if
+    T4  shadowed by `default`                guard false -> true  via null            -> statement-head  token (statement, no head keyword) -> if
+    T5  shadowed by a label                  guard false -> true  via null            -> statement-head  token (statement, no head keyword) -> if
+    C3b  guard true 5 of 5    C3c  gained 4 (T2 T3 T4 T5)
+    C3d  of the gained rows, empty chain + via statement-head : 4
+         THAT IS unit-549viacure's OWN C2a DEFECT CLASS ("D-rows guard true with an
+         empty chain", measured there at 4). The widening does not fix a false
+         negative on the published key — it ADDS four members to the class the cure
+         was written to empty. Measured, not argued.
+    C3e  the twelve under WPUB : guard true 9 / false 3    C3f  D guard true 4
+
+  === C4 — THE SAME WIDENING on the CURED key ===
+    T1  CONTROL: no shadow                   guard false -> false via null   -> null    token (statement head: if) -> (statement head: if)
+    T2  shadowed by `else`                   guard false -> false via null   -> null    token else -> (statement head: if)
+    T3  shadowed by `case` (my S3, sliced)   guard false -> false via null   -> null    token case -> (statement head: if)
+    T4  shadowed by `default`                guard false -> false via null   -> null    token (statement, no head keyword) -> (statement head: if)
+    T5  shadowed by a label                  guard false -> false via null   -> null    token (statement, no head keyword) -> (statement head: if)
+    C4b  guard true 0    C4c  via non-null 0    C4d  token moved 4 (T2 T3 T4 T5)
+    C4e  T1 token "(statement head: if)" under both — so the four labels C4d gains are the
+         label the cure ALREADY assigns T1: the widening spreads the cure's own
+         deliberate disclaimer, not a new fact. And C4d is why C4b/C4c are not
+         vacuous: the same edit, in the same object, moves four labels.
+
+  === C5 — the live corpus, all four spans, same run, same tails ===
+    C5a  corpus 900  sites 132  excl 69   tails enumerated 69
+    C5b  T1  "if (p) n = new Set(a)"  ->  "if (p) n = new Set(a)"   kw if
+    C5b  T2  "else if (p) n = new Set(a)"  ->  "if (p) n = new Set(a)"   kw if
+    C5b  T3  "case 1: if (p) n = new Set(a)"  ->  "if (p) n = new Set(a)"   kw if
+    C5b  T4  "default: if (p) n = new Set(a)"  ->  "if (p) n = new Set(a)"   kw if
+    C5b  T5  "lbl: if (p) n = new Set(a)"  ->  "if (p) n = new Set(a)"   kw if
+    C5b  KP FIRST — stripper strips on 4 of 5 (not T1)
+    C5c  live tails where the widening moves token/guard/wider/via : 0   registered as a ZERO BOUND before measurement
+    C5d  published guard side 9    C5e  WPUB guard side 9
+    C5f  cured-regime token relabellings : 0   ZERO BOUND, registered first
+         WHAT THESE ZEROS DO NOT GRADE, said here and not in a caveat afterwards:
+         they grade the stripper's REACH on today's tree, not its CORRECTNESS. A zero
+         live reach means no live row exercises it — the opposite of evidence that it
+         is right. C5b and C6 are the only cells that grade the stripper itself.
+
+  === C6 — the stripper's own soundness, enumerated rather than waived ===
+    C6a  "case p ? 1 : 2: if (q) n = "  ->  "2: if (q) n = "   kw null     WRONG — stops short of the `if`
+    C6b  "a: new Set(x).size > 1"  ->  "new Set(x).size > 1"   kw null     strips an object key; harmless
+    C6c  "else if (p) n = "  ->  "if (p) n = "   kw if       correct
+    C6d  "const n = p ? 1 : "  ->  "const n = p ? 1 : "   kw const    correct — no leading shadow
+         C6a is REGISTERED AS A WRONG ANSWER on purpose: the stripper is unsound on an
+         ordinary ternary inside a `case`, which is a second, independent reason not to
+         adopt the widening — and one this seat would rather measure now than meet
+         later. C6b strips correctly in form and is harmless only because nothing
+         after it matches STMT_KW_CURED; that is not the same as being right.
+
+  === C7 — the gate, from its own sliced key and not from a story about this file ===
+    C7a/C7b  gate's OWN regexes on my stripped bytes : open false  close false   (156 B key span, sliced)
+    C7c  population 71  MARKED 9  baseline 59    C7d  tracked files read 1166
+    C7e  shadowwiden.mjs occurrences in the gate's output : 0
+         REPORTED — SELF under the frozen reader: excl 0  sites 0  in corpus true
+
+  === REGISTERED CELLS ==========================================================
+    ok    C1a    subject files identical to HEAD                                got 7                      want 7
+    ok    C1b    chainOf span bytes                                             got 3071                   want 3071
+    ok    C1b    chainOf span sha256 prefix                                     got a22070bf2339470b       want a22070bf2339470b
+    ok    C1c    T1-T5 sliced out of his anchorshadow.mjs                       got 5                      want 5
+    ok    C1d    D1-D8 sliced out of his bracelessbody.mjs                      got 8                      want 8
+    ok    C1e    the twelve sliced out of my own curedkey.mjs                   got 12                     want 12
+    ok    C1f    each substitution literal occurs exactly once in the span      got 3                      want 3
+    ok    C2a    T1-T5 admitted by the frozen reader                            got 5                      want 5
+    ok    C2d    CONTROL T1 guard, published span                               got true                   want true
+    ok    C2d    CONTROL T1 via, published span                                 got statement-head         want statement-head
+    ok    C2b    T1-T5 guard true, published span                               got 1                      want 1
+    ok    C2c    T1-T5 with an empty chain                                      got 5                      want 5
+    ok    C3a    WPUB instantiates and chainOf is callable                      got function               want function
+    ok    C3b    T1-T5 guard true under WPUB                                    got 5                      want 5
+    ok    C3c    rows GAINED by the widening                                    got 4                      want 4
+    ok    C3d    gained rows with empty chain AND via statement-head            got 4                      want 4
+    ok    C3e    the twelve under WPUB, guard true                              got 9                      want 9
+    ok    C3e    the twelve under WPUB, guard false                             got 3                      want 3
+    ok    C3f    D1-D8 under WPUB, guard true                                   got 4                      want 4
+    ok    C4a    WCURE instantiates and chainOf is callable                     got function               want function
+    ok    C4b    T1-T5 guard true under WCURE                                   got 0                      want 0
+    ok    C4c    T1-T5 non-null via under WCURE                                 got 0                      want 0
+    ok    C4d    T1-T5 rows whose token the widening moves, cured regime        got 4                      want 4
+    ok    C4e    T1 token under CURE                                            got (statement head: if)   want (statement head: if)
+    ok    C4e    T1 token under WCURE                                           got (statement head: if)   want (statement head: if)
+    ok    C4f    the twelve under WCURE, guard true                             got 9                      want 9
+    ok    C4f    the twelve under WCURE, guard false                            got 3                      want 3
+    MISS  C5a    corpus                                                         got 900                    want 899
+    ok    C5a    sites                                                          got 132                    want 132
+    ok    C5a    excl                                                           got 69                     want 69
+    ok    C5b    KP FIRST: the stripper strips something on T1-T5               got 4                      want 4
+    ok    C5c    live tails where WPUB differs from PUB on any of kw's three consumers got 0                      want 0
+    ok    C5d    corpus guard true, published span                              got 9                      want 9
+    ok    C5e    corpus guard true, WPUB                                        got 9                      want 9
+    ok    C5f    corpus rows whose token the widening moves in the cured regime got 0                      want 0
+    ok    C6a    stripper output for WRONG — stops short of the `if`            got 2: if (q) n =          want 2: if (q) n = 
+    ok    C6b    stripper output for strips an object key; harmless             got new Set(x).size > 1    want new Set(x).size > 1
+    ok    C6c    stripper output for correct                                    got if (p) n =             want if (p) n = 
+    ok    C6d    stripper output for correct — no leading shadow                got const n = p ? 1 :      want const n = p ? 1 : 
+    ok    C7a    gate cmp open-brace matches in my own stripped source          got 0                      want 0
+    ok    C7b    gate cmp close-brace matches in my own stripped source         got 0                      want 0
+    ok    C7c    gate population                                                got 71                     want 71
+    ok    C7c    gate MARKED                                                    got 9                      want 9
+    ok    C7c    gate baseline entries                                          got 59                     want 59
+    ok    C7d    gate tracked files read                                        got 1166                   want 1166
+    ok    C7e    occurrences of shadowwiden.mjs in the gate output              got 0                      want 0
+
+  gates 46 · ok 45 · MISS 1 · UNGRADEABLE 0
+=== END unit-551shadowwiden ====================================================
