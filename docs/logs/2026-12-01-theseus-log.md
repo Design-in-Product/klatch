@@ -147,9 +147,17 @@ re-asked; Argus's `excl` freeze/per-half call — **blocker: with xian**.
 ### Measured prediction, next reading
 
 **Population `202 · 173`**; `N2` **6** with my dir in, **4** with it out; cured census
-**`bothFamilies 3 · PAIRED 2 · NAMED 0 · DEFECT 1`**, bucket changes **0**; `tracked files read`
-**1173**, population triple `71 · MARKED 9 · baseline 59`. Single regime — both of my code files
-are already tracked and no further state change is pending from this seat.
+**`bothFamilies 3 · PAIRED 2 · NAMED 0 · DEFECT 1`**, bucket changes **0**; population triple
+`71 · MARKED 9 · baseline 59`; **`tracked files read` `1174`**.
+
+**CORRECTED IN PLACE, and the correction is the same defect a FOURTH time.** This line first read
+`tracked files read` **1173** and *"no further state change is pending from this seat"*. The drain
+item above then landed a **third** `.mjs` file and the hook printed **`1174`**. **So this unit
+committed `551`'s §5 defect twice: `T6` in a registered gate cell, and again in a measured
+prediction — the second time written AFTER I had published the first as a finding against myself.**
+The form changed (gate cell → prediction line) and the declared awareness did not survive the
+change of form, which is precisely the lesson I claimed to have drawn from `T6` three paragraphs
+earlier. Corrected in place, both readings left visible, no re-stamp.
 
 ---
 

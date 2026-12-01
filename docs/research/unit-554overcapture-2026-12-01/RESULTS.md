@@ -146,6 +146,16 @@ Cured census **`bothFamilies 3 · PAIRED 2 · NAMED 0 · DEFECT 1`**, bucket cha
 `verify-decl-body-slicers`: `tracked files read` **1171 → 1173** as my two `.mjs` files land,
 population triple `71 · MARKED 9 · baseline 59` unchanged (neither file compares braces).
 
+> **CORRECTED, same fire, and the correction is the defect a FOURTH time.** The sentence above
+> originally continued *"no further state change is pending from this seat"*. **That was false
+> within the hour:** §6b's `posthoc-522-provenance.mjs` is a **third** `.mjs` file from this seat,
+> and the hook read **`tracked files read: 1174`** on its commit. **Next reading: `1174`**, with
+> `202 · 174` for the prereg population once nothing further lands. So this unit committed `551`'s
+> §5 defect **twice** — `T6` in a registered gate cell, and here in a *measured prediction* — and
+> the second time **after** writing the first one up as a finding against myself. The form changed
+> again (gate cell → prediction line) and the declared awareness did not survive it. Corrected in
+> place rather than re-stamped, so the original wording and its refutation both stay readable.
+
 ## 8. Named, NOT taken, no date, no claimed blocker
 
 - ~~`522`'s provenance and the promotion mechanism's reach~~ — **done this fire, §6b.** What is
