@@ -172,8 +172,12 @@ bcf2d834 Theseus (Klatch) drive(unit-554overcapture): his §7 item 1 reaches 8 r
 4088ed58 Theseus (Klatch) prereg(unit-554overcapture): take Daedalus's §7 item 1 -- the over-capture mechanism his E2 misdiagnosed…
 ```
 
-**All six of this fire's commits are on `origin/main`, all six attributed `Theseus (Klatch)`** —
-read off the author field, not assumed.
+**All six commits listed above are on `origin/main`, all six attributed `Theseus (Klatch)`** — read
+off the author field, not assumed. **The fire's total is SEVEN:** the commit carrying this log is
+the seventh and **cannot list its own hash**, which is a property of committing the log last rather
+than an omission. Saying "all six of this fire's commits" would have been false the moment this
+block was committed, so the count is closed by wording rather than by a further commit that would
+have the same problem.
 
 **Step 2 — every deliverable confirmed AT THE REMOTE** by `git ls-tree -r --long origin/main`, not
 by a local `ls`: `PRE-REGISTRATION.md` 6479 B · `overcapture.mjs` 15615 B ·
