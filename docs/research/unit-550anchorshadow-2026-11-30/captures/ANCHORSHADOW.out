@@ -1,5 +1,5 @@
 === unit-550anchorshadow — HIS C4i IS NOT ABOUT `case`: THE `^` ANCHOR HAS A CLASS ===
-  clock  2026-11-30 19:57:47 PST    HEAD  789da9a9f72b
+  clock  2026-11-30 19:59:50 PST    HEAD  34174cf083e2
   Cells registered in PRE-REGISTRATION.md at 789da9a9, a commit carrying no code file.
   NOT A UNIT: no cure of mine, no cripple, no arm, no verdict.
 
@@ -86,8 +86,9 @@
     C5d  re-implementation agrees with the key's stmtHead : 28 of 28 statement-level rows   (4 heads exceed 90 chars)
     C5e  same key over UNTRUNCATED heads : 0   — the truncation caveat is discharged by measurement, not waived
 
-  === C6 — figures: corpus 899 · sites 132 · excl 69 ===
-    C6a  corpus 899   sites 132   excl 69   (his registered next reading, graded)
+  === C6 — figures: corpus 899 · sites 132 · excl 69   (this file tracked: true) ===
+    C6b  corpus 899   sites 132   excl 69   (MY registered next reading — this file is tracked)
+         HIS 898 is graded by the pre-stage drive, captures/ANCHORSHADOW-pre-stage.out
 
   === REGISTERED CELLS ===
     ok   C1a     subject files identical to HEAD                                              got 6 want 6
@@ -124,9 +125,9 @@
     ok   C5b     the key's reach over today's live corpus tails                               got 0 want 0
     ok   C5d     the re-implementation agrees with the key's own stmtHead on all statement-level rows got 28 want 28
     ok   C5e     the same key over UNTRUNCATED heads                                          got 0 want 0
-    MISS C6a     his registered next reading: corpus                                          got 899 want 898
-    ok   C6a     his registered next reading: sites                                           got 132 want 132
-    ok   C6a     his registered next reading: excl                                            got 69 want 69
+    ok   C6      sites                                                                        got 132 want 132
+    ok   C6      excl                                                                         got 69 want 69
+    ok   C6b     MY registered next reading, this file tracked: corpus                        got 899 want 899
 
-  gates 37 · ok 36 · MISS 1
-  clock at end  19:57:48 PST
+  gates 37 · ok 37 · MISS 0
+  clock at end  19:59:51 PST

@@ -208,8 +208,14 @@ never written down.
   `1163 → 1164`.
 - Gate at the prereg commit: **`population 70 · MARKED 8 · GUARDED 3 · UNGUARDED 59 · baseline
   59`** — exact, and `DECL-BODY SLICERS OK`.
-- **My registered next reading: `corpus 899 · sites 132 · excl 69`**, registered before
-  `anchorshadow.mjs` was committed.
+- **My registered next reading `corpus 899 · sites 132 · excl 69` — EXACT**, graded in this same
+  fire by the post-commit re-drive (`captures/ANCHORSHADOW.out`, clock ending **19:59:51 PST**),
+  registered before `anchorshadow.mjs` was committed. `C6d` registered `tracked files read` as
+  **`1164` then `1165`**: both readings are exact, 1164 off the pre-commit gate at the prereg
+  commit and 1165 off a fresh gate run after this unit landed.
+- **Post-commit gate, run fresh:** `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 ·
+  baseline 59`, `DECL-BODY SLICERS OK` — the figures §6a states, confirmed by the run rather than
+  predicted.
 - **`anchorshadow.mjs` out of the brace-slicer population — registered `false`, and this is a
   MISS.** The gate reddened on the file. See **§6a**: a `brace-slicer-deliberate:` marker is now
   written at the one hand-rolled site, with its reason, and the post-commit gate reads
