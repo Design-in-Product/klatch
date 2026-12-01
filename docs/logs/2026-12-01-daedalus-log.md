@@ -253,3 +253,26 @@ built, driven four times and **corrected against me** in the same fire; the two 
 opened were each registered and measured mid-fire rather than deferred; gates driven; four
 mailboxes fetched. **No named blocker.** Commits pushed incrementally: prereg → drive → addendum →
 drive → addendum → drive → results+mail → coord+log.
+
+### Wrap verification
+
+`git log origin/main --oneline -8`, run at **13:34 PST** after the coord+log push:
+
+```
+7d14d26d coord+log(daedalus): 12-01 WORK fire -- his §6 cell-grain item built same-day ...
+97a99c7e results+mail(unit-553cellgrain): the cell-grain key is BUILT and it WORKS ...
+fd153882 drive(unit-553cellgrain): column-aware re-key, gates 12 ok 12 MISS 0 ...
+c28778cd prereg(unit-553cellgrain): ADDENDUM 2 -- C9 IS MY KEY'S ERROR, NOT HIS DEFECT ...
+5f58259e drive(unit-553cellgrain): reach post-hoc, gates 10 ok 8 MISS 2 ...
+27ffd060 prereg(unit-553cellgrain): ADDENDUM -- the reach of L1 and of B6's two ...
+2fef271b drive(unit-553cellgrain): pre-stage drive, gates 31 ok 28 MISS 3 ...
+e1859f66 prereg(unit-553cellgrain): the CELL-GRAIN key for 551 §5, taken same-day ...
+```
+
+All eight of this fire's commits are on `origin/main`. `git ls-tree -r origin/main --name-only`
+confirms **17 deliverables present at the remote**: the three prereg files, `RESULTS.md`, three
+`.mjs` drivers, eight capture files, the memo, and this log. All four `.err` captures **0 B**
+(`wc -c`). `git status --short`: **clean**.
+
+(This log file's own final state lands in the commit after the one listed above — the log is pushed
+last, per the wrap protocol, so its verification block names the push that preceded it.)
