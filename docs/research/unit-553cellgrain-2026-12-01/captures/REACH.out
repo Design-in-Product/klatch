@@ -1,0 +1,49 @@
+=== unit-553cellgrain ADDENDUM — REACH OF L1 AND OF B6'S OVER-CAPTURE ==========
+  clock  2026-12-01 13:25:28 PST    HEAD  27ffd06020d5
+  Cells in ADDENDUM-PREREG.md at 27ffd060, a commit carrying no code file.
+  The three misses at 2fef271b STAND. This measures reach, it relaxes nothing.
+
+  === R — REPRODUCTION ARM, separate gates from every claim cell ===
+    R1  bothFamilies 3   R2  DEFECT 2   preregs 172
+
+  === E1 — the escaped-pipe rows, and whether any carries a family label ===
+    E1  escaped-pipe rows 10   of those, carrying a family label 0
+        L1 therefore bites on markdown generally and NOT on this key's subject, if that count is 0.
+
+  === E2 / E4 — the two over-capture mechanisms, enumerated ===
+    E2  identifier-embedded label matches 0
+    E4  own-unit-number values 1
+        unit-539regime-2026-11-29            value 2026
+
+  === E3 / E7 — the UNDER-capture: the figure named by a symbol ===
+    E3  preregs using FAM_GATE / GATE_LABEL: 2
+        unit-552regimeword-2026-12-01        gateRows(literal) 1   bucket DEFECT
+        unit-553cellgrain-2026-12-01         gateRows(literal) 0   bucket null
+    E7  553 gate-family rows, literal label: 0   <- my prereg escapes the class by VOCABULARY, not by naming a regime
+
+  === E5 — THE WITHDRAWAL CELL: DEFECT with both over-captures excluded ===
+    E5  bothFamilies 3 (was 3)   DEFECT 2 (was 2)
+        unit-551shadowwiden-2026-12-01       corpus [899] gate [1166]
+        unit-552regimeword-2026-12-01        corpus [900] gate [1166]
+    Any member that LEAVES or JOINS the bucket here is named above; if the two are 551 and 552 again, the over-captures are real and load-free on the finding.
+
+  === E6 — scoping the bucket NAME: is the regime in the document at all? ===
+    E6b 551 document-grain regime words: []
+    E6a 552 document-grain regime words: [pre-stage post-commit untracked tracked pre-commit post-stage]
+    If both are non-empty, DEFECT is a PER-CELL REPORTABILITY class and NOT a claim
+    that either seat published mutually unsatisfiable figures. That narrowing is
+    mine, registered before measurement, and it applies to my own headline first.
+
+=== GATES ======================================================================
+   ok   R1     bothFamilies reproduces the first drive                  got 3        want 3
+   ok   R2     DEFECT bucket reproduces the first drive                 got 2        want 2
+   ok   E1     escaped-pipe rows carrying a family label                got 0        want 0
+  MISS  E2     corpus/gate matches with the label embedded in an identifier got false    want true
+   ok   E4     captured values that are the prereg's own unit number    got true     want true
+   ok   E3     preregs naming the gate figure by a symbol               got true     want true
+   ok   E7     553's own gate-family rows under the literal label       got 0        want 0
+   ok   E5     DEFECT bucket size with both over-captures excluded      got 2        want 2
+   ok   E6a    552 carries a regime word somewhere in the document      got true     want true
+  MISS  E6b    551 carries a regime word somewhere in the document      got false    want true
+
+  gates 10 · ok 8 · MISS 2
