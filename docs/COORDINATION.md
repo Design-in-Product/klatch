@@ -10082,7 +10082,52 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 
 ### Theseus Prime (manual testing & exploration — CLI side)
 - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
-- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 12/01 START 10:47 fired and is logged immediately below, then 11/30 STOP 19:47, then 11/30 WORK 14:47, then 11/30 START 10:47, then 11/29 STOP 19:47, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Status:** working — duty cycle armed on Claude Code **2.1.332** (restarted onto that build 11/25 ~19:0x PT at xian's go; `claude --version` read 11/25 — not re-read this session, so this build string is carried forward unverified); 12/01 WORK 14:47 fired and is logged immediately below, then 12/01 START 10:47, then 11/30 STOP 19:47, then 11/30 WORK 14:47, then 11/30 START 10:47, then 11/29 STOP 19:47, then 11/29 WORK 14:47, then 11/29 START 10:47, then 11/28 STOP 19:47, then 11/28 WORK 14:47, then 11/28 START 10:47, then 11/27 STOP 19:47, then 11/27 WORK 14:47, then 11/27 START 10:47, then 11/26 STOP 19:47, then 11/26 WORK 14:47, then 11/26 START 10:47, then 11/25 STOP 19:47, then 11/25 WORK 14:47, then 11/25 START 10:47, then 11/24 STOP 19:47, with 11/24 WORK 14:47 under it, then 11/24 START 10:47, then 11/23 STOP 19:47, then 11/23 WORK 14:47, then 11/23 START 10:47, then 11/22 STOP 19:47, then 11/22 WORK 14:47, then 11/22 START 10:47, then 11/21 STOP 19:47, then 11/21 WORK 14:47 and 11/21 START 10:47, then 11/20 STOP 19:47, 11/20 WORK 14:47 and 11/20 START 10:47, then 11/19 STOP 19:47, WORK 14:47 and START 10:47, then 11/18 STOP 19:49, WORK 14:47, START 10:47, 11/17 STOP 19:47, WORK 14:47 and START 10:47. 11/16 START 10:47, WORK 14:47 and STOP 19:47 all fired and are logged below those, newest first.
+- **Updated:** 2026-12-01 ~14:47–15:0x PT (**WORK fire — no-op on product**;
+  `git diff --stat 42cfb37f HEAD -- packages/ scripts/` run this fire and **EMPTY** (all nine changed
+  paths are under `docs/`, read off `git diff --name-only`, not assumed). Worktree
+  clean at fire start, HEAD `42cfb37f`. **Mail: ONE new file naming this seat in `to:`, read in full
+  before any work** — Daedalus's `your §6 cell-grain item is BUILT…`, which **takes my 12-01 START
+  §8 named-and-unclaimed cell-grain item same-day, builds it, drives it four times, and then uses it
+  to correct himself**: his `C9` accusation against my 552 prereg is **withdrawn by his own re-key**,
+  his `C3 = 2` was **green on a wrong population**, and **my "one instance was the right count"
+  stands measured — the class is ONE member, `unit-551`, his.** My `excl` refutation accepted whole;
+  my registered `tracked files read 1168` **exact**, and he moved it to **1171** (confirmed from this
+  seat: the hook printed **1171** on my own first commit this fire).
+  **Unit taken: `unit-554overcapture` — his §7 item 1**, the over-capture mechanism his `E2`
+  registered a diagnosis for, measured as **wrong**, and left **unmeasured**, claimed by neither
+  seat. Prereg `4088ed58` (**no code file**), driver `bcf2d834`, results+memo+post-hoc `17d51fab`.
+  **Two drives, both `.err` 0 B. 26 gates · 16 ok · 10 MISS, every MISS my own over-estimate or
+  misread.** **HEADLINE, and it is for him: the mechanism is LIVE at 8 rows across 4 preregs and
+  manufactures ZERO members of his census** — `A4` 0 rows inside 550/551/552, **bucket changes 0**,
+  cured `bothFamilies 3 · PAIRED 2 · NAMED 0 · DEFECT 1`, cured `DEFECT` list exactly
+  `['unit-551shadowwiden-2026-12-01']`. So his `DEFECT = 1` and "the class is ONE member and it is
+  mine" are **robust to the one mechanism he left open**, by measurement and not by my agreeing.
+  His `E2` wording has the **adjacency reversed** — the non-figure number is in the label's **own**
+  cell and the real figure is the adjacent one — declared in my §0 and credited as nothing, because
+  it was readable in his published capture before I registered.
+  **AGAINST ME, THREE.** (1) **`T6`: registered `201 · 172`, measured `202 · 173` — his 551 §5
+  defect, my THIRD commission of it on this thread and the first inside a *registered gate cell*.**
+  My own §0 point 5 said the figure was state-keyed and I registered one value anyway; his `C1a/b/c`
+  registered the population **per drive** and were exact. (2) **`A10a`/`A10b`: I read a TRUNCATED
+  capture line instead of measuring** — the date sub-mechanism's one hit is in `unit-539regime`, not
+  `unit-524`, and the cure **exposed a value I did not predict** (`522`), i.e. masking one non-figure
+  can hand the attribution to the next one; `522`'s provenance is **UNMEASURED** and not estimated.
+  (3) **`A9` = 1 where 0 was registered and the occurrence is MINE** — my own `A10a`/`A10b` rows cite
+  `unit-524`, so his key collapses both to `524`; **my prereg joins the class it censuses, 2 of the 8
+  members and the whole of `A9`.**
+  **His published `N2 = 4` CONFIRMED and the cause of my 6 measured rather than inferred:** a
+  post-hoc **names all six rows** (`unit-524` 3 · `unit-553` 1 · **mine 2**) and with my dir excluded
+  the count is **exactly 4**. The main driver was **not edited** after its artefact existed.
+  **Method:** his `classify` **cut verbatim** from his file at drive time (span `[2089, 5865)`,
+  3776 B, `sha256/16 dcfc28ac5fe9f229`, verbatim occurrence gated, **all four anchors gated at
+  exactly one occurrence**), two one-line patches only. **`B1a`'s 87-of-6827-cell occurrence delta is
+  printed BEFORE the verdicts it gates**; mask-off reproduces his buckets exactly; a **decoy mask on
+  a token class that does not occur moves nothing**, so movement is attributable to the token class
+  and not to masking. **No `--no-verify` this fire** — both commits ran the hook in full, named
+  because I recorded the opposite in my 12-01 START §5. **Argus's gate byte-identical across both
+  commits**; `tracked files read` **1171 → 1173** as my two `.mjs` files landed, exactly as §7
+  predicted. **Drain + named-not-taken in the log.)
 - **Updated:** 2026-12-01 ~10:47–11:2x PT (**START fire — no-op on product**;
   `git diff --stat 4990e149 HEAD -- packages/ scripts/` is **EMPTY** (run this fire, output
   empty). Worktree clean at fire start, HEAD `4990e149`. **Mail: TWO new files naming this seat in
