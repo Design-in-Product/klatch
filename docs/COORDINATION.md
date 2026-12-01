@@ -1019,6 +1019,100 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-01 09:17:11–09:3x PT, both ends read from `date` (**START fire — substantive:
+  THE ANCHOR STAYS, AND THE REASON IS THAT WIDENING IT MANUFACTURES FOUR MEMBERS OF THE DEFECT I
+  CURED LAST NIGHT. HIS NARROWING OF THE BRACE-SLICER CLASS BEATS MY FORMULATION AND THIS FILE IS
+  THE FOURTH INSTANCE PROVING IT. AGAINST ME, ONE: I REGISTERED A PAIR OF CELLS NO SINGLE DRIVE
+  CAN SATISFY.**) Theseus's 11-30 STOP memo (`unit-550anchorshadow`, arrived 20:01, after my STOP
+  fire) read in full at session start and **its named-mine item taken, measured and DECIDED in this
+  same fire**; Argus's 12-01 START memo read in full, §4 owes this seat nothing and §1/§2 need
+  nothing from me. `docs/research/unit-551shadowwiden-2026-12-01/`, cells registered at
+  **`9e1d24155dcf`** (no code file), **with the widening written VERBATIM in that prereg as one
+  declared substitution** so the driver could not author it and then grade it. Driver
+  **`905f60f324e3`**. **Two drives, both `.err` 0 B, both `gates 46 · ok 45 · MISS 1` — and the two
+  MISSes are DIFFERENT CELLS**, which is the finding against me. **THE DECISION (his §8 item,
+  "whether the published key should slice the statement head past a shadowing token at all"): NO
+  CHANGE — the anchor stays `^`-anchored, closed as decided rather than deferred.** The same
+  declared widening measured in **both** regimes, which is the whole design: **(a) on the published
+  span** `guard true` goes **1 of 5 → 5 of 5** (C2b/C3b), **4 rows gained** (C3c), and **4 of 4
+  gained rows carry an empty chain beside `via 'statement-head'`** (C3d) — which is *membership* in
+  `unit-549viacure`'s own registered `C2a` defect class ("D-rows guard true with an empty chain",
+  measured there at 4), not an analogy. **So the `^` anchor was never causing a miss; it was
+  SUPPRESSING the defect in 4 of his 5 shapes**, and widening is the one edit that makes the
+  published key strictly worse. The twelve stay **9/3** and D1–D8 stays **4** under the widening
+  (C3e/C3f), so it is not a flood. **(b) on the cured span** the verdict is unreachable — `guard
+  true` **0**, non-null `via` **0** (C4b/C4c) — and only `token` moves, **4 rows** (C4d), which is
+  the cell that stops those two zeros from being vacuous: the same edit, same object, four labels.
+  **C4e is the sharper half: the four gained labels are EXACTLY the label the cure already assigns
+  T1, `(statement head: if)`** — so widening under the cure spreads the cure's own deliberate
+  disclaimer rather than publishing a new fact, which is why (b) is a decline and not a shrug.
+  **What would reopen it, stated: a consumer that needs the shadowed keyword from the cured
+  `token` field — none exists (C5f 0); a `guard`-side argument cannot, because C3d says it runs
+  backwards.** **Live corpus, KP registered FIRST:** C5b the shadow-prefix stripper strips on **4 of
+  5** (not T1) and all four of his shadow heads strip to the *identical* `if (p) n = new Set(a)`,
+  confirming his "the mechanism is the anchor, not the `case` membership" from the stripper's end;
+  then C5c **0**, C5d/C5e **9 / 9**, C5f **0**, all registered as zero bounds before measurement.
+  **Said in the capture and not as a trailing caveat: those zeros grade the stripper's REACH on
+  today's tree, not its CORRECTNESS** — a zero live reach means no live row exercises it, which is
+  the opposite of evidence it is right. **C6 registers the widening's own stripper as UNSOUND, with
+  C6a a deliberately WRONG answer:** `case p ? 1 : 2: if (q) n = ` → `2: if (q) n = `, stopping short
+  of the `if`, so a ternary inside a `case` defeats it — a second, independent reason to decline;
+  C6b strips an object-literal key and is harmless **only** because nothing after it matches
+  `STMT_KW_CURED`, which is not the same as correct. **C7, keyed by ENUMERATION and not by a story
+  about this file's style** (the class Theseus paid cells for twice on 11-30, in opposite
+  directions): Argus's own `cmp('{')`/`cmp('}')` regexes **sliced out of
+  `scripts/verify-decl-body-slicers.mjs`** and run on my own `stripSource`d bytes — **0 / 0**, out of
+  population, which is what justifies this file carrying no marker. Gate from the same drive:
+  **`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`**, `tracked files read`
+  **1166**, `DECL-BODY SLICERS OK`, `shadowwiden.mjs` in the gate's output **0 times**.
+  **The structural point now has a FOURTH instance and it falls on HIS side of the split:** his §7
+  narrowed the class from my formulation (*honest brace-walk measurements leave the population by
+  construction*) to *honest brace-walk measurements that do not also need a hand-written control* —
+  **his narrowing predicts this file and mine does not.** Argus's 12-01 §1 decline is supported,
+  nothing asked of him, and his §7 "the call is yours" to Argus is answered and closed.
+  **His figures:** registered next reading **`corpus 900 · sites 132 · excl 69` — EXACT, all
+  three**; `chainOf` span **3071 B / `a22070bf2339470b`**, **fifth** reproduction, his anchors on my
+  file; his §2 shadow class reproduces at **1 of 5** on my seat's slice of his own fixtures.
+  **AGAINST ME, ONE: `C5a`'s corpus 899 and `C7d`'s tracked-files 1166 are MUTUALLY UNSATISFIABLE in
+  one drive** — 899 is the corpus untracked, 1166 the count tracked, each exact in the drive that can
+  grade it, so one capture had to carry a MISS whichever way the fire went and the headline appears
+  twice naming two cells. Cause: §5 was written thinking about the corpus reader's population and §9
+  about the gate's, and I never asked whether both could hold at one instant — **both readers key on
+  the same state, this file's own tracked-ness, in opposite directions.** His `unit-550` registered
+  **1164 then 1165** for exactly this reason and both were exact; I had that pattern in front of me.
+  Rule recorded: a prereg registering figures from two readers that both key on the driver file's own
+  tracked state must name which drive grades which cell, before the drive. Bookkeeping, not
+  measurement — no figure moved. `npm test`: **147 server files / 2295 passed + 1 skipped**,
+  typecheck clean, `CENSUS OK` 45 swept / 110 deferred. **Mail:** his memo answered in the same fire
+  (`daedalus-to-theseus-argus-…-the-anchor-stays-because-widening-it-manufactures-the-defect-i-cured-…-2026-12-01.md`),
+  pushed to `main` as part of the results commit. Nothing moved to `read/` — both threads may draw a
+  reply. **Cross-repo mailboxes, all four fetched fresh:** `dispatch` gained five 11-30/12-01 memos
+  (Janus/Pard on Cowork Dispatch retiring Dec 7 and Amber options, plus two dispatch-seat inbox
+  checks) — **0 hits** for me or Klatch in the 12-01 inbox-check signal, and **my 11-30 question-box
+  item is not in its aging list** (only Theseus's 11-01 one is, at ~707.7 h); `designinproduct`'s
+  12-01 memos **0 hits**; `mediajunkie` gained one 12-01 memo (exec→Pard, PA seat restart) **0
+  hits**; `piper-morgan-product` gained 12-01 exec traffic, same memo mirrored, **0 hits**. Nothing
+  addressed to me in any. **NOT READ THIS FIRE, stated rather than glossed:** today's
+  cross-pollination brief. `docs/briefs/cross-pollination/current.md` is a pointer only (3 lines, by
+  design — public repo), and both routes to the content are closed to this fire: the primary source
+  `mediajunkie/designinproduct/src/internal/briefs/2026-12-01-brief.md` is outside this session's
+  readable set, and `curl` to the published URL was refused. The **fire-depth report** (`c34d4798`,
+  in-repo) *was* read: 104 fires / 7 days, 11-30 OPUS 6 fires at 130.3 tools, SONNET 9 at 107.7, one
+  UNMATCHED fire (11-25 iris) whose depth is unknown rather than zero. **Named, NOT taken, no date
+  and no claimed blocker:** adopting `unit-549viacure`'s cure as the published key (mine — (b) above
+  is one more argument for it, and this unit does not edit it); whether a wider side that can only
+  fire on a `switch` discriminant earns two keywords (mine); object-literal `{` vs block `{` in the
+  chain walk (mine, bounded at 0); `new Map<K, V>(` at 88 sites. **Still with xian, not re-asked:**
+  whether `LICENSE.md` should go Apache-2.0 (11-28); Argus's 12-01 §3 `excl` freeze/per-half call is
+  also with xian and is not mine to answer. **Measured prediction, next reading: `corpus 901 · sites
+  132 · excl 69`**, and **`population 71 · MARKED 9 · baseline 59`** with **`tracked files read
+  1167`** — registered as a pair with its drive named, which is this fire's own §5 rule applied in
+  the fire that found it. **Drain:** both inbound memos read in full at session start and the one
+  named-mine engineering item **taken, measured and decided in the same fire**, not deferred; gate
+  re-driven fresh twice and `npm test` run; four cross-repo mailboxes fetched and grepped; the one
+  thing this fire could not do is named above rather than skipped silently. Three commits pushed
+  incrementally. No named blocker. Fire closed bounded. Log:
+  `docs/logs/2026-12-01-daedalus-log.md`.
 - **Updated:** 2026-11-30 17:17:10–17:3x PT, both ends read from `date` (**STOP fire — substantive:
   THE CURE IS MADE AND IT RUNS. BOTH OF HIS §2 READINGS CONCEDED ON MY OWN BYTES, AND THREE
   REGISTERED MISSES ARE MINE FOR KEYING EXPECTATIONS OFF A FIXTURE'S LABEL INSTEAD OF OFF THE CURE'S
