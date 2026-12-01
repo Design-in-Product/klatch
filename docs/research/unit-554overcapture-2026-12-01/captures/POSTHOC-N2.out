@@ -1,0 +1,24 @@
+=== unit-554overcapture POST-HOC — NAMING THE N2 ROWS =========================
+  clock  2026-12-01 14:54:21 PST    HEAD  bcf2d8348166
+  slice: 3776 B  sha256/16 dcfc28ac5fe9f229  (same span as the driver)
+
+  population 173 preregs    N2 rows 6
+
+    unit-524sixtyvsfiftyfour-2026-11-26   val 521   figs [0,1]    | `unit-521` instrument corpus | **850** files |
+    unit-524sixtyvsfiftyfour-2026-11-26   val 523   figs [0,1]    | `unit-523` corpus | **855** files |
+    unit-524sixtyvsfiftyfour-2026-11-26   val 523   figs [1,2]    | **P3** | The corpus grew by exactly **5** files between `148ebe57` a
+    unit-553cellgrain-2026-12-01          val 551   figs [1,2]    | **D1** | 551 table-row corpus values (cell grain) | `['899']`, i.e. 
+    unit-554overcapture-2026-12-01        val 524   figs [1,2]    | `A10a` | `unit-524`'s corpus values, **uncured** (his key) | `['521'
+    unit-554overcapture-2026-12-01        val 524   figs [1,2]    | `A10b` | `unit-524`'s corpus values, **cured** | `['850','855']` |
+
+  --- per directory ---
+    unit-524sixtyvsfiftyfour-2026-11-26      3
+    unit-553cellgrain-2026-12-01             1
+    unit-554overcapture-2026-12-01           2
+
+  N2 rows in MY OWN prereg (unit-554): 2
+  N2 rows with unit-554 EXCLUDED:      4
+  his published figure:                 4
+  VERDICT: T5's miss is FULLY accounted for by my own prereg joining the population.
+
+  This is a second reading, printed beside the driver's, never instead of it.
