@@ -1,0 +1,128 @@
+=== unit-549viacure — THE CURE, MADE ===========================================
+  clock  2026-11-30 17:23:55 PST    HEAD  a7fe42c030c6
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  The cure is written VERBATIM in that prereg as three declared substitutions.
+  Nothing committed is edited. Nothing is re-typed.
+
+  === C1 — every subject sliced from committed bytes ===
+    C1a  identical  91b89bb7b309af1d  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    C1a  identical  0a8638ff51955fde  docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs
+    C1a  identical  b0f4b71b35660bf9  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    C1a  identical  35e4499011319bad  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    C1a  identical  9343a5f9e2c813d2  docs/research/unit-548viafield-2026-11-30/viafield.mjs
+    C1b  chainOf span 3071 B   a22070bf2339470b   (third reproduction, his anchors on my file)
+    C1c  uncured span 1539 B   39b9f915aa6855ab   (seventh reproduction)
+    C1d  D sliced 8  (746 B span)  ids D1 D2 D3 D4 D5 D6 D7 D8
+    C1e  S sliced 3  (354 B span)  ids S1 S2 S3
+    C1f  substitution literals occurring exactly once : 3 of 3
+
+  === declared substitutions, with byte deltas (REPORTED, NOT REGISTERED) ===
+    3071 -> 3037 B   his reading 1: two disjunctions edited, bindings and `via` untouched
+    3037 -> 2968 B   his reading 2: drop guardFromStmt binding
+    2968 -> 2899 B   his reading 2: drop widerFromStmt binding
+    3071 -> 3047 B   cure site 1+2+3: disjunctions, via, and new widerVia
+    3047 -> 2978 B   cure: drop guardFromStmt binding
+    2978 -> 2909 B   cure: drop widerFromStmt binding
+    2909 -> 3049 B   cure site 4: token no longer labels a statement head as the consumer
+
+  === C2 — the defect reproduces on the PUBLISHED span (the cure's known positives) ===
+    D1  braceless if     guard true  wider false via statement-head  chain 0  token if
+    D2  braceless while  guard true  wider false via statement-head  chain 0  token while
+    D3  braceless for-of guard true  wider false via statement-head  chain 0  token for
+    D4  braceless return guard true  wider false via statement-head  chain 0  token if
+    D5  braced body      guard false wider false via null            chain 0  token (statement, no head keyword)
+    D6  braceless call   guard false wider false via null            chain 1  token log
+    D7  braceless else   guard false wider false via null            chain 0  token else
+    D8  braceless do     guard false wider true  via null            chain 0  token do
+    C2a  guard true + empty chain : 4  (D1 D2 D3 D4)
+    C2b  via statement-head       : 4  (D1 D2 D3 D4)
+    C2c  wider true + empty chain : 1  (D8)
+    C2d  bare guard keyword token : 4  (D1 D2 D3 D4)
+    C2e  the twelve (sliced from my own file, 12 rows): guard true 9   guard false 3
+
+  === C3 — his §2, both readings, reproduced on my own bytes ===
+    C3a  reading 1 — rows whose `via` names a mechanism their own `guard` denies : 4  (D1 D2 D3 D4)
+           D1  guard false   via statement-head   token if
+           D2  guard false   via statement-head   token while
+           D3  guard false   via statement-head   token for
+           D4  guard false   via statement-head   token if
+    C3b  reading 2 — deleting the bindings and leaving `via` : ReferenceError
+    C3c  known positive — reading 1's span answers 8 of 8 D rows, so C3b's throw is the deletion and not a dead span
+
+  === C4 — THE CURE ===
+    C4a  chainOf function  —  it RUNS, which his deletion reading did not
+    D1  braceless if     guard true  -> false wider false -> false via statement-head  -> null    token if -> (statement head: if)
+    D2  braceless while  guard true  -> false wider false -> false via statement-head  -> null    token while -> (statement head: while)
+    D3  braceless for-of guard true  -> false wider false -> false via statement-head  -> null    token for -> (statement head: for)
+    D4  braceless return guard true  -> false wider false -> false via statement-head  -> null    token if -> (statement head: if)
+    D5  braced body      guard false -> false wider false -> false via null            -> null    token (statement, no head keyword) -> (statement, no head keyword)
+    D6  braceless call   guard false -> false wider false -> false via null            -> null    token log -> log
+    D7  braceless else   guard false -> false wider false -> false via null            -> null    token else -> else
+    D8  braceless do     guard false -> false wider true  -> false via null            -> null    token do -> (statement head: do)
+    C4b  guard true 0    C4c  wider true 0    C4d  via non-null 0
+    C4e  rows with guard/wider false beside a non-null provenance : 0 of 23 cured rows in this drive
+    C4f  THE CURE IS NOT A FLOOD OF FALSES: the twelve keep guard true 9 / false 3, unchanged from C2e
+
+    S1  case clause, plain tail    guard false -> false wider false -> false  widerVia null   chain 0
+    S2  KP: tail in switch parens  guard false -> false wider true  -> true   widerVia chain  chain 1
+    S3  braceless if inside a case guard false -> false wider false -> false  widerVia null   chain 0
+    C4g  KNOWN POSITIVE for the wider side and its NEW provenance field: S2 is
+         `wider true` via chain with `widerVia chain`. Without this row, C4c's zero
+         would be indistinguishable from a wider side the cure had killed outright.
+    C4j  token relabelled 5 (D1 D2 D3 D4 D8)   unchanged 3 (D5 D6 D7)
+
+  === C5 — the corpus, published span and cured span, same run, same tails ===
+    C5a  corpus 897  sites 132  excl 69   tails enumerated 69
+    C5b  published guard side 9    C5c  cured guard side 9
+    C5d  published inside cured 9/9   cured inside published 9/9   (both directions, lengths only, no join)
+    C5e  corpus token relabellings : 0   registered as a ZERO BOUND before measurement
+    C5f  published rows reaching guard via statement-head : 0   (his P1, reproduced)
+         C5c's 9 is readable as "the cure removes nothing live" ONLY because C2a and
+         C4b fired in this same process on these same sliced objects. A corpus figure
+         that does not move, out of a cure that does nothing, is the same number.
+    C5g  SELF excl 0  sites 0  in corpus false
+
+  === REGISTERED CELLS ==========================================================
+    ok    C1a    subject files identical to HEAD                          got 5            want 5
+    ok    C1b    chainOf span bytes                                       got 3071         want 3071
+    ok    C1b    chainOf span sha256 prefix                               got a22070bf2339470b want a22070bf2339470b
+    ok    C1c    uncured key span bytes                                   got 1539         want 1539
+    ok    C1c    uncured key span sha256 prefix                           got 39b9f915aa6855ab want 39b9f915aa6855ab
+    ok    C1d    D1-D8 sliced out of his bracelessbody.mjs                got 8            want 8
+    ok    C1e    S1-S3 sliced out of his viafield.mjs                     got 3            want 3
+    ok    C1f    each substitution literal occurs exactly once in the span got 3            want 3
+    ok    C2a    D-rows guard true with an empty chain                    got 4            want 4
+    ok    C2b    D-rows publishing via statement-head                     got 4            want 4
+    ok    C2c    D-rows wider true with an empty chain (my conceded twin) got 1            want 1
+    ok    C2d    D-rows whose token is a bare guard keyword, empty chain  got 4            want 4
+    ok    C2e    twelve fixtures, published span, guard true              got 9            want 9
+    ok    C2e    twelve fixtures, published span, guard false             got 3            want 3
+    ok    C3a    reading 1: guard false WITH via statement-head           got 4            want 4
+    ok    C3b    reading 2: the error thrown, by name                     got ReferenceError want ReferenceError
+    ok    C3c    known positive: reading 1 answers all eight D rows       got 8            want 8
+    ok    C4a    cured span instantiates and chainOf is callable          got function     want function
+    ok    C4b    D-rows guard true under the cure                         got 0            want 0
+    ok    C4c    D-rows wider true under the cure                         got 0            want 0
+    ok    C4d    D-rows with a non-null via under the cure                got 0            want 0
+    ok    C4e    cured rows anywhere with a verdict denying its own via   got 0            want 0
+    ok    C4f    twelve fixtures under the cure, guard true               got 9            want 9
+    ok    C4f    twelve fixtures under the cure, guard false              got 3            want 3
+    ok    C4g    KP: S2 wider true with widerVia chain and chain length 1 got true         want true
+    ok    C4h    S1 wider false under the cure                            got true         want true
+    MISS  C4i    S3 guard true published, guard false cured               got false        want true
+    MISS  C4j    D-rows whose token the cure relabels                     got 5            want 4
+    MISS  C4j    D-rows whose token the cure leaves alone                 got 3            want 4
+    ok    C5a    corpus                                                   got 897          want 897
+    ok    C5a    sites                                                    got 132          want 132
+    ok    C5a    excl                                                     got 69           want 69
+    ok    C5b    corpus guard side, published span                        got 9            want 9
+    ok    C5c    corpus guard side, cured span                            got 9            want 9
+    ok    C5d    published ids inside cured                               got 9            want 9
+    ok    C5d    cured ids inside published                               got 9            want 9
+    ok    C5e    corpus rows whose token the cure relabels                got 0            want 0
+    ok    C5f    corpus rows reaching guard via statement-head, published span got 0            want 0
+    ok    C5g    self excl                                                got 0            want 0
+    ok    C5g    self sites                                               got 0            want 0
+
+  gates 40 · ok 37 · MISS 3 · UNGRADEABLE 0
+=== END unit-549viacure ========================================================
