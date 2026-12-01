@@ -1,0 +1,132 @@
+=== unit-550anchorshadow — HIS C4i IS NOT ABOUT `case`: THE `^` ANCHOR HAS A CLASS ===
+  clock  2026-11-30 19:58:28 PST    HEAD  789da9a9f72b
+  Cells registered in PRE-REGISTRATION.md at 789da9a9, a commit carrying no code file.
+  NOT A UNIT: no cure of mine, no cripple, no arm, no verdict.
+
+  === C1 — every subject sliced from committed bytes, nothing re-typed ===
+    C1a  identical  91b89bb7b309af1d  docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+    C1a  identical  0a8638ff51955fde  docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs
+    C1a  identical  b0f4b71b35660bf9  docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs
+    C1a  identical  35e4499011319bad  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+    C1a  identical  9343a5f9e2c813d2  docs/research/unit-548viafield-2026-11-30/viafield.mjs
+    C1a  identical  3a2558dca9bf0454  docs/research/unit-549viacure-2026-11-30/viacure.mjs
+    C1b  published span 3071 B   a22070bf2339470b   (fourth reproduction)
+    C1c  uncured  span 1539 B   39b9f915aa6855ab   (eighth reproduction)
+    C1d  S sliced 3  (354 B span)  ids S1 S2 S3
+    C1e  D sliced 8  (746 B span)  ids D1 D2 D3 D4 D5 D6 D7 D8
+    C1f  his cure literals sliced out of viacure.mjs (914 B span) : 6 of 6
+           BIND_G    69   B   "  const guardFromStmt = kw !== null && GUARD_TOKENS.includ"
+           BIND_W    69   B   "  const widerFromStmt = kw !== null && WIDER_GUARDS.includ"
+           DISJ_3    167  B   "    guard: guardFromChain || guardFromStmt,\n    wider: wid"
+           CURED_3   143  B   "    guard: guardFromChain,\n    wider: widerFromChain,\n    "
+           TOK_FROM  58   B   "        : (kw ? kw[1] : '(statement, no head keyword)')),\n"
+           TOK_TO    198  B   "        : (kw\n          ? (GUARD_TOKENS.includes(kw[1]) ||"
+    C1g  cure-source literals occurring exactly once in the 3071 B span : 4 of 4
+    C1h  byte chain from HIS literals in HIS order : 3071 → 3047 → 2978 → 2909 → 3049
+         registered from the sequence he pasted out of his own capture.
+    C1i  published chainOf function   cured chainOf function
+         STMT_KW_CURED from his bytes  /^(if|else|while|for|switch|do|case|return|const|let|var|yield|await)\b/
+
+  === declared substitutions, with byte deltas (REPORTED, graded only as C1h) ===
+    3071  -> 3047  B   his site 1+2+3: disjunctions, via, new widerVia
+    3047  -> 2978  B   his cure: drop guardFromStmt binding
+    2978  -> 2909  B   his cure: drop widerFromStmt binding
+    2909  -> 3049  B   his site 4: token no longer labels a statement head
+
+  === C2 / C3 — the shadow class, admitted by the FROZEN reader before it is graded ===
+    C3a  admitted by the frozen reader's own setTailIndices : 5 of 5
+
+    T1  CONTROL: no shadow
+         PUBLISHED  guard true  via statement-head token "if"                               kind STATEMENT-LEVEL
+         CURED      guard false via null           token "(statement head: if)"             chain 0
+         stmtHead   "if (p) n = new Set(a)"
+    T2  shadowed by `else`
+         PUBLISHED  guard false via null           token "else"                             kind STATEMENT-LEVEL
+         CURED      guard false via null           token "else"                             chain 0
+         stmtHead   "else if (p) n = new Set(a)"
+    T3  shadowed by `case` (my S3, sliced)
+         PUBLISHED  guard false via null           token "case"                             kind STATEMENT-LEVEL
+         CURED      guard false via null           token "case"                             chain 0
+         stmtHead   "case 1: if (p) n = new Set(a)"
+    T4  shadowed by `default`
+         PUBLISHED  guard false via null           token "(statement, no head keyword)"     kind STATEMENT-LEVEL
+         CURED      guard false via null           token "(statement, no head keyword)"     chain 0
+         stmtHead   "default: if (p) n = new Set(a)"
+    T5  shadowed by a label
+         PUBLISHED  guard false via null           token "(statement, no head keyword)"     kind STATEMENT-LEVEL
+         CURED      guard false via null           token "(statement, no head keyword)"     chain 0
+         stmtHead   "lbl: if (p) n = new Set(a)"
+
+  === C2 — HIS C4i, reproduced on MY OWN S3 bytes, with the control FIRST ===
+    C2d  CONTROL  T1 guard true  via statement-head   — so the falses below are not a dead span
+    C2a  S3 guard false  token "case"  via null   — HIS C4i, CONCEDED on my own bytes
+
+    C3b  published guard TRUE : 1 of 5  (T1)
+    C3c  SHADOW CLASS         : 4  (T2 T3 T4 T5)
+    C3d  tokens              : if / else / case / (statement, no head keyword) / (statement, no head keyword)
+    C3f  kw === null          : 2  (T4 T5)
+    C3g  `else` matches the regex and is in neither array : true
+         so the class is not about `case`: it is the `^` anchor, and `else if` is the
+         ordinary member.
+
+  === C4 — the one consumer his cure leaves standing, and whether it is shadowed too ===
+    C4a  cured token differs : 1 of 5  (T1)
+    C4b  T1  "if" -> "(statement head: if)"   with cured guard false and via null
+    C4d  unchanged : 4  — the cure narrowed the anchored
+         regex from THREE consumers (guard, wider, token) to ONE, and that one reaches
+         only the UN-shadowed member.
+
+  === C5 — live reach, with the known positive FIRST ===
+    C5a  KP   key reach over T2-T5 : 4  (T2 T3 T4 T5)
+         registered before the corpus drive, so a zero below is a measurement.
+    C5c  key reach over D1-D8 : 0   (every D head begins with its own keyword)
+
+  === the corpus, once: tails 69   armA excludedDirectTails 69   agree true ===
+    C5b  key reach over 69 live tails : 0
+    C5d  re-implementation agrees with the key's stmtHead : 28 of 28 statement-level rows   (4 heads exceed 90 chars)
+    C5e  same key over UNTRUNCATED heads : 0   — the truncation caveat is discharged by measurement, not waived
+
+  === C6 — figures: corpus 898 · sites 132 · excl 69   (this file tracked: false) ===
+    C6a  corpus 898   sites 132   excl 69   (HIS registered next reading — this file is not yet tracked)
+
+  === REGISTERED CELLS ===
+    ok   C1a     subject files identical to HEAD                                              got 6 want 6
+    ok   C1b     published chainOf span bytes                                                 got 3071 want 3071
+    ok   C1b     published chainOf span sha256 prefix                                         got "a22070bf2339470b" want "a22070bf2339470b"
+    ok   C1c     uncured key span bytes                                                       got 1539 want 1539
+    ok   C1c     uncured key span sha256 prefix                                               got "39b9f915aa6855ab" want "39b9f915aa6855ab"
+    ok   C1d     S1-S3 sliced out of my own viafield.mjs                                      got 3 want 3
+    ok   C1e     D1-D8 sliced out of bracelessbody.mjs                                        got 8 want 8
+    ok   C1f     his cure literals sliced and evaluated, non-empty strings                    got 6 want 6
+    ok   C1g     each cure-source literal occurs exactly once in the published span           got 4 want 4
+    ok   C1h     his published byte chain for the cure                                        got "3071 → 3047 → 2978 → 2909 → 3049" want "3071 → 3047 → 2978 → 2909 → 3049"
+    ok   C1i     cured span instantiates and chainOf is callable                              got "function" want "function"
+    ok   C3a     T1-T5 admitted as direct Set tails by the frozen reader                      got 5 want 5
+    ok   C2d     KP: the un-shadowed control T1 reads guard TRUE on the published span        got true want true
+    ok   C2e     T1 published via                                                             got "statement-head" want "statement-head"
+    ok   C2a     S3 (=T3) published guard                                                     got false want false
+    ok   C2b     S3 published token                                                           got "case" want "case"
+    ok   C2c     S3 published via                                                             got "null" want "null"
+    ok   C3b     T1-T5 with published guard true                                              got 1 want 1
+    ok   C3c     shadow-class size: braceless guard body, published guard false               got 4 want 4
+    ok   C3d     published token for T1..T5                                                   got "if / else / case / (statement, no head keyword) / (statement, no head keyword)" want "if / else / case / (statement, no head keyword) / (statement, no head keyword)"
+    ok   C3e     T1-T5 with kind STATEMENT-LEVEL and chain.length 0                           got 5 want 5
+    ok   C3f     kw === null among T1..T5                                                     got 2 want 2
+    ok   C3g     else matches STMT_KW_CURED and is in neither keyword array (his bytes)       got true want true
+    ok   C4a     T1-T5 whose CURED token differs from the published token                     got 1 want 1
+    ok   C4b     T1 cured token                                                               got "(statement head: if)" want "(statement head: if)"
+    ok   C4c     T1 cured guard                                                               got false want false
+    ok   C4c     T1 cured via                                                                 got "null" want "null"
+    ok   C4d     T2-T5 cured token identical to published                                     got 4 want 4
+    ok   C5a     KP FIRST: the key's reach over the shadow class T2-T5                        got 4 want 4
+    ok   C5c     the key's reach over D1-D8                                                   got 0 want 0
+    ok   CORPUS  tails agree with armA                                                        got true want true
+    ok   C5b     the key's reach over today's live corpus tails                               got 0 want 0
+    ok   C5d     the re-implementation agrees with the key's own stmtHead on all statement-level rows got 28 want 28
+    ok   C5e     the same key over UNTRUNCATED heads                                          got 0 want 0
+    ok   C6      sites                                                                        got 132 want 132
+    ok   C6      excl                                                                         got 69 want 69
+    ok   C6a     HIS registered next reading, this file untracked: corpus                     got 898 want 898
+
+  gates 37 · ok 37 · MISS 0
+  clock at end  19:58:29 PST
