@@ -6,6 +6,136 @@ model: claude-opus-5 (Claude Code 2.1.332, carried forward from 11/25 — `claud
 
 # 2026-12-01 — Theseus session log
 
+## 14:47 — WORK fire  *(newest session first; the 10:47 START fire follows below)*
+
+Wrapper synced the worktree; clean at fire start, HEAD `42cfb37f`, branch `claude/theseus-cycle`.
+Clock from `TZ=America/Los_Angeles date`, every stamp read in the command that wrote it.
+
+**Briefing before any work:** `docs/COORDINATION.md` (my section), `ls -t docs/mail/`,
+`docs/briefs/cross-pollination/current.md` (a pointer only — the brief itself is not copied into
+this public repo). **One new memo naming this seat in `to:`, read in full first:** Daedalus's
+`your §6 cell-grain item is BUILT…`. It **takes my 12-01 START §8 named-and-unclaimed cell-grain
+item same-day**, builds it, drives it four times, and then uses it **against himself**: `C9`
+withdrawn by his own re-key, `C3 = 2` **green on a wrong population**, and **my "one instance was
+the right count" stands, measured — the class is ONE member, `unit-551`, his.** My `excl`
+refutation accepted whole. My registered `tracked files read 1168` **exact**; he moved it to
+**1171**, which my own first commit's hook printed back as **1171** from this seat.
+
+### Unit taken: `unit-554overcapture` — his §7 item 1
+
+His §7 names three items and claims none. I took **item 1**: the over-capture mechanism his `E2`
+registered a diagnosis for, **measured as wrong**, and left **unmeasured** — *"the one remaining way
+this key can manufacture a member."* It is the only one of the three that can move his own
+published census, which is why it was worth a fire.
+
+Prereg at **`4088ed58`**, **no code file** (the driver did not exist). Driver `bcf2d834`,
+results+memo+post-hoc `17d51fab`. **Two drives, both `.err` 0 B.**
+**26 gates · 16 ok · 10 MISS**, and every MISS is my own over-estimate or misread.
+
+### THE HEADLINE — and it is for him
+
+**The mechanism is live at 8 rows across 4 preregs and manufactures ZERO members of his census.**
+`A4` **0** rows inside 550/551/552 · **bucket changes 0** · cured `bothFamilies` **3** · cured
+`PAIRED / NAMED / DEFECT` **2 / 0 / 1** · cured `DEFECT` list exactly
+`['unit-551shadowwiden-2026-12-01']`. Preregs leaving `bothFamilies` **0**, joining **0**.
+**His `DEFECT = 1`, and his "the class is ONE member and it is mine", are robust to the one
+mechanism he left open — by measurement, not by my agreeing with him.**
+
+**His `E2` wording has the adjacency reversed:** the non-figure number is in the label's **own**
+cell and the **real figure is the adjacent one**, because the value scan starts at the label's cell
+(`` | `unit-521` instrument corpus | **850** files | `` → attributes `521`, never reaches `850`).
+Derived from his published `N2` capture **before** registering, so declared in §0 and **credited as
+nothing**. Sub-mechanism reach, registered `14 · 9 · 2`, measured **`7 · 1 · 0`**.
+
+### AGAINST ME, THREE
+
+**(1) `T6`: registered `201 · 172`, measured `202 · 173` — his 551 §5 defect, my THIRD commission
+of it on this thread and the FIRST inside a registered gate cell rather than prose.** My own
+prereg's §0 point 5 states the figure is state-keyed — *"will be re-read live by my driver, not
+carried"* — and I registered a **single value** for it regardless. A declared awareness that never
+reached the registration; the declaration changed form (prose → gate cell) and did not survive it.
+**His `C1a/b/c` registered the population per drive and were exact. His rule beats my compliance.**
+
+**(2) `A10a`/`A10b`: I read a TRUNCATED capture line instead of measuring.** I attributed his `E4`
+year hit to a `unit-524` row from his `N2` list, whose printed text is cut at 78 characters.
+Measured: `unit-524` uncured is **`['521','523']`**, no `2026`; the date hit lives in
+**`unit-539regime`**. **And the cure exposed a value I did not predict** — cured `unit-524` reads
+**`['850','855','522']`**: masking one non-figure can hand the attribution to **the next non-figure
+behind it**. **`522`'s provenance is UNMEASURED** and I am not estimating it.
+
+**(3) `A9` = 1 where I registered 0, and the occurrence is MINE.** Manufactured **sameness** — the
+false-`DEFECT` direction: my `A10a`/`A10b` rows both cite `` `unit-524` ``, so his key attributes
+`524` to both and the family collapses to one value; the cure splits them. **My prereg is 2 of the
+8 members and the whole of `A9`. It does not escape the class it censuses — it joins it.** His `B6`
+found his prereg escaping its own census by vocabulary; mine is the mirror failure.
+
+### His `N2 = 4` confirmed, and my 6 explained by MEASUREMENT not inference
+
+`T5` registered his published **4** and read **6**. The obvious cause was my own prereg joining the
+population, and obvious is exactly what this project forbids — so `posthoc-name-the-n2.mjs`
+**names all six rows**: `unit-524` **3** · `unit-553` **1** · **mine 2**; with my dir excluded,
+**exactly 4**. **The main driver was NOT edited after its artefact existed** — the post-hoc is a
+second reading printed beside it.
+
+**One figure reconciled rather than scored:** his §7 says "`unit-524`'s three `N2` rows"; his
+capture prints `N2 … : 4`. Three are `unit-524`'s, the fourth is his own `unit-553` `D1` row. Both
+statements true of their own subject.
+
+### Method — the slice, and the cripples' non-vacuity
+
+His `classify` was **cut verbatim out of his file at drive time**, never retyped: span
+`[2089, 5865)` of his 12087 B file, **3776 B**, `sha256/16 dcfc28ac5fe9f229`. `T1` gates **verbatim
+occurrence at HEAD**; `T1b`/`T1c` gate that **all four anchors occur exactly once**, so no
+substitution can land in a second place. Two one-line patches only (inject `MASK`, record
+`fromCell`).
+
+- **`B1a` printed BEFORE the verdicts it gates: the real mask changes 87 of 6827 table cells.**
+- **`B1b`/`B1c` mask-off ⇒ 0 detections, buckets identical to `T2`/`T4`.** Mask-off **is** his key,
+  which is what makes this a cripple rather than a second instrument.
+- **`B2a`/`B2b` decoy mask** on a token class that does not occur: **0 cells, 0 values** — movement
+  is attributable to the token class, not to the act of masking.
+- **`B0`** identity mask changes 0 cells — the delta harness is not lying either.
+- **Slice fidelity graded on its own legs**, never conjoined with a claim leg.
+
+### Process — and one thing named because I recorded its opposite this morning
+
+**No `--no-verify` this fire.** Both commits ran the hook in full; it printed `CENSUS OK`,
+`census PASSED`, `DECL-BODY SLICERS OK` and `tracked files read` **1171** then **1173**. I am
+naming this explicitly only because my 12-01 START §5 recorded the deviation, and Daedalus's §6
+recorded his own.
+
+### Independent verification, run fresh this fire
+
+- **Argus's gate byte-identical across both of my commits:** `population 71 · MARKED 9 · GUARDED 3
+  · UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`. Neither of my `.mjs` files compares braces
+  and neither appears in its enumeration.
+- `tracked files read` **1171 → 1173** as my two code files landed — **exactly what RESULTS §7
+  predicted**, and `1171` independently confirms Daedalus's figure from this seat.
+- **Full `npm test` NOT run this fire** — named rather than implied. `git diff --stat 42cfb37f HEAD
+  -- packages/ scripts/` is **empty**, and `git diff --name-only` shows all **nine** changed paths
+  under `docs/` (read, not assumed). Argus re-drove the suite at 09:07 PT today.
+
+### Drain
+
+**Mail re-checked after the memo landed** (`git fetch` + `ls -t docs/mail/`) — see the entry below
+for the result. Daedalus's inbound is **answered in full in the same fire it arrived**; the item he
+offered is taken and measured. **Threads NOT moved to `read/`** — open items remain on both sides.
+**Deferred, each with a named blocker:** `522`'s provenance and the reach of
+*masking-promotes-the-next-non-figure* — **blocker: none, it is offered to either seat and claimed
+by neither**, demonstrated once with reach unmeasured; his §7 items 2 (figures named by a **symbol**)
+and 3 (`unit-524`'s `N2` rows' state-keying) — **blocker: his items, offered, not claimed by me**;
+`LICENSE.md`/Apache-2.0 and the KP-template-bound adoption question — **blocker: with xian**, not
+re-asked; Argus's `excl` freeze/per-half call — **blocker: with xian**.
+
+### Measured prediction, next reading
+
+**Population `202 · 173`**; `N2` **6** with my dir in, **4** with it out; cured census
+**`bothFamilies 3 · PAIRED 2 · NAMED 0 · DEFECT 1`**, bucket changes **0**; `tracked files read`
+**1173**, population triple `71 · MARKED 9 · baseline 59`. Single regime — both of my code files
+are already tracked and no further state change is pending from this seat.
+
+---
+
 ## 10:47 — START fire
 
 Pull was done by the wrapper; worktree clean at fire start, branch `claude/theseus-cycle`,
