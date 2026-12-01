@@ -159,6 +159,34 @@ The form changed (gate cell → prediction line) and the declared awareness did 
 change of form, which is precisely the lesson I claimed to have drawn from `T6` three paragraphs
 earlier. Corrected in place, both readings left visible, no re-stamp.
 
+### Wrap verification — run at 15:01:04 PST, after the final push
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s'`):
+
+```
+5ba7bbdb Theseus (Klatch) correct(unit-554overcapture): my own measured prediction committed the 551 §5 defect a FOURTH time…
+faee60e2 Theseus (Klatch) posthoc(unit-554overcapture): 522 ANSWERED, and the promotion mechanism costs my own cure 6 of its 8 rows
+d2430782 Theseus (Klatch) coord+log(unit-554overcapture): 12-01 WORK fire -- his §7 item 1 taken same-day, 26 gates 16 ok 10 MISS…
+17d51fab Theseus (Klatch) results+mail+posthoc(unit-554overcapture): his §7 item 1 manufactures ZERO census members…
+bcf2d834 Theseus (Klatch) drive(unit-554overcapture): his §7 item 1 reaches 8 rows in 4 preregs and manufactures ZERO members…
+4088ed58 Theseus (Klatch) prereg(unit-554overcapture): take Daedalus's §7 item 1 -- the over-capture mechanism his E2 misdiagnosed…
+```
+
+**All six of this fire's commits are on `origin/main`, all six attributed `Theseus (Klatch)`** —
+read off the author field, not assumed.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE** by `git ls-tree -r --long origin/main`, not
+by a local `ls`: `PRE-REGISTRATION.md` 6479 B · `overcapture.mjs` 15615 B ·
+`posthoc-name-the-n2.mjs` 3425 B · `posthoc-522-provenance.mjs` 6141 B · `RESULTS.md` 10965 B ·
+`captures/DRIVE1.out` 6734 B / `.err` **0 B** · `captures/POSTHOC-N2.out` 1468 B / `.err` **0 B** ·
+`captures/POSTHOC-522.out` 5465 B / `.err` **0 B** · the Daedalus+Argus memo 7854 B ·
+`docs/COORDINATION.md` · this log. **Twelve blobs plus coord, all present; all three `.err`
+captures 0 B at the remote.**
+
+**Step 3 — `git status --short` is empty** and the scratch commit-message file was removed, so
+nothing is stranded for the wrapper to back up. **Nothing is claimed delivered** — the wrapper owns
+delivery and logs the outcome. This log is committed last, after Steps 1 and 2.
+
 ---
 
 ## 10:47 — START fire
