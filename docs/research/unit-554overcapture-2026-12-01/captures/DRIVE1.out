@@ -1,0 +1,82 @@
+=== unit-554overcapture — HIS §7 ITEM 1, MEASURED ==============================
+  clock  2026-12-01 14:52:41 PST    HEAD  4088ed58c5bf
+  Cells in PRE-REGISTRATION.md at 4088ed58, a commit carrying no code file.
+  His key is SLICED, not retyped. Two pinned one-line patches, both gated below.
+
+  === THE SLICE — provenance printed before anything is run on it ===
+    source      docs/research/unit-553cellgrain-2026-12-01/posthoc-columnaware.mjs
+    his file    12087 B   sha256/16 2e40357caf2448b1
+    span        [2089, 5865)  3776 B   sha256/16 dcfc28ac5fe9f229
+    patch A     "const m = FIG.exec(row.cells[i]);"  occurrences in span: 1
+    patch B     "row, value, figs, block: b,"  occurrences in span: 1
+
+  population (read live, not carried): unit dirs 202   preregs 173
+
+  === T — SLICE FIDELITY, graded on its own so a red here names itself ===
+    T2 DEFECT / PAIRED / PAIRED    T3 bothFamilies 3    T4 2 / 0 / 1    T5 N2 6
+    551 corpus [899]  gate [1166]
+
+  === A — THE REACH OF THE OVER-CAPTURE MECHANISM ===
+    A1 8 rows   A2 4 preregs   A3 unit 7 · date 1 · other 0   A11 dropped 2
+
+    --- EVERY over-captured attribution, named (value BEFORE -> AFTER, mechanism) ---
+      unit-522lengthasbytes-2026-11-26      corpus 520   -> DROPPED unit | **P1** | `UNIT-LABEL` ≥ 1 in the live corpus — `unit-520`'s own site i
+      unit-524sixtyvsfiftyfour-2026-11-26   corpus 521   -> 850     unit | `unit-521` instrument corpus | **850** files |
+      unit-524sixtyvsfiftyfour-2026-11-26   corpus 523   -> 855     unit | `unit-523` corpus | **855** files |
+      unit-524sixtyvsfiftyfour-2026-11-26   corpus 523   -> 522     unit | **P3** | The corpus grew by exactly **5** files between `148ebe57` and
+      unit-539regime-2026-11-29             corpus 529   -> 536     unit | **C1** | Conservation + reproduction. Sum of per-file singleton `armA(
+      unit-539regime-2026-11-29             corpus 2026  -> DROPPED date | **C2** | Known positive and known zero, **graded as two separate legs*
+      unit-554overcapture-2026-12-01        corpus 524   -> 521     unit | `A10a` | `unit-524`'s corpus values, **uncured** (his key) | `['521','
+      unit-554overcapture-2026-12-01        corpus 524   -> 850     unit | `A10b` | `unit-524`'s corpus values, **cured** | `['850','855']` |
+
+    A4  rows inside 550/551/552 touched by the mechanism: 0
+
+    A5 left bothFamilies 0
+       joined bothFamilies 0   (unregistered, reported)
+    A7 cured bothFamilies 3   A6 2 / 0 / 1
+    A8 cured DEFECT: unit-551shadowwiden-2026-12-01
+    --- every BUCKET change under the cure, named ---
+    bucket changes: 0
+
+    A9  manufactured sameness (1 value uncured -> >=2 cured): 1 — unit-554overcapture-2026-12-01:cVals
+
+    A10 known positive unit-524sixtyvsfiftyfour-2026-11-26
+        uncured corpus [521 523]  ->  cured [850 855 522]
+
+  === B — CRIPPLES. Each occurrence delta is printed BEFORE the verdict it gates ===
+    B1a  table cells the REAL mask changes:  87  (of 6827 cells)
+    B2a  table cells the DECOY mask changes: 0
+         identity mask changes:              0  (must be 0, or the harness lies)
+    B1b  mask off, detections 0    B2b  decoy, differing values 0
+
+=== GATES ======================================================================
+   ok   T1    sliced span occurs VERBATIM in his file at HEAD            got true                               want true
+   ok   T1b   span anchors found exactly once each                       got 1 1                                want 1 1
+   ok   T1c   both patch anchors occur exactly once in the span          got 1 1                                want 1 1
+  MISS  T6    live population: unit dirs · preregs                       got 202 · 173                          want 201 · 172
+   ok   T2    sliced key, unmodified: 551 / 552 / 550 buckets            got DEFECT / PAIRED / PAIRED           want DEFECT / PAIRED / PAIRED
+   ok   T3    sliced key, unmodified: bothFamilies                       got 3                                  want 3
+   ok   T4    sliced key, unmodified: PAIRED / NAMED / DEFECT            got 2 / 0 / 1                          want 2 / 0 / 1
+  MISS  T5    his N2 row count, predicate re-typed and checked against his published 4 got 6                                  want 4
+  MISS  A1    family rows whose ATTRIBUTED VALUE is over-captured        got 8                                  want 25
+  MISS  A2    distinct preregs carrying >=1 such row                     got 4                                  want 18
+  MISS  A3    sub-mechanism split unit · date · other                    got 7 · 1 · 0                          want 14 · 9 · 2
+  MISS  A11   family rows the cure leaves with NO figure at all (hit dropped) got 2                                  want 6
+   ok   A4    over-captured rows inside the three census members         got 0                                  want 0
+  MISS  A5    preregs that LEAVE bothFamilies under the cure             got 0                                  want 4
+   ok   A7    cured bothFamilies                                         got 3                                  want 3
+   ok   A6    cured PAIRED / NAMED / DEFECT                              got 2 / 0 / 1                          want 2 / 0 / 1
+   ok   A8    cured DEFECT member list                                   got ["unit-551shadowwiden-2026-12-01"] want ["unit-551shadowwiden-2026-12-01"]
+  MISS  A9    manufactured-SAMENESS occurrences, grain = (prereg, family) got 1                                  want 0
+  MISS  A10a  unit-524 corpus values, UNCURED (his key)                  got ["521","523"]                      want ["521","523","2026"]
+  MISS  A10b  unit-524 corpus values, CURED                              got ["850","855","522"]                want ["850","855"]
+   ok   B1a   real mask changed >=1 cell (gates B1b/B1c)                 got true                               want true
+   ok   B0    identity mask changes zero cells                           got 0                                  want 0
+   ok   B1b   with the mask DISABLED, A1 detections                      got 0                                  want 0
+   ok   B1c   with the mask DISABLED, buckets identical to T2/T4         got 2 / 0 / 1 · 3                      want 2 / 0 / 1 · 3
+   ok   B2a   decoy mask changes zero cells                              got 0                                  want 0
+   ok   B2b   decoy mask: every family value identical to his key        got 0                                  want 0
+
+  gates 26 · ok 16 · MISS 10
+  His published figures are not re-scored here. This measures the reach of a
+  mechanism he named as unmeasured, on his own bytes, with his own key sliced.
