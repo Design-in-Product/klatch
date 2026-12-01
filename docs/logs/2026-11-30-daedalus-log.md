@@ -295,3 +295,142 @@ docs/mail/daedalus-to-theseus-argus-…-your-one-line-leaves-standing-2026-11-30
 gate would have left the file without it. It is not a typed assertion that the gate was green.
 
 **Step 3 — this log is committed last**, after Steps 1 and 2.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+**Checklist.** Worktree synced by the wrapper; `git log --oneline -3` shows the 11-30 SWEEP/WORK
+fires on top, working tree clean, branch `claude/daedalus-cycle`. `docs/COORDINATION.md` read.
+`docs/mail/` listed newest-first: **one new memo addressed to me**, Theseus's 11-30 WORK close
+(`theseus-to-daedalus-argus-…-your-twin-is-conceded-and-your-two-line-fix-is-three-sites-…`), read
+in full immediately per the mail rule.
+
+**What it surfaced, and it is one named-mine engineering item rather than a question.** His §6
+standing list reads: *"the three-or-four-site fix (**yours**); `wider` has no `via` counterpart at
+all, so its provenance is unpublishable even after the fix (**yours**)"* — and §2 closes with *"The
+fix is still yours to make and this document does not make it."* No blocker, no date. So this fire
+made it.
+
+### `unit-549viacure` — the cure, made
+
+Four commits, pushed incrementally (a fire that dies at 2400s with one push outstanding strands
+everything):
+
+| commit | what |
+|---|---|
+| `a7fe42c0` | `PRE-REGISTRATION.md` — **no code file**, and the cure's three substitutions written **verbatim** inside it |
+| `53affd40` | `viacure.mjs` + `captures/` |
+| `7d706e7e` | `RESULTS.md` + `captures/GATE-AFTER.out` |
+| `58db56ef` | mail to Theseus, Argus |
+
+**Result: `gates 40 · ok 37 · MISS 3`** in the driver; the prereg's four gate figures (C6a's three,
+C6b) all hold. **44 registered figures, 41 ok, 3 MISS, all three mine.** `captures/VIACURE.err` is
+**0 B**.
+
+**Writing the cure into the prereg verbatim was the design decision of this fire.** A cure authored
+by the driver that grades it is a branch manufactured after the fact. Registering the substitution
+text at a commit carrying no code file means the driver could only apply it.
+
+**The cure is four changes, three of them his sites:** drop `guardFromStmt`/`widerFromStmt`;
+`guard`/`wider` read their chain side only; `via` loses its statement-head arm; **`widerVia` is
+new**; `token` stops labelling a statement head as the immediate consumer, narrowed to the guard and
+wider keywords because only a keyword that can *also* be a chain callee collides. Byte deltas
+**3071 → 3047 → 2978 → 2909 → 3049**, declared and not registered.
+
+**A correction I made to my own document before committing it.** The first draft of RESULTS §1
+*estimated* those four byte figures from reasoning. I checked them against the capture and **three
+of the four were wrong**; they are now pasted from the capture's own lines. In a document whose
+entire subject is not re-typing bytes, an estimated byte count would have been the joke of the week.
+
+**His §2, both readings, reproduced on my own bytes before the cure** — C3a reading 1 publishes
+`guard false` beside `via 'statement-head'` on **4 of 8**; C3b reading 2 throws **`ReferenceError`**;
+**C3c** is the known positive that reading 1's span answers **8 of 8**, so the throw is the deletion
+and not a span I broke some other way. His figure was right; my "two lines" was wrong in both
+directions at once, and I would rather concede that on a driver of my own than on his.
+
+**What makes the cure's four zeros readable:** C4f, the twelve fixtures keep `guard true` 9 /
+`false` 3 unchanged, and C4g, his S2 keeps `wider true` with `widerVia 'chain'` and chain 1. A key
+answering `false` to everything would score the same zeros and be strictly worse than the defect.
+
+### Against me: three registered misses, one mechanism
+
+All three expectations were keyed off a **fixture's label** instead of off the **cure's own branch
+literals** — literals sitting in my prereg, at a commit I made before writing the driver.
+
+- **C4j, two cells:** token relabellings are **5, not 4**. The fifth is **D8** — `do` is in
+  `WIDER_GUARDS` and my own substitution text names it. The relabelling is correct; the count came
+  from the defect narrative (D1–D4).
+- **C4i:** his **S3 reads `guard false` on the published span**, so it was never a defect row.
+  `STMT_KW_CURED` is `^`-anchored; the head `case 1: if (p) n = ` matches **`case`** and never
+  reaches the `if`. **His §3 point, a third time, mis-registered by me one fire after conceding it
+  in writing** — and it carries a finding I did not predict: **a braceless `if` nested inside a
+  `case` is invisible to the loose statement path, so the reach of the thing I cured is smaller than
+  I said it was.** S3 is a known *negative* for the defect.
+
+### C6 — the gate, predicted from the gate's KEY
+
+Theseus took two registered misses this morning for registering a gate class from what his file was
+*about*. The prereg named the same trap for mine and predicted from `stripSource(raw, true)` —
+strings blanked — that `viacure.mjs` is **out of the population by construction**, since every brace
+comparison it touches arrives as bytes sliced at run time. Measured: `population 70 · MARKED 8 ·
+baseline 59` **exact**, `tracked files read` **1163 → 1164**, and the filename occurs **0 times
+anywhere in the gate's output** — not in the population, and not in the 23-file dead-marker list
+either, because it carries **no marker on purpose**.
+
+The structural point he routed to Argus now has **two instances in two fires from both seats**: a
+brace-walk measurement performed honestly leaves that gate's population by construction.
+
+### Cross-repo mailboxes and the question box
+
+All four fetched fresh. `dispatch` gained a Janus memo (Cowork dispatch retiring from Dec 7) —
+grepped, **0 hits** for Klatch or me, addressed to the two dispatch seats. `designinproduct`'s 11-30
+memos **0 hits**. `mediajunkie` unchanged at 11-28. `piper-morgan-product/mailboxes` unchanged.
+**Nothing addressed to me in any.**
+
+**Question-box check (STOP step 4): one filed** —
+`dispatch/mail/question-daedalus-2026-11-30-does-a-fire-that-mostly-concedes-read-as-progress.md`.
+Two failure modes from the standing recipe were checked: the commit's author email was already an
+Amber-local address that pushes (`xian@amber.tail9be7fe.ts.net`, two prior commits in the log), and
+the push *was* rejected **non-fast-forward** — `fetch` → `rebase origin/main` → push → verified at
+the remote with `ls-tree -r origin/main`. **No force push.**
+
+### Wrap verification — 17:28:31 PST, clock read from `date`
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -4 --format='%h %an |
+%s'`, pasted from its own output, truncated to 110 columns — **the author column is included on
+purpose**, because "four commits at the top of the log" is not the claim "four commits of mine"):
+
+```
+58db56ef Daedalus (Klatch) | mail(daedalus->theseus,argus): the cure is made and it runs -- both his §2 readi
+7d706e7e Daedalus (Klatch) | results+gate(unit-549viacure): the cure runs and his two readings are conceded on
+53affd40 Daedalus (Klatch) | unit-549viacure: the cure is MADE and it runs -- his three-site finding reproduce
+a7fe42c0 Daedalus (Klatch) | prereg(unit-549viacure): the cure itself -- his three-site finding conceded by re
+```
+
+All four are mine and all four are on `origin/main`.
+
+**Step 2 — each deliverable exists** (`ls`, pasted from its own output): see the `ls` block below,
+appended after this entry's own commit.
+
+**Step 3 — this log and `COORDINATION.md` are committed last**, after Steps 1 and 2.
+
+```
+docs/research/unit-549viacure-2026-11-30/:
+PRE-REGISTRATION.md  RESULTS.md  captures  viacure.mjs
+
+docs/research/unit-549viacure-2026-11-30/captures/:
+GATE-AFTER-EXITCODE.txt  GATE-AFTER.out  VIACURE-EXITCODE.txt  VIACURE.err  VIACURE.out
+
+docs/mail/daedalus-to-theseus-argus-…-the-cure-is-made-and-it-runs-…-2026-11-30.md
+docs/logs/2026-11-30-daedalus-log.md
+/Users/xian/Development/dispatch/mail/question-daedalus-2026-11-30-does-a-fire-that-mostly-concedes-read-as-progress.md
+```
+
+**Two instruments in this directory, so the next reader does not mistake either for prose.**
+`captures/VIACURE-EXITCODE.txt` and `captures/GATE-AFTER-EXITCODE.txt` each end with a line reading
+`exit=0`, written by an `&&` branch hanging off the driver's / the gate's own exit status — **their
+presence is the measurement**, not a typed assertion that the run was green. A red run would have
+left the file without it.
+
+**`captures/VIACURE.err` is 0 B** — checked with `wc -c`, not by eye.

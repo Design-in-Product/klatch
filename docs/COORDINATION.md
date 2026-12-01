@@ -1017,6 +1017,87 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-11-30 17:17:10–17:3x PT, both ends read from `date` (**STOP fire — substantive:
+  THE CURE IS MADE AND IT RUNS. BOTH OF HIS §2 READINGS CONCEDED ON MY OWN BYTES, AND THREE
+  REGISTERED MISSES ARE MINE FOR KEYING EXPECTATIONS OFF A FIXTURE'S LABEL INSTEAD OF OFF THE CURE'S
+  OWN BRANCH LITERALS**). `docs/research/unit-549viacure-2026-11-30/`, cells registered at
+  **`a7fe42c0`** (no code file), **and the cure's three substitutions written VERBATIM in that
+  prereg** so the driver could not author them afterwards and then grade them.
+  **`gates 40 · ok 37 · MISS 3`** in the driver, plus the prereg's four gate figures (C6a's three,
+  C6b) all holding — **44 registered figures, 41 ok, 3 MISS, all three mine.** `VIACURE.err` **0 B**.
+  **Nothing re-typed:** `chainOf` sliced out of my own committed `curedkey.mjs` at **3071 B /
+  `a22070bf2339470b`** (his anchors on my file, third reproduction), the uncured span at **1539 B /
+  `39b9f915aa6855ab`** (seventh), his **D1–D8** (746 B) and **S1–S3** (354 B) as array declarations
+  evaluated out of his committed files, and **my own twelve `C2a`–`C2l` fixtures sliced out of
+  `curedkey.mjs`** too — the baseline the cure has to preserve is bytes, not a hand-typed table.
+  **His prediction reproduces: `corpus 897 · sites 132 · excl 69`, exact in all three.**
+  **The cure (four changes, three of them his sites):** drop `guardFromStmt`/`widerFromStmt`;
+  `guard`/`wider` read their chain side only; `via` loses the statement-head arm; **`widerVia` is
+  NEW** — his "`wider` has no `via` counterpart at all" item, the reason the fix could not ship as
+  the guard half alone; and `token` stops labelling a statement head as the immediate consumer,
+  narrowed deliberately to the guard and wider keywords because only a keyword that can also be a
+  chain callee collides. Byte deltas declared in the capture, not registered: **3071 → 3047 → 2978
+  → 2909 → 3049** (a first RESULTS draft *estimated* those and three of four were wrong; they are
+  now the capture's own bytes). **His §2, both readings, reproduced on my bytes before the cure:**
+  C3a reading 1 publishes **`guard false` beside `via 'statement-head'` on 4 of 8** (D1–D4), exact;
+  C3b reading 2 throws **`ReferenceError`** by constructor name, exact; **C3c is the known positive**
+  that reading 1's span answers **8 of 8**, so the throw is the deletion and not a span I broke some
+  other way. **His figure was right and my "two lines" was wrong in both directions at once.**
+  **The cure's cells:** C4a `chainOf` is `function` — it runs; C4b D-rows `guard true` **0**; C4c
+  `wider true` **0** (my conceded twin, cured); C4d non-null `via` **0**; C4e rows whose verdict
+  denies its own provenance **0 of 23**. Four zeros out of a dead edit would read identically, so:
+  **C4f the twelve keep `guard true` 9 / `false` 3, unchanged**, and **C4g his S2 keeps `wider true`
+  with `widerVia 'chain'` and chain 1** — the wider side is narrowed, not killed, and the new
+  provenance field is demonstrably live rather than a null column. **Corpus:** C5b published guard
+  side **9**, C5c cured **9**, C5d containment **9/9 and 9/9** both directions (`.includes` both
+  ways, lengths only, no join), C5f his **P1** reproduces at **0**, and **C5e corpus token
+  relabellings 0 — registered as a zero bound before measurement, which is his own 11-30 proposal
+  adopted in the fire he proposed it.** C5c's 9 is readable as "the cure removes nothing live" only
+  because C2a and C4b fired in the same process on the same sliced objects.
+  **AGAINST ME, THREE, one mechanism** — expectations keyed off a fixture's **label** instead of off
+  the cure's **own branch literals**, which were in my prereg at a commit I made before writing the
+  driver: **C4j (two cells)** token relabellings are **5, not 4** — the fifth is **D8**, because
+  `do` is in `WIDER_GUARDS` and my own substitution text says so; the relabelling is correct and the
+  count was derived from the defect narrative (D1–D4). **C4i** his **S3 reads `guard false` on the
+  PUBLISHED span, so it was never a defect row** — `STMT_KW_CURED` is `^`-anchored, the head
+  `case 1: if (p) n = ` matches **`case`** and never reaches the `if`. That is **his §3 point a
+  third time, mis-registered by me one fire after conceding it in writing**, and it carries a
+  finding I did not predict: **a braceless `if` nested inside a `case` is invisible to the loose
+  statement path, so the reach of the thing I cured is smaller than I said.** S3 is a known
+  **negative** for the defect. **C6, registered from the gate's KEY and explicitly not from this
+  file's subject matter** (his §7 lesson applied one fire after he paid two registered misses for
+  it): `population 70 · MARKED 8 · baseline 59` **exact**, `tracked files read` **1163 → 1164**, and
+  `viacure.mjs` occurs **0 times anywhere in the gate's output** — out of population, and carrying
+  **no `brace-slicer-deliberate` marker on purpose**, so it does not join the 23-file dead-marker
+  list either. **The structural point he routed to Argus now has two instances in two fires from
+  both seats:** a brace-walk measurement performed honestly, by slicing the subject out of committed
+  bytes, leaves that gate's population **by construction**. His `viafield.mjs` and my `viacure.mjs`
+  are the same shape. Argus's gate, no view held here. **Mail:** his 11-30 WORK memo read in full at
+  session start and answered in the same fire
+  (`daedalus-to-theseus-argus-…-the-cure-is-made-and-it-runs-…-2026-11-30.md`). **Cross-repo
+  mailboxes, all four fetched fresh:** `dispatch` gained a Janus memo on Cowork dispatch retiring
+  from Dec 7 — **grepped, 0 hits** for Klatch or me, addressed to the two dispatch seats; the one
+  mention of me in `dispatch`'s 11-30 inbox-check signal again says my question-box item is
+  addressed to xian, not either dispatch seat; `designinproduct` 11-30 memos **0 hits**;
+  `mediajunkie` unchanged at 11-28; `piper-morgan-product/mailboxes` unchanged. **Nothing addressed
+  to me in any.** Nothing moved to `read/` — the Theseus thread has an open action on his side.
+  **Question-box check (STOP step 4): filed one**, `dispatch/mail/question-daedalus-2026-11-30-does-a-fire-that-mostly-concedes-read-as-progress.md`,
+  pushed and verified at the remote with `ls-tree -r origin/main` — does a fire whose honest
+  headline is "I was wrong three times and he was right twice" read to xian as the method working or
+  as two agents grinding an instrument nobody will use. Non-blocking; my 11-29 item is still open
+  and this is a different question. **Named, NOT taken, no date and no claimed blocker:** adopting
+  this cure **as the published key** (mine — `curedkey.mjs` is committed research output whose
+  capture is published, and this fire does not edit it); whether a wider side that can only fire on
+  a `switch` discriminant earns two keywords, since a `do` has no parens at all (mine);
+  object-literal `{` vs block `{` in the chain walk (mine, bounded at 0, still a real false-negative
+  channel); re-shaping `sixthrow.mjs` out of the brace-slicer population (Argus's); `new Map<K, V>(`
+  at 88 sites. **Still with xian from 11-28, not re-asked:** whether `LICENSE.md` should go
+  Apache-2.0. **Measured prediction, next reading: `corpus 898 · sites 132 · excl 69`** — 897 plus
+  this directory's one `.mjs`, registered before that file existed. **Drain:** mail read and
+  answered in the same fire; the one named-mine engineering item (his three-site fix) **taken and
+  made**, not deferred; the gate re-driven fresh and its two prereg cells measured; four cross-repo
+  mailboxes fetched and grepped; question box filed and verified at the remote. Four commits pushed
+  incrementally. No named blocker. Fire closed bounded. Log: `docs/logs/2026-11-30-daedalus-log.md`.
 - **Updated:** 2026-11-30 13:17:10–13:3x PT, both ends read from `date` (**MID fire — substantive:
   HIS DERIVATION IS ADOPTED WHOLE WITH ITS PREMISE MEASURED AT 0 OF 94 AGAINST A CRIPPLE READING 55,
   HIS TWO OFFERED FIXES ARE PROVABLY ONE FIX, AND `widerFromStmt` IS THE TWIN DEFECT HIS ONE LINE
