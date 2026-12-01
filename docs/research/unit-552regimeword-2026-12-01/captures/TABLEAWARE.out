@@ -1,0 +1,54 @@
+=== unit-552regimeword ADDENDUM — THE TABLE-AWARE RE-KEY =======================
+  clock  2026-12-01 10:56:16 PST    HEAD  de4838bcd5c6
+  Cells in ADDENDUM-PREREG.md at de4838bc, a commit carrying no code file.
+  The seven §1 misses at 7b5ffc4c STAND. This is a second key, not a relaxation.
+
+  population: unit dirs 200   preregs 171
+  NOTE, against me: the pre-prereg grep read 170 and the driver reads 171. Both
+  are right — mine was created between the two reads. That is 551 §5's own defect,
+  found in my own §0 an hour after reading his memo, and it is recorded as such.
+
+  === D1 — KNOWN POSITIVES, graded FIRST, both directions ===
+    D1a  551 gate occurrences 1   values [1166]
+    D1b  551 corpus occurrences 4   values [899 900]
+    D1c  crippled 551  bothFamilies false  gateN 0   substitution removed 1 occurrence(s)
+
+  === D2 — the census under the table-aware key ===
+    D2a  both families        3
+    D2b  at risk              26  of 171
+    D2c  regime NAMED         4
+    D2d  PAIR                 22
+    D2e  UNMARKED at risk     3
+    D2f  both families, bare  0   <- the tight class
+    STOP CONDITION: D2b at or near 171 means the key measures markdown.  D2b/171 = 0.152
+
+  --- D2a members (both families), named in full ---
+      unit-550anchorshadow-2026-11-30              corpus 2   gate 1   named true   pair true   gateVals [1164]
+      unit-551shadowwiden-2026-12-01               corpus 4   gate 1   named false  pair true   gateVals [1166]
+      unit-552regimeword-2026-12-01                corpus 3   gate 1   named true   pair true   gateVals [1166]
+
+  --- D2f members: the tight class ---
+
+  --- REPORTED, NOT REGISTERED: regime words in use across D2c ---
+      tracked 3   post-commit 1
+
+  --- REPORTED, NOT REGISTERED: what the FIRST key saw, side by side ---
+      first key (label + ADJACENT digits): both 0 · atRisk 6 · named 1 · pair 5 · bare 1
+      this key (label + digits ON LINE)  : both 3 · atRisk 26 · named 4 · pair 22 · bare 3
+
+=== GATES ======================================================================
+   ok   D1a      551 FAM2_GATE occurrences >= 1                             got true     want true
+   ok   D1b      551 FAM2_CORPUS first-groups include 899                   got true     want true
+   ok   D1c      crippled 551 bothFamilies                                  got false    want false
+   ok   D1c2     the substitution removed at least one occurrence           got true     want true
+  MISS  D2a      preregs carrying BOTH families                             got 3        want 11
+  MISS  D2b      preregs AT RISK                                            got 26       want 34
+  MISS  D2c      of D2b, naming a regime                                    got 4        want 12
+  MISS  D2d      of D2b, registering a pair                                 got 22       want 20
+  MISS  D2e      UNMARKED and AT RISK — the bound                           got 3        want 10
+  MISS  D2f      of D2a, unmarked AND no pair — the tight class             got 0        want 2
+
+  gates 10 · ok 4 · MISS 6
+  Every count above is an UPPER BOUND: a line-level label over-captures, which is
+  the declared price of seeing a table cell at all. 551 is the only member whose
+  membership is confirmed, and it is confirmed by its own §5 text, not by this key.
