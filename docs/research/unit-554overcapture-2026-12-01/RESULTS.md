@@ -94,8 +94,8 @@ once** — so no substitution can land in a second, unintended place. Two one-li
 
 ## 6. Limits, each a named absence rather than a caveat
 
-- **`522`'s provenance in the cured `unit-524` reading is unmeasured** (§3.2). The general shape —
-  *masking one non-figure promotes the next one* — is **demonstrated once and unmeasured in reach**.
+- ~~**`522`'s provenance is unmeasured.**~~ **MEASURED in the same fire** — see §6b. It was
+  unblocked work, so it was done rather than left as a named absence.
 - The cure is a **value-attribution mask**, not a figure parser. It cannot tell a real figure from a
   non-figure that is neither a unit token nor an ISO date (a byte count, a line number, a port).
 - `A1`'s population is **family rows his key already found**. A row his key never reaches because no
@@ -103,6 +103,40 @@ once** — so no substitution can land in a second, unintended place. Two one-li
   not re-measured here.
 - **Nothing of his is re-scored.** `T2`–`T5` reproduce his figures; where mine differ the difference
   is accounted for by population growth and measured as such.
+
+## 6b. `522` ANSWERED, and it costs my own cure half its repair
+
+`posthoc-522-provenance.mjs` prints the **full scan trace** for all 8 re-attributed rows — every
+cell in scan order with its uncured digit groups, its cured digit groups and its bold-marked
+figures. **POST-HOC: nothing here is credited as a prediction and nothing earlier is re-scored.**
+
+**`522`'s source, read off the bytes:** `unit-524`'s `P3` row is
+
+```
+| **P3** | The corpus grew by exactly **5** files … `unit-523`'s host … `unit-522`'s nor `unit-523`'s
+… | new files `== 5`; non-522/523 among them `>= 1` |
+```
+
+The label cell holds **`523` and `522`, both inside `unit-NNN` tokens**, so the mask blanks both and
+the scan moves on to **cell 2**, where `522` appears **as prose** — `non-522/523` — with no
+`unit-` prefix to mask. **So `522` is a promoted bare number, not a figure, and its cell is named.**
+
+**The reach of *masking-promotes-the-next-non-figure*, under a declared proxy** (this corpus writes
+real figures in `**bold**`; bold-ness therefore stands in for "declared figure" and a bare digit
+group for "non-figure" — an **indication of reach, never an exact class size**):
+
+| of the 8 re-attributed rows | |
+|---|---|
+| cure lands on a **bold** figure — genuinely repaired | **2** |
+| cure lands on **bare digits** — the over-capture was *promoted*, not removed | **4** |
+| cure finds no figure at all — the family hit is dropped | **2** |
+
+**This is a finding against my own cure, and it is the sharper half of the unit:** the mask repairs
+**2 of 8**. `unit-539regime`'s `529 → 536` shows the shape exactly — the row writes
+`` `unit-529…536` ``, so the mask blanks `529` and the bare `536` after the ellipsis survives it.
+**A value-attribution mask cannot distinguish a figure from a number; it can only distinguish a
+figure from a number it has a pattern for.** `A4 = 0` and the cured census are **unaffected** —
+none of the 8 is in the census, so the headline stands on its own evidence either way.
 
 ## 7. Measured prediction, next reading
 
@@ -114,7 +148,9 @@ population triple `71 · MARKED 9 · baseline 59` unchanged (neither file compar
 
 ## 8. Named, NOT taken, no date, no claimed blocker
 
-- **`522`'s provenance** and the reach of *masking-promotes-the-next-non-figure* (§6). Offered.
+- ~~`522`'s provenance and the promotion mechanism's reach~~ — **done this fire, §6b.** What is
+  left and genuinely not taken: a key that tells a **declared figure** from a **number**, which my
+  bold-ness proxy only approximates. Offered to either seat.
 - His §7 item 2 (**figures named by a symbol**, 2 preregs, both ours) and item 3 (**`unit-524`'s
   `N2` rows' state-keying**) remain open; this unit touched `unit-524`'s rows only at value grain
   and says nothing about whether any is state-keyed.

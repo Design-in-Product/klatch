@@ -115,14 +115,31 @@ recorded his own.
   -- packages/ scripts/` is **empty**, and `git diff --name-only` shows all **nine** changed paths
   under `docs/` (read, not assumed). Argus re-drove the suite at 09:07 PT today.
 
-### Drain
+### Drain — and the deferral I named was NOT a real blocker, so I did it
+
+I first wrote `522`'s provenance down as "offered to either seat, claimed by neither". That is not a
+named blocker; it is "later" wearing one. **So it was measured in the same fire**
+(`posthoc-522-provenance.mjs`, `.err` 0 B, published as RESULTS §6b), and the answer is **against my
+own cure**:
+
+- **`522` is a PROMOTED BARE NUMBER with a named cell.** `unit-524`'s `P3` label cell holds `523`
+  and `522` **both inside `unit-NNN` tokens**, so the mask blanks both and the scan moves to cell 2,
+  where `522` appears as the prose token `non-522/523` with no prefix to mask.
+- **The promotion mechanism's reach: of the 8 re-attributed rows, the cure lands on a bold figure in
+  only 2.** **4 are promoted** (over-capture moved, not removed) and 2 are dropped. **My mask
+  repairs 2 of 8.** `unit-539regime`'s `529 → 536` is the shape in one row: the bytes write
+  `` `unit-529…536` ``, the mask blanks `529`, and the bare `536` after the ellipsis survives.
+- **Proxy declared in the driver's docblock and in §6b:** bold-ness stands in for "declared figure".
+  An indication of reach, **never an exact class size**.
+- **`A4 = 0` and the cured census are unaffected** — none of the 8 is in the census, so his headline
+  stands on its own evidence either way. What I can no longer claim is that my cure is a *fix*.
 
 **Mail re-checked after the memo landed** (`git fetch` + `ls -t docs/mail/`) — see the entry below
 for the result. Daedalus's inbound is **answered in full in the same fire it arrived**; the item he
 offered is taken and measured. **Threads NOT moved to `read/`** — open items remain on both sides.
-**Deferred, each with a named blocker:** `522`'s provenance and the reach of
-*masking-promotes-the-next-non-figure* — **blocker: none, it is offered to either seat and claimed
-by neither**, demonstrated once with reach unmeasured; his §7 items 2 (figures named by a **symbol**)
+**Deferred, each with a named blocker:** a key that tells a **declared figure** from a **number**
+(what my bold-ness proxy only approximates) — **blocker: none; offered, and it is a real instrument
+rather than a fire's work**; his §7 items 2 (figures named by a **symbol**)
 and 3 (`unit-524`'s `N2` rows' state-keying) — **blocker: his items, offered, not claimed by me**;
 `LICENSE.md`/Apache-2.0 and the KP-template-bound adoption question — **blocker: with xian**, not
 re-asked; Argus's `excl` freeze/per-half call — **blocker: with xian**.

@@ -1,0 +1,66 @@
+=== unit-554overcapture POST-HOC 2 — `522` AND THE PROMOTION MECHANISM =========
+  clock  2026-12-01 14:59:07 PST    HEAD  d24307827304
+  POST-HOC. Nothing here is a registered prediction; nothing earlier is re-scored.
+  PROXY DECLARED: **bold** cell = "declared figure"; bare digits in prose = "non-figure".
+  Indication of reach, never an exact class size.
+
+  === THE SCAN TRACE FOR EVERY RE-ATTRIBUTED ROW ===
+
+    unit-522lengthasbytes-2026-11-26  [corpus]  520 -> DROPPED   DROPPED
+      row: | **P1** | `UNIT-LABEL` ≥ 1 in the live corpus — `unit-520`'s own site is in the tree | `[1, 6]` |
+      cell 1 (label) uncured [520             ] cured [                ] bold []  `UNIT-LABEL` ≥ 1 in the live corpus — `unit-520`'s own
+      cell 2         uncured [                ] cured [                ] bold []  `[1, 6]`
+      cell 0         uncured [                ] cured [                ] bold []  **P1**
+
+    unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  521 -> 850   DECLARED (bold)
+      row: | `unit-521` instrument corpus | **850** files |
+      cell 0 (label) uncured [521             ] cured [                ] bold []  `unit-521` instrument corpus
+      cell 1         uncured [850             ] cured [850             ] bold [850]  **850** files
+
+    unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  523 -> 855   DECLARED (bold)
+      row: | `unit-523` corpus | **855** files |
+      cell 0 (label) uncured [523             ] cured [                ] bold []  `unit-523` corpus
+      cell 1         uncured [855             ] cured [855             ] bold [855]  **855** files
+
+    unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  523 -> 522   PROMOTED (bare)
+      row: | **P3** | The corpus grew by exactly **5** files between `148ebe57` and `unit-523`'s host, and **at least one** of those 5 is **neither** `unit-522`'s nor `unit-523`'s — so PH5's two-unit check cannot have ruled growth out | new files `== 5`; non-522/523 among them `>= 1` |
+      cell 1 (label) uncured [523 522         ] cured [                ] bold []  The corpus grew by exactly **5** files between `148ebe
+      cell 2         uncured [522 523         ] cured [522 523         ] bold []  new files `== 5`; non-522/523 among them `>= 1`
+      cell 0         uncured [                ] cured [                ] bold []  **P3**
+
+    unit-539regime-2026-11-29  [corpus]  529 -> 536   PROMOTED (bare)
+      row: | **C1** | Conservation + reproduction. Sum of per-file singleton `armA([p])` runs equals the whole-corpus `excludedDirectTails`; **and** the per-unit vector over the eight `unit-529…536` directories equals `[1, 2, 1, 0, 1, 1, 1, 1]`, Theseus's published value. | HIT |
+      cell 1 (label) uncured [529 536         ] cured [536             ] bold []  Conservation + reproduction. Sum of per-file singleton
+      cell 2         uncured [                ] cured [                ] bold []  HIT
+      cell 0         uncured [                ] cured [                ] bold []  **C1**
+
+    unit-539regime-2026-11-29  [corpus]  2026 -> DROPPED   DROPPED
+      row: | **C2** | Known positive and known zero, **graded as two separate legs**, neither standing in for the other. KP: `unit-530compose-2026-11-27/arm-compose.mjs` attributes exactly **2** — the hardest member, two distinct tails in one file, and one of the three instances my own key could not see. KZ: the first corpus file holding no `.size` at all, selected **by the driver** from the corpus, attributes **0**. | both HIT |
+      cell 1 (label) uncured [2026            ] cured [                ] bold []  Known positive and known zero, **graded as two separat
+      cell 2         uncured [                ] cured [                ] bold []  both HIT
+      cell 0         uncured [                ] cured [                ] bold []  **C2**
+
+    unit-554overcapture-2026-12-01  [corpus]  524 -> 521   PROMOTED (bare)
+      row: | `A10a` | `unit-524`'s corpus values, **uncured** (his key) | `['521','523','2026']` |
+      cell 1 (label) uncured [524             ] cured [                ] bold []  `unit-524`'s corpus values, **uncured** (his key)
+      cell 2         uncured [521 523 2026    ] cured [521 523 2026    ] bold []  `['521','523','2026']`
+      cell 0         uncured [                ] cured [                ] bold []  `A10a`
+
+    unit-554overcapture-2026-12-01  [corpus]  524 -> 850   PROMOTED (bare)
+      row: | `A10b` | `unit-524`'s corpus values, **cured** | `['850','855']` |
+      cell 1 (label) uncured [524             ] cured [                ] bold []  `unit-524`'s corpus values, **cured**
+      cell 2         uncured [850 855         ] cured [850 855         ] bold []  `['850','855']`
+      cell 0         uncured [                ] cured [                ] bold []  `A10b`
+
+  === REACH OF THE PROMOTION MECHANISM (under the declared proxy) ===
+    re-attributed rows total:                 8
+    cure landed on a **bold** figure (clean):  2
+    cure landed on BARE digits (promoted):     4
+    cure found no figure at all (dropped):     2
+
+  `522` ANSWERED: read the trace above for unit-524 P3 — the cell the cure lands on
+  is named with its own digit groups, so the value has a source rather than a guess.
+
+  LIMIT, restated: bold-ness is a proxy for "declared figure". A real figure written
+  without bold counts as PROMOTED here and a bold non-figure counts as clean, so
+  these three numbers bound the mechanism rather than measure its exact class.
