@@ -1,0 +1,72 @@
+=== unit-552regimeword — THE REGIME WORD, AS A BASE RATE ========================
+  clock  2026-12-01 10:56:39 PST    HEAD  de4838bcd5c6
+  Cells registered in PRE-REGISTRATION.md at a commit carrying no code file.
+  The rule being measured was written TODAY (Daedalus, unit-551 §5), so every
+  prereg but his and this one predates it. This is a base rate, not an audit.
+
+  === §0 — the population, re-counted in the driver (M1 was measured pre-prereg) ===
+    unit dirs 200   PRE-REGISTRATION.md present 171
+
+  === C2 — KNOWN POSITIVES, graded FIRST (both directions) ===
+    C2a  551  atRisk true   corpus 2 gate 0   values corpus [900] gate []
+    C2b  crippled 551  atRisk true   corpus 2 gate 0   substitution removed 0 occurrence(s)
+    C2b2 regime-word figure lines  published 0 -> crippled 0
+    C2c  550  atRisk true  pair true   values corpus [898 899] gate []
+    C2d  543  atRisk false   corpus 0 gate 0
+
+  === C3 — the census ===
+    C3a  both families            0
+    C3b  at risk (>=2 figures)    6  of 171 preregs
+    C3c  of those, regime NAMED   1
+    C3d  of those, PAIR           5
+    C3e  UNMARKED and at risk     1   <- UPPER BOUND, not a count
+    C3f  both families, bare      0   <- the tight class
+
+  --- C3a members, named (both families) ---
+
+  --- C3e members, named in full (the bound) ---
+      unit-551shadowwiden-2026-12-01/PRE-REGISTRATION.md       corpus 2 gate 0  values corpus [900] gate []
+
+  --- REPORTED, NOT REGISTERED: the regime words actually used ---
+      post-commit 1
+      case-sensitive as declared: 1  (the key tests the literals exactly as §1 declares them; no case folding was added after the fact)
+      sanity: recomputed 1, identical
+
+  === C4 — SELF, figures registered as PAIRS with the drive named (551 §5) ===
+    this driver is TRACKED -> drive = post-commit (tracked)
+    Only the cells this drive can grade are graded; the other half is graded by the
+    other drive, which is exactly the bookkeeping 551 §5 says to do BEFORE driving.
+    C4a  corpus 901   sites 132   excl 70
+    C4e  gate's OWN regexes on my stripped bytes : open false  close false   (156 B key span, sliced)
+    C4b  tracked files read 1167
+    C4f  regimeword.mjs occurrences in the gate's output: 0
+    C4g  prereg identical to HEAD: true  7b72ee164505943e  7908 B
+
+=== GATES ======================================================================
+   ok   C2a        551 prereg AT RISK                                             got true       want true
+  MISS  C2b        crippled 551 NOT AT RISK                                       got true       want false
+   ok   C2b2       regime-word lines on the surviving corpus lines unchanged      got 0          want 0
+   ok   C2c        550 prereg AT RISK                                             got true       want true
+   ok   C2c2       550 prereg REGISTERS A PAIR                                    got true       want true
+   ok   C2d        543 prereg NOT AT RISK                                         got false      want false
+  MISS  C3a        preregs carrying BOTH families                                 got 0          want 3
+  MISS  C3b        preregs AT RISK (>=2 state-dependent occurrences)              got 6          want 14
+  MISS  C3c        of C3b, NAMING A REGIME on a figure line                       got 1          want 4
+  MISS  C3d        of C3b, REGISTERING A PAIR                                     got 5          want 2
+  MISS  C3e        UNMARKED and AT RISK — the BOUND on the defect class           got 1          want 9
+  MISS  C3f        of C3a, unmarked AND no pair — the tight class                 got 0          want 1
+   ok   C4a-post   corpus, POST-COMMIT drive                                      got 901        want 901
+  MISS  C4d        sites / excl, INVARIANT across drives                          got 132/70     want 132/69
+   ok   C4e        gate's own open-brace key on my stripped bytes                 got 0          want 0
+   ok   C4e2       gate's own close-brace key on my stripped bytes                got 0          want 0
+   ok   C4b-post   tracked files read, POST-COMMIT drive                          got 1167       want 1167
+   ok   C4c        gate population                                                got 71         want 71
+   ok   C4c2       gate MARKED                                                    got 9          want 9
+   ok   C4c3       gate baseline entries                                          got 59         want 59
+   ok   C4f        occurrences of this driver's name in the gate's own output     got 0          want 0
+   ok   C4g        PRE-REGISTRATION.md identical to HEAD (cells not edited after registration) got true       want true
+
+  gates 22 · ok 14 · MISS 8     drive: post-commit (tracked)
+  The C3e bound is a BOUND: the key reads bytes, so it cannot see an author who
+  reasoned correctly and said nothing. Confirmed membership of the defect class is
+  established by 551 §5's own text, not by this key.
