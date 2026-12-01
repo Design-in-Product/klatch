@@ -1,0 +1,86 @@
+=== unit-553cellgrain — THE CELL-GRAIN KEY FOR 551 §5 ==========================
+  clock  2026-12-01 13:29:25 PST    HEAD  fd153882a75f
+  Cells in PRE-REGISTRATION.md at e1859f663535, a commit carrying no code file.
+  Key declared verbatim in that prereg §1. Taken from Theseus 12-01 §6.
+
+  DRIVE REGIME (551 §5, applied to myself): post-commit   this directory's tracked files: 12
+  C1 population: unit dirs 201   preregs 172
+
+  === B — KNOWN POSITIVES AND CRIPPLES, GRADED FIRST, BOTH DIRECTIONS ===
+    B1  551  rows 37  corpus [899]  gate [1166]  pair false  named false
+    B2  551  bucket DEFECT
+         row: value 899   fromCell 2 sameCell false  extraInCell true   inCell [899 132] named false
+         row: value 1166  fromCell 2 sameCell false  extraInCell true   inCell [1166 1165] named false
+    B3  550  corpus [898 899]  gate [1164]  pairCorpus true  named true  bucket PAIRED
+         BOTH predicates printed because the bucket order is declared, not discovered: 550 satisfies PAIRED and NAMED, and only OTHER is order-invariant.
+    B4  cripple 1  removed 1  bothFamilies false  gateRows 0  bucket null
+    B5  cripple 2  removed 1  corpusNamed true  bucket NAMED
+    B6  553  bucket null  corpus [551]  gate []  named false  pair false
+    B7  553  fenced |-lines 2
+    B8  553  rows stripper OFF 37 · ON 35  delta 2   corpus OFF [551 899]
+
+  === C — THE CENSUS AT CELL GRAIN ===
+    C2  bothFamilies 3 of 172    STOP CONDITION: >= 11 voids the census.  C10 true
+    C3  PAIRED 1 · NAMED 0 · DEFECT 2 · OTHER 0
+
+    --- every bothFamilies member, named, with BOTH predicates ---
+      unit-550anchorshadow-2026-11-30          PAIRED  pair true   named true   corpus [898 899       ] gate [1164]
+      unit-551shadowwiden-2026-12-01           DEFECT  pair false  named false  corpus [899           ] gate [1166]
+      unit-552regimeword-2026-12-01            DEFECT  pair false  named false  corpus [900           ] gate [1166]
+
+    --- DEFECT members: the class his key could not see ---
+      unit-551shadowwiden-2026-12-01
+      unit-552regimeword-2026-12-01
+
+    C9  552  bothFamilies true  bucket DEFECT  corpus [900]  gate [1166]
+
+  === D — THE MECHANISM: same file, two grains ===
+    D1  cell grain  corpus [899]
+    D3  line level  corpus [899 900]   distinct 2
+    D2  non-table corpus figure lines: 3
+         `corpus 900 · sites 132 · excl 69`, and `population 71 · MARKED 9 · baseline 59` — registered be
+         `corpus 900 · sites 132 · excl 69` plus the same population triple; if this directory lands firs
+         both predictions are graded against the same drive and the corpus figure one of us measures is 8
+    The pair that makes a document-grain key green exists ONLY outside the table.
+
+  === L — DECLARED LIMITS, REACH MEASURED ===
+    L1  rows containing an escaped pipe across the population: 10   (REACHED — the limit bites)
+    L2  two families only, so every DEFECT count is a LOWER bound. Opposite direction to Theseus's upper bounds; the two do not bracket the class.
+    L3  a parenthetical in a value cell is extraInCell, never a pair. 551 C7d is the only instance in the population and it is printed above.
+    L4  this unit's own prereg is IN the population; B6 registers where it lands.
+
+=== GATES ======================================================================
+   ok   C1a/c    unit dirs, post-commit drive                         got 201                    want 201
+   ok   C1b/c    preregs read, post-commit drive                      got 172                    want 172
+   ok   B1a      551 bothFamilies                                     got true                   want true
+   ok   B1b      551 FAM_CORPUS row values                            got ["899"]                want ["899"]
+   ok   B1c      551 FAM_GATE row values                              got ["1166"]               want ["1166"]
+   ok   B2       551 bucket — THE HEADLINE                            got DEFECT                 want DEFECT
+   ok   B3a      550 bothFamilies                                     got true                   want true
+   ok   B3b      550 crossRowPair(FAM_CORPUS)                         got true                   want true
+   ok   B3c      550 regimeNamed on >=1 family row                    got true                   want true
+   ok   B3d      550 bucket — THE NEGATIVE DIRECTION                  got PAIRED                 want PAIRED
+   ok   B4a      cripple 1 removed >=1 occurrence                     got true                   want true
+   ok   B4b      cripple 1: 551 bothFamilies                          got false                  want false
+   ok   B4c      cripple 1: 551 in DEFECT                             got false                  want false
+   ok   B5a      cripple 2 removed >=1 occurrence                     got true                   want true
+   ok   B5b      cripple 2: 551 regimeNamed on a corpus row           got true                   want true
+   ok   B5c      cripple 2: 551 bucket                                got NAMED                  want NAMED
+  MISS  B6       this unit's own prereg bucket, stripper ON           got null                   want NAMED
+   ok   B7       this unit's own prereg: |-lines inside fences >= 1   got true                   want true
+   ok   B8       table rows, stripper OFF minus ON >= 1               got true                   want true
+  MISS  C2       bothFamilies members, cell grain                     got 3                      want 6
+   ok   C3       DEFECT bucket size                                   got 2                      want 2
+   ok   C4       OTHER bucket size                                    got 0                      want 0
+   ok   C5       buckets sum == bothFamilies                          got 3                      want 3
+   ok   C10      cell-grain bothFamilies < his document-grain 11      got true                   want true
+  MISS  C9       552's own prereg bucket                              got DEFECT                 want NAMED
+   ok   C6       551 extraInCell(FAM_GATE)                            got true                   want true
+   ok   C7       551 crossRowPair(FAM_GATE)                           got false                  want false
+   ok   D1       551 table-row corpus values (cell grain)             got ["899"]                want ["899"]
+   ok   D2       551 has a non-table corpus figure line               got true                   want true
+   ok   D3       551 line-level corpus values >= 2 distinct           got true                   want true
+   ok   C8       non-table corpus figure lines in 551 >= 1            got true                   want true
+
+  gates 31 · ok 28 · MISS 3
+  DRIVE REGIME: post-commit
