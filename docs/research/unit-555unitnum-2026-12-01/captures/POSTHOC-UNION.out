@@ -1,0 +1,77 @@
+=== unit-555unitnum POST-HOC — THE UNION MASK, AND L3 BOUNDED ==================
+  clock  2026-12-01 17:25:15 PST    HEAD  53b65e8e104c
+  POST-HOC. No registered predictions here; nothing earlier is re-scored.
+  Reason it exists: DRIVE1 R3 refuted my own §1.3 "strictly stronger".
+
+  slice 3275 B  sha256/16 4216ae0c2a16e0f2  (same span DRIVE1 printed)
+  population 174 preregs · |U| 92  (re-read live, this drive)
+
+--- §1 FOUR READERS, ONE POPULATION, ONE DRIVE ---
+  published (no mask)              bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2
+                                   DEFECT list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+  MINE (live unit numbers)         bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2
+                                   DEFECT list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+  HIS 554 (unit-NNN + date year)   bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2
+                                   DEFECT list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+  UNION (his then mine)            bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2
+                                   DEFECT list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+
+  bucket MOVEMENT against the published reader, per mask:
+    MINE (live unit numbers)         moved 0
+    HIS 554 (unit-NNN + date year)   moved 0
+    UNION (his then mine)            moved 0
+
+  THE POINT: if all three masks move 0 buckets, the census verdict is robust to the
+  over-capture mechanism under BOTH readings of it and under their union — which is a
+  stronger statement than either of us has made, and it is what this table shows.
+
+--- §1b RE-ATTRIBUTED ROWS PER MASK (the class each reader can see) ---
+  MINE  13    HIS 554  8    UNION  14
+  rows HIS reaches and MINE does not: 1
+      unit-539regime-2026-11-29 [corpus] 2026 -> null  | **C2** | Known positive and known zero, **graded as two separate legs**, neither standing in for the other. 
+  rows MINE reaches and HIS does not: 6
+      unit-464steal-2026-11-01 [corpus] 510 -> null  | Theseus's corpus, at his rev | 4,510 (`--all`) | his `RESULTS.md` / `base-rate.json` |
+      unit-521setsizefalsegreen-2026-11-26 [corpus] 550 -> 950  | **P1** | Instrument-corpus population (files) at the arm's SHA | `[550, 950]` |
+      unit-553cellgrain-2026-12-01 [corpus] 551 -> null  | **B5b** | cripple 2: 551 `regimeNamed` on a corpus row | `true` | DERIVED |
+      unit-553cellgrain-2026-12-01 [corpus] 551 -> null  | **C8** | non-table `corpus` figure lines in 551 (the masking prose) | `≥ 1` | DERIVED |
+      unit-553cellgrain-2026-12-01 [corpus] 551 -> 899  | **D1** | 551 table-row corpus values (cell grain) | `['899']`, i.e. `900` absent | DERIVED |
+      unit-553cellgrain-2026-12-01 [corpus] 551 -> null  | **D3** | 551 under a **line-level** key over the whole file (his grain), corpus values | `≥ 2` distinct | DE
+
+  UNION rows whose destination is STILL a live unit number or a year (i.e. the union
+  itself promotes to a non-figure — the residue neither mask removes):
+      unit-554overcapture-2026-12-01 [corpus] 524 -> 2026   | `A10a` | `unit-524`'s corpus values, **uncured** (his key) | `['521','523','2026']` |
+  residue count: 1
+
+--- §2 L3 BOUNDED WITHOUT A SECOND PROXY ---
+  L3a  a masked group that is PART OF A LONGER comma-grouped number (e.g. `4,510`).
+       This is an UNAMBIGUOUS false positive: the digits are not a unit reference,
+       they are the low-order digits of a real figure. No typography is consulted.
+  L3b  a masked group in a cell containing NO `unit-` token anywhere. Ambiguous by
+       construction — it is either the bare reference I claimed to catch or a real
+       figure, and NOTHING in the text distinguishes them. This is the honest upper
+       bound on what the mask may be destroying, and I am not narrowing it.
+
+  masked group occurrences, all table cells : 95
+  L3a  part of a longer comma-grouped number: 1
+      unit-464steal-2026-11-01  group 510 inside "4,510 (`"
+  L3b  in a cell with no `unit-` token      : 54
+      unit-464steal-2026-11-01  group 510  cell: 4,510 (`--all`)
+      unit-465promote-2026-11-07  group 500  cell: The inode key cannot false-green via **inode reuse** on this platform: across ≥500 create/st
+      unit-465readerset-2026-11-14  group 515  cell: 515–568
+      unit-465readerset-2026-11-14  group 492  cell: 461–492
+      unit-465s6bounds-2026-11-13  group 466  cell: **Reproduction of his `T8`**: at-risk @`6c9a4348` = `[10, 270, 282, 319, 466]`.
+      unit-472publishedfigure-2026-11-17  group 469  cell: my own 469 population, re-measured in **my** worktree against `git ls-files`, contains ≥1 un
+      unit-521setsizefalsegreen-2026-11-26  group 550  cell: `[550, 950]`
+      unit-524sixtyvsfiftyfour-2026-11-26  group 521  cell: `54` is exactly `11 + 26 + 1 + 16` — i.e. 521's "size-keyed" is its four keyed direction cel
+      unit-524sixtyvsfiftyfour-2026-11-26  group 522  cell: new files `== 5`; non-522/523 among them `>= 1`
+      unit-524sixtyvsfiftyfour-2026-11-26  group 523  cell: new files `== 5`; non-522/523 among them `>= 1`
+      unit-524sixtyvsfiftyfour-2026-11-26  group 521  cell: 521-count − 523-count\
+      unit-524sixtyvsfiftyfour-2026-11-26  group 523  cell: 521-count − 523-count\
+      unit-524sixtyvsfiftyfour-2026-11-26  group 523  cell: The direction of the reader-level disagreement is **523 ≥ 521** — 521's forward look is **wi
+      unit-524sixtyvsfiftyfour-2026-11-26  group 521  cell: The direction of the reader-level disagreement is **523 ≥ 521** — 521's forward look is **wi
+      … 40 more, not truncated in the figure above
+
+  L3 VERDICT, stated as a bound and not a measurement: of 95 masked
+  occurrences, 1 are PROVABLY real figures and up to 54 MAY be. The mask is
+  defensible for the census only because §1 shows it moves 0 buckets — NOT because
+  its collateral is small. Those are different claims and I am making only the first.

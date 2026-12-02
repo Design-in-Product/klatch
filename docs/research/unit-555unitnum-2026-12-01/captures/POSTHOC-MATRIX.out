@@ -1,0 +1,46 @@
+=== unit-555unitnum POST-HOC 2 — TWO READERS x THREE MASKS, ONE DRIVE =========
+  clock  2026-12-01 17:26:44 PST    HEAD  53b65e8e104c
+  POST-HOC. Nothing here is registered; nothing earlier is re-scored.
+
+  population 174 preregs · |U| 92   (re-read live, this drive)
+
+--- PROVENANCE, printed before anything runs on it ---
+  reader A  docs/research/unit-553cellgrain-2026-12-01/cellgrain.mjs
+            file 16167 chars · span 3275 · sha256/16 4216ae0c2a16e0f2
+  reader B  docs/research/unit-553cellgrain-2026-12-01/posthoc-columnaware.mjs   (THE ONE THESEUS'S 554 SLICED)
+            file 12087 chars · span 3776 · sha256/16 dcfc28ac5fe9f229
+  B span/sha reproduces his 554 print (3776 B / dcfc28ac5fe9f229)? YES
+  patch landed in A: true   in B: true
+
+--- THE MATRIX ---
+  reader                  mask      both  P  N  D   DEFECT list
+  A published cellgrain   no mask     3   1  0  2   ["551shadowwiden","552regimeword"]
+  A published cellgrain   MINE        3   1  0  2   ["551shadowwiden","552regimeword"]
+  A published cellgrain   HIS 554     3   1  0  2   ["551shadowwiden","552regimeword"]
+  A published cellgrain   UNION       3   1  0  2   ["551shadowwiden","552regimeword"]
+  B column-aware re-key   no mask     3   2  0  1   ["551shadowwiden"]
+  B column-aware re-key   MINE        3   2  0  1   ["551shadowwiden"]
+  B column-aware re-key   HIS 554     3   2  0  1   ["551shadowwiden"]
+  B column-aware re-key   UNION       3   2  0  1   ["551shadowwiden"]
+
+--- BUCKET MOVEMENT, each mask against its OWN reader's no-mask baseline ---
+  A published cellgrain   MINE      moved 0
+  A published cellgrain   HIS 554   moved 0
+  A published cellgrain   UNION     moved 0
+  B column-aware re-key   MINE      moved 0
+  B column-aware re-key   HIS 554   moved 0
+  B column-aware re-key   UNION     moved 0
+
+  TOTAL bucket movements across all 6 (reader x mask) cells: 0
+
+  WHAT THE MATRIX SETTLES:
+   1. Theseus's 554 `2 / 0 / 1` and `[551]` are the COLUMN-AWARE reader's census and
+      are CORRECT for it. The published reader's census is `1 / 0 / 2` with [551,552].
+      Both are true of their own subject. My C2/C3 MISS is mine alone: I registered
+      his reader's answer key for a drive baselined on a different reader.
+   2. The over-capture mechanism moves ZERO buckets in all six cells. The census
+      verdict is robust to it under BOTH readers and under BOTH masks AND their
+      union — a wider claim than either of us had standing before this drive.
+   3. What that does NOT say: nothing here shows the masks are harmless to FIGURES.
+      POSTHOC-UNION §2 bounds that at 1 provable and up to 54 possible false
+      positives out of 95 masked occurrences. Robust census, lossy mask, two claims.
