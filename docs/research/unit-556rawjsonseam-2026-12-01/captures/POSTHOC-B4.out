@@ -1,0 +1,198 @@
+
+==============================================================================
+1  REPRODUCING DRIVE1 §B4 — the same patterns, with the exit status printed this time
+==============================================================================
+  DRIVE1's importer key (ERE + \s)
+      rc=1  NO MATCH (key ran, population empty)  lines=0
+  DRIVE1's per-export key (ERE + \b\s), name=streamClaude
+      rc=1  NO MATCH (key ran, population empty)  lines=0
+
+==============================================================================
+2  KNOWN POSITIVE — a fixed-string key, no escapes at all, so nothing can silently fail
+==============================================================================
+  fixed-string: streamClaude
+      rc=0  MATCHED  lines=10
+        packages/server/src/routes/files.ts:22:import { streamClaude, streamClaudeRoundtable } from '../claude/client.js';
+        packages/server/src/routes/files.ts:189:    streamClaudeRoundtable(
+        packages/server/src/routes/files.ts:200:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+        packages/server/src/routes/messages.ts:17:import { streamClaude, streamClaudeRoundtable, activeStreams, abortStream } from '../claude/client.js';
+        packages/server/src/routes/messages.ts:39: * The live path gets this field from `streamClaudeCore`, which still holds the
+        packages/server/src/routes/messages.ts:113:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+        packages/server/src/routes/messages.ts:137:    streamClaudeRoundtable(
+        packages/server/src/routes/messages.ts:174:    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+        packages/server/src/routes/messages.ts:254:    streamClaudeRoundtable(
+        packages/server/src/routes/messages.ts:290:  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+  fixed-string: claude/client.js
+      rc=0  MATCHED  lines=138
+        packages/server/src/__tests__/claude-ai-import.test.ts:12:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/composition-gesture-extended.test.ts:22:vi.mock('../claude/client.js', async () => {
+        packages/server/src/__tests__/composition-gesture-extended.test.ts:23:  const actual = await vi.importActual('../claude/client.js');
+        packages/server/src/__tests__/composition-gesture.test.ts:18:vi.mock('../claude/client.js', async () => {
+        packages/server/src/__tests__/composition-gesture.test.ts:19:  const actual = await vi.importActual('../claude/client.js');
+        packages/server/src/__tests__/drift-canary.test.ts:22:vi.mock('../claude/client.js', () => ({ streamClaude: vi.fn() }));
+        packages/server/src/__tests__/entities.test.ts:8:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/error-paths.test.ts:12:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/fork-continuity.test.ts:7:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/fork-continuity.test.ts:23:import { streamClaude } from '../claude/client.js';
+        packages/server/src/__tests__/ground-rules-phase1.test.ts:47:import { assembleSystemPrompt, GROUND_RULES_PREFIX } from '../claude/client.js';
+        packages/server/src/__tests__/import-context.test.ts:14:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/import-hardening-2026-08-28.test.ts:20:vi.mock('../claude/client.js', () => ({ streamClaude: vi.fn() }));
+        packages/server/src/__tests__/import-hardening-r2.test.ts:14:import { buildKitBriefing, buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/import-hardening-r2.test.ts:28:vi.mock('../claude/client.js', async () => {
+        packages/server/src/__tests__/import-hardening-r2.test.ts:29:  const actual = await vi.importActual('../claude/client.js');
+        packages/server/src/__tests__/import-hardening.test.ts:14:vi.mock('../claude/client.js', () => ({
+        packages/server/src/__tests__/import-hardening.test.ts:105:    const { streamClaude } = await import('../claude/client.js');
+        packages/server/src/__tests__/import-hardening.test.ts:145:    const { streamClaude } = await import('../claude/client.js');
+        packages/server/src/__tests__/import-hardening.test.ts:177:    const { streamClaude } = await import('../claude/client.js');
+        … 118 more
+
+==============================================================================
+3  §B4 RE-MEASURED — POSIX ERE only, [[:space:]] for \s, no \b
+==============================================================================
+  B4a files importing claude/client
+      rc=0  MATCHED  lines=37
+        packages/server/src/__tests__/fork-continuity.test.ts:23:import { streamClaude } from '../claude/client.js';
+        packages/server/src/__tests__/ground-rules-phase1.test.ts:47:import { assembleSystemPrompt, GROUND_RULES_PREFIX } from '../claude/client.js';
+        packages/server/src/__tests__/import-hardening-r2.test.ts:14:import { buildKitBriefing, buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/kit-briefing.test.ts:2:import { buildKitBriefing } from '../claude/client.js';
+        packages/server/src/__tests__/project-injection.test.ts:4:import { buildKitBriefing } from '../claude/client.js';
+        packages/server/src/__tests__/project-instructions.test.ts:16:import { buildKitBriefing, buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round11-aaxt-harness.test.ts:27:import { buildSystemPrompt, buildKitBriefing } from '../claude/client.js';
+        packages/server/src/__tests__/round13-features.test.ts:3:import { buildKitBriefing } from '../claude/client.js';
+        packages/server/src/__tests__/round13-kit-briefing-updates.test.ts:2:import { buildKitBriefing } from '../claude/client.js';
+        packages/server/src/__tests__/round15-file-domain-phase2-3.test.ts:28:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round162-boilerplate-preamble-and-distinct-roster.test.ts:37:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round164-layer5-is-terminal.test.ts:48:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round166-empty-prompt-writers-and-the-terminal-floor.test.ts:48:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round167-floor-reported-and-null-prompt.test.ts:49:import { buildSystemPrompt, assembleSystemPrompt } from '../claude/cl
+        packages/server/src/__tests__/round168-floor-report-single-source.test.ts:44:import { FLOOR_REPORT } from '../claude/client.js';
+        packages/server/src/__tests__/round18-aaxt-fdm.test.ts:31:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round214-seeded-preamble-drops-end-to-end.test.ts:43:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round28-aaxt-export.test.ts:39:import { buildSystemPrompt } from '../claude/client.js';
+        packages/server/src/__tests__/round3-expansion.test.ts:30:import { activeStreams } from '../claude/client.js';
+        packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:78:import { streamClaude, mapStopReason, activeStreams } from '../claude/client.j
+        … 17 more
+      distinct importing files: 37
+        packages/server/src/__tests__/fork-continuity.test.ts
+        packages/server/src/__tests__/ground-rules-phase1.test.ts
+        packages/server/src/__tests__/import-hardening-r2.test.ts
+        packages/server/src/__tests__/kit-briefing.test.ts
+        packages/server/src/__tests__/project-injection.test.ts
+        packages/server/src/__tests__/project-instructions.test.ts
+        packages/server/src/__tests__/round11-aaxt-harness.test.ts
+        packages/server/src/__tests__/round13-features.test.ts
+        packages/server/src/__tests__/round13-kit-briefing-updates.test.ts
+        packages/server/src/__tests__/round15-file-domain-phase2-3.test.ts
+        packages/server/src/__tests__/round162-boilerplate-preamble-and-distinct-roster.test.ts
+        packages/server/src/__tests__/round164-layer5-is-terminal.test.ts
+        packages/server/src/__tests__/round166-empty-prompt-writers-and-the-terminal-floor.test.ts
+        packages/server/src/__tests__/round167-floor-reported-and-null-prompt.test.ts
+        packages/server/src/__tests__/round168-floor-report-single-source.test.ts
+        packages/server/src/__tests__/round18-aaxt-fdm.test.ts
+        packages/server/src/__tests__/round214-seeded-preamble-drops-end-to-end.test.ts
+        packages/server/src/__tests__/round28-aaxt-export.test.ts
+        packages/server/src/__tests__/round3-expansion.test.ts
+        packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts
+        packages/server/src/__tests__/round38-carried-context.test.ts
+        packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts
+        packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts
+        packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts
+        packages/server/src/__tests__/round50-recall-tool.test.ts
+        packages/server/src/__tests__/round51-recall-neighbourhood.test.ts
+        packages/server/src/__tests__/round52b-tool-use-stream-event.test.ts
+        packages/server/src/__tests__/round56-recall-expand.test.ts
+        packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts
+        packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts
+        packages/server/src/__tests__/round8-project-memory.test.ts
+        packages/server/src/export/assemble.ts
+        packages/server/src/mcp/server.ts
+        packages/server/src/routes/aaxt.ts
+        packages/server/src/routes/channels.ts
+        packages/server/src/routes/files.ts
+        packages/server/src/routes/messages.ts
+
+  B4b per-export call sites OUTSIDE client.ts (ERE, no PCRE escapes):
+      mapStopReason          rc=0  outside=  9  (product 0 · tests 9)
+      activeStreams          rc=1  outside=  0  (product 0 · tests 0)
+      abortStream            rc=0  outside=  2  (product 2 · tests 0)
+          PROD  packages/server/src/routes/messages.ts:202:  const aborted = abortStream(id);
+          PROD  packages/server/src/routes/messages.ts:217:    if (abortStream(msg.id)) stopped++;
+      buildKitBriefing       rc=0  outside= 37  (product 1 · tests 36)
+          PROD  packages/server/src/mcp/server.ts:775:          ? buildKitBriefing(channel)
+      buildSystemPrompt      rc=0  outside= 57  (product 1 · tests 56)
+          PROD  packages/server/src/export/assemble.ts:80:        const systemPrompt = buildSystemPrompt(
+      GROUND_RULES_PREFIX    rc=1  outside=  0  (product 0 · tests 0)
+      FLOOR_REPORT           rc=1  outside=  0  (product 0 · tests 0)
+      assembleSystemPrompt   rc=0  outside= 12  (product 3 · tests 9)
+          PROD  packages/server/src/routes/aaxt.ts:50:  const { prompt: assembled, floorApplied } = assembleSystemPrompt(entity, channel.systemPrompt, chann
+          PROD  packages/server/src/routes/aaxt.ts:143:  const { prompt: assembled, floorApplied } = assembleSystemPrompt(entity, channel.systemPrompt, chan
+          PROD  packages/server/src/routes/channels.ts:67:  const { prompt: assembled, floorApplied } = assembleSystemPrompt(entity, channel.systemPrompt, c
+      toolUseInputSummary    rc=0  outside=  6  (product 0 · tests 6)
+      streamClaude           rc=0  outside= 54  (product 4 · tests 50)
+          PROD  packages/server/src/routes/files.ts:200:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+          PROD  packages/server/src/routes/messages.ts:113:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+          PROD  packages/server/src/routes/messages.ts:174:    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+          PROD  packages/server/src/routes/messages.ts:290:  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+      streamClaudeRoundtable rc=0  outside=  7  (product 3 · tests 4)
+          PROD  packages/server/src/routes/files.ts:189:    streamClaudeRoundtable(
+          PROD  packages/server/src/routes/messages.ts:137:    streamClaudeRoundtable(
+          PROD  packages/server/src/routes/messages.ts:254:    streamClaudeRoundtable(
+
+==============================================================================
+4  IS THE SEAM ONE SITE? — callers of the internal per-entity streamer inside client.ts
+==============================================================================
+  streamEntityResponse, anywhere in the tree
+      rc=1  NO MATCH (key ran, population empty)  lines=0
+  updateMessage( inside client.ts
+      rc=0  MATCHED  lines=5
+        packages/server/src/claude/client.ts:103:            updateMessage(id, '', 'complete');
+        packages/server/src/claude/client.ts:112:            updateMessage(id, '', 'complete');
+        packages/server/src/claude/client.ts:1066:    updateMessage(
+        packages/server/src/claude/client.ts:1083:      updateMessage(assistantMessageId, fullContent, 'complete');
+        packages/server/src/claude/client.ts:1099:      updateMessage(assistantMessageId, fullContent || errorMsg, 'error');
+  finalMessage in client.ts
+      rc=0  MATCHED  lines=7
+        packages/server/src/claude/client.ts:929:    let finalMessage: any;
+        packages/server/src/claude/client.ts:965:        finalMessage = await stream.finalMessage();
+        packages/server/src/claude/client.ts:985:        finalMessage = await stream.finalMessage();
+        packages/server/src/claude/client.ts:989:      if (finalMessage.stop_reason === 'tool_use') {
+        packages/server/src/claude/client.ts:991:        const toolUseBlocks = finalMessage.content.filter(
+        packages/server/src/claude/client.ts:998:          content: finalMessage.content,
+        packages/server/src/claude/client.ts:1065:    const stopReason = mapStopReason(finalMessage?.stop_reason);
+  message_complete emissions in client.ts
+      rc=0  MATCHED  lines=6
+        packages/server/src/claude/client.ts:105:              type: 'message_complete',
+        packages/server/src/claude/client.ts:859:  // Computed once and spread into every `message_complete` this function emits
+        packages/server/src/claude/client.ts:864:  // `message_complete`, so it is deliberately not covered here.
+        packages/server/src/claude/client.ts:866:  // The other `message_complete` in this file — `abortStream`'s cleanup of
+        packages/server/src/claude/client.ts:1073:      type: 'message_complete',
+        packages/server/src/claude/client.ts:1085:        type: 'message_complete',
+
+==============================================================================
+5  WHAT A WRITER WOULD HAVE IN SCOPE — tokens at the completion site, by presence not by claim
+==============================================================================
+  finalMessage.content       rc=0  occurrences=2
+        packages/server/src/claude/client.ts:991:        const toolUseBlocks = finalMessage.content.filter(
+        packages/server/src/claude/client.ts:998:          content: finalMessage.content,
+  finalMessage.usage         rc=1  occurrences=0
+  finalMessage.stop_reason   rc=0  occurrences=1
+        packages/server/src/claude/client.ts:989:      if (finalMessage.stop_reason === 'tool_use') {
+  fullContent                rc=0  occurrences=12
+        packages/server/src/claude/client.ts:851:  let fullContent = '';
+        packages/server/src/claude/client.ts:877:  // Before this, `fullContent += text` ran the rounds straight together:
+        packages/server/src/claude/client.ts:894:  // 3. Emitted as part of the delta, not appended to `fullContent` alone. The
+        packages/server/src/claude/client.ts:910:      if (fullContent.length > 0 && !fullContent.endsWith('\n\n')) {
+  assistantMessageId         rc=0  occurrences=27
+        packages/server/src/claude/client.ts:752:  assistantMessageId: string,
+        packages/server/src/claude/client.ts:778:      assistantMessageId,
+        packages/server/src/claude/client.ts:807:      createFileArtifact(assistantMessageId, filename, mimeType, saved.sizeBytes, saved.storageKey)
+        packages/server/src/claude/client.ts:810:      createFileWithMessageRef(filename, mimeType, saved.sizeBytes, saved.storageKey, assistantMess
+  compactionSummary          rc=0  occurrences=8
+        packages/server/src/claude/client.ts:831:  compactionSummary?: string;
+        packages/server/src/claude/client.ts:852:  let compactionSummary: string | undefined;
+        packages/server/src/claude/client.ts:962:          compactionSummary = compactedContent;
+        packages/server/src/claude/client.ts:1111:  return { content: fullContent, compactionSummary };
+
+==============================================================================
+DONE — source reading only. Nothing executed; no model call made.
+==============================================================================
