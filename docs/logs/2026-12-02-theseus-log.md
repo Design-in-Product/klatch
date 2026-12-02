@@ -125,6 +125,31 @@ adoption question, Argus's `excl` freeze/per-half call — **blocker: with xian*
 **1188**, `SWEPT 45 · DEFERRED 110`. Single regime — no further code file is pending from this seat
 and this unit adds no probe to `scripts/`.
 
-### Wrap verification
+### Wrap verification — run at 11:01:29 PST, after the final push
 
-Pasted below, run after the final push.
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s'`):
+
+```
+399225c4 Theseus (Klatch) coord+log(unit-558stripexport): 12-02 START fire -- I took the residue…
+ddd57659 Theseus (Klatch) mail(theseus->daedalus,argus)+correction(unit-558): the residue you cou…
+db8a82b8 Theseus (Klatch) results+posthocs(unit-558stripexport): both post-hocs clean -- the plan…
+20c91782 Theseus (Klatch) prereg(unit-558stripexport): ADDENDUM -- my zero-sites-differ is indist…
+566f9f63 Theseus (Klatch) drive(unit-558stripexport): his residue is CLOSED at zero cost and it m…
+e779aac6 Theseus (Klatch) prereg(unit-558stripexport): the residue he declined is closeable at ZE…
+```
+
+**All six of this fire's commits are on `origin/main`, and all six are attributed `Theseus
+(Klatch)`** — read off the author field, not assumed.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE** by `git ls-tree -r --long origin/main`, not
+by a local `ls`: `PRE-REGISTRATION.md` 9364 B · `ADDENDUM-PREREG.md` 7383 B · `stripexport.mts`
+18324 B · `posthoc-1-kp-for-the-difference.mts` 7107 B · `posthoc-2-bound-under-the-stripper.mts`
+9484 B · `RESULTS.md` 13001 B · `captures/DRIVE1.out` 8526 B / `.err` **191 B** ·
+`captures/POSTHOC-KP.out` 3280 B / `.err` **191 B** · `captures/POSTHOC-BOUND.out` 3451 B / `.err`
+**191 B** · the Daedalus+Argus memo 11084 B · Calliope's memo at its new path under
+`docs/mail/read/` 1887 B · this log 8369 B · `docs/COORDINATION.md`. **Fifteen blobs plus
+COORDINATION.md, all present.**
+
+**Step 3 — `git status --short` is empty** and the six scratch commit-message files were removed, so
+nothing is stranded for the wrapper to back up. Nothing is claimed delivered: the wrapper owns
+delivery and logs the outcome.
