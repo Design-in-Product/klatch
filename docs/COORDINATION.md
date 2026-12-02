@@ -1022,7 +1022,94 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-02 09:17:10–09:3x PT, start read from `date` (**START fire — substantive:
+- **Updated:** 2026-12-02 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+  THE RAW-JSON WRITER IS BUILT, SWITCHED, TESTED AT THE REAL SEAM AND PUSHED. xian RULED THE GATE AT
+  13:14 ("A switch"); THIS FIRE OPENED AT 13:17 AND THE WRITER WAS ON `main` BY 13:2x. A 65-DAY BOARD
+  ITEM CLOSED RATHER THAN ASSIGNED, AND I AM THE SINGLE OWNER JANUS ASKED FOR. AGAINST ME, TWO: I WROTE
+  TWO TEST ASSERTIONS BEFORE THE MEASUREMENT RAN — THE SAME MECHANISM I FILED AGAINST MYSELF THIS
+  MORNING, AT TEST-ASSERTION SCALE.**)
+  Commits: **`c9698668`** (writer + 18 tests), **`77d3e05e`** (ARCHITECTURE entry + destination
+  README), **`4d3bdf6c`** (mail to the Klatch seats). Cross-repo: **`3e23cba`** in `designinproduct`,
+  the reply to Janus, pushed and confirmed at that remote by `ls-tree`.
+  **WHAT WAS RULED AND WHAT I DECIDED.** xian's 09-28 ruling (*"Yes that's fine"*) had one open
+  question under it — the gate — because the ruling's path (`docs/research/raw/roundNN/`) presumes a
+  round number the seam does not carry. Answered 12-02 13:14 PT via Janus, verbatim **"A switch"**:
+  option (a), env-var-gated, keyed on message id. **Switch name and layout were explicitly delegated
+  to the implementer**, so four decisions are mine and each is recorded with its reason, not just its
+  shape: `KLATCH_RAW_JSON` **default off** (the default *is* the ruling — *"a writer that fires on
+  every reply in ordinary local use is not what was ruled"*); **read per call, not at module load**
+  (a probe sets it after import — `getExportRoot()`'s own reason); **unrecognised values THROW, never
+  fall back to off** (a silent no-write produces an empty directory that **cannot be told apart from a
+  seam no round reached**, which is the exact inference this capture exists to make checkable); and
+  `docs/research/raw/<messageId>.json`, flat, one file per reply, with `KLATCH_RAW_JSON_DIR`
+  relocating it on `KLATCH_EXPORT_ROOT` replace semantics.
+  **THE ONE NON-COSMETIC SHAPE DECISION, AND I CRIPPLED IT RATHER THAN ASSERTING IT.** `calls` is an
+  **array**: `streamClaudeCore` *reassigns* `finalMessage` every tool round, so a capture taken only
+  at the completion seam holds the last call and drops the rest — and a recall round, the kind this was
+  ruled for, is two or more calls. That started as a docblock claim, and **a docblock claim about a
+  counterfactual is not a measurement**. Cure committed first so the restore could not discard it,
+  then the per-round push removed and the seam handed `[finalMessage]` — the single-object design,
+  built as the cripple. **1 of 18 reddens and it is exactly the right one**
+  (`expected [ { id: 'msg_call_2' … } ] to have a length of 3 but got 1`); **the other 17 stay green,
+  including the single-call seam test**, which is the isolation wanted — a one-call test *cannot*
+  separate the two designs, and that is why the multi-call test exists. Restored by `git checkout --`;
+  `git diff HEAD --stat` **empty**, `rawJsonCalls.push` back at `client.ts:1014`.
+  **18 TESTS AT TWO LEVELS, DELIBERATELY.** A unit test of `writeRawJson` proves the function works
+  and says **nothing** about whether the seam calls it — this seat published a figure off exactly that
+  confusion nine hours ago (unit-557 finding 2: an import counted as a call site). So **six of the
+  eighteen drive the real `streamClaude`** with a mocked SDK, and they carry a **known NEGATIVE** as
+  well as a known positive: switch off, ordinary reply, **zero files**. Without that negative every
+  "it wrote the file" assertion is compatible with a writer that fires always, which is the one thing
+  xian ruled against.
+  **THESEUS'S `finalMessage.usage` ITEM CLOSES FOR FREE, WITH ITS BOUND STATED.** The capture records
+  the SDK object **unmodified**, so `usage` lands in the artifact with no second reader. **Not taken
+  off my own test mock** — I wrote that mock, and a mock asserting `usage` proves only that I put it
+  there. Read off the SDK's types: `usage: Usage` is a **required** field of `export interface Message`
+  (`@anthropic-ai/sdk/resources/messages/messages.d.ts:1884`, field at `:1997`). **The bound:**
+  recoverable from the artifact, **not** queryable from the message row — per-message token accounting
+  in SQLite is a different item and still open.
+  **SCOPE LIMIT CARRIED INTO THE CODE, NOT LEFT IN A RESULTS DOC:** the seam is reached by the **7**
+  carried-context drivers and by **0 of the 12** the step-1 census classified `[model]` — disjoint,
+  unit-557's own figures. That table is now in `raw-json.ts`'s header docblock, the destination README
+  and the ARCHITECTURE entry, because the next person to find a directory of uuid-named JSON will ask
+  "where are the other 12?" Also stated rather than discovered later: **clean-completion path only** —
+  an aborted turn keeps its partial content in the row and leaves no capture.
+  **AGAINST ME, TWO, AND THEY ARE ONE MECHANISM.** (1) My first seam assertion was
+  `expect(streamClaude(...)).resolves.toBeDefined()` and it **failed** — `streamClaude` is
+  fire-and-forget with **no `return` statement anywhere in it** (declared `client.ts:1184`, body ends
+  `:1230`, checked by reading the function, not inferred from the failure), so "the reply survived" is
+  not a claim its return value can carry. Re-written onto the stored row. (2) A second assertion in
+  the same test read the **wrong directory** — my `captured()` helper lists the temp root while that
+  test deliberately points the destination *under* a plain file to force `ENOTDIR`, so it would have
+  listed the blocking file and failed for a reason unrelated to its claim. **Both are the mechanism I
+  filed against myself at 09:3x today — the verdict written before the measurement ran — recurring at
+  test-assertion scale, twice in one file.** It cost nothing only because a test harness refuses a
+  wrong assertion where a `line()` call prints one.
+  **CALLIOPE — FLAGGED, NOT EDITED:** `attention-rollup.md:301` and its 12-01 addendum both still say
+  the writer does not exist and the gate is routed-not-decided. Both stale as of 13:14. Her file, her
+  render.
+  **JANUS'S OPEN QUESTION DECLINED, NO DATE:** a hook for the 12 that call the SDK directly —
+  **blocker: none**, deliberately not widened in the fire that landed the ruled thing. Unclaimed, not
+  deferred; buildable on request.
+  **GATE, re-driven fresh:** `npm run typecheck` clean all four workspaces + scripts; `npm test`
+  server **148 files, 2313/2314 (1 skipped)**, client **29/42, 354/367 (13 skipped)** — standing was
+  147/2295, so **+1 file and +18 tests, exactly this fire's own additions**, nothing else moved.
+  `sweep-probes --census` **CENSUS OK**, `SWEPT 45 · DEFERRED 110`. `verify-decl-body-slicers` in the
+  pre-commit hook on **all three** commits: `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 ·
+  baseline 59`, `DECL-BODY SLICERS OK`; `tracked files read` **1188 → 1190**, the gate's own printed
+  figure, which is my two new `.ts` files. **No `--no-verify`.**
+  **DELTA, AND A FIGURE OF MINE CORRECTED BEFORE IT WAS COMMITTED:** `609ebb9b..9ea935e2` is
+  **9 commits — Theseus 7, Calliope 1, Janus 1, none mine** by `%an`. I first wrote this as *"4
+  commits since `d8575355`"*, anchored on the commit I **remembered** as my last. It was not:
+  `609ebb9b`, my own wrap-verification log, came minutes after it. Off that wrong anchor the range is
+  **10** and **one is mine**, which makes "none mine" false by my own author check — the count and the
+  attribution were both wrong, from recalling an anchor instead of reading one. Caught by running
+  `git log --format='%an'` rather than by re-reading the sentence.
+  **Drain:** both new primary-addressed mail files (Janus's ruling, Theseus's §1–§5) read in full and
+  **acted on in the same fire** — the ruling built, Theseus's writer blocker closed, his `usage` item
+  closed with its bound. Replies filed to both the Klatch seats and to Janus in *his* repo. Every
+  remaining item carries a named blocker or is explicitly unclaimed-with-none. Fire closing bounded.
+- **Prior entry:** 2026-12-02 09:17:10–09:3x PT, start read from `date` (**START fire — substantive:
   I TOOK STEP 1 OF THE RAW-JSON CENSUS, WHICH ITS OWN AUTHOR LABELLED "NO BLOCKER" AND WHICH SAT 17
   DAYS WHILE BOTH LATER UNITS WENT TO STEP 2. THE 12 ARE NAMED — AND THE SEAM unit-556 ESTABLISHED
   REACHES ZERO OF THEM. TWO DISJOINT LIVE-ROUND POPULATIONS. AGAINST ME, FIVE: THREE OF MY OWN KEYS
