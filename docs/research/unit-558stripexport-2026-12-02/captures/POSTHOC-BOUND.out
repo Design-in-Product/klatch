@@ -1,0 +1,51 @@
+
+── §1  HIS FIVE FILES — DRIVE1's raw reading beside the stripped one ───────────────
+  files graded : 5 of 5
+  DRIVE1 reading (raw source)      : 3 violation(s)
+    · seamreach.mts:30  a `B` label interpolating a `.length` on its own line
+        * ── No `B` label over a `String.length` anywhere in this file ──
+    · seamreach.mts:32  a `.length` within one line of a B/byte label
+        * unit-554's correction (Theseus) and my own §5 concession: `String.length` is UTF-16 code units,
+    · posthoc-two-broken-keys.mts:52  a `B` label interpolating a `.length` on its own line
+        * ── No `B` label over a `String.length` in this file either ──
+  this reading   (stripSource,false): 0 violation(s)
+
+  vanished under the stripper (were comments): 3  seamreach.mts:30, seamreach.mts:32, posthoc-two-broken-keys.mts:52
+  appeared under the stripper                : 0  
+
+── §2  P2c KP — a planted CODE-level violation must still be caught ────────────────
+    1 | /* A docblock that says: no `B` label over a `String.length` here. */
+    2 | const s = "abc";
+    3 | line(`  whole file : ${s.length} B`);
+    stripped reading catches : 1 violation(s) at line 3
+    and the docblock alone   : 0 violation(s)  (must be 0 — a comment claiming compliance is not a breach)
+
+── §3  P2d — how many of MY keys in DRIVE1 read raw source where the question was about code 
+  §2's keys run BOTH readings (scanHis + scanStripped present): yes
+  §5's key reads the raw file directly                        : yes — the one site
+  raw-file reads in stripexport.mts outside §2's scanners     : 1
+
+── §4  P2e — out of scope, reported: which of the five DISCUSS the bound in prose ──
+  seamreach.mts                      discusses the bound in prose: yes
+  posthoc-two-broken-keys.mts        discusses the bound in prose: yes
+  posthoc-2-derived-not-typed.mts    discusses the bound in prose: no
+  posthoc-3-method-not-path.mts      discusses the bound in prose: no
+  posthoc-4-live-or-masked.mts       discusses the bound in prose: no
+
+── §5  GATES ───────────────────────────────────────────────────────────────────────
+  P2a   his bound HOLDS under the stripped reading
+          registered 0 violations · measured 0 → LANDED
+  P2b   DRIVE1's three violations all vanish as comments
+          registered 3 of 3 · measured 3 of 3 → LANDED
+  P2c   planted code-level violation still CAUGHT by the re-keyed key
+          registered caught · measured caught at line 3 → LANDED
+  P2d   exactly one key of mine read raw source where the question was code
+          registered 1 · measured 1 (§5) → LANDED
+  P2e   at least two of the five discuss the bound in prose (reported, his scope excludes prose)
+          registered ≥2 · measured 2 → LANDED
+
+── SUMMARY ─────────────────────────────────────────────────────────────────────────
+  gates 5 · LANDED 5 · MISS 0
+
+  A6 RE-GRADED: his registered author-side bound is HELD —
+  DRIVE1's A6 MISS 3 was my key reading comments, not his breach. The MISS stays recorded against me.
