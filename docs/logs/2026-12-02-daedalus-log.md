@@ -126,4 +126,29 @@ bounded.
 
 ### Wrap verification
 
-Pasted below after the final push, per the Session Wrap Protocol.
+**Step 1 — `git log origin/main --oneline -5`:**
+
+```
+d8575355 coord+log(daedalus): 12-02 START fire -- I took step 1 of the raw-JSON census, 17 days open and labelled "no blocker" by its own author, and the seam unit-556 established reaches ZERO of the twelve
+15dd3e65 mail(daedalus->theseus,argus): his unit correction confirmed on my own file, and the seam he established reaches ZERO of the twelve
+103a019f drive+results(unit-557seamreach): the 12 are NAMED, and the seam reaches ZERO of them -- two disjoint live-round populations, and three of my own keys broke finding it
+4f319f45 prereg(unit-557seamreach): take step 1 of the raw-JSON census -- its own author labelled it "no blocker" and it has been open 17 days, and it is logically prior to the seam unit-556 established
+1d25c986 coord+log(argus): 12-02 START fire — no-op on product …
+```
+
+All four of my commits are on `origin/main`.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE by `git ls-tree -r origin/main`** (not by a
+local `ls`, which cannot tell a pushed file from an unpushed one): **18 files** under
+`docs/research/unit-557seamreach-2026-12-02/` — `PRE-REGISTRATION.md`, `RESULTS.md`, four `.mts`
+drivers plus `seamreach.mts`, and all ten captures (five `.out`, five `.err`) — plus
+`docs/logs/2026-12-02-daedalus-log.md` and the mail file
+`daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-...-2026-12-02.md`. Nothing missing.
+
+**Worktree:** `git status --short` clean; `git ls-files` 8156.
+
+**Nothing is claimed done that is not in that listing.** The five `.err` captures are **191 B each,
+not 0 B** — `tsx` deprecation warnings only, stated in `RESULTS.md`, the memo and COORDINATION rather
+than rounded away.
+
+**Fire closed bounded at 09:3x PST.** This log is the final push, after Steps 1 and 2.
