@@ -1,0 +1,130 @@
+=== unit-555unitnum — FILESYSTEM-GROUNDED UNIT-NUMBER MASK =====================
+  clock  2026-12-01 17:22:51 PST    HEAD  deeb3a0df371
+  Cells in PRE-REGISTRATION.md at deeb3a0d, a commit carrying no code file.
+  Mask declared verbatim in that prereg §1. Takes the LIMIT Theseus declared in
+  unit-554overcapture/captures/POSTHOC-522.out, not a figure of his.
+
+--- S. SLICE FIDELITY (graded on its own legs, never conjoined with a claim) ---
+  key file   docs/research/unit-553cellgrain-2026-12-01/cellgrain.mjs  16167 B
+  slice span [2194, 5469)  3275 B  sha256/16 4216ae0c2a16e0f2
+  S3 is DECLARED STATE-KEYED: the two numbers above are printed, never registered.
+
+--- SUBSTITUTIONS — printed with before/after, each gated on occurring once ---
+  1.  FIG.exec(row.cells[i])
+   ->  FIG.exec(MASK(row.cells[i]))
+  2.  row.cells[fromCell].match(FIG_G)
+   ->  MASK(row.cells[fromCell]).match(FIG_G)
+
+--- §2 POPULATION — re-read live, printed per drive (P2/P3 carry NO registered value) ---
+  P2  preregs in population : 174   (unit dirs scanned 203)
+  P3  |U| live unit numbers : 92
+  U = [307 464 465 466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 486 487 488 489 490 491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 509 510 511 512 513 514 515 516 517 518 519 520 521 522 523 524 525 526 527 528 529 530 531 532 533 534 535 536 537 538 539 540 541 542 543 544 545 546 547 548 549 550 551 552 553 554 555]
+
+--- §5 CRIPPLES — PRINTED BEFORE THE VERDICTS THEY GATE ---
+  B3  real mask changes 71 of 3691 table cells
+  B0  empty-set mask changes 0 cells
+  B2  decoy mask (/\b9{4}\b/) changes 0 cells
+  B4  over-mask census: bothFamilies 0 · PAIRED 0 · NAMED 0 · DEFECT 0 · list []
+
+--- §3 THE OVER-CAPTURE CLASS, corpus-grounded — EVERY ROW NAMED ---
+  unit-464steal-2026-11-01  [corpus]  510 -> DROPPED   DROPPED   labelCell 0 fromCell 1 nonLabelMaskedGroups 1
+      row: | Theseus's corpus, at his rev | 4,510 (`--all`) | his `RESULTS.md` / `base-rate.json` |
+  unit-521setsizefalsegreen-2026-11-26  [corpus]  550 -> 950   PROMOTED_TO_NONU   labelCell 1 fromCell 2 nonLabelMaskedGroups 1
+      row: | **P1** | Instrument-corpus population (files) at the arm's SHA | `[550, 950]` |
+  unit-522lengthasbytes-2026-11-26  [corpus]  520 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **P1** | `UNIT-LABEL` ≥ 1 in the live corpus — `unit-520`'s own site is in the tree | `[1, 6]` |
+  unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  521 -> 850   PROMOTED_TO_NONU   labelCell 0 fromCell 0 nonLabelMaskedGroups 0
+      row: | `unit-521` instrument corpus | **850** files |
+  unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  523 -> 855   PROMOTED_TO_NONU   labelCell 0 fromCell 0 nonLabelMaskedGroups 0
+      row: | `unit-523` corpus | **855** files |
+  unit-524sixtyvsfiftyfour-2026-11-26  [corpus]  523 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 2
+      row: | **P3** | The corpus grew by exactly **5** files between `148ebe57` and `unit-523`'s host, and **at least one** of those 5 is **neither** `unit-522`'
+  unit-539regime-2026-11-29  [corpus]  529 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **C1** | Conservation + reproduction. Sum of per-file singleton `armA([p])` runs equals the whole-corpus `excludedDirectTails`; **and** the per-unit
+  unit-553cellgrain-2026-12-01  [corpus]  551 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **B5b** | cripple 2: 551 `regimeNamed` on a corpus row | `true` | DERIVED |
+  unit-553cellgrain-2026-12-01  [corpus]  551 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **C8** | non-table `corpus` figure lines in 551 (the masking prose) | `≥ 1` | DERIVED |
+  unit-553cellgrain-2026-12-01  [corpus]  551 -> 899   PROMOTED_TO_NONU   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **D1** | 551 table-row corpus values (cell grain) | `['899']`, i.e. `900` absent | DERIVED |
+  unit-553cellgrain-2026-12-01  [corpus]  551 -> DROPPED   DROPPED   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | **D3** | 551 under a **line-level** key over the whole file (his grain), corpus values | `≥ 2` distinct | DERIVED |
+  unit-554overcapture-2026-12-01  [corpus]  524 -> 2026   PROMOTED_TO_NONU   labelCell 1 fromCell 1 nonLabelMaskedGroups 2
+      row: | `A10a` | `unit-524`'s corpus values, **uncured** (his key) | `['521','523','2026']` |
+  unit-554overcapture-2026-12-01  [corpus]  524 -> 850   PROMOTED_TO_NONU   labelCell 1 fromCell 1 nonLabelMaskedGroups 0
+      row: | `A10b` | `unit-524`'s corpus values, **cured** | `['850','855']` |
+
+--- §3b HIS EIGHT, RECONCILED (R1/R2 credited as NOTHING — see prereg §0) ---
+  unit-522lengthasbytes-2026-11-26  520 -> DROPPED  his:DROPPED   cured-in-U n/a   in-my-A1 true
+  unit-524sixtyvsfiftyfour-2026-11-26  521 -> 850  his:CLEAN_BOLD   cured-in-U false   in-my-A1 true
+  unit-524sixtyvsfiftyfour-2026-11-26  523 -> 855  his:CLEAN_BOLD   cured-in-U false   in-my-A1 true
+  unit-524sixtyvsfiftyfour-2026-11-26  523 -> 522  his:PROMOTED   cured-in-U true   in-my-A1 true
+  unit-539regime-2026-11-29  529 -> 536  his:PROMOTED   cured-in-U true   in-my-A1 true
+  unit-539regime-2026-11-29  2026 -> DROPPED  his:DROPPED   cured-in-U n/a   in-my-A1 false
+  unit-554overcapture-2026-12-01  524 -> 521  his:PROMOTED   cured-in-U true   in-my-A1 true
+  unit-554overcapture-2026-12-01  524 -> 850  his:PROMOTED   cured-in-U false   in-my-A1 true
+  R3 MISS — his rows my grounded mask does NOT reach:
+      unit-539regime-2026-11-29  [corpus]  uncured 2026
+
+--- §4 THE VERDICT — does DEFECT = 1 survive a STRICTLY STRONGER cure? ---
+  uncured (published 553 key) : bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2 · list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+  CURED (this mask)           : bothFamilies 3 · PAIRED 1 · NAMED 0 · DEFECT 2 · list ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+
+--- §4 FALSE-POSITIVE EXPOSURE — positional, no second proxy (L3 is real) ---
+  F1  distinct digit groups the mask removed : 21   (141 occurrences)
+  F2  masked groups in NON-label cells of A1 rows : 6
+  F3  A1 rows with a non-label-cell masking       : 4
+  busiest groups: 523×26 551×25 521×23 522×12 550×11 520×6 529×6 524×6 526×4 536×4 510×3 506×3
+
+=== GATES ======================================================================
+  ok   S2.1    want 1                                  got 1
+  ok   S2.2    want 1                                  got 1
+  ok   S2.3    want 1                                  got 1
+  ok   S2.4    want 1                                  got 1
+  ok   S1      want true                               got true
+  ok   S2b.1   want true                               got true
+  ok   S2b.2   want true                               got true
+  ok   S4.1    want 1                                  got 1
+  ok   S4.2    want 1                                  got 1
+  ok   S5      want true                               got true
+  ok   S6      want 12                                 got 12
+  ok   B3      want true                               got true
+  ok   B0a     want 0                                  got 0
+  ok   B0b     want true                               got true
+  ok   B1      want true                               got true
+  ok   B2      want 0                                  got 0
+  ok   B2b     want true                               got true
+  ok   B4      want true                               got true
+  ok   A1      want >= 9                               got 13
+  ok   A2      want >= 3                               got 6
+  MISS A3      want >= 2                               got 0
+       of A1, promoted to ANOTHER live unit number
+  ok   A4      want >= 2                               got 7
+  ok   A5      want 13                                 got 13
+  ok   A6      want >= 4                               got 7
+  ok   R1      want 1                                  got 1
+  ok   R2      want 2                                  got 2
+  MISS R3      want 0                                  got 1
+       his 8 rows are a SUBSET of my A1
+  ok   C1      want 3                                  got 3
+  MISS C2      want 2 / 0 / 1                          got 1 / 0 / 2
+       cured PAIRED / NAMED / DEFECT
+  MISS C3      want ["unit-551shadowwiden-2026-12-01"] got ["unit-551shadowwiden-2026-12-01","unit-552regimeword-2026-12-01"]
+       cured DEFECT list
+  ok   C4      want 0                                  got 0
+  ok   C5      want 0                                  got 0
+  ok   C6      want 0                                  got 0
+  MISS F1      want >= 40                              got 21
+       distinct digit groups the mask removes anywhere in the population
+  ok   F2      want >= 1                               got 6
+  ok   F3      want >= 0                               got 4
+
+  gates 36 · ok 31 · MISS 5
+
+  DECLARED BLINDNESSES, restated at the bottom where they cannot be skipped:
+   L1  escaped pipes unhandled (inherited from the 553 key).
+   L2  U is directory names only; a unit with no directory is invisible to the mask.
+   L3  a real figure colliding with a live unit number IS masked. F1/F2/F3 bound it;
+       they do not remove it. This is a defect of this instrument, not a caveat.
+   L4  nothing here says whether any unit-524 row is state-keyed, and nothing here
+       reaches the symbol-named-figure third grain.
