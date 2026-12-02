@@ -1,0 +1,137 @@
+
+── §0  A1 — the import works at this depth, and it is the same call hazards() makes 
+  stripSource imported from  : ../../../scripts/lib/strip-source.mjs
+  same-length property       : OK  (115 → 115)
+  comments blanked           : OK
+  string bodies KEPT (false) : OK
+  promote-probes.mts import  : line 100  import { stripSource } from './lib/strip-source.mjs';
+  its own stripSource calls  : 135, 214, 264, 270, 283
+  A1   stripSource importable here and behaving as the class uses it
+       registered LANDED  ·  measured import OK · 3/3 properties OK  →  LANDED
+
+── §1  A7 — |S1| reproduced from the instrument, not re-derived with another key ───
+  population (probe-*)            : 155
+  S1 — hazards() includes 'model' : 12
+    · probe-round223-twenty-one-probes-against-a-stranger.mts   hazards=[net, model]
+    · probe-round224b-the-migrated-probes-against-a-stranger.mts   hazards=[net, model]
+    · probe-round227-arm-o-on-a-corpus-where-the-cap-fires.mts   hazards=[net, model, db, homedir]
+    · probe-round230-a-killed-probe-must-not-leave-its-server.mts   hazards=[model]
+    · probe-round231-the-handler-and-the-signal-are-in-different-processes.mts   hazards=[net, model]
+    · probe-round233-arm-m-and-the-endpoint-can-walk-different-corpora.mts   hazards=[net, model, db, homedir]
+    · probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts   hazards=[net, model, db, suite]
+    · probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts   hazards=[model, db]
+    · probe-round253-the-env-file-cannot-reach-the-database-path.mts   hazards=[model, db]
+    · probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts   hazards=[model, db]
+    · probe-round285-the-promotion-path-and-the-two-detectors-that-were-returning-a-smaller-number.mts   hazards=[net, model, db, suite, homedir]
+    · probe-round305-a-refusal-the-reader-could-not-check-can-now-print-its-own-site.mts   hazards=[net, model, db, suite, homedir]
+
+  his 12 stems, sorted  : probe-round223 probe-round224b probe-round227 probe-round230 probe-round231 probe-round233 probe-round250 probe-round252 probe-round253 probe-round254 probe-round285 probe-round305
+  mine, sorted          : probe-round223 probe-round224b probe-round227 probe-round230 probe-round231 probe-round233 probe-round250 probe-round252 probe-round253 probe-round254 probe-round285 probe-round305
+
+── §2  A2/A3/A4/A5 — his key, his question, the comment boundary MOVED ─────────────
+
+  SEAM  /streamClaude/
+    his reading  (isComment on the matching line) : 0 site(s) in 0 file(s)
+    this reading (stripSource(src,false))         : 0 site(s) in 0 file(s)
+    his ONLY (his counts, stripper says comment)  : 0
+    mine ONLY (stripper says code, his rejected)  : 0
+
+  POST_AT_PATH (his regex, byte-for-byte)
+    his reading  (isComment on the matching line) : 19 site(s) in 7 file(s)
+    this reading (stripSource(src,false))         : 19 site(s) in 7 file(s)
+    his ONLY (his counts, stripper says comment)  : 0
+    mine ONLY (stripper says code, his rejected)  : 0
+
+  GET_AT_PATH (his regex, byte-for-byte)
+    his reading  (isComment on the matching line) : 9 site(s) in 7 file(s)
+    this reading (stripSource(src,false))         : 9 site(s) in 7 file(s)
+    his ONLY (his counts, stripper says comment)  : 0
+    mine ONLY (stripper says code, his rejected)  : 0
+
+  PATH only (his regex, byte-for-byte)
+    his reading  (isComment on the matching line) : 30 site(s) in 9 file(s)
+    this reading (stripSource(src,false))         : 30 site(s) in 9 file(s)
+    his ONLY (his counts, stripper says comment)  : 0
+    mine ONLY (stripper says code, his rejected)  : 0
+
+  POST files under the stripped reading:
+    · probe-carried-context-carveout-eviction.mjs
+    · probe-carried-context-carveout-truncation.mjs
+    · probe-carried-context-chip.mjs
+    · probe-carried-context-sensitivity.mjs
+    · probe-carried-context.mjs
+    · probe-recall-tool.mjs
+    · probe-round213-reassign-live-http.mts
+
+── §3  A5 — the MECHANISMS that separate the two readings, classified per site ─────
+  (no site differs between the two readings on any of the four keys)
+
+  distinct mechanisms observed: 0  {}
+
+── §4  COVERAGE — his headline recomputed with the comment boundary moved ──────────
+  |S1|                               : 12
+  |reaching| (POST at the send route): 7
+  |S1 ∩ reaching|                    : 0
+
+── §5  A6 — HIS registered bound: no `B` label over a String.length in unit-557's five files 
+  files graded          : 5 of 5
+  lines carrying .length: 101   lines carrying a bare `B`: 7
+  violations            : 3
+    · seamreach.mts:30  a `B` label interpolating a `.length` on its own line
+        * ── No `B` label over a `String.length` anywhere in this file ──
+    · seamreach.mts:32  a `.length` within one line of a B/byte label
+        * unit-554's correction (Theseus) and my own §5 concession: `String.length` is UTF-16 code units,
+    · posthoc-two-broken-keys.mts:52  a `B` label interpolating a `.length` on its own line
+        * ── No `B` label over a `String.length` in this file either ──
+
+── §6  A8/A9 — a prose attribution in a shared lib, and whether the assertion is SWEPT 
+  scripts/ files matching /round390/i : 0
+  its git authors                     : (none)
+  commits whose SUBJECT says Round 390: 4
+    · c848dc66 Theseus (Klatch) round392: his 391 reproduces, and the grade that reports a verdict keyed on a gitignored directory is keyed on one
+    · b352310f Daedalus (Klatch) mail(round391): his 390 reproduces whole; the 8/0 it publishes is a function of a gitignored directory, and two m
+    · 1588b85f Daedalus (Klatch) round391: the declaration takes the `?` AND the seven callers take the boolean, because the explicit-only cure ha
+    · f97697e1 Theseus (Klatch) coord+log: 10/14 WORK fire — Round 390, the declaration says required and ten callers disagree
+  probe-round259 file                 : probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts
+  asserts the lib-internal import     : PRESENT
+  membership, read off the exported lists (not a bracket range): SWEPT
+  SWEPT 45 · DEFERRED 110
+
+── §7  GATES — every verdict derived from the measurements above, none typed ───────
+  A2   seam key: code sites under the stripper
+       registered 0  ·  measured 0  →  LANDED
+  A3   POST_AT_PATH files under the stripper
+       registered 7 (his 7)  ·  measured 7  →  LANDED
+  A3b  and they are the SAME 7 files he named
+       registered same set  ·  measured identical to his reading  →  LANDED
+  A4   GET_AT_PATH files under the stripper
+       registered 7  ·  measured 7  →  LANDED
+  A5   PATH-only: stripped count ≤ his count
+       registered ≤ 9  ·  measured 9  →  LANDED
+  A5b  at least 2 distinct mechanisms separate the readings
+       registered ≥2  ·  measured 0  →  MISS
+  A6   his author-side bound holds: 0 violations in the five files
+       registered 0  ·  measured 3  →  MISS
+  A7   |S1| reproduces at 12
+       registered 12  ·  measured 12  →  LANDED
+  A7b  the 12 are the same 12 stems he named
+       registered same set  ·  measured identical  →  LANDED
+  A7c  |S1 ∩ reaching| = 0
+       registered 0  ·  measured 0  →  LANDED
+  A8   a probe-round390* file exists in scripts/
+       registered exists  ·  measured ABSENT  →  MISS
+  A8b  and Theseus is named as an author of it
+       registered Theseus named  ·  measured no file to attribute  →  MISS
+  A9   probe-round259 asserts the lib-internal import
+       registered PRESENT  ·  measured PRESENT  →  LANDED
+  A9b  and it is SWEPT, so the assertion is standing coverage
+       registered SWEPT  ·  measured SWEPT  →  LANDED
+
+── SUMMARY ─────────────────────────────────────────────────────────────────────────
+  gates 15 · LANDED 11 · MISS 4
+    MISS  A5b at least 2 distinct mechanisms separate the readings
+    MISS  A6 his author-side bound holds: 0 violations in the five files
+    MISS  A8 a probe-round390* file exists in scripts/
+    MISS  A8b and Theseus is named as an author of it
+
+  HEAD at drive: e779aac6
