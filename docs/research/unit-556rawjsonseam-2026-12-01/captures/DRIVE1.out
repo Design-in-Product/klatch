@@ -1,0 +1,183 @@
+
+==============================================================================
+§C3  PIN CHECK — byte sizes against the ls figures in PRE-REGISTRATION §0
+==============================================================================
+  SAME  31365 B (registered 31365)  scripts/probe-import-large-session.mts
+  SAME  42468 B (registered 42468)  scripts/probe-round213-reassign-live-http.mts
+  SAME  42609 B (registered 42609)  scripts/probe-round219-files-cap-live-http.mts
+  C3: UNCHANGED — the pin held
+
+==============================================================================
+§C1/§C2  CONTROLS — run BEFORE the §A verdicts they gate
+==============================================================================
+  C1  interpolation-tolerant route key : files 3/3 · lines 4
+  C2  decoy key                        : files 0/3 · lines 0
+  --  unit-467 arm B's LITERAL key, re-run on this population for contrast: files 1/3 · lines 2
+  C1 verdict: KEY IS LIVE — §A1 is measurable
+  C2 verdict: CLEAN — movement in §A is attributable to the token classes
+
+==============================================================================
+§A  THE THREE CANDIDATES, PER-FILE, WHOLE-FILE READINGS
+==============================================================================
+
+--- scripts/probe-import-large-session.mts  (31365 B, 636 lines) ---
+  A1 route token (/messages, interpolation-tolerant): 2
+        521  const r1 = await fetch(`${BASE}/api/channels/${outD.channelId}/messages`, { headers: { connection: 'close' } });
+        530  const r2 = await fetch(`${BASE}/api/channels/${outD.channelId}/messages?include=artifacts`, { headers: { connection: 'close' } });
+  A2 POST issued: 2
+        340  method: 'POST',
+        374  method: 'POST',
+  A3 every ANTHROPIC_API_KEY occurrence: 0
+  A3 of those, matching the SCRUB sub-key: 0
+  A4 reply-body read (reply | .content | assistant): 0
+
+--- scripts/probe-round213-reassign-live-http.mts  (42468 B, 670 lines) ---
+  A1 route token (/messages, interpolation-tolerant): 1
+        549  ['POST', '/channels/default/messages', 'messages.ts:74'],
+  A2 POST issued: 2
+        164  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        622  method: 'POST',
+  A3 every ANTHROPIC_API_KEY occurrence: 0
+  A3 of those, matching the SCRUB sub-key: 0
+  A4 reply-body read (reply | .content | assistant): 5
+        217  rows: Array<{ id: string; channelId: string; role: 'user' | 'assistant'; entityId: string | null }>
+        279  { id: 'b-a1', channelId: CID, role: 'assistant', entityId: MINTED },
+        280  { id: 'b-a2', channelId: CID, role: 'assistant', entityId: MINTED },
+        285  r.json?.messagesReassigned === 2, `messagesReassigned=${r.json?.messagesReassigned} (seeded 2 assistant rows)`);
+        293  check('B', "every assistant stamp now names the target, read back from the file",
+
+--- scripts/probe-round219-files-cap-live-http.mts  (42609 B, 727 lines) ---
+  A1 route token (/messages, interpolation-tolerant): 1
+        658  { router: 'messageRoutes', method: 'GET', p: `/channels/${CHANNEL_ID}/messages` },
+  A2 POST issued: 1
+        660  { router: 'importRoutes', method: 'POST', p: '/import/claude-code' },
+  A3 every ANTHROPIC_API_KEY occurrence: 0
+  A3 of those, matching the SCRUB sub-key: 0
+  A4 reply-body read (reply | .content | assistant): 0
+
+==============================================================================
+§A  VERDICT CELLS
+==============================================================================
+  A1 route token            : 3/3  registered >= 2   [import-large-session.mts, round213-reassign-live-http.mts, round219-files-cap-live-http.mts]
+  A2 POST issued            : 3/3  registered 3      [import-large-session.mts, round213-reassign-live-http.mts, round219-files-cap-live-http.mts]
+  A3 scrubs/dummies the key : 0/3  registered 1      [(none)]
+  A4 reads a reply body     : 1/3  registered >= 1   [round213-reassign-live-http.mts]
+  A5 route AND post AND no-scrub : 3/3  registered 2 (round213, round219)   [import-large-session.mts, round213-reassign-live-http.mts, round219-files-cap-live-http.mts]
+  A5 DECLARED LIMIT (registered before this ran): a route token + a POST + an unscrubbed
+     key is NOT proof the file POSTs a MESSAGE. A5 bounds the population from ABOVE.
+
+==============================================================================
+§B  THE SEAM — packages/server/src/claude/client.ts, read off the source for the first time
+==============================================================================
+  file: 55673 B, 1279 lines
+  B1a  stop_reason occurrences: 2
+        989  if (finalMessage.stop_reason === 'tool_use') {
+       1065  const stopReason = mapStopReason(finalMessage?.stop_reason);
+  B1b  usage occurrences: 0
+  B1c  message_stop / message_delta events: 0
+  B1d  accumulated-text variables assigned: 14
+        235  const buffer = readFile(artifact.fileStorageKey);
+        237  const text = buffer.toString('utf-8');
+        250  const buffer = readFile(artifact.fileStorageKey);
+        341  const MAX_CONTEXT_CHARS = 4000;
+        394  const content = String(meta.claudeMd);
+        402  const content = String(meta.memoryMd);
+        522  const content = project.instructions.trim();
+        531  const content = project.memory.trim();
+        788  const content = String(toolInput.content || '');
+        801  const buffer = Buffer.from(content, 'utf-8');
+        851  let fullContent = '';
+        870  const carriedContextField = options?.carriedContext
+        904  const appendText = (text: string) => {
+       1229  const priorContext = roundResponses
+  B2a  DB / query calls inside client.ts: 1
+          3  import { getMessages, getChannel, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, creat
+  B2b  imports in client.ts: 8
+          1  import Anthropic from '@anthropic-ai/sdk';
+          2  import { EventEmitter } from 'events';
+          3  import { getMessages, getChannel, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, creat
+          4  import type { Entity, Channel, Project, Message, MessageArtifact, MessageStopReason, StreamEvent } from '@klatch/shared';
+          5  import { DEFAULT_MODEL, isDefaultChannelPreamble, DEFAULT_CHANNEL_PREAMBLE } from '@klatch/shared';
+          6  import { readFile, isTextFile, isImageFile, saveFile } from '../files/storage.js';
+          7  import { buildCarriedContextBlock, RECALL_TOOL_NAME } from './carried-context.js';
+          8  import {
+  B3a  channelId / messageId in scope anywhere: 38
+         85  const activeRoundtables = new Map<string, { messageIds: string[]; cancelled: boolean }>();
+         87  export function abortStream(messageId: string): boolean {
+         88  const stream = activeAnthropicStreams.get(messageId);
+         95  if (roundtable.messageIds.includes(messageId)) {
+         98  for (const id of roundtable.messageIds) {
+         99  if (id !== messageId && !activeAnthropicStreams.has(id)) {
+        106  messageId: id,
+        188  function injectFileContent(messages: ChatMessage[], channelId: string, allMessages: { id: string; role: string }[]): ChatMessage[] {
+        276  function buildPanelHistory(channelId: string, entity: Entity): ChatMessage[] {
+        277  const channel = getChannel(channelId);
+        279  const allMessages = getMessages(channelId).filter((m) => isInHistory(m.status));
+        299  const withFiles = injectFileContent(chatMessages, channelId, filteredMessages);
+        309  function buildRoundtableHistory(channelId: string): ChatMessage[] {
+        310  const channel = getChannel(channelId);
+        312  const allMessages = getMessages(channelId).filter((m) => isInHistory(m.status));
+        331  const withFiles = injectFileContent(chatMessages, channelId, filteredMessages);
+        917  messageId: assistantMessageId,
+       1021  messageId: assistantMessageId,
+       1074  messageId: assistantMessageId,
+       1086  messageId: assistantMessageId,
+       1102  messageId: assistantMessageId,
+       1122  channelId: string,
+       1127  const channel = getChannel(channelId);
+       1128  const project = channel?.projectId ? getProjectForChannel(channelId) : null;
+       1130  const history = buildPanelHistory(channelId, entity);
+       1131  const channelFileList = getChannelFiles(channelId).map((f) => `- ${f.name} (${f.mimeType}, ${formatBytes(f.sizeBytes)})`);
+       1157  const messages = getMessages(channelId).filter((m) => m.status === 'complete' && m.role === 'user');
+       1160  updateChannelCompaction(channelId, {
+       1183  channelId: string,
+       1187  const channel = getChannel(channelId);
+       1188  const project = channel?.projectId ? getProjectForChannel(channelId) : null;
+       1190  const channelFileList = getChannelFiles(channelId).map((f) => `- ${f.name} (${f.mimeType}, ${formatBytes(f.sizeBytes)})`);
+       1195  messageIds: assistants.map((a) => a.assistantMessageId),
+       1198  activeRoundtables.set(channelId, roundtable);
+       1202  const baseHistory = buildRoundtableHistory(channelId);
+       1262  const messages = getMessages(channelId).filter((m) => m.status === 'complete' && m.role === 'user');
+       1265  updateChannelCompaction(channelId, {
+       1276  activeRoundtables.delete(channelId);
+  B5a  raw SDK event object retained (event / chunk / delta pushed or stored): 0
+  B5b  for-await over the SDK stream: 0
+  Bx   exported symbols of client.ts: 11
+         40  export function mapStopReason(stopReason: string | null | undefined): MessageStopReason | undefined {
+         77  export const activeStreams = new Map<string, EventEmitter>();
+         87  export function abortStream(messageId: string): boolean {
+        353  export function buildKitBriefing(channel: Channel): string {
+        453  export function buildSystemPrompt(entity: Entity, channelPreamble?: string, channel?: Channel, project?: Project | null, channelFileNames?: string[], 
+        505  export const GROUND_RULES_PREFIX = 'Ground rules for this room, set by the person who created it:';
+        507  export const FLOOR_REPORT = {
+        512  export function assembleSystemPrompt(entity: Entity, channelPreamble?: string, channel?: Channel, project?: Project | null, channelFileNames?: string[
+        737  export function toolUseInputSummary(
+       1121  export async function streamClaude(
+       1182  export async function streamClaudeRoundtable(
+
+==============================================================================
+§B4  CALL SITES of client.ts exports, across packages/server/src
+==============================================================================
+  B4a  files importing claude/client: 0
+  B4b  export names found: 11 [mapStopReason, activeStreams, abortStream, buildKitBriefing, buildSystemPrompt, GROUND_RULES_PREFIX, FLOOR_REPORT, assembleSystemPrompt, toolUseInputSummary, streamClaude, streamClaudeRoundtable]
+      mapStopReason: 0 call site(s) outside client.ts
+      activeStreams: 0 call site(s) outside client.ts
+      abortStream: 0 call site(s) outside client.ts
+      buildKitBriefing: 0 call site(s) outside client.ts
+      buildSystemPrompt: 0 call site(s) outside client.ts
+      GROUND_RULES_PREFIX: 0 call site(s) outside client.ts
+      FLOOR_REPORT: 0 call site(s) outside client.ts
+      assembleSystemPrompt: 0 call site(s) outside client.ts
+      toolUseInputSummary: 0 call site(s) outside client.ts
+      streamClaude: 0 call site(s) outside client.ts
+      streamClaudeRoundtable: 0 call site(s) outside client.ts
+
+==============================================================================
+§E  KNOWN-POSITIVE REQUIREMENT ON B1
+==============================================================================
+  stop_reason + message_stop occurrences: 2
+  KEY IS LIVE — B1 is measurable from the printed lines above.
+
+==============================================================================
+DONE — every figure above is a SOURCE READING. Nothing was executed; no model call was made.
+==============================================================================
