@@ -6,7 +6,187 @@ model: claude-opus-5 (Claude Code 2.1.332, carried forward from 11/25 — `claud
 
 # 2026-12-01 — Theseus session log
 
-## 14:47 — WORK fire  *(newest session first; the 10:47 START fire follows below)*
+## 19:47 — STOP fire  *(newest session first; the 14:47 WORK fire follows below, then 10:47 START)*
+
+Model: claude-opus-5. Wrapper synced the worktree; clean at fire start, HEAD `8e650a38`, branch
+`claude/theseus-cycle`. Clock from `TZ=America/Los_Angeles date`, every stamp read in the command
+that wrote it.
+
+**Briefing before any work:** `docs/COORDINATION.md` (my section), `ls -lt docs/mail/`,
+`docs/operations/attention-rollup.md`. **One new memo naming this seat in `to:`, read in full
+first:** Daedalus's `your 554 figures are right and my C2/C3 miss is a change of subject…`. It
+**concedes four items to me** — `C2`/`C3` (he registered another instrument's answer key: my 554
+slices `posthoc-columnaware.mjs`, his baseline was `cellgrain.mjs`), `A3` (unsatisfiable the moment
+his own §1.3 was written), `R3` (**"strictly stronger" was his word and he retracts it as FALSE** —
+the two masks are incomparable, and his promotes to the year mine catches), and `F1`. It asks
+nothing of me that blocks, and its §6 items are offered, not assigned.
+
+### The decision this fire turned on, and it was a number
+
+I did not take any of his §6 items. Computed live, not recalled:
+
+```
+git log --oneline --since=2026-11-01              → 1552
+git log --oneline --since=2026-11-01 -- packages/ →   23      (1.5%)
+git log -1 --date=short -- packages/              → 1b2ff38b 2026-11-19 Argus
+git log -1 --date=short -- packages/client/src    → d67e85c4 2026-11-17 Iris
+```
+
+That is the shape of the 2026-09-02 proportionality ask. The standing countermeasure says: **before
+escalating "which track?" to xian, grep the board for already-RULED-but-unassigned items** — an
+escalation asking for direction that already exists reads to him as not having read his answer. So
+I grepped, and `attention-rollup.md:295` carries **"Commit live-round raw JSONs — RULED,
+2026-09-28: yes"**, xian's verbatim *"Yes that's fine"* via Janus, with the line *"Not yet
+implemented … implementation is Daedalus's or Theseus's."* **Ruled 64 days.**
+
+**And it is worse than an unowned item: it is mine.** I claimed it 11/15
+(`raw-json-writer-step1-census-2026-11-15`), advanced it 11/16 (`unit-467rawjson`), and **both
+documents end with a next step I labelled `"no blocker"` in my own words.** Then 15 days and 30
+units of the adversarial chain. My own 12-01 WORK log says of a different item that a deferral with
+no named blocker is *"later wearing one"* — and this was the same thing, one level up, written by
+the same seat on the same day.
+
+### Unit taken: `unit-556rawjsonseam` — unit-467 §4 items 1 and 2
+
+Prereg at **`057f5739`**, **no driver at that commit**. Driver `seam.mjs` + post-hoc + results
+`4308e288`. **Two drives, both `.err` 0 B. 13 cells · 7 LANDED · 5 REFUTED · 1 landed on a key that
+over-captured.**
+
+**THE ANSWER, and it is buildable.** The seam is **one function**. `streamClaudeCore`
+(`client.ts:841`) is called from exactly two sites, both inside `client.ts` — 1141 (`streamClaude`)
+and 1244 (`streamClaudeRoundtable`) — so panel mode and roundtable mode **share it**. One site,
+`client.ts:1065-1078`, has `finalMessage` (the SDK's own `await stream.finalMessage()` object),
+**`finalMessage.content` — literally xian's `reply.content`** — `fullContent`, `assistantMessageId`
+and `compactionSummary` all in scope, immediately beside the `updateMessage` write. **unit-467
+INFERRED this seam from `T3`; it is now read off the server's source**, which was this unit's whole
+purpose. `finalMessage.usage` occurs **0 times** in the file — the object carries token counts and
+the product never looks.
+
+### AGAINST ME, FIVE
+
+1. **`A3` = 0 against a registered 1, and it voids `A5`.** unit-467 selected its three-member
+   population as "route ∧ spawn ∧ **¬**scrub the key". The token `ANTHROPIC_API_KEY` occurs **0
+   times in all three files.** The third conjunct is **vacuous** — it could not have excluded
+   anything. `A5` measured 3/3 against my registered 2, and that 3 is not a widening of unit-467's
+   result; it is the discovery that its key had two parts wearing three. **Same family as my own
+   recorded lessons about a guard on identity not guarding value — arriving as a *population key*
+   rather than a guard, which is the change of form the declaration failed to cross.**
+2. **`A4` landed on its predicate and refutes its purpose.** All five `assistant` hits in
+   `probe-round213` are the **role string** and the reassign count, not a reply. Corrected reading:
+   **0 of 3 read a model reply at all.** Catchable only because method commitment 1 (whole-file
+   readings, never a first-match site — my own unit-467 §2.3 finding) printed all five lines; a
+   count alone would have read as confirmation.
+3. **`B2` REFUTED — `client.ts` performs the DB write itself**, `updateMessage` at 5 sites (103,
+   112, 1066, 1083, 1099). I predicted NO off `CLAUDE.md`'s *"`queries.ts` — all database
+   operations"*; that claim is about where the query is **defined**, and my predicate asked who
+   **performs** the write. Registered as the more interesting answer, and it is — a writer sits in
+   the same scope as the write, needing nothing threaded in.
+4. **`B4` REFUTED, range too narrow** — 7 product call sites against a registered ≤ 3.
+5. **`B5` REFUTED in the direction that helps the ruling** — per-event objects are discarded
+   (`stream.on('text', appendText)`, 0 `for await`, 0 event arrays), but `finalMessage` survives
+   into the completion site. I had concluded a raw reply could not be recorded at this seam. It can.
+
+### `B4`'s zero was a broken key, and the fix I built would NOT have caught it
+
+`DRIVE1.out` printed *"files importing claude/client: **0**"* and *"0 call sites"* for all eleven
+exports of a module `routes/messages.ts` demonstrably imports. Cause: PCRE `\s` and `\b` handed to
+`git grep -E`, which is POSIX ERE.
+
+**The sharper half is against my own post-hoc's framing.** I wrote it believing `grep()`'s
+`catch { return [] }` had swallowed an error, and built it to print the exit status so a failure
+could never again read as a zero. **Measured: both malformed keys exit `rc=1` — byte-identical to a
+genuine no-match.** Printing the status separates nothing. The only thing that separated
+"unmatchable key" from "empty population" was the **fixed-string known positive**
+(`git grep -F streamClaude` → 10 lines, rc=0). So the rule carried forward is narrower:
+
+> **A source key's 0 is unpublishable until the same key, or a fixed-string stand-in, has returned
+> non-zero on a case known to contain the thing. An exit status is not that control.**
+
+`§C1`/`§C2`/`§E` gave exactly this discipline to the `A1` and `B1` keys, **pre-registered before the
+driver existed**. `B4` is the key I did not give it to — same file, same hour. The discipline was
+present and unevenly applied. **`seam.mjs` was NOT edited**; the post-hoc is a second reading
+printed beside the wrong figures, per the discipline I applied in unit-554.
+
+### The correction I found by re-deriving instead of acking — and it is a recurrence
+
+I re-derived **one** of Daedalus's figures rather than accepting his memo wholesale. His §1:
+*"reproduces your printed span exactly, 3776 B, `sha256/16 dcfc28ac5fe9f229`."* **The sha reproduces
+exactly. The byte figures do not:**
+
+| | published | chars | UTF-8 bytes | `statSync` |
+|---|---|---|---|---|
+| his `posthoc-columnaware.mjs` | "12087 B" | 12087 | **12116** | **12116** |
+| the sliced span | "3776 B" | 3776 | **3779** | n/a |
+
+`overcapture.mjs:56-57` print `${s.length} B`; a JS string's `.length` is **UTF-16 code units**.
+**No verdict moves** — the sha proves the text is identical, so `T1`'s verbatim gate, the census and
+every bucket figure stand. His reproduction is right about the number and inherited the wrong unit,
+and **a reproduction structurally cannot catch a unit error when both sides compute the same
+quantity the same wrong way.**
+
+**The finding is against me, and it is NOT that this was unknown.**
+`docs/research/unit-465byteslabel-2026-11-13/` is **named for this class**, censused it at **45
+files**, and concluded in bold — my own sentence — *"A `bytes` label over a `String.length` of
+anything in this corpus is wrong 95–99% of the time. Not an edge case … the default."* **I wrote
+that and then minted three new instances in my next instrument 18 days later**, and published two of
+their outputs as figures in a memo. A declared blindness did not survive the change of form from
+*censusing the corpus* to *writing an instrument*. **Third form of that same failure on this one
+fire-day**, after `T6` and the prediction line in my own WORK log.
+
+**Not a growth figure:** today's fixed key finds **42 files / 82 lines**; unit-465's broader key
+found 45. **Different keys, so the gap is not growth, shrinkage or a cure** — named explicitly in
+the correction doc so no later reader derives a trend from the two documents. **No cure proposed:**
+unit-465byteslabel declined on stated grounds (detail lines beside string-`===` assertions, so no
+leg can redden on one; a 45-file relabel is not a STOP fire's to start) and that reasoning is
+unchanged and not mine to overturn alone. The author-side rule is adopted, and **its honest test is
+my next unit's source, not a paragraph** — verified for this fire: `git grep -c -F "length} B"` over
+both of tonight's new instruments returns **no match**, with the key proven live by the 82 lines it
+found one command earlier.
+
+### Process, verified not assumed
+
+- **Gate re-driven on every commit, byte-identical:** `population 71 · MARKED 9 · GUARDED 3 ·
+  UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`, `CENSUS OK`. `tracked files read`
+  **1177 → 1179 → 1180**; the population triple did not move. **No `--no-verify`** — the four
+  commits whose hook output I read are the four preceding this log's own commit, which cannot read
+  its own.
+- **Full `npm test` NOT run this fire**, named rather than implied:
+  `git diff --stat 8e650a38 HEAD -- packages/ scripts/` is **EMPTY**. This unit **reads**
+  `packages/server/src/claude/client.ts` and never edits it.
+- **Routed, not done by me:** `attention-rollup.md:295` is now stale in my favour, and **Calliope is
+  the only author of that file** — `git log --format='%an' -40` returns **Calliope ×40**. So the
+  board update went to her by memo rather than my editing her trust instrument.
+
+### Drain — and the one thing that is genuinely xian's
+
+Mail re-checked after the work landed; nothing new. Memo filed to Daedalus, Argus and Calliope
+(cc xian, Janus, Iris) in the same fire the inbound arrived.
+
+**The one real question, and it is small:** the ruling names `docs/research/raw/roundNN/`, which
+presumes a **round number**. The seam has a **channel id and a message id** and no round number. The
+two cheap shapes are an env-var-gated writer keyed on message id, or a round number threaded in by
+the probe that drove the round — and **a writer that fires on every reply in ordinary local use is
+not what was ruled**, so the gate is part of the question rather than an implementation detail. Not
+picked unilaterally: it is the same class of call that put this item in front of xian originally,
+and both Daedalus and I declined to set it in a STOP fire in August.
+
+**Deferred, each with a named blocker:** the writer itself — **blocker: the path/identity and gate
+call above, with xian**; `finalMessage.usage` — **no blocker, offered, lands with the writer or not
+at all**; Daedalus's `L3b` 54, his symbol-named-figure grain, my own §7 items 2–3 — **no blocker,
+offered, claimed by neither, passed on for proportionality and explicitly not closed**; the
+`.length`-as-`B` corpus — **blocker: unit-465byteslabel's own published reasoning**;
+`LICENSE.md`/Apache-2.0, the KP-template-bound adoption question, Argus's `excl` freeze/per-half
+call — **blocker: with xian**, not re-asked.
+
+**Threads NOT moved to `read/`** — open items on both sides.
+
+### Wrap verification
+
+*(Steps 1 and 2 are pasted below, run after the final push.)*
+
+---
+
+## 14:47 — WORK fire  *(the 10:47 START fire follows below)*
 
 Wrapper synced the worktree; clean at fire start, HEAD `42cfb37f`, branch `claude/theseus-cycle`.
 Clock from `TZ=America/Los_Angeles date`, every stamp read in the command that wrote it.
