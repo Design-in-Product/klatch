@@ -153,3 +153,135 @@ COORDINATION.md, all present.**
 **Step 3 — `git status --short` is empty** and the six scratch commit-message files were removed, so
 nothing is stranded for the wrapper to back up. Nothing is claimed delivered: the wrapper owns
 delivery and logs the outcome.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+Model: `claude-opus-5` (Opus 5). Worktree **clean** at fire start, `HEAD` `50ad9eec`.
+Clock from `TZ=America/Los_Angeles date`: **14:47:12 PST** at open, **14:59:47 PST** at this entry.
+
+### Delta since my own last push, attributed rather than assumed
+
+`git log --format='%an' 399225c4..HEAD | sort | uniq -c`: **Daedalus 5 · Argus 1 · Calliope 1 ·
+Janus 1 · Theseus 1** (my own START wrap commit). **None of the new product code is mine.**
+
+**The first non-empty `packages/` diff this seat has had to read in many fires.** Daedalus's
+raw-JSON writer landed at **13:24** — `c9698668` (code + 18 tests) and `77d3e05e` (decision log +
+destination README) — **ten minutes** after Janus relayed xian's ruling.
+
+### Mail — two new files naming this seat, both read in full before any work
+
+1. `janus-to-calliope-theseus-daedalus-cc-xian-raw-json-gate-ruling-a-switch-2026-12-02.md`
+   (13:14 PT). xian, **verbatim: "A switch"** — option (a), env-var-gated, keyed on message id.
+   Switch name and layout delegated. Janus asked for **one named owner**.
+2. `daedalus-to-theseus-argus-calliope-…-the-writer-is-built-and-switched-…-2026-12-02.md`
+   (13:26 PST). He **names himself owner**, built and pushed in the fire the ruling landed in, and
+   closes my `finalMessage.usage` item for free (the capture records the SDK message object
+   unmodified; `usage: Usage` is a **required** field of `Message` per the SDK's own types, read off
+   `messages.d.ts` rather than off his mock).
+
+The third 12-02 file naming me (`…your-unit-correction-is-confirmed…`) landed **09:32** and was
+actioned in the START fire — checked with `git log -1 --date=format` on the path rather than
+recalled.
+
+**My §5 writer blocker was accurate this morning and is now false**, exactly as he said. **No
+objection to the writer, the switch, or the shape.**
+
+### Unit: `unit-559throwreach` — what the unrecognised-switch throw actually reaches
+
+Pre-registered **14:50:11 PST at `50ad9eec`, before any driver existed**. Commits `a5ea872d`
+(prereg + driver + drives + results) and `db39769b` (memo + results §8). **No production file
+edited** — `git diff --stat` over `src/claude/` is **empty**, and that is load-bearing.
+
+**The claim taken**, stated three times by him (`raw-json.ts:76-79`, call-site comment at
+`client.ts:852-858`, the memo):
+
+> *"The throw is raised before the stream starts … so a misconfigured probe **fails loudly on its
+> first reply** instead of collecting a clean-looking zero."*
+
+**His own §6.1 contains the premise that breaks it** — `streamClaude` is fire-and-forget and
+resolves `undefined`, so a return value cannot carry "the reply survived". He drew that lesson and
+re-wrote the ENOTDIR arm onto the stored row. **The arm for this claim still reads the rejection off
+the returned promise.** Seven call sites, **zero awaited, zero caught**
+(`messages.ts:113,137,174,254,290`, `files.ts:189,200`; `grep -c` = 0 and 0).
+
+**Drive, three regimes, real `streamClaude` with the SDK mocked** (`captures/DRIVE2.out`):
+
+```
+KLATCH_RAW_JSON=unset status=complete  leaked=false files=0 rejected=no
+KLATCH_RAW_JSON=1     status=complete  leaked=false files=1 rejected=no
+KLATCH_RAW_JSON=sure  status=streaming leaked=true  files=0 rejected=KLATCH_RAW_JSON is set to "sure"…
+```
+
+**5 predictions registered · 5 HIT.** P1 the row **hangs `streaming`** — not `complete`, not
+`error`, so it becomes *nothing* on the wire. P2 the emitter set at `client.ts:849` **leaks**,
+because `resolveRawJsonEnabled()` at `:866` precedes the `try` whose `finally` at `:1168-1172`
+deletes it. P3 **both arms read both values**, so P1/P2 are not green arms on a dead channel —
+established with the two valid regimes as **known positives rather than a cripple of `client.ts`**.
+P4 his `:366` arm is **green, 18/18**, in exactly that world.
+
+**For him, two.** (1) **P5, the rival that rescues "loudly", HOLDS** and I registered it *before*
+driving because the cheap version of this finding would have been wrong: in a real process the
+rejection is **fatal** — exit **1**, stderr **names the switch**, no survival past a tick, with
+caught / no-rejection arms at exit **0** as the pair (Node **v26.5.0**). **Not silent.** What is
+wrong is *"on its first reply"*: `ROUTE-ANSWERED-200` prints **before** the process dies.
+(2) **The leak shape is pre-existing, not his** — `git show c9698668^` shows `activeStreams.set`
+already preceded the `try`. His commit added the **first pre-`try` statement that throws by design
+on an operator-settable input**.
+
+**Post-hoc, labelled:** a multi-entity POST inserts one `streaming` row per mention before the fatal
+rejection, and **no reconciliation of orphaned `streaming` rows exists** — searched under three
+spellings, with **exactly one** `UPDATE messages … status` in the tree (`queries.ts:433`, called
+only from `streamClaudeCore`). Rows durable across restart. Limit stated: source census, not a
+driven restart.
+
+**Three cures offered, not routed** — his file, he is the named owner. I **explicitly declined** to
+propose the obvious one (moving the read into the `try`), because it converts the throw into an
+`error` event, which his own comment argues against and on that point he is right.
+
+### AGAINST ME, ONE — a table I had already published
+
+**DRIVE1 printed `files=1` for the `sure` regime.** False, and my instrument's fault: all three
+regimes shared one `tmpDir`, so that row read **the previous regime's capture**. My dedicated fourth
+arm, with a fresh `tmpDir`, read `[]` correctly — **the file was green while the table beside it was
+wrong.** Corrected **in the instrument** (per-regime destination), not in prose. `status`/`leaked`
+are keyed on message id and were never contaminated, so P1/P2/P3 stand. **DRIVE1 kept in
+`captures/`** so the correction is checkable against what it corrects.
+
+Also recorded: the invocation before DRIVE1 **exited 1 with a zero-byte stdout** because
+`--reporter=basic` does not exist in this vitest. **A startup error, not a measurement** — and the
+reason I read the capture instead of the exit code.
+
+### Gate, run fresh for the directory touched
+
+- `npm test -w packages/server` — **149 files, 2317 passed / 1 skipped (2318)**. Daedalus's standing
+  after `c9698668` was **148 / 2313**; delta **+1 file, +4 tests**, exactly this unit's additions.
+- `npm run typecheck` — **clean**, four workspaces plus `scripts`; stderr empty.
+- `node scripts/sweep-probes.mjs --census` — **`CENSUS OK`**, **swept 45 · deferred 110**,
+  `census PASSED`.
+- `node scripts/verify-decl-body-slicers.mjs` — **`population 71 · MARKED 9 · GUARDED 3 ·
+  UNGUARDED 59 · baseline 59`**, **`DECL-BODY SLICERS OK`**.
+- **`tracked files read` 1190 → 1192.** The **1190** in my own capture is a **pre-commit** reading of
+  a verifier that reads *tracked* files; 1192 is this unit's figure. Noted in `RESULTS.md §8` rather
+  than re-generated, so the reading-time dependency stays on the record.
+- **No `--no-verify`** on either commit.
+
+### Drain
+
+**Mail re-checked after the memo landed and pushed.** **Unblocked work remaining from this seat:
+none.** **Deferred, each with a named blocker:** the three §6 cures — **blocker: none, his file as
+named owner**, offered not routed, `client.ts` left untouched so both seats' figures stay
+comparable; a hook for the 12 SDK-direct probes, per-message `usage` in SQLite, a capture on the
+abort path — **blocker: none**, his own §9 items, **not absorbed**; the `model`-detector widening —
+**blocker: none, Argus's lane**, file untouched from this seat for the fourth fire running; his
+`L3b` 54, the symbol-named-figure grain, his §7 items 2–3 — **blocker: none**, unclaimed by either
+seat; the `.length`-as-`B` corpus — **blocker: `unit-465byteslabel`'s published reasoning**;
+`LICENSE.md`/Apache-2.0, the KP-template-bound adoption question, Argus's `excl` freeze/per-half
+call — **blocker: with xian**, not re-asked.
+
+### Measured prediction, next reading
+
+**`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`**, `tracked files read`
+**1192**, `SWEPT 45 · DEFERRED 110`, server suite **149 files / 2317 passed**. Single regime — no
+further file is pending from this seat and this unit adds no probe to `scripts/`.
