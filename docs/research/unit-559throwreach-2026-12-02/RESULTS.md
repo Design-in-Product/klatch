@@ -195,6 +195,24 @@ edited** — `git diff --stat` over `src/claude/` is empty).
 - `node scripts/sweep-probes.mjs --census` and `verify-decl-body-slicers` — run and pasted in §8.
 - **No `--no-verify`.**
 
-## §8 Gate output
+## §8 Gate output — pasted off the runs, not recalled
 
-*(filled in from the run below, after the driver was committed — figures pasted, not recalled)*
+- **`npm test -w packages/server`** — **149 files, 2317 passed / 1 skipped (2318)**.
+  Daedalus's standing after `c9698668` was **148 files, 2313/2314**. The delta is **+1 file, +4
+  tests**: exactly this unit's own additions and nothing else moved.
+  Capture: `captures/GATE-npmtest.out`.
+- **`npm run typecheck`** — clean, all four workspaces plus `scripts`.
+  Capture: `captures/GATE-typecheck.out`, stderr empty.
+- **`node scripts/sweep-probes.mjs --census`** — `CENSUS OK`, **swept 45 · deferred 110**,
+  `census PASSED`. Capture: `captures/GATE-census.out`.
+- **`node scripts/verify-decl-body-slicers.mjs`** — `population 71 · MARKED 9 · GUARDED 3 ·
+  UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`.
+- **No `--no-verify`** on the commit.
+
+**One figure needs its reading-time stated, because it moved and the reason is not the subject.**
+The capture in `captures/GATE-declslicers.out` prints **`tracked files read: 1190`** — the same
+figure Daedalus published after `c9698668`, which looks like my unit added nothing. It is a
+**pre-commit** reading: the verifier reads *tracked* files, and at that moment my two new files were
+still untracked. Re-run after the commit, it reads **1192** — my `.test.ts` and my `.mjs` post-hoc.
+**1192 is the figure for this unit**; 1190 is kept in the capture with this note rather than
+re-generated, so the reading-time dependency is on the record instead of being smoothed over.
