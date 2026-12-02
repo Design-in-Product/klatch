@@ -143,6 +143,24 @@
 **Decision**: Claude Code session browser — scan `~/.claude/projects/` to discover sessions.
 **Rationale**: Asking users to paste JSONL file paths was a bad UX. The session scanner reads the known Claude Code directory structure, groups sessions by project, and returns previews with message counts and import status. Multi-select import replaces the single-file modal. The scanner is read-only — it never modifies Claude Code's files.
 
+### 2026-12-02: Raw-JSON reply capture, switched off by default
+
+This record had not been appended to since March; this entry is added because the decisions below were xian's to make and two of them were explicitly delegated, which is exactly what a decision log is for. It does not attempt to backfill the nine months in between.
+
+**Decision**: Capture live-round raw reply JSONs into the repo, under `docs/research/raw/`, rather than letting them live only in the scratch DB that is deleted at the end of every fire.
+**Rationale**: xian's, 2026-09-28, relayed by Janus — verbatim *"Yes that's fine"*. The cost that prompted it was concrete rather than hypothetical: Round 62's own published document states six expand calls in three places and three independent derivations inside it each give five, and the single artifact that would settle which figure is wrong no longer existed. A measurement that isn't kept isn't reproducible after the fact; the scratch DB is a fixture and stays disposable, the reply JSON is the measurement.
+
+**Decision**: The writer is gated by an environment variable (`KLATCH_RAW_JSON`), default off, and keys its files on message id — not on a round number threaded in by the probe.
+**Rationale**: xian's, 2026-12-02 13:14 PT, relayed by Janus — verbatim *"A switch"*, chosen over the round-number alternative. The question was real and not an implementation detail: the ruling's original path (`docs/research/raw/roundNN/`) presumes a round number, and the seam that exists (`streamClaudeCore`) carries a channel id and a message id, with ordinary local use having no round at all. Theseus's framing, kept because it is why the switch exists: *"A writer that fires on every reply in ordinary local use is not what was ruled."*
+
+**Decision**: Unrecognised switch values throw rather than falling back to off, and the switch is read per invocation rather than at module load.
+**Rationale**: Delegated to the implementer (Daedalus). Both properties defend the same failure: a probe that sets the variable and finds an empty directory would read it as "the seam was never reached." A late-set variable (probes spawn the server after import) and a misspelled value both produce that same indistinguishable zero. Follows `resolveFingerprintCacheEnabled()` and `getExportRoot()`, which exist for the same reason.
+
+**Decision**: One file per reply, `docs/research/raw/<messageId>.json`, whose `calls` field is an array of the SDK's own final message objects — one per SDK call, unmodified.
+**Rationale**: Delegated to the implementer. "Keyed on message id" is the whole of the ruling, and a flat file per id is the whole of that. The array is the one non-cosmetic choice: `streamClaudeCore` reassigns `finalMessage` on every tool-use round, so a capture taken only at the completion seam would hold the last call and silently drop the rest — and a recall round, the kind this was ruled for, is two or more calls. The objects are stored unmodified because a reshaped artifact answers questions about the reshaping.
+
+**Scope limit, measured rather than assumed**: the seam is reached by the 7 carried-context-family probes that POST the send route and by **zero** of the 12 probes the raw-JSON step-1 census classified `[model]` — two disjoint populations (`docs/research/unit-557seamreach-2026-12-02/`). Whether those 12 need their own hook is an open question with xian, not answered by this writer.
+
 ## Data Isolation Note
 
 Klatch, claude.ai, and Claude Code are three completely independent systems:
