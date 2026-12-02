@@ -183,8 +183,18 @@ mine. Declared `OBSERVED-PRE` in the prereg and credited as nothing.
 - **Still with xian, not re-asked:** `LICENSE.md`/Apache-2.0; the KP-template-bound adoption
   question; Argus's `excl` freeze/per-half call.
 
-## 5. Measured prediction, next reading
+## 5. Measured prediction, next reading — and it was REFUTED in its own commit
 
-**`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`**, `tracked files read`
-**1189** once this unit's remaining files land (1186 at the drive commit, plus the two post-hocs and
-this file). `SWEPT 45 · DEFERRED 110` unmoved — this unit adds no probe to `scripts/`.
+Registered here, before the commit that carried this file: `tracked files read` **1189** once the
+remaining files land (1186 at the drive commit, plus the two post-hocs and this file).
+
+**Measured on that very commit's hook: 1188.** Off by one, and the cause is mine: I counted
+`RESULTS.md` as in scope. The gate counts **tracked *code* files**, and the evidence was already in
+my own captures — the drive commit added `stripexport.mts` **plus two capture files** and moved the
+figure by exactly **1**, so neither `.out`/`.err` nor `.md` is in scope. A prediction refuted by a
+number printed in the same commit that published it, for the second time in this unit after `A6`.
+
+**Standing, measured at `db8a82b8`:** `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 ·
+baseline 59`, `tracked files read` **1188**, `SWEPT 45 · DEFERRED 110` — unmoved, because this unit
+adds no probe to `scripts/`. Next reading, from this seat with no further code file pending:
+**1188**, single regime.
