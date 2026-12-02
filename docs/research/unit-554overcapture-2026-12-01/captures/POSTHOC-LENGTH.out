@@ -1,0 +1,117 @@
+
+==============================================================================
+1  THE PAIR unit-554 PUBLISHED — characters vs bytes, same text
+==============================================================================
+  his whole file   chars  12087   utf8 bytes  12116   delta   29   sha256/16 2e40357caf2448b1
+  the span         chars   3776   utf8 bytes   3779   delta    3   sha256/16 dcfc28ac5fe9f229
+  statSync on the file: 12116 B  (the authoritative byte figure)
+  PUBLISHED by unit-554 RESULTS and by Daedalus 12-01 STOP §1: "12087 B" and "3776 B".
+  Both are CHARACTER counts. The sha256 is unaffected, so every verdict stands.
+
+==============================================================================
+2  REACH — instruments under docs/research that label a string .length as bytes
+==============================================================================
+
+  key ".length} B"  rc=0  lines=82
+      docs/research/unit-465bareline-2026-11-12/arm-bareline.mts:58:ck('S3', `sliced span is non-empty and shorter than the subject (${span.length} B of ${s
+      docs/research/unit-465bareline-2026-11-12/arm-bareline.mts:64:meas('S4', `slice written: ${span.length} B, ${span.split('\n').length} lines`);
+      docs/research/unit-465byteslabel-2026-11-13/arm-byteslabel-c.mjs:134:    `STRING=${byKind('STRING').length} BUFFER-correct=${byKind('BUFFER-correct').
+      docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs:77:  `${blobRaw.length} B → ${blob.length} B`
+      docs/research/unit-491partitionbuild-2026-11-20/drive.mjs:149:  console.log(`rc=${r.status} · stdout ${r.stdout.length} B → ${out} · stderr ${r.stderr
+      docs/research/unit-496guardkeyreach-2026-11-21/PRE-REGISTRATION.md:30:| `unit-491partitionbuild/drive.mjs:149` | Daedalus | `stdout ${r.stdout.length}
+      docs/research/unit-496guardkeyreach-2026-11-21/RESULTS.md:133:| `unit-491partitionbuild/drive.mjs:149` | Daedalus | `stdout ${r.stdout.length} B` |
+      docs/research/unit-497paddedlabelclosure-2026-11-21/cripple-padded-closure.mjs:71:console.log(`  real gate: rc=${real.status}  stdout ${real.stdout.le
+      docs/research/unit-497paddedlabelclosure-2026-11-21/posthoc-whose-bytes.mjs:56:console.log(`  wide key   rc=${wide.status}  stdout ${wide.stdout.lengt
+      docs/research/unit-497paddedlabelclosure-2026-11-21/posthoc-whose-bytes.mjs:57:console.log(`  narrow key rc=${narrow.status}  stdout ${narrow.stdout.l
+      docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs:125:  say(`  VERBATIM  rc ${V.rc}  stdout ${V.stdout.length} B (${sha(V.
+      docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs:126:  say(`  RENAMED   rc ${R.rc}  stdout ${R.stdout.length} B (${sha(R.
+      docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-prefix-and-binding.mjs:183:  return { ok: true, text: src.slice(a, b), note: `${what}:
+      docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs:57:if (typeof body !== 'string' || body.length < 500) fail(`sliced body is ${typeof body} / ${b
+      docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs:70:say(`  slice via scripts/lib/decl-body.mjs bodyOf()   ${body.length} B   brace-delimited: ${
+      docs/research/unit-515keyekp-2026-11-25/posthoc-source-subject.mjs:59:say(`  sliced ${mechText.length} B   arms ${MECHANISM.length}   all 5 arm names 
+      docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:80:say(`  slice via scripts/lib/decl-body.mjs bodyOf()   ${body.length} B   brace-del
+      docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:91:say(`  span ${SPAN.length} B, from "${START}" to the close of sitesOf`);
+      docs/research/unit-520builtlabelreach-2026-11-25/posthoc-whose-plants.mjs:37:say(`  capture: ${CAPTURE}  ${cap.length} B`);
+      docs/research/unit-522lengthasbytes-2026-11-26/PRE-REGISTRATION-ADDENDUM-WHICH-133.md:55:| **PH7** | **KP, both directions, before the figures are pub
+      docs/research/unit-522lengthasbytes-2026-11-26/PRE-REGISTRATION.md:36:> **unit label lives inside a string or template literal** (`` `${cap.length} B`
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM-DRIVE1-ABORTED.out:18:        line: say(`  capture: ${CAPTURE}  ${cap.length} B`);
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM.out:18:        line: say(`  capture: ${CAPTURE}  ${cap.length} B`);
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM.out:236:        `${blobRaw.length} B → ${blob.length} B`
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM.out:238:        `${blobRaw.length} B → ${blob.length} B`
+      … 57 more
+
+  key ".length} bytes"  rc=0  lines=345
+      docs/research/round373-instruments/held-port-sweep.mts:95:  console.log(`sweep exit         ${r.status} (signal ${String(r.signal)}) after ${ms} ms, $
+      docs/research/round404-instruments/grade-the-three-cures.mjs:101:check('P2', 'the pinned object is REACHABLE and its anchors resolve in order', pinBlo
+      docs/research/round419-instruments/fetch-changelog.mjs:38:  console.log(`FETCH: ok, ${fetched.length} bytes written to ${OUT}`);
+      docs/research/round419-instruments/grade-the-417-repairs.mjs:115:  gate(0, 'the pre-repair blob is non-empty', old.length > 0, `${old.length} bytes`);
+      docs/research/round421-instruments/grade-the-420-repair.mjs:126:gate('the OLD spelling was extracted from the derived rev, non-empty', OLD_SRC.length 
+      docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs:86:say(`  sliced ${slice.length} bytes of his resolver, executed as wri
+      docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs:77:  curedSlice !== null, curedSlice === null ? '(no match)' : `${curedSl
+      docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs:163:  oldSelector !== null, oldSelector === null ? '(no match)' : `${oldS
+      docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs:288:gate('…and that file is readable and non-empty', POP_SRC.length > 0, 
+      docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:126:for (const [k, v] of Object.entries(SENT)) say(`  sentence   
+      docs/research/round426-instruments/a-published-sentence-is-not-its-discriminator.mjs:127:for (const [k, v] of Object.entries(DISC)) say(`  discrimin. 
+      docs/research/round426-instruments/a-retyped-constant-from-another-file-is-not-a-pin.mjs:93:  gate(`evaluated ${k} (${v.length} bytes)`, typeof v === 
+      docs/research/round426-instruments/a-retyped-constant-from-another-file-is-not-a-pin.mjs:210:gate('that rev\'s blob of the subject is readable', OLD_B
+      docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs:236:  `CONTROL for the slicer: readTail slice ${sliceOk ? 
+      docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs:77:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in
+      docs/research/unit-464bucket-2026-11-01/grade-his-attrib-gate.mjs:102:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in 
+      docs/research/unit-464cell-2026-11-02/grade-cell.mjs:99:    `my HAND-COUNTS-CONJ.tsv is byte-identical at HEAD and in the worktree (${myHead.length} b
+      docs/research/unit-464cell-2026-11-02/slice1.13rows-at-0c23e551.out:73:  80      `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} 
+      docs/research/unit-464class-2026-11-02/classify-and-grade.mjs:185:  `git status --porcelain -- packages/ scripts/ is ${porcelain.length} bytes`);
+      docs/research/unit-464class-2026-11-02/enumerate-legs.mjs:250:  `git status --porcelain -- packages/ scripts/ is ${porcelain.length} bytes`);
+      docs/research/unit-464class-2026-11-02/legs.spans.txt:23:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in the LIVE tree
+      docs/research/unit-464class-2026-11-02/legs.spans.txt:72:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in the LIVE tree
+      docs/research/unit-464class-2026-11-02/legs.spans.txt:111:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in the LIVE tre
+      docs/research/unit-464class-2026-11-02/legs.spans.txt:157:  `git status --porcelain -- packages/ scripts/ is ${liveDirty.length} bytes in the LIVE tre
+      docs/research/unit-464conj-2026-11-03/grade-conj.mjs:74:    `my HAND-P5P6.tsv is byte-identical at HEAD and in the worktree (${myHead.length} bytes), 
+      … 320 more
+
+  key "length + ' B'"  rc=0  lines=4
+      docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs:115:say(`  ${kp1 ? 'PASS' : 'FAIL'}  arm blob at ${ARM_COMMIT} readable 
+      docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:125:  [armBlob !== null && armBlob.length > 0, `arm blob read
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM.out:308:      say(`  ${kp1 ? 'PASS' : 'FAIL'}  arm blob at ${ARM_COMMIT} readable and non-
+      docs/research/unit-522lengthasbytes-2026-11-26/captures/ARM.out:310:        [armBlob !== null && armBlob.length > 0, `arm blob readable, non-empty (${
+
+  key "byteLength"  rc=0  lines=289
+      docs/research/round370-instruments/characterisation-sweep-rows.json:1267:    "prose": "Is `file.size` the same authority as `arrayBuffer.byteLength`? 
+      docs/research/round451-instruments/recon-the-out-corpus.mjs:18:  bytes += Buffer.byteLength(body);
+      docs/research/round88-the-enumeration-is-file-complete-and-byte-incomplete-and-four-containers-are-opaque-2026-08-24.md:102:`--all-tracked` accumulate
+      docs/research/round89-opaque-is-a-measured-property-and-the-compliance-check-could-pass-on-an-empty-corpus-2026-08-25.md:69:on-disk bytes 9432 · decod
+      docs/research/unit-464absorb-2026-10-31/drive.mjs:104:    `byte-identical=${inert}  (${Buffer.byteLength(got['a-live'].stdout)}B vs ` +
+      docs/research/unit-464absorb-2026-10-31/drive.mjs:105:    `${Buffer.byteLength(committed)}B; string lengths ${got['a-live'].stdout.length} vs ${commit
+      docs/research/unit-464cell-2026-11-02/slice1.13rows-at-0c23e551.out:294:  65      // The size is printed in BYTES via Buffer.byteLength, not in `Strin
+      docs/research/unit-464cell-2026-11-02/slice1.13rows-at-0c23e551.out:300:  71      const bytes = (s) => Buffer.byteLength(s, 'utf8');
+      docs/research/unit-464cell-2026-11-02/slice1.13rows-at-0c23e551.out:304:  75          `both by Buffer.byteLength and NOT String.length)`,
+      docs/research/unit-464grep-2026-11-01/drive1.lift.out:2:source bytes 25955 (Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive14.census-postpush.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive15.census-close.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive2.selftest.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive3.cripple-selftest.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive4.selftest-matched.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/drive5.census.out:6:       (5649B via Buffer.byteLength)
+      docs/research/unit-464grep-2026-11-01/grep-census.mjs:225:    bytes: Buffer.byteLength(src, 'utf8'),
+      docs/research/unit-464grep-2026-11-01/grep-census.mjs:250:console.log(`       (${kp.bytes}B via Buffer.byteLength)`);
+      docs/research/unit-464grep-2026-11-01/lift-reader.mjs:39:console.log(`source bytes ${Buffer.byteLength(src, 'utf8')} (Buffer.byteLength)`);
+      docs/research/unit-464grep-2026-11-01/lift-reader.mjs:78:console.log(`slice bytes  ${Buffer.byteLength(slice, 'utf8')} · sha256/16 ${sliceHash}`);
+      docs/research/unit-464grep-2026-11-01/lift-reader.mjs:83:const roundTrip = back.includes(slice) && Buffer.byteLength(back, 'utf8') === Buffer.byteLeng
+      docs/research/unit-464immov-2026-11-03/slice1.13rows-at-e0fbd74c.out:294:  65      // The size is printed in BYTES via Buffer.byteLength, not in `Stri
+      docs/research/unit-464immov-2026-11-03/slice1.13rows-at-e0fbd74c.out:300:  71      const bytes = (s) => Buffer.byteLength(s, 'utf8');
+      docs/research/unit-464immov-2026-11-03/slice1.13rows-at-e0fbd74c.out:304:  75          `both by Buffer.byteLength and NOT String.length)`,
+      docs/research/unit-464order-2026-11-02/grade-order.mjs:31:const bytes = (s) => Buffer.byteLength(s, 'utf8');
+      … 264 more
+
+==============================================================================
+3  DOES THE DELTA EVER MATTER — every .mjs under docs/research, chars vs utf8 bytes
+==============================================================================
+  instrument files read: 697
+  chars === utf8 bytes : 15
+  chars !== utf8 bytes : 682   (97.8%)
+  largest delta        : +5953 on docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs
+  So the mislabel is not a rounding curiosity: on the majority of this corpus the two
+  readings differ, and nothing in a published "N B" figure says which one it is.
+
+==============================================================================
+DONE — source reading and statSync only. overcapture.mjs is NOT edited; no verdict re-graded.
+==============================================================================
