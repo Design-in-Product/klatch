@@ -1,0 +1,183 @@
+[90mstderr[2m | src/__tests__/round3-expansion.test.ts[2m > [22m[2mentity handle and model validation[2m > [22m[2mcreates entity with handle
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round3-expansion.test.ts[2m > [22m[2mentity handle and model validation[2m > [22m[2mallows multiple entities with same handle (no uniqueness constraint)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round3-expansion.test.ts[2m > [22m[2mentity handle and model validation[2m > [22m[2mallows multiple entities with same handle (no uniqueness constraint)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round3-expansion.test.ts[2m > [22m[2mentity handle and model validation[2m > [22m[2mrejects invalid model on create
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round3-expansion.test.ts[2m > [22m[2mentity handle and model validation[2m > [22m[2mrejects invalid model on update
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round216-form-body-guard.test.ts[2m > [22m[2mRound 216 — malformed multipart bodies refuse with a sentence[2m > [22m[2mthe helper does not swallow a genuine internal error into a 400
+[22m[39mError: genuine internal failure
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/theseus/packages/server/[39msrc/__tests__/round216-form-body-guard.test.ts:288:13[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/theseus/packages/server/[39msrc/__tests__/round216-form-body-guard.test.ts:295:17
+    at file:///Users/xian/Development/klatch-worktrees/theseus/node_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/entities[2m > [22m[2mcreates entity with name, model, systemPrompt, color
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/entities[2m > [22m[2mdefaults model and systemPrompt
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/entities[2m > [22m[2mauto-picks color when not provided
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/entities (handle)[2m > [22m[2mcreates entity with handle
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/entities (handle)[2m > [22m[2mhandle defaults to undefined when not provided
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id (handle)[2m > [22m[2mupdates handle
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id (handle)[2m > [22m[2mclears handle when set to null
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id (handle)[2m > [22m[2mclears handle when set to empty string
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id[2m > [22m[2mupdates entity fields
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id[2m > [22m[2mrejects invalid model (400)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPATCH /api/entities/:id[2m > [22m[2mrejects invalid model (400)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mDELETE /api/entities/:id[2m > [22m[2mdeletes an entity
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mDELETE /api/entities/:id[2m > [22m[2mreturns an empty list — not a missing field — when the entity was seated nowhere
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2massigns an entity to a channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2menforces max entities per channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2menforces max entities per channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2menforces max entities per channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2menforces max entities per channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mPOST /api/channels/:id/entities[2m > [22m[2menforces max entities per channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mDELETE /api/channels/:id/entities/:entityId[2m > [22m[2munassigns an entity from a channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mDELETE /api/channels/:id/entities/:entityId[2m > [22m[2mreturns 404 if entity not assigned
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mDELETE /api/channels/:id/entities/:entityId[2m > [22m[2mreturns 404 if entity not assigned
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/entities.test.ts[2m > [22m[2mMulti-entity streaming response format[2m > [22m[2mreturns assistants array with N elements for multi-entity channel
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round214-json-body-guard.test.ts[2m > [22m[2mRound 214 — malformed JSON bodies refuse with a sentence[2m > [22m[2ma valid body still works — the guard is not in the way
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round214-json-body-guard.test.ts[2m > [22m[2mRound 214 — malformed JSON bodies refuse with a sentence[2m > [22m[2mthe helper does not swallow a genuine internal error into a 400
+[22m[39mError: genuine internal failure
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/theseus/packages/server/[39msrc/__tests__/round214-json-body-guard.test.ts:193:13[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/theseus/packages/server/[39msrc/__tests__/round214-json-body-guard.test.ts:198:17
+    at file:///Users/xian/Development/klatch-worktrees/theseus/node_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mPOST /api/channels[2m > [22m[2mrejects invalid model (400)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mPOST /api/channels[2m > [22m[2maccepts valid model
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mPATCH /api/channels/:id[2m > [22m[2mrejects invalid model (400)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mGET /api/channels entityCount for sidebar grouping[2m > [22m[2mchannel with 2 entities has entityCount of 2 (Channels group)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mGET /api/channels entityCount for sidebar grouping[2m > [22m[2mentityCount updates when entity is removed (2→1 transitions Channels→Roles)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/channels.test.ts[2m > [22m[2mGET /api/channels entityCount for sidebar grouping[2m > [22m[2mentityCount updates when entity is added (1→2 transitions Roles→Channels)
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round164-layer5-is-terminal.test.ts[2m > [22m[2mRound 164 — layer 5 is terminal, so the predicate stops at layer 4[2m > [22m[2mthe entities route stores the boilerplate for a blank prompt — deliberate, not drift
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round164-layer5-is-terminal.test.ts[2m > [22m[2mRound 164 — layer 5 is terminal, so the predicate stops at layer 4[2m > [22m[2ma chat bound to a blank-prompt agent assembles to the boilerplate, not to nothing
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round13-features.test.ts[2m > [22m[2mGET /api/models[2m > [22m[2mfalls back to hardcoded models when API fails
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities with effort max + Opus → 201
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities with effort max + Opus → 201
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities with effort max + Sonnet → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities with effort max + Sonnet → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities with invalid effort → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPATCH /entities/:id with effort max + non-Opus → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPATCH /entities/:id with effort max + model change to Sonnet → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPATCH /entities/:id with effort max + model change to Sonnet → 400
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities without effort defaults uniformly, regardless of model
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round17-compaction-effort.test.ts[2m > [22m[2mEffort parameter — API validation[2m > [22m[2mPOST /entities without effort defaults uniformly, regardless of model
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/model-validation.test.ts[2m > [22m[2mModel validation — discovered-set unification (new behavior)[2m > [22m[2moffline fallback: with no discovered cache, only AVAILABLE_MODELS keys validate
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/model-validation.test.ts[2m > [22m[2mModel validation — discovered-set unification (new behavior)[2m > [22m[2moffline fallback: with no discovered cache, only AVAILABLE_MODELS keys validate
+[22m[39mModels API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2mGET /api/models — recommendedEffort[2m > [22m[2mpublishes what the server would actually assign a new entity
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2mGET /api/models — recommendedEffort[2m > [22m[2mis a level the picker can actually offer
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2moffline fallback effort ladders[2m > [22m[2mserver fallback is the shared derivation, model for model
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2moffline fallback effort ladders[2m > [22m[2mgives 4.7+ flagships the full five-level ladder
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2moffline fallback effort ladders[2m > [22m[2mstops Opus 4.6 at max and older tiers at high
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round39-model-fallback-parity.test.ts[2m > [22m[2moffline fallback effort ladders[2m > [22m[2mcovers every model in the AVAILABLE_MODELS overlay
+[22m[39mModels API fetch failed, using fallback: API unavailable
+
+[90mstderr[2m | src/__tests__/round13-models-api.test.ts[2m > [22m[2mGET /api/models[2m > [22m[2mfalls back to hardcoded models when API fails
+[22m[39mModels API fetch failed, using fallback: API key invalid
+

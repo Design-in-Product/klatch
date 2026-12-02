@@ -1,0 +1,23 @@
+node v26.5.0
+
+── fire-and-forget (production shape)
+   exit code        : 1
+   route answered   : YES
+   survived a tick  : NO
+   stderr names the switch: YES
+   stderr first line: [eval]:3
+
+── caught (known negative)
+   exit code        : 0
+   route answered   : YES
+   survived a tick  : YES
+   stderr names the switch: no
+   stderr first line: (empty)
+
+── no rejection (known positive)
+   exit code        : 0
+   route answered   : YES
+   survived a tick  : YES
+   stderr names the switch: no
+   stderr first line: (empty)
+

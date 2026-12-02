@@ -1,0 +1,10 @@
+sweep-probes — 155 probe files under scripts/
+  swept:    45
+  deferred: 110  (not cleared — most open ports, databases, corpora or model calls)
+            verdict-bearing: 34 · no conclusion line: 76  (derived from source each run, not recorded; a no-conclusion-line file cannot go red, so it is an investigation, not a probe awaiting a drive)
+
+CENSUS OK — every probe under scripts/ is in exactly one list, and every entry is well-formed.
+
+census PASSED
+  NOT CHECKED: none of the 45 swept probes was driven. The census reads source and bookkeeping only, so a probe that has started failing still reports OK here.
+  To drive them: `node scripts/sweep-probes.mjs` (no flag).

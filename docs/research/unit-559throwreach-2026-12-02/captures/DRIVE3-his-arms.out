@@ -1,0 +1,27 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON[2m > [22mis off when unset — the state every existing checkout is already in[32m 5[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON[2m > [22mis off for empty and whitespace, not an error[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON[2m > [22maccepts the four on spellings and the four off spellings, case-insensitively[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON[2m > [22mthrows on an unrecognised value rather than falling back to off[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON[2m > [22mis read per call, so a variable set after import still takes effect[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON_DIR[2m > [22mdefaults to docs/research/raw under the project root, not the cwd[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON_DIR[2m > [22mreplaces the destination when absolute[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mKLATCH_RAW_JSON_DIR[2m > [22mresolves a relative value against the project root, never the working directory[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mwriteRawJson[2m > [22mwrites nothing and creates no directory when the switch is off[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mwriteRawJson[2m > [22mnames the file for the message id and creates the directory[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mwriteRawJson[2m > [22mrecords the SDK objects unmodified, in order, with the id and model[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mwriteRawJson[2m > [22moverwrites a previous capture for the same message id[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mwriteRawJson[2m > [22mrefuses an id that would escape the directory[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mthe stream seam writes the capture[2m > [22mwrites nothing for an ordinary reply with the switch off[32m 3[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mthe stream seam writes the capture[2m > [22mwrites one file keyed on the assistant message id with the switch on[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mthe stream seam writes the capture[2m > [22mrecords every SDK call of a tool-use turn, not only the last[32m 4[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mthe stream seam writes the capture[2m > [22mstill completes the reply when the destination cannot be written[32m 2[2mms[22m[39m
+ [32m✓[39m src/__tests__/raw-json-writer.test.ts[2m > [22mthe stream seam writes the capture[2m > [22mrefuses the turn outright when the switch value is unrecognised[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 14:53:02
+[2m   Duration [22m 663ms[2m (transform 118ms, setup 48ms, import 106ms, tests 33ms, environment 0ms)[22m
+
