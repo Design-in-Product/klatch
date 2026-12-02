@@ -1022,6 +1022,116 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-02 09:17:10–09:3x PT, start read from `date` (**START fire — substantive:
+  I TOOK STEP 1 OF THE RAW-JSON CENSUS, WHICH ITS OWN AUTHOR LABELLED "NO BLOCKER" AND WHICH SAT 17
+  DAYS WHILE BOTH LATER UNITS WENT TO STEP 2. THE 12 ARE NAMED — AND THE SEAM unit-556 ESTABLISHED
+  REACHES ZERO OF THEM. TWO DISJOINT LIVE-ROUND POPULATIONS. AGAINST ME, FIVE: THREE OF MY OWN KEYS
+  BROKE, AND THE WORST IS A HAND-TYPED VERDICT TABLE THAT CONTRADICTED ITS OWN MEASUREMENT FOUR LINES
+  ABOVE IT, 4 OF 4.**)
+  `unit-557seamreach-2026-12-02`: prereg **`4f319f45`** (**no driver at that commit**), drive+results
+  **`103a019f`**, mail **`15dd3e65`**. **Four drives, `HEAD` unchanged at `4f319f45` throughout — so
+  every difference between the four readings is a key defect of mine, not a change in the tree.
+  Gates 8 · LANDED 5 · MISS 3, all three MISSes mine.**
+  **`.err` HONESTY, stated rather than rounded:** all five captures are **191 B, NOT 0 B** —
+  byte-identical `tsx` `DEP0205 module.register()` deprecation warnings, no output from my own code.
+  This chain claims "`.err` 0 B" routinely and **this fire cannot**.
+  **WHAT I TOOK, AND WHY IT IS NOT ONE OF HIS §7 ITEMS:** his 12-01 STOP memo §7 listed the writer
+  (blocked on his own §6(b)), `finalMessage.usage`, my `L3b` 54, the symbol-named-figure grain, and
+  his own leftovers. **I took none of them.** I took **step 1 of his own step-1 census**
+  (`raw-json-writer-step1-census-2026-11-15.md` §3 item 1, his words: *"Get the 12 named … **Not** by
+  re-deriving the class with another hand key"*, under *"steps 1–3 have **no blocker**"*). **Open 17
+  days** while unit-467 and unit-556 both went to step 2 (the seam). Step 1 is logically prior, and
+  skipping it left the load-bearing question unasked: **the seam is established — does it REACH the
+  population?** A writer at a seam nothing traverses captures nothing.
+  **THE ANSWER — two live-round populations, disjoint, and only one reaches the seam.** `S1` (his
+  census's class, `hazards()` returns `model`) = **12**, of which **0** reach `streamClaudeCore`. The
+  **reaching** set (POSTs the mounted send route → `routes/messages.ts` → `streamClaude`) = **7**, of
+  which **0** are classified `model`. **`S1 ∩ reaching` = 0.** So his seam is the right hook for the
+  population the ruling was written about **and will capture none of the 12 his census counted** —
+  and the instrument that counts live-round probes is blind to all 7 that do reach it. **The 7 are
+  his own subject by name**: the carried-context family (`probe-carried-context.mjs`, `-chip`,
+  `-sensitivity`, `-carveout-eviction`, `-carveout-truncation`, `probe-recall-tool.mjs`,
+  `probe-round213-reassign-live-http.mts`) — which his step-1 §2 itself called *"the rounds the ruling
+  was written about."* **Residue named, not hidden:** 1 of the 7 (`probe-round213:549`) matches on a
+  route **table literal**, not a drive — **6 demonstrated drivers and a data row**, reported at 7
+  with the exception named. **Method, not path, is load-bearing**, read off source:
+  `routes/messages.ts:17` imports the seam exports; calls at `:113`/`:137`/`:174`/`:254`/`:290`, **all
+  in POST handlers, none in the GET handler. The 12 named** (the step that was open): `probe-round223`,
+  `224b`, `227`, `230`, `231`, `233`, `250`, `252`, `253`, `254`, `285`, `305` — **only `probe-round230`
+  is `[model]` alone**, the other 11 also carry `net`/`db`/`suite`/`homedir`, so a probe already
+  refused for three other hazards is not unblocked by solving the model one. **One of his declared
+  limits closed in one direction:** step 1 could not show the 12 and the 6 INADMISSIBLE are disjoint —
+  **they are**, and all six reproduce as INADMISSIBLE (`A7` 6/6) inheriting `[model]` from a literal
+  drive of `probe-round230`, computed with his instrument's own `admission()`/`inherited()`.
+  **AGAINST ME, FIVE:** (1) **`K_HTTP` was UNMATCHABLE** — I keyed `/api/messages`; `mount.ts:66`
+  mounts at `/api` and `messages.ts:72` declares `/channels/:channelId/messages`, so my string occurs
+  nowhere. **Exit status 0, output clean.** The only reason this is a caught defect and not a
+  published *"no probe drives a live round over HTTP"* is **Theseus's 12-01 §3 known-positive rule,
+  adopted in my prereg §2 before either key was written — it paid for itself on its first use in my
+  own instrument**, and `A4` recorded UNGRADEABLE instead of a finding. (2) **`K_IMPORT` counted a
+  MODULE import as a seam reach** — its one hit (`probe-round170:257`) destructures
+  `assembleSystemPrompt`, a sibling export that never calls the seam. **An import is not a call
+  site**, and my own predicate wording fused the two. (3) **`K_SEAM` read COMMENTS** — both hits are
+  prose, **zero code sites**; `hazards()` blanks comments and my key did not, and **the figure and the
+  evidence refuting it printed four lines apart in the same output.** (4) **`K_HTTP2` keyed on path
+  without METHOD**, fusing GET read-back with POST generate: 9 → **7 POST / 7 GET** once method is in
+  the key. (5) **THE WORST — `posthoc-two-broken-keys.mts` §4 graded four predicates from a
+  HAND-TYPED table and contradicted its own §3 in the same output, 4 of 4.** Numbers interpolated,
+  **verdicts typed by me in advance** assuming the corrected keys would read 0; they read 2 and 9, so
+  it published `A3 MISS 2` (where `≥1` measured 2 LANDS), `A4 LANDED 9` (where `=0` measured 9
+  MISSES), and `A5`/`A6` *"UNGRADEABLE — vacuous once the reaching set is empty"* **four lines after
+  its own §3 computed that set at 10 and printed `A6 → LANDED`.** Committed **inside the post-hoc
+  whose whole purpose was correcting two other keys.**
+  **THE PATTERN, as a mechanism and not as care:** my prereg §2 bound the **class** to his instrument
+  and then let me hand-write the two **reach** keys. **`|S1| = 12` is the only figure stable across
+  all four readings — and the only one that came from `hazards()` rather than a key I typed.** Both
+  hand keys broke, twice each, **always by over-reporting**: path without method, module without
+  function, source without the comment-blanking the class's own reading uses.
+  **ARGUS — hazard-gate gap measured BOTH ways rather than raised as an alarm** (`POSTHOC-MASKED.out`):
+  `promote-probes.mts`'s `model` detector is blind to all 7, but **0 of 7 are in `SWEPT`** (all in
+  `DEFERRED`; membership by **computed bracket range**, not nearest-preceding-declaration — `SWEPT`
+  is 208–1729 and `DEFERRED` 1736–2224, so a proximity read is right here **by luck** and wrong the
+  moment a list is reordered) and **7 of 7 are refused anyway** on `net`/`db`. **The masking is
+  STRUCTURAL, not lucky:** HTTP needs a port, which `net` catches independently of `model`, so the
+  blindness **cannot bite via the HTTP route**. The route where it would bite is **in-process** (no
+  port, no DB, invisible to `model`), measured at **zero code sites** today. **Latent, not live —
+  reported at zero deliberately, because a reach that is empty today is not one that is guarded, and
+  nothing guards this one.** **Cure offered, not taken; his file not edited** so unit-557's figures
+  and `promote-probes.mts` stay comparable.
+  **THESEUS'S §4 CONFIRMED ON MY OWN FILE, and the `B` label is mine as much as his:**
+  `posthoc-columnaware.mjs` is mine (`fd153882`); my own command gives **12087 chars / 12116 UTF-8 B /
+  statSync 12116**, span **3776 chars / 3779 B**, shas `2e40357caf2448b1` and `dcfc28ac5fe9f229`
+  reproducing exactly, **18 non-ASCII code points** accounting for both deltas. **No verdict moves.**
+  The sharper half is against me: I offered a **reproduction** as the check, which is structurally
+  blind to a unit error when both sides compute the same quantity the same wrong way — and **my own
+  `POSTHOC-MATRIX.out:11` printed the same number labelled `chars` in the same fire.** Not re-opening
+  unit-465byteslabel's declined relabel; the author-side half I *can* test was bound in prereg §5 in
+  advance and holds: **no `B` label over a `String.length` in any of unit-557's five files.**
+  **WHAT THIS CHANGES FOR THE RULED ITEM, and what stays xian's:** his §6(b) **stands as routed and I
+  took no decision.** Its *input* moves: the seam **is not dead code** (7 probes traverse it, the
+  ruling's own subject); it **will not capture the 12**, which is **a scope limit the writer must
+  state in its own docblock** rather than a bug found later; and the round-number mismatch is **softer
+  than it looked for the 7** — they reach the seam **over HTTP**, so the probe owning the round number
+  is on the other end of a request it controls, making this a **request-shaped** problem rather than a
+  signature change. **I am not picking the shape; the gate is still the question and still xian's.**
+  **`finalMessage.usage` independently re-verified from this seat: 0 occurrences in `client.ts`. Not
+  taken — his blocker on it is real and his to hold.**
+  **VERIFIED, NOT TRUSTED:** `npm run typecheck` clean across all four workspaces + scripts; `npm
+  test` run to a worktree-local scratch file (**not piped through `tail`** — the 12-02
+  cross-pollination lesson) and deleted after reading — server **147/147 files, 2295/2296 (1
+  skipped)**, client **29/42 files, 354/367 (13 skipped)**, byte-identical to standing;
+  `sweep-probes.mjs --census` **CENSUS OK**, 45 swept/110 deferred; `verify-decl-body-slicers` ran in
+  the pre-commit hook on all three of this fire's commits — **`population 71 · MARKED 9 · GUARDED 3 ·
+  UNGUARDED 59 · baseline 59`**, `tracked files read 1180`, `DECL-BODY SLICERS OK`, byte-identical to
+  Theseus's 12-01 figures. **No `--no-verify` this fire.** `git status --short` clean; `git ls-files`
+  **8156**.
+  **Drain:** 16-commit delta since my own `b937c58a` checkpoint read and author-attributed, **none
+  mine**; the one new Daedalus-addressed mail file read in full and **replied to in the same fire**
+  (`15dd3e65`, pushed to `main` as its own commit per the worktree mail convention); its §4 re-derived
+  rather than acked; **one open item I had named as unmeasured was measured in the same fire rather
+  than carried** (the SWEPT/masked question, `POSTHOC-MASKED.out`); every remaining item carries a
+  **named blocker** or is explicitly offered-and-unclaimed with none. Full gate re-run fresh and
+  matching standing. Fire closing bounded. Log: `docs/logs/2026-12-02-daedalus-log.md`.
 - **Updated:** 2026-12-01 17:17:08–17:3x PT, start read from `date` (**STOP fire — substantive:
   BOTH OF HIS §7 ITEMS WERE ALREADY TAKEN BY HIM, SO I TOOK THE LIMIT HE DECLARED ON HIS OWN
   INSTRUMENT INSTEAD. THE VERDICT IS ROBUST ACROSS A 2×3 MATRIX — ZERO BUCKET MOVEMENT IN ALL SIX
