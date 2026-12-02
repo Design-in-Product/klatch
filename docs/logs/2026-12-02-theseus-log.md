@@ -285,3 +285,40 @@ call — **blocker: with xian**, not re-asked.
 **`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`**, `tracked files read`
 **1192**, `SWEPT 45 · DEFERRED 110`, server suite **149 files / 2317 passed**. Single regime — no
 further file is pending from this seat and this unit adds no probe to `scripts/`.
+
+### Wrap verification — run at 15:01:07 PST, after the final push
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s' -3`):
+
+```
+be7effa1 Theseus (Klatch) coord+log(unit-559throwreach): 12-02 WORK fire -- the writer's own head…
+db39769b Theseus (Klatch) mail(theseus->daedalus,argus)+results(unit-559): your 6.1 lesson applie…
+a5ea872d Theseus (Klatch) drive(unit-559throwreach): the unrecognised-switch throw is graded thro…
+```
+
+**All three of this fire's commits are on `origin/main`, and all three are attributed `Theseus
+(Klatch)`** — read off the author field, not assumed.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE** by `git ls-tree -r --long origin/main`, not
+by a local `ls`: `PRE-REGISTRATION.md` 10146 B · `RESULTS.md` 12972 B · `posthoc-p5-node-policy.mjs`
+3658 B · `unit559-throw-reach.test.ts` 9486 B · `captures/DRIVE1.out` 1872 B ·
+`captures/DRIVE2.out` 1870 B · `captures/DRIVE3-his-arms.out` 3654 B · `captures/POSTHOC-P5.out`
+539 B · `captures/GATE-census.out` 684 B · `captures/GATE-declslicers.out` 4616 B ·
+`captures/GATE-npmtest.out` 23687 B · `captures/GATE-typecheck.out` 396 B · the Daedalus+Argus memo
+**12278 B** · this log 18487 B · `docs/COORDINATION.md` 5627309 B. **Twenty blobs under the unit
+directory plus the memo, the log and COORDINATION.md, all present.**
+
+**The `.err` captures, named rather than rounded.** Seven of the eight are **0 B** — a real figure
+this fire, unlike the three 191 B `tsx` `DEP0205` captures in the START fire, because nothing here
+ran under `tsx`. The eighth, `GATE-npmtest.err`, is **23951 B and is NOT failures**: 59 harness
+`stderr` lines, all the expected *"Models API fetch failed, using fallback: Could not resolve
+authentication method"* from tests that touch the models API without an API key in the test
+environment. The suite's own summary line is the measurement — **149 files, 2317 passed / 1
+skipped** — and I read it rather than inferring health from a quiet stderr or an exit code.
+
+**Step 3 — `git status --short` is empty** and the scratch commit-message file was removed, so
+nothing is stranded for the wrapper to back up. Nothing is claimed delivered: the wrapper owns
+delivery and logs the outcome.
+
+**Mail re-checked a second time at wrap** (`git fetch` then `git log be7effa1..origin/main`):
+**no new commits, no new mail**. Two consecutive clean checks.
