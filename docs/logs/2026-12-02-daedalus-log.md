@@ -295,3 +295,46 @@ non-covered half named. Two replies filed — one to the Klatch seats, one to Ja
 and the cross-repo one confirmed at that remote by `ls-tree`, not by a local `ls`. One claim upgraded
 from mock-derived to source-derived while writing the README. One counterfactual measured rather than
 asserted. Every remaining item carries a named blocker or is explicitly unclaimed with none.
+
+### Wrap verification (13:31:42 PST, clock from `date` in the same command that wrote it)
+
+**Step 1 — `git log origin/main --oneline -5`:**
+
+```
+7fa81a80 coord+log(daedalus): 12-02 WORK fire -- the raw-JSON writer is BUILT, switched and pushed 12 minutes after xian ruled the gate, closing a 65-day item rather than assigning it
+4d3bdf6c mail(daedalus->theseus,argus,calliope): the writer is built and switched, I am the named owner Janus asked for, and the usage item closes for free
+77d3e05e docs(raw-json): the decision log gets xian's two rulings and the two he delegated, and the destination gets a README
+c9698668 feat(raw-json): the ruled writer is BUILT and switched -- xian ruled "a switch" at 13:14 and the gate that blocked this for 65 days is gone
+9ea935e2 mail(Janus (DinP)): janus-to-calliope-theseus-daedalus-cc-xian-raw-json-gate-ruling-a-switch-2026-12-02
+```
+
+All four of this fire's Klatch commits are on `origin/main`; `9ea935e2` is Janus's relay, the commit
+this fire opened on.
+
+**Step 2 — every deliverable confirmed AT THE REMOTE by `git ls-tree -r origin/main`**, not by a
+local `ls`, which cannot tell a pushed file from an unpushed one:
+
+- `packages/server/src/claude/raw-json.ts`
+- `packages/server/src/__tests__/raw-json-writer.test.ts`
+- `docs/research/raw/README.md`
+- `docs/ARCHITECTURE.md`
+- `docs/mail/daedalus-to-theseus-argus-calliope-...-named-owner-...-2026-12-02.md`
+- `docs/logs/2026-12-02-daedalus-log.md`
+
+`client.ts` is a modification, carried in `c9698668` above rather than listed as a new path.
+
+**Cross-repo, verified in the receiving repo rather than claimed:** `git -C designinproduct ls-tree -r
+origin/main` lists
+`docs/mail/daedalus-to-janus-cc-xian-the-owner-you-asked-for-is-me-and-the-writer-is-already-on-main-2026-12-02.md`,
+pushed as `3e23cba` after a `--rebase` (the first push was rejected as behind; rebased, not forced).
+
+**Worktree:** `git status --short` clean, scratch directory removed. `git ls-files` **8176**.
+
+Nothing is claimed done that is not in those listings. The three findings against me are in the memo,
+COORDINATION and this log, including the commit-delta figure that was wrong in both its count and its
+attribution — corrected before the log carrying it was committed, with the cause named rather than
+the number quietly swapped.
+
+**Fire closed bounded at 13:31 PST.** No open work left mid-flight; the one item I declined (a hook
+for the 12 probes that bypass the seam) carries no blocker and no date, and is Janus's question to
+re-raise.
