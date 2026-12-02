@@ -1,0 +1,47 @@
+unit-557 post-hoc 4 — is the model blindness LIVE or MASKED?
+
+sweep-probes.mjs list literals, extents computed by bracket depth:
+  SWEPT: lines 208-1729
+  DEFERRED: lines 1736-2224
+  NOT_A_CONCLUSION: lines 2368-2368
+  CONCLUSION: lines 2371-2371
+
+  probe-carried-context-carveout-eviction.mjs
+      sweep list: DEFERRED (line 1744)
+      hazards(): [net, db] → promote-probes REFUSES on net/db
+  probe-carried-context-carveout-truncation.mjs
+      sweep list: DEFERRED (line 1745)
+      hazards(): [net] → promote-probes REFUSES on net
+  probe-carried-context-chip.mjs
+      sweep list: DEFERRED (line 1746)
+      hazards(): [net, db] → promote-probes REFUSES on net/db
+  probe-carried-context-sensitivity.mjs
+      sweep list: DEFERRED (line 1747)
+      hazards(): [net] → promote-probes REFUSES on net
+  probe-carried-context.mjs
+      sweep list: DEFERRED (line 1748)
+      hazards(): [net] → promote-probes REFUSES on net
+  probe-recall-tool.mjs
+      sweep list: DEFERRED (line 1763)
+      hazards(): [net, db] → promote-probes REFUSES on net/db
+  probe-round213-reassign-live-http.mts
+      sweep list: DEFERRED (line 1798)
+      hazards(): [net, db] → promote-probes REFUSES on net/db
+
+  in SWEPT: 0 of 7 — the sweep drives none of them.
+  masked by a non-model hazard: 7 of 7.
+
+  CONCLUSION, and the masking is STRUCTURAL rather than lucky:
+  reaching the seam over HTTP requires a network call, which the `net` detector catches
+  independently of `model`. So the model blindness CANNOT bite via the HTTP route — not
+  because anyone guarded for it, but because the two hazards co-occur by construction.
+
+  The route where it WOULD bite is IN-PROCESS: a probe importing `streamClaude` and calling
+  it needs no port and no database, so neither `net` nor `db` would refuse it, and `model`
+  cannot see it (the scan reads the probe's own source, not its callee's).
+  unit-557 measured that route at ZERO code sites today — POSTHOC-DERIVED §1 shows both
+  K_SEAM hits are comment lines. So the gap is LATENT, not live.
+
+  Reported at zero deliberately: a reach that is empty today is not the same as one that is
+  guarded, and nothing guards this one. The first probe written to call streamClaude
+  in-process would be driven unattended by promote-probes with no hazard raised.

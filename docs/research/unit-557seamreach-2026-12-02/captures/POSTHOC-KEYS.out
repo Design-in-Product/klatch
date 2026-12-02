@@ -1,0 +1,55 @@
+
+── §1  CORRECTED KEYS — known positive fired before any population figure ────────
+  K_HTTP2  OK          packages/server/src/routes/messages.ts
+           matched: "channels/:channelId/messages"
+  K_SEAM   OK          packages/server/src/routes/messages.ts
+           matched: "streamClaude"
+
+  For contrast, the key DRIVE1 used — the one the KP refused:
+  K_HTTP   KEY BROKEN  fixed string "/api/messages" in packages/server/src/routes/messages.ts: ABSENT
+           why: mount.ts:66 mounts at '/api'; messages.ts:72 declares
+           '/channels/:channelId/messages' — the real route is /api/channels/<id>/messages.
+
+── §2  RE-MEASURED — S3 (corrected) and S2_SEAM (corrected) ──────────────────────
+  population                                    : 155
+  S1       hazards() === model                  : 12   (unchanged from DRIVE1)
+  S2_MODULE imports the module claude/client    : 1   (DRIVE1's over-broad key)
+  S2_SEAM  NAMES a seam export                  : 2
+  S3       drives the mounted send route        : 9
+
+  S2_MODULE · probe-round170-floor-frequency.mts
+      destructured from the module: "assembleSystemPrompt"
+      names a seam export? NO — imports a SIBLING export, does not reach the seam
+  S2_SEAM   · probe-path-c-chat-binding-live.mts
+  S2_SEAM   · probe-recall-tool.mjs
+  S3        · probe-carried-context-carveout-eviction.mjs
+  S3        · probe-carried-context-carveout-truncation.mjs
+  S3        · probe-carried-context-chip.mjs
+  S3        · probe-carried-context-sensitivity.mjs
+  S3        · probe-carried-context.mjs
+  S3        · probe-import-large-session.mts
+  S3        · probe-recall-tool.mjs
+  S3        · probe-round213-reassign-live-http.mts
+  S3        · probe-round219-files-cap-live-http.mts
+
+── §3  CORRECTED COVERAGE — and the vacuity condition §3 registered in advance ───
+  |S1|                                : 12
+  |S2_SEAM ∪ S3|  (the reaching set)  : 10
+  |S1 ∩ (S2_SEAM ∪ S3)|               : 0
+
+  A6  0/12 = 0.000 · registered "< 1/2" → LANDED
+
+── §4  RE-GRADE — what DRIVE1 published, and what the corrected keys say ─────────
+  id   registered           DRIVE1 published      corrected
+  A1   = 12                 LANDED 12             LANDED 12 — unaffected, the class comes from hazards()
+  A2   all nameable         LANDED                LANDED — unaffected
+  A3   >= 1                 LANDED 1              MISS 2 — DRIVE1's 1 was a sibling export, not a seam reach
+  A4   = 0                  UNGRADEABLE           LANDED 9 — key repaired, KP validated, the 0 is now publishable
+  A5   disjoint             LANDED 0              UNGRADEABLE — vacuous once the reaching set is empty
+  A6   < 1/2                LANDED 0/12           UNGRADEABLE as registered — empty numerator; stronger finding instead
+  A7   6 of 6               LANDED                LANDED — unaffected
+  A8   both KPs non-zero    MISS                  MISS stands — K_HTTP was genuinely broken
+
+  Net against me: A3 flips LANDED → MISS, A5 and A6 flip LANDED → UNGRADEABLE.
+  Net for the question: A4 flips UNGRADEABLE → LANDED, and the headline gets stronger.
+  THREE of DRIVE1's five LANDEDs do not survive my own second reading of my own keys.

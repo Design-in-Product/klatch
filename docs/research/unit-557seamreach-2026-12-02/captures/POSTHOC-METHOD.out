@@ -1,0 +1,79 @@
+
+── §1  KNOWN POSITIVES — the route declaration is a KP by construction ───────────
+  POST route declared : OK  packages/server/src/routes/messages.ts:72  app.post('/channels/:channelId/messages', async (c) => {
+  GET  route declared : OK  packages/server/src/routes/messages.ts:54  app.get('/channels/:channelId/messages', (c) => {
+
+  And the seam is reached from the POST handler, not the GET one — the fact that makes
+  method, not path, the load-bearing half of the key:
+    packages/server/src/routes/messages.ts:17  import { streamClaude, streamClaudeRoundtable, activeStreams, abortStream } from '../claude/client.js';
+    packages/server/src/routes/messages.ts:113  streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+    packages/server/src/routes/messages.ts:137  streamClaudeRoundtable(
+    packages/server/src/routes/messages.ts:174  streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+    packages/server/src/routes/messages.ts:254  streamClaudeRoundtable(
+    packages/server/src/routes/messages.ts:290  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+
+── §2  PROBES, keyed on METHOD + PATH, comment lines dropped ─────────────────────
+  population                                          : 155
+  S1  hazards() === model                             : 12
+  path matched at all, comments dropped               : 9
+    of which POST at that path (a live round driven)  : 7
+    of which GET  at that path (a read-back, no call) : 7
+
+  POST sites — these are the probes that drive a live round THROUGH the product:
+    · probe-carried-context-carveout-eviction.mjs:193  await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context-carveout-eviction.mjs:208  await j('POST', `/channels/${oneToOne.id}/messages`, {
+    · probe-carried-context-carveout-truncation.mjs:146  await j('POST', `/channels/${oneToOne.id}/messages`, { content: SEED });
+    · probe-carried-context-carveout-truncation.mjs:183  await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context-carveout-truncation.mjs:198  await j('POST', `/channels/${oneToOne.id}/messages`, {
+    · probe-carried-context-chip.mjs:144  await j('POST', `/channels/${wOps.id}/messages`, {
+    · probe-carried-context-chip.mjs:148  await j('POST', `/channels/${wPlanning.id}/messages`, {
+    · probe-carried-context-chip.mjs:170  const posted = await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context-sensitivity.mjs:206  await j('POST', `/channels/${oneToOne.id}/messages`, { content: arm.seed });
+    · probe-carried-context-sensitivity.mjs:235  await j('POST', `/channels/${klatch.id}/messages`, { content: arm.ask });
+    · probe-carried-context-sensitivity.mjs:249  await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context-sensitivity.mjs:262  await j('POST', `/channels/${oneToOne.id}/messages`, { content: arm.control });
+    · probe-carried-context.mjs:112  await j('POST', `/channels/${vChat.id}/messages`, {
+    · probe-carried-context.mjs:119  await j('POST', `/channels/${cChat.id}/messages`, {
+    · probe-carried-context.mjs:152  await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context.mjs:166  await j('POST', `/channels/${klatch.id}/messages`, {
+    · probe-carried-context.mjs:178  await j('POST', `/channels/${vChat.id}/messages`, {
+    · probe-recall-tool.mjs:2240  const posted = await j('POST', `/channels/${klatch.id}/messages`, { content: arm.ask });
+    · probe-round213-reassign-live-http.mts:549  ['POST', '/channels/default/messages', 'messages.ts:74'],
+
+  GET sites — read-backs. Named so the 9 above cannot be quoted as live rounds:
+    · probe-carried-context-carveout-eviction.mjs:82  const msgs = await j('GET', `/channels/${channelId}/messages`);
+    · probe-carried-context-carveout-truncation.mjs:84  const msgs = await j('GET', `/channels/${channelId}/messages`);
+    · probe-carried-context-chip.mjs:77  const msgs = await j('GET', `/channels/${channelId}/messages`);
+    · probe-carried-context-sensitivity.mjs:94  const msgs = await j('GET', `/channels/${channelId}/messages`);
+    · probe-carried-context.mjs:76  const msgs = await j('GET', `/channels/${channelId}/messages`);
+    · probe-recall-tool.mjs:218  const msgs = await j('GET', `/channels/${channelId}/messages?include=artifacts`);
+    · probe-round219-files-cap-live-http.mts:658  { router: 'messageRoutes', method: 'GET', p: `/channels/${CHANNEL_ID}/messages` },
+
+── §3  COVERAGE — derived, with POST as the reaching criterion ───────────────────
+  |S1|                              : 12
+  |reaching| (POST at the send route): 7
+  |S1 ∩ reaching|                   : 0
+
+  A4  registered "= 0" (no probe drives a live round over HTTP)
+      measured 7 → MISS
+      POSTHOC-DERIVED graded this MISS at 9 on a PATH key. On a METHOD+PATH key it is 7, and A4 still misses.
+
+  A6  registered "< 1/2 of S1 reached"
+      measured 0/12 → LANDED (numerator non-vacuous)
+
+── §4  FOUR READINGS OF MY OWN QUESTION — the drift is the finding ───────────────
+  reading                                                      seam-import   HTTP-driven
+  DRIVE1      K_IMPORT (module) + K_HTTP (wrong string)        1             UNGRADEABLE
+  POSTHOC-KEYS §4 typed table                                  (typed, not derived) (contradicted its own §3)
+  POSTHOC-DERIVED  K_SEAM + K_HTTP2, path only, comments read  2             9
+  this file  method+path, comment lines dropped                0 code sites  7
+
+  Same question, four keys, four different answers — and every difference is a key defect of
+  mine, not a change in the tree (HEAD did not move across these four drives).
+  The only figure stable across all four is |S1| = 12, and it is the one that came from
+  the INSTRUMENT'S OWN hazards() rather than from a key I wrote.
+
+  That is the lesson of this unit, and it is not the one I pre-registered:
+  PRE-REGISTRATION §2 bound the CLASS to the instrument and then let me hand-write the two
+  REACH keys. The class held across four readings without a scratch. Both hand keys broke,
+  twice each, in the same direction — over-reporting by keying on less than the question.
