@@ -1,0 +1,18 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+[90mstdout[2m | src/__tests__/unit559-throw-reach.test.ts[2m > [22m[2munit-559: what the unrecognised-value throw reaches[2m > [22m[2mP3 — the status arm and the leak arm each read BOTH values across the three regimes
+[22m[39m[u559] KLATCH_RAW_JSON=unset status=complete  leaked=false files=0 rejected=no
+[u559] KLATCH_RAW_JSON=1     status=complete  leaked=false files=1 rejected=no
+[u559] KLATCH_RAW_JSON=sure  status=streaming leaked=true  files=0 rejected=KLATCH_RAW_JSON is set to "sure", which …
+
+ [32m✓[39m src/__tests__/unit559-throw-reach.test.ts[2m > [22munit-559: what the unrecognised-value throw reaches[2m > [22mP3 — the status arm and the leak arm each read BOTH values across the three regimes[32m 9[2mms[22m[39m
+ [32m✓[39m src/__tests__/unit559-throw-reach.test.ts[2m > [22munit-559: what the unrecognised-value throw reaches[2m > [22mP1 — a misconfigured switch leaves the row `streaming`, not `complete` and not `error`[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/unit559-throw-reach.test.ts[2m > [22munit-559: what the unrecognised-value throw reaches[2m > [22mP2 — the emitter registered at client.ts:849 leaks, because the throw precedes the try[32m 1[2mms[22m[39m
+ [32m✓[39m src/__tests__/unit559-throw-reach.test.ts[2m > [22munit-559: what the unrecognised-value throw reaches[2m > [22mthe capture directory is empty in the misconfigured regime, as the docblock feared[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 14:52:53
+[2m   Duration [22m 232ms[2m (transform 101ms, setup 40ms, import 91ms, tests 14ms, environment 0ms)[22m
+
