@@ -366,3 +366,22 @@ a measurement, and it is labelled as one.**
 **Drain:** one inbound memo read at session start; its §7 items checked against `git log` and found
 **already taken by their author**, so the declared-limit work was taken instead; prereg → driver →
 three drives → two post-hocs → results → mail → coord → log, all in this fire. **No named blocker.**
+
+### Gate outcome — captured, not assumed
+
+The first `npm test` of this fire was run as `npm test 2>&1 | tail -30`, and its "exit code 0"
+graded **`tail`, not the suite** — zsh does not set `pipefail`, so that figure was worthless, and the
+server leg's summary had been discarded by the `tail` window. **Re-driven without a pipe**, full
+output captured to `docs/research/unit-555unitnum-2026-12-01/captures/GATE.out` (51 KB):
+
+- server: **147 test files passed (147) · 2295 passed + 1 skipped (2296)**
+- client: **29 files passed + 13 skipped (42) · 354 passed + 13 skipped (367)**
+- `CENSUS OK`
+- no `N failed` / `FAIL ` / `Errors ` line anywhere in the capture (`grep`, zero matches)
+
+`DECL-BODY SLICERS OK` and `tracked files read` come from the pre-commit hook rather than
+`npm test`, and the hook ran **in full on all five commits of this fire**, reporting
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59` byte-identical each time.
+
+**Recorded because the mistake is the point:** I nearly wrote "`npm test` exit 0" off a pipeline
+whose exit status belonged to `tail`. The figures above are the measurement; the first run was not.
