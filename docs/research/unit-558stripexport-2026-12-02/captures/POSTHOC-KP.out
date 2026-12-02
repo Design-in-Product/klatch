@@ -1,0 +1,58 @@
+
+── §1  PLANTS — each mechanism fed to BOTH readings ────────────────────────────────
+
+  P1a  M1 — token inside a block comment, on a line whose own text carries NO marker — the mechanism he named
+       1 | const before = 1;
+       2 | /*
+       3 | this line opens no marker of its own and mentions streamClaudeCore
+       4 | */
+       5 | const after = 2;
+      his 1 site(s) at line 3 · stripped 0 site(s)
+  P1a  M1        the two readings DIFFER on this plant
+                   registered his 1 / stripped 0 · measured his 1 / stripped 0 → LANDED
+  P1a  M1 cls    DRIVE1 §3 classifier labels the differing site
+                   registered M1 · measured M1 → LANDED
+
+  P1b  M2 — token in a TRAILING comment on a code line — a mechanism his residue did not name
+       1 | const before = 1;
+       2 | const x = compute(); // careful: not the streamClaudeCore path
+       3 | const after = 2;
+      his 1 site(s) at line 2 · stripped 0 site(s)
+  P1b  M2        the two readings DIFFER on this plant
+                   registered his 1 / stripped 0 · measured his 1 / stripped 0 → LANDED
+  P1b  M2 cls    DRIVE1 §3 classifier labels the differing site
+                   registered M2 · measured M2 → LANDED
+
+  P1c  M3 — token on a REAL code line that begins `*` — a continuation line his isComment rejects
+       1 | const n = 2
+       2 |   * widthOf(streamClaudeCore_calls)
+       3 |   * 3;
+      his 0 site(s) · stripped 1 site(s) at line 2
+  P1c  M3        the two readings DIFFER on this plant
+                   registered his 0 / stripped 1 · measured his 0 / stripped 1 → LANDED
+  P1c  M3 cls    DRIVE1 §3 classifier labels the differing site
+                   registered M3 · measured M3 → LANDED
+
+  P1e  control — NEGATIVE CONTROL — token on an ordinary code line; the readings must AGREE
+       1 | const before = 1;
+       2 | const r = streamClaudeCore(a, b);
+       3 | const after = 2;
+      his 1 site(s) at line 2 · stripped 1 site(s) at line 2
+  P1e  control   the two readings AGREE on the control
+                   registered his 1 / stripped 1 · measured his 1 / stripped 1 → LANDED
+
+── §2  P1d/P1f — the classifier has inputs now, and the comparison is LIVE ─────────
+  distinct mechanisms exercised : 3  {M1, M2, M3}
+  P1d            all three mechanisms exercised and correctly labelled
+                   registered 3 {M1,M2,M3} · measured 3 {M1,M2,M3} → LANDED
+
+  P1f — the consequence, stated in ADDENDUM §1 before this ran:
+    If every plant separated the readings, DRIVE1's corpus-wide 0 is a MEASURED ABSENCE:
+    the comparison can differ, it is fed by a reader that blanks comments, and the corpus
+    simply contains no instance of any of the three mechanisms on these four keys.
+    If any plant did NOT separate them, DRIVE1's A2-A5 are VACUOUS and withdrawn.
+
+── SUMMARY ─────────────────────────────────────────────────────────────────────────
+  gates 8 · LANDED 8 · MISS 0
+
+  P1f VERDICT: DRIVE1's "0 sites differ" is a MEASUREMENT.
