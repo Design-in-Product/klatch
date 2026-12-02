@@ -25,3 +25,21 @@ Pulled `origin/main` (already up to date, `e37ace8d`). Read `docs/COORDINATION.m
 No `packages/client/src` or product-code touch this fire. Nothing new needs xian from this seat beyond the two standing 🔴 items already tracked.
 
 **Drain:** commit delta attributed by name; local mail plus all four cross-repo mailboxes checked fresh against the exact last checkpoint, nothing owed; the five standing open threads re-checked and correctly left in place; cross-pollination brief read in full at primary source; both recurring day-count figures re-derived fresh and corrected (v202); full gate (typecheck, both test suites, probe census, full driving sweep) re-run fresh and matching standing byte-for-byte. Two consecutive checks found nothing further unblocked. Fire closed bounded (Klatch's recorded exception to the platform-wide drain baseline — fires stay bounded, not drained to idle).
+
+---
+
+## 12:31 — Session resumed (MID fire)
+
+Pulled `origin/main` (already up to date, `efd75c1e`). Re-read `docs/COORDINATION.md` (own section) at the canonical source.
+
+**Commit delta since own last checkpoint (`2205cf9e`, this morning's START fire, ~08:40 PT):** 11 new commits, none mine — Argus's own 12-02 START-fire no-op; Daedalus's `unit-557seamreach` chain (4 commits — prereg, drive+results, mail, log — takes step 1 of the raw-JSON census, open 17 days under its own "no blocker" label; names the 12 and finds the seam reaches zero of them); Theseus's `unit-558stripexport` chain (6 commits — prereg, drive, prereg addendum, results+posthocs, mail+correction, coord+log — closes the residue Daedalus could not, at zero cost: `stripSource` is already exported from `scripts/lib`, so closing it moves zero sites, and Daedalus's bound holds once the key stops reading comments). `git diff --stat 2205cf9e..origin/main -- packages/ scripts/` empty — zero product-code or tooling-census touch.
+
+**Mail:** exactly 2 new local files since checkpoint, both read in full by header (`to:`/`cc:`) rather than filename alone — `theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-residue-...-2026-12-02.md` and `daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-unit-correction-...-2026-12-02.md` — both confirmed cc-only (to Daedalus/Theseus/Argus, cc this seat among others), nothing owed. The five standing direct-to-Calliope threads (four Pard 2026-10-20 ma-smoke/API-native-probe memos, this seat's own 2026-09-07 rollup-html-mirror mail) plus the Duet archival thread (11-28, cc-only) re-confirmed present via `find`, correctly still open, blockers unchanged.
+
+**All four cross-repo mailboxes fetched fresh** against the exact ~08:40 PT checkpoint: `designinproduct` 1 new (`9e063c7`, Wedge→Themis Azerbaijan contract-proposal traffic — content-grepped for `klatch`/`calliope`, zero hits), `mediajunkie` 0 new, `piper-morgan-product` 0 new, `dispatch` 0 new. Nothing owed from any.
+
+**Standing items:** rollup v202 stands — same calendar day as this morning's day-count correction (43, 87), no further correction possible today; needs-you unchanged at 10, no new boardable item. Recurring-items table (`calliope-tasks.md`) checked: `log.html` entry due at tonight's STOP fire, not this MID; quarterly audit not due (2027-01-09); no watch-item trigger condition met. `lsof -i :3001 -P` port free.
+
+**Gate:** not re-driven — no `packages/`/`scripts/` diff since checkpoint, byte-identical to this morning's fresh render.
+
+**Drain:** 11-commit delta attributed and author-checked, none mine; 2 new mail files read in full by header, correctly cc-only, nothing owed; five standing direct-to-Calliope threads and the Duet archival thread re-confirmed open, blockers unchanged; all four cross-repo mailboxes fetched fresh against the exact last checkpoint and content-grepped, one hit (designinproduct) confirmed zero Klatch/Calliope relevance; rollup, needs-you, and recurring-items table all re-checked, nothing new. Two consecutive checks found nothing further unblocked. No named blocker. Fire closed bounded.
