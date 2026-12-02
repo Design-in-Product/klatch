@@ -5,6 +5,7 @@ import type { Entity, Channel, Project, Message, MessageArtifact, MessageStopRea
 import { DEFAULT_MODEL, isDefaultChannelPreamble, DEFAULT_CHANNEL_PREAMBLE } from '@klatch/shared';
 import { readFile, isTextFile, isImageFile, saveFile } from '../files/storage.js';
 import { buildCarriedContextBlock, RECALL_TOOL_NAME } from './carried-context.js';
+import { resolveRawJsonEnabled, writeRawJson } from './raw-json.js';
 import {
   recallFromOtherConversations,
   expandConversationRange,
@@ -848,6 +849,27 @@ async function streamClaudeCore(
   const emitter = new EventEmitter();
   activeStreams.set(assistantMessageId, emitter);
 
+  // Resolved here — before the `try` below, and once per invocation rather than
+  // once per process. Both halves of that are deliberate:
+  //
+  // - **Before the `try`**, so that an unrecognised `KLATCH_RAW_JSON` value
+  //   throws out of this function instead of being caught by the stream's own
+  //   error handler and turned into an `error` event on the wire. A probe that
+  //   misspelled the switch should fail on its first reply, not collect a
+  //   directory of zero files that reads like a seam nothing reached.
+  // - **Per invocation**, not at module load, because a probe sets the variable
+  //   when it spawns the server — which can be after this module is imported.
+  //   See `resolveRawJsonEnabled`.
+  //
+  // When off, the only cost is this one `process.env` read and an array that
+  // stays empty: nothing is collected, no directory is created.
+  const rawJsonEnabled = resolveRawJsonEnabled();
+  // One entry per SDK call, in order. The tool-use loop below reassigns
+  // `finalMessage` each round, so the completion seam alone holds only the *last*
+  // round — and a recall round, the kind this capture was ruled for, is two or
+  // more calls. Collected only when the switch is on.
+  const rawJsonCalls: unknown[] = [];
+
   let fullContent = '';
   let compactionSummary: string | undefined;
   const MAX_TOOL_ROUNDS = 5; // Safety limit on tool-use loops
@@ -985,6 +1007,12 @@ async function streamClaudeCore(
         finalMessage = await stream.finalMessage();
       }
 
+      // Collected here rather than in each branch above: one site, so the
+      // compaction and non-compaction paths cannot drift into capturing
+      // different numbers of calls. Pushed before the tool-use check, so a round
+      // that continues into another SDK call is still recorded.
+      if (rawJsonEnabled) rawJsonCalls.push(finalMessage);
+
       // Check if the model wants to use a tool
       if (finalMessage.stop_reason === 'tool_use') {
         // Find tool_use blocks in the response
@@ -1069,6 +1097,41 @@ async function streamClaudeCore(
       stopReason ? 'incomplete' : 'complete',
       stopReason,
     );
+
+    // The raw-JSON capture, xian's 2026-09-28 ruling with its gate settled
+    // 2026-12-02 ("A switch"). See `raw-json.ts` for the switch, the layout, and
+    // the measured scope limit.
+    //
+    // **Written beside `updateMessage`, not instead of part of it.** The stored
+    // row is `fullContent` — the concatenated text. The capture is the SDK's own
+    // objects for the same turn, which is the thing a published count has to be
+    // checkable against; the row cannot serve that purpose, because the count
+    // being checked is usually of something the concatenation has already thrown
+    // away (how many calls, which tool, what each one returned).
+    //
+    // **A failed write must not fail the reply, and must not be silent either.**
+    // The user's message is complete and stored by this point; throwing here
+    // would turn a capture problem into an `error` event and a lost reply. But
+    // swallowing it would leave a probe reading a missing file as a seam that was
+    // never reached — the same failure the switch's own throw exists to prevent —
+    // so the destination is named on stderr. The two unrecognised-value and
+    // unsafe-id throws are raised earlier (the switch) or are a programmer error
+    // (a message id that is not a uuid), and both land here rather than on the
+    // wire, which is the right side.
+    if (rawJsonEnabled) {
+      try {
+        // `model`, not `entity.model` — the same local the SDK calls were made
+        // with, so the capture cannot name a different model than the one that
+        // produced it when the entity has no model and the default applies.
+        writeRawJson(assistantMessageId, model, rawJsonCalls);
+      } catch (writeErr) {
+        console.error(
+          `[raw-json] KLATCH_RAW_JSON is on but the capture for message ${assistantMessageId} ` +
+          `could not be written:`,
+          writeErr,
+        );
+      }
+    }
     emitter.emit('data', {
       type: 'message_complete',
       messageId: assistantMessageId,
