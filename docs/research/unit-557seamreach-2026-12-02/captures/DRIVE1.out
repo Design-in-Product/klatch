@@ -1,0 +1,121 @@
+
+── §A  KNOWN POSITIVES — fired before any 0 over the population is computed ──────
+  K_IMPORT KP  OK  packages/server/src/routes/messages.ts
+               matched: "from '../claude/client.js'"
+  K_HTTP   KP  KEY BROKEN  packages/server/src/routes/messages.ts
+               fixed string "/api/messages" NOT FOUND in either candidate
+
+  A8  both keys non-zero on their KP: MISS — figures below are UNGRADEABLE for the broken key
+
+── §B  THE POPULATION, and the three sets ────────────────────────────────────────
+  probe-* population: 155 files  (predicate: /^probe-/ over scripts/, sorted)
+
+  S1  hazards() === model                 : 12
+  S2  imports claude/client               : 1
+  S3  names /api/messages                 : 0
+  NOTE — 0 files had a model classification removed by a declared exemption.
+         Printed at 0 unconditionally: EXEMPTIBLE is {db, homedir}, so model CANNOT be
+         exempted and this reach is structurally dead. Reported so a reader does not read
+         its silence as "checked and clean".
+
+── §C  S1 NAMED IN FULL — step 1 printed this count and not these names ──────────
+  12 member(s). Each line also carries its full hazards() classification, because a
+  member that is model AND db AND net is a different build problem than one that is model alone.
+
+  · probe-round223-twenty-one-probes-against-a-stranger.mts
+      hazards: [net, model]
+      chars: 30751 · utf8 B: 31851
+  · probe-round224b-the-migrated-probes-against-a-stranger.mts
+      hazards: [net, model]
+      chars: 11506 · utf8 B: 11994
+  · probe-round227-arm-o-on-a-corpus-where-the-cap-fires.mts
+      hazards: [net, model, db, homedir]
+      chars: 32073 · utf8 B: 33444
+  · probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      hazards: [model]
+      chars: 15328 · utf8 B: 15762
+  · probe-round231-the-handler-and-the-signal-are-in-different-processes.mts
+      hazards: [net, model]
+      chars: 34152 · utf8 B: 35582
+  · probe-round233-arm-m-and-the-endpoint-can-walk-different-corpora.mts
+      hazards: [net, model, db, homedir]
+      chars: 28963 · utf8 B: 29970
+  · probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts
+      hazards: [net, model, db, suite]
+      chars: 54184 · utf8 B: 58022
+  · probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts
+      hazards: [model, db]
+      chars: 35817 · utf8 B: 38415
+  · probe-round253-the-env-file-cannot-reach-the-database-path.mts
+      hazards: [model, db]
+      chars: 11472 · utf8 B: 11501
+  · probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts
+      hazards: [model, db]
+      chars: 50519 · utf8 B: 54108
+  · probe-round285-the-promotion-path-and-the-two-detectors-that-were-returning-a-smaller-number.mts
+      hazards: [net, model, db, suite, homedir]
+      chars: 16147 · utf8 B: 16589
+  · probe-round305-a-refusal-the-reader-could-not-check-can-now-print-its-own-site.mts
+      hazards: [net, model, db, suite, homedir]
+      chars: 13822 · utf8 B: 14247
+
+── §D  S2 and S3 NAMED IN FULL ───────────────────────────────────────────────────
+  S2 — reaches the product's streaming module by import (1):
+      · probe-round170-floor-frequency.mts  →  "import('../packages/server/src/claude/client.js'"
+
+  S3 — drives a live round over /api/messages (0):
+      (empty) — KEY BROKEN, this 0 means nothing
+
+── §E  THE COVERAGE QUESTION — does the seam reach S1? ───────────────────────────
+  |S1|                         : 12
+  |S1 ∩ S2|                    : 0
+  |S1 ∩ (S2 ∪ S3)|             : 0
+
+  A6  fraction of S1 the seam reaches: 0/12 = 0.000
+      registered "< 1/2" → LANDED (numerator non-vacuous: S2 ∪ S3 has 1)
+
+── §F  A7 — do step 1's six INADMISSIBLE files still reproduce as INADMISSIBLE? ──
+  INADMISSIBLE is a spawn-closure verdict, not a statement about the file's own source, so it is
+  taken from the instrument's own admission()/inherited() — the same functions the main flow's
+  INADMISSIBLE bucket is built from (promote-probes.mts:732-734) — and not re-derived here.
+  admission() returns the reasons to REFUSE; empty means admitted.
+
+  · probe-path-c-chat-binding-live.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts · 1 unresolved spawn target(s)
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+  · probe-round162-preamble-drop-and-roster-live.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+  · probe-round164-layer5-terminality-live.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts · 1 unresolved spawn target(s)
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+  · probe-round166-terminal-floor-live.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts · 1 unresolved spawn target(s)
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+  · probe-round167-floor-report-live.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts · 1 unresolved spawn target(s)
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+  · probe-round213-reassign-live-http.mts
+      INADMISSIBLE — inherits [model] from probe-round230-a-killed-probe-must-not-leave-its-server.mts · 1 unresolved spawn target(s)
+      admission() refusal reasons: inherits [model] from a literal drive of probe-round230-a-killed-probe-must-not-leave-its-server.mts
+      own hazards: [net, db]
+
+  A7  reproduced as inadmissible: 6 of 6 (registered 6 of 6) → LANDED
+
+── §G  REGISTERED PREDICATES — graded ────────────────────────────────────────────
+  A1  LANDED       registered = 12 · measured 12
+  A2  LANDED       registered all nameable, no hand key · measured 12 named in §C via hazards()
+  A3  LANDED       registered >= 1 · measured 1
+  A4  UNGRADEABLE  registered = 0 · measured 0
+  A5  LANDED       registered = 0 (disjoint) · measured 0
+  A6  LANDED       registered < 1/2 · measured 0/12
+  A7  LANDED       registered 6 of 6 · measured 6 of 6
+  A8  MISS         registered both KPs non-zero · measured K_IMPORT ok, K_HTTP BROKEN
+
+  A5 note: registered as disjointness. With |S2| = 1, disjointness is
+  a real test with a satisfiable numerator.

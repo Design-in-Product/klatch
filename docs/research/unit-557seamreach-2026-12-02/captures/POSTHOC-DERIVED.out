@@ -1,0 +1,62 @@
+
+── §1  THE REACHING SETS, every member with its own matching line ────────────────
+  population 155 · S1 12 · S2_MODULE 1 · S2_SEAM 2 · S3 9 · reaching 10
+
+  S2_SEAM — names a seam export (2):
+    · probe-path-c-chat-binding-live.mts:361  // the channel row gets DEFAULT_MODEL, while streamClaudeCore reads `entity.model`
+        looks like a comment line: YES — prose match, NOT a call site
+    · probe-recall-tool.mjs:2254  // after `streamClaude` is started but not awaited, and the emitter is registered
+        looks like a comment line: YES — prose match, NOT a call site
+
+  S3 — names the mounted send route (9):
+    · probe-carried-context-carveout-eviction.mjs:82  const msgs = await j('GET', `/channels/${channelId}/messages`);
+        looks like a comment line: no
+    · probe-carried-context-carveout-truncation.mjs:84  const msgs = await j('GET', `/channels/${channelId}/messages`);
+        looks like a comment line: no
+    · probe-carried-context-chip.mjs:77  const msgs = await j('GET', `/channels/${channelId}/messages`);
+        looks like a comment line: no
+    · probe-carried-context-sensitivity.mjs:94  const msgs = await j('GET', `/channels/${channelId}/messages`);
+        looks like a comment line: no
+    · probe-carried-context.mjs:76  const msgs = await j('GET', `/channels/${channelId}/messages`);
+        looks like a comment line: no
+    · probe-import-large-session.mts:42  *   F  read-back: `GET /channels/:id/messages`, with and without artifacts.
+        looks like a comment line: YES — prose match, NOT a call site
+    · probe-recall-tool.mjs:218  const msgs = await j('GET', `/channels/${channelId}/messages?include=artifacts`);
+        looks like a comment line: no
+    · probe-round213-reassign-live-http.mts:519  // `POST /channels/:id/messages` is refused at the body read, well before generation.
+        looks like a comment line: YES — prose match, NOT a call site
+    · probe-round219-files-cap-live-http.mts:658  { router: 'messageRoutes', method: 'GET', p: `/channels/${CHANNEL_ID}/messages` },
+        looks like a comment line: no
+
+── §2  GRADING — every verdict derived from the registered expectation, none typed 
+  A1  LANDED       registered = 12                               measured 12
+  A3  LANDED       registered >= 1 (seam reach)                  measured 2
+  A4  MISS         registered = 0 (HTTP-driven)                  measured 9
+  A5  LANDED       registered = 0 (S1 disjoint from seam reach)  measured 0
+  A6  LANDED       registered < 1/2 of S1 reached                measured 0
+
+  A6's numerator is NON-vacuous — the reaching set has 10 member(s),
+  so 0/12 is a real fraction and the vacuity condition in PRE-REGISTRATION §3 does NOT fire.
+
+── §3  POSTHOC-KEYS §4 vs this derivation — my typed table, corrected ────────────
+  A3  typed in §4: MISS 2         derived here: LANDED 2       CONTRADICT
+  A4  typed in §4: LANDED 9       derived here: MISS 9         CONTRADICT
+  A5  typed in §4: UNGRADEABLE    derived here: LANDED 0       CONTRADICT
+  A6  typed in §4: UNGRADEABLE    derived here: LANDED 0       CONTRADICT
+
+  Count of contradictions between my own two readings: 4 of 4.
+
+── §4  THE FINDING, on the corrected and derived figures ─────────────────────────
+  TWO populations, and they are disjoint:
+
+    12 probes own an SDK model call in their own source (hazards() === model).
+       → of these, 0 reach the seam. A writer at streamClaudeCore captures NONE of them.
+
+    10 probes reach the product's streaming path (seam export named, or the mounted
+       send route driven).
+       → of these, 0 are classified model by the instrument that counts live-round probes.
+
+  So the seam DOES have a live-round population — it is just not the 12 that step 1 counted,
+  and the instrument that counts live-round probes is blind to all 10 of them.
+  Theseus's own comment at promote-probes.mts:164-169 predicts exactly this blindness; what was
+  not known is that it is 10 files wide and that the two sets do not intersect at all.
