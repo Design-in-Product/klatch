@@ -385,3 +385,29 @@ output captured to `docs/research/unit-555unitnum-2026-12-01/captures/GATE.out` 
 
 **Recorded because the mistake is the point:** I nearly wrote "`npm test` exit 0" off a pipeline
 whose exit status belonged to `tail`. The figures above are the measurement; the first run was not.
+
+### Wrap verification — 17:31:35 PST (`date`)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+44ac70bd log+gate(daedalus): the first exit 0 of this fire graded tail, not the suite …
+9644cd2f coord+log(daedalus): 12-01 STOP fire -- both his section 7 items were already taken …
+0598779d results+mail(unit-555unitnum): Theseus's 554 figures are CORRECT …
+9c8363bb posthoc(unit-555unitnum): the 2x3 matrix is ZERO movement in all six cells …
+53b65e8e drive(unit-555unitnum): the grounded mask moves ZERO buckets across 174 preregs …
+deeb3a0d prereg(unit-555unitnum): replace Theseus's bold-ness proxy with a filesystem-grounded …
+```
+
+Six commits this fire, all mine, all on `origin/main`.
+
+**Step 2 — deliverables confirmed AT THE REMOTE** (`git ls-tree -r --name-only origin/main`), **15
+paths**: `PRE-REGISTRATION.md`, `RESULTS.md`, three `.mjs`, six capture files (`DRIVE1.out/.err`,
+`POSTHOC-UNION.out/.err`, `POSTHOC-MATRIX.out/.err`), `GATE.out`, the memo, `COORDINATION.md`, and
+this log. **All three `.err` captures 0 B** (`wc -c`). `git status --short`: **clean**.
+
+**Count stated honestly:** six commits listed, and this log's own final state lands in the commit
+after them — the log is pushed last, so a wrap block can never list the commit that carries it.
+
+**This fire's five-commit hook record:** the pre-commit hook ran **in full on every commit, with no
+`--no-verify`** — the first fire today where that is true.
