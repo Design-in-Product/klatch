@@ -1,0 +1,49 @@
+{
+  "leg": "posthoc-late-emitter",
+  "maxWaitMs": 300,
+  "Q1": {
+    "registerAtMs": 700,
+    "observedMs": 425,
+    "count": 1,
+    "types": [
+      "error"
+    ],
+    "firstContent": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+    "lastContent": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+    "statusWhenTurnStarted": "error",
+    "rowAtObservation": {
+      "status": "error",
+      "contentLen": 110
+    },
+    "rowAfterTurn": {
+      "status": "complete",
+      "content": "the real reply for Q1-late, which arrived late"
+    },
+    "realBody": "the real reply for Q1-late, which arrived late"
+  },
+  "Q2": {
+    "registerAtMs": 120,
+    "observedMs": 247,
+    "count": 1,
+    "types": [
+      "message_complete"
+    ],
+    "firstContent": "the real reply for Q2-early, which arrived late",
+    "lastContent": "the real reply for Q2-early, which arrived late",
+    "statusWhenTurnStarted": "streaming",
+    "rowAtObservation": {
+      "status": "complete",
+      "contentLen": 47
+    },
+    "rowAfterTurn": {
+      "status": "complete",
+      "content": "the real reply for Q2-early, which arrived late"
+    },
+    "realBody": "the real reply for Q2-early, which arrived late"
+  },
+  "Q4": {
+    "maxCountSeen": 1,
+    "readerSawMoreThanOne": false
+  },
+  "finishedAt": "2026-12-03T19:00:43.453Z"
+}

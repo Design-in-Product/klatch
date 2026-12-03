@@ -42,6 +42,25 @@ One process, no server boot, no API key, no SDK. The real route
 | **Q3** | Q1's row after the late turn completes | `complete`, with the real body — the DB self-corrects, and the observer that was told `error` has already been closed by `useStreams.ts:81`, so nothing is watching when it does |
 | **Q4** | instrument liveness, the thing `P7` failed to establish | the reader reports a count **> 1** in Q2, so Q1's `1` is a reading and not a cap |
 
+## ADDENDUM 2 — Q5, written after Q1–Q4 ran and before `posthoc-multi-event.mts` exists
+
+Q4 **MISSED**, for the second time in this unit and for a nameable reason:
+Q2's emitter was registered at 120 ms but the route's poll loop sleeps in **200 ms**
+steps, so it subscribed at ~200 ms and the `text_delta` emitted at ~180 ms was
+**already gone**. The observer got one `message_complete`. So the reader has
+*still* never been shown carrying more than one event, and every "exactly one
+event" count in this unit — including **Q1's**, which is the finding — remains
+unestablished as a reading rather than a cap.
+
+| # | arm | predicted |
+|---|---|---|
+| **Q5** | an emitter registered **before** the observation starts (the top-of-route path, Daedalus's `P4` shape), emitting **three** `text_delta`s and then a `message_complete` | the reader reports **4** events in one read, in order. That makes Q1's `1` a reading |
+
+Q5 grades **the instrument**, not the cure. It also records the poll-granularity
+race Q2 found, which is a product reading in its own right and is **not** a claim
+of user-visible damage: the lost event is a delta whose content arrives anyway in
+the `message_complete` that follows.
+
 **Declared limits.** (1) The emitter is **hand-registered**, not produced by
 `streamClaudeCore` — so this leg grades the **route's decision rule against a
 late emitter**, which is the premise under test, and still does **not** establish
