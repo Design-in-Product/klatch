@@ -1,0 +1,183 @@
+{
+  "startedAt": "2026-12-03T23:00:57.426Z",
+  "port": 54562,
+  "sinkPort": 54563,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-562-2a49687c/klatch.db",
+  "model": "claude-opus-5",
+  "P6_sinkAtMark": {
+    "connections": 1,
+    "bytesWritten": 0
+  },
+  "rowsAtMark": {
+    "entity1": {
+      "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+      "role": "assistant",
+      "status": "streaming",
+      "content": ""
+    },
+    "entity2": {
+      "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+      "role": "assistant",
+      "status": "streaming",
+      "content": ""
+    }
+  },
+  "A": {
+    "channelId": "e28dbdae-b38f-4416-b8bf-a3f3b4f2a436",
+    "entity1MessageId": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+    "entity2MessageId": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+    "P1_view1": {
+      "ms": 20016,
+      "capped": true,
+      "count": 0,
+      "events": []
+    },
+    "P2_view2": {
+      "ms": 20006,
+      "capped": true,
+      "count": 0,
+      "events": []
+    },
+    "P3_rowsAfterView1": {
+      "entity1": {
+        "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+        "role": "assistant",
+        "status": "streaming",
+        "content": ""
+      },
+      "entity2": {
+        "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+        "role": "assistant",
+        "status": "streaming",
+        "content": ""
+      }
+    },
+    "P3_rowsAfterView2": {
+      "entity1": {
+        "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+        "role": "assistant",
+        "status": "streaming",
+        "content": ""
+      },
+      "entity2": {
+        "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+        "role": "assistant",
+        "status": "streaming",
+        "content": ""
+      }
+    }
+  },
+  "B": {
+    "channelId": "87099d27-0cca-4bb3-ab53-f6f4e5b27cd7",
+    "plantedId": "e64c9f16-478c-4179-af6e-caa4777c0b0e",
+    "plantedText": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect.",
+    "P4_view": {
+      "ms": 418,
+      "capped": false,
+      "count": 1,
+      "events": [
+        {
+          "type": "error",
+          "messageId": "e64c9f16-478c-4179-af6e-caa4777c0b0e",
+          "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+        }
+      ]
+    },
+    "P4_rowAfterView": {
+      "id": "e64c9f16-478c-4179-af6e-caa4777c0b0e",
+      "role": "assistant",
+      "status": "error",
+      "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+    },
+    "P5_kpView": {
+      "ms": 6,
+      "capped": false,
+      "count": 1,
+      "events": [
+        {
+          "type": "message_complete",
+          "messageId": "210b5e53-d7c8-40d1-8e66-07f2a327f7f8",
+          "content": "KP BODY, A FINISHED ROW"
+        }
+      ]
+    }
+  },
+  "stop": {
+    "sinkBeforeStop": {
+      "connections": 1,
+      "bytesWritten": 0
+    },
+    "P7_response": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    },
+    "P7_rowsAfterStop": {
+      "entity1": {
+        "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      },
+      "entity2": {
+        "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      }
+    },
+    "P8_view3": {
+      "ms": 2,
+      "capped": false,
+      "count": 1,
+      "events": [
+        {
+          "type": "message_complete",
+          "messageId": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+          "content": ""
+        }
+      ]
+    },
+    "P8_rowsAfterView3": {
+      "entity1": {
+        "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      },
+      "entity2": {
+        "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      }
+    },
+    "rowsSettled1500msLater": {
+      "entity1": {
+        "id": "92c053b7-25c3-450c-8bb5-54eb73976f66",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      },
+      "entity2": {
+        "id": "5a297466-f1cb-4a48-b65b-f990ade88fa6",
+        "role": "assistant",
+        "status": "complete",
+        "content": ""
+      }
+    },
+    "sinkAfter": {
+      "connections": 2,
+      "bytesWritten": 0
+    }
+  },
+  "readerLiveness": {
+    "maxEventsInOneRead": 1,
+    "distinctBodies": [
+      "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect.",
+      "KP BODY, A FINISHED ROW"
+    ]
+  },
+  "finishedAt": "2026-12-03T23:01:43.279Z"
+}

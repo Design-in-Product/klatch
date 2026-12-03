@@ -1,0 +1,22 @@
+(node:85441) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[   529ms] POST /api/channels
+(node:85518) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[   906ms] POST /api/entities
+[  1076ms] POST /api/entities
+[  1179ms] POST /api/channels
+[  1804ms] POST /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[  3818ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[  3837ms] SSE  /api/messages/5a297466-f1cb-4a48-b65b-f990ade88fa6/stream  (cap 20000ms)
+[ 23853ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[ 23866ms] SSE  /api/messages/5a297466-f1cb-4a48-b65b-f990ade88fa6/stream  (cap 20000ms)
+[ 43872ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[ 43885ms] SSE  /api/messages/e64c9f16-478c-4179-af6e-caa4777c0b0e/stream  (cap 20000ms)
+[ 44304ms] GET /api/channels/87099d27-0cca-4bb3-ab53-f6f4e5b27cd7/messages
+[ 44314ms] SSE  /api/messages/210b5e53-d7c8-40d1-8e66-07f2a327f7f8/stream  (cap 20000ms)
+[ 44320ms] POST /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/stop
+[ 44329ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[ 44333ms] SSE  /api/messages/5a297466-f1cb-4a48-b65b-f990ade88fa6/stream  (cap 20000ms)
+[ 44335ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
+[ 45839ms] GET /api/channels/e28dbdae-b38f-4416-b8bf-a3f3b4f2a436/messages
