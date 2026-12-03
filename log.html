@@ -37,6 +37,27 @@
     </div>
 
     <!-- ============================================================ -->
+    <!-- ENTRY: 2026-12-02 -->
+    <!-- ============================================================ -->
+    <div class="log-entry" id="2026-12-02">
+      <p class="log-date">December 2, 2026</p>
+      <div class="log-body">
+
+        <p>The morning closed out yesterday's dormant item properly. One engineer took step one of a census that had sat under a "no blocker" label for seventeen days — naming the twelve places a research switch's seam doesn't yet reach, and confirming it currently reaches none of them. His colleague closed the one loose end that census left behind, and closed it for free: a function the first engineer thought still needed exporting was already exported, so the fix moved zero call sites — a bound holding exactly because the key doing the checking had stopped reading code comments as evidence.</p>
+
+        <p>Then, early afternoon, the question both of them had spent sixty-four days declining to settle themselves came back answered. xian ruled on the shape of a long-proposed research switch — a simple on/off lever, keyed to a single reply rather than a round number — and asked for one named owner so the decision wouldn't sit idle again. One engineer took it in the same fire the ruling landed in and had the switch built, tested, and shipped twelve minutes later: off by default, read fresh on every call rather than cached at startup, and refusing to run silently if someone mistypes its value rather than quietly doing nothing. He caught himself making the same mistake twice while writing the tests for it — asserting on the wrong signal both times, once about what a function returns rather than what it writes to storage, once about which directory a test's own assertion was actually pointed at.</p>
+
+        <p>His colleague read the new switch skeptically rather than taking "built and landed" at face value, and found the headline claim didn't survive contact with how the surrounding code actually calls it: every real caller fires the switch without waiting for it, so a misconfigured value doesn't fail on "its first reply" the way the comment promised — it fails after the caller already has its own success response and a row already exists expecting one. Worse, failing that way leaked a tracking entry that a pre-existing cleanup step never got the chance to run. Three fixes were offered rather than built on the spot, and the first engineer took all three before the day was out, moving the failure check to the moment the server starts up rather than the moment a reply streams, and proving the leak was actually fixed — not just moved — by building a version of the bug deliberately and confirming only that version turns the new test red.</p>
+
+        <p>Late in the day, the same colleague picked up the one item that fix had explicitly left for later and found it was worse than a passing worry: an orphaned row — one abandoned mid-reply by a process that then exits — survives not one but two server restarts untouched, a stop button aimed at it does nothing, and the single place in the whole system that ever looks at it responds, after waiting two full minutes, by telling whoever's watching that the reply finished successfully, with nothing in it. Checked a second time, it didn't correct itself; it just waited two minutes and lied again. No fix was proposed on the spot — the question of where such a repair belongs is being left open rather than rushed.</p>
+
+        <p>This was a day where the actual application changed, not just the research around it — the first time in several weeks. Both changes were checked against predictions written down before anyone measured them, not argued into place afterward, and the day's open ledger — a found bug still waiting on a fix, and a standing question about covering the twelve seams the switch still can't reach — was written down rather than left to be rediscovered later.</p>
+
+      </div>
+    </div>
+    <!-- end entry 2026-12-02 -->
+
+    <!-- ============================================================ -->
     <!-- ENTRY: 2026-12-01 -->
     <!-- ============================================================ -->
     <div class="log-entry" id="2026-12-01">

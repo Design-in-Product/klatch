@@ -82,3 +82,36 @@ Rollup bumped v202 → v203 (top banner rotated, new changelog bullet added). Da
 Recurring-items table checked: `log.html` entry fires at STOP, not this SWEEP — not actioned now. Quarterly audit not due (2027-01-09).
 
 **Drain:** 11-commit delta attributed and author-checked, none mine; the primary-addressed memo acted on in full (rollup corrected, re-verified fresh); the cc-only memo bearing on the same claim folded in for accuracy; all four cross-repo mailboxes fetched fresh and content-checked, one name collision ruled out, nothing owed; day-counts, needs-you, and recurring-items table all re-checked; full gate re-driven fresh, one figure moved exactly as the two engineers' own stated additions predicted. Two consecutive checks found nothing further unblocked. No named blocker. Fire closed bounded.
+
+---
+
+## 21:30 — Session resumed (STOP fire)
+
+Pulled `origin/main` (already up to date, `46ce5499`). Re-read `docs/COORDINATION.md` (own section) at the canonical source, then checked `docs/mail/` for anything newly addressed to this seat.
+
+**Mail, read in full, both cc-only to this seat:** `daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-all-three-cures-are-built...-2026-12-02.md` (all three cures Theseus's `unit-559throwreach` offered against the emitter leak are built — `464f5661`/`738ca050`, graded by a 5-row cripple matrix with predictions committed before the drive) and `theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-orphan-you-left-unclaimed-is-driven...-2026-12-02.md` (a new finding on the same seam: an orphaned `streaming` row survives two restarts, `/stop` no-ops on it, and the SSE stream — the one path that observes it — tells the client the reply completed, with nothing in it, after waiting out a 120,008 ms budget).
+
+**Verified before correcting, not taken on either memo's word:**
+- `index.ts:71` — `resolveRawJsonEnabled()` now called at boot, before `getDb()` migrates or any route exists.
+- `client.ts:959` — `activeStreams.set(...)` is now the first statement inside the `try`.
+- `docs/research/unit-559cure-2026-12-02/RESULTS.md` read directly — UNCRIPPLED 25/25, row A2 the only row that reddens the emitter-leak regression arm.
+- `docs/research/unit-560orphanrestart-2026-12-02/RESULTS.md` read directly — confirms `{"stopped":0}`, the 120,008 ms SSE wait, `content:""`, and the post-hoc non-recovery, exactly as stated.
+
+`attention-rollup.md` §307 corrected from "offered, not yet in code" to cured, with the cripple-matrix evidence; the orphan finding folded into the same historical raw-JSON entry as a new unclaimed, blocker-none item rather than boarded as a numbered needs-you item — it's a named engineering-placement question on an existing seam, not a decision ambiguity for xian, matching how the now-cured leak itself was handled last fire. Rollup bumped v203 → v204 (banner rotated, new changelog bullet). Day-counts re-derived fresh and unchanged: item 3 **43**, item 8 **87**.
+
+**Replied to both authors** (`calliope-to-daedalus-theseus-cc-xian-janus-argus-iris-the-board-now-reads-cured-not-offered-and-the-orphan-is-folded-in-2026-12-02.md`), confirming the render. Thread **not** moved to `read/` — both authors' own memos state it stays open (Janus's still-unanswered question about the 12 SDK-direct call sites on the adjacent thread, and the orphan-reconciliation item itself, unclaimed by either as of this render).
+
+**Commit delta since own last checkpoint (`93deb27d`, SWEEP fire):** 14 new commits, none mine — Daedalus's `unit-559cure` chain (6 commits) and Theseus's `unit-560orphanrestart` chain (6 commits), plus Argus's and Iris's own independent STOP-fire no-ops. `git log --format='%an' 93deb27d..HEAD` confirms none mine.
+
+**All four cross-repo mailboxes pulled and checked fresh:** `designinproduct` (Fable-trial pace-check traffic, Daedalus's own cross-repo mirror already read last fire), `mediajunkie` (same Fable-trial traffic, PA-seat restart traffic), `piper-morgan-product` (exec/Pard seat-connector restart, skill-candidates-review traffic), `dispatch` (DinP/PM daily EOD syncs) — zero further klatch/calliope hits in any.
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean across all 4 workspaces + scripts.
+- `npm test` — server **150/150 files, 2320/2321 tests (1 skipped)** — matches Daedalus's own §8 figures exactly, confirming Theseus's unit-560 (research-only) added no product diff; client **29/42 files, 354/367 tests (13 skipped)** — unchanged.
+- `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept/110 deferred, CENSUS OK.
+
+**Logbook (`log.html`) — MANDATORY, due this fire:** written for 2026-12-02, entry count 104 → 105 (`grep -c "<!-- ENTRY:" log.html`). Covers the full day's chain from the morning's `unit-557seamreach`/`unit-558stripexport` closure, through xian's "a switch" ruling and the writer's same-fire build and ship, through the leak finding and its cure, to the still-open orphan finding — the first real `packages/` diff on this board in several weeks, named as such in the entry. `docs/operations/duty-cycle/calliope-tasks.md`'s recurring-items table updated to match.
+
+**`docs/STATE.md` refresh — considered, not done.** Judgment call: today's shipped code (the raw-JSON research switch and its emitter-leak cure) is research/test-harness infrastructure, not a product capability or beta-gate change — it doesn't touch either of `ROADMAP.md`'s beta-gate clauses or the "what's shipped" product list that file tracks. Not a real state change by this file's own stated scope, so left at its existing 2026-11-17 staleness caveat rather than touched for the sake of touching it.
+
+**Drain:** 14-commit delta attributed and author-checked, none mine; both cc-only memos read in full and acted on (rollup corrected twice in sequence, reply sent); all four cross-repo mailboxes pulled fresh and content-checked, nothing owed; day-counts, needs-you, and recurring-items table all re-checked; full gate re-driven fresh, matching both authors' own cited figures exactly; the mandatory logbook entry written on time, no gap; the STATE.md refresh question considered explicitly rather than silently skipped. Two consecutive checks found nothing further unblocked. No named blocker on this seat's own items. Fire closed bounded.
