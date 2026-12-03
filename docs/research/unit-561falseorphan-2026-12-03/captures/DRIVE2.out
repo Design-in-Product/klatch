@@ -1,0 +1,24 @@
+
+unit-561falseorphan — DRIVE
+model read off /api/models: claude-haiku-5-5  (of 12 ids)
+
+A maxWait=300  entity2 view1: 1 event(s) type=error in 244ms
+   P1 content: "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with "
+   P2 at mark: entity1 status=error len=129  entity2 status=error len=129
+   P4 view2: 1 event(s) type=error in 4ms
+   P3 settled after 4ms: entity1 status=error entity2 status=error
+   P3 entity2 content: "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with "
+
+C maxWait=300  planted streaming row WITH content
+   P6 view1: type=error content="This reply was interrupted — the server stopped before it finished, an"
+   P6 row after view1: status=error content="ORIGINAL IMPORTED TEXT — this is the record the backstop exists to pro"
+   P6 view2: type=error content="ORIGINAL IMPORTED TEXT — this is the record the backstop exists to pro"
+   P6 KP view (a complete row): type=message_complete content="KP BODY, A FINISHED ROW"
+
+B maxWait=30000  entity2 view: 1 event(s) types=["error"] sawError=true in 218ms
+   P5 rows after view: entity2 status=error
+   P5 settled: entity2 status=error content="Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you c"
+
+P7 reader: max events in one read = 1, >1 somewhere = false
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-561falseorphan-2026-12-03/captures/drive.json

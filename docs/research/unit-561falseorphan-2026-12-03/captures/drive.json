@@ -1,0 +1,203 @@
+{
+  "startedAt": "2026-12-03T18:54:20.460Z",
+  "port": 54561,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-561-e362715c/klatch.db",
+  "models": {
+    "count": 12,
+    "chosen": "claude-haiku-5-5",
+    "sample": [
+      "claude-opus-5-5",
+      "claude-opus-5",
+      "claude-opus-4-8",
+      "claude-opus-4-7",
+      "claude-opus-4-6",
+      "claude-sonnet-5-5",
+      "claude-sonnet-5",
+      "claude-sonnet-4-6"
+    ]
+  },
+  "A": {
+    "maxWait": 300,
+    "channelId": "d2df685d-2d0e-45ce-a032-22906cbd0248",
+    "entity1MessageId": "c48e14a6-ac81-467b-8ac2-bd77eab778ec",
+    "entity2MessageId": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+    "P1_view1": {
+      "ms": 244,
+      "capped": false,
+      "count": 1,
+      "events": [
+        {
+          "type": "error",
+          "messageId": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+          "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+        }
+      ]
+    },
+    "P2_rowsAtMark": {
+      "entity1": {
+        "id": "c48e14a6-ac81-467b-8ac2-bd77eab778ec",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      },
+      "entity2": {
+        "id": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    },
+    "P4_view2": {
+      "ms": 4,
+      "capped": false,
+      "count": 1,
+      "events": [
+        {
+          "type": "error",
+          "messageId": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+          "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+        }
+      ]
+    },
+    "P4_rowsAfterView2": {
+      "entity2": {
+        "id": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    },
+    "P3_settled": {
+      "ms": 4,
+      "entity1": {
+        "id": "c48e14a6-ac81-467b-8ac2-bd77eab778ec",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      },
+      "entity2": {
+        "id": "9fd25cf1-bd1c-48c0-ae14-8081d2868726",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    }
+  },
+  "C": {
+    "maxWait": 300,
+    "channelId": "d52c591a-f63a-4c9a-b817-070a2a192c79",
+    "plantedId": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+    "plantedText": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect.",
+    "plantedBeforeAnyServer": [
+      {
+        "id": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+        "status": "streaming",
+        "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+      },
+      {
+        "id": "0ac937f2-918a-4b67-852f-00ef137c2139",
+        "status": "complete",
+        "content": "KP BODY, A FINISHED ROW"
+      }
+    ],
+    "P6_view1": {
+      "ms": 422,
+      "count": 1,
+      "events": [
+        {
+          "type": "error",
+          "messageId": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+          "content": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it."
+        }
+      ]
+    },
+    "P6_rowAfterView1": {
+      "id": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+      "role": "assistant",
+      "status": "error",
+      "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+    },
+    "P6_view2": {
+      "ms": 4,
+      "count": 1,
+      "events": [
+        {
+          "type": "error",
+          "messageId": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+          "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+        }
+      ]
+    },
+    "P6_rowAfterView2": {
+      "id": "dfcda3c1-9d7e-48f0-9652-6af9f19e41d2",
+      "role": "assistant",
+      "status": "error",
+      "content": "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+    },
+    "P6_kpView": {
+      "ms": 2,
+      "count": 1,
+      "events": [
+        {
+          "type": "message_complete",
+          "messageId": "0ac937f2-918a-4b67-852f-00ef137c2139",
+          "content": "KP BODY, A FINISHED ROW"
+        }
+      ]
+    }
+  },
+  "B": {
+    "maxWait": 30000,
+    "channelId": "3dad4207-5797-423a-9e63-cde9d450fc49",
+    "entity1MessageId": "a56feea1-2243-4881-a586-787979d981cc",
+    "entity2MessageId": "baf9e3a6-c763-4eca-8490-c8b05b06e21d",
+    "P5_view": {
+      "ms": 218,
+      "capped": false,
+      "count": 1,
+      "types": [
+        "error"
+      ],
+      "sawError": true,
+      "lastEvent": {
+        "type": "error",
+        "messageId": "baf9e3a6-c763-4eca-8490-c8b05b06e21d",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    },
+    "P5_rowsAfterView": {
+      "entity1": {
+        "id": "a56feea1-2243-4881-a586-787979d981cc",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      },
+      "entity2": {
+        "id": "baf9e3a6-c763-4eca-8490-c8b05b06e21d",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    },
+    "P5_settled": {
+      "ms": 5,
+      "entity1": {
+        "id": "a56feea1-2243-4881-a586-787979d981cc",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      },
+      "entity2": {
+        "id": "baf9e3a6-c763-4eca-8490-c8b05b06e21d",
+        "role": "assistant",
+        "status": "error",
+        "content": "Invalid or expired API key. Check ANTHROPIC_API_KEY in .env — if you created the key with an expiration date, it may have lapsed."
+      }
+    }
+  },
+  "P7": {
+    "maxEventCountSeenByReader": 1,
+    "readerSawMoreThanOneEventSomewhere": false
+  },
+  "finishedAt": "2026-12-03T18:54:24.915Z"
+}
