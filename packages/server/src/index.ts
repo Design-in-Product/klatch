@@ -33,6 +33,7 @@ import { serve } from '@hono/node-server';
 import { mountApiRoutes } from './routes/mount.js';
 import { getDb } from './db/index.js';
 import { fromEnv, resolvePort } from './port.js';
+import { resolveRawJsonEnabled } from './claude/raw-json.js';
 
 const app = new Hono();
 
@@ -49,6 +50,25 @@ mountApiRoutes(app);
 // runMigrations(), so it writes. A misconfigured PORT must not migrate klatch.db
 // on its way to failing.
 const port = resolvePort(fromEnv(portFromCaller) ?? fromEnv(process.env.PORT));
+
+// The raw-JSON switch, validated at boot for the same reason and in the same
+// place as PORT: an unrecognised value must fail before `getDb()` migrates
+// anything, and before any route can insert a message row.
+//
+// The value is thrown away. This call is here only for its throw. The writer
+// re-reads the variable per invocation inside `streamClaudeCore`, deliberately,
+// because a probe can set it after this module is imported
+// (`resolveRawJsonEnabled`'s own note) — so this line is not the lever's single
+// read, it is the earliest point at which a misconfigured one is refused.
+//
+// Why it is needed at all: until 2026-12-02 the only read was inside
+// `streamClaudeCore`, where the throw escaped as an unhandled rejection from a
+// fire-and-forget call — which killed the process *after* the send route had
+// answered 200 and committed a `streaming` row per @mentioned entity, leaving
+// rows nothing in this server reconciles. Measured by Theseus,
+// `docs/research/unit-559throwreach-2026-12-02/`. Refusing to start is what
+// "a misconfigured probe fails loudly" was always supposed to mean.
+resolveRawJsonEnabled();
 
 // Same precedence for the database: a KLATCH_DB from whoever spawned us, then one
 // out of `.env`. `override: true` means dotenv has already clobbered the caller's

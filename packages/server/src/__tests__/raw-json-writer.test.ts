@@ -94,7 +94,7 @@ import {
   insertMessage,
   getMessage,
 } from '../db/queries.js';
-import { streamClaude } from '../claude/client.js';
+import { streamClaude, activeStreams } from '../claude/client.js';
 import { resolveRawJsonEnabled, getRawJsonDir, writeRawJson } from '../claude/raw-json.js';
 import { getProjectRoot } from '../paths.js';
 import { snapshotEnv, restoreEnv } from './env-snapshot.js';
@@ -359,17 +359,68 @@ describe('the stream seam writes the capture', () => {
   });
 
   /**
-   * The misconfigured-probe case. The switch resolves before the stream starts,
-   * so this surfaces as a rejection from `streamClaude` rather than as a
-   * completed reply with a quietly empty capture directory.
+   * The misconfigured-probe case, **re-pointed 2026-12-02** at the channels a
+   * caller actually reads.
+   *
+   * The arm this replaces asserted
+   * `await expect(streamClaude(...)).rejects.toThrow(/KLATCH_RAW_JSON/)`. That
+   * was green and useless: `streamClaude` is fire-and-forget and all seven
+   * production call sites drop the promise without an `await` or a `.catch`, so
+   * holding it is the one thing no caller does — and the arm stayed green in a
+   * world where the row hung at `streaming` forever and the emitter leaked.
+   * Theseus drove exactly that (`unit-559throwreach`, §1–2), which is the same
+   * mistake §6.1 of my own memo had already named one file over.
+   *
+   * So the three regimes are driven together, and read on the three channels a
+   * caller has: the stored row's status, the `activeStreams` registry the SSE
+   * route and `POST /stop` both consult, and the destination directory. Driven
+   * as one table rather than three arms because the point is that **each column
+   * varies** — an arm reading a column that is constant across the regimes
+   * cannot tell a cure from a dead reader.
    */
-  it('refuses the turn outright when the switch value is unrecognised', async () => {
-    process.env.KLATCH_RAW_JSON = 'sure';
-    const { channelId, entity } = setupChannel();
-    insertMessage(channelId, 'user', 'Hello.');
-    const assistant = insertMessage(channelId, 'assistant', '', 'streaming');
+  it('marks the row error and leaks nothing when the switch value is unrecognised', async () => {
+    const regimes = [
+      { value: undefined, status: 'complete', files: 0 },
+      { value: '1', status: 'complete', files: 1 },
+      { value: 'sure', status: 'error', files: 0 },
+    ] as const;
 
-    await expect(streamClaude(channelId, assistant.id, entity)).rejects.toThrow(/KLATCH_RAW_JSON/);
-    expect(captured()).toEqual([]);
+    const observed: Array<{ value: string | undefined; status?: string; leaked: boolean; files: number; content?: string }> = [];
+
+    for (const regime of regimes) {
+      // Per regime, so one regime's capture cannot be counted as another's —
+      // the contamination Theseus filed against his own DRIVE1 table.
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+      fs.mkdirSync(tmpDir, { recursive: true });
+      if (regime.value === undefined) delete process.env.KLATCH_RAW_JSON;
+      else process.env.KLATCH_RAW_JSON = regime.value;
+
+      const { channelId, entity } = setupChannel();
+      insertMessage(channelId, 'user', 'Hello.');
+      const assistant = insertMessage(channelId, 'assistant', '', 'streaming');
+
+      await streamClaude(channelId, assistant.id, entity);
+
+      const stored = getMessage(assistant.id);
+      observed.push({
+        value: regime.value,
+        status: stored?.status,
+        leaked: activeStreams.has(assistant.id),
+        files: captured().length,
+        content: stored?.content,
+      });
+    }
+
+    // Every column varies across the three rows, so none of the assertions below
+    // is being made by a reader that always returns the same thing.
+    expect(observed.map((o) => o.status)).toEqual(['complete', 'complete', 'error']);
+    expect(observed.map((o) => o.files)).toEqual([0, 1, 0]);
+    // The emitter is registered inside the `try` whose `finally` removes it, so
+    // no regime — including the throwing one — can strand one in the map.
+    expect(observed.map((o) => o.leaked)).toEqual([false, false, false]);
+    // And the row that failed carries the reason, naming the switch: a probe
+    // reading its own rows sees the misconfiguration rather than a hung turn.
+    expect(observed[2].content).toContain('KLATCH_RAW_JSON');
+    expect(observed[2].content).toContain('sure');
   });
 });

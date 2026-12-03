@@ -36,6 +36,45 @@
  *
  * Pre-registered 2026-12-02 14:50:11 PST at `50ad9eec`, before this file existed:
  * `docs/research/unit-559throwreach-2026-12-02/PRE-REGISTRATION.md`.
+ *
+ * ── CURED 2026-12-02 17:2x PST (Daedalus) — what these arms now assert ───────
+ *
+ * **Theseus's file, edited by the owner of the file it measured, and said so
+ * rather than left to a diff.** The three cures he offered in §6 of
+ * `theseus-to-daedalus-argus-...-your-own-6-1-lesson-applies-one-file-over-...-2026-12-02.md`
+ * were taken in full, which makes P1 and P2 **false of the cured subject**. The
+ * arms are re-pointed rather than deleted, because a defect that was measured
+ * and then fixed is exactly what a regression arm is for. His RESULTS.md and
+ * `captures/` keep the pre-cure reading checkable against the thing it corrects.
+ *
+ * The table he drove at `50ad9eec`, preserved verbatim as the answer key these
+ * arms are now the negative of:
+ *
+ * | `KLATCH_RAW_JSON` | row status  | `activeStreams.has(id)` | files | rejected |
+ * |-------------------|-------------|-------------------------|-------|----------|
+ * | unset             | `complete`  | `false`                 | 0     | no       |
+ * | `1`               | `complete`  | `false`                 | 1     | no       |
+ * | `sure`            | `streaming` | `true`                  | 0     | yes      |
+ *
+ * and the same three regimes after the cure:
+ *
+ * | `KLATCH_RAW_JSON` | row status  | `activeStreams.has(id)` | files | rejected |
+ * |-------------------|-------------|-------------------------|-------|----------|
+ * | unset             | `complete`  | `false`                 | 0     | no       |
+ * | `1`               | `complete`  | `false`                 | 1     | no       |
+ * | `sure`            | **`error`** | **`false`**             | 0     | **no**   |
+ *
+ * **One honest loss, named rather than papered over.** His P3 kept both arms
+ * off a constant reader by varying the regime: the leak column read `true` once,
+ * so a green leak arm could not be green on a dead channel. After the cure that
+ * column is `false` in all three regimes — *because that is the cure* — so the
+ * regime axis can no longer carry the leak arm's non-vacuity. The replacement is
+ * a driven cripple, not an argument: moving `activeStreams.set(…)` back above the
+ * `try` and re-running these arms reads `leaked=true` and reddens P2. Driven
+ * 2026-12-02, recorded in
+ * `docs/research/unit-559cure-2026-12-02/RESULTS.md`. The status column still
+ * varies on its own (`complete` / `complete` / `error`), so P1's reader is still
+ * demonstrably live without a cripple.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -180,7 +219,7 @@ describe('unit-559: what the unrecognised-value throw reaches', () => {
    * P3 first, because P1 and P2 are only findings if this passes. Three regimes,
    * one table, printed so the capture is diagnostic rather than a bare pass.
    */
-  it('P3 — the status arm and the leak arm each read BOTH values across the three regimes', async () => {
+  it('P3 (cured) — the status arm reads BOTH values across the three regimes, and the leak arm reads false in all of them', async () => {
     const unset = await driveRegime(undefined);
     const on = await driveRegime('1');
     const bad = await driveRegime('sure');
@@ -199,39 +238,70 @@ describe('unit-559: what the unrecognised-value throw reaches', () => {
       );
     }
 
-    // The status arm is not constant: it reads `complete` somewhere.
+    // The status arm is not constant: it reads `complete` somewhere and `error`
+    // somewhere. This is the one non-vacuity guard the regime axis still carries
+    // after the cure — see the header for why the leak arm's moved to a cripple.
     const statuses = new Set(rows.map(([, o]) => o.status));
     expect(statuses.size).toBeGreaterThan(1);
-    // The leak arm is not constant: it reads `false` somewhere.
-    const leaks = new Set(rows.map(([, o]) => o.leaked));
-    expect(leaks.size).toBeGreaterThan(1);
 
-    // The known positives, named rather than implied by the set sizes above.
+    // The known positives, named rather than implied by the set size above.
     expect(unset.status).toBe('complete');
     expect(unset.leaked).toBe(false);
     expect(on.status).toBe('complete');
     expect(on.leaked).toBe(false);
   });
 
-  /** P1 — the row hangs rather than completing or erroring. */
-  it('P1 — a misconfigured switch leaves the row `streaming`, not `complete` and not `error`', async () => {
+  /**
+   * P1, re-pointed. **Was:** *"leaves the row `streaming`, not `complete` and
+   * not `error`"* — true at `50ad9eec` and the finding of this unit. The cure
+   * moved `resolveRawJsonEnabled()` inside the `try`, so the misconfigured turn
+   * now lands on the same path as every other failure in `streamClaudeCore`:
+   * the row is marked `error` carrying the message that names the switch.
+   *
+   * `rejected` is asserted **undefined** on purpose. The old arm matched it
+   * against `/KLATCH_RAW_JSON/`, which was the whole §1 complaint: that channel
+   * is dropped by all seven production call sites, and a rejection arriving on
+   * it killed the process after the route had already answered 200. No caller
+   * sees a rejection now, which is the point.
+   */
+  it('P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller', async () => {
     const bad = await driveRegime('sure');
-    expect(bad.rejected).toMatch(/KLATCH_RAW_JSON/);
-    expect(bad.status).toBe('streaming');
-  });
-
-  /** P2 — the emitter registered before the `try` is never removed. */
-  it('P2 — the emitter registered at client.ts:849 leaks, because the throw precedes the try', async () => {
-    const bad = await driveRegime('sure');
-    expect(bad.leaked).toBe(true);
+    expect(bad.status).toBe('error');
+    expect(bad.rejected).toBeUndefined();
   });
 
   /**
-   * The directory is empty — which is the "clean-looking zero" the throw's own
-   * docblock says it exists to prevent. Recorded here because the two halves of
-   * that sentence have different truth values and only one of them is the
-   * finding: no files IS what happens, and "fails loudly on its first reply" is
-   * what does not.
+   * P2, re-pointed. **Was:** *"the emitter registered at client.ts:849 leaks,
+   * because the throw precedes the try"* — true at `50ad9eec`, and of the
+   * **pre-existing** shape rather than of the raw-JSON writer: `buildTools()`
+   * could always throw past that registration. The cure makes
+   * `activeStreams.set(…)` the first statement *inside* the `try` whose `finally`
+   * removes it, so no throw in that function — this one, `buildTools`, or the
+   * next one added — can strand an emitter.
+   *
+   * Asserted across all three regimes rather than only the bad one, because
+   * after the cure the column is constant and a one-regime arm would not show
+   * that the registration still happens at all in the regimes that work.
+   */
+  it('P2 (cured) — no regime strands an emitter in activeStreams', async () => {
+    const unset = await driveRegime(undefined);
+    const on = await driveRegime('1');
+    const bad = await driveRegime('sure');
+    expect([unset.leaked, on.leaked, bad.leaked]).toEqual([false, false, false]);
+    // And the registration is not simply gone: the regimes that work still
+    // produced a reply, which only happens by way of the emitter.
+    expect([unset.status, on.status]).toEqual(['complete', 'complete']);
+  });
+
+  /**
+   * The directory is empty — which was the "clean-looking zero" the throw's own
+   * docblock said it existed to prevent. **Still true after the cure, and no
+   * longer a problem**, for two reasons that both had to be built: the row now
+   * carries the reason instead of hanging, and `index.ts` refuses to boot at all
+   * on an unrecognised value, so a probe that spawns the server never reaches a
+   * reply to collect a zero from (`unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts`).
+   * The only way to reach this state now is to mutate the variable in-process
+   * after a validated boot.
    */
   it('the capture directory is empty in the misconfigured regime, as the docblock feared', async () => {
     const bad = await driveRegime('sure');
