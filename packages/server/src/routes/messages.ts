@@ -6,6 +6,7 @@ import {
   getChannel,
   getChannelEntities,
   insertMessage,
+  updateMessage,
   deleteMessage,
   deleteAllMessages,
   getLastAssistantMessage,
@@ -19,6 +20,7 @@ import type { StreamEvent, Entity, Message } from '@klatch/shared';
 import { resolveMentions } from '@klatch/shared';
 import { getDb } from '../db/index.js';
 import { readJsonBody } from './json-body.js';
+import { resolveStreamMaxWaitMs } from './stream-wait.js';
 
 const app = new Hono();
 
@@ -326,7 +328,7 @@ app.get('/messages/:id/stream', (c) => {
 
       // Status is 'streaming' but no emitter — the stream hasn't started yet
       // (e.g., roundtable entity waiting for its turn). Poll until it appears.
-      const maxWait = 120_000; // 2 minutes
+      const maxWait = resolveStreamMaxWaitMs(); // default 2 minutes
       const pollInterval = 200;
       const deadline = Date.now() + maxWait;
 
@@ -354,13 +356,65 @@ app.get('/messages/:id/stream', (c) => {
       }
 
       if (!emitter) {
-        // Timed out waiting — send whatever the DB has
+        // Timed out waiting. The row is still `streaming` and no emitter ever
+        // appeared, which means this observer is looking at an **orphan**: a row
+        // whose stream died with the process that held its emitter.
+        //
+        // **Until 2026-12-03 this branch sent `message_complete`** with
+        // `content: final?.content ?? ''` and wrote nothing. Theseus drove what
+        // that costs (`docs/research/unit-560orphanrestart-2026-12-02/`): the one
+        // code path in this server that *observes* an orphan told the client the
+        // message had **completed**, with an empty string, after 120,008 ms — and
+        // left the row `streaming`, so the next view waited another two minutes
+        // and was lied to again, indefinitely. The DB was never written.
+        //
+        // **Why `error` and not `incomplete`.** `incomplete` is the better *word*
+        // — the turn ended, just not cleanly — and the schema already carries it.
+        // It is the wrong status here, and the reason is in the replay path twelve
+        // lines above this one: it picks its event type with
+        // `status === 'error' ? 'error' : 'message_complete'`, so an `incomplete`
+        // row makes the *next* observer receive `message_complete` again. `error`
+        // is the only status that makes both the observing path and the replay
+        // path tell the truth about the same row. (`incomplete` is also paired
+        // with a `stopReason` from a four-member union, none of which is "the
+        // process died"; extending that union is a client-copy decision, Iris's
+        // `docs/ux/message-incomplete-status-2026-08-11.md`, not a one-line
+        // server change.)
+        //
+        // **Existing content is never overwritten; an empty row gets the
+        // explanation as its text.** An orphan's stored content is empty —
+        // content lives in the emitter and reaches SQLite only at completion — so
+        // in practice this write is what makes the row say why it stopped, on
+        // reload as well as live. But an imported row can arrive `streaming`
+        // *with* content (`import/klatch-import.ts:399`), and in an app whose
+        // premise is that these conversations are records you keep, a backstop
+        // must not destroy the thing it is protecting. Hence `||`, not a
+        // replacement.
         const final = getMessage(messageId);
+        if (final && final.status === 'streaming') {
+          const explanation =
+            'This reply was interrupted — the server stopped before it finished, ' +
+            'and nothing was left running to resume it.';
+          updateMessage(messageId, final.content || explanation, 'error');
+          await stream.writeSSE({
+            data: JSON.stringify({
+              type: 'error',
+              messageId,
+              content: explanation,
+              ...carriedContextField(messageId),
+            } satisfies StreamEvent),
+          });
+          return;
+        }
+
+        // Not an orphan: the row finished inside the last poll gap, or was
+        // deleted under us. Replay what the DB has, as this branch always did.
         await stream.writeSSE({
           data: JSON.stringify({
-            type: 'message_complete',
+            type: final?.status === 'error' ? 'error' : 'message_complete',
             messageId,
             content: final?.content ?? '',
+            ...(final?.stopReason ? { stopReason: final.stopReason } : {}),
             ...carriedContextField(messageId),
           } satisfies StreamEvent),
         });

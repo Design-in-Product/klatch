@@ -34,6 +34,7 @@ import { mountApiRoutes } from './routes/mount.js';
 import { getDb } from './db/index.js';
 import { fromEnv, resolvePort } from './port.js';
 import { resolveRawJsonEnabled } from './claude/raw-json.js';
+import { resolveStreamMaxWaitMs } from './routes/stream-wait.js';
 
 const app = new Hono();
 
@@ -69,6 +70,14 @@ const port = resolvePort(fromEnv(portFromCaller) ?? fromEnv(process.env.PORT));
 // `docs/research/unit-559throwreach-2026-12-02/`. Refusing to start is what
 // "a misconfigured probe fails loudly" was always supposed to mean.
 resolveRawJsonEnabled();
+
+// The SSE observer's wait, same treatment and the same two reasons: the value is
+// thrown away (the route re-reads it per request, because a probe sets it after
+// this module is imported), and this line exists only for its throw. A caller
+// who misspells this one is a probe waiting on the stream route deliberately,
+// and a silent fallback to two minutes reads to that caller as a branch that
+// cannot be reached — see `routes/stream-wait.ts`.
+resolveStreamMaxWaitMs();
 
 // Same precedence for the database: a KLATCH_DB from whoever spawned us, then one
 // out of `.env`. `override: true` means dotenv has already clobbered the caller's
