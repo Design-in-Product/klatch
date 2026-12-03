@@ -1,0 +1,6 @@
+(node:65773) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Error: channel create failed 400 {"error":"A chat is 1:1 — use type \"klatch\" for multiple agents"}
+    at makeRoundtable (/Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-561falseorphan-2026-12-03/drive.mts:175:53)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-561falseorphan-2026-12-03/drive.mts:193:13)
