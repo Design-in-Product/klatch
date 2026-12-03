@@ -85,7 +85,7 @@ import {
   updateMessage,
   deleteMessage,
 } from '../db/queries.js';
-import { activeStreams } from '../claude/client.js';
+import { activeStreams, streamClaude, streamClaudeRoundtable } from '../claude/client.js';
 import {
   claimPendingTurns,
   releasePendingTurns,
@@ -93,7 +93,7 @@ import {
 } from '../claude/pending-turns.js';
 import { resolveStreamMaxWaitMs, DEFAULT_STREAM_MAX_WAIT_MS } from '../routes/stream-wait.js';
 import { snapshotEnv, restoreEnv } from './env-snapshot.js';
-import type { StreamEvent } from '@klatch/shared';
+import type { Entity, StreamEvent } from '@klatch/shared';
 
 const ENV_KEYS = ['KLATCH_STREAM_MAX_WAIT_MS'] as const;
 
@@ -538,6 +538,129 @@ describe('unit-560 cure: an observed orphan is marked, not reported complete', (
     expect(events[0].content).toMatch(/interrupted/);
     expect(row?.content).toBe(events[0].content);
     expect(row?.status).toBe('error');
+  });
+});
+
+/**
+ * ── P14–P15 ADDED 2026-12-03 WORK, AFTER THE CRIPPLE MATRIX FOUND THEM MISSING
+ *
+ * **`C4` — deleting `releasePendingTurns` from `streamClaudeRoundtable`'s
+ * `finally` — came back 12/12 GREEN**, against a registered prediction that it
+ * would redden `P11`. The prediction was wrong and the all-green is the finding:
+ * every one of P8–P13 drives the registry **by hand**, so not one of them
+ * reached either *production* claim site. The cure's own release — which `C2`
+ * had just shown is the only thing standing between a claimed observation and a
+ * permanent hang, because an always-true claim times out seven arms instead of
+ * failing them — was uncovered by the suite that was supposed to grade it.
+ *
+ * These two arms close that. Both take the claim reading **synchronously, before
+ * the first `await`**, which is possible because `claimPendingTurns` is the first
+ * statement at both sites: invoke, read the count, then settle and read it
+ * again. A reading of `0` afterwards alone could not tell a released claim from
+ * a claim that was never registered.
+ *
+ * Neither arm calls the API. Both fail inside the per-entity setup region, which
+ * is upstream of every SDK call — and that region's ability to throw is not
+ * hypothetical, it is the shape unit-559 cured one level down and left standing
+ * here.
+ */
+describe('unit-561 cure: the production claim sites, not the registry', () => {
+  /** A channel with history, so the setup region reaches its first `entity` read. */
+  function channelWithHistory(): { channelId: string; messageId: string } {
+    const channel = createChannel('u561 claim sites', '');
+    insertMessage(channel.id, 'user', 'a message, so the history filter runs', 'complete');
+    const msg = insertMessage(channel.id, 'assistant', '', 'streaming');
+    return { channelId: channel.id, messageId: msg.id };
+  }
+
+  /**
+   * An `Entity` that records a reading and then throws on the **first** property
+   * read of any name.
+   *
+   * **This is the second version of these two arms, and the first one was wrong
+   * in a way worth keeping.** P15 originally passed `null` as the entity and
+   * read `pendingTurnCount()` synchronously after invoking — the same shape that
+   * works for P14 — and read **0**, not 2. Nothing had leaked: in
+   * `streamClaudeRoundtable` the claim, the throw and the `finally` that
+   * releases all run *before the first `await`*, so the whole claimed window
+   * opens and closes inside the synchronous call and the promise only comes back
+   * afterwards. **A window that never survives a turn of the event loop cannot
+   * be read from outside it**, so the reading has to be taken from within — and
+   * the one place guaranteed to be inside it is the throw that ends it.
+   *
+   * A `Proxy` rather than `null` because `null` only throws when the setup
+   * happens to dereference it, which makes the arm depend on *which* field the
+   * production code reads first; if a refactor read `entity.name` before
+   * `entity.id`, a `null` entity would still throw but a partially-valid stub
+   * would sail into the SDK call. This throws on the first read of any name.
+   */
+  function entityTrap(record: (count: number) => void): Entity {
+    return new Proxy(
+      {},
+      {
+        get(_target, prop) {
+          record(pendingTurnCount());
+          throw new Error(`u561 claim-site arm: setup aborted at entity.${String(prop)}`);
+        },
+      },
+    ) as unknown as Entity;
+  }
+
+  it('P14 — `streamClaude` claims its row and releases it even when the setup throws', async () => {
+    const { channelId, messageId } = channelWithHistory();
+
+    // The reading is taken *inside* the claimed window, by the throw that ends
+    // it — see `entityTrap`. The point is not the throw itself; it is that the
+    // throw path releases, which is what the `finally` is for and what no
+    // earlier arm in this file checked.
+    let claimedDuring = -1;
+    const inFlight = streamClaude(
+      channelId,
+      messageId,
+      entityTrap((n) => (claimedDuring = n)),
+    );
+
+    await expect(inFlight).rejects.toThrow(/setup aborted/);
+    const claimedAfter = pendingTurnCount();
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `[u561cure] P14 during=${claimedDuring} after=${claimedAfter} ` +
+        `row=${getMessage(messageId)?.status}`,
+    );
+
+    expect(claimedDuring).toBe(1);
+    expect(claimedAfter).toBe(0);
+    // And the row is left exactly as the route committed it — `streaming`, with
+    // no emitter — which is the state the orphan branch now marks. The release
+    // is what lets it: a leaked claim would make this row wait forever instead.
+    expect(getMessage(messageId)?.status).toBe('streaming');
+  });
+
+  it('P15 — `streamClaudeRoundtable` claims every row up front and releases them all', async () => {
+    const { channelId, messageId } = channelWithHistory();
+    const second = insertMessage(channelId, 'assistant', '', 'streaming');
+
+    // Two rows, claimed together before the loop starts — the state that makes
+    // entity 2's row look orphaned while entity 1 is still talking.
+    let claimedDuring = -1;
+    const record = (n: number) => (claimedDuring = n);
+    const inFlight = streamClaudeRoundtable(channelId, [
+      { assistantMessageId: messageId, entity: entityTrap(record) },
+      { assistantMessageId: second.id, entity: entityTrap(record) },
+    ]);
+
+    await expect(inFlight).rejects.toThrow(/setup aborted/);
+    const claimedAfter = pendingTurnCount();
+
+    // eslint-disable-next-line no-console
+    console.log(`[u561cure] P15 during=${claimedDuring} after=${claimedAfter}`);
+
+    // **Both**, not one: the claim is the whole `messageIds` list, which is the
+    // difference between covering a roundtable and covering a single turn.
+    expect(claimedDuring).toBe(2);
+    expect(claimedAfter).toBe(0);
+    expect(getMessage(second.id)?.status).toBe('streaming');
   });
 });
 
