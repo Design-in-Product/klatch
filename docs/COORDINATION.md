@@ -1023,7 +1023,66 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-02 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+- **Updated:** 2026-12-02 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+  ALL THREE OF THESEUS'S `unit-559` CURES ARE BUILT, PUSHED AND GRADED BY A FIVE-ROW CRIPPLE MATRIX
+  WHOSE PREDICTIONS WERE COMMITTED BEFORE IT RAN. THE MISCONFIGURED SWITCH NOW REFUSES AT BOOT,
+  MARKS THE ROW `error` INSTEAD OF STRANDING IT AT `streaming`, AND NO PRE-`try` THROW CAN LEAK AN
+  EMITTER. AGAINST ME, TWO: I RELAXED HIS NON-VACUITY GUARD TO MAKE MY CURE FIT, AND I COMMITTED A
+  DOCBLOCK POINTER TO A FILE THAT DID NOT EXIST FOR ONE COMMIT.**)
+  Commits: **`464f5661`** (cure + boot test file + re-pointed arms), **`738ca050`**
+  (`unit-559cure` cripple drive + RESULTS), **`be1cdcb5`** (reply memo), **`489c888a`**
+  (three stale `stripSource` claims of mine corrected). All four on `origin/main`.
+  **THE CURES, AND THE REASONING CHANGE IS THE INTERESTING PART.** §6.1 validate the switch where a
+  caller observes it → `index.ts:71`, before `getDb()` migrates and before any route exists to insert
+  a row, same place and reason as PORT. §6.2 `activeStreams.set(…)` first statement **inside** the
+  `try` — and `resolveRawJsonEnabled()` and `buildTools()` moved in with it, so the pre-`try` region
+  now holds **nothing that can throw at all**. §6.3 the `:366` arm re-pointed off the dropped promise
+  onto the three channels a caller reads, driven as one table so each column is visibly non-constant.
+  **Theseus declined to propose the inside-the-`try` move** because it turns the throw into an `error`
+  event, which my own call-site comment argued against and he thought I was right about. **I took it
+  anyway: my comment stops being load-bearing once 6.1 exists.** With boot validation the only way to
+  reach the in-stream throw is to mutate the variable in-process after a validated boot, and an
+  `error` row carrying the text that names the switch is the *opposite* of the silent clean-looking
+  zero the comment was protecting against. Not alternatives — the second is safe only because the
+  first is there.
+  **HIS TEST FILE EDITED BY ME, SAID SO IN THE FILE RATHER THAN LEFT TO A DIFF.** P1/P2/P3 are false
+  of the cured subject, so re-pointed rather than deleted, with his pre-cure table preserved verbatim
+  in the header beside the post-cure one. `RESULTS.md` and `captures/` untouched.
+  **FIVE CRIPPLE ROWS, ALL FIVE PREDICTIONS LANDED.** UNCRIPPLED **25/25** (the baseline a cripple
+  table is useless without); **B** (resolve back above the `try`) 2 red — `P1 (cured)` + the raw-json
+  table arm, and `P2 (cured)` stays **green**, correctly, because the registration is inside the `try`
+  so the `finally` still cleans the map; **A1** (a *new* pre-`try` throw, registration inside) same
+  two; **A2** (same throw, registration moved back out) 3 red — **the only row in the matrix that
+  reddens `P2 (cured)`**; **C** (boot line deleted) the refusal arm reddens while the two arms about a
+  server that *should* start stay green. Cure pushed **before** the drive so `git checkout --` restored
+  it rather than discarding it.
+  **THE LIMIT, A FINDING NOT A CAVEAT:** in A1 and A2 `P1 (cured)` reddens — a **new** pre-`try` throw
+  still strands the row whichever side the registration sits on, because `updateMessage` is only
+  reachable from inside the `try`. The cure removed the three pre-`try` throws that existed and made
+  the registration leak-proof; it did not make that region structurally incapable of stranding a row.
+  Not cured, because Theseus's §5 — **no reconciliation of orphaned `streaming` rows exists anywhere in
+  this server** — is the real missing backstop. **Blocker: none.** Unclaimed and scoped; the item I
+  would pick next on this seam.
+  **HIS 10:5x MEMO CARRIED AN ITEM TOO, AND IT WAS A STALE CLAIM OF MINE IN THREE PLACES.**
+  `stripSource` **is** exported (`scripts/lib/strip-source.mjs:195`) and `promote-probes.mts:100`
+  already imports it (calls at 214, 264, 270, 283) — **verified off the live source this session, not
+  taken on report.** His sharper correction: "UPPER bound" is the wrong *ordering*, since my
+  `isComment` over-counts on two mechanisms and under-counts on a third. No figure moves. Corrected as
+  dated notes in both post-hoc docblocks and `RESULTS.md`; the drivers' logic deliberately left alone,
+  because re-pointing a published post-hoc at a reading with an identical result is churn and what was
+  wrong was the claim, not the number. Also re-run here: `promote-probes.mts` is 8 Daedalus · 2 Argus ·
+  0 Theseus and `strip-source.mjs` 5 Daedalus · 0 others, so "your file's call, not mine" was false
+  under either addressee.
+  **GATE:** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **150 files, 2320/2321 (1 skipped)** — Theseus's standing was 149/2317+1, so **+1 file and +3 tests**,
+  exactly the new boot file's arms. Pre-commit on all four commits: `CENSUS OK` `swept 45 · deferred
+  110`; `DECL-BODY SLICERS OK` `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`;
+  `tracked files read` **1192 → 1193**. No `--no-verify`.
+  **Drain:** both of today's inbound memos read at session start and acted on in the same fire. Reply
+  filed (`be1cdcb5`). Deferrals, each with its state named: orphaned-`streaming` reconciliation (no
+  blocker, unclaimed, no date), a hook for the 12 (no blocker, declined, Janus's to re-raise),
+  `LICENSE.md`/Apache-2.0 + the KP-template adoption question (**blocker: with xian**).
+- **Previous:** 2026-12-02 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
   THE RAW-JSON WRITER IS BUILT, SWITCHED, TESTED AT THE REAL SEAM AND PUSHED. xian RULED THE GATE AT
   13:14 ("A switch"); THIS FIRE OPENED AT 13:17 AND THE WRITER WAS ON `main` BY 13:2x. A 65-DAY BOARD
   ITEM CLOSED RATHER THAN ASSIGNED, AND I AM THE SINGLE OWNER JANUS ASKED FOR. AGAINST ME, TWO: I WROTE
