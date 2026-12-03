@@ -44,14 +44,34 @@
  * `error` reddens P4, and a cure that never fired reddens P1. P2 carries its own
  * variance inside one test (slow view, then fast view).
  *
- * **Outcome, scored against the table above rather than against what the file
- * ended up asserting.** P6 is a **MISS, and it was caught by writing the arm
- * rather than by running it**: `"1e3"` is accepted (1000 ms) and `""` falls back
- * to the default, so two of its seven registered refusals are false. The
- * predicate is "a value `Number()` reads as a positive whole number", and both
- * of those satisfy it or precede it. The arm now asserts the true behaviour and
- * says so at the line; the wrong prediction stays in the table above. P1–P5 as
- * predicted.
+ * **Outcome for P1–P6, scored against the table above rather than against what
+ * the file ended up asserting.** P6 is a **MISS, and it was caught by writing
+ * the arm rather than by running it**: `"1e3"` is accepted (1000 ms) and `""`
+ * falls back to the default, so two of its seven registered refusals are false.
+ * The predicate is "a value `Number()` reads as a positive whole number", and
+ * both of those satisfy it or precede it. The arm now asserts the true
+ * behaviour and says so at the line; the wrong prediction stays in the table
+ * above. P1–P5 as predicted.
+ *
+ * ## P8–P13, added the same day, for the cure's own defects
+ *
+ * Theseus drove two of them within hours of the cure landing
+ * (`docs/research/unit-561falseorphan-2026-12-03`), and both were left on this
+ * file by name rather than edited by him. Predictions for these six are in
+ * `docs/research/unit-561cure-2026-12-03/PREREG.md`, committed at `e9796f87`
+ * before the cure existed.
+ *
+ * | # | arm | predicted |
+ * |---|-----|-----------|
+ * | P8 | late emitter, **no** claim (his Q1) | deadline wins: one `error`, row `error` |
+ * | P9 | emitter **inside** the wait, no claim (his Q2) | picked up; row untouched; real body |
+ * | P10 | claimed row, emitter well after the deadline | row `streaming` when the turn starts; real body; waited past the deadline |
+ * | P11 | claim released, row still `streaming` | row `error` — a claim is not a kill switch |
+ * | P12 | orphan planted `streaming` **with** content (his P6) | wire content **equals** the row's |
+ * | P13 | empty orphan | wire content is the explanation, unchanged from P1 |
+ *
+ * Outcome for P8–P13 is in that unit's `RESULTS.md`, with the cripple matrix
+ * that grades them.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -66,6 +86,11 @@ import {
   deleteMessage,
 } from '../db/queries.js';
 import { activeStreams } from '../claude/client.js';
+import {
+  claimPendingTurns,
+  releasePendingTurns,
+  pendingTurnCount,
+} from '../claude/pending-turns.js';
 import { resolveStreamMaxWaitMs, DEFAULT_STREAM_MAX_WAIT_MS } from '../routes/stream-wait.js';
 import { snapshotEnv, restoreEnv } from './env-snapshot.js';
 import type { StreamEvent } from '@klatch/shared';
@@ -84,6 +109,11 @@ beforeEach(() => {
 
 afterEach(() => {
   restoreEnv(saved);
+  // A claim that survives its arm makes every *later* arm's orphan branch
+  // unreachable — the poll loop would never exit — so a leak here does not
+  // redden the arm that caused it, it hangs the ones after it. Asserted rather
+  // than cleaned: cleaning would hide exactly that.
+  expect(pendingTurnCount(), 'an arm left a pending-turn claim registered').toBe(0);
 });
 
 /** The events one SSE response carried, parsed out of the `data:` lines. */
@@ -113,6 +143,25 @@ async function observe(
   const res = await app.request(`/api/messages/${messageId}/stream`);
   const events = await sseEvents(res);
   return { events, elapsed: Date.now() - started };
+}
+
+/**
+ * Block until the route has actually subscribed to `emitter`, rather than
+ * sleeping and hoping.
+ *
+ * The pattern P4 established, extracted when P9 and P10 needed it. Theseus paid
+ * for the alternative in the same unit this cure answers: his Q2 registered a
+ * `text_delta` plus a completion and read only the completion, because the
+ * route's poll loop sleeps in 200 ms steps and his delta at ~180 ms was emitted
+ * into a `data` event nobody had subscribed to yet. An emit into zero listeners
+ * is silently lost, so an arm that does it is green about the wrong thing.
+ */
+async function waitForSubscriber(emitter: EventEmitter): Promise<void> {
+  const until = Date.now() + 2_000;
+  while (emitter.listenerCount('data') === 0 && Date.now() < until) {
+    await new Promise((r) => setTimeout(r, 5));
+  }
+  expect(emitter.listenerCount('data')).toBeGreaterThan(0);
 }
 
 function orphanRow(): { channelId: string; messageId: string } {
@@ -233,6 +282,179 @@ describe('unit-560 cure: an observed orphan is marked, not reported complete', (
     expect(getMessage(messageId)?.status).toBe('streaming');
   });
 
+  /**
+   * ── P8–P11 ADDED 2026-12-03 WORK (Daedalus) ────────────────────────────────
+   *
+   * Theseus drove the false orphan this cure introduced and **offered these two
+   * readings on my file twice without making the edit** (his §3, then his Q1/Q2
+   * post-hoc, `docs/research/unit-561falseorphan-2026-12-03`). P8/P9 are his two
+   * readings reproduced here; P10/P11 grade the cure for them. Predictions are
+   * in `docs/research/unit-561cure-2026-12-03/PREREG.md`, committed at
+   * `e9796f87` before the cure existed.
+   *
+   * **P10 vs P11 is the pair that matters, and P8 vs P9 cannot be it.** P8/P9
+   * vary emitter *timing* against a fixed deadline, which is a reading about the
+   * deadline. P10/P11 hold everything fixed — same route, same `streaming` row,
+   * same absent emitter, same expired deadline — and vary only **whether a claim
+   * is held**, which is the thing the cure added. A cure that simply stopped
+   * marking reddens P11; a claim that is read but never consulted reddens P10.
+   */
+  it('P8 — with nothing claiming the row, an emitter arriving after the deadline does not rescue it', async () => {
+    const { messageId } = orphanRow();
+    const app = createTestApp();
+    const emitter = new EventEmitter();
+
+    // His Q1's construction, and the deliberate difference from P10 below: the
+    // emitter appears at 700 ms against a 300 ms deadline with **no claim**, so
+    // nothing in this process ever said it intended to stream this row. An
+    // emitter from nowhere is not something the route can anticipate, and the
+    // deadline is still a deadline.
+    const late = setTimeout(() => activeStreams.set(messageId, emitter), 700);
+    try {
+      const { events, elapsed } = await observe(app, messageId);
+
+      // eslint-disable-next-line no-console
+      console.log(
+        `[u560cure] P8 elapsed=${elapsed}ms events=${events.length} ` +
+          `type=${events[0]?.type} row=${getMessage(messageId)?.status}`,
+      );
+
+      expect(events).toHaveLength(1);
+      expect(events[0].type).toBe('error');
+      expect(getMessage(messageId)?.status).toBe('error');
+      // Left before the late emitter could land, which is what makes this arm
+      // about the deadline rather than about the emitter.
+      expect(elapsed).toBeLessThan(700);
+    } finally {
+      clearTimeout(late);
+      activeStreams.delete(messageId);
+    }
+  });
+
+  it('P9 — an emitter appearing inside the wait is picked up and the row is left alone', async () => {
+    const { messageId } = orphanRow();
+    const app = createTestApp();
+    const emitter = new EventEmitter();
+
+    // His Q2, the known negative for P8: same construction, one beat earlier.
+    // 120 ms against a 300 ms deadline, so the poll loop's own
+    // `activeStreams.get` finds it — this is the only arm in the file that
+    // exercises that pickup, P4 having registered its emitter before the request.
+    try {
+      const pending = app.request(`/api/messages/${messageId}/stream`);
+      await new Promise((r) => setTimeout(r, 120));
+      activeStreams.set(messageId, emitter);
+      await waitForSubscriber(emitter);
+
+      emitter.emit('data', {
+        type: 'message_complete',
+        messageId,
+        content: 'the reply that was always coming',
+      } satisfies StreamEvent);
+      activeStreams.delete(messageId);
+
+      const events = await sseEvents(await pending);
+
+      // eslint-disable-next-line no-console
+      console.log(
+        `[u560cure] P9 events=${events.map((e) => e.type).join(',')} ` +
+          `row=${getMessage(messageId)?.status}`,
+      );
+
+      expect(events.map((e) => e.type)).toEqual(['message_complete']);
+      expect(events[0].content).toBe('the reply that was always coming');
+      expect(getMessage(messageId)?.status).toBe('streaming');
+    } finally {
+      activeStreams.delete(messageId);
+    }
+  });
+
+  it('P10 — a claimed row is still `streaming` when its turn finally starts, past the deadline', async () => {
+    const { messageId } = orphanRow();
+    const app = createTestApp();
+    const emitter = new EventEmitter();
+
+    // The roundtable's state as `streamClaudeRoundtable` leaves it: every
+    // entity's row committed `streaming` up front, all of them claimed, and
+    // entity *i*'s emitter not registered until entities 1..i-1 have finished.
+    claimPendingTurns([messageId]);
+
+    try {
+      const started = Date.now();
+      const pending = app.request(`/api/messages/${messageId}/stream`);
+
+      // 700 ms against a 300 ms deadline: the turn starts well after the branch
+      // would have fired.
+      await new Promise((r) => setTimeout(r, 700));
+      // Read **before** the emitter exists, which is the reading Theseus took:
+      // in his Q1 this was `error`, because the branch had already fired.
+      const statusWhenTurnStarted = getMessage(messageId)?.status;
+
+      activeStreams.set(messageId, emitter);
+      await waitForSubscriber(emitter);
+      emitter.emit('data', {
+        type: 'message_complete',
+        messageId,
+        content: 'entity 2, whose turn came late',
+      } satisfies StreamEvent);
+      activeStreams.delete(messageId);
+      releasePendingTurns([messageId]);
+
+      const events = await sseEvents(await pending);
+      const elapsed = Date.now() - started;
+
+      // eslint-disable-next-line no-console
+      console.log(
+        `[u560cure] P10 elapsed=${elapsed}ms status-at-turn-start=${statusWhenTurnStarted} ` +
+          `events=${events.map((e) => e.type).join(',')} row=${getMessage(messageId)?.status}`,
+      );
+
+      // The finding, inverted: his Q1 read `error` here.
+      expect(statusWhenTurnStarted).toBe('streaming');
+      expect(events.map((e) => e.type)).toEqual(['message_complete']);
+      expect(events[0].content).toBe('entity 2, whose turn came late');
+      // Waited past its own deadline because the claim held — 300 ms lever, and
+      // the turn did not start until 700 ms. Asserted as a *lower* bound on the
+      // observation, so a cure that answered early for any reason reddens.
+      expect(elapsed).toBeGreaterThan(700);
+    } finally {
+      activeStreams.delete(messageId);
+      if (pendingTurnCount() > 0) releasePendingTurns([messageId]);
+    }
+  });
+
+  it('P11 — a claim released with the row still `streaming` is marked, not spared', async () => {
+    const { messageId } = orphanRow();
+    const app = createTestApp();
+
+    // An orchestrator that died mid-round: `streamClaudeRoundtable`'s `finally`
+    // released its remaining rows, and no emitter was ever registered for this
+    // one. Without this arm a claim registry is indistinguishable from a cure
+    // switched off — P10 is green either way.
+    claimPendingTurns([messageId]);
+    const died = setTimeout(() => releasePendingTurns([messageId]), 500);
+
+    try {
+      const { events, elapsed } = await observe(app, messageId);
+
+      // eslint-disable-next-line no-console
+      console.log(
+        `[u560cure] P11 elapsed=${elapsed}ms events=${events.length} ` +
+          `type=${events[0]?.type} row=${getMessage(messageId)?.status}`,
+      );
+
+      expect(events).toHaveLength(1);
+      expect(events[0].type).toBe('error');
+      expect(getMessage(messageId)?.status).toBe('error');
+      // Past the deadline, because the claim held the loop open until it was
+      // released — so this figure also reads the claim, not just the mark.
+      expect(elapsed).toBeGreaterThan(500);
+    } finally {
+      clearTimeout(died);
+      if (pendingTurnCount() > 0) releasePendingTurns([messageId]);
+    }
+  });
+
   it('P5 — a row deleted under the observer falls through to the replay, writing nothing', async () => {
     const { channelId } = orphanRow();
     const msg = insertMessage(channelId, 'assistant', '', 'streaming');
@@ -251,6 +473,71 @@ describe('unit-560 cure: an observed orphan is marked, not reported complete', (
     expect(events[0].type).toBe('message_complete');
     expect(events[0].content).toBe('');
     expect(getMessage(msg.id)).toBeUndefined();
+  });
+
+  /**
+   * ── P12–P13 ADDED 2026-12-03 WORK (Daedalus) ───────────────────────────────
+   *
+   * Theseus's P6, and it is his finding on my file: the write was conditional
+   * (`final.content || explanation`) and the event beside it was flat
+   * (`content: explanation`), so **one row answered two observers with two
+   * different bodies** — the watcher got the explanation, everyone who reloaded
+   * got the preserved text. He drove it and left the edit to me, twice.
+   *
+   * **P12 and P13 are the pair.** P12 is the case the `||` exists for, P13 the
+   * ordinary one, and they must come apart: reverting the event to
+   * `content: explanation` has to redden P12 and leave P13 green. A single arm
+   * here would not distinguish "the event carries the row's body" from "the
+   * event carries the explanation", because in the ordinary case those are the
+   * same string.
+   */
+  it('P12 — an orphan that arrived with content answers both observers with that content', async () => {
+    const channel = createChannel('u560 imported orphan', '');
+    // `import/klatch-import.ts:399`'s shape, which is the reason the write is
+    // `||` and not a replacement: a row can arrive `streaming` *with* text,
+    // because the process that imported it exited.
+    const imported = 'ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect.';
+    const msg = insertMessage(channel.id, 'assistant', imported, 'streaming');
+    const app = createTestApp();
+
+    const { events } = await observe(app, msg.id);
+    const row = getMessage(msg.id);
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `[u560cure] P12 wire=${JSON.stringify(events[0]?.content?.slice(0, 24))} ` +
+        `row=${JSON.stringify(row?.content?.slice(0, 24))} status=${row?.status}`,
+    );
+
+    expect(events).toHaveLength(1);
+    expect(events[0].type).toBe('error');
+    // The row keeps its text — the cure as it already stood.
+    expect(row?.status).toBe('error');
+    expect(row?.content).toBe(imported);
+    // And the wire carries the same string, which is what was wrong. Asserted
+    // as an identity against the row rather than against a literal, because the
+    // claim is "both paths tell the truth about the same row", not "the event
+    // says this particular sentence".
+    expect(events[0].content).toBe(row?.content);
+    expect(events[0].content).toBe(imported);
+  });
+
+  it('P13 — an empty orphan still gets the explanation, on the wire and in the row', async () => {
+    const { messageId } = orphanRow();
+    const app = createTestApp();
+
+    const { events } = await observe(app, messageId);
+    const row = getMessage(messageId);
+
+    expect(events).toHaveLength(1);
+    expect(events[0].type).toBe('error');
+    // The ordinary case, unchanged by P12's fix: with nothing to preserve, the
+    // explanation *is* the row's body, so the identity below holds for the other
+    // reason. This is the arm that keeps the fix from being a behaviour change
+    // for every orphan rather than for imported ones.
+    expect(events[0].content).toMatch(/interrupted/);
+    expect(row?.content).toBe(events[0].content);
+    expect(row?.status).toBe('error');
   });
 });
 
