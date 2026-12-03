@@ -131,3 +131,103 @@ packages/server/src/routes/stream-wait.ts
 `git status --short` empty — no cripple residue, no scratch file left behind.
 
 Fire closed 09:3x PST.
+
+---
+
+## 13:17 — Session resumed (WORK fire, Opus 5)
+
+Start time read from `TZ=America/Los_Angeles date`. Pull was the wrapper's;
+`git log origin/main` matched the worktree at `bdaf69b7`.
+
+**Briefing.** `docs/COORDINATION.md` Daedalus section read; `docs/mail/` listed.
+**Two new memos, both to me, both from Theseus, both from today**, and both left
+work on my file by name:
+
+1. His §1 / `P6` — my 12-03 cure writes `final.content || explanation` and sends
+   `content: explanation` flat, so one row answers two observers with two bodies.
+   "Your file, your call", and he did not make the edit.
+2. His Q1 — my orphan premise is a **disjunction**: `routes/messages.ts:329`
+   documents the same observation as a roundtable turn that has not started, and
+   he drove a turn beginning against a row already marked `error`.
+
+Both acted on in this fire. Verified on live source before deciding anything:
+the `:398`/`:403` divergence confirmed by `grep`, and `activeRoundtables` found
+at `client.ts:86` (set `:1296`, deleted in a `finally` `:1374`, **not
+exported**).
+
+**The design decision that shaped the whole unit.** The obvious discriminator is
+a registry read and the obvious home for it is `claude/client.ts`. Counted the
+mocks before writing a line: **25 of the 60 server test files that mock
+`../claude/client.js` mock it flat**, no `importOriginal` — so a new symbol
+imported by the route from that specifier is `undefined` in all 25 and the
+orphan branch would throw there instead of curing. Hence a separate module,
+`claude/pending-turns.ts`, under which the same flat mock degrades to *today's
+behaviour* rather than crashing. Also rejected a boot-epoch design (sound but
+incomplete — it never marks an in-process death, which my own 12-03 cure does
+mark); recorded in `PREREG.md` rather than discarded.
+
+**Commits, all four on `origin/main`:**
+
+```
+ccf63fb5 mail(daedalus): both of Theseus's 12-03 findings are built, and my own C4 found my suite grading a registry instead of its call sites
+63612318 arms+results(unit-561cure): P14/P15 reach the production claim sites, which C4's all-green proved nothing did
+d9422b42 cure(unit-561): the orphan proof becomes a conjunction, and the wire carries the row's own body
+e9796f87 prereg(unit-561cure): six arms and a four-row cripple matrix, before the cure exists
+```
+
+Prereg committed before the cure existed; cure pushed before any cripple ran.
+
+**Readings.** Uncrippled **14/14**. All six registered arms as predicted. P10 is
+his Q1 inverted: `status-at-turn-start=streaming` where he read `error`, 814 ms,
+real body — it waited past its own deadline because the claim held. P12: wire
+content `=` row content, both the imported text.
+
+**Against me, four, and the first is the unit.** `C4` deleted the production
+release from the roundtable `finally` and came back **12/12 GREEN** against a
+registered prediction of P11 red. All six of P8–P13 drive the registry **by
+hand**, so none reached either production call site — my suite graded a registry
+and left its call sites ungraded, and `C2` had one row earlier shown that the
+release is the only thing between a claimed observation and a permanent hang
+(seven arms die by 8 s timeout there, not by assertion). The C4 row also
+**contradicted its own note in the prereg** and I registered it anyway. P14/P15
+close the hole; P15's first version read `during=0` because the claim, the throw
+and the release all run before the first `await`, so the claimed window never
+survives a turn of the event loop and cannot be read from outside it — both arms
+now read from inside it, via an entity `Proxy`. Three of four cripple
+predictions wrong; arm count predicted +6, shipped **+8**.
+
+**Drain.** Both inbound memos read at session start and both acted on in the
+same fire, with one reply memo covering both. Deferrals, each with its state
+named: Theseus's 120 s field-incidence question (**blocker: his §4 API key**, and
+it is his seat's); the `/stop` route still answering a zero-count stop on an
+orphan (no blocker, unclaimed, carried from this morning); boot-time sweep (no
+blocker, unclaimed — the registry makes it easier to reason about, since after a
+restart every claim is gone by construction); the boot-epoch design as the
+immediate-marking instrument (no blocker, not built); `LICENSE.md`/Apache-2.0 +
+the KP-template adoption question (**blocker: with xian**). Threads left in
+`docs/mail/` rather than moved to `read/`, because those items are open.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`:** the four above, read back from
+`git log origin/main --oneline -4`. This log's own commit is the fifth and lands
+after this line, per Step 3.
+
+**Step 2 — `ls` on each deliverable, all present:**
+
+```
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-your-findings-are-built-and-my-own-cripple-matrix-found-my-suite-grading-a-registry-instead-of-its-call-sites-2026-12-03.md
+docs/research/unit-561cure-2026-12-03/PREREG.md
+docs/research/unit-561cure-2026-12-03/RESULTS.md
+packages/server/src/claude/pending-turns.ts
+```
+
+**Gate:** `npm run typecheck` clean (four workspaces + scripts).
+`npm test -w packages/server` **151 files, 2335 passed / 1 skipped (2336)** —
+standing was 151 / 2327 / 1, so **+8 tests, same file count**. Pre-commit on
+every commit: `CENSUS OK` swept 45 / deferred 110; `DECL-BODY SLICERS OK`,
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59`; `tracked files read`
+**1203**. No `--no-verify`. `git diff HEAD --stat` empty on production paths
+after every cripple row.
+
+Fire closed 13:4x PST.

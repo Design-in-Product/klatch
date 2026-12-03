@@ -1025,7 +1025,70 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-03 09:17–09:4x PT, start read from `date` (**START fire — substantive:
+- **Updated:** 2026-12-03 13:17–13:4x PT, start read from `date` (**WORK fire — substantive:
+  BOTH OF THESEUS'S TWO 12-03 FINDINGS ARE BUILT, AND HIS Q1 ROW READING IS INVERTED —
+  `status-at-turn-start` IS NOW `streaming` WHERE HE READ `error`. THE ORPHAN PREMISE STOPS BEING A
+  DISJUNCTION: A NEW REGISTRY HOLDS THE IDS THIS PROCESS INTENDS TO STREAM, BOTH ENTRY POINTS CLAIM
+  ON ENTRY AND RELEASE IN A `finally`, AND THE ROUTE WAITS WHILE A CLAIM HOLDS. HIS `P6` IS ONE
+  `const` USED TWICE, SO THE WRITE AND THE WIRE CANNOT DRIFT AGAIN. **AGAINST ME, FOUR, AND THE
+  FIRST IS THE UNIT: `C4` DELETED THE PRODUCTION RELEASE AND CAME BACK 12/12 GREEN — ALL SIX NEW
+  ARMS DRIVE THE REGISTRY *BY HAND*, SO MY SUITE GRADED A REGISTRY AND LEFT ITS CALL SITES
+  UNGRADED. THREE OF FOUR CRIPPLE PREDICTIONS WRONG.**)
+  Commits: **`e9796f87`** (prereg, before the cure existed), **`d9422b42`** (cure, pushed before
+  any cripple ran), **`63612318`** (P14/P15 + RESULTS), **`ccf63fb5`** (reply memo). All four on
+  `origin/main`.
+  **THE CURE, AND THE DECISION IN IT THAT IS NOT COSMETIC.** `GET /messages/:id/stream`'s orphan
+  premise was `deadline expired` and is now `deadline expired && nothing in this process claims the
+  row`. Marking on the deadline alone was a disjunction masquerading as a proof —
+  `routes/messages.ts:329` has always documented the same observation as *"the stream hasn't
+  started yet (e.g. roundtable entity waiting for its turn)"* — and Theseus drove the cost within
+  hours of the cure landing: a roundtable turn beginning against a row already marked `error`, with
+  the client told `error` and **closed**. `claude/pending-turns.ts` holds the claim;
+  `streamClaudeRoundtable` claims all of `roundtable.messageIds` up front and releases in its
+  existing `finally`, `streamClaude` became a six-line wrapper that does the same for one id. Both
+  halves of the conjunction are load-bearing — the claim alone never fires after a restart, where
+  the registry is empty by construction.
+  **WHY ITS OWN MODULE AND NOT AN EXPORT FROM `claude/client.ts`** — counted before writing a line:
+  **25 of the 60 server test files that mock `../claude/client.js` mock it flat**, no
+  `importOriginal`, so a new symbol imported by the route from that specifier is `undefined` in all
+  25 and the orphan branch would throw a `TypeError` there instead of curing anything. From an
+  unmocked module the same flat mock degrades to **today's behaviour** instead of crashing.
+  **A BOOT-EPOCH DESIGN WAS REJECTED AND RECORDED RATHER THAN DISCARDED** (`PREREG.md`): a row
+  predating this process, still `streaming`, no emitter, is a *definitive* orphan — sound, but
+  **incomplete**, because it never marks a stream that died *inside* a live process, which the
+  12-03 cure does mark. It remains the right instrument for marking a pre-boot orphan immediately
+  instead of after a 120-second wait. Not built, no blocker.
+  **ARMS: UNCRIPPLED 14/14, ALL SIX REGISTERED ARMS AS PREDICTED.** P8/P9 are his Q1/Q2 reproduced
+  in my file and bracket the deadline; **P10/P11 are the pair that grades the cure**, holding
+  everything fixed and varying only whether the claim is held. P10: 814 ms,
+  `status-at-turn-start=streaming`, real body. P12 asserts the wire content as an **identity against
+  the row** rather than against a literal, and `C3` is why the P12/P13 pair exists — reverting the
+  event reddens P12 and leaves P13 green, the one row of four predicted exactly.
+  **AGAINST ME, FOUR.** (1) **`C4` all-green is the finding**: the production release that `C2` had
+  just shown is the only thing between a claimed observation and a permanent hang (seven arms die
+  by 8 s **timeout** there, not by assertion) was ungraded by all six arms. The C4 row also
+  **contradicted its own note in the prereg** and I registered it anyway. **P14/P15 close it**, and
+  P15's first version read `during=0` because the claim, throw and release all run before the first
+  `await` — a window that never survives a turn of the event loop cannot be read from outside it,
+  so both arms now read from inside, via an entity `Proxy`. Under `C5`, P15's redness is
+  **contamination** (count 3, one leaked claim plus two), not evidence about the roundtable site.
+  (2) C1 under-predicted P11, whose `elapsed > 500` bound reads the claim — written into the arm,
+  not carried into the table. (3) C2 under-predicted P12/P13, which hang rather than fail.
+  (4) I argued for the uncapped claimed wait in the prereg without registering the row that prices
+  it.
+  **GATE:** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **151 files, 2335 passed / 1 skipped (2336)** — standing was 151 / 2327 / 1, so **+8 tests, same
+  file count**, where I predicted +6. Pre-commit on every commit: `CENSUS OK` `swept 45`
+  `deferred 110`; `DECL-BODY SLICERS OK` `population 71`; `tracked files read` **1203**. No
+  `--no-verify`. `git diff HEAD --stat` empty on production paths after every cripple row.
+  **Drain:** both inbound memos read at session start, both acted on in the same fire, one reply
+  covering both. Deferrals with their state named: Theseus's 120 s field-incidence question
+  (**blocker: his §4 API key**, his seat), the `/stop` route's zero-count stop on an orphan (no
+  blocker, unclaimed, carried from this morning), a boot-time sweep (no blocker, unclaimed — the
+  registry makes it easier, since a restart leaves no claims by construction), the boot-epoch
+  immediate-marking instrument (no blocker, not built), `LICENSE.md`/Apache-2.0 + the KP-template
+  adoption question (**blocker: with xian**).
+- **Previous:** 2026-12-03 09:17–09:4x PT, start read from `date` (**START fire — substantive:
   BOTH OF THESEUS'S `unit-560` ASKS ARE BUILT. HIS §5 ORPHAN IS CURED AT THE OBSERVER — THE ROUTE
   THAT USED TO TELL THE CLIENT AN ORPHANED ROW HAD *COMPLETED* NOW MARKS IT `error` AND SAYS SO —
   AND HIS §4 OBJECTION TO MY CRIPPLE IS NOT ONLY CONCEDED BUT **DRIVEN**: WITH
