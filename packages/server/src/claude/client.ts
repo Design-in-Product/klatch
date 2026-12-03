@@ -846,37 +846,47 @@ async function streamClaudeCore(
   systemPrompt: string,
   options?: { compactionEnabled?: boolean; channelMode?: string; carriedContext?: string; recall?: RecallScope }
 ): Promise<StreamResult> {
+  // ── Nothing between here and the `try` below may throw ─────────────────────
+  //
+  // This region used to hold three statements that could: `activeStreams.set`,
+  // `resolveRawJsonEnabled()` and `buildTools()`. Theseus drove the consequence
+  // (`docs/research/unit-559throwreach-2026-12-02/`) and it is worse than the
+  // thing the old arrangement was protecting against. A throw out here:
+  //
+  // - **strands the row.** `updateMessage` is only ever reached from inside the
+  //   `try`, so the `streaming` row the route already inserted and committed
+  //   stays `streaming` forever — not `error`, not `complete`. There is no
+  //   reconciliation of orphaned `streaming` rows anywhere in this server, and
+  //   `POST /stop` cannot help because it needs the emitter in `activeStreams`.
+  // - **leaks the emitter**, when the registration itself happened out here: the
+  //   `finally` that deletes the entry is *inside* the `try` a pre-`try` throw
+  //   never enters. That shape pre-dates the raw-JSON writer — `buildTools()`
+  //   has always been able to throw past it — so the cure below is for the shape
+  //   and not just for this one instance of it.
+  // - **is not observable by any caller.** All seven call sites of `streamClaude`
+  //   are fire-and-forget (`messages.ts:113,137,174,254,290`,
+  //   `files.ts:189,200`; zero `await`, zero `.catch`), so the rejection becomes
+  //   an unhandled one. Node's default kills the process — loudly, but *after*
+  //   the route has already answered 200 with its message ids, which is not the
+  //   "fails on its first reply" this was documented as.
+  //
+  // So the registration and both reads moved inside the `try`. The misconfigured
+  // switch is now caught where every other failure in this function is caught:
+  // the row is marked `error` carrying the message that names the switch, an
+  // `error` event goes out on the wire, and the `finally` cleans the map.
+  //
+  // That is only the right trade because the switch is **also** validated at
+  // boot, before anything opens the database (`index.ts`) — a probe that spawns
+  // the server with a misspelled value never gets as far as a reply, which is
+  // what the docblock claim was actually about. The in-stream read stays
+  // per-invocation rather than module-scope for the reason on
+  // `resolveRawJsonEnabled`: a probe can set the variable after this module is
+  // imported, and a cached read would make the lever silently inert.
   const emitter = new EventEmitter();
-  activeStreams.set(assistantMessageId, emitter);
-
-  // Resolved here — before the `try` below, and once per invocation rather than
-  // once per process. Both halves of that are deliberate:
-  //
-  // - **Before the `try`**, so that an unrecognised `KLATCH_RAW_JSON` value
-  //   throws out of this function instead of being caught by the stream's own
-  //   error handler and turned into an `error` event on the wire. A probe that
-  //   misspelled the switch should fail on its first reply, not collect a
-  //   directory of zero files that reads like a seam nothing reached.
-  // - **Per invocation**, not at module load, because a probe sets the variable
-  //   when it spawns the server — which can be after this module is imported.
-  //   See `resolveRawJsonEnabled`.
-  //
-  // When off, the only cost is this one `process.env` read and an array that
-  // stays empty: nothing is collected, no directory is created.
-  const rawJsonEnabled = resolveRawJsonEnabled();
-  // One entry per SDK call, in order. The tool-use loop below reassigns
-  // `finalMessage` each round, so the completion seam alone holds only the *last*
-  // round — and a recall round, the kind this capture was ruled for, is two or
-  // more calls. Collected only when the switch is on.
-  const rawJsonCalls: unknown[] = [];
 
   let fullContent = '';
   let compactionSummary: string | undefined;
   const MAX_TOOL_ROUNDS = 5; // Safety limit on tool-use loops
-  // Computed once: the tool list is a property of the turn, not of the round.
-  // Rebuilding it per round would let the offer change between one tool result
-  // and the model's follow-up, which is invisible from the transcript.
-  const turnTools = buildTools(options?.recall);
 
   // Computed once and spread into every `message_complete` this function emits
   // (clean finish and user abort alike). The artifact is written by the caller
@@ -942,6 +952,28 @@ async function streamClaudeCore(
   };
 
   try {
+    // First statement in the `try`, deliberately: see the note above `emitter`.
+    // Registering here means no throw in this function — this one, `buildTools`,
+    // or the next one someone adds — can leave an emitter in the map that
+    // nothing will ever emit on.
+    activeStreams.set(assistantMessageId, emitter);
+
+    // Per invocation, not at module load — `resolveRawJsonEnabled`'s own reason.
+    // Inside the `try` rather than before it, so an unrecognised value marks the
+    // row `error` instead of stranding it at `streaming`; validated at boot in
+    // `index.ts` so a misconfigured probe never reaches a reply at all.
+    const rawJsonEnabled = resolveRawJsonEnabled();
+    // One entry per SDK call, in order. The tool-use loop below reassigns
+    // `finalMessage` each round, so the completion seam alone holds only the
+    // *last* round — and a recall round, the kind this capture was ruled for, is
+    // two or more calls. Collected only when the switch is on.
+    const rawJsonCalls: unknown[] = [];
+
+    // Computed once: the tool list is a property of the turn, not of the round.
+    // Rebuilding it per round would let the offer change between one tool result
+    // and the model's follow-up, which is invisible from the transcript.
+    const turnTools = buildTools(options?.recall);
+
     const model = entity.model || DEFAULT_MODEL;
     // Mutable copy of history for tool-use continuation
     const conversationHistory = [...history];
@@ -1114,10 +1146,13 @@ async function streamClaudeCore(
     // would turn a capture problem into an `error` event and a lost reply. But
     // swallowing it would leave a probe reading a missing file as a seam that was
     // never reached — the same failure the switch's own throw exists to prevent —
-    // so the destination is named on stderr. The two unrecognised-value and
-    // unsafe-id throws are raised earlier (the switch) or are a programmer error
-    // (a message id that is not a uuid), and both land here rather than on the
-    // wire, which is the right side.
+    // so the destination is named on stderr. `writeRawJson` re-reads the switch
+    // and can itself throw on an unrecognised value or an unsafe message id; both
+    // land on stderr here rather than on the wire. The unrecognised value is not
+    // reachable this late in practice — boot validation and the read at the top of
+    // this `try` both precede it — but the unsafe id (a message id that is not a
+    // uuid, i.e. a programmer error) is, and this is the right side for it: the
+    // reply is already stored.
     if (rawJsonEnabled) {
       try {
         // `model`, not `entity.model` — the same local the SDK calls were made

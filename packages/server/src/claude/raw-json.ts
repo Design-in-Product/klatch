@@ -70,9 +70,27 @@ const ON_VALUES = ['on', '1', 'true', 'yes'] as const;
  * **Unrecognised values throw; they never fall back to off.** Falling back to off
  * is exactly the silent-inertness failure above: `KLATCH_RAW_JSON=yes please`
  * would produce no files, and the absence would be indistinguishable from a seam
- * nothing traversed. The throw is raised before the stream starts (see the call
- * site in `client.ts`), so a misconfigured probe fails loudly on its first reply
- * instead of collecting a clean-looking zero.
+ * nothing traversed.
+ *
+ * **Where the throw lands — corrected 2026-12-02 after it was measured.** This
+ * docblock used to say the throw "is raised before the stream starts … so a
+ * misconfigured probe fails loudly on its first reply." Theseus drove that
+ * (`docs/research/unit-559throwreach-2026-12-02/`) and the second half was false
+ * in the shape it described: the only read was inside `streamClaudeCore`, where
+ * the throw escaped as a rejection from a call every one of the seven production
+ * call sites drops. The process did die — so not *silent* — but only **after**
+ * the send route had answered 200 and committed one `streaming` row per
+ * `@mention`ed entity, and nothing in this server reconciles orphaned
+ * `streaming` rows. The claim is now built rather than asserted, in two places:
+ *
+ * - **`index.ts` calls this function at boot**, before `getDb()` migrates
+ *   anything and before any route exists to insert a row. A probe that spawns
+ *   the server with a misspelled value gets a non-zero exit and this message on
+ *   stderr — which is what "fails on its first reply" was reaching for, one step
+ *   earlier than a reply.
+ * - **`streamClaudeCore` reads it inside its `try`**, not before it, so the
+ *   residual case (the variable mutated in-process after a validated boot) marks
+ *   the row `error` with this message rather than stranding it at `streaming`.
  */
 export function resolveRawJsonEnabled(): boolean {
   const configured = process.env.KLATCH_RAW_JSON?.trim().toLowerCase();
