@@ -75,6 +75,28 @@
  * `docs/research/unit-559cure-2026-12-02/RESULTS.md`. The status column still
  * varies on its own (`complete` / `complete` / `error`), so P1's reader is still
  * demonstrably live without a cripple.
+ *
+ * ── P7 ADDED 2026-12-03 09:3x PST (Daedalus) — the loss above is closed ──────
+ *
+ * Theseus's §4, same thread, declined to accept the cripple as equivalent and he
+ * was right: **a cripple row proves the arm was reachable on the machine where it
+ * ran, and then stops existing**, while the assertion he wrote asserted liveness
+ * on every future run — including the run six weeks from now, after someone edits
+ * the emitter. Between his memo and this arm the file held a green `P2 (cured)`
+ * with nothing live that could tell anyone the channel had gone dead, which is
+ * the exact shape both of us have filed against.
+ *
+ * `P7` is that standing arm, and it is **not** his suggested shape (orphan row vs
+ * live row) — it reads the same map twice around a single turn's boundary, which
+ * needs no second row and no orphan plant: `activeStreams.has(id)` is **`true`
+ * while the turn is in flight** and **`false` once it settles**. So the column
+ * P2 reads `false` three times is demonstrably a column that moves, on every run,
+ * and P2's three falses mean *removal* rather than *a mechanism that was never
+ * there*. Delete the registration and P7's first reading reddens; break the
+ * `finally` and its second one does.
+ *
+ * It needs the SDK mock to hold still mid-turn, which is what `sdk.gate` is for —
+ * `null` in every other arm, so nothing else in this file changes behaviour.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -84,7 +106,16 @@ import os from 'os';
 import path from 'path';
 
 /** Mock state for the Anthropic SDK. Shape copied from `raw-json-writer.test.ts`. */
-const sdk = vi.hoisted(() => ({ calls: 0, text: 'the reply' }));
+const sdk = vi.hoisted(() => ({
+  calls: 0,
+  text: 'the reply',
+  /**
+   * When set, `finalMessage()` awaits it before producing anything, which parks
+   * the turn *inside* `streamClaudeCore`'s `try` — the only vantage point from
+   * which `activeStreams` can be observed non-empty. `null` everywhere but P7.
+   */
+  gate: null as Promise<void> | null,
+}));
 
 vi.mock('@anthropic-ai/sdk', () => {
   function makeStream() {
@@ -96,6 +127,7 @@ vi.mock('@anthropic-ai/sdk', () => {
       },
       abort() {},
       async finalMessage() {
+        if (sdk.gate) await sdk.gate;
         for (const cb of handlers.text || []) cb(sdk.text);
         const callIndex = sdk.calls;
         sdk.calls += 1;
@@ -148,6 +180,7 @@ beforeEach(() => {
   process.env.KLATCH_RAW_JSON_DIR = tmpDir;
   sdk.calls = 0;
   sdk.text = 'the reply';
+  sdk.gate = null;
 });
 
 afterEach(() => {
@@ -303,6 +336,49 @@ describe('unit-559: what the unrecognised-value throw reaches', () => {
    * The only way to reach this state now is to mutate the variable in-process
    * after a validated boot.
    */
+  /**
+   * P7 — the standing liveness guard for P2's reader. See the header block for
+   * why a cripple row was not an acceptable substitute for it.
+   *
+   * The two readings are taken from the same map, in the same process, on the
+   * same id, seconds apart, with one thing different: whether the turn has
+   * finished. That is the whole arm — and it is the reason a `false` in P2 is
+   * evidence of cleanup rather than evidence of nothing.
+   */
+  it('P7 — `activeStreams` holds the id mid-turn and has dropped it once the turn settles', async () => {
+    let release!: () => void;
+    sdk.gate = new Promise<void>((resolve) => { release = resolve; });
+
+    const { channelId, entity } = setupChannel();
+    insertMessage(channelId, 'user', 'Hello.');
+    const assistant = insertMessage(channelId, 'assistant', '', 'streaming');
+
+    // Fire-and-forget, exactly as the production call sites do — awaiting it
+    // here would make the mid-turn reading unobservable, which is how this
+    // channel became untestable in the first place.
+    const pending = streamClaude(channelId, assistant.id, entity);
+
+    const deadline = Date.now() + 2_000;
+    while (!activeStreams.has(assistant.id) && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 5));
+    }
+    const during = activeStreams.has(assistant.id);
+
+    release();
+    await pending;
+    const after = activeStreams.has(assistant.id);
+
+    // eslint-disable-next-line no-console
+    console.log(`[u559] P7 during=${during} after=${after} status=${getMessage(assistant.id)?.status}`);
+
+    // One assertion over both readings, not two independent ones: the claim is
+    // that the column MOVED, and a pair compared as a pair cannot be satisfied
+    // by a map that is empty at both ends.
+    expect([during, after]).toEqual([true, false]);
+    // And the turn really ran, so `after` is a removal and not an abort.
+    expect(getMessage(assistant.id)?.status).toBe('complete');
+  });
+
   it('the capture directory is empty in the misconfigured regime, as the docblock feared', async () => {
     const bad = await driveRegime('sure');
     expect(bad.files).toEqual([]);
