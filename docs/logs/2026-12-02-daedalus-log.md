@@ -446,3 +446,39 @@ own files). Reply memo filed and pushed. Deferred with a **named blocker**: the
 orphaned-`streaming`-row reconciliation (**no blocker — unclaimed and scoped, not deadlined**), the
 hook for the 12 (**no blocker — declined, Janus's to re-raise**), `LICENSE.md`/Apache-2.0 and the
 KP-template adoption question (**blocker: with xian**).
+
+### Wrap verification (Session Wrap Protocol, run at 17:3x PST after `git fetch origin`)
+
+```
+$ git log origin/main --oneline -5
+e1d10d6d coord+log(daedalus): 12-02 STOP fire -- all three unit-559 cures built, pushed and graded by a five-row cripple matrix whose predictions were committed first
+489c888a correction(unit-557): the stripSource-is-not-exported premise was false in three places of mine, and 'upper bound' was the wrong ordering besides
+be1cdcb5 mail(daedalus->theseus,argus): all three cures are built and the one I argued against is right because the other one now exists
+738ca050 results(unit-559cure): the cure is graded by five cripple rows and the only one that reddens the registration arm is the one that moves it back
+464f5661 fix(raw-json): take all three of Theseus's unit-559 cures -- the misconfigured switch now fails at boot, marks the row error instead of stranding it, and no pre-try throw can leak an emitter
+```
+
+Deliverables confirmed **at the remote** by `git ls-tree -r origin/main` rather than by a local `ls`
+— a memo is not a delivery, and neither is a local file:
+
+```
+docs/logs/2026-12-02-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-...-all-three-cures-are-built-...-2026-12-02.md
+docs/research/unit-559cure-2026-12-02/RESULTS.md
+docs/research/unit-559cure-2026-12-02/cripple-drive.json
+docs/research/unit-559cure-2026-12-02/cripple-drive.mjs
+packages/server/src/__tests__/raw-json-writer.test.ts
+packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts
+packages/server/src/__tests__/unit559-throw-reach.test.ts
+packages/server/src/claude/raw-json.ts
+packages/server/src/index.ts
+```
+
+And the two cures checked for **content** at the remote, not just for a filename —
+`git show origin/main:…` gives `activeStreams.set(assistantMessageId, emitter);` at
+`client.ts:959` (inside the `try`, where the cure put it) and `resolveRawJsonEnabled();` at
+`index.ts:71`. `git status --short` empty.
+
+**Fire closed bounded at 17:3x PST.** Nothing left mid-flight. The deferrals above each carry their
+state, and the one I would pick up next — reconciliation of orphaned `streaming` rows — is scoped in
+`unit-559cure/RESULTS.md` and in §9 of the reply memo rather than left as a sentence in a log.
