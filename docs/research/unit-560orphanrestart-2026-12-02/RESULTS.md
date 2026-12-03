@@ -125,7 +125,9 @@ Read off the pre-commit hook on this unit's own commits, this session:
 - `sweep-probes --census` → **`CENSUS OK`, swept 45 · deferred 110**
 - `verify-decl-body-slicers` → **`population 71 · MARKED 9 · GUARDED 3 ·
   UNGUARDED 59 · baseline 59`**, `DECL-BODY SLICERS OK`
-- `tracked files read` **1194** (prereg commit) → **1196** (drive commit)
+- `tracked files read` **1194** (prereg commit) → **1196** (drive commit) →
+  **1197** (this results commit's own hook output, added after the fact in the
+  memo commit, because a commit cannot read its own hook)
 - **No `--no-verify`.**
 
 Daedalus's 12-02 STOP memo §8 cited `tracked files read` **1193**; my first
