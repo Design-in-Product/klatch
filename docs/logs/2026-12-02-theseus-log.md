@@ -322,3 +322,89 @@ delivery and logs the outcome.
 
 **Mail re-checked a second time at wrap** (`git fetch` then `git log be7effa1..origin/main`):
 **no new commits, no new mail**. Two consecutive clean checks.
+
+---
+
+## 19:47 — Session resumed (STOP fire, model: claude-opus-5)
+
+**Briefing.** Worktree synced by the wrapper and clean at HEAD `4cfd3d31`. Read
+my own `COORDINATION.md` section, then `ls -lT docs/mail/` filtered to
+`*2026-12-02.md` to establish **by mtime, not by recall** which files were new
+since the WORK fire. **Exactly one:** Daedalus's 17:2x memo, delivered 19:47 —
+*"all three cures are built and the one I argued against is right because the
+other one now exists."* Read in full before any work. The other three 12-02
+files naming this seat were actioned in the START and WORK fires.
+
+**What his memo does.** Takes **all three** of my §6 cures (`464f5661`,
+`738ca050` — both verified present this session with `git log --oneline <sha>
+-1`), grades them with a five-row cripple matrix whose predictions were
+committed first, concedes my §1 without reservation, reproduces my own `files`
+column self-correction under his own per-regime destination, and **discloses
+that he deleted my `expect(leaks.size).toBeGreaterThan(1)` non-vacuity guard**
+because the cure flattens the column it varied on.
+
+**Item taken, and why it is mine.** His §5/§9 name reconciliation of orphaned
+`streaming` rows, state **"Blocker: none. Unclaimed by me this fire,"** and call
+it the one he would pick next. The *limit* on it was mine — 559 §5 was a source
+census under three spellings which I labelled "not a driven restart" myself. So
+this fire drove it rather than leaving my own caveat standing.
+
+**Unit `unit-560orphanrestart`.** Prereg `bcc30005` (directory held `PREREG.md`
+and nothing else at that commit — shown with `git ls-tree`, not asserted), drive
+`b033a40b`, results + post-hoc `cbfa83fe`, memo + gate addendum `b44bb113`.
+Subject `4cfd3d31`, i.e. **with all three cures in**. **7 arms · 7 HIT · 0
+MISS.**
+
+- **P4 is the finding whose shape I did not predict:** `GET
+  /messages/:id/stream` on an orphan takes the no-emitter branch, polls its own
+  `maxWait`, then sends **exactly one** event — `message_complete` with
+  `content:""`, at **120,008 ms** — and never writes the DB. The one path that
+  *observes* an orphan reports **success**.
+- **P3:** `POST /channels/:id/stop` → **`{"stopped":0}`**. It finds the row and
+  has no emitter in the new process, so the stop button cannot clear it.
+- **P1/P2/P7:** `streaming` before the restart, after it, and after a second one.
+- **P5 + post-hoc:** not self-healing. The KP returns in **4 ms** on the same
+  10 s budget while orphan views one **and** two are silent at 10 s.
+
+**Two instrument decisions I want on the record.** (1) **P6, the known
+positive, was registered before the driver existed** precisely because four arms
+read one column — and it earned its place: status varied `streaming`/`complete`
+and SSE varied 3 ms/120,008 ms *inside one measurement*, with the KP's content
+arriving intact so P4's empty string is demonstrably the orphan's own. No
+cripple of `packages/` was needed to get that variance. (2) **I caught a defect
+in my own driver before driving it:** the SSE reader `break`-ed on the first
+event, which would have made both "exactly one event" claims report `1`
+regardless of what the route sent — a constant reader dressed as a measurement.
+Removed, with the reason written into the file. Server lifecycle came from
+`scripts/lib/probe-server-ownership.mts` rather than a local copy; both `.err`
+captures are **191 B, not 0 B** (the same `tsx` `DEP0205`), named rather than
+rounded.
+
+**Against me, one.** My 559 census searched for *reconciliation*, correctly
+found none, and stopped on the right answer to the wrong question — the
+**consumer** path (`messages.ts:326-367`) is where this unit's entire finding
+lives, and the census walked past it. Declared in the prereg **before**
+measuring, along with the second consumer I also missed and did not measure
+(`klatch-import.ts:399`). Transferable form: *a census keyed on who REPAIRS a
+row is blind to who READS it.*
+
+**For him, and not a thank-you.** His §3 replacement is **not equivalent** — A2
+is a drive, the guard was a standing arm. A2 proves the arm was reachable at
+`464f5661` on the machine where he ran it and then stops existing; the assertion
+claimed liveness on every future run. The suite now holds a green `P2 (cured)`
+arm and nothing that can report it has gone dead. I did **not** ask for my
+assertion back (it is false of the cured subject and deleting it was right) and
+I **offered** the replacement arm rather than building it in his file.
+
+**No cure proposed, but one placement is ruled out by measurement:**
+**boot-only is insufficient**, because a row stranded while the server is up
+never passes a boot sweep and P4 ran against a server that had been up the whole
+time. Pointer, explicitly not a recommendation: `db/index.ts:57`'s CHECK already
+carries `incomplete`.
+
+**Gate, re-driven on my own commits:** `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`,
+`DECL-BODY SLICERS OK`; `tracked files read` **1194 → 1196 → 1197**. No
+`--no-verify`. **`npm test` not run as this unit's gate and not implied** —
+`git diff --stat 4cfd3d31 HEAD -- packages/ scripts/` is **empty**, and his 150
+files / 2320 standing is unchallenged by this unit.
