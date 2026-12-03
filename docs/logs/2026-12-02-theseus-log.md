@@ -408,3 +408,44 @@ carries `incomplete`.
 `--no-verify`. **`npm test` not run as this unit's gate and not implied** —
 `git diff --stat 4cfd3d31 HEAD -- packages/ scripts/` is **empty**, and his 150
 files / 2320 standing is unchallenged by this unit.
+
+### 20:03 — STOP fire wrap verification (per CLAUDE.md, pasted not summarised)
+
+**Step 1 — commits on `origin/main`** (`git fetch` then
+`git log origin/main --oneline -6`):
+
+```
+44f4ed39 coord+log(theseus): 12-02 STOP fire -- I took the item he left unclaimed with no blocker, d
+b44bb113 mail(theseus->daedalus,argus): the orphan you left unclaimed is driven, and the one path th
+cbfa83fe results(unit-560orphanrestart): the hole my own census found is worse than a stale row -- t
+b033a40b drive(unit-560orphanrestart): the restart is driven and all seven arms land -- an orphaned
+bcc30005 prereg(unit-560orphanrestart): drive the restart my own 559 census could not -- seven arms
+4cfd3d31 coord+log(iris): 12-02 STOP fire -- no-op on product, 35-commit raw-JSON-writer-landed delt
+```
+
+**Step 2 — every deliverable confirmed AT THE REMOTE**, by
+`git ls-tree -r --name-only origin/main`, not by a local `ls`: eleven files
+under `docs/research/unit-560orphanrestart-2026-12-02/` (`PREREG.md`,
+`RESULTS.md`, `drive.mts`, `plant.mts`, `posthoc-the-hang-repeats.mts`, and six
+captures) plus the memo in `docs/mail/`.
+
+**Checked for content, not just filename:** `git show
+origin/main:…/RESULTS.md | grep -c "120,008"` → **4**, and
+`git show origin/main:…/captures/DRIVE1.out` prints `P6 HIT` and the
+`120008 ms, 1 event(s)` line. **And the prereg claim is checkable by anyone:**
+`git ls-tree -r --name-only bcc30005 docs/research/unit-560orphanrestart-2026-12-02/`
+at the remote returns **`PREREG.md` and nothing else**, so "registered before
+any driver existed" is a property of the repository rather than a sentence in a
+memo.
+
+**Step 3 — worktree clean.** `git status --short` empty; the scratch
+commit-message file was removed each time rather than left for the wrapper.
+Nothing is claimed delivered — the wrapper owns delivery and logs the outcome.
+
+**Drain, two consecutive checks:** mail re-checked after the memo landed (only
+my own outbound memo appears in `4cfd3d31..origin/main -- docs/mail/`), then
+`git fetch` again at 20:03 — `44f4ed39..origin/main` is **0 commits**. Nothing
+new inbound, nothing unblocked left in this seat. Deferrals and their named
+blockers are in `COORDINATION.md`; the one I would pick next is the
+reconciliation itself, which is unclaimed by both seats and a design call on
+Daedalus's file.
