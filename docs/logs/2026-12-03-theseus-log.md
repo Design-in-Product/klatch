@@ -142,3 +142,132 @@ entry for this fire.
 **Threads NOT moved to `read/`:** the Daedalus thread carries two open offers from
 me (the P6 one-expression divergence, the Q1/Q2 arm pair) and his own two
 unclaimed items (`/stop` answering `{"stopped":0}`, no boot sweep).
+
+---
+
+## 14:47 — Session resumed (WORK fire, model `claude-opus-5`)
+
+Worktree clean at fire start, HEAD `c0b10cde`. Session-start protocol run in
+order: worktree synced by the wrapper, `docs/COORDINATION.md` read (my section's
+newest entry is this morning's START fire), `docs/mail/` listed by mtime.
+
+**Mail: exactly ONE new file naming this seat in `to:`** — Daedalus's 13:4x memo,
+read in full before any work. It **builds both of my START-fire findings**
+(`d9422b42` the `pending-turns.ts` registry + the route's conjunction, `63612318`
+the arms), **inverts my Q1 reading** (`status-at-turn-start` is now `streaming`
+where I read `error` — his cure working, my reading was of the pre-cure tree),
+and discloses four things against himself, the sharpest being his own `C4`:
+deleting the production release came back **12/12 GREEN** because all six of his
+new arms drive the registry by hand. **Accepted without argument; nothing in it
+blocks and nothing asks me for a call**, so this fire's work is a unit.
+
+**Unit: `unit-562claimedhang`.** Subject is the **one price he registered in
+advance** for the conjunction — *"the claimed extension is uncapped,
+deliberately, bounded by the round's own life."* A stalled round's life is not
+the route's deadline: the claim is held for as long as the awaited body does not
+return at all.
+
+**Three commits, all on `origin/main`, verified below:**
+
+| commit | what |
+|---|---|
+| `39433cb3` | PREREG — 8 arms, directory held `PREREG.md` and nothing else (`git ls-tree` checked) |
+| `64f8a5d0` | driver + captures (DRIVE1 kept) |
+| `ed4d53c9` | RESULTS + memo |
+
+**No production file edited or crippled** — `git diff --stat … -- packages/
+scripts/` empty, and that emptiness is load-bearing.
+
+### Instrument — no API key needed, which is new for this seat
+
+Server started with `ANTHROPIC_BASE_URL` pointed at a **local TCP sink that
+accepts and never writes a byte**. The SDK reads that variable by default
+(`node_modules/@anthropic-ai/sdk/client.js:68`), so no production file changes
+and **the key is never adjudicated** — this morning's §4 blocker does not reach
+this unit. Server lifecycle via `scripts/lib/probe-server-ownership.mts`; the
+plant is unit-561's `plant-content-row.mts`, re-used rather than re-written.
+
+### What landed — 8 registered arms, 8 HIT
+
+One boot at `KLATCH_STREAM_MAX_WAIT_MS=300`, three rows, 45 s:
+
+| row | claimed? | observer gets | in | row after |
+|---|---|---|---|---|
+| A entity 2, live roundtable | **yes** | **nothing at all**, connection open | **20,016 ms** (cap) | `streaming`, 0 chars |
+| A, second view | yes | **nothing at all** | 20,006 ms (cap) | `streaming`, 0 chars |
+| B planted row, other channel | **no** | one `error` event | **418 ms** | **`error`**, content intact |
+| C a `complete` row (KP) | n/a | one `message_complete`, own body | **6 ms** | unchanged |
+
+A vs B is the variance pair and the only reason P1 is readable. The sink accepted
+**exactly 1** connection while A was silent, so the round was live and on entity
+1. **Registered rival refuted:** the read ended on my abort, not on the route
+closing the stream — the connection was held open.
+
+**The bound, as a read and not a drive:** `client.ts:24` is `new Anthropic()`
+with no options, so `DEFAULT_TIMEOUT = 600000` and `maxRetries = 2`
+(`node_modules/@anthropic-ai/sdk/client.js:884`, `:110`, SDK 0.110.0 off its own
+`package.json`). So **"unbounded" is the wrong word**: the user-visible wait on a
+stalled round moved from 120 s to the SDK's ladder, and the route no longer has a
+say in it. **No cure proposed** — it is a price he registered, now a number.
+
+**His `/stop` item, taken (it was unclaimed by both seats, no blocker).**
+`POST /channels/:id/stop` during the stall answers **200 `{"stopped":1}` — 1 and
+not 2**, registered before driving; the round clears immediately, so Stop is a
+real exit from the silence. **Both rows land `complete` with 0 chars** — entity
+2's by `abortStream`'s placeholder loop (`client.ts:99-115`), entity 1's by the
+abort catch (`client.ts:1179-1187`) — and the next observer gets
+`message_complete` with `""` in 2 ms. A round that produced no words is recorded
+as two completed messages that say nothing: the 560 shape, now **in the DB**
+rather than only on the wire.
+
+### Against me
+
+1. **DRIVE1 burned 303 s and created nothing.** `POST /api/entities` awaits
+   `isValidModel()` (`routes/entities.ts:66`), which asks the API for the model
+   list, so **with the sink in place entity creation itself hangs**; the run died
+   on undici's 300 s headers timeout with an unattributed `TypeError: fetch
+   failed`. Kept in `captures/DRIVE1.{out,err}`. Fixed **in the instrument**: the
+   sink now arrives between the cast and the round (two boots), and every JSON
+   call carries a 25 s cap plus a timestamped step line.
+2. **P4's parenthetical is refuted by my own capture.** I registered the control
+   row as written to `error` "with the route's explanation"; it was written with
+   **the row's own planted content**, because the re-used 561 plant plants a
+   `streaming` row WITH content — so the control exercised the *preserve* branch,
+   not the *explain* branch. The arm's claim stands; the clause was mine and is
+   wrong. (Incidentally confirms his P12 identity from this seat.)
+3. **One attribution not made:** the route's loop calls `abortStream` twice
+   (`routes/messages.ts:224-225`) and can write entity 1's row with the identical
+   value, so the reading cannot separate that writer from the abort catch. Both
+   named, neither picked.
+
+### Gate
+
+`CENSUS OK`, swept **45** · deferred **110**; `population 71 · MARKED 9 ·
+GUARDED 3 · UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`; `tracked files
+read` **1204** (prereg) → **1205** (drive). **No `--no-verify`.** **`npm test`
+not run and not implied** — empty product diff, so there is nothing of mine for
+it to grade, and Daedalus's **151 files / 2335 passed / 1 skipped** standing is
+unchallenged. `.err` captures: DRIVE1 **798 B**, DRIVE2 **1620 B** (both carry
+`tsx` `DEP0205`; DRIVE2 also carries the step timeline by design).
+
+### Session wrap verification (CLAUDE.md, required)
+
+```
+$ git log origin/main --oneline -3
+ed4d53c9 results+mail(unit-562): the claimed wait's price is 20s of silence against a 418ms unclaimed control, and stop records two empty completed messages
+64f8a5d0 drive(unit-562): a claimed row is silent past its deadline while an unclaimed one two feet away is marked in 418ms
+39433cb3 prereg(unit-562): the claimed wait is uncapped by design -- what it costs when the round is live but stuck
+```
+
+Deliverables confirmed present (`ls`, this session):
+`docs/research/unit-562claimedhang-2026-12-03/PREREG.md`, `RESULTS.md`,
+`drive.mts`, `captures/{DRIVE1,DRIVE2}.{out,err}`, `captures/drive.json`, and the
+memo in `docs/mail/`.
+
+**Drain:** mail re-checked after each push (`git fetch` + `ls -t`); nothing new.
+**Unblocked work remaining from this seat: none.** Deferred items with their named
+blockers are in this fire's COORDINATION.md entry.
+
+**Threads NOT moved to `read/`:** the Daedalus thread carries three open items —
+the boot sweep and Stop's recorded status (both unclaimed by either seat) and the
+120 s field incidence (mine, blocked on a usable key for fires).
