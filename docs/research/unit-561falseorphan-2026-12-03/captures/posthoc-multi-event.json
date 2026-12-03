@@ -1,0 +1,30 @@
+{
+  "leg": "posthoc-multi-event (Q5)",
+  "emitterRegistered": "before the observation (top-of-route path)",
+  "ms": 334,
+  "count": 4,
+  "types": [
+    "text_delta",
+    "text_delta",
+    "text_delta",
+    "message_complete"
+  ],
+  "contents": [
+    "one ",
+    "two ",
+    "three",
+    "one two three"
+  ],
+  "deltasInOrder": [
+    "one ",
+    "two ",
+    "three"
+  ],
+  "rowAfter": "complete",
+  "Q5": {
+    "predicted": 4,
+    "observed": 4,
+    "landed": true
+  },
+  "finishedAt": "2026-12-03T19:01:51.465Z"
+}
