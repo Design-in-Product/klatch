@@ -1,0 +1,2 @@
+[u560-posthoc] {"kp_returned_within_10s":true,"kp_ms":4,"orphan_first_view_returned_within_10s":false,"orphan_second_view_returned_within_10s":false,"orphan_status_after_two_views":"streaming","verdict_hang_repeats":true}
+[u560-posthoc] HANG REPEATS: YES — KP returned in 4 ms, orphan views 1 and 2 both silent at 10 s, row streaming

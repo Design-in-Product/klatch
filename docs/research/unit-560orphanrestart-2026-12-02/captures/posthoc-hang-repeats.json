@@ -1,0 +1,8 @@
+{
+  "kp_returned_within_10s": true,
+  "kp_ms": 4,
+  "orphan_first_view_returned_within_10s": false,
+  "orphan_second_view_returned_within_10s": false,
+  "orphan_status_after_two_views": "streaming",
+  "verdict_hang_repeats": true
+}
