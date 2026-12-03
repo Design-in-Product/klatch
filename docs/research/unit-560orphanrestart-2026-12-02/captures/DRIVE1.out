@@ -1,0 +1,12 @@
+[u560] P1 HIT
+[u560] P2 HIT
+[u560] P3 HIT
+[u560] P4 HIT
+[u560] P5 HIT
+[u560] P6 HIT
+[u560] P7 HIT
+[u560] orphan: after-restart=streaming after-stop=streaming after-SSE=streaming after-2nd-restart=streaming
+[u560] orphan SSE: 120008 ms, 1 event(s) [{"type":"message_complete","messageId":"a3e0ad3e-28f5-4dcd-810f-f9f033087d01","content":""}]
+[u560] KP  SSE: 3 ms, 1 event(s), status=complete
+[u560] /stop -> {"stopped":0}
+[u560] wrote captures/drive.json

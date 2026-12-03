@@ -1,0 +1,74 @@
+{
+  "port": 54560,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-560-d1e6971a/klatch.db",
+  "scratch": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-560-d1e6971a",
+  "s1": {
+    "channelId": "a3b80dd9-eabe-4660-92d2-549a6632798e",
+    "createStatus": 201,
+    "emptyReadStatus": 200,
+    "emptyCount": 0
+  },
+  "plant": {
+    "orphanId": "a3e0ad3e-28f5-4dcd-810f-f9f033087d01",
+    "kpId": "aaf2d7bf-01df-414e-b9ff-e7f8d0977321",
+    "beforeRestart": [
+      {
+        "id": "a3e0ad3e-28f5-4dcd-810f-f9f033087d01",
+        "status": "streaming",
+        "content": ""
+      },
+      {
+        "id": "aaf2d7bf-01df-414e-b9ff-e7f8d0977321",
+        "status": "complete",
+        "content": "KP body, deliberately non-empty"
+      }
+    ],
+    "errBytes": 191
+  },
+  "s2": {
+    "p1_orphan_status_after_restart": "streaming",
+    "p2_before": "streaming",
+    "p2_after": "streaming",
+    "p3_stop_body": {
+      "stopped": 0
+    },
+    "p3_orphan_status_after_stop": "streaming",
+    "p4_orphan_sse": {
+      "ms": 120008,
+      "capped": false,
+      "events": [
+        {
+          "type": "message_complete",
+          "messageId": "a3e0ad3e-28f5-4dcd-810f-f9f033087d01",
+          "content": ""
+        }
+      ]
+    },
+    "p5_orphan_status_after_sse": "streaming",
+    "p6_kp_status": "complete",
+    "p6_kp_content": "KP body, deliberately non-empty",
+    "p6_kp_sse": {
+      "ms": 3,
+      "capped": false,
+      "events": [
+        {
+          "type": "message_complete",
+          "messageId": "aaf2d7bf-01df-414e-b9ff-e7f8d0977321",
+          "content": "KP body, deliberately non-empty"
+        }
+      ]
+    }
+  },
+  "s3": {
+    "p7_orphan_status_after_second_restart": "streaming"
+  },
+  "verdicts": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+  }
+}
