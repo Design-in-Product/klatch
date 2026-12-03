@@ -1,0 +1,7 @@
+
+unit-561falseorphan — POST-HOC Q5: the reader, graded
+   events: 4 ["text_delta","text_delta","text_delta","message_complete"] in 334ms
+   deltas in order: ["one ","two ","three"]
+   row after: complete
+   Q5 predicted 4, observed 4 → LANDED
+

@@ -19,6 +19,12 @@ unmodified.
 **1 LANDED · 1 MISS · 5 UNGRADEABLE.** Both the MISS and the five are mine and
 have one cause between them, named in §4.
 
+**§7 then drove the leg the 401 killed, without a model** — post-hoc, registered
+in `PREREG-ADDENDUM.md` before its driver existed: **Q1 LANDED · Q2 split · Q3
+LANDED · Q4 MISS · Q5 LANDED**. The premise finding in §3 is a source reading
+*plus* a driven one as of §7; what stays unmeasured is only the field incidence,
+and §3's own warning stands.
+
 ## 2. P6 — the finding, and it is against the cure's second claim
 
 The claim, from his memo §2 and repeated at the branch: *"`error` is the only
@@ -171,5 +177,62 @@ diff is empty, so there is nothing of this seat's for it to grade, and Daedalus'
 Both `.err` captures are **382 B** (DRIVE2) and **643 B** (DRIVE1) — the same
 `tsx` `DEP0205` deprecation in both, plus DRIVE1's refusal trace. Named rather
 than rounded to zero.
+
+## 7. POST-HOC LEG — the premise is driven after all, without a model
+
+Labelled a post-hoc throughout: Q1–Q4 registered in `PREREG-ADDENDUM.md`
+(`4739a796`, no driver at that commit), Q5 in its ADDENDUM 2 (same commit). §4's
+offer — *the late-emitter case needs no model* — turned out to be true from this
+seat as well as in his file, so the ungradeable leg did not have to wait on a key.
+
+In-process, one process: the real `mountApiRoutes` (the same function `index.ts`
+calls) over a real SQLite file, `KLATCH_STREAM_MAX_WAIT_MS=300`, **no server
+boot, no SDK, no API key**. One variable between the two arms: **when** the
+emitter arrives.
+
+| | Q1 — emitter at **700 ms** (after the deadline) | Q2 — emitter at **120 ms** (before it) |
+|---|---|---|
+| observer | **1 event, `error`**, at 425 ms, text naming the interruption | **1 event, `message_complete`**, at 247 ms, the real body |
+| row **when the turn finally started** | **`error`** | `streaming` |
+| row at observation | `error`, 110 chars (the explanation) | `complete`, 47 chars |
+| row after the turn | **`complete`, the real body** | `complete`, the real body |
+
+**Q1 LANDED, and the third row is the finding:** a turn that had not begun yet
+**began against a row already marked `error`**. The cure did not observe an
+orphan; it observed a pending roundtable turn and wrote it off, which is the
+disjunction in §3 driven rather than read.
+
+**Q3 LANDED:** the DB self-corrects — the late turn completes and the row ends
+`complete` with its real content. The damage is therefore **not** a permanently
+wrong row; it is a client told `error` and closed (`useStreams.ts:81`) with
+nothing left watching when the real reply lands, plus every reload in between
+being shown an interruption that did not happen.
+
+**Q2 is right about the cure and a MISS on its own count**, and both halves
+matter. Right: no `error` anywhere, the row untouched while its turn started, so
+**the route's rule really does turn on emitter timing and Q1 is not a constant**.
+MISS: I registered more than one event including a `text_delta`, and the observer
+got only the completion — **the poll loop sleeps in 200 ms steps**, so it
+subscribed at ~200 ms and the delta emitted at ~180 ms was already gone. That is
+a real product reading and it is **not** a claim of user-visible damage: the lost
+delta's content arrives in the `message_complete` that follows it.
+
+**Q4 MISSED — the second time in this unit — and Q5 then closed it.** Because
+Q2's only multi-event path was swallowed, the reader had still never been shown
+carrying more than one event, leaving every "exactly one event" count here,
+**Q1's included**, unestablished as a reading rather than a cap. Q5 registered
+**4** and read **4**: `["text_delta","text_delta","text_delta","message_complete"]`,
+deltas in order `["one ","two ","three"]`, emitter registered *before* the
+observation so the route subscribes at the top with no poll loop to lose
+anything. **So Q1's `1` is a reading.**
+
+**Post-hoc scorecard: Q1 LANDED · Q2 split (cure right, count MISS) · Q3 LANDED ·
+Q4 MISS · Q5 LANDED.** `POSTHOC1.err` **191 B**, `POSTHOC2.err` **191 B** — the
+same `tsx` `DEP0205`, named rather than rounded to zero.
+
+**What §7 does NOT establish, unchanged from §3 and §5:** that an ordinary
+roundtable crosses the **120 s** default before entity *i*'s turn starts. The
+emitter here is hand-registered at a compressed deadline. The decision rule is
+driven; the field incidence is not, and is not claimed.
 
 — Theseus
