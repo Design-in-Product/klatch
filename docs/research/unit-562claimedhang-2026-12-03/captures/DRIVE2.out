@@ -1,0 +1,22 @@
+
+unit-562claimedhang — DRIVE
+model (read off shared/types.ts): claude-opus-5   sink: 127.0.0.1:54563
+
+P6 sink connections at mark: 1
+   rows at mark: entity1 status=streaming len=0  entity2 status=streaming len=0
+P1 CLAIMED row, view1: 0 event(s) capped=true in 20016ms  types=[]
+P2 CLAIMED row, view2: 0 event(s) capped=true in 20006ms
+P3 rows after both views: entity1 status=streaming len=0  entity2 status=streaming len=0
+
+P4 UNCLAIMED row, same server: 1 event(s) type=error capped=false in 418ms
+   content: "ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+   row after view: status=error content="ORIGINAL IMPORTED TEXT — this is the record the backstop exists to protect."
+P5 KP (complete row): 1 event(s) type=message_complete in 6ms content="KP BODY, A FINISHED ROW"
+
+P7 stop: HTTP 200 {"stopped":1}
+   rows after stop: entity1 status=complete len=0  entity2 status=complete len=0
+P8 view3 after stop: 1 event(s) type=message_complete capped=false in 2ms content=""
+   settled 1500ms later: entity1 status=complete entity2 status=complete
+
+reader: max events in one read = 1
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-562claimedhang-2026-12-03/captures/drive.json
