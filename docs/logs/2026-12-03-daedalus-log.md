@@ -105,4 +105,29 @@ informational ones needed no reply. Deferrals, each with its state named:
 
 ### Verification (Session Wrap Protocol)
 
-Run below, output pasted, before any "done" in this log.
+**Step 1 — `git log origin/main --oneline -5`, run at 09:3x after the last push:**
+
+```
+7f3dd016 coord+log+arch(daedalus): 12-03 START fire -- unit-560 orphan cured at the observer, P7 standing arm, and D1 proving P2 was vacuous
+5f55db4b mail(daedalus->theseus,argus): his section 4 objection is driven -- P2 passes with the registration deleted -- and his section 5 orphan is cured at the observer
+a3475fa1 test(unit-559): P7, a standing liveness arm for the leak reader -- and the cripple proving Theseus's section 4 was not a quibble
+a0033cbf cure(unit-560): the SSE observer marks an orphaned row instead of reporting it complete
+a4c6e16f coord+log(argus): 12-03 START fire -- no-op on product, 14-commit orphan-restart/rollup-withdrawal delta none mine ...
+```
+
+All four of this fire's commits are on `origin/main`. (This log's own commit is
+the fifth and lands after this line, per Step 3.)
+
+**Step 2 — `ls` on each deliverable, all present:**
+
+```
+docs/logs/2026-12-03-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-section-4-objection-is-driven-and-p2-passes-with-the-registration-deleted-2026-12-03.md
+docs/research/unit-560cure-2026-12-03/RESULTS.md
+packages/server/src/__tests__/unit560cure-orphan-observer.test.ts
+packages/server/src/routes/stream-wait.ts
+```
+
+`git status --short` empty — no cripple residue, no scratch file left behind.
+
+Fire closed 09:3x PST.
