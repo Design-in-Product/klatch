@@ -16,6 +16,12 @@ import {
   getMessageArtifacts,
 } from '../db/queries.js';
 import { streamClaude, streamClaudeRoundtable, activeStreams, abortStream } from '../claude/client.js';
+// Imported from its own module, not from `claude/client.js`, and that is load-
+// bearing rather than tidy: 25 of the 60 server test files that mock
+// `../claude/client.js` mock it flat, with no `importOriginal`, so a new symbol
+// taken from that specifier is `undefined` in all 25 and this branch would throw
+// there instead of curing anything. See `claude/pending-turns.ts`.
+import { isTurnPending } from '../claude/pending-turns.js';
 import type { StreamEvent, Entity, Message } from '@klatch/shared';
 import { resolveMentions } from '@klatch/shared';
 import { getDb } from '../db/index.js';
@@ -332,7 +338,17 @@ app.get('/messages/:id/stream', (c) => {
       const pollInterval = 200;
       const deadline = Date.now() + maxWait;
 
-      while (Date.now() < deadline) {
+      // **The deadline is not the whole condition, and it never could have
+      // been.** `isTurnPending` is true while something in *this* process still
+      // intends to start this row's stream — a roundtable awaiting entity
+      // *i-1*, or a panel turn still building its history. While that holds, an
+      // expired deadline proves nothing, so the wait continues; the bound is the
+      // round's own lifetime, guaranteed by the `finally` at both claim sites.
+      // Theseus drove what the deadline alone costs (his Q1,
+      // `docs/research/unit-561falseorphan-2026-12-03`): a turn that had not
+      // started yet began against a row this branch had already marked `error`.
+      // Full reasoning in `claude/pending-turns.ts`.
+      while (Date.now() < deadline || isTurnPending(messageId)) {
         emitter = activeStreams.get(messageId);
         if (emitter) break;
 
@@ -356,9 +372,20 @@ app.get('/messages/:id/stream', (c) => {
       }
 
       if (!emitter) {
-        // Timed out waiting. The row is still `streaming` and no emitter ever
-        // appeared, which means this observer is looking at an **orphan**: a row
-        // whose stream died with the process that held its emitter.
+        // Timed out waiting, **and nothing in this process claims the row** —
+        // the loop above only exits while `isTurnPending` is false. Those two
+        // together mean this observer is looking at an **orphan**: a row whose
+        // stream died with the process that held its emitter.
+        //
+        // **The second half of that conjunction was added 2026-12-03, in the
+        // same day as the first.** Marking on the deadline alone was a
+        // disjunction masquerading as a proof — the comment forty-five lines up
+        // has always named the other cause — and Theseus drove the cost within
+        // hours (his Q1, `docs/research/unit-561falseorphan-2026-12-03`): a
+        // roundtable turn that had not started yet began against a row this
+        // branch had already marked `error`, with the client told `error` and
+        // closed. Both halves are necessary: the claim alone never fires after a
+        // restart, where the registry is empty by construction.
         //
         // **Until 2026-12-03 this branch sent `message_complete`** with
         // `content: final?.content ?? ''` and wrote nothing. Theseus drove what
@@ -390,17 +417,29 @@ app.get('/messages/:id/stream', (c) => {
         // premise is that these conversations are records you keep, a backstop
         // must not destroy the thing it is protecting. Hence `||`, not a
         // replacement.
+        //
+        // **And the event carries the same string the row does — one `const`,
+        // used twice, so the two cannot drift apart again.** They had already
+        // drifted: the write was conditional and the event was flat
+        // (`content: explanation`), which Theseus drove the same morning the
+        // cure landed (his P6) as *one row, two observers, two different
+        // bodies* — the watcher shown the explanation instead of text that
+        // exists, everyone who reloads shown the text. That is precisely the
+        // sentence this branch is built on — `error` is the only status under
+        // which both paths tell the truth about the same row — failing in the
+        // one case the `||` was added for.
         const final = getMessage(messageId);
         if (final && final.status === 'streaming') {
           const explanation =
             'This reply was interrupted — the server stopped before it finished, ' +
             'and nothing was left running to resume it.';
-          updateMessage(messageId, final.content || explanation, 'error');
+          const body = final.content || explanation;
+          updateMessage(messageId, body, 'error');
           await stream.writeSSE({
             data: JSON.stringify({
               type: 'error',
               messageId,
-              content: explanation,
+              content: body,
               ...carriedContextField(messageId),
             } satisfies StreamEvent),
           });

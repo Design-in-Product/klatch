@@ -6,6 +6,7 @@ import { DEFAULT_MODEL, isDefaultChannelPreamble, DEFAULT_CHANNEL_PREAMBLE } fro
 import { readFile, isTextFile, isImageFile, saveFile } from '../files/storage.js';
 import { buildCarriedContextBlock, RECALL_TOOL_NAME } from './carried-context.js';
 import { resolveRawJsonEnabled, writeRawJson } from './raw-json.js';
+import { claimPendingTurns, releasePendingTurns } from './pending-turns.js';
 import {
   recallFromOtherConversations,
   expandConversationRange,
@@ -1215,8 +1216,41 @@ async function streamClaudeCore(
  * Panel mode: stream a single entity's response in isolation.
  * Each entity sees only its own history + user messages.
  * Fire-and-forget (don't await) — streams in parallel.
+ *
+ * **The claim, and why this is a wrapper rather than a `try` around the body.**
+ * The row this streams was inserted and committed by the route before this
+ * function was called, so from the moment it exists until the moment this
+ * returns, that row is `streaming` with no emitter *for part of the time* — the
+ * registration is the first statement inside `streamClaudeCore`'s `try`, after
+ * the history, file lists, carried context and system prompt are built, and
+ * every one of those reads the database. The SSE route cannot tell that window
+ * from an orphan, so this claims the id for the whole call and releases it in a
+ * `finally`. A wrapper keeps the claim and its release adjacent and visible
+ * instead of thirty lines apart, and leaves the turn body — and all seven
+ * fire-and-forget call sites — untouched.
+ *
+ * The release in the `finally` also *improves* the throw path rather than only
+ * preserving it: the setup region below can throw (it is the shape unit-559
+ * cured one level down, and nothing protects it here), and when it does, the
+ * claim is released with the row still `streaming`, which is exactly the state
+ * the route now marks `error`.
  */
 export async function streamClaude(
+  channelId: string,
+  assistantMessageId: string,
+  entity: Entity,
+  channelPreamble?: string
+) {
+  claimPendingTurns([assistantMessageId]);
+  try {
+    await streamClaudePanelTurn(channelId, assistantMessageId, entity, channelPreamble);
+  } finally {
+    releasePendingTurns([assistantMessageId]);
+  }
+}
+
+/** The panel turn itself. Public behaviour lives on `streamClaude` above. */
+async function streamClaudePanelTurn(
   channelId: string,
   assistantMessageId: string,
   entity: Entity,
@@ -1294,6 +1328,12 @@ export async function streamClaudeRoundtable(
     cancelled: false,
   };
   activeRoundtables.set(channelId, roundtable);
+  // Claim every entity's row up front, for the whole round — the same list
+  // `activeRoundtables` already carries, for a different reader. This loop
+  // `await`s each entity in turn, so entity *i*'s row sits `streaming` with no
+  // emitter for as long as entities 1..i-1 take, and the SSE route cannot
+  // otherwise tell that state from an orphan. See `pending-turns.ts`.
+  claimPendingTurns(roundtable.messageIds);
 
   try {
     // Start with the shared history (all completed messages in the channel)
@@ -1372,5 +1412,10 @@ export async function streamClaudeRoundtable(
     }
   } finally {
     activeRoundtables.delete(channelId);
+    // In the `finally` and not after the loop: the throw path has to release
+    // too, or an orchestrator that dies mid-round leaves its remaining rows
+    // claimed forever and no observer ever marks them. That is the arm `P11`
+    // grades.
+    releasePendingTurns(roundtable.messageIds);
   }
 }
