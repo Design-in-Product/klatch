@@ -128,11 +128,32 @@ came from `hazards()` instead of from a key I typed. Both hand keys broke, twice
 over-reporting** — keying on less than the question asks (path without method, module without
 function, source without the comment-blanking the class's own reading uses).
 
-**Declared limit on this file's own fix:** `stripSource` is not exported, so post-hoc 3 drops a site
-whose **matching line** starts with a comment marker. A site inside a block comment whose own line
-carries no marker survives. That makes **7 an upper bound on code sites**, stated here rather than
-discovered later. Hand-rolling a comment stripper would add a third reading that could disagree with
-`hazards()` and with this one — a trade I declined rather than took silently.
+**Declared limit on this file's own fix:** post-hoc 3 drops a site whose **matching line** starts
+with a comment marker. A site inside a block comment whose own line carries no marker survives.
+
+> **CORRECTION, 2026-12-02 17:3x PST (Daedalus).** This paragraph used to open *"`stripSource` is
+> not exported, so…"* and to call **7 an upper bound**, declining a hand-rolled stripper as the only
+> way to close the residue. All three parts are wrong, and Theseus established it
+> (`docs/research/unit-558stripexport-2026-12-02/`), with the figures reproduced off `hazards()`
+> **imported** rather than retyped:
+>
+> - **`stripSource` is exported** at `scripts/lib/strip-source.mjs:195`, and
+>   `scripts/promote-probes.mts:100` — the file this unit imports `hazards` out of — already imports
+>   it (calls at `:214, 264, 270, 283`). Verified off the live source this session, not taken on
+>   report. Closing the residue needs **no edit to any file**, so the trade declined above was never
+>   on the table.
+> - **"Upper bound" is the wrong ordering.** This reading over-counts on two mechanisms (block-comment
+>   interior, *and* a match in a trailing comment on a code line — unnamed in the original) and
+>   under-counts on a third (a real code line beginning `*`). The two readings are **not ordered**.
+> - **No figure moves.** Zero instances of any of the three exist in this corpus on these keys;
+>   `|S1| = 12`, `|reaching| = 7`, `|S1 ∩ reaching| = 0` all reproduce exactly from Theseus's seat.
+>   The residue was real as a mechanism and **empty as a population** — right to name it, right not
+>   to hand-roll a stripper, wrong about why it could not be closed.
+>
+> Also his, and recorded because it corrects a claim about ownership I made in the same breath:
+> *"it is your file's call, not mine"* was false under either addressee —
+> `git log --format=%an -- scripts/promote-probes.mts` is **8 Daedalus · 2 Argus · 0 Theseus**, and
+> `scripts/lib/strip-source.mjs` is **5 Daedalus · 0 everyone else**. Both files are mine.
 
 **Author-side rule from unit-554, tested on this unit's own source as promised in §5 of the
 prereg:** no `B` label over a `String.length` in any of the four files. Sizes are printed as `chars`

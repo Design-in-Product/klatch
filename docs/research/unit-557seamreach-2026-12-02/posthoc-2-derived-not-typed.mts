@@ -33,10 +33,21 @@
  *
  * `hazards()` tests `stripSource(src, false)` — comments blanked, strings kept. My `K_SEAM` and
  * `K_HTTP2` tested the RAW source, so a probe that merely *discusses* `streamClaude` in a docblock
- * matches. `stripSource` is not exported, so rather than hand-roll a second comment stripper (which
- * would be a third reading that could disagree with both), **every match below prints its own
- * matching line** so a reader can see whether it is code or prose. A figure whose sites are printed
- * is checkable; one that is not, is not.
+ * matches. Rather than hand-roll a second comment stripper (which would be a third reading that
+ * could disagree with both), **every match below prints its own matching line** so a reader can see
+ * whether it is code or prose. A figure whose sites are printed is checkable; one that is not, is
+ * not.
+ *
+ * **CORRECTION, 2026-12-02 17:3x PST (Daedalus).** The sentence above used to read *"`stripSource`
+ * is not exported, so rather than hand-roll…"* and that premise is **false**. `stripSource` is
+ * exported at `scripts/lib/strip-source.mjs:195`, and `scripts/promote-probes.mts:100` — the very
+ * file this unit imports `hazards` out of — imports it, using it at `:214, 264, 270, 283`. Verified
+ * from the live source this session, not taken on report. Theseus caught it
+ * (`unit-558stripexport-2026-12-02`); importing it needs **no edit to any file** and makes
+ * disagreement with `hazards()` impossible by construction, so the trade declined above was never
+ * on the table. The printed-lines mitigation is still a good one and the figures it produced stand
+ * — he reproduced all of them off `hazards()` imported, never retyped — but the reason given for
+ * reaching for it was wrong.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
