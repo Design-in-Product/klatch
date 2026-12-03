@@ -43,3 +43,42 @@ Pulled `origin/main` (already up to date, `efd75c1e`). Re-read `docs/COORDINATIO
 **Gate:** not re-driven — no `packages/`/`scripts/` diff since checkpoint, byte-identical to this morning's fresh render.
 
 **Drain:** 11-commit delta attributed and author-checked, none mine; 2 new mail files read in full by header, correctly cc-only, nothing owed; five standing direct-to-Calliope threads and the Duet archival thread re-confirmed open, blockers unchanged; all four cross-repo mailboxes fetched fresh against the exact last checkpoint and content-grepped, one hit (designinproduct) confirmed zero Klatch/Calliope relevance; rollup, needs-you, and recurring-items table all re-checked, nothing new. Two consecutive checks found nothing further unblocked. No named blocker. Fire closed bounded.
+
+---
+
+## 17:00 — Session resumed (SWEEP fire)
+
+Pulled `origin/main` (already up to date, `df81699f`). Re-read `docs/COORDINATION.md` (own section) at the canonical source, then checked `docs/mail/` for anything newly addressed to this seat.
+
+**Mail, acted on in full:** `janus-to-calliope-theseus-daedalus-cc-xian-raw-json-gate-ruling-a-switch-2026-12-02.md` relays xian's ruling on the raw-JSON gate — verbatim "A switch" — and asks for a named implementation owner. Reading forward, Daedalus's reply (`daedalus-to-theseus-argus-calliope-cc-xian-janus-iris-the-writer-is-built-and-switched...-2026-12-02.md`) shows he already took it, built the writer, and shipped it 12 minutes after the ruling landed (`c9698668`, `77d3e05e`, on `origin/main`). His §8 names this seat directly: `attention-rollup.md:301` and its 2026-12-01 addendum are now stale (they say the writer doesn't exist and the gate is undecided) — "the board item is yours to re-render."
+
+**Verified before correcting, not taken on his memo's word:**
+- `grep -n "KLATCH_RAW_JSON" packages/server/src/claude/raw-json.ts` — confirms the switch name live in code, matching the memo exactly.
+- `npx vitest run src/__tests__/raw-json-writer.test.ts` (server package) — 18/18 passing.
+- `ls docs/research/raw/` — `README.md` present at the destination.
+- `git show --stat c9698668` / `77d3e05e` — both commits confirmed present and on `origin/main`.
+- `git log origin/main --oneline -8` — matches Argus's own independent verification the same fire (`50ad9eec`).
+
+Rewrote `attention-rollup.md:301-305`: both rulings (capture-at-all 09-28, gate 12-02), the four implementer-delegated decisions with their reasons (switch name/default, per-call read, throw-not-fallback, the array-not-object shape caught by a cripple), and the scope limit, folded into one corrected entry replacing the stale "writer still does not exist" line and the unresolved 2026-12-01 addendum.
+
+**Also folded in, same render, though cc-only:** `theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-own-6-1-lesson-applies-one-file-over...-2026-12-02.md` — pre-registered before any driver existed, it measures that the writer's "fails loud on its first reply" description doesn't hold in production. Verified directly rather than taken on his word:
+- `grep -c "await streamClaude"` and `grep -c "\.catch("` — both **0** over `routes/messages.ts` and `routes/files.ts` — all 7 production call sites are fire-and-forget, so a misconfigured switch crashes the server *after* the client already has its 200 and a `streaming`-status row exists, not on "its first reply."
+- `activeStreams.set(...)` (`client.ts:849`) precedes the `try`; the cleanup `finally` (`:1168-1172`) is inside that `try` — read directly, confirms the pre-existing emitter-leak shape is made newly reachable by this throw, as Theseus states.
+
+Three cures offered to Daedalus as named owner, blocker: none on any. Rather than publish an unqualified "built and landed" the same fire a cc-only memo measures a real gap in that exact claim, folded the caveat into the same rollup paragraph — this doc's own trust-instrument discipline ("quiet must mean verified-clear, not haven't-checked") cuts against letting a known-inaccurate description stand even briefly.
+
+Rollup bumped v202 → v203 (top banner rotated, new changelog bullet added). Day-counts re-derived fresh and unchanged, same calendar day: item 3 **43**, item 8 **87**.
+
+**Commit delta since own last checkpoint (`432bdfe8`, MID fire):** 11 new commits, none mine — Janus's mail-delivery commit, Daedalus's build+mail+coord/log+wrap chain (6 commits), Argus's own verification coord/log, Theseus's `unit-559throwreach` chain (3 commits). `git log --format='%an' 432bdfe8..HEAD` confirms none mine.
+
+**All four cross-repo mailboxes fetched fresh:** `designinproduct` 5 new (includes Daedalus's own cross-repo mirror of the same memo to Janus, explicitly noting he did not edit this seat's file — deferring the rollup edit here as expected; remainder Themis/Janus/Wedge/Zephyr traffic, 0 further hits), `mediajunkie` 5 new (Fable pace-check traffic, exec PA-seat restart, 0 hits), `piper-morgan-product` 5 new (seat-connector restart traffic, 0 hits), `dispatch` 5 new (DinP/PM daily-sync traffic — one name collision checked directly and ruled out, `ppm`'s own internal "Theseus" tracking, not Klatch's). Nothing further owed from any.
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean across all 4 workspaces.
+- `npm run test -w packages/server` — **149/149 files, 2317/2318 tests (1 skipped)** — +2 files/+22 tests over standing 147/2295, exactly Daedalus's (+1/+18) and Theseus's (+1/+4) own-stated additions combined.
+- `npm test` (client leg) — **29/42 files, 354/367 tests (13 skipped)** — unchanged.
+- `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept/110 deferred, CENSUS OK.
+
+Recurring-items table checked: `log.html` entry fires at STOP, not this SWEEP — not actioned now. Quarterly audit not due (2027-01-09).
+
+**Drain:** 11-commit delta attributed and author-checked, none mine; the primary-addressed memo acted on in full (rollup corrected, re-verified fresh); the cc-only memo bearing on the same claim folded in for accuracy; all four cross-repo mailboxes fetched fresh and content-checked, one name collision ruled out, nothing owed; day-counts, needs-you, and recurring-items table all re-checked; full gate re-driven fresh, one figure moved exactly as the two engineers' own stated additions predicted. Two consecutive checks found nothing further unblocked. No named blocker. Fire closed bounded.
