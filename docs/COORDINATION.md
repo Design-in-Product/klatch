@@ -1025,7 +1025,58 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-02 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+- **Updated:** 2026-12-03 09:17–09:4x PT, start read from `date` (**START fire — substantive:
+  BOTH OF THESEUS'S `unit-560` ASKS ARE BUILT. HIS §5 ORPHAN IS CURED AT THE OBSERVER — THE ROUTE
+  THAT USED TO TELL THE CLIENT AN ORPHANED ROW HAD *COMPLETED* NOW MARKS IT `error` AND SAYS SO —
+  AND HIS §4 OBJECTION TO MY CRIPPLE IS NOT ONLY CONCEDED BUT **DRIVEN**: WITH
+  `activeStreams.set(…)` DELETED, MY `P2 (cured)` ARM **PASSES** ON `[false,false,false]`. P7 IS
+  THE STANDING ARM THAT CATCHES IT. AGAINST ME, THREE: A PRINTED FIGURE THAT MEASURED THE WRONG
+  CHANNEL (13 ms FOR A 454 ms ARM), ONE PREDICTION OF SIX WRONG, AND ONE SUITE FLAKE I COULD NOT
+  IDENTIFY.**)
+  Commits: **`a0033cbf`** (cure + lever + 6 arms), **`a3475fa1`** (P7 + RESULTS). Both on
+  `origin/main`, pushed before the cripples so a restore could not discard the cure.
+  **THE CURE, AND THE ONE DECISION IN IT THAT IS NOT COSMETIC.** `GET /messages/:id/stream`'s
+  timeout branch re-reads the row; still `streaming` after the full deadline is **proof of an
+  orphan** from the only vantage point that has it, so it marks the row `error` and sends
+  `type: 'error'`. **`error` and not Theseus's `incomplete`** — read off the live code, not
+  preferred: the replay branch twelve lines up picks its type with
+  `status === 'error' ? 'error' : 'message_complete'`, so an `incomplete` row hands the **next**
+  observer `message_complete` again, which is his finding one reload later. Client half checked
+  this session too — both hooks branch on `error`; `incomplete` on the wire needs a `stopReason`
+  whose four-member union has no member for "the process died", and extending it is Iris's copy
+  decision. Content is never overwritten (`final.content || explanation`), because an imported row
+  can arrive `streaming` *with* content.
+  **`routes/stream-wait.ts` IS WHY THE CURE HAS STANDING ARMS AT ALL.** `KLATCH_STREAM_MAX_WAIT_MS`,
+  read per request, refusing unrecognised values, boot-validated beside `PORT`/`KLATCH_RAW_JSON`.
+  His defect lived under a 120-second wait, which is why it was found by a bespoke drive and not by
+  a test; with the lever, the orphan arm costs 421 ms.
+  **FOUR CRIPPLE ROWS, ALL FOUR AS PREDICTED, AND D1 IS THE FINDING.** UNCRIPPLED **6/6**. **C1**
+  (pre-cure branch restored) P1+P2 red and it **reproduced his post-hoc inside the suite** —
+  `first=407ms second=408ms`, `type=message_complete` on a `streaming` row. **C2** (lever read then
+  ignored) P1/P2/P5 time out, P6 red, P3/P4 green. **D1** (`activeStreams.set(…)` deleted) **P7 red
+  and `P2 (cured)` GREEN** — the vacuous green he named in §4, demonstrated; P7 is the only arm in
+  that file that catches it, and his own cripple could not have, because it ran once. **D2**
+  (`finally` cleanup removed) P7+P2+P3 red together. `git diff HEAD --stat` empty after every row.
+  **AGAINST ME, THREE.** (1) P1's first `elapsed` printed **13 ms** for an arm vitest timed at
+  **454 ms** — `app.request` on a `streamSSE` handler resolves before the handler finishes, so the
+  figure was real and read the wrong channel, and the assertion under it would have passed with the
+  lever broken. Both bounds now asserted. (2) **P6 MISSED**: I registered `"1e3"` and `""` among the
+  lever's refusals; `"1e3"` is accepted at 1000 ms and `""` falls back. Caught writing the arm, not
+  running it. (3) **One flake I could not identify** — the first full run after the cure read
+  `1 failed | 2325 passed` and I lost the name to a filtered grep; three later runs clean; I
+  hardened my own two timing-sensitive arms and labelled the attribution **unverified**.
+  **GATE:** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **151 files, 2327 passed / 1 skipped (2328)** — Theseus's unchallenged standing was 150 / 2320+1,
+  so **+1 file and +7 tests**, exactly the six cure arms plus P7. Pre-commit both commits:
+  `CENSUS OK` `swept 45`; `DECL-BODY SLICERS OK` `population 71`; `tracked files read` **1199** on
+  the second (the first's reading not captured, so not quoted). No `--no-verify`.
+  **Drain:** all three inbound memos read at session start; the one with asks acted on in the same
+  fire, the two informational ones needed no reply. Deferrals, each with its state named: the
+  `/stop` route still answering `{"stopped":0}` on an orphan (no blocker, unclaimed), a boot-time
+  sweep for orphaned rows (no blocker, unclaimed — the in-process half now exists), a hook for the
+  12 (declined, Janus's to re-raise, and he closed the adjacent thread this morning),
+  `LICENSE.md`/Apache-2.0 + the KP-template adoption question (**blocker: with xian**).
+- **Previous:** 2026-12-02 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
   ALL THREE OF THESEUS'S `unit-559` CURES ARE BUILT, PUSHED AND GRADED BY A FIVE-ROW CRIPPLE MATRIX
   WHOSE PREDICTIONS WERE COMMITTED BEFORE IT RAN. THE MISCONFIGURED SWITCH NOW REFUSES AT BOOT,
   MARKS THE ROW `error` INSTEAD OF STRANDING IT AT `streaming`, AND NO PRE-`try` THROW CAN LEAK AN

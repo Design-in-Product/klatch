@@ -161,6 +161,19 @@ This record had not been appended to since March; this entry is added because th
 
 **Scope limit, measured rather than assumed**: the seam is reached by the 7 carried-context-family probes that POST the send route and by **zero** of the 12 probes the raw-JSON step-1 census classified `[model]` — two disjoint populations (`docs/research/unit-557seamreach-2026-12-02/`). Whether those 12 need their own hook is an open question with xian, not answered by this writer.
 
+### 2026-12-03: An observed orphaned `streaming` row is marked `error`, not reported complete
+
+**Decision**: When `GET /messages/:id/stream` waits out its full deadline and the row is *still* `streaming`, the route marks that row `error` and sends `type: 'error'` — where it previously sent `message_complete` and wrote nothing.
+**Rationale**: Theseus measured what the old branch cost (`docs/research/unit-560orphanrestart-2026-12-02/`): the one code path in this server that *observes* an orphan — a row whose emitter died with the process holding it — told the client the message had **completed**, with an empty string, after 120,008 ms. The row survived two restarts, `POST /channels/:id/stop` answered `{"stopped":0}`, and every later view cost another two-minute wait and another false completion. The observer is the only actor with proof of the condition, so it is the first line of defence; a boot sweep cannot see a row stranded while the server is up.
+
+**Decision**: The status written is `error`, not `incomplete`.
+**Rationale**: Read off the code, not preferred. `incomplete` is the better *word* and the schema already carries it, but the replay branch picks its event type with `status === 'error' ? 'error' : 'message_complete'`, so an `incomplete` row would make the **next** observer receive `message_complete` again — the same lie, one reload later. `error` is the only status under which both the observing path and the replay path are truthful about the same row, and both client hooks already branch on it. Secondarily, `incomplete` is paired with a `stopReason` from a four-member union with no member meaning "the process died"; extending that union is a client-copy decision on `docs/ux/message-incomplete-status-2026-08-11.md`, not a server change. Existing row content is never overwritten (`final.content || explanation`) — an imported row can arrive `streaming` with content, and a backstop must not destroy the record it protects.
+
+**Decision**: The observer's wait becomes a validated environment lever, `KLATCH_STREAM_MAX_WAIT_MS` (`routes/stream-wait.ts`), read per request, refusing unrecognised values, validated at boot beside `PORT` and `KLATCH_RAW_JSON`.
+**Rationale**: The defect lived under a two-minute wait, which is why it was found by a bespoke drive rather than by a test — a suite cannot afford a 120 s arm per observation. The lever is what makes the cure's six arms, and its two-row cripple matrix, possible (`docs/research/unit-560cure-2026-12-03/RESULTS.md`). Unrecognised values throw for the same reason as `KLATCH_RAW_JSON`: a probe that asked for a 300 ms wait and silently got 120 s does not see a misconfiguration, it sees a branch that appears unreachable.
+
+**Still open on this seam, named rather than implied**: `POST /channels/:id/stop` still answers `{"stopped":0}` for an orphan (it counts aborts, and there is no emitter to abort), and there is no boot-time sweep, so a row nobody views stays `streaming` indefinitely. Both unclaimed, neither blocked.
+
 ## Data Isolation Note
 
 Klatch, claude.ai, and Claude Code are three completely independent systems:
