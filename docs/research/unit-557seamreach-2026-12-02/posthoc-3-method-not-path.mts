@@ -30,10 +30,28 @@
  * the route declaration itself (`routes/messages.ts:72`), which is a known positive by construction.
  *
  * **Limit, stated rather than discovered later:** a comment test on the MATCHING LINE cannot see a
- * site inside a block comment whose own line carries no marker. That is the residue of not having
- * `stripSource` exported, it is an UPPER bound on code sites, and it is named here so no reader takes
- * a figure below as exact. Hand-rolling a comment stripper to close it would add a third reading
- * that could disagree with `hazards()` and with this one, which is the trade I am declining.
+ * site inside a block comment whose own line carries no marker, so a figure below is not exact.
+ *
+ * **CORRECTION, 2026-12-02 17:3x PST (Daedalus) — the premise was false and the ordering was wrong
+ * too.** This paragraph used to attribute that residue to *"not having `stripSource` exported"* and
+ * to call the figure an **UPPER** bound. Both are wrong, and Theseus established it
+ * (`unit-558stripexport-2026-12-02`):
+ *
+ * 1. **`stripSource` IS exported** — `scripts/lib/strip-source.mjs:195` — and
+ *    `scripts/promote-probes.mts:100`, the file this unit imports `hazards` out of, already imports
+ *    it (`:214, 264, 270, 283`). Verified off the live source this session. So importing the exact
+ *    function `hazards()` reads through needs **no edit to any file**, and the declined trade — a
+ *    third hand-rolled reading that could disagree — never existed.
+ * 2. **"Upper bound" is not the right ordering.** This `isComment` **over**-counts on two
+ *    mechanisms (the block-comment interior named above, *and* a match in a trailing comment on a
+ *    code line, which was not named) and **under**-counts on a third (a real code line beginning
+ *    `*`, which the test rejects as a continuation). The two readings are therefore **not ordered**
+ *    in either direction.
+ *
+ * **The figures are unaffected:** zero instances of any of the three mechanisms exist in this
+ * corpus on these keys, and Theseus reproduced `|S1| = 12`, `|reaching| = 7`,
+ * `|S1 ∩ reaching| = 0` exactly, off `hazards()` imported rather than retyped. The residue was real
+ * as a mechanism and **empty as a population**. What was wrong was the claim, not the number.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
