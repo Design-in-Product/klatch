@@ -223,8 +223,42 @@ app.post('/messages/:id/stop', (c) => {
 app.post('/channels/:channelId/stop', (c) => {
   const channelId = c.req.param('channelId');
 
-  // Find all active streams for streaming messages in this channel
-  const messages = getMessages(channelId).filter((m) => m.status === 'streaming');
+  // Find every row in this channel that **something might be streaming** —
+  // which is not the same question as "which rows say `streaming`".
+  //
+  // This route used to ask the database and then ask memory to act on the
+  // answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which
+  // decides from `activeAnthropicStreams`. Those two authorities can disagree,
+  // and when they do this route believed the row. Theseus measured the cost on
+  // 2026-12-03 (`docs/research/unit-564sharedb-2026-12-03`, his P8): a second
+  // server booting on the same `klatch.db` ran the boot sweep over the first
+  // one's **live** rows, and the Stop button on the live server then answered
+  // `{"stopped":0}` against an in-unit foil's `{"stopped":1}` — same server,
+  // same route, same round still running, the one measured exit from a hung
+  // round gone. His sentence, and it is the general form: *any writer that
+  // moves a row out of `streaming` while the round runs disarms the button,
+  // and the sweep is merely the first such writer to exist.*
+  //
+  // So the selector is a **union**, and both halves are load-bearing:
+  //
+  // - `isTurnPending` is this process saying it still intends to stream the
+  //   row (`claude/pending-turns.ts`) — claimed for the whole round up front by
+  //   `streamClaudeRoundtable`, and for its one id by `streamClaude`. It is the
+  //   only half that survives another writer rewriting the row.
+  // - `status === 'streaming'` is retained and is not dead weight: a row left
+  //   `streaming` by a process that is **gone** is unclaimed, and `abortStream`
+  //   answering `false` for it is the correct reading rather than a missed one.
+  //   It is also what keeps this cure from depending on a claim ever being
+  //   registered — 25 of the 60 server test files mock `../claude/client.js`
+  //   flat, so in those the registry is never written and this route must still
+  //   behave exactly as it did.
+  //
+  // Residue, named: the union is still **anchored on the channel's rows**, so a
+  // claimed id whose row was deleted is invisible here. Curing that needs a
+  // channel-keyed live registry, and exporting one from `client.ts` is the
+  // flat-mock hazard `pending-turns.ts` was moved out of that file to avoid.
+  const messages = getMessages(channelId).filter(
+    (m) => m.status === 'streaming' || isTurnPending(m.id));
   let stopped = 0;
   for (const msg of messages) {
     if (abortStream(msg.id)) stopped++;

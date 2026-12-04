@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { EventEmitter } from 'events';
-import { getMessages, getChannel, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, createCarriedContextArtifact, createToolUseArtifact, createFileWithMessageRef, getChannelFiles, getProjectFiles } from '../db/queries.js';
+import { getMessage, getMessages, getChannel, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, createCarriedContextArtifact, createToolUseArtifact, createFileWithMessageRef, getChannelFiles, getProjectFiles } from '../db/queries.js';
 import type { Entity, Channel, Project, Message, MessageArtifact, MessageStopReason, StreamEvent } from '@klatch/shared';
 import { DEFAULT_MODEL, isDefaultChannelPreamble, DEFAULT_CHANNEL_PREAMBLE } from '@klatch/shared';
 import { readFile, isTextFile, isImageFile, saveFile } from '../files/storage.js';
@@ -98,21 +98,62 @@ export function abortStream(messageId: string): boolean {
       roundtable.cancelled = true;
       // Mark any not-yet-started placeholders as complete (empty)
       for (const id of roundtable.messageIds) {
-        if (id !== messageId && !activeAnthropicStreams.has(id)) {
-          // This entity hasn't started yet — clean up its placeholder
-          const emitter = activeStreams.get(id);
-          if (emitter) {
-            updateMessage(id, '', 'complete');
-            emitter.emit('data', {
-              type: 'message_complete',
-              messageId: id,
-              content: '',
-            });
-            activeStreams.delete(id);
-          } else {
-            // No emitter yet (hasn't been created) — just mark DB
-            updateMessage(id, '', 'complete');
-          }
+        if (id === messageId) continue;
+
+        // **Only a row that is still `streaming` is this function's to
+        // resolve, and `!activeAnthropicStreams.has(id)` was never that
+        // test.**
+        //
+        // The guard used to be the absence of an Anthropic stream alone,
+        // under the comment below — and that is false of *two* populations,
+        // not one: ids that never started (the placeholders meant here) and
+        // ids that **already finished**, because the per-turn `finally` at the
+        // bottom of `streamClaudeCore` deletes the entry as the turn ends. So
+        // an unconditional `updateMessage(id, '', 'complete')` reached a
+        // finished reply. Measured 2026-12-04, probe in
+        // `docs/research/unit-565chanstop-2026-12-04/PREREG.md` §2: a 2-entity
+        // roundtable where entity 1 completed with 23 characters, Stop pressed
+        // on entity 2 — **entity 1's stored reply came back 0 characters.**
+        // No shared database, no boot sweep, no import; the ordinary path. In
+        // an app whose premise is that these conversations are records you
+        // keep, an abort must not be able to erase one.
+        //
+        // Theseus's 12-03 §2 bullet 3 is the other member of the same class
+        // from the other direction: a never-started placeholder whose row the
+        // boot sweep had already marked `error` with the interruption text,
+        // flipped by this write to `complete` with nothing in it — his words,
+        // *the 560 lie, on top of a correct error.*
+        //
+        // `streaming` is the right predicate rather than "not `complete`"
+        // because the branch exists for one state — a placeholder inserted by
+        // the route and not yet spoken for. Any other status means some other
+        // writer (this process's own completed turn, the boot sweep, the SSE
+        // route's orphan branch) has already resolved the row, and this
+        // function has no standing to speak for it.
+        const row = getMessage(id);
+        if (row?.status !== 'streaming') continue;
+
+        // Content is carried through rather than blanked, the same `||`
+        // discipline as `db/boot-sweep.ts` and the route's orphan branch: a
+        // row can arrive `streaming` *with* text (an import —
+        // `import/klatch-import.ts`), and a cancel is not a reason to destroy
+        // it. A true placeholder is empty, so for the population this branch
+        // is actually for, this is the old `''` by another route.
+        const carried = row.content ?? '';
+
+        // This entity hasn't started yet — clean up its placeholder
+        const emitter = activeStreams.get(id);
+        if (emitter) {
+          updateMessage(id, carried, 'complete');
+          emitter.emit('data', {
+            type: 'message_complete',
+            messageId: id,
+            content: carried,
+          });
+          activeStreams.delete(id);
+        } else {
+          // No emitter yet (hasn't been created) — just mark DB
+          updateMessage(id, carried, 'complete');
         }
       }
       break;
