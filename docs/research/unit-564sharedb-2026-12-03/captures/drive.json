@@ -1,0 +1,255 @@
+{
+  "startedAt": "2026-12-04T03:52:11.893Z",
+  "portA": 54564,
+  "portSecond": 54566,
+  "sinkPort": 54565,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-564-f4bdcc86/klatch.db",
+  "model": "claude-opus-5",
+  "explanationUnderTest": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+  "atMark": {
+    "sink": {
+      "connections": 2
+    },
+    "rt1": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "rt2": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "ctl": {
+      "planted": {
+        "status": "error",
+        "len": 75,
+        "isExplanation": false,
+        "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+      },
+      "kp": {
+        "status": "complete",
+        "len": 23,
+        "isExplanation": false,
+        "head": "KP BODY, A FINISHED ROW"
+      }
+    }
+  },
+  "P7a": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    },
+    "rt2RowsAfter": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    }
+  },
+  "streamingBeforeSecondBoot": {
+    "count": 2,
+    "ids": [
+      "dc728510-2867-4c93-bba6-5571f0c8e888",
+      "3c38cc7c-55d2-4202-b25c-51d050b4b7db"
+    ],
+    "which": [
+      "rt1-entity1 (LIVE, in-request)",
+      "rt1-entity2 (LIVE, turn pending)"
+    ]
+  },
+  "P4": {
+    "lever": "KLATCH_BOOT_SWEEP=0",
+    "markedLine": null,
+    "sinkAfter": {
+      "connections": 3
+    },
+    "rt1": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "ctl": {
+      "planted": {
+        "status": "error",
+        "len": 75,
+        "isExplanation": false,
+        "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+      }
+    }
+  },
+  "subject": {
+    "lever": "unset (shipped default)",
+    "P3_markedLine": "Marked 2 interrupted replies left behind by a previous run.",
+    "P5_sinkAfter": {
+      "connections": 3
+    },
+    "P2_rt1": {
+      "entity1": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      },
+      "entity2": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      }
+    },
+    "P1_ctl": {
+      "planted": {
+        "status": "error",
+        "len": 75,
+        "isExplanation": false,
+        "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+      },
+      "kp": {
+        "status": "complete",
+        "len": 23,
+        "isExplanation": false,
+        "head": "KP BODY, A FINISHED ROW"
+      }
+    },
+    "secondServerAlive": true,
+    "RIVAL2_readFromSecondProcess": [
+      {
+        "id": "dc728510-2867-4c93-bba6-5571f0c8e888",
+        "status": "error",
+        "len": 110
+      },
+      {
+        "id": "3c38cc7c-55d2-4202-b25c-51d050b4b7db",
+        "status": "error",
+        "len": 110
+      }
+    ]
+  },
+  "P6": {
+    "ms": 4,
+    "capped": false,
+    "count": 1,
+    "types": [
+      "error"
+    ],
+    "firstContentIsExplanation": true,
+    "events": [
+      {
+        "type": "error",
+        "messageId": "3c38cc7c-55d2-4202-b25c-51d050b4b7db",
+        "content": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it."
+      }
+    ]
+  },
+  "P7": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 0
+      }
+    },
+    "rowsAfter": {
+      "entity1": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      },
+      "entity2": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      }
+    }
+  },
+  "P8": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": true
+      }
+    }
+  },
+  "P9": {
+    "rowsAfter": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "sinkAfter": {
+      "connections": 4
+    }
+  },
+  "P10": {
+    "counts": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    },
+    "expected": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    }
+  },
+  "ids": {
+    "rt1": "dde80f97-042d-4f60-947b-ee3915cb20b1",
+    "rt2": "a80b8f32-f1f9-47a2-82f4-08405b9709b9",
+    "ctlCh": "86bfcf4e-0e44-4e65-841a-9e769da83b1c",
+    "r1a1": "dc728510-2867-4c93-bba6-5571f0c8e888",
+    "r1a2": "3c38cc7c-55d2-4202-b25c-51d050b4b7db",
+    "r2a1": "670f1b0f-c0c1-4c88-a972-6c3438584c79",
+    "r2a2": "22025866-0720-4bf9-8ae8-d8a65d70baeb",
+    "plantedId": "c66a1993-ac47-4ca5-a266-dab2dcfdf825",
+    "kpId": "43ef9b0c-98e7-4328-aeef-9716c6b1764a"
+  },
+  "finishedAt": "2026-12-04T03:52:22.611Z"
+}

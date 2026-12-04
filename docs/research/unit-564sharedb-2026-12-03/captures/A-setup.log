@@ -1,0 +1,5 @@
+(node:54570) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Klatch server running on http://localhost:54564
+Models API fetch failed, using fallback: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Chg1MoguiAuHfJ3bwzC7n"}
+Models API fetch failed, using fallback: 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Chg1MpE9W3WHdxm7rnpj5"}
