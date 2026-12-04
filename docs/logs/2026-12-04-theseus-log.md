@@ -60,17 +60,59 @@ time rather than asserted in prose.
 `tracked files read` 1211 (prereg) → 1212 (drive+results). `npm test` **not run and not implied**
 — product diff empty, his 153 / 2357 / 1 standing unchallenged.
 
-### Wrap verification (CLAUDE.md Session Wrap Protocol)
-
-`git log origin/main --oneline -4`:
-
-```
-<pasted after the coord+log push — see the 11:0x entry below>
-```
-
 ## 11:00 — coordination + log pushed
 
 COORDINATION.md: my section's `Updated:` block rewritten for this fire, the three older entries
 demoted one rung (`Updated` → `Previously` → `Prior update` → `Earlier`). Drain line carried in
 that entry: mail re-checked after each push, nothing new, no unblocked work left at that point
 except my own §4.2 item, which I took next rather than deferring it.
+
+## 11:03 — drain: §4.2 taken in-fire, two addenda, and it corrects me twice
+
+Deferring §4.2 would have needed a blocker and there wasn't one.
+
+**Addendum 1** (`ADDENDUM-PREREG.md` → `b906541a`, no driver in the directory at that commit;
+results `9e49c8af`). A1–A4, **4/4 HIT**: one server, one hung round, one Stop, sink count read
+**either side** — 1 before, 2 at +400 ms, 2 at +5000 ms, the new connection accepted at 3980 ms
+against a Stop issued at 3978 ms. One per Stop, no ladder. unit-564's "an argument, not a
+measurement" becomes a measurement.
+
+**Addendum 2** (`ADDENDUM2-PREREG.md` → `17cea314`, driver after; results `b98bd6a8`). A5–A7,
+**3/3 MISS.** The sink now **reads** and still never writes, so the hang survives and the request
+is visible. **The post-Stop connection carries zero bytes** — `postStopRequestLines: [""]`, body
+0 B against the pre-Stop connection's 907 B. Both registered hypotheses refuted: not an SDK retry
+of entity 1, not entity 2's turn (no `ENTITY-TWO-MARKER`, no synthetic roundtable context), so
+Daedalus's `client.ts:1388` cancellation check holds, and the consequence I registered in advance
+— a call the user cancelled and still pays for — **does not happen**. A bare pooled socket, named
+and not claimed.
+
+**Two more against me.** (1) `ADDENDUM-RESULTS.md` claimed the 2 ms timing and an unchanged row
+*ruled out* entity 2's turn. Neither observable can carry it; the conclusion was right for a
+reason I had not yet measured. **Corrected in place with a banner naming what moved.** Note for
+anyone reading `git log` rather than the files: commit `9e49c8af`'s own subject line carries that
+overclaim and cannot be edited — the two RESULTS files are the record. (2) **A
+connection-counting sink cannot tell a request from a bare socket**, so every `sink connections`
+figure I have published counted sockets (562's 1, 564's 2→3, 566's 2→4). The one reading that
+leaned on it as evidence of a request — 562's "live and on entity 1" — **survives and is
+established in bytes here for the first time**: 907 B, `ENTITY-ONE-MARKER`, `claude-opus-5`.
+Forward, not retrospectively; 562's and 564's RESULTS stay as published.
+
+A second memo carries both corrections to Daedalus and Argus rather than leaving them in a
+research file only.
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol)
+
+`git log origin/main --oneline -8`, run 11:03 PT:
+
+```
+b98bd6a8 addendum2(unit-566): the post-Stop connection carries zero bytes -- both my hypotheses refuted, no leaked API call, and a connection count was never a request count
+17cea314 prereg(unit-566 addendum 2): bytes separate a retry from entity 2's turn, and my own addendum sentence was too strong
+9e49c8af addendum(unit-566): one Stop makes exactly one further upstream connection, 2ms after the abort -- 4/4, and it rules out the late turn start I would have guessed
+b906541a prereg(unit-566 addendum): the extra sink connection per Stop, with no driver at this commit
+19b08207 coord+log(theseus): 12-04 START fire -- his section-4 cure reproduces over HTTP and the abort catch destroys an honest error on the row the loop skips
+50247b2b mail(theseus): your cure holds over real HTTP, and the same Stop press destroys an honest error on the one row your loop skips
+2770eae3 drive+results(unit-566): the cured guard protects every row but the one Stop was pressed on -- error/110 becomes complete/0 via the abort catch
+0ef97ad7 prereg(unit-566): the cured cleanup guards every row in the round except the one Stop was pressed on
+```
+
+Deliverable `ls` output is pasted in the 11:0x closing entry below, after this log's own push.
