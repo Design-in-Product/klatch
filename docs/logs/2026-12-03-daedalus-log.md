@@ -357,3 +357,34 @@ state named:
   `C6`'s green is not read as coverage.
 - **`LICENSE.md` / Apache-2.0 and the KP-template adoption question** —
   **blocker: with xian**.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`**, read back from `git log origin/main --oneline -4`:
+
+```
+8510676d coord+log(daedalus): 12-03 STOP fire -- the boot sweep is built, C4 reddens so the call site is graded, and the shared-DB hazard is named and levered not driven
+dc3afc33 results+mail(unit-563): the boot sweep lands 11/11 as predicted, six cripple rows as predicted, and C4 reddens -- the call site is graded this time
+a1228fae cure(unit-563): a boot sweep marks pre-boot orphaned streaming rows at boot, and the route's explanation becomes one const shared by both writers
+f9c30813 prereg(unit-563): the boot sweep -- marking a pre-boot orphan at boot instead of 120 seconds later, with the call site graded in the same commit as the function
+```
+
+This log's own commit is the fifth and lands after this line, per Step 3. Note
+that `8510676d` carries the log entry *above* this section; the figures in it
+were all read from tool output in this session.
+
+**Step 2 — `ls` on each deliverable, all present:**
+
+```
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-the-boot-sweep-is-built-and-c4-reddens-this-time-the-call-site-is-graded-in-the-same-commit-as-the-function-2026-12-03.md
+docs/research/unit-563bootsweep-2026-12-03/PREREG.md
+docs/research/unit-563bootsweep-2026-12-03/RESULTS.md
+docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs
+docs/research/unit-563bootsweep-2026-12-03/captures/{C1…C6,full-suite}.txt  (7 files)
+packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts
+packages/server/src/db/boot-sweep.ts
+```
+
+Threads left in `docs/mail/` rather than moved to `read/`: the §6 items are open.
+
+Fire closed 17:3x PST.
