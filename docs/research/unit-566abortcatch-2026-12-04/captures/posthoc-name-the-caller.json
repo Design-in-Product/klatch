@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-12-04T19:01:40.029Z",
+  "portA": 54684,
+  "sinkPort": 54685,
+  "model": "claude-opus-5",
+  "stop": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    },
+    "atMs": 4552
+  },
+  "A5": {
+    "connectionsBefore": 1,
+    "connectionsTotal": 2,
+    "postStopRequestLines": [
+      ""
+    ],
+    "postStopAcceptedAtMs": [
+      4554
+    ]
+  },
+  "A6": {
+    "pre": [
+      {
+        "namesEntityOne": true,
+        "namesEntityTwo": false,
+        "hasSyntheticRoundtableContext": false,
+        "model": "claude-opus-5",
+        "messageCount": 1
+      }
+    ],
+    "post": [
+      {
+        "namesEntityOne": false,
+        "namesEntityTwo": false,
+        "hasSyntheticRoundtableContext": false,
+        "model": null,
+        "messageCount": null
+      }
+    ]
+  },
+  "A7": {
+    "preBodyBytes": [
+      907
+    ],
+    "postBodyBytes": [
+      0
+    ],
+    "identicalToPre": [
+      false
+    ]
+  },
+  "rowsAfter": {
+    "entity1": {
+      "status": "complete",
+      "len": 0
+    },
+    "entity2": {
+      "status": "complete",
+      "len": 0
+    }
+  },
+  "ids": {
+    "rt": "e1c0c3b3-071b-4429-b992-b51c09b22d39",
+    "a1": "4ca78490-42d0-4342-a7d5-e6ce17c11896",
+    "a2": "9b393e29-a42b-4e91-8a95-5a66dcaeef34"
+  },
+  "finishedAt": "2026-12-04T19:01:49.600Z"
+}

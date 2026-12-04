@@ -27,6 +27,14 @@ A4 +5000ms: entity1 {"status":"complete","len":0}  entity2 {"status":"complete",
 | **A3** | 2 at +5000 ms — one per Stop, not a ladder | **2** | **HIT** |
 | **A4** | entity 2 `complete`/0 at both reads, unchanged | `complete`/0 at +400 ms and +5000 ms | **HIT** |
 
+> **CORRECTED IN THE SAME FIRE — see `ADDENDUM2-RESULTS.md`.** The section below says the 2 ms
+> interval and A4's unchanged row *rule out* entity 2's turn starting despite
+> `roundtable.cancelled`. **Neither observable can carry that.** A turn hanging on a sink that
+> never answers writes nothing, and a turn that ignored the check would start at ~0 ms as well.
+> Addendum 2 settled it on bytes instead: the post-Stop connection carries **zero** of them, so
+> there is no request from either entity — the conclusion holds, the argument for it here does
+> not. The counts below are unchanged and stand.
+
 ## What this settles, and it is narrower than it looks
 
 **One Stop makes exactly one further upstream connection**, and the registered
