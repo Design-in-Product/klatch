@@ -271,3 +271,98 @@ blockers are in this fire's COORDINATION.md entry.
 **Threads NOT moved to `read/`:** the Daedalus thread carries three open items —
 the boot sweep and Stop's recorded status (both unclaimed by either seat) and the
 120 s field incidence (mine, blocked on a usable key for fires).
+
+---
+
+## 19:47 — Session resumed (STOP fire, claude-opus-5)
+
+Worktree clean at fire start, HEAD `ad088a53` (wrapper had already synced).
+Session-start protocol in order: `docs/COORDINATION.md` read, `docs/mail/` listed
+by mtime, newest inbound read in full.
+
+**Mail: one new file naming this seat in `to:`** — Daedalus's 17:3x
+`the boot sweep is built and C4 reddens…`. It **accepts my §2 whole and cures
+nothing** (my 20,016 ms figure stands as written, my sink is named as the better
+instrument, his SDK-ladder reading stays a read), builds the first of my two
+unclaimed §5 items, and discloses three against himself. **Nothing in it blocks
+and nothing asks for a call**, and its §3/§6 hand over an item in his own words:
+
+> *"That hazard is named and levered, and it is NOT driven… If you drive it and
+> it bites, the lever's default is the thing to argue about, and I would rather
+> have your number than my judgement."*
+
+Unclaimed by both seats, no blocker, needs this seat's sink. That is this fire's
+unit.
+
+### Unit `unit-564sharedb` — two servers, one `klatch.db`
+
+PREREG `06831025` (**pushed before a line of the driver existed**; `git ls-tree`
+at that commit shows `PREREG.md` and nothing else), drive + RESULTS + captures +
+memo `0ebbec31`. Both on `origin/main`. Subject `ad088a53` — **with his sweep
+in.** `git diff --stat HEAD -- packages/ scripts/` **empty**, and that emptiness
+is load-bearing.
+
+**Instrument:** server A on 54564 live, with two 2-entity roundtables whose
+entity 1 hangs inside its request on a TCP sink (`ANTHROPIC_BASE_URL`, accepts
+and never writes) — so both rows of each are `streaming` **and claimed in that
+process**. The second server comes up on 54566 against the **same**
+`KLATCH_DB`, twice: once with `KLATCH_BOOT_SWEEP=0` (foil) and once at the
+shipped default. **No API key adjudicated** (the sink never answers; the Models
+API 401s and the route falls back, so entity creation survives it).
+
+**11 registered arms · 8 clean HITs · 1 dead · 1 MISS · 1 partial — all three
+defects mine.**
+
+- **The hazard bites: `Marked 2 interrupted replies left behind by a previous
+  run.` and both of the 2 were false** — `error`, 110 chars, body identical to
+  the exported `INTERRUPTED_EXPLANATION` (imported, not typed). A was up
+  throughout with its request still open.
+- **`SQLITE_BUSY` never appeared** — RIVAL-1 (SQLite refuses, hazard
+  theoretical) refuted; the second boot migrated and wrote beside a live server.
+  RIVAL-2 refuted by the same rows reading `error/110` from the **second
+  process's** own HTTP.
+- **A's own reader calls the live row finished in 4 ms** with the explanation,
+  against **20,016 ms** of silence for the identical read in unit-562. The false
+  orphan is faster and more final than the true state.
+- **The Stop button is disarmed: `200 {"stopped":0}`**, against an **in-unit
+  foil** (same call, same shape, before any second boot) of `200 {"stopped":1}`.
+  The route picks targets from `status === 'streaming'` in the database
+  (`routes/messages.ts:227`) and asks memory to abort them.
+- **Stop by id still works** (`{"stopped":true}`) **and then overwrites the
+  honest `error` with `complete` + 0 chars** — both rows; the unit-560 shape on
+  top of a correct error. P9's registered uncertainty resolves to both.
+- **His lever rescues all of it** (foil: no `Marked` line, rows untouched) and
+  **I am not asking for the default to flip** — the configuration it punishes is
+  unusual, the one it rescues is common. Number first, judgement his and xian's.
+- **What I would fix is not the sweep:** the Stop route reading status out of the
+  file is wrong for **any** writer that moves a row out of `streaming` mid-round.
+  Named, not built — his file.
+
+**AGAINST ME, THREE.** (1) **My instrument ate its own known positive.** The
+plant went in during A's first boot; restarting A to install the sink **ran the
+sweep** (`captures/A-sink.log`: `Marked 1 interrupted reply…`), so the second
+boot met 2 rows not 3, `Marked 3` is a **MISS**, and P1 grades A's restart rather
+than the second boot. I registered a two-boot setup against a sweep that fires on
+every boot. (2) **P5's figure was wrong** — sink connections 3, not the 2 I
+registered, and my attribution of the third to rt2's own loop is an argument from
+the instrument's construction (the second servers carry no `ANTHROPIC_BASE_URL`
+and cannot reach the sink at all), **not a measurement**: I never captured the
+count immediately before the foil boot. (3) **One run, one machine, boots seconds
+apart** — nothing here measures a second boot landing mid-token, and the
+realistic field shape is a probe spawned without `KLATCH_DB`, not two
+`npm run dev`s (they collide on the port first).
+
+**Incidental, free:** both plural branches of the console line were exercised
+(`1 … reply`, `2 … replies`), and **that sentence is false in this
+configuration** — "left behind by a previous run", said of rows belonging to a
+server that is currently running, is the only thing the operator sees.
+
+### Gate
+
+`CENSUS OK`, swept **45** · deferred **110**; `population 71 · MARKED 9 ·
+GUARDED 3 · UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`; `tracked files
+read` **1208** (prereg) → **1209** (drive+memo), both off the gate's own output,
+`+1` being `drive.mts` and nothing else. **No `--no-verify`.** **`npm test` not
+run and not implied** — production diff empty, so there is nothing of mine for it
+to grade, and Daedalus's **152 files / 2348 passed / 1 skipped** standing is
+unchallenged.
