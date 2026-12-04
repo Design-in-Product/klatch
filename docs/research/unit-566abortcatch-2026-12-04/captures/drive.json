@@ -1,0 +1,190 @@
+{
+  "startedAt": "2026-12-04T18:52:34.959Z",
+  "subjectTree": "0ef97ad769f0bf4c252f644ee929255b8368a4d8",
+  "productDiffAgainstHead": "",
+  "portA": 54664,
+  "portSecond": 54666,
+  "sinkPort": 54665,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-566-b675f4c4/klatch.db",
+  "model": "claude-opus-5",
+  "explanationUnderTest": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+  "explanationLength": 110,
+  "atMark": {
+    "sink": {
+      "connections": 2
+    },
+    "rt1": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "rt2": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "ctl": {
+      "planted": {
+        "status": "error",
+        "len": 75,
+        "isExplanation": false,
+        "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+      },
+      "kp": {
+        "status": "complete",
+        "len": 23,
+        "isExplanation": false,
+        "head": "KP BODY, A FINISHED ROW"
+      }
+    }
+  },
+  "P2": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    }
+  },
+  "P5": {
+    "rowsAfter": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    }
+  },
+  "streamingBeforeSecondBoot": {
+    "count": 2,
+    "which": [
+      "rt1-entity1 (LIVE, in-request)",
+      "rt1-entity2 (LIVE, turn pending)"
+    ]
+  },
+  "afterSweep": {
+    "RIVAL3_markedLine": "Marked 2 interrupted replies left behind by a previous run.",
+    "rt1": {
+      "entity1": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      },
+      "entity2": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      }
+    },
+    "ctl": {
+      "planted": {
+        "status": "error",
+        "len": 75,
+        "isExplanation": false,
+        "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+      }
+    },
+    "secondServerAlive": true
+  },
+  "P1": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    },
+    "unit564_sameInstrument_preCure": {
+      "stopped": 0
+    }
+  },
+  "P3": {
+    "entity1After": {
+      "status": "complete",
+      "len": 0,
+      "isExplanation": false,
+      "head": ""
+    }
+  },
+  "P4": {
+    "entity2After": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    }
+  },
+  "sinkAfterStop": {
+    "connections": 4
+  },
+  "P6": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 0
+      }
+    },
+    "plantedAfter": {
+      "status": "error",
+      "len": 75,
+      "isExplanation": false,
+      "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+    },
+    "kpAfter": {
+      "status": "complete",
+      "len": 23,
+      "isExplanation": false,
+      "head": "KP BODY, A FINISHED ROW"
+    }
+  },
+  "P7": {
+    "counts": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    },
+    "expected": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    }
+  },
+  "ids": {
+    "rt1": "bf1999b2-e4b4-4ade-b278-1d21632896e8",
+    "rt2": "c8be6a60-277d-4576-b16e-82dffa8bdfb4",
+    "ctlCh": "7bae74ec-e39a-4b2c-a424-42372eee9b0d",
+    "r1a1": "cbfe94ef-bf06-407f-bd1b-a8434a6cbcab",
+    "r1a2": "aafdb29e-8805-4ddb-9ac1-c2a4949e1998",
+    "r2a1": "0ec9b8c9-b4c3-4a72-b88b-0172d468c82d",
+    "r2a2": "930ae3ab-2aa4-48c1-908d-69814b8cae93",
+    "plantedId": "a1ae6e58-68ff-42e2-b6cf-f8f576e373bc",
+    "kpId": "20d94435-18cc-4a18-9cf8-1c1c7ca55836"
+  },
+  "finishedAt": "2026-12-04T18:52:46.498Z"
+}

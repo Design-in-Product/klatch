@@ -1,0 +1,31 @@
+
+unit-566abortcatch — DRIVE   (cured tree, over HTTP, two servers, one klatch.db)
+subject tree: 0ef97ad769f0bf4c252f644ee929255b8368a4d8   model: claude-opus-5
+product diff vs HEAD (packages/, scripts/): ""
+explanation under test: 110 chars, imported
+
+at mark: sink connections=2
+  rt1 entity1 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  rt1 entity2 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  ctl planted {"status":"error","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+
+P2 FOIL  stop rt2 BEFORE any second boot: HTTP 200 {"stopped":1}
+P5       rt2 rows after that stop: {"entity1":{"status":"complete","len":0,"isExplanation":false,"head":""},"entity2":{"status":"complete","len":0,"isExplanation":false,"head":""}}
+streaming rows the second boot will meet: 2 — ["rt1-entity1 (LIVE, in-request)","rt1-entity2 (LIVE, turn pending)"]
+
+RIVAL3   second server's own line: "Marked 2 interrupted replies left behind by a previous run."
+RIVAL1   rt1 BEFORE the stop: entity1 {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+                              entity2 {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+
+P1 SUBJECT stop rt1 AFTER the sweep: HTTP 200 {"stopped":1}   (unit-564, same instrument, pre-cure: {"stopped":0})
+P3 DEFECT  rt1 entity1 (the aborted id)  {"status":"complete","len":0,"isExplanation":false,"head":""}
+P4 CURE    rt1 entity2 (same call)       {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+           sink connections after: 4
+
+P6 unclaimed planted row's channel: HTTP 200 {"stopped":0}
+   planted after {"status":"error","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+   KP after      {"status":"complete","len":23,"isExplanation":false,"head":"KP BODY, A FINISHED ROW"}
+
+P7 counts {"rt1":3,"rt2":3,"ctl":2} expected {"rt1":3,"rt2":3,"ctl":2}
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-566abortcatch-2026-12-04/captures/drive.json
