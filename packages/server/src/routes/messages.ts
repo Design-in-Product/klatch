@@ -27,6 +27,11 @@ import { resolveMentions } from '@klatch/shared';
 import { getDb } from '../db/index.js';
 import { readJsonBody } from './json-body.js';
 import { resolveStreamMaxWaitMs } from './stream-wait.js';
+// The sentence an interrupted row carries, shared with the boot sweep — the
+// other writer of this same state. One `const`, two writers, so the person who
+// restarts the server and the person who opens the message cannot be told two
+// different stories. See `db/boot-sweep.ts`.
+import { INTERRUPTED_EXPLANATION } from '../db/boot-sweep.js';
 
 const app = new Hono();
 
@@ -430,10 +435,7 @@ app.get('/messages/:id/stream', (c) => {
         // one case the `||` was added for.
         const final = getMessage(messageId);
         if (final && final.status === 'streaming') {
-          const explanation =
-            'This reply was interrupted — the server stopped before it finished, ' +
-            'and nothing was left running to resume it.';
-          const body = final.content || explanation;
+          const body = final.content || INTERRUPTED_EXPLANATION;
           updateMessage(messageId, body, 'error');
           await stream.writeSSE({
             data: JSON.stringify({

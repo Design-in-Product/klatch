@@ -35,6 +35,7 @@ import { getDb } from './db/index.js';
 import { fromEnv, resolvePort } from './port.js';
 import { resolveRawJsonEnabled } from './claude/raw-json.js';
 import { resolveStreamMaxWaitMs } from './routes/stream-wait.js';
+import { resolveBootSweepEnabled, sweepOrphanedStreamingRows } from './db/boot-sweep.js';
 
 const app = new Hono();
 
@@ -79,6 +80,13 @@ resolveRawJsonEnabled();
 // cannot be reached — see `routes/stream-wait.ts`.
 resolveStreamMaxWaitMs();
 
+// The boot sweep's lever, same treatment and the same reason: refused here,
+// before `getDb()` writes anything, rather than at the moment of the sweep. A
+// caller who sets this is running a server against a database another process
+// may be streaming into (see `db/boot-sweep.ts`), and that caller must not get
+// as far as a migration on the way to finding out they misspelled it.
+resolveBootSweepEnabled();
+
 // Same precedence for the database: a KLATCH_DB from whoever spawned us, then one
 // out of `.env`. `override: true` means dotenv has already clobbered the caller's
 // value by this point, so put it back before anything opens the database. Until
@@ -91,6 +99,26 @@ if (fromEnv(dbFromCaller) !== undefined) process.env.KLATCH_DB = dbFromCaller;
 // Initialize database on startup. Resolves KLATCH_DB when called, not when
 // imported — see `dbPath.ts`.
 getDb();
+
+// Reconcile orphaned `streaming` rows before the first request can arrive.
+//
+// **After `getDb()` because it reads and writes the database; before `serve()`
+// because its premise is that nothing in this process is streaming**, and the
+// instant a route can be reached that stops being true. A row still `streaming`
+// here belongs to a process that is gone: `activeStreams` and `pendingTurns`
+// are in-memory and empty by construction at this line. Full reasoning, and the
+// one configuration that breaks the premise, in `db/boot-sweep.ts`.
+//
+// Until 2026-12-03 the only thing that ever marked such a row was the SSE
+// observer's orphan branch, 120 seconds after somebody opened the message
+// (`routes/messages.ts`). That branch stays — it covers the stream that dies
+// inside a *live* process, which this line cannot see.
+const sweep = sweepOrphanedStreamingRows();
+if (sweep.enabled && sweep.marked.length > 0) {
+  console.log(
+    `Marked ${sweep.marked.length} interrupted ${sweep.marked.length === 1 ? 'reply' : 'replies'} ` +
+    `left behind by a previous run.`);
+}
 
 serve({ fetch: app.fetch, port }, (info) => {
   console.log(`Klatch server running on http://localhost:${info.port}`);
