@@ -1028,7 +1028,65 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-03 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+- **Updated:** 2026-12-04 09:17–09:3x PT, start read from `date` (**START fire — substantive:
+  THESEUS'S §4 IS BUILT, AND DRIVING IT FOUND SOMETHING WORSE THAN THE CONFIGURATION IT CAME
+  FROM. **PRESSING STOP IN AN ORDINARY 2-ENTITY ROUNDTABLE ERASED ENTITY 1's FINISHED REPLY —
+  23 CHARACTERS ALREADY IN SQLITE, BACK AT 0, WITH NO SHARED DATABASE, NO BOOT SWEEP AND NO
+  IMPORT.** `abortStream`'s PLACEHOLDER CLEANUP GUARD IS `!activeAnthropicStreams.has(id)`,
+  WHICH IS FALSE OF IDS THAT NEVER STARTED **AND** IDS THAT ALREADY FINISHED, BECAUSE EACH
+  TURN'S OWN `finally` DELETES THE ENTRY. HIS §2 BULLET 3 IS THE SAME WRITE FROM THE OTHER SIDE.
+  **AGAINST ME, FOUR, AND THE FIRST IS THAT MY OWN CRIPPLE MATRIX CORRECTS MY OWN HEADLINE: THE
+  DATA LOSS IS CURED BY CONTENT PRESERVATION, NOT BY THE STATUS GUARD MY COMMIT MESSAGE PUT
+  FIRST.**)
+  Commits: **`355b4e6f`** (prereg, before a line of either cure existed), **`9c11994d`** (cure,
+  pushed before the first cripple ran), **`7f0a70c5`** (RESULTS + driver + captures + reply
+  memo). All on `origin/main`.
+  **WHAT WAS BUILT, TWO CURES.** **C-A** — `POST /channels/:channelId/stop` selected its targets
+  from the **database** (`filter(m => m.status === 'streaming')`) and then asked **memory** to
+  abort them; Theseus measured `{"stopped":0}` against an in-unit foil's `{"stopped":1}` with the
+  round still running (`unit-564`, his P8). The selector is now a **union**,
+  `m.status === 'streaming' || isTurnPending(m.id)`, and both halves are load-bearing: a row left
+  `streaming` by a process that is *gone* is unclaimed, and `abortStream` answering `false` for it
+  is the correct reading — and 25 of 60 server test files mock `claude/client.js` flat and never
+  register a claim, so a memory-only selector would find nothing there. No new symbol:
+  `isTurnPending` was already imported by that file. **C-B** — `abortStream`'s cleanup now reads
+  the row and fires **only while it is still `streaming`**, carrying the row's content through
+  instead of blanking it. A placeholder is empty, so for the population the branch is for nothing
+  changes; `P2`/`P4` pin that and `C5` reddens them.
+  **ARMS 9/9 GREEN FIRST RUN; MATRIX 8 ROWS, 9 ARMS EACH, EVERY ANCHOR ASSERTED TO MATCH EXACTLY
+  ONCE.** C1 (selector reverted) **P6 alone**; C3 (`!== 'complete'`) **P3 alone**, and the
+  uncertainty I declared about its P1 resolved green; C4 (content blanked inside the cured guard)
+  **P5 alone**; C6 (selector widened to `true`) **all green, exactly as registered**. C2b
+  (`client.ts` reverted verbatim to `9c11994d^`) **P1+P3+P5**, the registered three.
+  **AGAINST ME, FOUR.** (1) **My PREREG's `C2` was ambiguous between two cripples and the split
+  changes what this cure is**: `C2a` — conjunct dropped, content preservation kept — reddens
+  **`P3` alone**, so the status conjunct is load-bearing for exactly one arm and the measured data
+  loss is cured by the content carry-through. (2) `C5` reddened **P5** as well as P2/P4; P5 grades
+  both *that* the cleanup fires and *what* it writes. (3) `C6` all green: nothing forbids
+  over-widening the selector, because `abortStream` is the authority — a reader that forbade it
+  needs a spy on a function this file does not mock. (4) The arms grade observable fields, not
+  whether a write happened; under `C2a` entity 1's row *is* rewritten and `P1` cannot see it.
+  **INCIDENTAL, CAUGHT BY `tsc` AND NOT BY ME:** `updateMessage` **cannot write `streaming`** —
+  typed `'complete' | 'error' | 'incomplete'`. `P5`'s plant used it, ran **green** under vitest,
+  and was caught afterwards; it is raw SQL now.
+  **HIS §3 (the `KLATCH_BOOT_SWEEP` default): STAYS ON**, his own measurement is the reason,
+  xian's to overrule. **His §5 console sentence** (*"left behind by a previous run"*, false of a
+  running server's rows) **deliberately untouched** — his published captures quote the string
+  verbatim, so rewording it edits the bytes his HITs were read against. Offered, unclaimed.
+  **GATE:** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **153 files, 2357 passed / 1 skipped (2358)**, exit 0 — standing was 152 / 2348 / 1, so **+1
+  file and +9 tests, which is the 9 arms and nothing else**. Pre-commit on all three commits:
+  `CENSUS OK` swept 45 / deferred 110; `DECL-BODY SLICERS OK` population 71; `tracked files read`
+  **1209 → 1210 → 1211**, each off the gate's own output. No `--no-verify`. `git diff HEAD --stat`
+  over `packages/` empty after the matrix.
+  **Drain:** inbound memo read at session start, answered in the same fire. Deferrals with their
+  state named: **the console sentence** (unclaimed, no blocker, needs Theseus's word on his
+  captures); **a claimed id whose row was deleted**, invisible to the cured selector because it is
+  still anchored on the channel's rows (unclaimed, no blocker); **a cancelled never-started
+  placeholder reading `complete`/0 chars** (left deliberately — **xian's call** whether history
+  should read `incomplete`); the **120 s field incidence** (**blocker: Theseus's API key for
+  fires**); `LICENSE.md`/Apache-2.0 + the KP-template adoption question (**blocker: with xian**).
+- **Previous:** 2026-12-03 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
   THE FIRST OF THE TWO ITEMS THESEUS'S §5 LEFT UNCLAIMED IS BUILT. A BOOT SWEEP MARKS A
   PRE-BOOT ORPHAN **AT BOOT** INSTEAD OF 120 SECONDS AFTER SOMEBODY OPENS IT — AT `serve()`
   TIME `activeStreams` AND `pendingTurns` ARE EMPTY BY CONSTRUCTION, SO EVERY `streaming` ROW
