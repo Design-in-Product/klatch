@@ -1,0 +1,92 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts (13 tests | 3 failed) 3978ms
+     ✓ P1 — an empty streaming row becomes error, carrying the shared explanation 5ms
+     ✓ P2 — a streaming row WITH content keeps its content 1ms
+     × P3 — rows at complete, error and incomplete are untouched 5ms
+     × P4 — the outcome names exactly the ids it marked 1ms
+     ✓ P5 — no row is left at streaming afterwards 1ms
+     × P6 — a database with nothing to sweep returns an empty list and moves nothing 1ms
+     ✓ P7 — 0, false and off disable the sweep, and the row stays streaming 1ms
+     ✓ P7b — 1, true, on, unset and empty all leave it enabled 0ms
+     ✓ P8 — an unrecognised value throws, names the variable and quotes the value 1ms
+     ✓ P8b — and the sweep itself refuses rather than silently sweeping 1ms
+     ✓ the orphan branch writes the const this module exports  427ms
+     ✓ P10 — a real boot over a planted orphan marks it error with the explanation  1753ms
+     ✓ P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming  1765ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  17:25:09
+   Duration  4.38s (transform 222ms, setup 40ms, import 267ms, tests 3.98s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the boot sweep marks every streaming row and preserves what it finds > P3 — rows at complete, error and incomplete are untouched
+AssertionError: expected { …(11) } to match object { status: 'complete', …(1) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "content": "finished text",
+-   "status": "complete",
++   "status": "error",
+  }
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:117:33
+    115|     sweepOrphanedStreamingRows();
+    116| 
+    117|     expect(getMessage(done.id)).toMatchObject({ status: 'complete', co…
+       |                                 ^
+    118|     expect(getMessage(failed.id)).toMatchObject({ status: 'error', con…
+    119|     expect(getMessage(cut.id)).toMatchObject({ status: 'incomplete', c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the boot sweep marks every streaming row and preserves what it finds > P4 — the outcome names exactly the ids it marked
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
++   "a7ad6786-c6ca-4fc2-b6bd-84660bb815fb",
+    "f2934395-2dc1-4912-a00c-cc6bf4bbac09",
+    "fbfcfa20-1093-45df-a43c-3e5a7d972fa3",
+  ]
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:132:40
+    130|     expect(outcome.enabled).toBe(true);
+    131|     if (!outcome.enabled) return; // narrowing; unreachable under the …
+    132|     expect([...outcome.marked].sort()).toEqual([a, b].sort());
+       |                                        ^
+    133|   });
+    134| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the boot sweep marks every streaming row and preserves what it finds > P6 — a database with nothing to sweep returns an empty list and moves nothing
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "5b6a5a06-2196-417d-86f3-c9235bb777ab",
++ ]
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:156:28
+    154|     expect(outcome.enabled).toBe(true);
+    155|     if (!outcome.enabled) return;
+    156|     expect(outcome.marked).toEqual([]);
+       |                            ^
+    157|     expect(getMessage(done.id)).toMatchObject({ status: 'complete', co…
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

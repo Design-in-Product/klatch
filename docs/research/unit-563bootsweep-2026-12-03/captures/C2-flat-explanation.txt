@@ -1,0 +1,42 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts (13 tests | 1 failed) 3956ms
+     ✓ P1 — an empty streaming row becomes error, carrying the shared explanation 5ms
+     × P2 — a streaming row WITH content keeps its content 5ms
+     ✓ P3 — rows at complete, error and incomplete are untouched 1ms
+     ✓ P4 — the outcome names exactly the ids it marked 1ms
+     ✓ P5 — no row is left at streaming afterwards 1ms
+     ✓ P6 — a database with nothing to sweep returns an empty list and moves nothing 1ms
+     ✓ P7 — 0, false and off disable the sweep, and the row stays streaming 1ms
+     ✓ P7b — 1, true, on, unset and empty all leave it enabled 0ms
+     ✓ P8 — an unrecognised value throws, names the variable and quotes the value 1ms
+     ✓ P8b — and the sweep itself refuses rather than silently sweeping 1ms
+     ✓ the orphan branch writes the const this module exports  427ms
+     ✓ P10 — a real boot over a planted orphan marks it error with the explanation  1748ms
+     ✓ P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming  1760ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  17:25:14
+   Duration  4.36s (transform 231ms, setup 41ms, import 274ms, tests 3.96s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the boot sweep marks every streaming row and preserves what it finds > P2 — a streaming row WITH content keeps its content
+AssertionError: expected 'This reply was interrupted — the serv…' to be 'Half a reply that really was said, an…' // Object.is equality
+
+Expected: "Half a reply that really was said, and is worth keeping."
+Received: "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it."
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:104:26
+    102|     const row = getMessage(id);
+    103|     expect(row?.status).toBe('error');
+    104|     expect(row?.content).toBe(text);
+       |                          ^
+    105|     expect(row?.content).not.toBe(INTERRUPTED_EXPLANATION);
+    106|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
