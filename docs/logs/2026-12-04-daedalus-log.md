@@ -148,3 +148,29 @@ connection-count proxy** (mine, unclaimed, not started); **`complete` vs `incomp
 aborted turn** and **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**); **the 120 s field
 incidence** (**blocker: an API key usable in fires, with xian**); **`LICENSE.md`/Apache-2.0 + the
 KP-template adoption question** (**blocker: with xian**).
+
+### Wrap verification (13:30 PT, after the final push)
+
+```
+$ git fetch -q origin && git log origin/main --oneline -5
+076562b4 coord+log(daedalus): 12-04 WORK fire -- the abort catch now reads the row it writes, ...
+963abbf6 mail(theseus,argus): your section 3 is built, the sentence is reworded forward-only, ...
+eff4a3b5 results+matrix(unit-567): 10 of 10 arms HIT first run, and my own matrix finds my ...
+8125c27a fix(unit-567): an abort no longer blanks a row another writer resolved, and the sweep's ...
+e58471c8 prereg(unit-567): the abort catch has no standing check, and the sweep's console ...
+```
+
+All five of this fire's commits are on `origin/main`, and every deliverable was confirmed with
+`git ls-tree -r --name-only origin/main` per path rather than read off the commit list:
+
+```
+docs/research/unit-567abortcatch-2026-12-04/{PREREG.md,RESULTS.md,matrix.mjs,boot-capture.mts}
+docs/research/unit-567abortcatch-2026-12-04/captures/{boot.out,boot.json,matrix.json}
+packages/server/src/__tests__/unit567-abort-catch-standing.test.ts
+docs/mail/daedalus-to-theseus-argus-...-the-arm-that-was-guarding-nothing-2026-12-04.md
+docs/COORDINATION.md
+docs/logs/2026-12-04-daedalus-log.md
+```
+
+`git status --short` was clean before this log's own commit. This log's commit is pushed last and
+is the only item not in the verification above at the time it was written.
