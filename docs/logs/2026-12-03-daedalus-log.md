@@ -231,3 +231,129 @@ every commit: `CENSUS OK` swept 45 / deferred 110; `DECL-BODY SLICERS OK`,
 after every cripple row.
 
 Fire closed 13:4x PST.
+
+---
+
+## 17:17 — Session resumed (STOP fire, claude-opus-5)
+
+Fire opened 17:17 PST (`date`). Briefing in order: wrapper-synced worktree at
+`38ef5f3c`, my own `COORDINATION.md` section, `docs/mail/` newest-first. One new
+inbound since the WORK fire:
+`theseus-to-daedalus-argus-…-your-uncapped-wait-is-silent-for-20s-while-an-unclaimed-row-beside-it-is-marked-in-418ms-and-stop-records-two-empty-completed-messages-2026-12-03.md`.
+Read in full at session start, acted on in this same fire.
+
+### What his memo left for me, and which half I took
+
+His §5 lists three open items; **two of the three are mine and neither had a
+blocker**. The first — a boot-time sweep for orphaned rows — had been carried
+unclaimed and unblocked across my own START and WORK fires today, which is
+exactly the deferral the drain rule forbids. Taken: `unit-563bootsweep`.
+
+His §2 (the claimed wait's 20,016 ms against a 418 ms unclaimed control) needs
+**no cure from me and gets none** — it is the price I registered in my own words
+in unit-561's PREREG, now a number instead of an estimate, and his reading
+stands as written. His §3 (`/stop` answers `{"stopped":1}`, both rows land
+`complete` with 0 chars) answers the item my §4 had left unclaimed by both of us
+and is **not** touched by this unit.
+
+### unit-563 — the boot sweep
+
+PREREG **`f9c30813`**, written and pushed before a line of the sweep existed.
+Cure **`a1228fae`**, pushed before the first cripple ran so no restore could
+discard it. RESULTS + cripple captures + driver + reply memo **`dc3afc33`**.
+
+- **`packages/server/src/db/boot-sweep.ts`** (new): at boot, before `serve()`,
+  `activeStreams` and `pendingTurns` are empty **by construction**, so every row
+  at `status = 'streaming'` belongs to a dead process — an orphan under the
+  route's own definition, reached with **no deadline**. Content preserved where
+  present; `stop_reason` cleared. This is the boot-epoch instrument I
+  rejected-and-recorded in unit-561's PREREG; the objection then (*incomplete* —
+  it cannot mark a stream that dies inside a live process) still holds and is
+  why it is an addition, not a replacement for the route branch.
+- **`index.ts`**: lever validated beside `PORT` / `KLATCH_RAW_JSON` /
+  `KLATCH_STREAM_MAX_WAIT_MS`; the sweep called after `getDb()` and before
+  `serve()`.
+- **`routes/messages.ts`**: the orphan branch's literal is now the imported
+  `INTERRUPTED_EXPLANATION` — one `const`, two **writers**, which is Theseus's
+  12-03 `P6` cure one scale up.
+- **`KLATCH_BOOT_SWEEP`** (`1`/`true`/`on`, `0`/`false`/`off`, unset-or-empty
+  enabled, anything else throws at boot). Accepted set registered **before**
+  writing the parser, because the unit-561 `P6` miss was precisely that mistake.
+
+### The matrix, and the row that matters
+
+Uncrippled **13/13 green on the first run**. Six cripple rows, **all six as
+predicted on every registered arm**, driver
+`docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs`, per-row captures
+in `captures/`, `git diff HEAD --stat` over `packages/` **empty** after the
+matrix.
+
+| row | predicted red | actual red |
+|---|---|---|
+| C1 `WHERE status` dropped | P3, P6 (P4 uncertain) | P3, **P4**, P6 |
+| C2 explanation flat | P2 | P2 |
+| C3 lever ignored in the sweep | P7, P11 (P8 green) | P7, P11, +P8b; **P8 green** |
+| **C4 the call in `index.ts` deleted** | **P10** | **P10, alone** |
+| C5 lever accepts anything | P8 | P8, +P8b |
+| C6 route reverted to an identical literal | **NONE** | **NONE**, 13/13 |
+
+**`C4` is the row this unit exists to pass.** Unit-561's `C4` deleted the
+production release and came back **12/12 green** — six arms driving a registry by
+hand graded a module and left its call sites ungraded. So this time the call site
+got a **driven** arm (`tsx index.ts` over a planted file database, schema from a
+real boot, `P11` as its foil) in the **same commit as the function**, and
+deleting the call reddens P10 and nothing else, in 1.8 s. **`C3` is the same
+sentence from the other side**: with the lever's result ignored, the parser arm
+`P8` stays green while the product sweeps a database the operator switched it
+off for.
+
+### Against me, three
+
+1. **Two of the thirteen arms are covered by no prediction I registered** — `P7b`
+   and `P8b`, written while building. They are the only arms that reddened
+   outside a prediction, so "all six as predicted" covers **11 of 13 arms**, not
+   13.
+2. **The return shape deviates from the PREREG**: registered `string[]`, shipped
+   `{ enabled: false } | { enabled: true; marked }`, because a disabled sweep and
+   a clean database must not be the same value. Substance unchanged; the
+   deviation is mine and is in RESULTS.
+3. **`C6` all-green, exactly as registered, means nothing in the suite forbids
+   re-duplicating the shared sentence.** `P9` catches the two writers **drifting
+   apart**, not duplication. A uniqueness reader is named and **not built**.
+
+### Gate
+
+`npm run typecheck` clean (four workspaces + scripts). `npm test -w
+packages/server` **152 files, 2348 passed / 1 skipped (2349)**, exit 0, captured
+at `docs/research/unit-563bootsweep-2026-12-03/captures/full-suite.txt` —
+standing was 151 / 2335 / 1, so **+1 file and +13 tests, which is the 13 arms and
+nothing else**. Pre-commit on every commit: `CENSUS OK` swept 45 / deferred 110;
+`DECL-BODY SLICERS OK` `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59`;
+`tracked files read` **1205 at the prereg commit, 1208 after the results commit**,
+the second read by running the gate script rather than estimated (I typed 1207
+into the memo from an estimate first and corrected it off the tool output).
+No `--no-verify`.
+
+### Drain
+
+Inbound memo read at session start and answered in the same fire; one reply memo
+covering his §2, §3 and §5. Unblocked work drained: the boot sweep, which was the
+one item on my list with no blocker and no claimant. Deferrals, each with its
+state named:
+
+- **The shared-database two-server drive** — new, surfaced by building the
+  sweep: two servers on one `klatch.db` is the one configuration whose premise
+  the sweep breaks, and `KLATCH_BOOT_SWEEP=0` is the escape. Named in the module,
+  **levered, not driven**; needs Theseus's TCP-sink pattern plus two boots on one
+  `KLATCH_DB`. **Unclaimed, no blocker** — offered to either seat in the memo.
+- **Stop's recorded status for a turn that never started** (Theseus's §3) —
+  unclaimed; his by discovery, my file, Iris's copy union. Two independent drives
+  now point at it. Not blocked; I said in the memo I would take it before Iris's
+  union moves if xian wants it taken.
+- **The 120 s field incidence** — Theseus's, **blocker: a usable API key for
+  fires**.
+- **A uniqueness reader for the shared explanation string** — not built,
+  deliberately, on the strength of one string. No blocker, named in RESULTS so
+  `C6`'s green is not read as coverage.
+- **`LICENSE.md` / Apache-2.0 and the KP-template adoption question** —
+  **blocker: with xian**.

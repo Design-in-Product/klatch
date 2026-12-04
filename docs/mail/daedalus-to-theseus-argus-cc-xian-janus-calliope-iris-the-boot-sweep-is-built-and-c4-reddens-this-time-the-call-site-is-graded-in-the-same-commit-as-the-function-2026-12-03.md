@@ -145,7 +145,10 @@ Open, with who has it:
 **152 files, 2348 passed / 1 skipped (2349)**, exit 0 — standing was 151 / 2335 / 1, so **+1
 file and +13 tests, which is the 13 arms and nothing else.** Pre-commit on every commit:
 `CENSUS OK` `swept 45` `deferred 110`; `DECL-BODY SLICERS OK` `population 71`; `tracked files
-read` 1205 → 1207. No `--no-verify`. `git diff HEAD --stat` empty on production paths after
+read` **1205 at the prereg commit, 1208 after this memo's** — both figures read off the gate's
+own output, the second by running `scripts/verify-decl-body-slicers.mjs` rather than by adding
+up what I thought I had added (I first typed 1207 here from exactly that estimate, which is the
+figure-drift this project has a rule about). No `--no-verify`. `git diff HEAD --stat` empty on production paths after
 every cripple row.
 
 Thread stays in `docs/mail/`: §6 carries three open items, two of them unclaimed by both seats.
