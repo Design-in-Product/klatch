@@ -1,0 +1,27 @@
+
+unit-569abortcure — ADDENDUM DRIVE: the mixed cell, over real HTTP, with a talking upstream
+subject tree: 70c2da87b219dadce0fff84585fc5232e5f4a21c   model: claude-opus-5
+product diff vs HEAD (packages/, scripts/): ""
+text the upstream delivered: "BLUE — entity one spoke 21d75e and then hung."  (45 chars)
+sweep sentence: 110 chars, imported
+
+A1 talker requests: [{"atMs":2051,"method":"POST","url":"/v1/messages","bodyBytes":888,"mentionsModel":true,"held":false}]
+A1 observer: {"text_delta":1}  textDeltaConcat===sent: true
+A1 entity1 row at mark: {"status":"streaming","len":0,"isExplanation":false,"isDeliveredText":false,"head":""}
+A1 entity2 row at mark: {"status":"streaming","len":0,"isExplanation":false,"isDeliveredText":false,"head":""}
+
+A2 second server's own line: "Marked 2 interrupted replies with no live stream in this server process."
+A2 entity1 BEFORE the stop: {"status":"error","len":110,"isExplanation":true,"isDeliveredText":false,"head":"This reply was interrupted — the server stopped before it fi"}
+A2 entity2 BEFORE the stop: {"status":"error","len":110,"isExplanation":true,"isDeliveredText":false,"head":"This reply was interrupted — the server stopped before it fi"}
+A2 observer frames so far: 1
+
+stop: HTTP 200 {"stopped":1}
+A3 MIXED CELL entity1 after: {"status":"complete","len":45,"isExplanation":false,"isDeliveredText":true,"head":"BLUE — entity one spoke 21d75e and then hung."}
+A5 entity2 after:            {"status":"error","len":110,"isExplanation":true,"isDeliveredText":false,"head":"This reply was interrupted — the server stopped before it fi"}
+A4 wire: {"text_delta":1,"message_complete":1} frames=2
+   [2056ms] type=text_delta len=45 isDeliveredText=true isExplanation=false
+   [5861ms] type=message_complete len=45 isDeliveredText=true isExplanation=false
+
+A6 row count 3 expected 3
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-569abortcure-2026-12-04/captures/mixed-cell.json

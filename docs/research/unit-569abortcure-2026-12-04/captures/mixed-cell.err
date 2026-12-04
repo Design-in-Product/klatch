@@ -1,0 +1,15 @@
+(node:45635) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[   823ms] POST /api/entities
+[  1012ms] POST /api/entities
+[  1122ms] POST /api/channels
+[  2030ms] POST /api/channels/0216eb8e-6d18-40f6-b3f4-76382131b5aa/messages
+[  2051ms] talker POST /v1/messages body=888B mentionsModel=true
+[  2052ms] observer rt-entity1 attached (HTTP 200)
+[  2056ms] observer rt-entity1 frame: text_delta len=45
+[  5049ms] GET /api/channels/0216eb8e-6d18-40f6-b3f4-76382131b5aa/messages
+[  5848ms] GET /api/channels/0216eb8e-6d18-40f6-b3f4-76382131b5aa/messages
+[  5852ms] POST /api/channels/0216eb8e-6d18-40f6-b3f4-76382131b5aa/stop
+[  5861ms] observer rt-entity1 frame: message_complete len=45
+[  5861ms] observer rt-entity1 stream closed
+[  8863ms] GET /api/channels/0216eb8e-6d18-40f6-b3f4-76382131b5aa/messages

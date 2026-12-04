@@ -1,0 +1,153 @@
+{
+  "startedAt": "2026-12-04T22:58:17.040Z",
+  "subjectTree": "70c2da87b219dadce0fff84585fc5232e5f4a21c",
+  "productDiffAgainstHead": "",
+  "portA": 54864,
+  "talkerPort": 54865,
+  "portSecond": 54866,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-569mixed-a174fdfa/klatch.db",
+  "model": "claude-opus-5",
+  "deliveredText": "BLUE — entity one spoke 21d75e and then hung.",
+  "deliveredTextLength": 45,
+  "explanationUnderTest": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+  "explanationLength": 110,
+  "A1": {
+    "talkerRequests": [
+      {
+        "atMs": 2051,
+        "method": "POST",
+        "url": "/v1/messages",
+        "bodyBytes": 888,
+        "mentionsModel": true,
+        "held": false
+      }
+    ],
+    "observer": {
+      "tag": "rt-entity1",
+      "messageId": "71b2b025-5a35-42b7-b12a-02e5555c1d5e",
+      "httpStatus": 200,
+      "frameCount": 1,
+      "typeCounts": {
+        "text_delta": 1
+      },
+      "textDeltaConcat": "BLUE — entity one spoke 21d75e and then hung.",
+      "frames": [
+        {
+          "atMs": 2056,
+          "type": "text_delta",
+          "len": 45,
+          "isExplanation": false,
+          "isDeliveredText": true,
+          "content": "BLUE — entity one spoke 21d75e and then hung."
+        },
+        {
+          "atMs": 5861,
+          "type": "message_complete",
+          "len": 45,
+          "isExplanation": false,
+          "isDeliveredText": true,
+          "content": "BLUE — entity one spoke 21d75e and then hung."
+        }
+      ]
+    },
+    "entity1Row": {
+      "status": "streaming",
+      "len": 0,
+      "isExplanation": false,
+      "isDeliveredText": false,
+      "head": ""
+    },
+    "entity2Row": {
+      "status": "streaming",
+      "len": 0,
+      "isExplanation": false,
+      "isDeliveredText": false,
+      "head": ""
+    },
+    "textDeltaConcatEqualsSent": true
+  },
+  "A2": {
+    "markedLine": "Marked 2 interrupted replies with no live stream in this server process.",
+    "entity1Row": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "isDeliveredText": false,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    },
+    "entity2Row": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "isDeliveredText": false,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    },
+    "observerFramesSoFar": 1
+  },
+  "stopResponse": {
+    "status": 200,
+    "body": {
+      "stopped": 1
+    }
+  },
+  "A3": {
+    "entity1After": {
+      "status": "complete",
+      "len": 45,
+      "isExplanation": false,
+      "isDeliveredText": true,
+      "head": "BLUE — entity one spoke 21d75e and then hung."
+    }
+  },
+  "A4": {
+    "observer": {
+      "tag": "rt-entity1",
+      "messageId": "71b2b025-5a35-42b7-b12a-02e5555c1d5e",
+      "httpStatus": 200,
+      "closedAtMs": 5861,
+      "frameCount": 2,
+      "typeCounts": {
+        "text_delta": 1,
+        "message_complete": 1
+      },
+      "textDeltaConcat": "BLUE — entity one spoke 21d75e and then hung.",
+      "frames": [
+        {
+          "atMs": 2056,
+          "type": "text_delta",
+          "len": 45,
+          "isExplanation": false,
+          "isDeliveredText": true,
+          "content": "BLUE — entity one spoke 21d75e and then hung."
+        },
+        {
+          "atMs": 5861,
+          "type": "message_complete",
+          "len": 45,
+          "isExplanation": false,
+          "isDeliveredText": true,
+          "content": "BLUE — entity one spoke 21d75e and then hung."
+        }
+      ]
+    }
+  },
+  "A5": {
+    "entity2After": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "isDeliveredText": false,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    }
+  },
+  "A6": {
+    "count": 3,
+    "expected": 3
+  },
+  "ids": {
+    "rt": "0216eb8e-6d18-40f6-b3f4-76382131b5aa",
+    "a1": "71b2b025-5a35-42b7-b12a-02e5555c1d5e",
+    "a2": "54ee9f4e-440d-41c6-844c-7bb32a49e2cd"
+  },
+  "finishedAt": "2026-12-04T22:58:25.912Z"
+}
