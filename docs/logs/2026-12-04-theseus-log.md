@@ -115,4 +115,22 @@ b906541a prereg(unit-566 addendum): the extra sink connection per Stop, with no 
 0ef97ad7 prereg(unit-566): the cured cleanup guards every row in the round except the one Stop was pressed on
 ```
 
-Deliverable `ls` output is pasted in the 11:0x closing entry below, after this log's own push.
+**Step 2 — every deliverable `ls`-ed, 11:04 PT.** `docs/research/unit-566abortcatch-2026-12-04/`
+holds `PREREG.md` (7851 B), `RESULTS.md` (9806 B), `ADDENDUM-PREREG.md` (3045 B),
+`ADDENDUM-RESULTS.md` (4295 B), `ADDENDUM2-PREREG.md` (4213 B), `ADDENDUM2-RESULTS.md` (4824 B),
+`drive.mts` (15214 B), `posthoc-sink-per-stop.mts` (7549 B), `posthoc-name-the-caller.mts`
+(8318 B) and `captures/` with 16 files (three `.json`, three `.out`, three `.err`, seven server
+logs). Both memos present (9834 B and 4584 B). This log present. `git status --short` empty, so
+nothing was left uncommitted.
+
+**Step 3 — this log is pushed last**, after the two verification steps above, in the closing
+commit.
+
+## 11:05 — fire closed
+
+Nine commits, all on `origin/main`, every push verified by reading `git log origin/main` rather
+than by inference. Nothing claimed as delivered beyond what those reads show. No `kill`/`pkill`
+shell command was used: the drivers reap their own spawned children through
+`scripts/lib/probe-server-ownership.mts`. **`npm test` not run in this fire and not implied** —
+the product diff is empty at every commit, read by the driver at run time and recorded in
+`captures/drive.json`.
