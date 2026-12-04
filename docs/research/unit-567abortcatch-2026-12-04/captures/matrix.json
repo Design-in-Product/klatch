@@ -1,0 +1,183 @@
+{
+  "when": "2026-12-04T21:26:50.193Z",
+  "restoreByteIdentical": true,
+  "rows": [
+    {
+      "row": "C0",
+      "what": "no cripple — the cure as committed at 8125c27a",
+      "mustRedden": [],
+      "reddened": [],
+      "armsNotReported": [],
+      "b1": {
+        "green": true,
+        "markedLine": "Marked 1 interrupted reply with no live stream in this server process.",
+        "containsPreRewordClause": false
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C1",
+      "what": "client.ts reverted to e58471c8 (both the status read and the content carry gone)",
+      "mustRedden": [
+        "P1",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "reddened": [
+        "P1",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C2",
+      "what": "the !fullContent conjunct dropped — decline whenever the row is not streaming",
+      "mustRedden": [
+        "P4"
+      ],
+      "reddened": [
+        "P4"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C3",
+      "what": "the status conjunct dropped — decline whenever this turn has no text",
+      "mustRedden": [
+        "P3"
+      ],
+      "reddened": [
+        "P3"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C4",
+      "what": "the decline branch always emits message_complete instead of the row's own status",
+      "mustRedden": [
+        "P5"
+      ],
+      "reddened": [
+        "P5"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C5",
+      "what": "the decline branch emits nothing at all",
+      "mustRedden": [
+        "P5",
+        "P7",
+        "P8"
+      ],
+      "reddened": [
+        "P5",
+        "P7",
+        "P8"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C6",
+      "what": "the status read narrowed to row.status === 'error'",
+      "mustRedden": [
+        "P7",
+        "P8"
+      ],
+      "reddened": [
+        "P7",
+        "P8"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C7",
+      "what": "the write declined unconditionally",
+      "mustRedden": [
+        "P2",
+        "P3"
+      ],
+      "reddened": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": false,
+      "harness": null
+    },
+    {
+      "row": "C9",
+      "what": "the branch test forced true — every failure is treated as an abort (post-hoc row)",
+      "mustRedden": [
+        "P9"
+      ],
+      "reddened": [
+        "P9"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "skipped": true
+      },
+      "asRegistered": true,
+      "harness": null
+    },
+    {
+      "row": "C8",
+      "what": "index.ts reverted to e58471c8 — the console sentence claims a previous run again",
+      "mustRedden": [
+        "B1"
+      ],
+      "reddened": [
+        "B1"
+      ],
+      "armsNotReported": [],
+      "b1": {
+        "green": false,
+        "markedLine": "Marked 1 interrupted reply left behind by a previous run.",
+        "containsPreRewordClause": true
+      },
+      "asRegistered": true,
+      "harness": null
+    }
+  ]
+}
