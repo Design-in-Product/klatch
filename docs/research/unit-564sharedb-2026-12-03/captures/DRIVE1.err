@@ -1,0 +1,36 @@
+(node:54536) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[   782ms] POST /api/channels
+(node:54602) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  1219ms] POST /api/entities
+[  1397ms] POST /api/entities
+[  1499ms] POST /api/channels
+[  1502ms] POST /api/channels
+[  2420ms] POST /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  2435ms] POST /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  4941ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  4949ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  4955ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  4959ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  4962ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages
+[  4964ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages
+[  4965ms] POST /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/stop
+[  6471ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  6476ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  6482ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  6485ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[  6488ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages
+[  7270ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  7272ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  7273ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages
+[  8176ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  8177ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages
+[  8180ms] SSE  /api/messages/3c38cc7c-55d2-4202-b25c-51d050b4b7db/stream  (cap 20000ms)
+[  8186ms] POST /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/stop
+[  9188ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[  9194ms] POST /api/messages/dc728510-2867-4c93-bba6-5571f0c8e888/stop
+[ 10702ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[ 10708ms] GET /api/channels/dde80f97-042d-4f60-947b-ee3915cb20b1/messages
+[ 10712ms] GET /api/channels/a80b8f32-f1f9-47a2-82f4-08405b9709b9/messages
+[ 10715ms] GET /api/channels/86bfcf4e-0e44-4e65-841a-9e769da83b1c/messages

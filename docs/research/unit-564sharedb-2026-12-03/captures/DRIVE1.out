@@ -1,0 +1,34 @@
+
+unit-564sharedb — DRIVE   (two servers, one klatch.db)
+model: claude-opus-5   db: /Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-564-f4bdcc86/klatch.db
+
+at mark: sink connections=2
+  rt1 entity1 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  rt1 entity2 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  ctl planted {"status":"error","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+
+P7a FOIL stop BEFORE any second boot: HTTP 200 {"stopped":1}
+    rt2 rows after: {"entity1":{"status":"complete","len":0,"isExplanation":false,"head":""},"entity2":{"status":"complete","len":0,"isExplanation":false,"head":""}}
+streaming rows the second boot will meet: 2 — ["rt1-entity1 (LIVE, in-request)","rt1-entity2 (LIVE, turn pending)"]
+
+P4 FOIL lever OFF: markedLine=null  sink=3
+    rt1 entity1 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+    rt1 entity2 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+    ctl planted {"status":"error","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+
+P3 SUBJECT lever default: markedLine="Marked 2 interrupted replies left behind by a previous run."
+P2  rt1 entity1 (LIVE, in-request)  {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+P2  rt1 entity2 (LIVE, turn pending) {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+P1  ctl planted (true orphan)       {"status":"error","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+P1  ctl KP (complete row)           {"status":"complete","len":23,"isExplanation":false,"head":"KP BODY, A FINISHED ROW"}
+P5  sink connections after both second boots: 3
+RIVAL2 same rows read from the SECOND process: [{"id":"dc728510-2867-4c93-bba6-5571f0c8e888","status":"error","len":110},{"id":"3c38cc7c-55d2-4202-b25c-51d050b4b7db","status":"error","len":110}]
+
+P6 A's reader on a LIVE row the sweep marked: 1 event(s) ["error"] in 4ms capped=false explanation=true
+P7 channel stop AFTER the sweep: HTTP 200 {"stopped":0}
+   rows after: {"entity1":{"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"},"entity2":{"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}}
+P8 per-message stop by id: HTTP 200 {"stopped":true}
+P9 rows after that: {"entity1":{"status":"complete","len":0,"isExplanation":false,"head":""},"entity2":{"status":"complete","len":0,"isExplanation":false,"head":""}}
+P10 counts {"rt1":3,"rt2":3,"ctl":2} expected {"rt1":3,"rt2":3,"ctl":2}
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-564sharedb-2026-12-03/captures/drive.json
