@@ -1,0 +1,13 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ✓ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts (13 tests) 3969ms
+     ✓ the orphan branch writes the const this module exports  427ms
+     ✓ P10 — a real boot over a planted orphan marks it error with the explanation  1756ms
+     ✓ P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming  1765ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  17:25:34
+   Duration  4.37s (transform 222ms, setup 40ms, import 267ms, tests 3.97s, environment 0ms)
+

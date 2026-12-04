@@ -1,0 +1,42 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts (13 tests | 1 failed) 3962ms
+     ✓ P1 — an empty streaming row becomes error, carrying the shared explanation 5ms
+     ✓ P2 — a streaming row WITH content keeps its content 1ms
+     ✓ P3 — rows at complete, error and incomplete are untouched 1ms
+     ✓ P4 — the outcome names exactly the ids it marked 1ms
+     ✓ P5 — no row is left at streaming afterwards 1ms
+     ✓ P6 — a database with nothing to sweep returns an empty list and moves nothing 1ms
+     ✓ P7 — 0, false and off disable the sweep, and the row stays streaming 1ms
+     ✓ P7b — 1, true, on, unset and empty all leave it enabled 0ms
+     ✓ P8 — an unrecognised value throws, names the variable and quotes the value 1ms
+     ✓ P8b — and the sweep itself refuses rather than silently sweeping 1ms
+     ✓ the orphan branch writes the const this module exports  430ms
+     × P10 — a real boot over a planted orphan marks it error with the explanation 1765ms
+     ✓ P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming  1747ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  17:25:24
+   Duration  4.36s (transform 222ms, setup 41ms, import 266ms, tests 3.96s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > P10/P11 — the entrypoint actually calls it > P10 — a real boot over a planted orphan marks it error with the explanation
+AssertionError: expected 'streaming' to be 'error' // Object.is equality
+
+Expected: "error"
+Received: "streaming"
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:335:24
+    333| 
+    334|     const row = readRow(db, id);
+    335|     expect(row.status).toBe('error');
+       |                        ^
+    336|     expect(row.content).toBe(INTERRUPTED_EXPLANATION);
+    337|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

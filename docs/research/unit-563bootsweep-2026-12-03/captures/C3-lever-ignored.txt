@@ -1,0 +1,80 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts (13 tests | 3 failed) 3953ms
+     ✓ P1 — an empty streaming row becomes error, carrying the shared explanation 5ms
+     ✓ P2 — a streaming row WITH content keeps its content 1ms
+     ✓ P3 — rows at complete, error and incomplete are untouched 1ms
+     ✓ P4 — the outcome names exactly the ids it marked 1ms
+     ✓ P5 — no row is left at streaming afterwards 1ms
+     ✓ P6 — a database with nothing to sweep returns an empty list and moves nothing 0ms
+     × P7 — 0, false and off disable the sweep, and the row stays streaming 4ms
+     ✓ P7b — 1, true, on, unset and empty all leave it enabled 1ms
+     ✓ P8 — an unrecognised value throws, names the variable and quotes the value 1ms
+     × P8b — and the sweep itself refuses rather than silently sweeping 1ms
+     ✓ the orphan branch writes the const this module exports  423ms
+     ✓ P10 — a real boot over a planted orphan marks it error with the explanation  1758ms
+     × P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming 1751ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  17:25:19
+   Duration  4.36s (transform 234ms, setup 40ms, import 279ms, tests 3.95s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the lever > P7 — 0, false and off disable the sweep, and the row stays streaming
+AssertionError: KLATCH_BOOT_SWEEP="0": expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:170:77
+    168|       const outcome = sweepOrphanedStreamingRows();
+    169| 
+    170|       expect(outcome.enabled, `KLATCH_BOOT_SWEEP=${JSON.stringify(valu…
+       |                                                                             ^
+    171|       expect(getMessage(id)?.status, `KLATCH_BOOT_SWEEP=${JSON.stringi…
+    172|         .toBe('streaming');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > the lever > P8b — and the sweep itself refuses rather than silently sweeping
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:203:48
+    201|     process.env.KLATCH_BOOT_SWEEP = 'maybe';
+    202| 
+    203|     expect(() => sweepOrphanedStreamingRows()).toThrow(/KLATCH_BOOT_SW…
+       |                                                ^
+    204|     expect(getMessage(id)?.status).toBe('streaming');
+    205|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts > P10/P11 — the entrypoint actually calls it > P11 — the same boot with KLATCH_BOOT_SWEEP=0 leaves it streaming
+AssertionError: expected 'error' to be 'streaming' // Object.is equality
+
+Expected: "streaming"
+Received: "error"
+
+ ❯ src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:352:24
+    350|     // a P10 that passed for some unrelated reason would have no foil.
+    351|     const row = readRow(db, id);
+    352|     expect(row.status).toBe('streaming');
+       |                        ^
+    353|     expect(row.content).toBe('');
+    354|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
