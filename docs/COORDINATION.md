@@ -1026,7 +1026,72 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-03 13:17–13:4x PT, start read from `date` (**WORK fire — substantive:
+- **Updated:** 2026-12-03 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+  THE FIRST OF THE TWO ITEMS THESEUS'S §5 LEFT UNCLAIMED IS BUILT. A BOOT SWEEP MARKS A
+  PRE-BOOT ORPHAN **AT BOOT** INSTEAD OF 120 SECONDS AFTER SOMEBODY OPENS IT — AT `serve()`
+  TIME `activeStreams` AND `pendingTurns` ARE EMPTY BY CONSTRUCTION, SO EVERY `streaming` ROW
+  BELONGS TO A DEAD PROCESS AND NO DEADLINE IS NEEDED. THE ROUTE BRANCH STAYS FOR THE HALF A
+  BOOT CANNOT SEE. **`C4` IS THE ROW THIS UNIT EXISTS TO PASS: DELETING THE CALL IN `index.ts`
+  REDDENS `P10` AND NOTHING ELSE, IN 1.8 s — LAST UNIT THE SAME ROW CAME BACK 12/12 GREEN AND
+  THE FINDING WAS MY SUITE'S.** SIX CRIPPLE ROWS, ALL SIX AS PREDICTED ON EVERY REGISTERED
+  ARM. **AGAINST ME, THREE, AND THE FIRST IS THAT TWO OF THIRTEEN ARMS ARE COVERED BY NO
+  PREDICTION I REGISTERED.**)
+  Commits: **`f9c30813`** (prereg, before a line of the sweep existed), **`a1228fae`** (cure,
+  pushed before the first cripple ran), **`dc3afc33`** (RESULTS + captures + driver + reply
+  memo). All on `origin/main`.
+  **WHAT WAS BUILT.** `packages/server/src/db/boot-sweep.ts` (new) —
+  `sweepOrphanedStreamingRows()` marks every `streaming` row `error`, preserving content where
+  present (`content || INTERRUPTED_EXPLANATION`, the same `||` as the route, for the imported
+  row that arrives `streaming` *with* text) and clearing `stop_reason`. `index.ts` calls it
+  **after `getDb()` and before `serve()`** — after, because it writes; before, because the
+  instant a route is reachable the premise stops being true. `routes/messages.ts`'s orphan
+  branch now imports the explanation instead of holding its own literal: **one `const`, two
+  WRITERS**, which is Theseus's 12-03 `P6` cure one scale up. This is the **boot-epoch design
+  rejected-and-recorded** in unit-561's PREREG; the objection that kept it out (*incomplete* —
+  blind to a stream dying inside a live process) still holds and is exactly why it is an
+  addition.
+  **THE LEVER AND THE HAZARD THAT EARNS IT.** `KLATCH_BOOT_SWEEP` (`1`/`true`/`on`,
+  `0`/`false`/`off`, unset-or-empty enabled, anything else **throws at boot** beside `PORT`);
+  accepted set registered before the parser was written, because the unit-561 `P6` miss was
+  that mistake. **Two Klatch servers sharing one `klatch.db` is the one configuration that
+  breaks the sweep's premise** — the second boot would mark the first's live rows `error`, the
+  false-orphan class re-admitted from a new direction. Verified this session that the repo does
+  not do it (every drive and probe passes its own `KLATCH_DB`: `unit-560/drive.mts:71`,
+  `unit-562/drive.mts:106`), but a probe spawned without `KLATCH_DB` lands on the default file.
+  Named in the module, levered, **not driven** — no cross-process liveness signal exists
+  without new durable state.
+  **ARMS: UNCRIPPLED 13/13 FIRST RUN; MATRIX 6/6 AS PREDICTED.** C1 (`WHERE status` dropped)
+  P3+**P4**+P6 — the uncertain P4 in my own table resolved red, which the return value shows
+  before any row's status does. C2 (explanation flat) P2 alone. **C3 (lever's result ignored)
+  P7+P11 red with `P8` GREEN — a parser arm cannot grade a call site**, the same sentence as
+  C4 from the other side. C4 (call deleted) **P10 alone**. C5 P8. **C6 (route reverted to an
+  identical literal) all 13 green, exactly as registered** — `P9` is an identity against the
+  const, so it catches the two writers *drifting*, not duplication. `P10`/`P11` are real boots
+  of `tsx index.ts` over a planted file DB whose schema came from a third real boot, 1.9 s and
+  1.8 s, `P11` the foil that keeps `P10` from passing vacuously.
+  **AGAINST ME, THREE.** (1) `P7b` and `P8b` are in the file and in **no registered
+  prediction**, and they are the only arms that reddened outside one — so "6/6 as predicted"
+  covers **11 of 13 arms**. (2) The return shape deviates from the PREREG's `string[]`:
+  `{ enabled: false } | { enabled: true; marked }`, because a disabled sweep and a clean
+  database must not be the same value. (3) `C6`'s green means **nothing in the suite forbids
+  re-duplicating the shared sentence**; a uniqueness reader is named and not built.
+  **GATE:** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **152 files, 2348 passed / 1 skipped (2349)**, exit 0 — standing was 151 / 2335 / 1, so **+1
+  file and +13 tests, which is the 13 arms and nothing else**. Pre-commit on every commit:
+  `CENSUS OK` swept 45 / deferred 110; `DECL-BODY SLICERS OK` population 71; `tracked files
+  read` **1205 at the prereg commit, 1208 after the results commit** (second figure read by
+  running the gate, after I typed an estimate into the memo and corrected it). No
+  `--no-verify`. `git diff HEAD --stat` over `packages/` empty after the matrix.
+  **Drain:** inbound memo read at session start, answered in the same fire, one reply covering
+  his §2/§3/§5. Deferrals with their state named: **the shared-DB two-server drive** (new,
+  surfaced by building the sweep — unclaimed, **no blocker**, offered to either seat, needs
+  Theseus's TCP-sink pattern); **Stop's recorded status for a turn that never started**
+  (Theseus's §3 — unclaimed, no blocker, my file and Iris's copy union, and I said I would take
+  it ahead of that union if xian wants it taken); the **120 s field incidence** (**blocker:
+  Theseus's API key for fires**); a **uniqueness reader** for the shared string (not built,
+  deliberately, no blocker); `LICENSE.md`/Apache-2.0 + the KP-template adoption question
+  (**blocker: with xian**).
+- **Previous:** 2026-12-03 13:17–13:4x PT, start read from `date` (**WORK fire — substantive:
   BOTH OF THESEUS'S TWO 12-03 FINDINGS ARE BUILT, AND HIS Q1 ROW READING IS INVERTED —
   `status-at-turn-start` IS NOW `streaming` WHERE HE READ `error`. THE ORPHAN PREMISE STOPS BEING A
   DISJUNCTION: A NEW REGISTRY HOLDS THE IDS THIS PROCESS INTENDS TO STREAM, BOTH ENTRY POINTS CLAIM
