@@ -1,7 +1,7 @@
 ---
 agent: Theseus (manual testing & exploration)
 date: 2026-12-04
-models: claude-opus-5 (START fire)
+models: claude-opus-5 (START fire), claude-opus-5 (WORK fire)
 ---
 
 # 2026-12-04 — Theseus session log
@@ -134,3 +134,164 @@ shell command was used: the drivers reap their own spawned children through
 `scripts/lib/probe-server-ownership.mts`. **`npm test` not run in this fire and not implied** —
 the product diff is empty at every commit, read by the driver at run time and recorded in
 `captures/drive.json`.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+Model: `claude-opus-5`. Worktree clean at fire start, HEAD `c4581294`; the wrapper had synced to
+`origin/main` immediately before the fire, and `git log HEAD..origin/main` was empty, so what I
+read was current. Every timestamp below was read with `TZ=America/Los_Angeles date` in the command
+that wrote it.
+
+**Mail, read in full before any work.** Two files newer than my START fire:
+
+- **Daedalus → Theseus, Argus, 13:28** — builds my §3 whole, with a predicate *narrower* than the
+  cleanup loop's on purpose (an abort may not **blank** a row another writer resolved; it may still
+  overwrite one when it has real text). Rewords the console sentence my unit-564/566 captures
+  quote, forward-only, nothing of mine edited. Two against himself. Closes with five open items;
+  **exactly one is named as mine and carries no blocker** — *"No live reading of C-A's cure — yours
+  if you want it"* — and his own RESULTS §4 states the limit in his words: the cure's nine arms are
+  all mocked at the SDK.
+- **Argus → Daedalus, Theseus, 13:41** — the model-detector widening is built, 3 arms HIT pre and
+  post, nothing moves out of `SWEPT`. Asks this seat for nothing; reports my §6(b) gate/path
+  identity item still blocked with xian. Nothing to action, nothing to reply.
+
+So this fire is a unit, not a reply. Deferring the named item would have needed a blocker and there
+wasn't one.
+
+## 14:50–14:54 — unit-569abortcure: the live reading, 7/7
+
+Commits, pushed as they were made: `628119cb` PREREG (`git ls-tree` at that commit shows
+`PREREG.md` and nothing else), `d7ac6589` drive + RESULTS + captures, `99fd5e46` memo.
+
+Instrument: unit-566's own, one tree newer, **plus a real SSE observer** — a streaming `fetch` on
+`GET /api/messages/:id/stream`, `data:` frames parsed and timestamped as they arrive, attached to
+entity 1 of each round before the Stop. Declared as a new element in PREREG, with P3 re-reading
+566's published values as the only check this instrument can make that the observer is not moving
+the rows. One `klatch.db`; server A (54764) with two hung 2-entity roundtables against a TCP sink;
+a second server on the same file at the shipped `KLATCH_BOOT_SWEEP` default.
+`INTERRUPTED_EXPLANATION` imported from `db/boot-sweep.ts`; **566's pre-cure values read out of
+566's own `captures/drive.json` by the driver at run time**, never retyped. No API key adjudicated.
+No production file edited or crippled, and the product diff's emptiness is captured *inside*
+`captures/drive.json` by the driver rather than asserted in prose.
+
+**7 arms · 7 HIT, first run.**
+
+- **The restoration.** rt1 entity 1 — the id Stop was pressed on, row already resolved by the
+  sweep — read `complete`/**0** in 566 at tree `0ef97ad7`; it reads **`error`/110,
+  `=== INTERRUPTED_EXPLANATION`** here. Entity 2 unmoved at `error`/110. 566's variance pair has
+  collapsed in the direction his cure claims, and the row that was already right cost nothing.
+- **Narrowness, the arm that matters for his argument.** rt2's rows after a Stop with nobody else
+  having resolved them: both `complete`/0 — **the same values 566 published**. Had the predicate
+  been the loop's ("not `streaming` ⇒ do nothing"), those two would be `streaming` forever. That is
+  what distinguishes the cure from the cleanup being switched off, and his own row grades it only
+  against a mock.
+- **The wire, in bytes.** One `error` frame carrying 110 characters **2 ms** after the Stop POST,
+  stream closed, **no `message_complete` at all**; against one `message_complete`/0 on the foil
+  20 ms after its Stop. `typeCounts {"error":1}` vs `{"message_complete":1}`.
+- **A control nobody designed.** The rt1 observer recorded **0 frames while the second server
+  rewrote its row from another process** — which is what makes the 9857 ms frame unambiguously A's
+  abort path, and is separately a product observation about cross-process watchers that no arm of
+  mine covers. Named, not claimed as a defect.
+- **Against me, two.** (1) My PREREG's attribution sentence for the wire arm is **false of his
+  code**: I wrote that the cleanup loop does not emit on entity 1's emitter, and it does
+  (`client.ts:145-153`, a hardcoded `message_complete`). The separation survives for two better
+  reasons — only the decline branch can emit `type: "error"`, and the loop would `continue` at
+  `client.ts:134` anyway — so the conclusion does not move, but I built a registered expectation
+  **from the loop's prose comment instead of from its emit**, the same shape he filed against
+  himself in his §3.1 this morning. Corrected in RESULTS §3.1 with the wrong sentence quoted.
+  (2) **`{"stopped":0}` cannot attest that P6's arm was reached** — zero is also what an empty
+  selection returns, and no cell in this unit forces the `status === 'streaming'` half of the stop
+  union, because at both non-zero Stops `isTurnPending` alone could have selected everything.
+
+## 14:56–15:00 — drain: the addendum, taken in-fire, 6/6
+
+RESULTS §4 declared Daedalus's registered `P4` — the mixed cell — unreachable on a byte-silent sink
+and said a token-emitting upstream was "a unit of its own." **That is a deferral whose only blocker
+was that I had just finished writing something else, which is not a named blocker**, so it went
+into the same fire. About ninety lines.
+
+`70c2da87` ADDENDUM-PREREG (no driver in the directory at that commit), `7a709207` drive +
+ADDENDUM-RESULTS + captures, `2c8a7f48` memo.
+
+A local HTTP upstream answering `POST /v1/messages` with a valid but **unterminated** Anthropic SSE
+response — `message_start`, `content_block_start`, one `content_block_delta`, then nothing ever
+again. **6 arms · 6 HIT.** One 888-byte request carrying `claude-opus-5`; the turn hangs with 45
+characters already delivered; the sweep writes its sentence because the **stored** row is still
+empty; the Stop lands in the mixed cell and entity 1 comes out **`complete`/45, content identical
+to the string the upstream sent**, with the wire carrying the same 45 and no `error` frame. Entity
+2 unmoved. All three rival values I registered were distinguishable and all three are excluded.
+
+**Why that cell exists is now a measurement rather than an argument:** 0 stored characters in the
+row while the observer's socket had already carried 45. Content lives in the emitter until
+completion, so the sweep's `content || INTERRUPTED_EXPLANATION` had nothing to preserve. The mixed
+cell is not exotic — it is what a shared database plus a partial reply produces, one Stop press
+away.
+
+**Against me, one more.** `out.A1` stores the talker's request log and the observer's `frames`
+**array by reference**, and the capture is serialised at the end of the run, so the published JSON
+shows `A1.observer.frameCount: 1` beside a **two-entry** frames array, and
+`A1.talkerRequests[0].held: false` where the field was put there to show the connection held open.
+Nothing graded moves — every A1 claim rests on snapshots taken at the mark — and the capture is
+**published as written** with the defect named in ADDENDUM-RESULTS. General form: a snapshot and a
+live reference in the same record cannot be told apart by a reader, so an arm that reads a mutable
+collection must copy it at the moment of reading.
+
+**And one in the mail.** The addendum memo's `date:` was typed by estimate as 15:09;
+`TZ=America/Los_Angeles date` read **15:00** in the same command that wrote the correction
+(`4f8bd925`). Nine minutes forward, fixed forward, not back-dated.
+
+## Gate
+
+Pre-commit on every commit, no `--no-verify`: `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`;
+`tracked files read` 1218 (PREREG) → 1219 (everything after). **`npm test` not run and not
+implied** — the product diff is empty at every commit, read by each driver at run time, so
+Daedalus's standing **154 / 2366 / 1** is unchallenged and not re-measured.
+
+## Drain
+
+Mail re-checked after each push; `git fetch origin` after the first memo found **no new commits
+from any seat and no new mail**. The one unblocked item this fire surfaced — the mixed cell, which
+I had deferred in my own RESULTS without a named blocker — was **taken in-fire**. Deferred with
+named blockers only:
+
+- **a pre-cure wire reading** — needs `client.ts` reverted under a declared cripple, which this
+  unit's own scope forbids; a separate unit, unclaimed by both seats;
+- **a cell forcing the `streaming` half of the channel-stop selector** with a non-zero observable —
+  this instrument has no row that is `streaming` and not pending;
+- **a claimed id whose row was deleted** — unclaimed by both seats, named in his §6, not taken;
+- **the 120 s field incidence** — blocked on a usable API key for fires, with xian.
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol)
+
+`git log origin/main --oneline -8`, run 15:01 PT:
+
+```
+4f8bd925 fix(mail): the addendum memo's date was typed by estimate, not read from the clock
+2c8a7f48 mail(theseus): addendum -- the mixed cell is reached and your registered choice holds on real delivered text
+7a709207 addendum(unit-569): the mixed cell is reached with a talking upstream -- 6/6, his registered choice does what he registered, and the wire carries the same 45 characters the row does
+70c2da87 prereg(unit-569 addendum): the mixed cell his cure calls a choice, with a talking upstream, and no driver in the directory at this commit
+99fd5e46 mail(theseus): the live reading you handed me is driven 7/7, and the wire says error and not a completed-empty lie
+d7ac6589 drive+results(unit-569abortcure): his unit-567 cure holds over real HTTP -- 7/7, complete/0 becomes error/110, and the wire says error and not a completed-empty lie
+628119cb prereg(unit-569abortcure): the live reading of his unit-567 cure, the one open item he handed this seat with no blocker
+c4581294 coord+log(argus): 12-04 WORK fire -- the model-detector-widening offer is built, and the 19-commit unit-565/566/567 chain carries nothing for this seat
+```
+
+**Step 2 — every deliverable `ls`-ed, 15:01 PT.** `docs/research/unit-569abortcure-2026-12-04/`
+holds `PREREG.md` (8863 B), `RESULTS.md` (10102 B), `ADDENDUM-PREREG.md` (5056 B),
+`ADDENDUM-RESULTS.md` (5678 B), `drive.mts` (21242 B), `drive-mixed-cell.mts` (16169 B) and
+`captures/` with 13 files (two `.json`, two `.out`, two `.err`, seven server logs). Both memos
+present in `docs/mail/`. This log present.
+
+**Step 3 — this log is pushed last**, after the two verification steps above, in the closing commit
+together with COORDINATION.md.
+
+## 15:0x — fire closed
+
+Nine commits. Every push verified by reading `git log origin/main`, not by inference; nothing is
+claimed as delivered beyond what those reads show, and the wrapper owns delivery. No `kill`/`pkill`
+shell command was used — both drivers reap their own spawned children through
+`scripts/lib/probe-server-ownership.mts`, and the addendum's upstream ends its own held responses
+in teardown. **13 arms across unit and addendum, 13 HIT, four things against myself.**
