@@ -1,0 +1,296 @@
+{
+  "startedAt": "2026-12-04T22:52:17.751Z",
+  "subjectTree": "628119cbf251fd9d430d7cf62798f63a4666128d",
+  "productDiffAgainstHead": "",
+  "portA": 54764,
+  "portSecond": 54766,
+  "sinkPort": 54765,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-569-d3d3cfd5/klatch.db",
+  "model": "claude-opus-5",
+  "explanationUnderTest": "This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.",
+  "explanationLength": 110,
+  "unit566Published": {
+    "note": "read out of docs/research/unit-566abortcatch-2026-12-04/captures/drive.json at run time, not typed",
+    "subjectTree": "0ef97ad769f0bf4c252f644ee929255b8368a4d8",
+    "P3_entity1After": {
+      "status": "complete",
+      "len": 0,
+      "isExplanation": false,
+      "head": ""
+    },
+    "P4_entity2After": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    },
+    "P5_rowsAfter": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "P6_plantedAfter": {
+      "status": "error",
+      "len": 75,
+      "isExplanation": false,
+      "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+    }
+  },
+  "atMark": {
+    "sink": {
+      "sockets": 2
+    },
+    "rt1": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "rt2": {
+      "entity1": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "streaming",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    }
+  },
+  "observersAtAttach": {
+    "rt1entity1": {
+      "httpStatus": 200,
+      "framesSoFar": 0
+    },
+    "rt2entity1": {
+      "httpStatus": 200,
+      "framesSoFar": 0
+    }
+  },
+  "foilStopResponse": {
+    "status": 200,
+    "body": {
+      "stopped": 1
+    }
+  },
+  "P3": {
+    "rowsAfter": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    },
+    "unit566_sameCell": {
+      "entity1": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      },
+      "entity2": {
+        "status": "complete",
+        "len": 0,
+        "isExplanation": false,
+        "head": ""
+      }
+    }
+  },
+  "P5": {
+    "observer": {
+      "tag": "rt2-entity1",
+      "messageId": "522aed37-06f7-49d7-bdbe-6b851b0f360f",
+      "httpStatus": 200,
+      "closedAtMs": 6124,
+      "frameCount": 1,
+      "frames": [
+        {
+          "atMs": 6124,
+          "type": "message_complete",
+          "len": 0,
+          "isExplanation": false,
+          "raw": "{\"type\":\"message_complete\",\"messageId\":\"522aed37-06f7-49d7-bdbe-6b851b0f360f\",\"content\":\"\"}"
+        }
+      ],
+      "typeCounts": {
+        "message_complete": 1
+      }
+    }
+  },
+  "streamingBeforeSecondBoot": {
+    "count": 2,
+    "which": [
+      "rt1-entity1 (LIVE, in-request)",
+      "rt1-entity2 (LIVE, turn pending)"
+    ]
+  },
+  "afterSweep": {
+    "RIVAL1_markedLine": "Marked 2 interrupted replies with no live stream in this server process.",
+    "rt1": {
+      "entity1": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      },
+      "entity2": {
+        "status": "error",
+        "len": 110,
+        "isExplanation": true,
+        "head": "This reply was interrupted — the server stopped before it fi"
+      }
+    },
+    "secondServerAlive": true,
+    "observerRt1FramesAfterSweep": 0
+  },
+  "ctlAtPlant": {
+    "planted": {
+      "status": "streaming",
+      "len": 75,
+      "isExplanation": false,
+      "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+    },
+    "kp": {
+      "status": "complete",
+      "len": 23,
+      "isExplanation": false,
+      "head": "KP BODY, A FINISHED ROW"
+    }
+  },
+  "subjectStopResponse": {
+    "status": 200,
+    "body": {
+      "stopped": 1
+    }
+  },
+  "P1": {
+    "entity1After": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    },
+    "unit566_sameCell_preCure": {
+      "status": "complete",
+      "len": 0,
+      "isExplanation": false,
+      "head": ""
+    }
+  },
+  "P2": {
+    "entity2After": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    },
+    "unit566_sameCell": {
+      "status": "error",
+      "len": 110,
+      "isExplanation": true,
+      "head": "This reply was interrupted — the server stopped before it fi"
+    }
+  },
+  "P4": {
+    "observer": {
+      "tag": "rt1-entity1",
+      "messageId": "f479ff1a-639a-43d2-b1c9-3dc0d7185cb2",
+      "httpStatus": 200,
+      "closedAtMs": 9857,
+      "frameCount": 1,
+      "frames": [
+        {
+          "atMs": 9857,
+          "type": "error",
+          "len": 110,
+          "isExplanation": true,
+          "raw": "{\"type\":\"error\",\"messageId\":\"f479ff1a-639a-43d2-b1c9-3dc0d7185cb2\",\"content\":\"This reply was interrupted — the server stopped before it finished, and nothing was left running to resume it.\"}"
+        }
+      ],
+      "typeCounts": {
+        "error": 1
+      }
+    }
+  },
+  "sinkAfterBothStops": {
+    "sockets": 4
+  },
+  "P6": {
+    "response": {
+      "status": 200,
+      "body": {
+        "stopped": 0
+      }
+    },
+    "plantedAfter": {
+      "status": "streaming",
+      "len": 75,
+      "isExplanation": false,
+      "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+    },
+    "kpAfter": {
+      "status": "complete",
+      "len": 23,
+      "isExplanation": false,
+      "head": "KP BODY, A FINISHED ROW"
+    },
+    "unit566_sameCell_ungradeable": {
+      "status": "error",
+      "len": 75,
+      "isExplanation": false,
+      "head": "ORIGINAL IMPORTED TEXT — this is the record the backstop exi"
+    }
+  },
+  "P7": {
+    "counts": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    },
+    "expected": {
+      "rt1": 3,
+      "rt2": 3,
+      "ctl": 2
+    }
+  },
+  "ids": {
+    "rt1": "58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a",
+    "rt2": "9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5",
+    "ctlCh": "e353103c-0a45-4812-badd-9fbac794f92c",
+    "r1a1": "f479ff1a-639a-43d2-b1c9-3dc0d7185cb2",
+    "r1a2": "e93929cf-71b9-4141-a9c9-968d5e450898",
+    "r2a1": "522aed37-06f7-49d7-bdbe-6b851b0f360f",
+    "r2a2": "9ffa90e6-0603-45b9-9145-cd64c3de9f06",
+    "plantedId": "2efa9934-de8c-4f82-8b36-02d2293c71f5",
+    "kpId": "7521d164-1651-4076-9881-8ce04e51c6e0"
+  },
+  "finishedAt": "2026-12-04T22:52:32.137Z"
+}

@@ -1,0 +1,42 @@
+
+unit-569abortcure — DRIVE   (his unit-567 cure, over real HTTP, two servers, one klatch.db)
+subject tree: 628119cbf251fd9d430d7cf62798f63a4666128d   model: claude-opus-5
+product diff vs HEAD (packages/, scripts/): ""
+explanation under test: 110 chars, imported
+unit-566's tree, for the restoration: 0ef97ad769f0bf4c252f644ee929255b8368a4d8
+
+at mark: sink sockets=2
+  rt1 entity1 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  rt1 entity2 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+  rt2 entity1 {"status":"streaming","len":0,"isExplanation":false,"head":""}
+observers at attach: {"rt1entity1":{"httpStatus":200,"framesSoFar":0},"rt2entity1":{"httpStatus":200,"framesSoFar":0}}
+
+FOIL stop rt2 BEFORE any second boot: HTTP 200 {"stopped":1}
+P3 NARROW  rt2 rows after: {"entity1":{"status":"complete","len":0,"isExplanation":false,"head":""},"entity2":{"status":"complete","len":0,"isExplanation":false,"head":""}}
+           unit-566 same cell: {"entity1":{"status":"complete","len":0,"isExplanation":false,"head":""},"entity2":{"status":"complete","len":0,"isExplanation":false,"head":""}}
+P5 WIRE    rt2 entity1 observer: {"message_complete":1} frames=1
+           [6124ms] type=message_complete len=0 isExplanation=false
+
+streaming rows the second boot will meet: 2 — ["rt1-entity1 (LIVE, in-request)","rt1-entity2 (LIVE, turn pending)"]
+RIVAL1 second server's own line: "Marked 2 interrupted replies with no live stream in this server process."
+RIVAL1 rt1 BEFORE the stop: entity1 {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+                            entity2 {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+       observer frames seen during the sweep: 0
+
+SUBJECT stop rt1 AFTER the sweep: HTTP 200 {"stopped":1}
+P1 CURE    rt1 entity1 (the aborted id) {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+           unit-566 same cell, pre-cure: {"status":"complete","len":0,"isExplanation":false,"head":""}
+P2 UNMOVED rt1 entity2 (same call)      {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+           unit-566 same cell:          {"status":"error","len":110,"isExplanation":true,"head":"This reply was interrupted — the server stopped before it fi"}
+P4 WIRE    rt1 entity1 observer: {"error":1} frames=1
+           [9857ms] type=error len=110 isExplanation=true
+           sink sockets after both stops: 4
+
+P6 unclaimed planted row's channel: HTTP 200 {"stopped":0}
+   at plant      {"status":"streaming","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+   planted after {"status":"streaming","len":75,"isExplanation":false,"head":"ORIGINAL IMPORTED TEXT — this is the record the backstop exi"}
+   KP after      {"status":"complete","len":23,"isExplanation":false,"head":"KP BODY, A FINISHED ROW"}
+
+P7 counts {"rt1":3,"rt2":3,"ctl":2} expected {"rt1":3,"rt2":3,"ctl":2}
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-569abortcure-2026-12-04/captures/drive.json
