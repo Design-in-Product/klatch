@@ -1,0 +1,17 @@
+===== CELL A — fresh database =====
+(node:41233) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Klatch server running on http://localhost:54567
+
+===== CELL B — 1 planted streaming row =====
+Marked 1 interrupted reply with no live stream in this server process.
+(node:41245) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Klatch server running on http://localhost:54567
+
+===== CELL C — 3 planted streaming rows =====
+Marked 3 interrupted replies with no live stream in this server process.
+(node:41253) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Klatch server running on http://localhost:54567
+

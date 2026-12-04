@@ -1219,14 +1219,77 @@ async function streamClaudeCore(
   } catch (err) {
     // Check if this was an intentional abort
     if (err instanceof Anthropic.APIUserAbortError || (err instanceof Error && err.name === 'AbortError')) {
-      // Abort: keep partial content, mark as complete
-      updateMessage(assistantMessageId, fullContent, 'complete');
-      emitter.emit('data', {
-        type: 'message_complete',
-        messageId: assistantMessageId,
-        content: fullContent,
-        ...carriedContextField,
-      });
+      // Abort: keep partial content, mark as complete — **unless there is
+      // nothing to keep and somebody else has already resolved the row.**
+      //
+      // This is `abortStream`'s standing rule (see the long comment at the top
+      // of this file) arriving at the one row that rule cannot reach. The
+      // cleanup loop there skips the id Stop was pressed on — `if (id ===
+      // messageId) continue` — so *this* catch is that row's resolver, and
+      // until 2026-12-04 it wrote `complete` over whatever was there without
+      // reading it first.
+      //
+      // Measured from outside the process by Theseus, over real HTTP with no
+      // mock in the path: `docs/research/unit-566abortcatch-2026-12-04`, his
+      // P3/P4. One Stop, two rows of one round, both sitting at `error` with
+      // 110 characters of honest interruption text written by a second
+      // server's boot sweep. Entity 2 — the cleanup loop's population — stayed
+      // `error`/110. Entity 1, this catch's population, came back
+      // **`complete` with 0 characters**: a true sentence replaced by a row
+      // that reads as a reply which finished and said nothing.
+      //
+      // The predicate is deliberately **narrower** than the loop's, because
+      // the standing is different. The loop speaks for a turn that never
+      // began; this catch is a turn that really ran, and `fullContent` is the
+      // best record of what it said. So "not `streaming` ⇒ do nothing" would
+      // be wrong here — it would discard real partial text any time a
+      // concurrent writer had touched the row. The rule is only that **an
+      // abort may not blank a row another writer has resolved.** Both
+      // conjuncts are load-bearing: without the status read the ordinary
+      // empty abort would leave its own row `streaming` forever; without
+      // `!fullContent` a turn with real text would lose it.
+      //
+      // The mixed cell — resolved by another writer *and* this turn has text —
+      // writes, and the text wins over the sentence. That is a choice rather
+      // than a derivation; it is registered as `P4` in
+      // `docs/research/unit-567abortcatch-2026-12-04/PREREG.md` so it can be
+      // argued with against a named prediction.
+      //
+      // `complete` (rather than `incomplete`) for an aborted turn is a
+      // separate, open question — xian's, unit-565 §6 — and is untouched here.
+      const row = getMessage(assistantMessageId);
+      const resolvedByAnother = row !== undefined && row.status !== 'streaming';
+      if (resolvedByAnother && !fullContent) {
+        // The write is declined, so the wire must carry the row's own
+        // resolution and not this branch's default. Emitting `message_complete`
+        // with `fullContent` here would be the same lie one layer out: the file
+        // would say `error`/110 and the client would be told it completed
+        // empty. `useStream.ts` closes the EventSource on either event, so the
+        // spinner stops in both branches.
+        const carried = row.content ?? '';
+        if (row.status === 'error') {
+          emitter.emit('data', {
+            type: 'error',
+            messageId: assistantMessageId,
+            content: carried,
+          });
+        } else {
+          emitter.emit('data', {
+            type: 'message_complete',
+            messageId: assistantMessageId,
+            content: carried,
+            ...carriedContextField,
+          });
+        }
+      } else {
+        updateMessage(assistantMessageId, fullContent, 'complete');
+        emitter.emit('data', {
+          type: 'message_complete',
+          messageId: assistantMessageId,
+          content: fullContent,
+          ...carriedContextField,
+        });
+      }
     } else {
       let errorMsg: string;
       if (err instanceof Anthropic.AuthenticationError) {
