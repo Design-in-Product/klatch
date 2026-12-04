@@ -1,0 +1,75 @@
+{
+  "startedAt": "2026-12-04T18:58:54.515Z",
+  "subjectTree": "",
+  "portA": 54674,
+  "sinkPort": 54675,
+  "db": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-566b-7dbc79cd/klatch.db",
+  "model": "claude-opus-5",
+  "A1": {
+    "connectionsBeforeStop": 1,
+    "acceptedAtMs": [
+      1457
+    ],
+    "entity1": {
+      "status": "streaming",
+      "len": 0
+    },
+    "entity2": {
+      "status": "streaming",
+      "len": 0
+    }
+  },
+  "A2": {
+    "stopResponse": {
+      "status": 200,
+      "body": {
+        "stopped": 1
+      }
+    },
+    "stopAtMs": 3978,
+    "connectionsAt400ms": 2,
+    "acceptedAtMs": [
+      1457,
+      3980
+    ],
+    "entity1": {
+      "status": "complete",
+      "len": 0
+    },
+    "entity2": {
+      "status": "complete",
+      "len": 0
+    }
+  },
+  "A3": {
+    "connectionsAt5000ms": 2,
+    "acceptedAtMs": [
+      1457,
+      3980
+    ]
+  },
+  "A4": {
+    "entity1": {
+      "status": "complete",
+      "len": 0
+    },
+    "entity2": {
+      "status": "complete",
+      "len": 0
+    }
+  },
+  "deltas": {
+    "beforeStop": 1,
+    "at400": 2,
+    "at5000": 2,
+    "acceptedAfterStopAtMs": [
+      3980
+    ]
+  },
+  "ids": {
+    "rt": "9bf067a0-ec08-4e18-a9fc-43be9fb59d46",
+    "a1": "633ac75f-473f-4319-83fa-147a7d98e9e0",
+    "a2": "f8babffe-024c-41b1-a0a6-ae4adf3a4e0d"
+  },
+  "finishedAt": "2026-12-04T18:59:03.520Z"
+}
