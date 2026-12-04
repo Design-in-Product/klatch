@@ -1,0 +1,31 @@
+(node:53583) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  1093ms] POST /api/channels
+(node:53744) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  1509ms] POST /api/entities
+[  1677ms] POST /api/entities
+[  1770ms] POST /api/channels
+[  1772ms] POST /api/channels
+[  2666ms] POST /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[  2679ms] POST /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[  5186ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[  5193ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[  5199ms] GET /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[  5204ms] GET /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[  5206ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
+[  5208ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
+[  5209ms] POST /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/stop
+[  7216ms] GET /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[  7222ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[  7227ms] GET /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[  7231ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
+[  8005ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[  8009ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
+[  8011ms] POST /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/stop
+[ 10515ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[ 10519ms] POST /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/stop
+[ 11524ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
+[ 11529ms] GET /api/channels/bf1999b2-e4b4-4ade-b278-1d21632896e8/messages
+[ 11533ms] GET /api/channels/c8be6a60-277d-4576-b16e-82dffa8bdfb4/messages
+[ 11536ms] GET /api/channels/7bae74ec-e39a-4b2c-a424-42372eee9b0d/messages
