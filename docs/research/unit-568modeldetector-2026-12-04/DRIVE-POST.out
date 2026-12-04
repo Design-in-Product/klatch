@@ -1,0 +1,40 @@
+probe files under scripts/: 155
+
+P1 (pre-widening): files tagged 'model' today: 12
+probe-round223-twenty-one-probes-against-a-stranger.mts
+probe-round224b-the-migrated-probes-against-a-stranger.mts
+probe-round227-arm-o-on-a-corpus-where-the-cap-fires.mts
+probe-round230-a-killed-probe-must-not-leave-its-server.mts
+probe-round231-the-handler-and-the-signal-are-in-different-processes.mts
+probe-round233-arm-m-and-the-endpoint-can-walk-different-corpora.mts
+probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts
+probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts
+probe-round253-the-env-file-cannot-reach-the-database-path.mts
+probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts
+probe-round285-the-promotion-path-and-the-two-detectors-that-were-returning-a-smaller-number.mts
+probe-round305-a-refusal-the-reader-could-not-check-can-now-print-its-own-site.mts
+
+files containing the literal substring 'streamClaude': 2
+probe-path-c-chat-binding-live.mts
+probe-recall-tool.mjs
+
+of those, NOT already tagged 'model' (would gain the tag under the widening): 2
+probe-path-c-chat-binding-live.mts
+probe-recall-tool.mjs
+
+P1 VERDICT: of the files that would gain 'model', how many are in SWEPT today: 0
+P1 HIT — nothing moves out of SWEPT
+
+P2 (pre-widening): synthetic in-process caller hazards(): [model]
+P2 MISS — already caught
+
+P3 (pre-widening): the 7 reaching probes, own hazards() today:
+  probe-carried-context-carveout-eviction.mjs: [net, db]
+  probe-carried-context-carveout-truncation.mjs: [net]
+  probe-carried-context-chip.mjs: [net, db]
+  probe-carried-context-sensitivity.mjs: [net]
+  probe-carried-context.mjs: [net]
+  probe-recall-tool.mjs: [net, db]
+  probe-round213-reassign-live-http.mts: [net, db]
+(node:62703) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

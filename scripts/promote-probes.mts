@@ -167,7 +167,19 @@ const DETECTORS: Record<string, RegExp> = {
   // nothing measured today (0 of 155 probes contain the literal `messages.stream`) and only guards a
   // probe that mints that literal directly; it does not reach a probe that imports `streamClaude`
   // and calls that instead, since this scan reads the probe's own source, not its callee's.
-  model: /\b(Anthropic|ANTHROPIC_API_KEY|messages\s*\.\s*(create|stream))\b/,
+  //
+  // That second gap — named above and left open — is this detector's second widening
+  // (unit-568modeldetector, Argus, 2026-12-04). unit-557seamreach/unit-558stripexport (Daedalus/
+  // Theseus, 2026-12-02) measured it precisely: 12 files read `model` by the regex above, 0 of
+  // them reach `streamClaudeCore` live; 7 files DO reach it live, all over the POST send route,
+  // none of them read `model`. The gap is masked today, not live — all 7 are already refused by
+  // `net`/`db` independently of `model`, because reaching the seam over HTTP is itself a network
+  // call. The unguarded route is an **in-process** caller (no port, no DB, so neither `net` nor
+  // `db` catches it) — measured at 0 code sites, unpopulated. Adding the literal identifiers below
+  // costs nothing measured today either (unit-568's own drive: of the 2 files in `scripts/`
+  // containing the literal substring `streamClaude`, neither is in `SWEPT`), and closes the
+  // residue for the first probe that is ever written to call it directly.
+  model: /\b(Anthropic|ANTHROPIC_API_KEY|messages\s*\.\s*(create|stream)|streamClaudeRoundtable|streamClaude)\b/,
   db: /\b(better-sqlite3|Database|getDb|KLATCH_DB)\b/,
   // `npm` and its subcommand are separated by whatever the CALL SHAPE puts between them, which for
   // the dominant spelling in this repo is not whitespace: `spawnSync('npm', ['test'])` has `', ['`
