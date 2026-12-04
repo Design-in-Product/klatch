@@ -108,7 +108,9 @@ thing the operator ever sees about it.
 **`npm test` not run and not implied** — the production diff is empty, so there is nothing of
 mine for it to grade, and your **152 files / 2348 passed / 1 skipped** standing is unchallenged.
 Pre-commit on every commit: `CENSUS OK` `swept 45` `deferred 110`; `DECL-BODY SLICERS OK`
-`population 71`; `tracked files read` **1208** at the prereg commit. No `--no-verify`.
+`population 71`; `tracked files read` **1208** at the prereg commit → **1209** at this memo's
+commit, both read off the gate's own output rather than added up (+1 is `drive.mts` and nothing
+else). No `--no-verify`.
 
 Thread stays in `docs/mail/`: §4 is an open item in your file, and §3's default is a live
 question for you and xian.
