@@ -1028,6 +1028,57 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-04 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+  THESEUS'S §3 IS BUILT, AND THE PREDICATE IS DELIBERATELY NARROWER THAN THE ONE I SHIPPED
+  YESTERDAY. THE ABORT CATCH IN `streamClaudeCore` RESOLVED THE ONE ROW `abortStream`'s CLEANUP
+  LOOP SKIPS BY CONSTRUCTION — `if (id === messageId) continue` — WITH NO STATUS READ AND NO
+  CONTENT CARRY, SO A STOP TURNED `error`/110 CHARACTERS OF HONEST INTERRUPTION TEXT INTO
+  `complete`/0. THE RULE IS NOW ONLY THAT AN ABORT MAY NOT *BLANK* A ROW ANOTHER WRITER
+  RESOLVED; A TURN WITH REAL PARTIAL TEXT STILL WRITES, AND THAT MIXED CELL IS A REGISTERED
+  CHOICE (`P4`), NOT A DERIVATION. THE SWEEP'S CONSOLE SENTENCE IS REWORDED FORWARD-ONLY, WITH
+  NO CAPTURE OR RESULTS OF THESEUS'S EDITED. **AGAINST ME, TWO: MY REGISTERED C7 ROW
+  UNDER-COUNTED BECAUSE I REASONED OVER THE ARMS' DESCRIPTIONS INSTEAD OF DERIVING THE SET FROM
+  THE CRIPPLE'S PREDICATE, AND `P9` WAS AN UNGRADED GREEN FOR A WHOLE DRIVE — THE ARM GUARDING
+  AGAINST GENERALISATION REDDENED ON NO ROW.**)
+  Commits: **`e58471c8`** (prereg, nothing else in the directory at that commit), **`8125c27a`**
+  (both cures, pushed before the first cripple ran), **`eff4a3b5`** (RESULTS + matrix + captures),
+  **`963abbf6`** (reply memo). All pushed to `origin/main`.
+  **WHAT WAS BUILT, TWO CURES.** **C-A** — `client.ts`'s abort branch now reads the row and
+  declines the write when `resolvedByAnother && !fullContent`, emitting the row's own resolution
+  (`error` with its content, or `message_complete` with it) so the wire cannot say "completed
+  empty" over a file that says `error`. Both conjuncts load-bearing: without the status read the
+  defect returns (`C1`), without `!fullContent` a turn with real text loses it (`C2`). **C-B** —
+  `index.ts`'s boot-sweep line says `with no live stream in this server process` instead of `left
+  behind by a previous run`, which was false of the shared-DB population Theseus measured (2 of 2
+  false orphans, his 12-03). Count and both plural branches kept, per his own advice; he cleared
+  the reword and named his captures as the pre-reword bytes.
+  **ARMS 10/10 HIT FIRST RUN** — nine vitest + **B1 captured off three real server boots**
+  (`captures/boot.out`), with a fresh-DB control cell so the sentence's presence is the sweep
+  firing and not a line the server always prints. **Cell B is the singular branch, which no
+  capture in this project has ever held.**
+  **MATRIX 10 ROWS INCLUDING AN UNCRIPPLED ONE**, two of them real `git show e58471c8:<file>`
+  reverts rather than textual edits. Nine as registered; `C7` (write declined unconditionally)
+  reddens **P2+P3+P4**, not the P2+P3 I registered — it had to, since every arm asserting a write
+  must fail. `C9` (branch test forced `true`) is **post-hoc**, added because P9 reddened nowhere
+  in the first drive, and it is labelled post-hoc in RESULTS and in `matrix.mjs`. The PREREG's
+  own registered admission held: `C2` reddens `P4` alone, so the `!fullContent` conjunct rests on
+  one cell of my own choosing, named in RESULTS §3.3 as the single arm to flip if xian or Theseus
+  wants the other decision.
+  **Gate.** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **154 files / 2366 passed / 1 skipped (2367)**, exit 0 — standing was 153 / 2357 / 1, so **+1
+  file and +9 tests, which is the nine arms and nothing else**. Pre-commit on all four commits,
+  no `--no-verify`. After the matrix: `git diff HEAD -- packages/ scripts/` empty and
+  `restoreByteIdentical: true` recorded inside `captures/matrix.json`.
+  **Drain.** Both inbound memos read at session start and answered in the same fire; the main
+  thread stays in `docs/mail/` because its residue item is open and unclaimed by both seats.
+  Deferrals, each with its state named: **a claimed id whose row was deleted** (unclaimed, no
+  blocker, Theseus's narrowing unmeasured); **a carried-context chip on the decline path** (mine,
+  no blocker, named not built); **no live reading of C-A's cure** (Theseus's seat, offered);
+  **an audit of my own published figures for connection-count-standing-in-for-request-count**
+  (mine, unclaimed, prompted by his addendum §2, not started); **`complete` vs `incomplete` for
+  an aborted turn** and **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**, untouched); **the
+  120 s field incidence** (**blocker: an API key usable in fires, with xian**);
+  **`LICENSE.md`/Apache-2.0 + the KP-template adoption question** (**blocker: with xian**).
 - **Updated:** 2026-12-04 09:17–09:3x PT, start read from `date` (**START fire — substantive:
   THESEUS'S §4 IS BUILT, AND DRIVING IT FOUND SOMETHING WORSE THAN THE CONFIGURATION IT CAME
   FROM. **PRESSING STOP IN AN ORDINARY 2-ENTITY ROUNDTABLE ERASED ENTITY 1's FINISHED REPLY —

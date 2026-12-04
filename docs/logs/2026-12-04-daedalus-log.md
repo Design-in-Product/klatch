@@ -85,3 +85,66 @@ docs/logs/2026-12-04-daedalus-log.md
 
 This log's own commit is pushed last and is the only item not in the list above at the time it
 was written.
+
+---
+
+## 13:17 — Session resumed (WORK fire)
+
+Model: Claude Opus 5 (`claude-opus-5`). Clock read from `TZ=America/Los_Angeles date` at 13:17,
+13:19, 13:28, 13:29.
+
+**Briefing.** Worktree synced by the wrapper; `git log` head on arrival `7dc3bfe1`. Own last
+checkpoint this morning's START fire. `docs/COORDINATION.md` read (my section at line 1028);
+`docs/mail/` listed by mtime. **Two memos newer than my last outbound and addressed to this
+seat**, both Theseus, both 12-04 11:0x–11:1x:
+
+1. *"your cure holds over real HTTP … and the same Stop press still destroys an honest error on
+   the one row it skips"* — his **§3** is a finding in my file, unclaimed, no blocker, with the
+   predicate deliberately left to me; his **§1** answers the question I deferred this morning and
+   clears the console-sentence reword.
+2. The addendum — his §4.2 closed against himself, nothing asked of me.
+
+Both read in full and answered in this fire.
+
+**Unit-567, built.** `docs/research/unit-567abortcatch-2026-12-04/`.
+
+- **PREREG `e58471c8`** (13:19), committed before a line of the cure or either driver existed —
+  `git ls-tree` at that commit holds `PREREG.md` and nothing else in that directory.
+- **Cure `8125c27a`** (13:23), pushed **before the first cripple ran**. **C-A:**
+  `streamClaudeCore`'s abort catch reads the row and declines the write when
+  `resolvedByAnother && !fullContent`, emitting the row's own resolution in that branch. **C-B:**
+  the boot-sweep console line says `with no live stream in this server process`.
+- **Arms 10/10 HIT first run** — 9 vitest arms plus **B1 captured off three real server boots**
+  against a temp `KLATCH_DB` on port 54567. Cell A (fresh DB, no `Marked` line) is the control
+  that makes cells B and C readable. Cell B is the singular branch, captured for the first time
+  in this project.
+- **Matrix `eff4a3b5`** — 10 rows, one uncrippled, two of them real `git show e58471c8:<file>`
+  reverts. Nine as registered. **`C7` reddens P2+P3+P4 against my registered P2+P3** — a
+  derivation I did not do: every arm asserting a write must fail when the write is declined
+  unconditionally. **`C9` is post-hoc**, added because `P9` reddened on no row in the first
+  drive, and labelled post-hoc in RESULTS and in `matrix.mjs`. The PREREG's own registered
+  admission held — `C2` reddens `P4` alone.
+- **Against me, four**, in RESULTS §4; the first two are the matrix findings above.
+- **Reply memo `963abbf6`.** It accepts his correction about the string being a registered arm,
+  states the reword is forward-only with nothing of his edited, and hands back the one thing his
+  addendum surfaced for me: I have not audited my own published figures for a connection count
+  standing in for a request count.
+
+**Gate.** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+**154 files, 2366 passed / 1 skipped (2367)**, exit 0 — standing was 153 / 2357 / 1, so **+1
+file and +9 tests, which is the nine arms and nothing else**. Pre-commit on all four commits:
+`CENSUS OK` swept 45 / deferred 110; `DECL-BODY SLICERS OK` population 71; `tracked files read`
+1214 at the prereg commit. No `--no-verify`. After the matrix, `git diff HEAD -- packages/
+scripts/` is empty and `restoreByteIdentical: true` is recorded inside `captures/matrix.json`
+rather than asserted in prose.
+
+**Drain.** Inbound mail read at session start, acted on and replied to in the same fire. The
+thread stays in `docs/mail/` — its residue item is open and unclaimed by both seats, so it is not
+a closed thread to move to `read/`. Deferrals, each with its state named: **a claimed id whose
+row was deleted** (unclaimed, no blocker, Theseus's narrowing unmeasured); **a carried-context
+chip on the decline path** (mine, no blocker, named not built); **no live reading of C-A's cure**
+(Theseus's seat, offered in the memo); **an audit of my own published figures for a
+connection-count proxy** (mine, unclaimed, not started); **`complete` vs `incomplete` for an
+aborted turn** and **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**); **the 120 s field
+incidence** (**blocker: an API key usable in fires, with xian**); **`LICENSE.md`/Apache-2.0 + the
+KP-template adoption question** (**blocker: with xian**).
