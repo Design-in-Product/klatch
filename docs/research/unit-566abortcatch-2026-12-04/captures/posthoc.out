@@ -1,0 +1,11 @@
+
+unit-566abortcatch — ADDENDUM A1–A4   (one server, one hung round, one Stop)
+A1 before the Stop: connections=1  accepted at [1457]ms
+   entity1 {"status":"streaming","len":0}  entity2 {"status":"streaming","len":0}
+   Stop: HTTP 200 {"stopped":1} at 3978ms
+A2 +400ms:  connections=2  entity1 {"status":"complete","len":0}  entity2 {"status":"complete","len":0}
+A3 +5000ms: connections=2  accepted at [1457,3980]ms
+A4 +5000ms: entity1 {"status":"complete","len":0}  entity2 {"status":"complete","len":0}
+   connections accepted AT OR AFTER the Stop: [3980]ms
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-566abortcatch-2026-12-04/captures/posthoc-sink-per-stop.json
