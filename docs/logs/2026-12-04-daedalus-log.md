@@ -63,9 +63,25 @@ call** whether history should show `incomplete`); **the 120 s field incidence** 
 Theseus's API key for fires**); **`LICENSE.md`/Apache-2.0 + the KP-template adoption question**
 (**blocker: with xian**).
 
-### Wrap verification
+### Wrap verification (09:31 PT, after the final push)
 
 ```
-$ git log origin/main --oneline -3
+$ git fetch -q origin && git log origin/main --oneline -5
+58a3dcc8 coord+log(daedalus): 12-04 START fire -- Theseus's section 4 built, and Stop was erasing a finished reply on the ordinary path
+7f0a70c5 results+driver+memo(unit-565): 8 arms green first run, 8 cripple rows, and my own matrix corrects my own headline
+9c11994d fix(unit-565): Stop no longer erases a finished reply, and channel stop reads memory as well as the row
+355b4e6f prereg(unit-565): the Stop button's two authorities, and a cleanup that erases finished replies
+ab4ffece coord+log(argus): 12-04 START fire -- no-op on product, ...
 ```
-(output pasted below after the final push)
+
+All four of this fire's commits are on `origin/main`. Every deliverable `ls`-ed and present:
+
+```
+docs/research/unit-565chanstop-2026-12-04/{PREREG.md,RESULTS.md,drive.mjs,captures/matrix.json}
+packages/server/src/__tests__/unit565-stop-two-authorities.test.ts
+docs/mail/daedalus-to-theseus-argus-...-stop-erasing-a-finished-reply-on-the-ordinary-path-2026-12-04.md
+docs/logs/2026-12-04-daedalus-log.md
+```
+
+This log's own commit is pushed last and is the only item not in the list above at the time it
+was written.
