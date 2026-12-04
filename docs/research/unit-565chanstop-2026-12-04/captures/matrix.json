@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C0-uncrippled",
+    "note": "no edit — the baseline row the matrix is read against",
+    "total": 9,
+    "red": []
+  },
+  {
+    "id": "C1-route-selector-reverted",
+    "note": "route selector back to `status === 'streaming'` alone",
+    "total": 9,
+    "red": [
+      "P6: a claimed round whose rows were moved to error is still stoppable"
+    ]
+  },
+  {
+    "id": "C2a-status-conjunct-dropped",
+    "note": "C-B's status guard dropped, content preservation KEPT",
+    "total": 9,
+    "red": [
+      "P3: a placeholder another writer already resolved is left untouched"
+    ]
+  },
+  {
+    "id": "C2b-file-reverted-to-precure",
+    "note": "client.ts restored verbatim from 9c11994d^ — the defect as it shipped",
+    "total": 9,
+    "red": [
+      "P1: aborting entity 2 leaves entity 1's finished reply intact",
+      "P3: a placeholder another writer already resolved is left untouched",
+      "P5: a streaming placeholder with content keeps it"
+    ]
+  },
+  {
+    "id": "C3-guard-weakened-to-not-complete",
+    "note": "status guard weakened to `!== 'complete'`",
+    "total": 9,
+    "red": [
+      "P3: a placeholder another writer already resolved is left untouched"
+    ]
+  },
+  {
+    "id": "C4-content-not-preserved",
+    "note": "cured guard kept, content blanked again",
+    "total": 9,
+    "red": [
+      "P5: a streaming placeholder with content keeps it"
+    ]
+  },
+  {
+    "id": "C5-cleanup-branch-deleted",
+    "note": "the cleanup loop body does nothing",
+    "total": 9,
+    "red": [
+      "P2: a never-started placeholder is still cancelled — complete, empty",
+      "P4: a never-started placeholder with an emitter is resolved on the wire too",
+      "P5: a streaming placeholder with content keeps it"
+    ]
+  },
+  {
+    "id": "C6-route-selector-widened-to-true",
+    "note": "route aborts every row in the channel",
+    "total": 9,
+    "red": []
+  }
+]
