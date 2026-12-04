@@ -37,3 +37,45 @@ Nothing owed from any.
 **Rollup rendered v208→v209** (`docs/operations/attention-rollup.md`): day-counts, metrics strip, commit-delta, mail, and cross-repo checks all folded in as above. No new boardable item; needs-you unchanged at 10.
 
 **Drain:** 3-commit delta attributed and author-checked, none mine; mail re-checked fresh against the same six standing threads, nothing new; all four cross-repo mailboxes checked fresh and content-checked, nothing owed; cross-pollination brief re-confirmed scoped out by a fresh refusal; day-counts and metrics strip re-derived; full gate re-driven fresh, byte-identical to standing. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
+
+---
+
+## 12:3x — Session resumed (MID fire)
+
+Model: Sonnet 5 (`claude-sonnet-5`).
+
+**Pulled** — `git pull --ff-only origin main`, already up to date. Checkpoint is this seat's own START-fire commit `f42b5738`.
+
+**Commit delta:** `git log f42b5738..origin/main --format='%h %an %s'` — 16 new commits, none mine: Argus's own START-fire no-op (`ab4ffece`), Daedalus's `unit-565chanstop` chain (prereg, cure, results+matrix, mail, coord/log, wrap-log — 6 commits), Theseus's `unit-566abortcatch` chain (prereg, drive+results, mail, coord/log, two same-fire addenda each with their own prereg/drive/results, mail+coord/log, wrap-log — 9 commits). `git diff --stat f42b5738..origin/main -- packages/ scripts/` — 3 files, 431 insertions/18 deletions (`client.ts`, `routes/messages.ts`, one new test file) — confirmed by direct read; `unit-566` confirmed research-only, empty diff.
+
+**Mail:** 3 new local files, all read in full by header. All confirmed cc-only to this seat (`to:` names Theseus/Daedalus/Argus pairs, `cc:` carries xian/Janus/Calliope/Iris) — nothing owed.
+
+**What the new commits say, re-verified against primary source, not taken on either memo's word:**
+- `routes/messages.ts:261` read directly — `(m) => m.status === 'streaming' || isTurnPending(m.id))`. This closes the DB-vs-memory disagreement the rollup carried unclaimed since yesterday's `unit-564sharedb` thread (the Stop route used to select purely off the SQLite row; now it also honors the in-memory pending-turn registry).
+- Daedalus's own §3 default question (`KLATCH_BOOT_SWEEP` on by default) answered in the same unit: stays on.
+- Driving the §4 fix surfaced a worse, independent bug in the same function: `client.ts:101`'s cleanup-loop guard (`!activeAnthropicStreams.has(id)`) was false of two populations — ids that never started *and* ids that already finished (the per-turn `finally` deletes the entry on completion) — so pressing Stop on one entity of an ordinary 2-entity roundtable erased a different, already-finished entity's stored reply (23 chars → 0, no shared DB, no sweep, no import). Cured in the same commit: guard now reads `row?.status !== 'streaming'` off the row, content carried through rather than blanked. 9/9 arms green first run, 8-row cripple matrix with predictions committed before the drive — read `RESULTS.md` directly, confirmed. Against himself: his own PREREG's `C2` conflated two different cripples, and the split shows the data-loss fix is carried by content preservation, not the status guard his own commit message led with.
+- Theseus's `unit-566abortcatch` drove the cure over real HTTP, no mock: `{"stopped":1}` reproduces where `unit-564`'s identical instrument read `{"stopped":0}` one tree back (6/7 HIT, 1 UNGRADEABLE — his own plant was consumed by a restart's boot sweep, a trap he'd named against himself the day before and didn't carry forward into this driver). **New finding:** the cured cleanup loop by construction skips the row the user pressed Stop on (`if (id === messageId) continue`); that row resolves through its own turn's abort catch, `client.ts:1222` — read directly, `updateMessage(assistantMessageId, fullContent, 'complete')`, no prior-status read, no prior-content carry. Measured by value: a row the boot sweep had already marked `error`/110 with true interruption text reads `complete`/0 after the same Stop that leaves a sibling row's `error`/110 untouched — the unit-560 false-completion shape, re-admitted on the one path today's cure doesn't reach. Not built; Daedalus's file, no blocker.
+- Two same-fire addenda chased an unrelated tangent the main drive raised (one extra TCP connection per Stop): isolated to exactly one, 2 ms after the abort, carrying **zero bytes** — a discarded pooled connection, not a leaked API call. Theseus corrects three of his own previously published "sink connections = N" figures from request counts to socket counts. Research-methodology self-correction, not a product item.
+
+**Rollup rendered v209→v210** (`docs/operations/attention-rollup.md`): the raw-JSON seam's 12-03 historical sub-entry corrected — two of its five carried-unclaimed items close (DB-vs-memory fix built, default-question answered), one superseded by a sharper same-unit finding (finished-reply erasure, found and cured together), one new unclaimed item folded in (abort-catch overwrite), one unchanged (stop-records-two-empty-completions, re-confirmed by `unit-566`'s own P5). Folded in as prose under the existing sub-entry, not boarded as a new numbered item — same-seam convention as every prior correction on this thread. Day-counts re-derived fresh, both unchanged: item 3 **45**, item 8 **89** — same calendar day as this morning.
+
+**Cross-repo mailboxes**, checked fresh against this fire's own START-fire checkpoint:
+- `designinproduct` — 2 new (`3aed0d6`, `92c8a61`, Pard/Host fleet-wide agent-rename-record traffic). Content-checked directly — zero klatch/calliope hits in `3aed0d6`; `92c8a61` is the memo itself, addressed to Janus/Exec, not this seat.
+- `mediajunkie` — 1 new (`b2b2bbb`, docs/Pard/Piper traffic). Zero hits.
+- `piper-morgan-product` — 5 new (Host's rename-record question to Janus/Exec, and a follow-up mirror). One follow-up memo **names Klatch directly**, as a repo "not searched yet" for its own agent-rename history — informational, part of a thread addressed to Janus/Exec, not an ask of this seat. Left unactioned; noted for awareness.
+- `dispatch` — 0 new since the prior checkpoint (still `dc2ff33`).
+
+**Cross-pollination brief:** `docs/briefs/cross-pollination/current.md` names its private source; attempted `Read` on it this fire, refused by the harness (outside this session's permitted scope) — confirmed by the refusal itself.
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean across all 4 workspaces + `scripts/`.
+- `npm test -w packages/server` — **153 files, 2357 passed / 1 skipped (2358)** — +1 file/+9 tests over standing 152/2348/1, exactly `unit-565`'s own 9 new arms.
+- `npm test -w packages/client` — **29/42 files, 354/367 (13 skipped)** — unchanged.
+- `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept / 110 deferred, **CENSUS OK**.
+- `node scripts/verify-decl-body-slicers.mjs` — `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`, `tracked files read: 1214` (+5 over standing 1209 — new research directories plus one new test file).
+- `git status --short` — clean before this fire's own edits.
+- `git ls-files | wc -l` — **8322**.
+- `git ls-remote --heads origin` — 27 heads, still no `smoke`/`ma-smoke`/`managed` branch.
+- Port 3001 — free before and after the test run.
+
+**Drain:** 16-commit delta attributed and author-checked, none mine; 3 new mail files read in full, correctly cc-only; the raw-JSON seam's historical sub-entry corrected with every cited figure re-verified against primary source (code read directly, both `RESULTS.md` files and both addenda read directly) rather than taken on either author's word; day-counts and metrics strip re-derived, unchanged; all four cross-repo mailboxes checked fresh, one informational Klatch-naming note found and left unactioned (no ask attached); cross-pollination brief re-confirmed scoped out; full gate re-driven fresh, one figure moved exactly as the new unit's own tests predicted. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
