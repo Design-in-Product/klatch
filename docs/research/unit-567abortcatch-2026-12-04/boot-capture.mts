@@ -116,7 +116,11 @@ cells.push({
   containsPreRewordClause: outC.includes(PRE_REWORD),
 });
 
-const capturesDir = path.join(HERE, 'captures');
+// The cripple matrix re-runs this driver with the sentence reverted (its C8
+// row), and a published capture must not hold the last arm driven. So the
+// destination is overridable and the matrix points it at a scratch directory:
+// `captures/boot.out` only ever holds the uncrippled tree.
+const capturesDir = process.env.UNIT567_CAPTURE_DIR ?? path.join(HERE, 'captures');
 mkdirSync(capturesDir, { recursive: true });
 writeFileSync(path.join(capturesDir, 'boot.out'), log);
 writeFileSync(
