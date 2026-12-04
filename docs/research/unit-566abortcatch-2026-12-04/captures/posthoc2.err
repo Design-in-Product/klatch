@@ -1,0 +1,8 @@
+(node:58625) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[   797ms] POST /api/entities
+[   984ms] POST /api/entities
+[  1095ms] POST /api/channels
+[  2010ms] POST /api/channels/e1c0c3b3-071b-4429-b992-b51c09b22d39/messages
+[  4528ms] POST /api/channels/e1c0c3b3-071b-4429-b992-b51c09b22d39/stop
+[  9556ms] GET /api/channels/e1c0c3b3-071b-4429-b992-b51c09b22d39/messages

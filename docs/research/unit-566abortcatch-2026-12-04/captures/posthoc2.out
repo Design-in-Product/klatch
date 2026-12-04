@@ -1,0 +1,11 @@
+
+unit-566abortcatch — ADDENDUM 2 A5–A7   (reading sink: name the caller)
+Stop: HTTP 200 {"stopped":1} at 4552ms
+A5 connections before=1 total=2
+   post-Stop request line(s): [""] accepted at [4554]ms
+A6 pre  : [{"namesEntityOne":true,"namesEntityTwo":false,"hasSyntheticRoundtableContext":false,"model":"claude-opus-5","messageCount":1}]
+   post : [{"namesEntityOne":false,"namesEntityTwo":false,"hasSyntheticRoundtableContext":false,"model":null,"messageCount":null}]
+A7 body bytes pre=[907] post=[0] identicalToPre=[false]
+rows after: {"entity1":{"status":"complete","len":0},"entity2":{"status":"complete","len":0}}
+
+capture: /Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-566abortcatch-2026-12-04/captures/posthoc-name-the-caller.json
