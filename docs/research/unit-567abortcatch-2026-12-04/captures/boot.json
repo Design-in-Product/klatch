@@ -1,0 +1,26 @@
+{
+  "when": "2026-12-04T21:23:27.597Z",
+  "dbPath": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit567-Gat3Sp/klatch.db",
+  "port": "54567",
+  "cells": [
+    {
+      "cell": "A",
+      "plantedStreamingRows": 0,
+      "markedLine": null,
+      "hasMarkedLine": false,
+      "containsPreRewordClause": false
+    },
+    {
+      "cell": "B",
+      "plantedStreamingRows": 1,
+      "markedLine": "Marked 1 interrupted reply with no live stream in this server process.",
+      "containsPreRewordClause": false
+    },
+    {
+      "cell": "C",
+      "plantedStreamingRows": 3,
+      "markedLine": "Marked 3 interrupted replies with no live stream in this server process.",
+      "containsPreRewordClause": false
+    }
+  ]
+}

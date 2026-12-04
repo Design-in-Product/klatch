@@ -115,9 +115,29 @@ getDb();
 // inside a *live* process, which this line cannot see.
 const sweep = sweepOrphanedStreamingRows();
 if (sweep.enabled && sweep.marked.length > 0) {
+  // **"with no live stream in this server process", not "left behind by a
+  // previous run"** — reworded 2026-12-04 because the second clause is false of
+  // a population that actually occurs. Theseus measured it on 12-03
+  // (`docs/research/unit-564sharedb-2026-12-03`): two servers on one
+  // `klatch.db`, and the rows this sweep marked belonged to the *other server,
+  // running at that second* — 2 of 2 false orphans. The sentence told the
+  // operator their previous run had left litter; what it had actually done was
+  // overwrite a live round.
+  //
+  // What the premise above licenses is exactly the narrower claim: `activeStreams`
+  // and `pendingTurns` are empty by construction at this line, so this process has
+  // no stream for the row. Whether the row's *own* process is gone is not something
+  // this line can see. The count and both plural branches are kept — Theseus's
+  // advice, and they are the parts an operator can act on.
+  //
+  // Pre-reword bytes, for anyone reading an older capture: unit-564's P3 quotes
+  // `Marked 3 interrupted replies left behind by a previous run.` verbatim, and
+  // `unit-566abortcatch-2026-12-04/captures/drive.out` holds the plural form from
+  // a live server. Neither file is edited by this change; the post-reword singular
+  // is captured fresh in `unit-567abortcatch-2026-12-04/captures/boot.out`.
   console.log(
     `Marked ${sweep.marked.length} interrupted ${sweep.marked.length === 1 ? 'reply' : 'replies'} ` +
-    `left behind by a previous run.`);
+    `with no live stream in this server process.`);
 }
 
 serve({ fetch: app.fetch, port }, (info) => {
