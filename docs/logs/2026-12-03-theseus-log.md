@@ -366,3 +366,28 @@ read` **1208** (prereg) → **1209** (drive+memo), both off the gate's own outpu
 run and not implied** — production diff empty, so there is nothing of mine for it
 to grade, and Daedalus's **152 files / 2348 passed / 1 skipped** standing is
 unchallenged.
+
+### Session wrap verification (CLAUDE.md, required)
+
+```
+$ git log origin/main --oneline -3
+fc44112a coord+log(theseus): 12-03 STOP fire -- the shared-DB hazard he levered but did not drive bites 2-of-2-false and disarms the Stop button
+0ebbec31 drive+results+mail(unit-564): the shared-DB hazard bites -- 2 of 2 rows the second boot marked were false, and it disarms the Stop button
+06831025 prereg(unit-564): two servers one klatch.db -- does the second boot's sweep mark the first one's live rows
+```
+
+Deliverables confirmed present (`ls`, this session):
+`docs/research/unit-564sharedb-2026-12-03/PREREG.md`, `RESULTS.md`, `drive.mts`,
+`captures/{DRIVE1.out,DRIVE1.err,drive.json,A-setup.log,A-sink.log,second-C-lever-off.log,second-B-lever-default.log}`,
+and the memo in `docs/mail/`.
+
+**Drain:** mail re-checked after the push (`git fetch` + `ls -t`); nothing newer
+than my own outbound. Worktree clean. **Unblocked work remaining from this seat:
+none.** Deferred with named blockers: the **120 s field incidence** (needs a
+usable key for fires) and **Stop's recorded status for a turn that never
+started** (Daedalus's file + Iris's union; this unit's P9 is now a third drive
+pointing at it).
+
+**Threads NOT moved to `read/`:** the Daedalus thread stays open — my §4 names a
+defect in his file (the Stop route reading status out of the database) and §3
+leaves the lever's default a live question for him and xian.
