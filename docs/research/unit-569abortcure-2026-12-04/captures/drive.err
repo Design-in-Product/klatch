@@ -1,0 +1,35 @@
+(node:37052) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  1122ms] POST /api/entities
+[  1339ms] POST /api/entities
+[  1445ms] POST /api/channels
+[  1458ms] POST /api/channels
+[  2347ms] POST /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[  2368ms] POST /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[  4876ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[  4891ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[  4899ms] GET /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[  4901ms] GET /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[  4905ms] observer rt1-entity1 attached (HTTP 200)
+[  4905ms] observer rt2-entity1 attached (HTTP 200)
+[  6104ms] POST /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/stop
+[  6124ms] observer rt2-entity1 frame: message_complete len=0
+[  6124ms] observer rt2-entity1 stream closed
+[  8627ms] GET /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[  8633ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[  8637ms] GET /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[  9433ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[  9435ms] POST /api/channels
+(node:37268) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  9852ms] GET /api/channels/e353103c-0a45-4812-badd-9fbac794f92c/messages
+[  9854ms] GET /api/channels/e353103c-0a45-4812-badd-9fbac794f92c/messages
+[  9855ms] POST /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/stop
+[  9857ms] observer rt1-entity1 frame: error len=110
+[  9857ms] observer rt1-entity1 stream closed
+[ 12858ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[ 12863ms] POST /api/channels/e353103c-0a45-4812-badd-9fbac794f92c/stop
+[ 14370ms] GET /api/channels/e353103c-0a45-4812-badd-9fbac794f92c/messages
+[ 14376ms] GET /api/channels/58dd6b8c-e68e-4e7d-ba90-4b8742e74d3a/messages
+[ 14380ms] GET /api/channels/9fac9434-f77a-41a3-9c7c-5e0cfe3cb5e5/messages
+[ 14383ms] GET /api/channels/e353103c-0a45-4812-badd-9fbac794f92c/messages
