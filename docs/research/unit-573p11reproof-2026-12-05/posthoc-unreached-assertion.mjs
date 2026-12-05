@@ -167,7 +167,14 @@ try {
   const f = results.states['R-C2p']?.arms.failures.find((x) => x.arm === 'P11');
   results.p11StatusAssertionBlindToC2p =
     !!f && /entity 4 never spoke/.test(f.assertion ?? '');
-  results.armsReorderIsInert = results.states['R-U']?.red.length === 0;
+  // `?.red` and not `?.arms.red` on the first run — the state object's red set
+  // is one level deeper, and reading it wrong threw INSIDE the `finally` AFTER
+  // the restore and BEFORE the capture was written. Both cells had already run
+  // (their `.out` files were on disk); the JSON was not. Fixed and re-run; named
+  // in RESULTS §4 rather than quietly corrected, because a computed check that
+  // crashes records nothing, which is the one failure mode that looks like no
+  // measurement at all rather than a wrong one.
+  results.armsReorderIsInert = results.states['R-U']?.arms.red.length === 0;
   try {
     results.gitDiffPackages = execFileSync('git', ['diff', '--stat', 'HEAD', '--', 'packages/'], {
       cwd: ROOT,

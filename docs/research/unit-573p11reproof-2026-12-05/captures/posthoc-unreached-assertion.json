@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-05, 10:54:11",
+  "bootHashes": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432"
+  },
+  "states": {
+    "R-U": {
+      "onDisk": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "failures": [],
+        "testsLine": "11 passed (11)"
+      },
+      "asRegistered": true,
+      "at": "2026-12-05, 10:54:13"
+    },
+    "R-C2p": {
+      "onDisk": {
+        "packages/server/src/routes/messages.ts": "2bc98d23e5441d30a82f6936654aef6ad82730423879288724c2ab0cc5b61e0b",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P10",
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P10",
+            "assertion": "expected 2 to be 3 // Object.is equality",
+            "pinnedAt": "399:20"
+          },
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinnedAt": "449:70"
+          }
+        ],
+        "testsLine": "2 failed | 9 passed (11)"
+      },
+      "asRegistered": true,
+      "at": "2026-12-05, 10:54:14"
+    }
+  },
+  "restoredSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432"
+  },
+  "restoreByteIdentical": true,
+  "p11StatusAssertionBlindToC2p": true,
+  "armsReorderIsInert": true,
+  "gitDiffPackages": "",
+  "finishedAt": "2026-12-05, 10:54:15"
+}
