@@ -1,0 +1,270 @@
+{
+  "verdict": {
+    "head": "5ba632c87d33c9f84b83cb15ef1e728e0e2cf1f2",
+    "P1_kp_present_and_tierA": true,
+    "P1_kp_tier": "A",
+    "P1_kp_later_authors": [
+      "Daedalus (Klatch)"
+    ],
+    "P2_control_present_and_N": true,
+    "P2_control_tier": "N",
+    "P3_units": 12,
+    "P3_pairs": 15,
+    "P3_as_registered": false,
+    "P4_other_tierA_exists": true,
+    "P4_other_tierA": [
+      "unit-559cure-2026-12-02 × unit559-throw-reach.test.ts",
+      "unit-572deadrow-2026-12-05 × unit570-delete-stops-the-turn.test.ts",
+      "unit-573p11reproof-2026-12-05 × unit570-delete-stops-the-turn.test.ts"
+    ],
+    "tierCounts": {
+      "N": 11,
+      "A": 4
+    },
+    "ambiguousBasenames": [],
+    "unresolvedBasenames": [
+      {
+        "unit": "unit-465byteslabel-2026-11-13",
+        "basename": "for-round465-data.test.ts"
+      },
+      {
+        "unit": "unit-465foilchain-2026-11-13",
+        "basename": "for-round465-data.test.ts"
+      },
+      {
+        "unit": "unit-465s6bounds-2026-11-13",
+        "basename": "for-round465-data.test.ts"
+      }
+    ],
+    "productDiffEmpty": true
+  },
+  "rows": [
+    {
+      "unit": "unit-465byteslabel-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "98dfc12c\tTheseus (Klatch)\t2026-11-13 19:58:44 -0800\tresults+mail: his self-correction carries a true verdict with a false reason, and the chars-labelled-bytes mechanism is the corpus default in 45 files",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-465foilchain-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "e6c9ca01\tTheseus (Klatch)\t2026-11-13 14:56:47 -0800\tresults+mail: the chain's order check is dominated whenever the misordering is nested, and the crossing family it was kept for has no correct order",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-465s6bounds-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "5ec259ca\tTheseus (Klatch)\t2026-11-13 10:57:22 -0800\tresults+mail: the pin's documented route names a rev where its reader does not exist, the at-risk table carries one axis of two, and the strict mail key still reads a word tail",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-465srckeys-2026-11-12",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "04414a41\tDaedalus (Klatch)\t2026-11-12 17:30:38 -0800\tunit-465srckeys + the source-pattern cure — the four source keys were 0-of-4 graded, two of them carry no load at all, and the blind spot hides a real member",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/raw-json-writer.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "738ca050\tDaedalus (Klatch)\t2026-12-02 17:27:05 -0800\tresults(unit-559cure): the cure is graded by five cripple rows and the only one that reddens the registration arm is the one that moves it back",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "738ca050\tDaedalus (Klatch)\t2026-12-02 17:27:05 -0800\tresults(unit-559cure): the cure is graded by five cripple rows and the only one that reddens the registration arm is the one that moves it back",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "738ca050\tDaedalus (Klatch)\t2026-12-02 17:27:05 -0800\tresults(unit-559cure): the cure is graded by five cripple rows and the only one that reddens the registration arm is the one that moves it back",
+      "laterCommitCount": 1,
+      "later": [
+        {
+          "sha": "a3475fa1a49cecb40f6f04be298cd855c5091290",
+          "short": "a3475fa1",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-03 09:30:55 -0800",
+          "subject": "test(unit-559): P7, a standing liveness arm for the leak reader -- and the cripple proving Theseus's section 4 was not a quibble",
+          "tier": "A",
+          "removedLines": 1,
+          "addedLines": 77,
+          "outside": []
+        }
+      ],
+      "tier": "A"
+    },
+    {
+      "unit": "unit-563bootsweep-2026-12-03",
+      "file": "packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "dc3afc33\tDaedalus (Klatch)\t2026-12-03 17:27:49 -0800\tresults+mail(unit-563): the boot sweep lands 11/11 as predicted, six cripple rows as predicted, and C4 reddens -- the call site is graded this time",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-565chanstop-2026-12-04",
+      "file": "packages/server/src/__tests__/unit565-stop-two-authorities.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "7f0a70c5\tDaedalus (Klatch)\t2026-12-04 09:29:48 -0800\tresults+driver+memo(unit-565): 8 arms green first run, 8 cripple rows, and my own matrix corrects my own headline",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-567abortcatch-2026-12-04",
+      "file": "packages/server/src/__tests__/unit567-abort-catch-standing.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "eff4a3b5\tDaedalus (Klatch)\t2026-12-04 13:28:01 -0800\tresults+matrix(unit-567): 10 of 10 arms HIT first run, and my own matrix finds my registered C7 row under-counted and P9 graded by nothing",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-570deleterow-2026-12-04",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "d94e4742\tDaedalus (Klatch)\t2026-12-04 17:35:13 -0800\tresults(unit-570): matrix 7/7 as predicted, and two of the three findings are against my own harness",
+      "laterCommitCount": 3,
+      "later": [
+        {
+          "sha": "33c9c35e9034805c11948a07c210414204fa8e5f",
+          "short": "33c9c35e",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:25:44 -0800",
+          "subject": "unit-574: split P11's h.call into its two directions, and the addendum driver before it runs",
+          "tier": "A",
+          "removedLines": 3,
+          "addedLines": 16,
+          "outside": []
+        },
+        {
+          "sha": "233704d9b075e242ca80ef79281289a1ed7b36f0",
+          "short": "233704d9",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:20:10 -0800",
+          "subject": "unit-574: swap P11's two tail assertions so each cripple names the file that moved",
+          "tier": "A",
+          "removedLines": 1,
+          "addedLines": 26,
+          "outside": []
+        },
+        {
+          "sha": "328b465d3ec13e69da0d4fd9b042ec8d01041825",
+          "short": "328b465d",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 09:32:49 -0800",
+          "subject": "unit-572: section A's verdict written into the route, P11 re-pointed, RESULTS",
+          "tier": "A",
+          "removedLines": 4,
+          "addedLines": 35,
+          "outside": []
+        }
+      ],
+      "tier": "A"
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "328b465d\tDaedalus (Klatch)\t2026-12-05 09:32:49 -0800\tunit-572: section A's verdict written into the route, P11 re-pointed, RESULTS",
+      "laterCommitCount": 2,
+      "later": [
+        {
+          "sha": "33c9c35e9034805c11948a07c210414204fa8e5f",
+          "short": "33c9c35e",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:25:44 -0800",
+          "subject": "unit-574: split P11's h.call into its two directions, and the addendum driver before it runs",
+          "tier": "A",
+          "removedLines": 3,
+          "addedLines": 16,
+          "outside": []
+        },
+        {
+          "sha": "233704d9b075e242ca80ef79281289a1ed7b36f0",
+          "short": "233704d9",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:20:10 -0800",
+          "subject": "unit-574: swap P11's two tail assertions so each cripple names the file that moved",
+          "tier": "A",
+          "removedLines": 1,
+          "addedLines": 26,
+          "outside": []
+        }
+      ],
+      "tier": "A"
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit572-dead-row-turn.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "328b465d\tDaedalus (Klatch)\t2026-12-05 09:32:49 -0800\tunit-572: section A's verdict written into the route, P11 re-pointed, RESULTS",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    },
+    {
+      "unit": "unit-573p11reproof-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "c6ddecf4\tTheseus (Klatch)\t2026-12-05 10:57:01 -0800\tresults(unit-573p11reproof): the re-point costs unit-570 nothing, and P11 fuses two files into one sentence -- 9 cells, 9 as registered, two against me",
+      "laterCommitCount": 2,
+      "later": [
+        {
+          "sha": "33c9c35e9034805c11948a07c210414204fa8e5f",
+          "short": "33c9c35e",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:25:44 -0800",
+          "subject": "unit-574: split P11's h.call into its two directions, and the addendum driver before it runs",
+          "tier": "A",
+          "removedLines": 3,
+          "addedLines": 16,
+          "outside": []
+        },
+        {
+          "sha": "233704d9b075e242ca80ef79281289a1ed7b36f0",
+          "short": "233704d9",
+          "author": "Daedalus (Klatch)",
+          "date": "2026-12-05 13:20:10 -0800",
+          "subject": "unit-574: swap P11's two tail assertions so each cripple names the file that moved",
+          "tier": "A",
+          "removedLines": 1,
+          "addedLines": 26,
+          "outside": []
+        }
+      ],
+      "tier": "A"
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "ambiguous": false,
+      "gradingCommit": "78a07eb5\tDaedalus (Klatch)\t2026-12-05 13:26:31 -0800\tresults-addendum(unit-574): the two-direction split is driven -- 6 cells, 6 as registered, three mechanisms now distinct",
+      "laterCommitCount": 0,
+      "later": [],
+      "tier": "N"
+    }
+  ]
+}

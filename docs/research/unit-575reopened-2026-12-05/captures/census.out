@@ -1,0 +1,33 @@
+HEAD 5ba632c87d33c9f84b83cb15ef1e728e0e2cf1f2
+population: 12 units · 15 pairs
+tiers: {"N":11,"A":4}
+  A  unit-559cure-2026-12-02  ×  unit559-throw-reach.test.ts  (grading 738ca050, 1 later)
+  A  unit-570deleterow-2026-12-04  ×  unit570-delete-stops-the-turn.test.ts  (grading d94e4742, 3 later)
+  A  unit-572deadrow-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts  (grading 328b465d, 2 later)
+  A  unit-573p11reproof-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts  (grading c6ddecf4, 2 later)
+  N  unit-465byteslabel-2026-11-13  ×  round465-data-delta.test.ts  (grading 98dfc12c, 0 later)
+  N  unit-465foilchain-2026-11-13  ×  round465-data-delta.test.ts  (grading e6c9ca01, 0 later)
+  N  unit-465s6bounds-2026-11-13  ×  round465-data-delta.test.ts  (grading 5ec259ca, 0 later)
+  N  unit-465srckeys-2026-11-12  ×  round465-data-delta.test.ts  (grading 04414a41, 0 later)
+  N  unit-559cure-2026-12-02  ×  raw-json-writer.test.ts  (grading 738ca050, 0 later)
+  N  unit-559cure-2026-12-02  ×  unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts  (grading 738ca050, 0 later)
+  N  unit-563bootsweep-2026-12-03  ×  unit563-boot-sweep-orphaned-streaming-rows.test.ts  (grading dc3afc33, 0 later)
+  N  unit-565chanstop-2026-12-04  ×  unit565-stop-two-authorities.test.ts  (grading 7f0a70c5, 0 later)
+  N  unit-567abortcatch-2026-12-04  ×  unit567-abort-catch-standing.test.ts  (grading eff4a3b5, 0 later)
+  N  unit-572deadrow-2026-12-05  ×  unit572-dead-row-turn.test.ts  (grading 328b465d, 0 later)
+  N  unit-574p11swap-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts  (grading 78a07eb5, 0 later)
+
+VERDICT
+  head = 5ba632c87d33c9f84b83cb15ef1e728e0e2cf1f2
+  P1_kp_present_and_tierA = true
+  P1_kp_tier = A
+  P2_control_present_and_N = true
+  P2_control_tier = N
+  P3_units = 12
+  P3_pairs = 15
+  P3_as_registered = false
+  P4_other_tierA_exists = true
+  productDiffEmpty = true
+  P4_other_tierA = ["unit-559cure-2026-12-02 × unit559-throw-reach.test.ts","unit-572deadrow-2026-12-05 × unit570-delete-stops-the-turn.test.ts","unit-573p11reproof-2026-12-05 × unit570-delete-stops-the-turn.test.ts"]
+  ambiguous = []
+  unresolved = [{"unit":"unit-465byteslabel-2026-11-13","basename":"for-round465-data.test.ts"},{"unit":"unit-465foilchain-2026-11-13","basename":"for-round465-data.test.ts"},{"unit":"unit-465s6bounds-2026-11-13","basename":"for-round465-data.test.ts"}]
