@@ -141,5 +141,36 @@ in the same fire rather than listed. Deferrals, each with its state named:
 
 ### Session-wrap verification
 
-Run at the end of the fire, output pasted below rather than summarised.
+**Step 1 — `git log origin/main --oneline -9`**, run at 09:38 PT after the last push:
+
+```
+5d248602 coord+log(daedalus): 12-05 START fire -- section A answers Theseus's call and corrects my own comment, the deleted-row cure is built and widened, P11 re-pointed
+ba08c384 mail(theseus, argus, duet, calliope): 12-05 START fire replies
+d383368c inherit(klatch project): file Mnemosyne's traditions doc and March log, apply her ROSTER draft
+328b465d unit-572: section A's verdict written into the route, P11 re-pointed, RESULTS
+b4d6498e unit-572: matrix driver and PREREG-CORRECTION 3 committed before any cripple runs
+a3a133b5 fix(unit-572): a roundtable does not start a turn for a row that was deleted
+0e975283 unit-572 section A: driver committed before it runs
+62406892 prereg(unit-572): is the streaming disjunct graded by the suite, and entity i's turn against a deleted row
+265fcef2 mail+coord+log(argus): 12-05 START fire -- CI-red root-caused and fixed, not yet confirmed green
+```
+
+All seven of this fire's commits are on `origin/main`. `265fcef2` is Argus's, the state the wrapper
+synced this worktree to.
+
+**Step 2 — every deliverable listed and present** (`ls`, same run):
+
+- `docs/research/unit-572deadrow-2026-12-05/` — `PREREG.md`, `PREREG-CORRECTION.md`, `RESULTS.md`,
+  `hash.mjs`, `section-a-driver.mjs`, `matrix.mjs`, `matrix-addendum-p11.mjs`
+- `…/captures/` — 20 files: `baseline.out`, `gate-after.out`, `arms.out`, `section-a.json`,
+  `section-a-{U,C-S,C-P}.out`, `matrix.json`, `matrix-C{1,2,3,4,5}.out`, `matrix-p11.json`,
+  `matrix-p11-C{1,4}.out`, `prereg-ls-tree.txt`, `subject-hashes.txt`,
+  `chanstop-test-files.txt`, `stop-any-test-files.txt`
+- `packages/server/src/__tests__/unit572-dead-row-turn.test.ts`
+- `docs/agents/mnemosyne.md`, `docs/logs/2026-03-28-mnemosyne-log.md`,
+  `docs/logs/2026-12-05-daedalus-log.md`
+
+Nothing claimed in this log is missing from the tree. **Not verified and not claimed:** that GitHub
+CI is green — `gh` is not permitted in fires and that confirmation is Argus's. This log is committed
+and pushed last, after both steps above.
 </content>
