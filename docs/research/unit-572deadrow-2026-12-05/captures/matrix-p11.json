@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-12-05, 09:30:42",
+  "subject": "packages/server/src/claude/client.ts",
+  "pristineSha": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+  "registered": {
+    "C1": [
+      "P11"
+    ],
+    "C4": []
+  },
+  "states": {
+    "C1": {
+      "onDiskSha": "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565",
+      "status": 1,
+      "red": [
+        "P11"
+      ],
+      "green": [
+        "P1",
+        "P10",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "asRegistered": true,
+      "at": "2026-12-05, 09:30:43"
+    },
+    "C4": {
+      "onDiskSha": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+      "status": 0,
+      "red": [],
+      "green": [],
+      "asRegistered": true,
+      "at": "2026-12-05, 09:30:44"
+    }
+  },
+  "restoreByteIdentical": true,
+  "gitDiffPackages": ".../unit570-delete-stops-the-turn.test.ts          | 39 +++++++++++++++++++---\n 1 file changed, 35 insertions(+), 4 deletions(-)",
+  "finishedAt": "2026-12-05, 09:30:44"
+}

@@ -1,0 +1,79 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/server[39m
+
+ [31m❯[39m src/__tests__/unit572-dead-row-turn.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 303[2mms[22m[39m
+[31m     [31m×[31m P1: a placeholder deleted mid-round never gets a model call[39m[32m 58[2mms[22m[39m
+     [32m✓[39m P2: the deleted row is not resurrected and its text lands nowhere[32m 36[2mms[22m[39m
+     [32m✓[39m P3: e1's finished reply is intact afterwards[32m 34[2mms[22m[39m
+[31m     [31m×[31m P4: the vanished entity's answer does not become the next entity's context[39m[32m 36[2mms[22m[39m
+     [32m✓[39m P5 (control): with nothing deleted all three entities run[32m 1[2mms[22m[39m
+     [32m✓[39m P6 (control): deleting the in-request row still aborts it, as unit-570 left it[32m 35[2mms[22m[39m
+[31m     [31m×[31m P7: deleting the MIDDLE placeholder skips that entity and runs the next[39m[32m 26[2mms[22m[39m
+     [32m✓[39m P8: the claim for a deleted id is released with the rest[32m 36[2mms[22m[39m
+     [32m✓[39m P9 (pin, declared non-discriminating): a live SDK stream co-occurs with a held claim[32m 39[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 09:28:50
+[2m   Duration [22m 829ms[2m (transform 346ms, setup 45ms, import 381ms, tests 303ms, environment 0ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit572-dead-row-turn.test.ts[2m > [22munit-572 — a round does not start a turn for a row that was deleted[2m > [22mP1: a placeholder deleted mid-round never gets a model call
+[31m[1mAssertionError[22m: e3's turn was started against a row that no longer exists: expected 3 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m src/__tests__/unit572-dead-row-turn.test.ts:[2m224:81[22m[39m
+    [90m222| [39m
+    [90m223| [39m    [35mawait[39m [34munwind[39m(run)[33m;[39m
+    [90m224| [39m    expect(h.call, "e3's turn was started against a row that no longer…
+    [90m   | [39m                                                                                [31m^[39m
+    [90m225| [39m  })[33m;[39m
+    [90m226| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit572-dead-row-turn.test.ts[2m > [22munit-572 — a round does not start a turn for a row that was deleted[2m > [22mP4: the vanished entity's answer does not become the next entity's context
+[31m[1mAssertionError[22m: expected 4 to be 3 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 4[39m
+
+[36m [2m❯[22m src/__tests__/unit572-dead-row-turn.test.ts:[2m253:20[22m[39m
+    [90m251| [39m
+    [90m252| [39m    [90m// e4 is the last turn started. Three turns in all: e1, e2, e4.[39m
+    [90m253| [39m    [34mexpect[39m(h[33m.[39mcall)[33m.[39m[34mtoBe[39m([34m3[39m)[33m;[39m
+    [90m   | [39m                   [31m^[39m
+    [90m254| [39m    [35mconst[39m e4Prompt [33m=[39m h[33m.[39mprompts[[34m2[39m][33m;[39m
+    [90m255| [39m    expect(e4Prompt, 'instrument: e4 never ran, so there is no prompt …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit572-dead-row-turn.test.ts[2m > [22munit-572 — a round does not start a turn for a row that was deleted[2m > [22mP7: deleting the MIDDLE placeholder skips that entity and runs the next
+[31m[1mAssertionError[22m: `break` would have ended the round at e2 and left e3 unspoken: expected 3 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m src/__tests__/unit572-dead-row-turn.test.ts:[2m296:85[22m[39m
+    [90m294| [39m    [35mawait[39m [34munwind[39m(run)[33m;[39m
+    [90m295| [39m    [90m// e1 (hung, unwound) and e3. e2 is skipped, not a stopping point.[39m
+    [90m296| [39m    expect(h.call, '`break` would have ended the round at e2 and left …
+    [90m   | [39m                                                                                    [31m^[39m
+    [90m297| [39m    [34mexpect[39m([34mgetMessage[39m(ids[[34m2[39m])[33m?.[39mcontent)[33m.[39m[34mtoBe[39m([32m'THREE-RAN'[39m)[33m;[39m
+    [90m298| [39m    [34mexpect[39m([34mgetMessage[39m(ids[[34m2[39m])[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'complete'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
