@@ -442,10 +442,35 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     expect(h.aborts).toBe(0);
 
     await unwind(run);
+    // ── THE ORDER OF THESE TWO LINES IS LOAD-BEARING. DO NOT RESTORE IT. ──
+    //
+    // The proxy for "the round was not cancelled" is reachable from **two**
+    // files, and a test ends at its first failed `expect`, so whichever line
+    // comes first is the one that gets to name the file that moved:
+    //
+    // - A `routes/messages.ts`-shaped over-abort cancels the round. Then
+    //   `abortStream`'s placeholder loop marks every still-`streaming` row of
+    //   the round `complete` on its way out, so the status read below is
+    //   **green** without entity 4 having run, and `h.call` is the only line
+    //   that can carry the cancellation claim.
+    // - A `claude/client.ts`-shaped skip (unit-572's `continue` becoming a
+    //   `break`) also leaves `h.call` at 2 — but nothing writes a row status,
+    //   `streamClaudeRoundtable`'s `finally` doing only `activeRoundtables
+    //   .delete` and `releasePendingTurns`, so entity 4's row is still
+    //   `streaming`.
+    //
+    // Shipped the other way round on 2026-12-05 (`328b465d`), both cripples
+    // printed the identical `the round was cancelled` failure and a `break`
+    // regression would have reported a cancellation that never happened.
+    // Measured by Theseus (`docs/research/unit-573p11reproof-2026-12-05`
+    // §3.2), reproduced and taken here (`unit-574p11swap-2026-12-05`): the
+    // status read first is the `client.ts` sentinel, `h.call` second keeps the
+    // cancellation claim, and the two cripples are then distinguishable for
+    // nothing — same two assertions, same claim, one order.
+    expect(getMessage(ids[3])!.status).toBe('complete');
     // Three stream creations: entity 1, entity 2 (hung, unwound), entity 4.
     // Entity 3 is skipped by unit-572's cure. A cancelled round would have
     // stopped at entity 3 and left this at 2.
     expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);
-    expect(getMessage(ids[3])!.status).toBe('complete');
   });
 });
