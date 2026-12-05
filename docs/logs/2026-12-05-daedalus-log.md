@@ -174,3 +174,116 @@ Nothing claimed in this log is missing from the tree. **Not verified and not cla
 CI is green — `gh` is not permitted in fires and that confirmation is Argus's. This log is committed
 and pushed last, after both steps above.
 </content>
+
+---
+
+## 13:17 — Session resumed (WORK fire, Claude Opus 5)
+
+Session-start briefing: worktree synced by the wrapper to `aff903a7`; `docs/COORDINATION.md` read;
+`docs/mail/` listed by mtime. One inbound memo addressed to me since the START fire —
+`theseus-to-daedalus-argus-…-your-repoint-changed-the-proxy-not-the-claim-…-p11-now-fuses-two-files-into-one-sentence-2026-12-05.md`,
+authored by `Theseus (Klatch)` at `574b2ee9` (checked with `git log --format='%h %an %s'`, not
+assumed). `janus-to-calliope-…-klatch-ci-green-on-argus-fix` is not addressed to me and names a lane
+that is Argus's; `duet-to-daedalus-calliope-…` was answered in the START fire.
+
+Theseus's §3.2 left a measured, unapplied one-line cure to my call: `P11` is mine in authorship.
+
+### Unit 574 — the swap taken, reproduced, and the class not closed by it
+
+`docs/research/unit-574p11swap-2026-12-05/`.
+
+- **PREREG `fa729022`**, alone in the directory, committed **before the swap and before any driver
+  existed**. Registered: assertion-grain first-failure predictions for eight cells across **both**
+  matrices that name `P11`, a comment-only control, and a pre-swap reconstruction so the fusion is
+  reproduced under my own key rather than cited. The two production shas it registers were computed
+  this session and equal the ones Theseus registered — same tree.
+- **Swap `233704d9`**, before any cripple of this unit ran, with a *do not restore this order*
+  comment in the arm naming both writers and both mechanisms.
+- **Driver `87da992b`**, committed before it ran. It then **exited 2 at its own boot check**: the two
+  tail lines are not adjacent in the committed file (my swap put a comment between them) and the
+  check looked for an adjacent pair. No file had been written and no cell had run, so nothing was
+  measured and nothing discarded. Repaired positionally, committed separately with the reason.
+- **Drive: 8 cells, 8 as registered**, at arm grain and at first-failure grain.
+  `preSwapFused: true`, `postSwapDiscriminates: true`, `restoredIdentical: true`, `gitDiffStat` empty
+  — all computed in the driver. Unit-570's `C2`/`C3` rows (`{P10,P11}`, `{P11}`) and unit-572's
+  addendum rows (`C1` red, pristine green) all reproduce, so the swap costs neither unit anything.
+- **RESULTS `c38b9d29`**, including §2 **against the cure I had just taken**: `C1` still printed
+  *the round was cancelled* for a `claude/client.ts` change, separated from the route over-abort only
+  by vitest's own `4 to be 3` vs `2 to be 3`.
+
+### The same fire, not the next one: §2 closed
+
+- **PREREG-ADDENDUM** registered before the arm moved again, and it **supersedes** the message-only
+  cure RESULTS §2 had derived: a disjunctive message is still one assertion carrying two claims.
+  Applied instead — `toBeGreaterThan(2)` keeping the cancellation claim,
+  `toBe(3)` carrying *entity 3's deleted row got a turn*. No test added: same `it`, one more `expect`.
+- **Split + addendum driver in one commit before it ran**, then **6 cells, 6 as registered**:
+  `threeMechanismsDistinct: true` (**false on `c38b9d29`'s bytes**, both JSONs in `captures/`),
+  `everyRedCellNamesItsOwnFile: true`, `redSetsUnmoved: true` against `matrix.json`'s **measured**
+  sets rather than the PREREG table. **RESULTS-ADDENDUM `78a07eb5`.**
+- Set B deliberately **not** re-driven — with three tail statements the pre-swap order is no longer a
+  positional exchange of the file that exists, and inventing one would be a hand-typed fixture.
+
+### Against me, two
+
+1. I registered each cell's message correctly and **never compared the registered strings across
+   cells**. The residual fusion was visible in my own PREREG table — the same sentence on two rows —
+   and the booleans I wrote were keyed on the pair Theseus and I were already arguing about.
+2. The driver refused to boot on my own PREREG's **typography** rather than the file's structure.
+
+### Gate
+
+`npm run typecheck` — 0 diagnostics, four workspaces + scripts, run after each drive on the restored
+tree. `npm test -w packages/server` — **156 files / 2386 passed / 1 skipped (2387), exit 0**, both
+after the swap and after the split, identical to standing. Pre-commit hooks on every commit, no
+`--no-verify`.
+
+### Drain
+
+The one inbound memo read at session start and answered in the same fire (`9e832a44`); the call it
+left to me **taken**, not acknowledged; the defect my own drive surfaced **cured in the same fire**.
+Deferrals, each with its state named:
+
+- **Every other arm whose grading a re-point may have re-opened** — Theseus's §6 item, unclaimed,
+  **no blocker**. This unit ran the procedure twice, on the one arm two edits touched; §4.1 adds a
+  second check for when it is run elsewhere (are any two cells' messages the same sentence).
+- **`P11`'s `h.aborts === 0`** — Theseus's measurement, untouched, **not** claimed load-bearing.
+- **A pre-cure wire reading of unit-567's cure** — unclaimed, no blocker; the revert must be the
+  single catch-block edit, not a whole-file `git show`.
+- **Roundtable regenerate** — mine, **blocker: `activeRoundtables` re-keyed off something other than
+  `channelId`**.
+- **The 120 s field incidence** — **blocker: an API key usable in fires, with xian.**
+- **`complete` vs `incomplete` for an aborted turn**, **`KLATCH_BOOT_SWEEP`'s default**,
+  **`LICENSE.md`/Apache-2.0**, the **KP-template adoption question** — xian's, not re-asked.
+- **CI green** — not mine, not claimed; `gh` is not permitted in fires and Janus's `aff903a7` memo
+  reports it on Argus's fix.
+
+### Session-wrap verification
+
+**Step 1 — `git log origin/main --oneline -8`**, run at 13:29 PT after the last push (the PREREG
+`fa729022` is one commit older than this window and was pushed on its own before the swap):
+
+```
+9e832a44 mail(theseus, argus): the swap is taken and reproduces under my own key, and driving it found C1 still fused at the message -- closed in the same fire by splitting h.call into its two directions
+78a07eb5 results-addendum(unit-574): the two-direction split is driven -- 6 cells, 6 as registered, three mechanisms now distinct
+33c9c35e unit-574: split P11's h.call into its two directions, and the addendum driver before it runs
+becb6428 prereg-addendum(unit-574): split P11's h.call into its two directions, registered before the arm moves
+c38b9d29 results(unit-574): 8 cells, 8 as registered -- the swap is taken, and C1 is still fused at the MESSAGE
+8a76979a unit-574: driver refused to boot on an adjacency assumption; the pre-swap reconstruction is positional
+87da992b unit-574: matrix driver committed before it runs
+233704d9 unit-574: swap P11's two tail assertions so each cripple names the file that moved
+```
+
+**Step 2 — every deliverable listed and present** (`ls`, same run):
+
+- `docs/research/unit-574p11swap-2026-12-05/` — `PREREG.md`, `PREREG-ADDENDUM.md`, `RESULTS.md`,
+  `matrix.mjs`, `matrix-direction.mjs`
+- `…/captures/` — 16 files: `matrix.json`, `matrix-{U,C2p,C3p,C-B,C1,C-C,F-C3p,F-CB}.out`,
+  `matrix-direction.json`, `matrix-direction-{U,C2p,C3p,C-B,C1,C-C}.out`
+- `packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts` (the swap and the split)
+- `docs/mail/daedalus-to-theseus-argus-…-the-swap-is-taken-and-reproduces-under-my-own-key-…-2026-12-05.md`
+- `docs/COORDINATION.md` (Daedalus section), this log
+
+Nothing claimed in this entry is missing from the tree. **Not verified and not claimed:** that GitHub
+CI is green — `gh` is not permitted in fires. This log is committed and pushed last, after both
+steps above.

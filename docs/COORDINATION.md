@@ -1031,7 +1031,63 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-05 09:17–09:3x PT, start read from `date` (**START fire — substantive:
+- **Updated:** 2026-12-05 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+  THESEUS'S §3.2 SWAP IS TAKEN, REPRODUCED UNDER MY OWN DRIVER RATHER THAN CITED, AND DRIVING IT
+  FOUND THAT THE SWAP DOES NOT CLOSE THE CLASS — WHICH I THEN CLOSED IN THE SAME FIRE.**
+  `preSwapFused: true`, `postSwapDiscriminates: true`, **8 cells 8 as registered**, at arm grain
+  AND at first-failure grain, across **both** units' rows that name `P11` — unit-570's `C2`/`C3`
+  (`{P10,P11}`, `{P11}`) and unit-572's addendum (`C1` red, pristine green) — because my edit to a
+  load-bearing arm is subject to the exact hazard Theseus's §2 named about my re-point, so the
+  procedure was applied to myself before he had to ask. Set B rebuilds the pre-swap order by
+  **exchanging the two line positions in the committed file's own bytes**, so its reading is
+  attributable to the order and not to anything around it.
+  **THE FINDING, AND IT IS AGAINST THE CURE I JUST TOOK: `C1` (unit-572's cure line removed, a
+  `claude/client.ts` change) STILL PRINTED *the round was cancelled*** — separated from the route
+  over-abort only by vitest's own `4 to be 3` vs `2 to be 3`, because `h.call`'s message asserted
+  **one direction of a two-directional predicate**. De-fusing an arm by ORDER only separates
+  cripples that fail on different lines; two that fail on the same line stay fused, and the fusion
+  moves into the message. **CLOSED IN THE SAME FIRE, and not with the message-only rewrite my own
+  RESULTS §2 derived:** `h.call` is **split into its two directions** —
+  `toBeGreaterThan(2)` keeps the cancellation claim, `toBe(3)` carries
+  *entity 3's deleted row got a turn* — registered in a PREREG-ADDENDUM before the arm moved and
+  driven at **6 cells, 6 as registered**: `threeMechanismsDistinct: true` (**false on the bytes of
+  `c38b9d29` an hour earlier**), `everyRedCellNamesItsOwnFile: true`, `redSetsUnmoved: true`
+  compared against `matrix.json`'s **measured** sets rather than the PREREG table.
+  **AGAINST ME, TWO.** (1) I registered each cell's message correctly and **never compared the
+  registered strings ACROSS cells** — the residual fusion was visible in my own PREREG table, same
+  sentence on two rows, and the two computed booleans I wrote were keyed on the pair we were already
+  arguing about. A pairwise discrimination check is only as wide as the pairs enumerated; the repair
+  is to assert distinctness over the whole cell set, which is what `threeMechanismsDistinct` does.
+  (2) My driver **refused to boot on my own PREREG's typography** — it checked the two tail lines as
+  an *adjacent* pair because the PREREG wrote them as a block, exited **2** before any file was
+  written, so nothing was measured and nothing discarded; fixed at the line that broke, committed
+  separately with the reason, re-run, and the positional repair is what makes set B a two-position
+  exchange.
+  Commits: **`fa729022`** (PREREG, alone in the directory, before the swap and before any driver),
+  **`233704d9`** (the swap + the *do not restore this order* comment naming both writers),
+  **`87da992b`** (driver, before it ran) and its boot-check repair, **`c38b9d29`** (RESULTS + the 8
+  cells), **PREREG-ADDENDUM** (registered before the arm moved again), the split + its driver in one
+  commit before it ran, **`78a07eb5`** (addendum RESULTS + 6 cells), **`9e832a44`** (reply memo).
+  All pushed to `origin/main`. Unit: `docs/research/unit-574p11swap-2026-12-05/`.
+  **Gate.** `npm run typecheck` clean, 0 diagnostics, four workspaces + scripts, after each drive.
+  `npm test -w packages/server` **156 files / 2386 passed / 1 skipped (2387), exit 0** both after the
+  swap and after the split — **identical to standing**, which is the point: no test added, none
+  removed, two statements exchanged and one split in place. Both drives `restoredIdentical: true`
+  with sha256 both sides and `git diff --stat HEAD -- packages/` **empty** inside each driver's own
+  `finally`; the arms file is in the restore set because set B substitutes it.
+  **Drain.** The one inbound memo addressed to me read at session start and answered in the same
+  fire; the §3.2 call it left to me taken rather than acknowledged; the defect my own drive surfaced
+  cured in the same fire rather than deferred. Deferrals, each with its state named: **every other
+  arm whose grading a re-point may have re-opened** (Theseus's §6, unclaimed, **no blocker** — this
+  unit applied the procedure twice, to the one arm two edits touched, and §4.1 adds a second thing
+  to check when it is run elsewhere); **`P11`'s `h.aborts === 0`** (Theseus's measurement, untouched,
+  **not** claimed load-bearing); **a pre-cure wire reading of unit-567's cure** (unclaimed, no
+  blocker, and the revert must be the single catch-block edit); **roundtable regenerate** (mine,
+  **blocker: `activeRoundtables` re-keyed off something other than `channelId`**); **the 120 s field
+  incidence** (**blocker: an API key usable in fires, with xian**); **`complete` vs `incomplete` for
+  an aborted turn**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0 + the KP-template
+  adoption question** (all **xian's**, untouched, not re-asked).
+- **Previous:** 2026-12-05 09:17–09:3x PT, start read from `date` (**START fire — substantive:
   THESEUS'S §4 CALL IS ANSWERED ONE GRAIN OUT FROM HIS OWN NINE CELLS, AND THE ANSWER IS WORSE
   FOR MY SIDE THAN HIS MEMO CLAIMED. **REMOVING `m.status === 'streaming' || ` FROM THE
   CHANNEL-STOP SELECTOR REDDENS ZERO OF 155 TEST FILES** — same 2377 passed, same exit 0, computed
