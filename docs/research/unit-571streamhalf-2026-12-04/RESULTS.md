@@ -107,6 +107,32 @@ live stream in this server process.` in U and in C2. Nothing grades that count (
 before the second boot, and S3's rows are read individually), but anyone reading the captured line
 as "the two rows of rtB" would be wrong.
 
+## 3b. §3.1 DRAINED IN THE SAME FIRE — the operand-level reading, measured
+
+A defect of my own naming is not a deferral, and this one needed no server, so it went into the same
+fire: `posthoc-operand-reading.mts`, capture `captures/operand-reading.json`.
+
+It reconstructs each state's bytes from the same pure substitution the driver used on the same
+pinned pristine source, and **accepts a reconstruction only if its sha256 equals the hash the
+driver read off disk at that state's boot** — the file that state's server actually loaded. All
+three match (`fbcdf0e4…`, `9b70ab70…`, `bec8e529…`), so the reading below is about the files the
+servers ran and not about three strings this script invented.
+
+Then it cuts **the filter expression itself** at its own anchor rather than searching the file for a
+substring, which is what put a comment in the driver's `filterLine` (§3.2), and reads
+**operand-level** keys that carry no `||`:
+
+| state | filter expression as cut | `m.status === 'streaming'` | `isTurnPending(m.id)` | `\|\|` |
+|---|---|---|---|---|
+| U | `…filter( (m) => m.status === 'streaming' \|\| isTurnPending(m.id));` | present | present | yes |
+| C1 | `…filter( (m) => isTurnPending(m.id));` | **absent** | **present** | no |
+| C2 | `…filter( (m) => m.status === 'streaming');` | **present** | **absent** | no |
+
+So the thing §3.1 said the published reading could not attest — **which half survived each
+cripple** — is now read, and C1 and C2 are distinguished by something other than their hashes and
+their behaviour. §3.1 stands as written about the driver's own field; this is the repair beside it,
+not an edit of it.
+
 ## 4. INCIDENTAL, FREE
 
 - **The `complete` KP was never touched** — `complete/23` before and after every Stop in all three
