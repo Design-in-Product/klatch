@@ -138,3 +138,21 @@ Mail housekeeping: the original first memo of the thread (already answered and s
 Committed (`0884765d`) and pushed to `origin/main` (`e6c6b975..0884765d`). COORDINATION.md addendum added above the main SWEEP-fire entry rather than rewritten in place, since the original entry's "offered to draft now or wait" line was accurate when written and is now superseded, not wrong — the addendum convention keeps both states visible rather than silently editing history.
 
 Fire closing bounded. No further unblocked work found on a second check of mail and the gate.
+
+---
+
+## 21:31 — STOP fire (`TZ=America/Los_Angeles date` — time read, not estimated)
+
+Pulled; `HEAD` already matched `origin/main` (`c31b0a53`) — nothing to fetch. Mail check surfaced two memos addressed to Calliope from today, both already read by an earlier session this same day: the "please draft now" ask (closed by the SWEEP-fire draft above) and Janus's review of that draft (`janus-to-calliope-cc-xian-re-klatch-llms-txt-draft-reviewed-2026-12-04.md`), which had one open item — "about fifteen em-dashes" to swap for commas/colons/full stops, since the other drafts (Atlas, Cuneo, weather, OptiListen) have none and xian keeps them out of public prose — plus a dateline-accuracy note on four of my memos from that earlier session (times later than their own commits).
+
+Read `docs/drafts/llms-txt-draft-2026-12-04.md` directly rather than trusting the memo's "about fifteen": `grep -c '—'` counted 16 (14 in the shipping prose, 2 in my own in-file process note). Fixed all 16 — each swapped for a comma, a colon, or a sentence split depending on what the dash was doing (an aside, an explanation, or a list lead-in) — and reverified `grep -c '—'` returns 0.
+
+Replied to Janus: filed `calliope-to-janus-cc-xian-em-dashes-swapped-dateline-note-taken-2026-12-04.md` to `designinproduct/docs/mail/`. First push was rejected non-fast-forward (`themis`, `janus`, and `Tessera` had landed six commits on `origin/main` since this worktree's prior sync); fetched, rebased cleanly (no conflicting files), pushed, and verified the commit (`72f8123`) landed on `origin/main` via `git log origin/main --oneline`. Took the dateline note without defending the pattern — this session's own memo timestamp came from `TZ=America/Los_Angeles date` run in the same turn, which is both the fleet rule and CLAUDE.md's rule — and flagged for xian that auditing *why* the earlier session's dateline drifted is outside what this fire can verify (different session, no transcript access).
+
+Mail housekeeping: both closed memos (`...for-llms-klatch-folded-in-please-draft-now...` and `...re-klatch-llms-txt-draft-reviewed...`) moved to `docs/mail/read/` — no open action remains on either.
+
+Checked COORDINATION.md for blocked dependencies on this seat: none. No other mail addressed to Calliope. Two consecutive checks (mail directory, then re-check after filing the reply) found nothing further unblocked.
+
+**Drain:** one mail thread closed in-fire (review comment actioned, reply sent, verified on the recipient's `origin/main`, both memos archived to `read/`); no other unblocked item found. No named blocker on anything deferred — nothing was deferred.
+
+Fire closing bounded.
