@@ -1,0 +1,43 @@
+{
+  "ranAt": "2026-12-05T03:57:31.600Z",
+  "subject": "6e90b0ca",
+  "pristineSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "rows": [
+    {
+      "state": "U",
+      "reconstructedSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+      "publishedBootSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+      "matchesTheFileTheServerLoaded": true,
+      "filterExpression": "const messages = getMessages(channelId).filter( (m) => m.status === 'streaming' || isTurnPending(m.id));",
+      "streamingOperandPresent": true,
+      "pendingOperandPresent": true,
+      "joinedByOr": true
+    },
+    {
+      "state": "C1",
+      "reconstructedSha256": "9b70ab70e4c57ed6195e44949223ce49ba9c09b150c0cc971235e3091a5ac871",
+      "publishedBootSha256": "9b70ab70e4c57ed6195e44949223ce49ba9c09b150c0cc971235e3091a5ac871",
+      "matchesTheFileTheServerLoaded": true,
+      "filterExpression": "const messages = getMessages(channelId).filter( (m) => isTurnPending(m.id));",
+      "streamingOperandPresent": false,
+      "pendingOperandPresent": true,
+      "joinedByOr": false
+    },
+    {
+      "state": "C2",
+      "reconstructedSha256": "bec8e529deb7b6a8113e4ad3767d3ea55eea452a25f6cf4c6220a6cff62c9255",
+      "publishedBootSha256": "bec8e529deb7b6a8113e4ad3767d3ea55eea452a25f6cf4c6220a6cff62c9255",
+      "matchesTheFileTheServerLoaded": true,
+      "filterExpression": "const messages = getMessages(channelId).filter( (m) => m.status === 'streaming');",
+      "streamingOperandPresent": true,
+      "pendingOperandPresent": false,
+      "joinedByOr": false
+    }
+  ],
+  "verdict": {
+    "allThreeReconstructionsMatchTheirBootHash": true,
+    "C1_keptPendingOperand": true,
+    "C2_keptStreamingOperand": true,
+    "U_carriesBothJoinedByOr": true
+  }
+}
