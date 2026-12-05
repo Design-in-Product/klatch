@@ -1,0 +1,20 @@
+
+ RUN  v4.0.18 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P1: deleting the row of an in-request turn aborts that turn 57ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P2: after that delete, nothing is left in request and channel stop finds nothing live 46ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P3: the deleted row is not resurrected as the round unwinds 66ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P4: deleting a complete row with nothing live aborts nothing 1ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P5: deleting an id that does not exist is still 404 and aborts nothing 1ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P6: clearing a channel aborts the turn that is in request 48ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P7: clearing a channel with nothing live aborts nothing 4ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P8 (DEFECT PIN, uncured): regenerate leaves the old round's turn in request 93ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P9 (instrument control): POST /messages/:id/stop aborts the same turn 41ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P10: deleting a finished row of a live round does not cancel the round 41ms
+ ✓ src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P11: deleting a never-started placeholder does not cancel the round 42ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  13:25:46
+   Duration  855ms (transform 247ms, setup 43ms, import 275ms, tests 442ms, environment 0ms)
+
