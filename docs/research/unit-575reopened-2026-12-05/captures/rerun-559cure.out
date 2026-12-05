@@ -1,0 +1,42 @@
+
+── UNCRIPPLED ──────────────────────────────────────
+  expected : all green — the subject as committed at 464f5661
+  exit     : 0
+  tests    : 26 passed (26)
+  reddened : (none)
+
+── B-resolve-back-pre-try ──────────────────────────────────────
+  expected : P1(cured) + the raw-json table arm redden: the row hangs at `streaming` again
+  exit     : 1
+  tests    : 2 failed | 21 passed (23)
+  reddened : 
+             - marks the row error and leaks nothing when the switch value is unrecognised
+             - P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller
+
+── A1-future-pre-try-throw-set-inside ──────────────────────────────────────
+  expected : P1(cured) reddens, P2(cured) stays GREEN — the registration is inside the try
+  exit     : 1
+  tests    : 2 failed | 21 passed (23)
+  reddened : 
+             - marks the row error and leaks nothing when the switch value is unrecognised
+             - P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller
+
+── A2-future-pre-try-throw-set-back-pre-try ──────────────────────────────────────
+  expected : P2(cured) ALSO reddens — this is the only row that grades the set-position cure
+  exit     : 1
+  tests    : 3 failed | 20 passed (23)
+  reddened : 
+             - marks the row error and leaks nothing when the switch value is unrecognised
+             - P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller
+             - P2 (cured) — no regime strands an emitter in activeStreams
+
+── C-boot-validation-removed ──────────────────────────────────────
+  expected : the boot refusal arm reddens: the server starts and creates the db
+  exit     : 1
+  tests    : 1 failed | 2 passed (3)
+  reddened : 
+             - refuses to start, names the switch and the value, and does NOT create the database
+
+── subject restored ──────────────────────────────
+?? docs/research/unit-575reopened-2026-12-05/captures/rerun-559cure.err
+?? docs/research/unit-575reopened-2026-12-05/captures/rerun-559cure.out

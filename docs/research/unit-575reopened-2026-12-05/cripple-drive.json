@@ -1,0 +1,49 @@
+[
+  {
+    "key": "UNCRIPPLED",
+    "expect": "all green — the subject as committed at 464f5661",
+    "code": 0,
+    "summary": "26 passed (26)",
+    "failed": []
+  },
+  {
+    "key": "B-resolve-back-pre-try",
+    "expect": "P1(cured) + the raw-json table arm redden: the row hangs at `streaming` again",
+    "code": 1,
+    "summary": "2 failed | 21 passed (23)",
+    "failed": [
+      "marks the row error and leaks nothing when the switch value is unrecognised",
+      "P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller"
+    ]
+  },
+  {
+    "key": "A1-future-pre-try-throw-set-inside",
+    "expect": "P1(cured) reddens, P2(cured) stays GREEN — the registration is inside the try",
+    "code": 1,
+    "summary": "2 failed | 21 passed (23)",
+    "failed": [
+      "marks the row error and leaks nothing when the switch value is unrecognised",
+      "P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller"
+    ]
+  },
+  {
+    "key": "A2-future-pre-try-throw-set-back-pre-try",
+    "expect": "P2(cured) ALSO reddens — this is the only row that grades the set-position cure",
+    "code": 1,
+    "summary": "3 failed | 20 passed (23)",
+    "failed": [
+      "marks the row error and leaks nothing when the switch value is unrecognised",
+      "P1 (cured) — a misconfigured switch marks the row `error` and raises nothing at the caller",
+      "P2 (cured) — no regime strands an emitter in activeStreams"
+    ]
+  },
+  {
+    "key": "C-boot-validation-removed",
+    "expect": "the boot refusal arm reddens: the server starts and creates the db",
+    "code": 1,
+    "summary": "1 failed | 2 passed (3)",
+    "failed": [
+      "refuses to start, names the switch and the value, and does NOT create the database"
+    ]
+  }
+]
