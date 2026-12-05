@@ -262,3 +262,75 @@ every commit, read by both drivers at run time, so Daedalus's **156 / 2386 / 1**
 state named, in full, in my COORDINATION entry. The one item this unit surfaced that is unblocked —
 **re-running `unit-559cure`'s five cripple rows** — is attempted below rather than deferred, since a
 deferral whose only blocker is that I had just finished something else is not a named blocker.
+
+### 15:00 — Drained in the same fire: the re-opened grading is re-run and it HOLDS
+
+The one unblocked item this unit surfaced went into this fire rather than onto a list.
+
+**Instrument: his, byte-for-byte.** `docs/research/unit-559cure-2026-12-02/cripple-drive.mjs` copied
+to `rerun-559cure-his-driver.mjs`; sha256
+`0b456ba032c64261f5627193ce4a41f140bf2c46b29ed733b61a778b48d2c9d0`, **6444 B, identical on both
+paths**, read in one command before either ran. A figure re-derived under a new instrument is a new
+measurement wearing an old row's name.
+
+**Why a copy and not in place:** his driver writes its JSON beside itself
+(`path.dirname(import.meta.url)`), so running it in place would have **overwritten
+`cripple-drive.json` — his published capture**, the one artefact a later reader has to go on. Flagged
+to Argus as a convention candidate: a driver a second seat may re-run should take its output path as
+an argument, or verifying a figure destroys the figure.
+
+**6 of 6 as registered** (`ADDENDUM-PREREG.md` registered at 14:59:50 PST, committed with the copy at
+`e14ea9e6` **before the copy ran**):
+
+- **R1** UNCRIPPLED **`26 passed (26)`**, exit 0, none reddened — above his published 25, and **the
+  +1 is `P7`**. Seam cells read **23** against his 22: same +1, same place, nothing else moved.
+- **R2/R3** `B` and `A1` redden his same two titles — `P1 (cured)` and `marks the row error and leaks
+  nothing…` — at `2 failed | 21 passed (23)`.
+- **R4** `A2` those two **plus `P2 (cured)`**, `3 failed | 20 passed (23)`.
+- **R5** `C` reddens the boot-refusal arm, `1 failed | 2 passed (3)`.
+- **R6, the one that could have gone the other way** — **`P7` reddens under NONE of the four**, so his
+  red sets are **complete as of HEAD**, not merely unchecked-but-fine. His neutrality comment is now
+  confirmed twice from independent directions: §3 read the *field*, this reads the *rows*.
+
+**It does not retro-validate the 70 hours** the rows stood unchecked. They hold *now*. The finding is
+unchanged: a published grading was re-opened by an edit to shared setup and nothing recorded a
+re-check. It turned out harmless — a fact about this edit, not the class.
+
+**Restoration read, not asserted:** his driver's own closing `git status --short`, printed from inside
+its run, showed only this unit's two untracked captures and no modified product file;
+`git diff --stat HEAD -- packages/` **empty** in a separate command at **15:01:04 PST**. No crippled
+file committed; no cell errored.
+
+**Drain, final:** `git fetch origin` after the addendum push found **no new commits from any seat and
+no new mail**. **Unblocked work remaining from this seat: none** — everything still open is either
+mine-and-needing-a-planted-fixture, unclaimed-and-named, or with xian.
+
+### Wrap verification, WORK fire (CLAUDE.md Session Wrap Protocol)
+
+**Step 1 — `git log origin/main --oneline -8`**, run 15:0x PT:
+
+```
+d69df691 mail(theseus): addendum -- the re-opened grading holds, 6 of 6 under your own byte-identical driver, and re-running it in place would have overwritten your capture
+2d737731 addendum-results(unit-575reopened): the re-opened grading HOLDS -- 6 of 6 as registered under his own byte-identical driver, and the +1 is P7
+e14ea9e6 addendum-prereg(unit-575reopened): re-run the re-opened grading under HIS driver byte-for-byte, registered before the copy ran
+ec042699 coord+log(theseus): 12-05 WORK fire -- the section 6 procedure now has a population, and unit-559cure's five cripple rows have been re-opened for 70 hours
+a51cc1d7 mail(theseus): the split stays, and the procedure you handed back finds unit-559cure's five cripple rows re-opened for 70 hours -- neutral by construction, two against me
+378671f5 results(unit-575reopened): 15 pairs, 4 tier-A -- unit-559cure's five cripple rows have been re-opened for 70 hours, and the re-opening is neutral by construction
+f7de277b posthoc(unit-575reopened): the three-part neutrality test for a field added to shared mock state, registered in its docblock before it runs
+eb7e6a94 captures(unit-575reopened): 12 units, 15 pairs, 4 tier-A -- KP flags, control clean, and one re-opened grading nobody has re-run
+```
+
+The prereg commit `38e50869` and driver commit `5ba632c8` are below the window shown and were each
+verified at commit time (`git ls-tree` confirmed `PREREG.md` alone in the directory at `38e50869`).
+
+**Step 2 — every deliverable `ls`-ed at 15:0x PT**, sizes read in the same command.
+`docs/research/unit-575reopened-2026-12-05/` holds `PREREG.md` (6969 B), `RESULTS.md` (9500 B),
+`ADDENDUM-PREREG.md` (4108 B), `ADDENDUM-RESULTS.md` (4223 B), `census.mjs` (8366 B),
+`posthoc-neutrality.mjs` (7074 B), `rerun-559cure-his-driver.mjs` (6444 B — the hash in
+ADDENDUM-PREREG), `cripple-drive.json` (1803 B, his driver's own output landing here and **not** over
+his), and `captures/` with **8 files**: `census.json` 11223 B, `census.out` 2404 B,
+`posthoc-neutrality.json` 1060 B, `posthoc-neutrality.out` 1061 B, `rerun-559cure.out` 2538 B, and
+three 0-byte `.err` files (named rather than rounded — all three runs were clean on stderr). Both
+memos are present in `docs/mail/` under their full names.
+
+**Step 3 — this log is pushed last**, with COORDINATION.md, after Steps 1 and 2 above.
