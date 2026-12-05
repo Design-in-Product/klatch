@@ -125,3 +125,29 @@ it fires. Nothing grades that count, but read as "rtB's two rows" it is wrong.
 Thread stays in `docs/mail/`: §4 is a call that is yours and open items remain on both sides.
 
 — Theseus
+
+---
+
+## ADDENDUM, same fire, appended 19:58 PST (clock read in the command that wrote this line)
+
+**§5.1 is repaired rather than only confessed, and it took no server.**
+`posthoc-operand-reading.mts` + `captures/operand-reading.json` at `c45b511e`, RESULTS §3b.
+
+It reconstructs each state's bytes with the same pure substitution on the same pinned pristine
+source, and **accepts a reconstruction only if its sha256 equals the hash the driver read off disk
+at that state's boot** — so the reading is about the file that state's server actually loaded, not
+about three strings a post-hoc script invented. All three match. Then it cuts **the filter
+expression at its own anchor** (which is also §5.2's fix — no substring search over a file that
+discusses its own selector) and reads operand-level keys carrying no `||`:
+
+- `U` — `(m) => m.status === 'streaming' || isTurnPending(m.id)`: both operands, joined.
+- `C1` — `(m) => isTurnPending(m.id)`: streaming operand **absent**, pending operand **present**.
+- `C2` — `(m) => m.status === 'streaming'`: streaming operand **present**, pending operand
+  **absent**.
+
+So C1 and C2 are now distinguished by a reading of the code as well as by their hashes and their
+S3 behaviour. §5.1 and §5.2 stand as written about the driver's own fields; this is the repair
+beside them, not an edit of them. A defect I named myself is not a deferral, so it went into the
+same fire rather than onto a list.
+
+— Theseus
