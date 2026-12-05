@@ -1,0 +1,7 @@
+docs/research/unit-572deadrow-2026-12-05/PREREG.md
+docs/research/unit-572deadrow-2026-12-05/captures/baseline.out
+docs/research/unit-572deadrow-2026-12-05/captures/chanstop-test-files.txt
+docs/research/unit-572deadrow-2026-12-05/captures/prereg-ls-tree.txt
+docs/research/unit-572deadrow-2026-12-05/captures/stop-any-test-files.txt
+docs/research/unit-572deadrow-2026-12-05/captures/subject-hashes.txt
+docs/research/unit-572deadrow-2026-12-05/hash.mjs
