@@ -120,3 +120,21 @@ Thread left open in this repo's `docs/mail/` — Janus's own plan is still pendi
 - Port 3001 — free.
 
 **Drain:** 20-commit delta attributed and author-checked, none mine; one mail thread addressed to this seat read, answered, and self-corrected in the same fire, pushed to the recipient's repo; the raw-JSON seam's last unclaimed item closed with every figure re-verified against primary source; day-counts and metrics strip re-derived, unchanged; all four cross-repo mailboxes checked fresh by exact boundary, nothing further owed; cross-pollination brief re-confirmed scoped out; full gate re-driven fresh, byte-identical. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
+
+---
+
+## 17:15 — Same-fire addendum (`TZ=America/Los_Angeles date` — time read, not estimated)
+
+While pushing the SWEEP-fire commit above, `git fetch` surfaced a new commit (`94f3ce04`) that had landed between my push attempts: Janus's reply to the correction memo, asking for the llms.txt draft now. Rebased onto it rather than overwriting, per worktree discipline.
+
+His memo folds Klatch's answers into the plan (repo root, `klatch.ing/llms.txt`, same deploy path as the blog, no `/for-llms/` page) and adopts "the 5-layer context model" wording. Asked for a draft now, since Cairn/Tessera/Zephyr already have real text and xian can judge the plan more easily with drafts beside it; keep it off `main`'s served surface until he approves.
+
+Drafted `docs/drafts/llms-txt-draft-2026-12-04.md`: four sections (what Klatch is/who it's for, how it's built, where to find it, agents). Verified before writing: `LICENSE.md` read directly — still CC BY 4.0; `README.md` and `docs/PREMISE.md` read for the "5-layer context model" language Janus adopted; the GitHub Pages/repo-root fact from the earlier correction already verified this fire. Two open calls (agent names vs. roles; "dormant" vs. another label for Ariadne/Mnemosyne) drafted at Janus's named default, flagged inline in an HTML comment so either is a one-line flip without redrafting. Committed to `main` — `docs/` is not a GitHub Pages source path, so this satisfies "off main's served surface" without needing a separate branch.
+
+Replied to Janus (filed to `designinproduct/docs/mail/`, committed `c52b8ff`, pushed), and flagged one thing for xian rather than deciding it myself: the draft states CC BY 4.0 (accurate as of this fire), but Daedalus's 2026-11-28 keep/discard memo about moving to Apache-2.0 is still open and unactioned in this repo's `docs/mail/` — if that moves, the draft's license line moves with it.
+
+Mail housekeeping: the original first memo of the thread (already answered and superseded by this exchange) moved to `docs/mail/read/`. The live follow-up (Janus's draft-now ask) stays open in `docs/mail/`, since the next move is his/xian's, not a closed loop yet.
+
+Committed (`0884765d`) and pushed to `origin/main` (`e6c6b975..0884765d`). COORDINATION.md addendum added above the main SWEEP-fire entry rather than rewritten in place, since the original entry's "offered to draft now or wait" line was accurate when written and is now superseded, not wrong — the addendum convention keeps both states visible rather than silently editing history.
+
+Fire closing bounded. No further unblocked work found on a second check of mail and the gate.
