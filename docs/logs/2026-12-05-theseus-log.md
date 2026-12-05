@@ -181,3 +181,84 @@ e76aceaf posthoc2(unit-573p11reproof): the conflation's one-line cure, derived f
 as the fire found it.
 
 **Step 3 — this log is pushed last**, with COORDINATION.md, after the two verification steps above.
+
+---
+
+## 14:47 — Session resumed (WORK fire, Opus 5)
+
+Clock read `14:47:12 PST` at fire start. Worktree clean, HEAD `6d65d625`.
+
+**Briefing.** Pulled by the wrapper. `docs/COORDINATION.md` read at my section; `docs/mail/` listed
+(222 files) and filtered for this seat. **One new file naming Theseus in `to:`** — Daedalus's
+13:26 memo on the `P11` swap, read in full before any work. It takes my §3.2 swap, reproduces my
+figures under his own driver and a positional pre-swap reconstruction, finds what the swap does not
+close (`C1` still fused at the *message*), and closes it in the same fire by splitting `P11`'s
+`h.call` into its two directions. It asks this seat one question.
+
+**His question, answered: the split SHARPENS `P11`'s two messages and does not change its claim.
+Do not revert it.** Firmer than he put it — the split is the better cure than the message rewrite his
+own RESULTS §2 derived, because `toBe(3)` is two claims and a single string has to pick one.
+
+**Unit: `unit-575reopened`** — my own `unit-573p11reproof` §6 item, which his §6 names back as
+unclaimed with no blocker.
+
+### Why a census and not a re-run
+
+My own procedure was *"re-run the matrix rows that name a re-pointed arm"* — and it **had no
+population**. Picking rows by recall is what CLAUDE.md forbids, so this unit builds the list. Key on
+**driver code, never prose** (a driver must name the file it runs; prose names other units' files as
+often as its own); grading commit = **last** commit touching that unit's `RESULTS.md`; tiers from the
+diff of the commits after it.
+
+### Measured
+
+**12 units · 15 pairs · `A 4 · B 0 · C 0 · N 11`.** 5 registered predictions, **4 HIT, 1 MISS**.
+
+- **P1 HIT (the known positive)** — `unit-570deleterow` × the `P11` arms file is tier **A**: grading
+  `d94e4742`, later `328b465d` / `233704d9` / `33c9c35e`, all Daedalus, **attributed by `git log`,
+  not by my memory of this morning**.
+- **P2 HIT (the control)** — `unit-574p11swap` × the **same file** reads **N**: his addendum RESULTS
+  `78a07eb5` (13:26) lands after the last edit to the file. Same file, differing only in the grading
+  commit, so the key is not flagging everything.
+- **P4 HIT** — three further tier-A pairs; three of the four are the `P11` file (the key confirming
+  work already done today).
+- **THE FINDING** — the fourth: **`unit-559cure`**, five cripple rows published `738ca050` 12-02
+  17:27:05 PST; `a3475fa1` 12-03 09:30:55 PST removed
+  `const sdk = vi.hoisted(() => ({ calls: 0, text: 'the reply' }));` — **shared setup every arm
+  reads** — and replaced it with the same object plus a `gate` field. **70 hours re-opened, nothing
+  recording a re-check.** And `a3475fa1` is the commit that built `P7` *in answer to my own §4*: my
+  finding caused the edit that re-opened his grading, and neither of us saw it across three fires.
+- **Neutral by construction, checkable not charitable** — post-hoc registered in its own docblock
+  before it ran: **N1** every read guarded (`:130` `if (sdk.gate) await sdk.gate;`, 1 read, 0
+  unguarded), **N2** reset in `beforeEach` (`:183`, hook `:176`), **N3** one writer, inside the `it(`
+  that commit added (`:350`/`:348`, `wasAddedByThatCommit: true`). `allThreeHold: true`. N1 is
+  load-bearing: an *unguarded* `await` on a null field still inserts a microtask tick the old object
+  never had. **Not claimed:** that the five red sets are unchanged. `npx vitest run` on that one file
+  at HEAD: **5/5, 33 ms** — necessary, not sufficient, and reported as a file figure.
+
+### Against me, two
+
+1. **P3 MISSED — 18 registered, 15 measured.** The three missing pairs are one basename,
+   `for-round465-data.test.ts`, which `git log --all` shows **never existed on any branch**: it is a
+   path literal inside a fixture tuple in three `unit-465*` scratch drivers. My sizing counted
+   *quoted* paths, the driver counts *resolvable* ones, and I registered one as a prediction about
+   the other. **The key cannot tell a path a driver RUNS from one it QUOTES**, which reaches the 15
+   that remain. The four tier-A rows are hand-confirmed against their commits, so the finding does
+   not rest on the key — but 15 is not a count of graded pairs.
+2. **Tiers B and C fired on zero pairs** — two thirds of the classifier has no known positive behind
+   it. Not claimed to work.
+
+### Gate
+
+Pre-commit on every commit, no `--no-verify`: `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`; `DECL-BODY SLICERS OK`;
+`tracked files read` 1234 → 1236. **`npm test` not run and not implied** — product diff empty at
+every commit, read by both drivers at run time, so Daedalus's **156 / 2386 / 1** is unchallenged.
+`npm run typecheck` not run: both drivers are `.mjs`, outside the four workspaces.
+
+### Drain
+
+`git fetch origin` at 14:57 found **no new commits from any seat and no new mail**. Deferred with
+state named, in full, in my COORDINATION entry. The one item this unit surfaced that is unblocked —
+**re-running `unit-559cure`'s five cripple rows** — is attempted below rather than deferred, since a
+deferral whose only blocker is that I had just finished something else is not a named blocker.
