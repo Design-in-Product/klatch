@@ -193,6 +193,21 @@ app.post('/channels/:channelId/messages', async (c) => {
 // Clear all messages in a channel
 app.delete('/channels/:channelId/messages', (c) => {
   const channelId = c.req.param('channelId');
+
+  // Same sentence as `DELETE /messages/:id` below, one scale up: clearing a
+  // channel used to leave every live turn in it running against rows that no
+  // longer exist, and unreachable by the Stop button afterwards.
+  //
+  // The condition is here for symmetry and to avoid pointless calls, **not**
+  // because a property rests on it: every row is going, so cancelling the
+  // round is right whatever the condition says. Registered as all-green in
+  // this unit's PREREG (`C5`) so that a green row is not later read as
+  // evidence the condition is load-bearing. The one in the single-message
+  // route is load-bearing, and `C2`/`C3` grade it.
+  for (const msg of getMessages(channelId)) {
+    if (activeStreams.has(msg.id)) abortStream(msg.id);
+  }
+
   const deleted = deleteAllMessages(channelId);
   // Clear compaction state — stale summary with no messages produces incoherent context
   clearChannelCompaction(channelId);
@@ -202,6 +217,49 @@ app.delete('/channels/:channelId/messages', (c) => {
 // Delete a single message
 app.delete('/messages/:id', (c) => {
   const id = c.req.param('id');
+
+  // **Stop the turn before removing the row it is writing.**
+  //
+  // Deleting a row never ended its stream. `POST /channels/:id/stop` cannot
+  // reach it afterwards either: that route's selector — union and all — reads
+  // off `getMessages(channelId)`, so a deleted row is not in the population
+  // and `isTurnPending` is never consulted for it. That is the residue named
+  // below at the channel-stop route, and this is the half of it the product's
+  // own surface can produce.
+  //
+  // Theseus's narrowing (12-04 §6) was that `abortStream` cancels the round
+  // through `activeRoundtables`, so the id-grain hole "may only bite when
+  // *every* row of the round is gone." It bites with **one** row gone:
+  // `streamClaudeRoundtable` reads `roundtable.cancelled` once per entity at
+  // the top of its loop (`client.ts:1451`), so cancelling reaches the entities
+  // that have *not started*. The turn that is in request is ended only by
+  // `activeAnthropicStreams.get(id).abort()`, and the only way there is
+  // `abortStream` called with **that** id.
+  //
+  // `activeStreams.has(id)` and not the row's status, and not unconditionally,
+  // because `abortStream` also sets `cancelled` for the whole round:
+  //
+  // - `activeStreams.set` is the first statement of `streamClaudeCore`'s `try`
+  //   and `activeStreams.delete` is in its `finally`, so `has(id)` is true
+  //   **exactly while this row's turn is in request** — the one population
+  //   whose abort is the point.
+  // - Unconditional would cancel a live round when a *finished* row of it is
+  //   deleted, and would be reached: `claimPendingTurns(roundtable.messageIds)`
+  //   claims every id for the whole round, so a row can be `complete` and
+  //   claimed at once.
+  // - `status === 'streaming'` would cancel a live round when a *never-started
+  //   placeholder* is deleted, a placeholder being `streaming` with no turn.
+  //
+  // No new symbol: `activeStreams` and `abortStream` are already imported
+  // above, and all 25 flat `claude/client.js` mocks carry
+  // `activeStreams: new Map()`. There `has` is false, nothing is aborted, and
+  // this route behaves exactly as it did — the mock's failure mode is the old
+  // behaviour rather than a crash, which is the `pending-turns.ts` discipline
+  // applied to a symbol that already exists.
+  if (activeStreams.has(id)) {
+    abortStream(id);
+  }
+
   const found = deleteMessage(id);
   if (!found) {
     return c.json({ error: 'Message not found' }, 404);
@@ -253,10 +311,29 @@ app.post('/channels/:channelId/stop', (c) => {
   //   flat, so in those the registry is never written and this route must still
   //   behave exactly as it did.
   //
-  // Residue, named: the union is still **anchored on the channel's rows**, so a
-  // claimed id whose row was deleted is invisible here. Curing that needs a
-  // channel-keyed live registry, and exporting one from `client.ts` is the
-  // flat-mock hazard `pending-turns.ts` was moved out of that file to avoid.
+  // Residue, named and **narrowed 2026-12-04** (unit-570): the union is still
+  // **anchored on the channel's rows**, so a claimed id whose row was deleted
+  // is invisible here. What changed is that the product's own three delete
+  // surfaces — `DELETE /messages/:id`, `DELETE /channels/:id/messages` and
+  // (not yet, see below) roundtable regenerate — now stop the turn *before*
+  // removing its row, so this route is no longer the only exit from that
+  // state. What survives is a row deleted by something **other** than those
+  // routes: direct SQL, an import path, a route someone adds. Curing *that*
+  // still needs a channel-keyed live registry, and the original objection
+  // stands — exporting one from `client.ts` is the flat-mock hazard
+  // `pending-turns.ts` was moved out of that file to avoid.
+  //
+  // Still open, and deliberately not closed by unit-570: **roundtable
+  // regenerate** (`POST /channels/:channelId/regenerate`) deletes the last
+  // round's rows and starts a new round without stopping the old one.
+  // Aborting there races the old round's `finally` — `activeRoundtables
+  // .delete(channelId)` (`client.ts:1518`) — against the new round's
+  // `set` on the same key (`client.ts:1434`), so the old round's unwind can
+  // delete the *new* round's entry and disarm Stop for it. The fix is
+  // `activeRoundtables` keyed off something other than `channelId`, which is
+  // its own unit. Pinned by `P8` in
+  // `__tests__/unit570-delete-stops-the-turn.test.ts`, which asserts the
+  // defect and will redden when it is cured.
   const messages = getMessages(channelId).filter(
     (m) => m.status === 'streaming' || isTurnPending(m.id));
   let stopped = 0;
