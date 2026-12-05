@@ -40,9 +40,9 @@ const ROUTE_ANCHOR = 'if (activeStreams.has(id)) {';
 const CLIENT_CURE = '      if (!getMessage(assistantMessageId)) continue;\n';
 
 /** PREREG §2 — the two lines whose order is the subject. */
-const L_STATUS = "    expect(getMessage(ids[3])!.status).toBe('complete');\n";
+const L_STATUS = "    expect(getMessage(ids[3])!.status).toBe('complete');";
 const L_CALL =
-  "    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);\n";
+  "    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);";
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const now = () =>
@@ -69,18 +69,38 @@ const armsSwapped = pristine[ARMSF].toString('utf8');
  * anchor check PREREG §1 named in place of a sha for this file, so that the
  * driver can be re-run after a later edit elsewhere in the file without
  * re-registering a hash.
+ *
+ * The two lines are NOT adjacent in the committed file — the `// Three stream
+ * creations` comment sits between them — so the check and the reconstruction
+ * are POSITIONAL: each line must occur exactly once as a whole line, the status
+ * read must come first, and set B exchanges the two POSITIONS and nothing else.
+ * Set B therefore differs from the committed file in exactly the order of these
+ * two statements, which is what makes its reading attributable to the order
+ * rather than to any comment text around it.
  */
-const SWAPPED_PAIR = L_STATUS + L_CALL;
-const PRESWAP_PAIR = L_CALL + L_STATUS;
-if (count(armsSwapped, SWAPPED_PAIR) !== 1) {
-  console.error(
-    `REFUSING: the swapped tail pair occurs ${count(armsSwapped, SWAPPED_PAIR)} times in ${ARMSF}, not once`,
-  );
+const armsLines = armsSwapped.split('\n');
+const occ = (needle) => armsLines.reduce((n, l) => (l === needle ? n + 1 : n), 0);
+for (const [needle, label] of [
+  [L_STATUS, 'status read'],
+  [L_CALL, 'h.call read'],
+]) {
+  if (occ(needle) !== 1) {
+    console.error(`REFUSING: the ${label} occurs ${occ(needle)} times as a whole line, not once`);
+    process.exit(2);
+  }
+}
+const iStatus = armsLines.indexOf(L_STATUS);
+const iCall = armsLines.indexOf(L_CALL);
+if (!(iStatus < iCall)) {
+  console.error(`REFUSING: the arms file is not in the swapped order (status ${iStatus}, call ${iCall})`);
   process.exit(2);
 }
-/** Pre-swap bytes, DERIVED by exchanging the pair back. */
-const armsPreSwap = armsSwapped.replace(SWAPPED_PAIR, PRESWAP_PAIR);
-if (armsPreSwap === armsSwapped || count(armsPreSwap, PRESWAP_PAIR) !== 1) {
+/** Pre-swap bytes, DERIVED by exchanging the two positions. */
+const preLines = armsLines.slice();
+preLines[iStatus] = L_CALL;
+preLines[iCall] = L_STATUS;
+const armsPreSwap = preLines.join('\n');
+if (armsPreSwap === armsSwapped) {
   console.error('REFUSING: the pre-swap reconstruction did not move the two lines');
   process.exit(2);
 }
