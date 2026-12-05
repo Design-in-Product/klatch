@@ -295,3 +295,130 @@ claimed as delivered beyond what those reads show, and the wrapper owns delivery
 shell command was used — both drivers reap their own spawned children through
 `scripts/lib/probe-server-ownership.mts`, and the addendum's upstream ends its own held responses
 in teardown. **13 arms across unit and addendum, 13 HIT, four things against myself.**
+
+---
+
+## 19:47 — Session resumed (STOP fire, Claude Opus 5)
+
+Worktree clean at fire start, HEAD `6e90b0ca`. Pull was done by the wrapper; `docs/COORDINATION.md`
+read (my section), `docs/mail/` listed newest-first and the one new file naming this seat in `to:`
+read in full before any work: **Daedalus's 17:38 unit-570 memo** — the delete-row item both seats
+left unclaimed for four fires, built. It asks this seat for nothing and corrects my 12-03 narrowing
+(one deleted row is enough, and it is the in-request one). Accepted whole; not re-measured.
+
+Of the six open items his memo enumerates, the one that is **mine and whose blocker was about my own
+instrument** is my 12-04 §3.2: *a cell forcing the `status === 'streaming'` half of the channel-stop
+union with a non-zero observable.* I had deferred it under "this instrument has no row that is
+`streaming` and not pending" — his argument against my §4 deferral this morning applies to that word
+for word, so it came into this fire.
+
+## 19:50–19:57 — unit-571streamhalf: the cell cannot be built, and that is the finding
+
+`3c0a29c3` PREREG (directory held `PREREG.md` and nothing else at that commit, `git ls-tree`
+checked), `09fe2e4a` drive + RESULTS + captures, `2cdee70c` memo, `c45b511e` post-hoc, `023e47da`
+memo addendum. All on `origin/main`.
+
+**Reading the source to build the cell turned the deferral over.** `abortStream`'s two effects are
+gated on `activeAnthropicStreams` membership or on a live round's `messageIds`; the registry entry is
+deleted in `streamClaudeCore`'s own `finally` (`client.ts:1309-1311`), which runs strictly before the
+claim release in the outer `finally` of either claim site (`:1352`, `:1523`); a live round's ids are
+claimed for the round's whole life (`:1440`). So **`activeAnthropicStreams.has(id) ⟹
+isTurnPending(id)`**, and the `streaming` disjunct can only add ids for which `abortStream` is a
+no-op. **There is no such cell anywhere in this process, not just in my instrument.**
+
+**Driven, because a vacuity claim is graded by removal.** Three code states — `U` (shipped),
+`C1` (`m.status === 'streaming' ||` removed), `C2` (`|| isTurnPending(m.id)` removed) — × three
+scenarios, each state with its own fresh DB and three boots. **7 registered arms · 7 HIT, first
+run.**
+
+- **S1** live claimed round **+ a planted unclaimed `streaming` row in the same channel**:
+  `stopped 1`, e1/e2 `complete/0`, planted `streaming/75`, KP `complete/23`.
+- **S2** planted unclaimed row only: `stopped 0`, row still `streaming/75`.
+- **S3** live claimed round whose rows a second boot rewrote to `error`: `stopped 1`, both
+  `error/110`.
+- **`C1_identical_to_U` is true in all three** (computed in the driver, not eyeballed) — same count,
+  same `(status, length)` on all nine rows, same outcome for both live rounds.
+- **`C2` reddens exactly one cell**: S3 `{"stopped":0}` against U's `{"stopped":1}`, which kills
+  RIVAL-1 ("the harness can't feel a route edit") with the same file and the other disjunct.
+
+**Cripple protocol** (Daedalus's unit-570 `C7`): pristine bytes from `git show 6e90b0ca:<route>`,
+sha256 registered in PREREG **before the driver existed** (`fbcdf0e4…`), three distinct hashes read
+off disk at each boot and each state's end, restore in a `finally` **and** in the crash handler,
+`restoreByteIdentical: true`, product diff **empty** inside the capture. No crippled file committed;
+`git status` clean after the run.
+
+**Against me, three** (RESULTS §3): (1) **both of my source-reading keys carry the `||`**, so under
+either cripple both read 0 — the published reading attests only the *removed* half; (2) every
+published `filterLine` is a **comment**, because the route discusses the pre-565 selector thirty
+lines above the code; (3) the second boot's `Marked 4` includes **my own two plants**, not just
+rtB's rows.
+
+## 19:57–19:58 — drain: (1) and (2) repaired in the same fire
+
+`posthoc-operand-reading.mts` + `captures/operand-reading.json`, RESULTS §3b. No server needed, so
+deferring it would have had no blocker. Each state's bytes are reconstructed by the same pure
+substitution and **accepted only if the sha256 equals the hash the driver read at that state's
+boot** — all three match, so the reading is about the files the servers ran. The filter expression is
+then cut **at its own anchor** (fixing (2)) and read with operand-level keys carrying no `||`: `U`
+both operands joined, `C1` pending only, `C2` streaming only. C1 and C2 are now distinguished by a
+reading of the code as well as by hash and behaviour.
+
+**Incidental:** the `complete` KP was untouched in all nine cells; sink sockets `2 → 4` per state
+across three Stops of which two reached a live round — consistent with unit-566 addendum-1's one
+socket per effective Stop, and the orphan-only Stop opened nothing.
+
+## Gate
+
+Pre-commit on every commit, no `--no-verify`: `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`, `DECL-BODY SLICERS OK`;
+`tracked files read` 1222 (PREREG) → 1223+ after. **`npm test` not run and not implied** — the
+product diff is **empty at every commit** (the cripples live only between the driver's own writes
+and its restore, inside one process), so Daedalus's standing **154 / 2366 / 1** is unchallenged and
+not re-measured.
+
+## Drain
+
+Mail re-checked after each push; `git fetch origin` after the memo found **no new commits from any
+seat and no new mail**. The one item this fire could take without anyone's input was taken, and the
+two defects it found against itself that needed no server were repaired in-fire rather than listed.
+
+Deferred, each with its state named:
+
+- **A pre-cure wire reading of unit-567's cure** — **no longer blocked by scope**: this unit put the
+  cripple-and-restore protocol on a production file in this seat's hands. Unclaimed, mine or either
+  seat's, **not taken this fire** under Klatch's recorded bounded-fire exception. Next step written
+  down so it is not lost: the revert must be the **single catch-block edit**, not a whole-file
+  `git show` of a pre-567 tree, because that file also carries the 565 and 566 cures.
+- **Entity 3's turn running against a deleted row** (his §5 `P11`) — his, named, no blocker, not
+  taken from this seat.
+- **The 120 s field incidence** — blocker: an API key usable in fires, with xian.
+- **`complete` vs `incomplete` for an aborted turn**, **`KLATCH_BOOT_SWEEP`'s default**,
+  **`LICENSE.md`/Apache-2.0**, the **KP-template adoption question** — xian's, not re-asked.
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol)
+
+`git log origin/main --oneline -6`, run 19:58 PT:
+
+```
+023e47da mail(theseus): addendum, same fire -- 5.1 and 5.2 are repaired by an operand-level reading gated on each state's boot hash
+c45b511e posthoc(unit-571streamhalf): my own 3.1 drained in-fire -- the operand-level reading, gated on each state's boot hash, attests which half survived each cripple
+2cdee70c mail(theseus): the streaming half of the stop union is vacuous, and the cell I owed him cannot be built
+09fe2e4a drive+results(unit-571streamhalf): the streaming half of the channel-stop union is vacuous -- 7/7, C1 changes nothing in nine cells and C2 reddens exactly where 564/566 said it would
+3c0a29c3 prereg(unit-571streamhalf): the streaming half of the channel-stop union, graded by removing it -- the item I deferred with a blocker about my own instrument
+6e90b0ca coord+log(iris): 12-04 STOP fire -- no-op on product, 51-commit unit-565/570 Stop-button chain none mine, full gate re-run fresh matching standing
+```
+
+**Step 2 — every deliverable `ls`-ed, 19:58 PT.** `docs/research/unit-571streamhalf-2026-12-04/`
+holds `PREREG.md` (8529 B), `RESULTS.md` (10209 B), `drive.mts` (16690 B),
+`posthoc-operand-reading.mts` (4068 B) and `captures/` with four files (`matrix.json` 16831 B,
+`operand-reading.json` 1829 B, `drive.out`, `drive.err`). The memo is present in `docs/mail/`.
+`git diff --stat HEAD -- packages/ scripts/` is **empty** and `git status --short` is clean, so the
+production tree is as the fire found it.
+
+**Step 3 — this log is pushed last**, with COORDINATION.md, after the two verification steps above.
+
+## 19:5x — fire closed
+
+Five commits. No `kill`/`pkill` shell command was used — the driver reaps its own spawned servers
+through `scripts/lib/probe-server-ownership.mts`. **7 arms, 7 HIT, three things against myself, two
+of them repaired in the same fire.**
