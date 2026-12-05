@@ -1,0 +1,33 @@
+{
+  "head": "f7de277bf85ac8de3d43488a1d03c4d327620f34",
+  "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+  "field": "gate",
+  "occurrencesInCode": 4,
+  "declarations": [
+    "117: gate: null as Promise<void> | null,"
+  ],
+  "reads": [
+    "130: if (sdk.gate) await sdk.gate;"
+  ],
+  "assignments": [
+    "183 [hook@176]: sdk.gate = null;",
+    "350 [arm@348]: sdk.gate = new Promise<void>((resolve) => { release = resolve; });"
+  ],
+  "N1_every_read_guarded": true,
+  "N1_unguarded": [],
+  "N2_reset_in_hook": true,
+  "N2_reset_sites": [
+    "183 [beforeEach(() => {]"
+  ],
+  "N3_single_writer": true,
+  "N3_writer": [
+    "350 in arm@348: it('P7 — `activeStreams` holds the id mid-turn and has dropped it once the turn settles', async () => {"
+  ],
+  "N3_writer_block_added_by_that_commit": {
+    "blockText": "it('P7 — `activeStreams` holds the id mid-turn and has dropped it once the turn settles', async () => {",
+    "foundAtCommit": 348,
+    "wasAddedByThatCommit": true
+  },
+  "productDiffEmpty": true,
+  "allThreeHold": true
+}
