@@ -1,0 +1,74 @@
+(node:2191) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[    26ms] ──────── STATE U ────────
+[   806ms] POST /api/entities
+[   989ms] POST /api/entities
+[  1120ms] POST /api/channels
+[  1126ms] POST /api/channels
+[  1131ms] POST /api/channels
+[  1757ms] POST /api/channels/d846e7d7-e31d-415c-9296-239512c9c76e/messages
+[  1768ms] POST /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/messages
+(node:2314) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2345) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[  5061ms] GET /api/channels/d846e7d7-e31d-415c-9296-239512c9c76e/messages
+[  5063ms] GET /api/channels/39db014f-d31f-46b8-9d5b-2febc1109264/messages
+[  5064ms] GET /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/messages
+[  5065ms] GET /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/messages
+[  5066ms] POST /api/channels/d846e7d7-e31d-415c-9296-239512c9c76e/stop
+[  8072ms] GET /api/channels/d846e7d7-e31d-415c-9296-239512c9c76e/messages
+[  8091ms] POST /api/channels/39db014f-d31f-46b8-9d5b-2febc1109264/stop
+[  9298ms] GET /api/channels/39db014f-d31f-46b8-9d5b-2febc1109264/messages
+[ 10113ms] GET /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/messages
+[ 10117ms] POST /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/stop
+[ 12623ms] GET /api/channels/5cfd7f7d-b074-494d-b30b-265f04027321/messages
+[ 12752ms] ──────── STATE U done: S1={"stopped":1} S2={"stopped":0} S3={"stopped":1} ────────
+[ 12753ms] ──────── STATE C1 ────────
+[ 13560ms] POST /api/entities
+[ 13749ms] POST /api/entities
+[ 13862ms] POST /api/channels
+[ 13870ms] POST /api/channels
+[ 13873ms] POST /api/channels
+[ 14783ms] POST /api/channels/e7ae738b-110b-4827-85d9-7bd99732f2b1/messages
+[ 14805ms] POST /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/messages
+(node:2484) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2515) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[ 18094ms] GET /api/channels/e7ae738b-110b-4827-85d9-7bd99732f2b1/messages
+[ 18096ms] GET /api/channels/32fa7412-5169-4bc4-9ccf-c203598a1fba/messages
+[ 18097ms] GET /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/messages
+[ 18097ms] GET /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/messages
+[ 18098ms] POST /api/channels/e7ae738b-110b-4827-85d9-7bd99732f2b1/stop
+[ 21104ms] GET /api/channels/e7ae738b-110b-4827-85d9-7bd99732f2b1/messages
+[ 21115ms] POST /api/channels/32fa7412-5169-4bc4-9ccf-c203598a1fba/stop
+[ 22325ms] GET /api/channels/32fa7412-5169-4bc4-9ccf-c203598a1fba/messages
+[ 23150ms] GET /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/messages
+[ 23154ms] POST /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/stop
+[ 25659ms] GET /api/channels/6073bab5-6b89-4d92-9c5b-3f7ee287554a/messages
+[ 25786ms] ──────── STATE C1 done: S1={"stopped":1} S2={"stopped":0} S3={"stopped":1} ────────
+[ 25786ms] ──────── STATE C2 ────────
+[ 26581ms] POST /api/entities
+[ 26789ms] POST /api/entities
+[ 26981ms] POST /api/channels
+[ 26991ms] POST /api/channels
+[ 26993ms] POST /api/channels
+[ 27626ms] POST /api/channels/96d9aa4d-e9b0-4801-b1de-b105d0b809b5/messages
+[ 27636ms] POST /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/messages
+(node:2650) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2681) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[ 30966ms] GET /api/channels/96d9aa4d-e9b0-4801-b1de-b105d0b809b5/messages
+[ 30967ms] GET /api/channels/198021dd-a735-4f0e-a8bd-fae728cb87aa/messages
+[ 30968ms] GET /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/messages
+[ 30970ms] GET /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/messages
+[ 30971ms] POST /api/channels/96d9aa4d-e9b0-4801-b1de-b105d0b809b5/stop
+[ 33976ms] GET /api/channels/96d9aa4d-e9b0-4801-b1de-b105d0b809b5/messages
+[ 33989ms] POST /api/channels/198021dd-a735-4f0e-a8bd-fae728cb87aa/stop
+[ 35197ms] GET /api/channels/198021dd-a735-4f0e-a8bd-fae728cb87aa/messages
+[ 36007ms] GET /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/messages
+[ 36011ms] POST /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/stop
+[ 38515ms] GET /api/channels/9f3fb9d4-8b3c-46ce-94b3-24d14bff6624/messages
+[ 38644ms] ──────── STATE C2 done: S1={"stopped":1} S2={"stopped":0} S3={"stopped":0} ────────
