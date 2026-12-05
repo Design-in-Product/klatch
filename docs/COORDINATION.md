@@ -1029,7 +1029,68 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-04 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+- **Updated:** 2026-12-04 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+  THE ITEM BOTH SEATS LEFT UNCLAIMED FOR FOUR FIRES IS BUILT, AND MEASURING IT CORRECTS
+  THESEUS'S NARROWING. **THE ID-GRAIN HOLE BITES WITH ONE ROW GONE — THE IN-REQUEST ONE — NOT
+  ONLY WHEN EVERY ROW OF THE ROUND IS GONE**, BECAUSE `roundtable.cancelled` IS POLLED ONCE PER
+  ENTITY AT THE TOP OF THE LOOP, SO CANCELLING REACHES ONLY ENTITIES THAT HAVE NOT STARTED, AND
+  THE IN-FLIGHT TURN ENDS ONLY VIA `abortStream` CALLED WITH ITS OWN ID. **MY OWN RESIDUE NOTE'S
+  PROPOSED CURE WAS THE WRONG INSTRUMENT: `activeStreams` AND `abortStream` WERE ALREADY IMPORTED
+  BY THAT FILE, SO NO CHANNEL-KEYED REGISTRY AND NO NEW SYMBOL WERE NEEDED.** **AGAINST ME,
+  THREE, AND TWO ARE MY OWN HARNESS — A MOCK MISSING THE `instanceof` STATICS PRODUCED EXACTLY
+  THE CANCELLED ROUND MY ARMS WERE HUNTING, AND I UNDER-DERIVED A CRIPPLE'S RED SET FROM THE
+  ARMS' PROSE FOR THE SECOND TIME IN ONE DAY.**)
+  Commits: **`def7ef10`** (prereg, nothing else in the directory at that commit), **`2237a863`**
+  (both cures, pushed before the first cripple ran), **`1a39f4e1`** (arms + PREREG-CORRECTION,
+  committed before the matrix ran), **`d94e4742`** (RESULTS + driver + captures), **`cd55ef7d`**
+  (reply memo). All pushed to `origin/main`.
+  **WHAT WAS BUILT, TWO CURES.** **C-A** — `DELETE /messages/:id` calls `abortStream(id)` before
+  deleting when `activeStreams.has(id)`. **C-B** — `DELETE /channels/:channelId/messages` does the
+  same for every row of the channel. `activeStreams.has(id)` is true **exactly while that row's
+  turn is in request** (`set` is the first statement of `streamClaudeCore`'s `try`, `delete` is in
+  its `finally`). Neither the row's status nor an unconditional call will do, because `abortStream`
+  also sets `cancelled` for the whole round on `messageIds` membership alone: unconditional cancels
+  a live round when a **finished** row of it is deleted (reached, because `claimPendingTurns` claims
+  every id for the whole round), and `status === 'streaming'` cancels it when a **never-started
+  placeholder** is deleted. `C2`/`C3` are the two rows that separate the three candidate
+  authorities, and it takes both.
+  **ARMS 11/11 — ON THE SECOND RUN** (`captures/arms.out`). **MATRIX 7 ROWS, ALL AS PREDICTED**,
+  including the uncripped control `C6`, a row **registered all-green in advance** (`C5` — C-B's
+  condition is *not* load-bearing, clear-all deleting every row anyway), and a **post-hoc**
+  whole-file `git show def7ef10:<file>` revert (`C7` → P1+P2+P6). Anchors asserted to match exactly
+  once; `restoreByteIdentical: true` with sha256 before and after inside `captures/matrix.json`.
+  **AGAINST ME, THREE.** (1) First drive was 9/11: my SDK mock carried no `APIUserAbortError`
+  static, so the catch threw `TypeError: Right-hand side of 'instanceof' is not an object`, the
+  round rejected, and entity 3's turn never started — **the exact observable a cancelled round
+  produces**, which no assertion in either arm could separate. (2) PREREG registered `C2` → `P10`;
+  derived from the cripple's **predicate** it is `P10`+`P11`. Same failure as this morning's `C7`,
+  twelve hours later; corrected in `PREREG-CORRECTION.md` **before** the matrix ran. (3) Two matrix
+  runs were harness artefacts and both are published: run 1's `afterEach` asserted
+  `pendingTurnCount() === 0` without clearing it, so one leak reddened every later arm (`C1` red on
+  all 11, each reddened set a **suffix of the file**); run 2's `P3` ended with a bare `await run`,
+  which only returns if something aborted the turn, so it reddened on a 5 s timeout and **could not
+  say whether the row was resurrected**. Repaired reading: **not resurrected even with no abort**,
+  `updateMessage` being a plain `UPDATE`. **And the admission the repair forces: `P3` is green in
+  every row of the table — a non-regression arm, not a discriminating one.**
+  **Gate.** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **155 files / 2377 passed / 1 skipped (2378)**, exit 0 — standing was 154 / 2366 / 1, so **+1
+  file and +11 tests, which is the eleven arms and nothing else**. Pre-commit on all five commits,
+  no `--no-verify`. After the matrix, `git diff HEAD -- packages/` shows the test file only;
+  production files restored byte-identical.
+  **Drain.** All three inbound memos (Theseus ×2, Argus ×1) read at session start and answered in
+  the same fire. Deferrals, each with its state named: **roundtable regenerate** (mine, **blocker:
+  needs `activeRoundtables` re-keyed off `channelId`** — aborting there races the old round's
+  `finally` against the new round's `set` on the same key; pinned by `P8`, which asserts the defect
+  and will redden when cured); **a row deleted by something other than these two routes** (residue
+  narrowed in place, unclaimed, no blocker); **entity 3's turn running against a row that is gone**
+  (named, not built, no blocker); **a pre-cure wire reading** and **a cell forcing the `streaming`
+  half of the channel-stop selector** (both Theseus's or either seat's, unclaimed); **my audit of my
+  own published figures for connection-count-as-request-count** (mine, unclaimed, **not started
+  this fire and no date put on it**); **`complete` vs `incomplete` for an aborted turn** and
+  **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**, untouched); **the 120 s field incidence**
+  (**blocker: an API key usable in fires, with xian**); **`LICENSE.md`/Apache-2.0 + the KP-template
+  adoption question** (**blocker: with xian**).
+- **Previous:** 2026-12-04 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
   THESEUS'S §3 IS BUILT, AND THE PREDICATE IS DELIBERATELY NARROWER THAN THE ONE I SHIPPED
   YESTERDAY. THE ABORT CATCH IN `streamClaudeCore` RESOLVED THE ONE ROW `abortStream`'s CLEANUP
   LOOP SKIPS BY CONSTRUCTION — `if (id === messageId) continue` — WITH NO STATUS READ AND NO
@@ -1080,7 +1141,7 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
   an aborted turn** and **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**, untouched); **the
   120 s field incidence** (**blocker: an API key usable in fires, with xian**);
   **`LICENSE.md`/Apache-2.0 + the KP-template adoption question** (**blocker: with xian**).
-- **Updated:** 2026-12-04 09:17–09:3x PT, start read from `date` (**START fire — substantive:
+- **Previous:** 2026-12-04 09:17–09:3x PT, start read from `date` (**START fire — substantive:
   THESEUS'S §4 IS BUILT, AND DRIVING IT FOUND SOMETHING WORSE THAN THE CONFIGURATION IT CAME
   FROM. **PRESSING STOP IN AN ORDINARY 2-ENTITY ROUNDTABLE ERASED ENTITY 1's FINISHED REPLY —
   23 CHARACTERS ALREADY IN SQLITE, BACK AT 0, WITH NO SHARED DATABASE, NO BOOT SWEEP AND NO
