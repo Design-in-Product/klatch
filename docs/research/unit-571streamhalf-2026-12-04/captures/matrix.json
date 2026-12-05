@@ -1,0 +1,617 @@
+{
+  "startedAt": "2026-12-05T03:53:30.166Z",
+  "subjectTree": "3c0a29c3f886d985823d83e0ff2ce080e6ba20a4",
+  "subjectDeclared": "6e90b0ca",
+  "routePristineSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "sinkPort": 54865,
+  "portA": 54864,
+  "portSecond": 54866,
+  "model": "claude-opus-5",
+  "explanationLength": 110,
+  "states": {
+    "U": {
+      "state": "U",
+      "scratch": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-571-U-a0e4ec",
+      "sourceAtBoot": {
+        "sha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+        "equalsPristine": true,
+        "streamingHalfOccurrences": 1,
+        "pendingHalfOccurrences": 1,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      },
+      "atMark": {
+        "sink": {
+          "sockets": 2
+        },
+        "rtA": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "orph": {
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "rtB": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          }
+        }
+      },
+      "S1": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 1
+          }
+        },
+        "entity1After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "entity2After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S2": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 0
+          }
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S3": {
+        "markedLine": "Marked 4 interrupted replies with no live stream in this server process.",
+        "beforeStop": {
+          "entity1": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          },
+          "entity2": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          }
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 1
+          }
+        },
+        "entity1After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        },
+        "entity2After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        }
+      },
+      "sinkAtEnd": {
+        "sockets": 4
+      },
+      "sourceAtEnd": {
+        "sha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+        "equalsPristine": true,
+        "streamingHalfOccurrences": 1,
+        "pendingHalfOccurrences": 1,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      }
+    },
+    "C1": {
+      "state": "C1",
+      "scratch": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-571-C1-e4f608",
+      "sourceAtBoot": {
+        "sha256": "9b70ab70e4c57ed6195e44949223ce49ba9c09b150c0cc971235e3091a5ac871",
+        "equalsPristine": false,
+        "streamingHalfOccurrences": 0,
+        "pendingHalfOccurrences": 0,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      },
+      "atMark": {
+        "sink": {
+          "sockets": 6
+        },
+        "rtA": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "orph": {
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "rtB": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          }
+        }
+      },
+      "S1": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 1
+          }
+        },
+        "entity1After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "entity2After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S2": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 0
+          }
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S3": {
+        "markedLine": "Marked 4 interrupted replies with no live stream in this server process.",
+        "beforeStop": {
+          "entity1": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          },
+          "entity2": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          }
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 1
+          }
+        },
+        "entity1After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        },
+        "entity2After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        }
+      },
+      "sinkAtEnd": {
+        "sockets": 8
+      },
+      "sourceAtEnd": {
+        "sha256": "9b70ab70e4c57ed6195e44949223ce49ba9c09b150c0cc971235e3091a5ac871",
+        "equalsPristine": false,
+        "streamingHalfOccurrences": 0,
+        "pendingHalfOccurrences": 0,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      }
+    },
+    "C2": {
+      "state": "C2",
+      "scratch": "/Users/xian/Development/klatch-worktrees/theseus/.testdata/unit-571-C2-059f85",
+      "sourceAtBoot": {
+        "sha256": "bec8e529deb7b6a8113e4ad3767d3ea55eea452a25f6cf4c6220a6cff62c9255",
+        "equalsPristine": false,
+        "streamingHalfOccurrences": 0,
+        "pendingHalfOccurrences": 0,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      },
+      "atMark": {
+        "sink": {
+          "sockets": 10
+        },
+        "rtA": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "orph": {
+          "planted": {
+            "status": "streaming",
+            "len": 75,
+            "isExplanation": false,
+            "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+          },
+          "kp": {
+            "status": "complete",
+            "len": 23,
+            "isExplanation": false,
+            "head": "KP BODY, A FINISHED ROW"
+          }
+        },
+        "rtB": {
+          "entity1": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          },
+          "entity2": {
+            "status": "streaming",
+            "len": 0,
+            "isExplanation": false,
+            "head": ""
+          }
+        }
+      },
+      "S1": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 1
+          }
+        },
+        "entity1After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "entity2After": {
+          "status": "complete",
+          "len": 0,
+          "isExplanation": false,
+          "head": ""
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S2": {
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 0
+          }
+        },
+        "plantedAfter": {
+          "status": "streaming",
+          "len": 75,
+          "isExplanation": false,
+          "head": "ORIGINAL IMPORTED TEXT — this is the record the "
+        },
+        "kpAfter": {
+          "status": "complete",
+          "len": 23,
+          "isExplanation": false,
+          "head": "KP BODY, A FINISHED ROW"
+        },
+        "plantedTextUnchanged": true
+      },
+      "S3": {
+        "markedLine": "Marked 4 interrupted replies with no live stream in this server process.",
+        "beforeStop": {
+          "entity1": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          },
+          "entity2": {
+            "status": "error",
+            "len": 110,
+            "isExplanation": true,
+            "head": "This reply was interrupted — the server stopped "
+          }
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "stopped": 0
+          }
+        },
+        "entity1After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        },
+        "entity2After": {
+          "status": "error",
+          "len": 110,
+          "isExplanation": true,
+          "head": "This reply was interrupted — the server stopped "
+        }
+      },
+      "sinkAtEnd": {
+        "sockets": 11
+      },
+      "sourceAtEnd": {
+        "sha256": "bec8e529deb7b6a8113e4ad3767d3ea55eea452a25f6cf4c6220a6cff62c9255",
+        "equalsPristine": false,
+        "streamingHalfOccurrences": 0,
+        "pendingHalfOccurrences": 0,
+        "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which"
+      }
+    }
+  },
+  "restore": {
+    "sha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+    "equalsPristine": true,
+    "streamingHalfOccurrences": 1,
+    "pendingHalfOccurrences": 1,
+    "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which",
+    "restoreByteIdentical": true,
+    "productDiffAgainstHead": ""
+  },
+  "matrix": {
+    "S1": {
+      "U": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C2": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": true
+    },
+    "S2": {
+      "U": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C2": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": true
+    },
+    "S3": {
+      "U": {
+        "stopped": 1,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C1": {
+        "stopped": 1,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C2": {
+        "stopped": 0,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": false
+    }
+  },
+  "verdict": {
+    "P4_C1_vacuous_everywhere": true,
+    "P5_C2_red_in_S3": true,
+    "P6_C2_green_in_S1_S2": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "matrix": {
+    "S1": {
+      "U": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C2": {
+        "stopped": 1,
+        "rows": {
+          "e1": "complete/0",
+          "e2": "complete/0",
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": true
+    },
+    "S2": {
+      "U": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C2": {
+        "stopped": 0,
+        "rows": {
+          "planted": "streaming/75",
+          "kp": "complete/23"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": true
+    },
+    "S3": {
+      "U": {
+        "stopped": 1,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C1": {
+        "stopped": 1,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C2": {
+        "stopped": 0,
+        "rows": {
+          "e1": "error/110",
+          "e2": "error/110"
+        }
+      },
+      "C1_identical_to_U": true,
+      "C2_identical_to_U": false
+    }
+  },
+  "verdict": {
+    "P4_C1_vacuous_everywhere": true,
+    "P5_C2_red_in_S3": true,
+    "P6_C2_green_in_S1_S2": true
+  },
+  "restore": {
+    "sha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+    "equalsPristine": true,
+    "streamingHalfOccurrences": 1,
+    "pendingHalfOccurrences": 1,
+    "filterLine": "// answer: `filter(m => m.status === 'streaming')`, then `abortStream`, which",
+    "restoreByteIdentical": true,
+    "productDiffAgainstHead": ""
+  }
+}
