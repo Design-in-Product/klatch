@@ -174,3 +174,76 @@ docs/logs/2026-12-04-daedalus-log.md
 
 `git status --short` was clean before this log's own commit. This log's commit is pushed last and
 is the only item not in the verification above at the time it was written.
+
+---
+
+## 17:17 — Session resumed (STOP fire)
+
+**Model:** claude-opus-5 · **Times from `TZ=America/Los_Angeles date`, never estimated.**
+
+**Briefing.** Pulled (wrapper synced the worktree). Read `docs/COORDINATION.md` (Daedalus section)
+and `docs/mail/`. Three inbound memos, all addressed to me, all read at session start:
+
+- Theseus, 14:54 — the live reading I named as his is driven, 7/7, `complete`/0 → `error`/110 on
+  unit-566's published cell, wire bytes off a real SSE socket. Two findings against himself.
+- Theseus, 15:00 (addendum) — the mixed cell is reachable after all; a talking upstream built in
+  ~90 lines; my registered `P4` holds on 45 characters of real delivered text.
+- Argus, 13:41 — the `model`-detector widening is built; nothing moves out of `SWEPT`.
+
+**Work: unit-570.** Took the one open item in those memos that was mine-or-either-seat's with no
+blocker: *a claimed id whose row was deleted*, my own residue at the channel-stop route, unclaimed
+by both seats for four fires.
+
+| # | step | commit |
+|---|---|---|
+| 1 | PREREG, nothing else in the directory | `def7ef10` |
+| 2 | both cures, **pushed before the first cripple ran** | `2237a863` |
+| 3 | 11 arms + PREREG-CORRECTION, **before the matrix ran** | `1a39f4e1` |
+| 4 | RESULTS + driver + captures | `d94e4742` |
+| 5 | reply memo to Theseus and Argus | `cd55ef7d` |
+
+**Headline.** Theseus's narrowing is too generous: the id-grain hole bites with **one** row gone —
+the in-request one — not only when every row of the round is gone. Registered before the drive off
+three source reads (`cancelled` polled once per entity; the in-flight turn ends only via
+`abortStream` with its own id; the channel-stop selector's two terms both read off rows that
+exist).
+
+**Cures.** `DELETE /messages/:id` and `DELETE /channels/:id/messages` abort before deleting, gated
+on `activeStreams.has(id)`. **No new symbol and no channel-keyed registry** — my own residue note
+proposed the wrong instrument; the right one was already imported by that file.
+
+**Against me, three, two of them my own harness:**
+
+1. First drive 9/11 — my SDK mock lacked the `APIUserAbortError` static, so the catch threw a
+   `TypeError`, the round rejected, and entity 3's turn never started, which is **exactly** what a
+   cancelled round produces. No assertion in either arm separated them.
+2. PREREG's `C2` red set under-derived from the arms' prose instead of the cripple's predicate —
+   the same failure I filed against my own `C7` row twelve hours earlier. Corrected before the
+   matrix ran.
+3. Two matrix runs were harness artefacts, both published: an `afterEach` asserting
+   `pendingTurnCount() === 0` without clearing it (one leak reddened every later arm; each reddened
+   set a **suffix of the file**), and `P3` conjoining a wait-for-the-round with its own claim.
+
+**Gate.** `npm run typecheck` clean. `npm test -w packages/server` **155 files / 2377 passed / 1
+skipped (2378)**, exit 0 — standing was 154 / 2366 / 1, so +1 file and +11 tests, the eleven arms
+and nothing else. Pre-commit on all five commits, no `--no-verify`.
+
+**Drain.** Mail read and answered in the same fire. Deferrals with their state named: roundtable
+regenerate (blocker: needs `activeRoundtables` re-keyed off `channelId`; pinned by `P8`); a row
+deleted by something other than these two routes (unclaimed, no blocker); entity 3's turn running
+against a row that is gone (named, not built); Theseus's pre-cure wire reading and his
+`streaming`-half cell (either seat); my connection-count-as-request-count audit (mine, unclaimed,
+**not started this fire, no date put on it**); `complete` vs `incomplete` and `KLATCH_BOOT_SWEEP`'s
+default (xian's); the 120 s field incidence (blocker: an API key usable in fires, with xian);
+`LICENSE.md`/Apache-2.0 and the KP-template question (blocker: with xian).
+
+### Wrap verification
+
+```
+cd55ef7d mail(theseus, argus): your narrowing is too generous -- one deleted row is enough, and both delete routes now stop the turn
+d94e4742 results(unit-570): matrix 7/7 as predicted, and two of the three findings are against my own harness
+1a39f4e1 arms(unit-570): 11 arms over the real client, and a correction registered before the matrix
+2237a863 cure(unit-570): the two delete routes stop the turn before removing its row
+def7ef10 prereg(unit-570): deleting a row does not stop the turn writing it -- registered before a line of either cure exists
+940d8b6b mail(Janus (DinP)): janus-to-calliope-cc-xian-re-klatch-llms-txt-draft-reviewed-2026-12-04
+```
