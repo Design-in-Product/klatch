@@ -1,0 +1,43 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/server[39m
+
+ [31m❯[39m src/__tests__/unit570-delete-stops-the-turn.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 484[2mms[22m[39m
+     [32m✓[39m P1: deleting the row of an in-request turn aborts that turn[32m 55[2mms[22m[39m
+     [32m✓[39m P2: after that delete, nothing is left in request and channel stop finds nothing live[32m 46[2mms[22m[39m
+     [32m✓[39m P3: the deleted row is not resurrected as the round unwinds[32m 66[2mms[22m[39m
+     [32m✓[39m P4: deleting a complete row with nothing live aborts nothing[32m 1[2mms[22m[39m
+     [32m✓[39m P5: deleting an id that does not exist is still 404 and aborts nothing[32m 1[2mms[22m[39m
+     [32m✓[39m P6: clearing a channel aborts the turn that is in request[32m 49[2mms[22m[39m
+     [32m✓[39m P7: clearing a channel with nothing live aborts nothing[32m 5[2mms[22m[39m
+     [32m✓[39m P8 (DEFECT PIN, uncured): regenerate leaves the old round's turn in request[32m 92[2mms[22m[39m
+     [32m✓[39m P9 (instrument control): POST /messages/:id/stop aborts the same turn[32m 41[2mms[22m[39m
+     [32m✓[39m P10: deleting a finished row of a live round does not cancel the round[32m 41[2mms[22m[39m
+[31m     [31m×[31m P11: deleting a never-started placeholder does not cancel the round[39m[32m 83[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 09:30:42
+[2m   Duration [22m 904ms[2m (transform 252ms, setup 43ms, import 281ms, tests 484ms, environment 0ms)[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit570-delete-stops-the-turn.test.ts[2m > [22munit-570 — the delete routes stop the turn before removing its row[2m > [22mP11: deleting a never-started placeholder does not cancel the round
+[31m[1mAssertionError[22m: the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 4[39m
+
+[36m [2m❯[22m src/__tests__/unit570-delete-stops-the-turn.test.ts:[2m448:70[22m[39m
+    [90m446| [39m    // Entity 3 is skipped by unit-572's cure. A cancelled round would…
+    [90m447| [39m    [90m// stopped at entity 3 and left this at 2.[39m
+    [90m448| [39m    expect(h.call, 'the round was cancelled — entity 4 never spoke').t…
+    [90m   | [39m                                                                     [31m^[39m
+    [90m449| [39m    [34mexpect[39m([34mgetMessage[39m(ids[[34m3[39m])[33m![39m[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'complete'[39m)[33m;[39m
+    [90m450| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

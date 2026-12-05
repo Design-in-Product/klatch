@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-05, 09:28:45",
+  "subject": "packages/server/src/claude/client.ts",
+  "pristineSha": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+  "registered": {
+    "C1": [
+      "P1",
+      "P2",
+      "P4",
+      "P7"
+    ],
+    "C2": [
+      "P7"
+    ],
+    "C3": "UNKNOWN — registered as \"I do not know\" in PREREG §B.3",
+    "C4": [],
+    "C5": [
+      "P1",
+      "P2",
+      "P4",
+      "P7"
+    ]
+  },
+  "states": {
+    "C1": {
+      "why": "the cure line deleted",
+      "onDiskSha": "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565",
+      "arms": {
+        "status": 1,
+        "red": [
+          "P1",
+          "P4",
+          "P7"
+        ],
+        "green": [
+          "P2",
+          "P3",
+          "P5",
+          "P6",
+          "P8",
+          "P9"
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "3 failed | 6 passed (9)"
+      },
+      "asRegistered": false,
+      "at": "2026-12-05, 09:28:46"
+    },
+    "C2": {
+      "why": "continue -> break",
+      "onDiskSha": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd",
+      "arms": {
+        "status": 1,
+        "red": [
+          "P4",
+          "P7"
+        ],
+        "green": [
+          "P1",
+          "P2",
+          "P3",
+          "P5",
+          "P6",
+          "P8",
+          "P9"
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "2 failed | 7 passed (9)"
+      },
+      "asRegistered": false,
+      "at": "2026-12-05, 09:28:47"
+    },
+    "C3": {
+      "why": "the existence read replaced by a status read",
+      "onDiskSha": "4eaf11dc9737161b0715867d5f6b9d7b65afe603a494159cbfe2e04149fb5a1a",
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "9 passed (9)"
+      },
+      "asRegistered": null,
+      "at": "2026-12-05, 09:28:48"
+    },
+    "C4": {
+      "why": "UNCRIPPLED CONTROL",
+      "onDiskSha": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "9 passed (9)"
+      },
+      "asRegistered": true,
+      "at": "2026-12-05, 09:28:49"
+    },
+    "C5": {
+      "why": "whole file at 265fcef2, before the cure existed",
+      "onDiskSha": "a14c6b6ab78e123ad8768bd4dc117da861a0effcb6f067c559ebe5963ff56548",
+      "arms": {
+        "status": 1,
+        "red": [
+          "P1",
+          "P4",
+          "P7"
+        ],
+        "green": [
+          "P2",
+          "P3",
+          "P5",
+          "P6",
+          "P8",
+          "P9"
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "3 failed | 6 passed (9)"
+      },
+      "asRegistered": false,
+      "at": "2026-12-05, 09:28:51"
+    }
+  },
+  "restoreByteIdentical": true,
+  "restoredSha": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+  "gitDiffPackages": "",
+  "crippledHashesDistinct": true,
+  "controlHashIsPristine": true,
+  "c5RedSetEqualsC1": true,
+  "allHashes": [
+    "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565",
+    "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd",
+    "4eaf11dc9737161b0715867d5f6b9d7b65afe603a494159cbfe2e04149fb5a1a",
+    "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "a14c6b6ab78e123ad8768bd4dc117da861a0effcb6f067c559ebe5963ff56548"
+  ],
+  "finishedAt": "2026-12-05, 09:28:51"
+}

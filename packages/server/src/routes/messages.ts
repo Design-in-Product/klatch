@@ -303,13 +303,42 @@ app.post('/channels/:channelId/stop', (c) => {
   //   row (`claude/pending-turns.ts`) — claimed for the whole round up front by
   //   `streamClaudeRoundtable`, and for its one id by `streamClaude`. It is the
   //   only half that survives another writer rewriting the row.
-  // - `status === 'streaming'` is retained and is not dead weight: a row left
-  //   `streaming` by a process that is **gone** is unclaimed, and `abortStream`
-  //   answering `false` for it is the correct reading rather than a missed one.
-  //   It is also what keeps this cure from depending on a claim ever being
-  //   registered — 25 of the 60 server test files mock `../claude/client.js`
-  //   flat, so in those the registry is never written and this route must still
-  //   behave exactly as it did.
+  // - `status === 'streaming'` is **vacuous on this tree, retained
+  //   deliberately, and graded by nothing.** All three of those are measured,
+  //   and the sentence that used to sit here — that it "is not dead weight"
+  //   because 25 of the 60 server test files mock `../claude/client.js` flat so
+  //   the registry is never written in them — was **wrong as a grading claim**
+  //   and is corrected rather than softened.
+  //
+  //   Theseus drove the vacuity through this route's own HTTP surface
+  //   (`docs/research/unit-571streamhalf-2026-12-04`): the entry in
+  //   `activeAnthropicStreams` is created inside `streamClaudeCore` and deleted
+  //   in **its own** `finally`, which runs strictly before the claim release in
+  //   the **outer** `finally` of either claim site, so
+  //   `activeAnthropicStreams.has(id)` ⟹ `isTurnPending(id)` with no window.
+  //   This disjunct can therefore only add ids for which `abortStream` is a
+  //   no-op returning `false`. Nine cells, this half removed: nothing moved.
+  //   The other half removed: exactly the cell unit-565 cured.
+  //
+  //   One grain out, measured here on 2026-12-05
+  //   (`docs/research/unit-572deadrow-2026-12-05` §A): removing this disjunct
+  //   reddens **zero of 155 test files** — same 2377 passed, same exit 0 — while
+  //   removing the other reddens exactly one test, `unit565` `P6`. The three
+  //   flat-mock files that reach this route all assert `stopped === 0` and all
+  //   set up **nothing streaming**, so they neither depend on this half nor
+  //   exercise it; the old sentence named a real population and the wrong
+  //   property of it.
+  //
+  //   It stays, because the state it guards — a live SDK stream whose claim has
+  //   been released — is one ordering change away, and removing it would make
+  //   this route depend on a claim always being registered. But it is a
+  //   deliberate guard against a future edit, not a load-bearing condition, and
+  //   **no arm anyone writes for it will redden**: that is what "vacuous" means
+  //   here. What is graded instead is the **invariant** that makes it vacuous —
+  //   `P9` in `__tests__/unit572-dead-row-turn.test.ts` asserts that a live SDK
+  //   stream co-occurs with a held claim, so moving either `finally` reddens
+  //   something. Its own limits are registered in that unit's
+  //   PREREG-CORRECTION §2: it samples one moment in one shape.
   //
   // Residue, named and **narrowed 2026-12-04** (unit-570): the union is still
   // **anchored on the channel's rows**, so a claimed id whose row was deleted

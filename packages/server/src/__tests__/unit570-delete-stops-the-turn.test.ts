@@ -401,8 +401,37 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     expect(getMessage(ids[2])!.content).toBe('THREE');
   });
 
+  /**
+   * **Re-pointed 2026-12-05, same claim, different proxy.**
+   *
+   * As written on 12-04 this arm read "the round was not cancelled" off
+   * `h.call === 3` in a **three**-entity round — i.e. off entity 3's turn having
+   * started. The comment below the assertion said in so many words that entity
+   * 3's turn ran *against a row that is gone*, called that a separate residue,
+   * and measured the claim through it anyway.
+   *
+   * unit-572 cured that residue: `streamClaudeRoundtable` now skips an entity
+   * whose row has been deleted. So in a three-entity round "cancelled" and "not
+   * cancelled" both produce `h.call === 2` — cancelled breaks at the top of
+   * entity 3's iteration, not-cancelled reaches it and skips it — and the proxy
+   * can no longer tell them apart. The arm went red with its claim still true.
+   *
+   * The repair is a **four**-entity round: delete entity 3's placeholder and
+   * read whether **entity 4** runs. Cancelled → the loop breaks at entity 3 and
+   * entity 4 never starts (2 calls). Not cancelled → entity 3 is skipped and
+   * entity 4 runs (3 calls). The claim is unchanged and is now measured by
+   * something only the claim can move.
+   *
+   * General form, and it is this seat's own lesson met from the other side: an
+   * arm that measures its claim through a defect it has *named as out of scope*
+   * is a hostage to that defect being cured. The curer finds a red arm whose
+   * prose says the claim still holds, and has to decide whether the subject or
+   * the instrument moved. Published in
+   * `docs/research/unit-572deadrow-2026-12-05/RESULTS.md` §B.4 with the pre-
+   * repair text.
+   */
   it('P11: deleting a never-started placeholder does not cancel the round', async () => {
-    const { ids, run } = await liveRoundtable(3, 1, ['ONE', '', 'THREE']);
+    const { ids, run } = await liveRoundtable(4, 1, ['ONE', '', 'FOUR']);
 
     // Entity 3's row is `streaming` with no turn — which is why the row's own
     // status will not do as the condition.
@@ -413,8 +442,10 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     expect(h.aborts).toBe(0);
 
     await unwind(run);
-    // Entity 3's turn started — against a row that is gone, which is a separate
-    // residue and not this arm's claim. The claim is only that the round ran.
-    expect(h.call).toBe(3);
+    // Three stream creations: entity 1, entity 2 (hung, unwound), entity 4.
+    // Entity 3 is skipped by unit-572's cure. A cancelled round would have
+    // stopped at entity 3 and left this at 2.
+    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);
+    expect(getMessage(ids[3])!.status).toBe('complete');
   });
 });
