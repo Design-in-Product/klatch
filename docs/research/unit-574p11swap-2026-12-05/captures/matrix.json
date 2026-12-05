@@ -1,0 +1,197 @@
+{
+  "startedAt": "2026-12-05, 13:21:50",
+  "pristineSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+  },
+  "preSwapSha": "2e3f14242c047fc8469c4c9891dc306c0a934122937593ab8a2a5785ebb156b1",
+  "registered": {
+    "U": {
+      "red": [],
+      "first": null
+    },
+    "C2p": {
+      "red": [
+        "P10",
+        "P11"
+      ],
+      "first": "call"
+    },
+    "C3p": {
+      "red": [
+        "P11"
+      ],
+      "first": "call"
+    },
+    "C-B": {
+      "red": [
+        "P11"
+      ],
+      "first": "status"
+    },
+    "C1": {
+      "red": [
+        "P11"
+      ],
+      "first": "call"
+    },
+    "C-C": {
+      "red": [],
+      "first": null
+    },
+    "F-C3p": {
+      "red": [
+        "P11"
+      ],
+      "first": "call"
+    },
+    "F-CB": {
+      "red": [
+        "P11"
+      ],
+      "first": "call"
+    }
+  },
+  "states": {
+    "U": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 0,
+      "red": [],
+      "p11First": null,
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "C2p": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "2bc98d23e5441d30a82f6936654aef6ad82730423879288724c2ab0cc5b61e0b",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 1,
+      "red": [
+        "P10",
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "which": "call"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "C3p": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "which": "call"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "C-B": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "expected 'streaming' to be 'complete' // Object.is equality",
+        "which": "status"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "C1": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+        "which": "call"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "C-C": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "9dc54083233a5bf504d3da3a6b21fcaa19383553f9f0e8e6b605f0bc95c86543",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+      },
+      "exit": 0,
+      "red": [],
+      "p11First": null,
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "F-C3p": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "2e3f14242c047fc8469c4c9891dc306c0a934122937593ab8a2a5785ebb156b1"
+      },
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "which": "call"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    },
+    "F-CB": {
+      "appliedSha": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "2e3f14242c047fc8469c4c9891dc306c0a934122937593ab8a2a5785ebb156b1"
+      },
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "which": "call"
+      },
+      "redAsRegistered": true,
+      "firstAsRegistered": true
+    }
+  },
+  "restoredSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+  },
+  "restoredIdentical": true,
+  "gitDiffStat": "",
+  "preSwapFused": true,
+  "postSwapDiscriminates": true,
+  "allAsRegistered": true,
+  "cellsAsRegistered": "8/8",
+  "finishedAt": "2026-12-05, 13:22:02"
+}
