@@ -469,8 +469,21 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     // nothing — same two assertions, same claim, one order.
     expect(getMessage(ids[3])!.status).toBe('complete');
     // Three stream creations: entity 1, entity 2 (hung, unwound), entity 4.
-    // Entity 3 is skipped by unit-572's cure. A cancelled round would have
-    // stopped at entity 3 and left this at 2.
-    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);
+    // Entity 3 is skipped by unit-572's cure.
+    //
+    // TWO ASSERTIONS AND NOT ONE, because `toBe(3)` is two claims: **fewer**
+    // than three means something stopped the round early, **more** means a row
+    // that should have been skipped got a turn. A single assertion has to pick
+    // one sentence for both, and on 2026-12-05 it picked "the round was
+    // cancelled" — which is false of the case where unit-572's skip is simply
+    // gone and entity 3's deleted row runs as well (four creations). Split so
+    // that whichever line prints is saying something true of what happened;
+    // measured in `docs/research/unit-574p11swap-2026-12-05` §2 and its
+    // addendum.
+    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBeGreaterThan(2);
+    expect(
+      h.call,
+      "entity 3's deleted row got a turn — unit-572's skip did not fire",
+    ).toBe(3);
   });
 });
