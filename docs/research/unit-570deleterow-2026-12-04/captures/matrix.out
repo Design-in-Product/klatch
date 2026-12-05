@@ -1,0 +1,10 @@
+C6  AS PREDICTED predicted [—]  observed [—]  1392ms  restored=true
+C1  AS PREDICTED predicted [P1,P2]  observed [P1,P2]  4442ms  restored=true
+C2  AS PREDICTED predicted [P10,P11]  observed [P10,P11]  1326ms  restored=true
+C3  AS PREDICTED predicted [P11]  observed [P11]  1321ms  restored=true
+C4  AS PREDICTED predicted [P6]  observed [P6]  1279ms  restored=true
+C5  AS PREDICTED predicted [—]  observed [—]  1293ms  restored=true
+C7  AS PREDICTED predicted [P1,P2,P6]  observed [P1,P2,P6]  5225ms  restored=true
+
+restore byte-identical: true
+diverged rows: none

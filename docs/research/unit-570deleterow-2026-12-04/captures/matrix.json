@@ -1,0 +1,105 @@
+{
+  "unit": "unit-570",
+  "file": "packages/server/src/routes/messages.ts",
+  "preCureRev": "def7ef10",
+  "armCount": 11,
+  "rows": [
+    {
+      "id": "C6",
+      "what": "uncripped — the control row",
+      "predicted": [],
+      "observed": [],
+      "verdict": "AS PREDICTED",
+      "ms": 1392,
+      "restored": true
+    },
+    {
+      "id": "C1",
+      "what": "C-A's abort deleted (the pre-cure single-message route)",
+      "predicted": [
+        "P1",
+        "P2"
+      ],
+      "observed": [
+        "P1",
+        "P2"
+      ],
+      "verdict": "AS PREDICTED",
+      "ms": 4442,
+      "restored": true
+    },
+    {
+      "id": "C2",
+      "what": "C-A's condition forced true (abort unconditionally)",
+      "predicted": [
+        "P10",
+        "P11"
+      ],
+      "observed": [
+        "P10",
+        "P11"
+      ],
+      "verdict": "AS PREDICTED",
+      "ms": 1326,
+      "restored": true
+    },
+    {
+      "id": "C3",
+      "what": "C-A's condition replaced by the row's own status",
+      "predicted": [
+        "P11"
+      ],
+      "observed": [
+        "P11"
+      ],
+      "verdict": "AS PREDICTED",
+      "ms": 1321,
+      "restored": true
+    },
+    {
+      "id": "C4",
+      "what": "C-B's abort loop deleted",
+      "predicted": [
+        "P6"
+      ],
+      "observed": [
+        "P6"
+      ],
+      "verdict": "AS PREDICTED",
+      "ms": 1279,
+      "restored": true
+    },
+    {
+      "id": "C5",
+      "what": "C-B's condition forced true — registered ALL GREEN in advance",
+      "predicted": [],
+      "observed": [],
+      "verdict": "AS PREDICTED",
+      "ms": 1293,
+      "restored": true
+    },
+    {
+      "id": "C7",
+      "what": "POST-HOC — whole file reverted to def7ef10 (both cures absent)",
+      "predicted": [
+        "P1",
+        "P2",
+        "P6"
+      ],
+      "postHoc": true,
+      "observed": [
+        "P1",
+        "P2",
+        "P6"
+      ],
+      "verdict": "AS PREDICTED",
+      "ms": 5225,
+      "restored": true
+    }
+  ],
+  "restoreByteIdentical": true,
+  "originalSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "finalSha256": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "diverged": [],
+  "ranAt": "2026-12-05T01:33:45.383Z"
+}
