@@ -1,0 +1,77 @@
+{
+  "startedAt": "2026-12-05, 10:55:39",
+  "bootHashes": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432"
+  },
+  "states": {
+    "R-C3p": {
+      "onDisk": {
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinnedAt": "449:70"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 10:55:41"
+    },
+    "R-CB": {
+      "onDisk": {
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd",
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "expected 'streaming' to be 'complete' // Object.is equality",
+            "pinnedAt": "448:40"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 10:55:42"
+    }
+  },
+  "restoredSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432"
+  },
+  "restoreByteIdentical": true,
+  "p11": {
+    "R-C3p": {
+      "arm": "P11",
+      "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+      "pinnedAt": "449:70"
+    },
+    "R-CB": {
+      "arm": "P11",
+      "assertion": "expected 'streaming' to be 'complete' // Object.is equality",
+      "pinnedAt": "448:40"
+    }
+  },
+  "bothRed": true,
+  "reorderedArmDiscriminates": true,
+  "cbStatusIsStreaming": true,
+  "gitDiffPackages": "",
+  "finishedAt": "2026-12-05, 10:55:42"
+}
