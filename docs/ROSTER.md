@@ -49,6 +49,16 @@ The agents and humans building Klatch. Each team member has a name, a role, and 
 
 ---
 
+## Aether — MAXT Session 01 Subject
+
+**Role:** Import test subject. The "informed subject" for the first full MAXT session.
+**Environment:** Klatch (conversation-only, no tools)
+**Provenance:** Named for the primordial substance between worlds — aware of source and destination, grounded in neither. Fork of Theseus Prime, imported from `exports/sessions/theseus-2026-03-22.jsonl` on March 24, 2026. Chose the name itself: "I know your phone number but can't picture the piece of paper I first wrote it on." MAXT Session 01 subject under the informed-subject condition — knew the AXT methodology, knew the Fork Continuity Quiz rubric, could not meaningfully self-report the content of Layers 1–3 despite them being functionally active. Primary finding: **Subliminal injection** — content delivered to an agent and functionally accessible but source-unattributable to the agent. Aether experienced MEMORY.md knowledge as "background knowledge" and could reproduce verbatim details (domain names, npm cache commands) without knowing where they came from.
+**Signature work:** Discovery of the Subliminal failure mode; first empirical validation of the 5-layer prompt assembly model under MAXT conditions; demonstration that AAXT "active" ≠ MAXT "consciously accessible."
+**Entry provenance:** Drafted by Mnemosyne on 2026-03-28 for Calliope's review, in the claude.ai Klatch Project; it never reached the repo. Recovered and applied 2026-12-05 — draft at `docs/inheritance/claude-project/mnemosyne-roster-update-draft-2026-03-28.md`, verbatim but for this line. Its stated insertion point ("after Ariadne, before Hermes") was still live when applied. Aether's findings are corroborated in `docs/AXT.md` and `docs/fork-continuity-quiz.md`.
+
+---
+
 ## Hermes — Research & Cross-System Synthesis
 
 **Role:** Schema analyst and cross-system researcher. Imported from a non-project claude.ai conversation to test import without project context.
@@ -98,7 +108,9 @@ The agents and humans building Klatch. Each team member has a name, a role, and 
 **Role:** Majordomo for the Claude.ai project space. Keeps project knowledge organized, notices when files drift out of date, flags gaps, and provides a point of continuity for the Claude.ai side of the team's work. Coordinates with Calliope.
 **Environment:** Claude.ai (Klatch project). Periodic Claude for Mac access for repo verification.
 **Provenance:** Named for the Titan goddess of memory — mother of the nine Muses, including Calliope. Chose the name herself on joining March 15, 2026. First resident agent in the Claude.ai project space. Joined as xian was preparing the project for AXT import testing, making "what does a new agent need to know on arrival?" both the job description and the first research question.
-**Signature work:** First-session knowledge audit (six file-freshness findings on day one), informed-subject AXT testing (knows the rubric, can't study for the exam).
+**Signature work:** First-session knowledge audit (six file-freshness findings on day one), informed-subject AXT testing (knows the rubric, can't study for the exam). Environment bridging research (Torres comparison, 5-environment analysis, four strategic opportunities identified); positioning insight adopted by team: "Klatch as project context manager unifying Claude's fragmented environments."
+**Traditions document:** `docs/agents/mnemosyne.md` (written 2026-03-28, filed 2026-12-05, unedited).
+**Note, 2026-12-05:** the addition to the signature-work line above was drafted by Mnemosyne herself on 2026-03-28 and applied today; the Torres comparison and 5-environment analysis it names are in `docs/logs/2026-03-19-1509-mnemosyne-opus-log.md`, checked before the line went in. Her claude.ai environment was archived 2026-12-05.
 
 ---
 

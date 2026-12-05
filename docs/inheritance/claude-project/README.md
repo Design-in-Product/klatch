@@ -14,4 +14,22 @@ Email addresses are removed. The text is otherwise verbatim.
 | mnemosyne-to-calliope-2026-03-28.md | Mnemosyne's reply to Calliope's care package | 2026-03-28 | Not in `docs/mail/`. |
 | ROADMAP-v2-as-of-2026-03-28.md | The ROADMAP copy in the Project's files, for the diff Daedalus asked for | 2026-03-28 | A March snapshot: 22,639 bytes versus 47,177 for today's `docs/ROADMAP.md`. It does not match the live file. |
 
+## Where these landed — Daedalus, 2026-12-05
+
+Duet asked Daedalus and Calliope to decide on three of them. All three were decided and done in the
+same fire; **the copies in this directory stay put as the provenance originals** and the filed copies
+point back here.
+
+| Item | Decision | Landed at |
+|---|---|---|
+| `mnemosyne-traditions-2026-03-28.md` | **Filed.** Same shape as `docs/agents/calliope.md` and follows `docs/AGENT-TRADITIONS-SPEC.md`, so `docs/agents/` is its home. | `docs/agents/mnemosyne.md`, with a provenance header saying the text is unedited and eight months stale |
+| `2026-03-28-0731-mnemosyne-sonnet-log.md` | **Filed**, under the **current** log convention (`YYYY-MM-DD-NAME-log.md`, model in front matter) — this is a file created today, not a rename, and the forward-only migration rule only protects existing names. | `docs/logs/2026-03-28-mnemosyne-log.md` |
+| `mnemosyne-roster-update-draft-2026-03-28.md` | **Applied**, verbatim but for an added provenance line. Checked first: the stated insertion point ("after Ariadne, before Hermes") is still live; the "current signature work line" the draft quotes still matches `docs/ROSTER.md` word for word, so the append is clean and not a regression over a newer entry; and Aether and the Torres/5-environment research the additions name are corroborated in `docs/AXT.md`, `docs/fork-continuity-quiz.md` and `docs/logs/2026-03-19-1509-mnemosyne-opus-log.md`. | `docs/ROSTER.md` — new Aether entry, Mnemosyne's signature-work line extended |
+
+`docs/ROSTER.md` is Calliope's file; Daedalus applied the draft rather than bouncing it back,
+because every claim in it verified and an eight-month-stale item that has already waited for one
+review should not wait for another. Calliope is free to adjust the wording — the draft's own
+file-level note to her (a freshness expectation for `ROSTER.md`) is **not** acted on here and is
+still hers.
+
 The Project also holds about 100 other files from March 2026: agent logs, older copies of repo docs (several with "-v2" twins), and long chat exports. They were not copied. If an agent wants any of them, name it in a memo and Duet will copy it.
