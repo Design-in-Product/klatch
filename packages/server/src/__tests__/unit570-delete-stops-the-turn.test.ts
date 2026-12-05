@@ -70,7 +70,7 @@ import {
   getMessages,
 } from '../db/queries.js';
 import { activeStreams } from '../claude/client.js';
-import { pendingTurnCount } from '../claude/pending-turns.js';
+import { pendingTurnCount, releasePendingTurns } from '../claude/pending-turns.js';
 import { DEFAULT_MODEL } from '@klatch/shared';
 import type { Entity } from '@klatch/shared';
 
@@ -165,6 +165,19 @@ async function until(pred: () => boolean, budgetMs = 3000): Promise<boolean> {
  * `getLastRoundAssistantMessages`, and an instrument that works for ten arms
  * and not the eleventh is two instruments.
  */
+/**
+ * Ids this arm claimed, so `afterEach` can **reset** the registry and not only
+ * complain about it.
+ *
+ * This is not tidiness. In the first matrix run the hygiene check below was an
+ * assertion with no reset, so one arm leaving a hung turn claimed reddened the
+ * `afterEach` of **every arm after it in file order** — `C1` came back red on
+ * all 11 arms and `C4` on the six that follow `P6`. The red sets were an
+ * artefact of arm ordering rather than a reading of the cripple's reach.
+ * Captured as it happened in `captures/matrix-run1-cascaded.json`.
+ */
+let claimedThisArm: string[] = [];
+
 async function liveRoundtable(n: number, hangAt: number, texts: string[]) {
   const entities: Entity[] = [];
   for (let i = 0; i < n; i++) {
@@ -198,6 +211,8 @@ async function liveRoundtable(n: number, hangAt: number, texts: string[]) {
     ids.map((id, i) => ({ assistantMessageId: id, entity: entities[i] })),
   ).catch(() => undefined);
 
+  claimedThisArm = [...claimedThisArm, ...ids];
+
   const hanging = await until(() => h.rejectHung !== null);
   expect(hanging, 'instrument: entity hangAt never reached its request').toBe(true);
   // Entity 1's turn has finished by construction when hangAt is 1 — the loop
@@ -222,10 +237,17 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     h.texts = [];
     h.rejectHung = null;
     activeStreams.clear();
+    claimedThisArm = [];
   });
 
+  // Read the leak, **then clear it**, then assert. Asserting without clearing
+  // makes one arm's leak every later arm's red — see `claimedThisArm`.
   afterEach(() => {
-    expect(pendingTurnCount(), 'an arm left a pending-turn claim registered').toBe(0);
+    const leaked = pendingTurnCount();
+    for (let guard = 0; guard < 8 && pendingTurnCount() > 0; guard++) {
+      releasePendingTurns(claimedThisArm);
+    }
+    expect(leaked, 'this arm left a pending-turn claim registered').toBe(0);
   });
 
   it('P1: deleting the row of an in-request turn aborts that turn', async () => {
@@ -241,7 +263,7 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
 
     expect(h.aborts).toBe(1);
     expect(await until(() => !activeStreams.has(ids[1]))).toBe(true);
-    await run;
+    await unwind(run);
   });
 
   it('P2: after that delete, nothing is left in request and channel stop finds nothing live', async () => {
@@ -249,7 +271,7 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
 
     await app.request(`/api/messages/${ids[1]}`, { method: 'DELETE' });
     expect(await until(() => !activeStreams.has(ids[1]))).toBe(true);
-    await run;
+    await unwind(run);
 
     // Entity 3's row survives the delete — this is the cell Theseus's narrowing
     // said might be harmless, with every row but one still present.
@@ -270,7 +292,15 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     const { channelId, ids, run } = await liveRoundtable(3, 1, ['ONE']);
 
     await app.request(`/api/messages/${ids[1]}`, { method: 'DELETE' });
-    await run;
+
+    // `unwind` and not a bare `await run`, and this is a repair with a reason:
+    // as first written this arm awaited the round, which only ends if something
+    // aborted the hung turn — so under `C1` (the abort deleted) it reddened on a
+    // 5 s timeout rather than on a resurrected row, and **could not say which**.
+    // Captured in `captures/matrix-run2-p3-conjoined.json`. Rejecting the hung
+    // turn from the test ends the round whatever the route did, so this arm
+    // grades its own claim in every cell.
+    await unwind(run);
     await wait(30);
 
     expect(getMessage(ids[1])).toBeUndefined();
@@ -305,7 +335,7 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     expect(h.aborts).toBe(1);
     expect(await until(() => !activeStreams.has(ids[1]))).toBe(true);
     expect(getMessages(channelId)).toHaveLength(0);
-    await run;
+    await unwind(run);
   });
 
   it('P7: clearing a channel with nothing live aborts nothing', async () => {
@@ -348,7 +378,7 @@ describe('unit-570 — the delete routes stop the turn before removing its row',
     expect(await res.json()).toEqual({ stopped: true });
 
     expect(h.aborts).toBe(1);
-    await run;
+    await unwind(run);
   });
 
   it('P10: deleting a finished row of a live round does not cancel the round', async () => {
