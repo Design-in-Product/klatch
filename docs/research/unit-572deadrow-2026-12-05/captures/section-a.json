@@ -1,0 +1,77 @@
+{
+  "startedAt": "2026-12-05, 09:23:44",
+  "subject": "packages/server/src/routes/messages.ts",
+  "pristineSha": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "states": {
+    "U": {
+      "onDiskSha": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+      "operands": {
+        "expr": "const messages = getMessages(channelId).filter( (m) => m.status === 'streaming' || isTurnPending(m.id));",
+        "streamingOperandPresent": true,
+        "pendingOperandPresent": true,
+        "junctionKeyPresent": true
+      },
+      "suite": {
+        "status": 0,
+        "files": "155 passed (155)",
+        "tests": "2377 passed | 1 skipped (2378)",
+        "failedFiles": [],
+        "failedTests": []
+      },
+      "at": "2026-12-05, 09:23:54"
+    },
+    "C-S": {
+      "onDiskSha": "9b70ab70e4c57ed6195e44949223ce49ba9c09b150c0cc971235e3091a5ac871",
+      "operands": {
+        "expr": "const messages = getMessages(channelId).filter( (m) => isTurnPending(m.id));",
+        "streamingOperandPresent": false,
+        "pendingOperandPresent": true,
+        "junctionKeyPresent": false
+      },
+      "suite": {
+        "status": 0,
+        "files": "155 passed (155)",
+        "tests": "2377 passed | 1 skipped (2378)",
+        "failedFiles": [],
+        "failedTests": []
+      },
+      "at": "2026-12-05, 09:24:03",
+      "identicalToU": true,
+      "newlyFailingFiles": [],
+      "newlyFailingTests": []
+    },
+    "C-P": {
+      "onDiskSha": "bec8e529deb7b6a8113e4ad3767d3ea55eea452a25f6cf4c6220a6cff62c9255",
+      "operands": {
+        "expr": "const messages = getMessages(channelId).filter( (m) => m.status === 'streaming');",
+        "streamingOperandPresent": true,
+        "pendingOperandPresent": false,
+        "junctionKeyPresent": false
+      },
+      "suite": {
+        "status": 1,
+        "files": "1 failed | 154 passed (155)",
+        "tests": "1 failed | 2376 passed | 1 skipped (2378)",
+        "failedFiles": [
+          "src/__tests__/unit565-stop-two-authorities.test.ts"
+        ],
+        "failedTests": [
+          "P6: a claimed round whose rows were moved to error is still stoppable"
+        ]
+      },
+      "at": "2026-12-05, 09:24:13",
+      "identicalToU": false,
+      "newlyFailingFiles": [
+        "src/__tests__/unit565-stop-two-authorities.test.ts"
+      ],
+      "newlyFailingTests": [
+        "P6: a claimed round whose rows were moved to error is still stoppable"
+      ]
+    }
+  },
+  "restoreByteIdentical": true,
+  "restoredSha": "fbcdf0e482bc688a5051b934b0295e51f89d6c1656d2f12f3f484614f242b610",
+  "gitDiffPackages": "",
+  "finishedAt": "2026-12-05, 09:24:13",
+  "threeDistinctHashes": true
+}

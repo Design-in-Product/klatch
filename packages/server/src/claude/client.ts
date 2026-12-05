@@ -1451,6 +1451,42 @@ export async function streamClaudeRoundtable(
       if (roundtable.cancelled) break;
 
       const { assistantMessageId, entity } = assistants[i];
+
+      // **Don't speak for a row that is gone.**
+      //
+      // This loop `await`s each entity in turn, so entity *i*'s placeholder sits
+      // in the database untouched for as long as entities 1..*i-1* take — long
+      // enough for the user to delete it. `roundtable.cancelled` does not cover
+      // that: it is set only by `abortStream`, and `DELETE /messages/:id` calls
+      // `abortStream` only when `activeStreams.has(id)` — true exactly while
+      // *that* row's turn is in request (`routes/messages.ts:259`, unit-570 §1).
+      // A not-yet-started placeholder is not in that map, so nothing is
+      // aborted, `cancelled` stays false, and without this check the loop
+      // reaches that entity and starts its turn.
+      //
+      // Three things that cost, in increasing order:
+      //
+      // 1. A model call is spent on a row nobody can read.
+      // 2. Every write it makes is dropped in silence. `updateMessage` is a
+      //    plain `UPDATE`, so zero rows match and the row is not resurrected —
+      //    measured in `docs/research/unit-570deleterow-2026-12-04` (repaired
+      //    `P3`).
+      // 3. **The vanished entity's answer becomes context for the next one.**
+      //    `roundResponses.push` below is unconditional and entity *i+1*'s
+      //    synthetic history is built from it, so entity *i+1* would reply to a
+      //    turn that is in no transcript. This is the reason the check is here
+      //    and not merely a cost saving, and `continue` is what closes it: a
+      //    skipped entity pushes nothing.
+      //
+      // `continue` and not `break`, because deleting one entity's placeholder
+      // removes **that entity** from the round and says nothing about the
+      // others, whose rows are still there to write to. Graded by `P7` in
+      // `__tests__/unit572-dead-row-turn.test.ts`, which deletes the *middle*
+      // entity's row and asserts the third one still runs.
+      //
+      // No new symbol: `getMessage` is already imported by this file.
+      if (!getMessage(assistantMessageId)) continue;
+
       // Per-entity, inside the loop — each participant carries its own history
       // and nobody else's. This is what keeps the cost of layer 6 proportional
       // to one agent rather than to the size of the cast.
