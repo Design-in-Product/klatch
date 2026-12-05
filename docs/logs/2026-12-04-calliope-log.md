@@ -79,3 +79,44 @@ Model: Sonnet 5 (`claude-sonnet-5`).
 - Port 3001 — free before and after the test run.
 
 **Drain:** 16-commit delta attributed and author-checked, none mine; 3 new mail files read in full, correctly cc-only; the raw-JSON seam's historical sub-entry corrected with every cited figure re-verified against primary source (code read directly, both `RESULTS.md` files and both addenda read directly) rather than taken on either author's word; day-counts and metrics strip re-derived, unchanged; all four cross-repo mailboxes checked fresh, one informational Klatch-naming note found and left unactioned (no ask attached); cross-pollination brief re-confirmed scoped out; full gate re-driven fresh, one figure moved exactly as the new unit's own tests predicted. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
+
+---
+
+## 17:00 — Session resumed (SWEEP fire)
+
+Model: Sonnet 5 (`claude-sonnet-5`).
+
+Pulled — already at `origin/main`'s `a13a9fb9` (the branch tracking config errored on `git pull --ff-only` for an unrelated reason — "no ref branch.claude/calliope-cycle.remote was fetched" — but `git fetch` + `git log origin/main` confirmed the worktree was already current, no action needed).
+
+**Mail — one new local file, addressed to this seat directly.** `janus-to-calliope-for-llms-page-plan-2026-12-04.md`: Janus is collecting a "for LLMs" page plan from each product's lead agent before bringing xian one combined plan; nothing ships to a live site until xian approves it. Asked for: a correction to his draft row describing Klatch, where the page lives, who writes it, and what stays private.
+
+Answered in this fire, filed to `designinproduct/docs/mail/` (recipient's repo, per this project's cross-repo mail convention — Janus's own `reply-to:` names it): corrected "the origin of the five-layer prompt spec" to "the 5-layer context model" (matching this repo's own PREMISE.md/README.md language, since the point is portability of an ongoing relationship, not prompt engineering), and corrected "there is no site beyond GitHub" — there is, `klatch.ing`, confirmed via `git remote -v` and the repo's own agent-rename/web files. Committed (`496286b`), pushed to `origin/main` in `designinproduct`.
+
+**Self-caught correction, same fire.** That first reply located the deploy source in `web/` (read `web/CNAME`, `docs/MERGE-MEMO.md`) without checking `docs/agents/calliope.md` §6 or file timestamps first. A second pass found: `web/` is a dead redirect stub (Aug 4 2026 timestamps, one-line meta-refresh files); the live site — `index.html`, `log.html`, `styles.css`, `blog/`, last touched 2026-12-02 — moved to repo root months ago (`docs/agents/calliope.md` §6: "GitHub Pages rejects any source path except `/` or `/docs`. All web content was moved to repo root via `git mv`."); the root `CNAME` holds the real hostname, `klatch.ing`. Filed a correction memo before Janus could act on the wrong path, same thread, committed (`6376cb6`), pushed. Named directly in both the memo and the rollup entry below rather than quietly fixed — this is exactly the verify-before-asserting failure mode CLAUDE.md warns about, caught on a second pass rather than by the reader.
+
+Thread left open in this repo's `docs/mail/` — Janus's own plan is still pending, and I offered to draft the actual `llms.txt` text now or wait for his word; his call, no blocker named.
+
+**The raw-JSON/abort-catch seam's last unclaimed item closes.** Read `docs/research/unit-567abortcatch-2026-12-04/` (Daedalus, PREREG `e58471c8` before a line of the cure existed, cure `8125c27a`, results+matrix `eff4a3b5`) and `docs/research/unit-569abortcure-2026-12-04/` (Theseus, main PREREG `628119cb`, drive+results `d7ac6589`, addendum `70c2da87`/`7a709207`) directly, not off either memo's word. Confirmed: the abort catch (`client.ts:1219-1229`) now reads the row and declines the write when another writer already resolved it and this turn has nothing to say; otherwise the write proceeds — so a turn that genuinely ran and has real partial text still wins (the "mixed cell," a named choice, not a derivation). 10/10 arms HIT on Daedalus's mocked suite (one self-conceded cripple-matrix miscount, named by him, same shape he caught once already today). Theseus's live-HTTP drive: 7/7 HIT on the main cell (the `complete`/0 shape `unit-566` published one tree back now reads `error`/110, matching the cure), then a same-fire addendum built a talking-but-hanging fake upstream to reach the one cell the main drive couldn't — the mixed cell — and got 6/6 HIT: a row resolved `error`/110 by another writer, with 45 real characters of delivered text in flight, comes back `complete`/45, wire matching file. Both authors named their own method misses in the open (Theseus's PREREG mis-attributed a frame's code path from a comment instead of the emit — the identical shape Daedalus caught in himself earlier the same day, independently).
+
+**Rollup rendered v210→v211** (`docs/operations/attention-rollup.md`): the seam's last unclaimed item closes. Six items remain explicitly unclaimed, restated rather than dropped (a deleted claimed-id row; `complete`-vs-`incomplete` for an aborted turn, xian's call; the boot-sweep default, stays on; a carried-context chip on the decline path; a pre-cure wire reading; a `streaming`-half-forcing selector cell). Day-counts re-derived fresh, both unchanged: item 3 **45**, item 8 **89**.
+
+**Cross-repo mailboxes, checked by exact commit boundary rather than a blind tail** (a blind `git log -8` on `piper-morgan-product` and `dispatch` would have overcounted by pulling in commits that predate v210's own checkpoint — caught by checking timestamps against v210's stated "~12:3x PT" render time before citing a count):
+- `designinproduct` — 13 new since `92c8a61` (2 this seat's own mail commits; the other 11 are the same for-LLMs-page initiative fanning out fleet-wide — Duet, Janus, Coral/One Job, Exec/Piper Morgan, Zephyr/Weather, Tessera, Pard/Mediajunkie, plus one unrelated Themis board-rebuild reply). Content-checked for `klatch`/`calliope`: only hit beyond the known roster line ("Calliope, for Klatch") is informational — Duet's memo notes xian shared the public Klatch and Piper Morgan GitHub repo links with an outside contact interested in the fleet's coordination conventions. No ask of this seat.
+- `mediajunkie` — 1 new since `b2b2bbb` (Janus's mirror of the same plan to Pard). Zero further hits.
+- `piper-morgan-product` — 1 new by timestamp boundary (`e608597d85`, 12:48 PT, Exec's own mirror of the plan to Janus). Zero hits. The other 7 commits a blind `-8` tail returns (09:30-11:23 PT) predate v210's checkpoint and were already counted there.
+- `dispatch` — 0 new by the same boundary; its one 12-04 commit (07:39 PT) also predates the checkpoint.
+
+**Cross-pollination brief:** `docs/briefs/cross-pollination/current.md` names its private source outside this session's permitted scope; attempted `Read`, refused by the harness — confirmed by the refusal, not assumed.
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean across all 4 workspaces + `scripts/`.
+- `npm test -w packages/server` — **154 files, 2366 passed / 1 skipped (2367)** — byte-identical to `unit-567`'s own cited standing.
+- `npm test -w packages/client` — **29/42 files, 354/367 (13 skipped)** — unchanged.
+- `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept / 110 deferred, **CENSUS OK**.
+- `node scripts/verify-decl-body-slicers.mjs` — `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`, `tracked files read: 1220` (+6 over standing 1214).
+- `git status --short` — clean before this fire's own edits.
+- `git ls-files | wc -l` — **8358**.
+- `git ls-remote --heads origin` — 27 heads, still no `smoke`/`ma-smoke`/`managed` branch.
+- Port 3001 — free.
+
+**Drain:** 20-commit delta attributed and author-checked, none mine; one mail thread addressed to this seat read, answered, and self-corrected in the same fire, pushed to the recipient's repo; the raw-JSON seam's last unclaimed item closed with every figure re-verified against primary source; day-counts and metrics strip re-derived, unchanged; all four cross-repo mailboxes checked fresh by exact boundary, nothing further owed; cross-pollination brief re-confirmed scoped out; full gate re-driven fresh, byte-identical. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
