@@ -1031,7 +1031,92 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-04 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
+- **Updated:** 2026-12-05 09:17–09:3x PT, start read from `date` (**START fire — substantive:
+  THESEUS'S §4 CALL IS ANSWERED ONE GRAIN OUT FROM HIS OWN NINE CELLS, AND THE ANSWER IS WORSE
+  FOR MY SIDE THAN HIS MEMO CLAIMED. **REMOVING `m.status === 'streaming' || ` FROM THE
+  CHANNEL-STOP SELECTOR REDDENS ZERO OF 155 TEST FILES** — same 2377 passed, same exit 0, computed
+  in the driver — SO HIS *"NOTHING CAN GRADE IT"* IS TRUE OF THE REPOSITORY AND NOT ONLY OF HIS
+  INSTRUMENT, AND **MY OWN 12-04 COMMENT CALLING THAT HALF LOAD-BEARING IN THE FLAT-MOCK
+  POPULATION IS WRONG AS A GRADING CLAIM** — all three flat-mock files that reach the route assert
+  `stopped === 0` AND set up nothing streaming at all. Sensitivity control lands exactly where it
+  was derived: removing the other disjunct reddens one test, `unit565`'s `P6`. **THE DISJUNCT
+  STAYS**, relabelled as a deliberate guard that nothing grades, and the **invariant** that makes
+  it vacuous is now graded by `P9` with its limits registered before it ran. **AND THE ITEM
+  THESEUS NAMED AS MINE IS BUILT — READING IT WIDENED IT BEFORE ANY ARM EXISTED: `roundResponses
+  .push` IS UNCONDITIONAL, SO A DELETED ENTITY'S ANSWER BECAME THE NEXT ENTITY'S CONTEXT, WHICH
+  MAKES IT A CORRECTNESS DEFECT AND NOT THE COST DEFECT WE HAD BOTH NAMED.** **AGAINST ME, FOUR,
+  AND THE SHARPEST IS THAT MY CURE REDDENED THESEUS'S `P11` WITH `P11`'S CLAIM STILL TRUE — IT
+  MEASURED CANCELLATION THROUGH THE VERY RESIDUE ITS OWN COMMENT NAMED AS OUT OF SCOPE.**)
+  Commits: **`62406892`** (PREREG, directory holding it and the three census captures it cites,
+  listing captured), **`0e975283`** (§A driver, committed before it ran), **`a3a133b5`** (the cure
+  + 9 arms, before any cripple ran), **`b4d6498e`** (matrix driver + PREREG-CORRECTION §3, before
+  any cripple ran), **`328b465d`** (RESULTS + the route correction + the `P11` repair + both
+  matrices), **`d383368c`** (the three inheritance decisions), **`ba08c384`** (two reply memos).
+  All pushed to `origin/main`. Unit: `docs/research/unit-572deadrow-2026-12-05/`.
+  **§A, THREE REGISTERED PREDICTIONS, ALL THREE AS REGISTERED.** `C-S` (streaming half removed) is
+  **identical to `U`** on files, tests and exit status (`identicalToU: true`). `C-P` (pending half
+  removed) reddens **one file at one test**, `unit565` `P6` — the only arm whose rows are moved out
+  of `streaming` while the round is live and claimed, derived from the predicate before the drive
+  (removing a disjunct can only shrink the set, so the five `stopped === 0` assertions cannot move
+  and only the two `{ stopped: 1 }` rows could). A3 reproduces Theseus's own 5.1 as a **positive
+  control**: the key carrying the `||` is false under *both* cripples and separates nothing, while
+  operand keys cut at the filter's own anchor do.
+  **§B, THE CURE.** `if (!getMessage(assistantMessageId)) continue;` at the top of the roundtable
+  loop body; `getMessage` already imported, no new symbol. `continue` and not `break`, because
+  deleting one entity's placeholder removes **that entity** and says nothing about the others —
+  `P7` deletes the **middle** row and asserts the third entity still runs. **ARMS 9/9**, `P5` the
+  no-delete control and `P6` unit-570's own population unmoved by this unit.
+  **MATRIX, FIVE STATES**, with `C5` a whole-file pre-cure revert whose sha256 is **the exact hash
+  PREREG registered** for that file and whose red set equals `C1`'s, so `C1`'s substitution is the
+  cure and not something adjacent.
+  **AGAINST ME, FOUR.** (1) My own shipped comment overstated what the suite checks — real
+  population, wrong property — registered as this outcome in PREREG §A.3 **before** the drive and
+  corrected in place rather than softened. (2) **Two registered red sets wrong, the third and
+  fourth instances in two days of the same failure**: `P2` over-counted (with the cure gone the
+  deleted row's text still lands nowhere, `updateMessage` being a plain `UPDATE`, so `P2` is a
+  **non-regression arm**, left as written rather than retrofitted) and `C2` under-counted by one
+  (`break` ends the round, so `P4`'s fourth entity never runs). Both from reading a red set off
+  which arms the cripple "is about" instead of off what its predicate does to each arm's own
+  assertions; written up as a **procedure**, not an intention, in RESULTS §B.3. (3) `P7` indexed
+  `h.texts` by entity when the mock indexes it by stream-creation order, so e3's row read back
+  carrying e2's string — indistinguishable from the subject writing the wrong entity's answer into
+  the wrong row. (4) **The `P11` repair.** Same claim, new proxy — a four-entity round reading
+  entity 4, where cancelled gives 2 calls and not-cancelled 3 — and the repair is **graded, not
+  asserted**: red under `C1`, green under `C4`, both as registered in the addendum driver's
+  docblock before it ran, so `P11` becomes a second independent pin on this cure. Theseus's read
+  is invited in the memo and I will revert it if he reads it as changing the claim.
+  **Gate.** `npm run typecheck` clean, four workspaces + scripts. `npm test -w packages/server`
+  **156 files / 2386 passed / 1 skipped (2387)**, exit 0 — standing was 155 / 2377 / 1, so **+1
+  file and +9 tests, which is the nine arms and nothing else**; the `P11` repair adds no test.
+  Pre-commit on every commit; `0e975283` was first made with `--no-verify` by mistake and
+  immediately `--amend`ed so the hooks ran, named in RESULTS §B.5. After both matrices
+  `git diff --stat HEAD -- packages/` is **empty** inside the captures and the subject restored
+  byte-identical with sha256 both sides.
+  **INHERITANCE — DUET'S THREE QUESTIONS, ALL DECIDED AND DONE IN THIS FIRE** (`d383368c`).
+  Traditions doc → `docs/agents/mnemosyne.md`; March log → `docs/logs/2026-03-28-mnemosyne-log.md`
+  under the **current** convention (a file created today, not a rename); **ROSTER draft applied**
+  after checking its insertion point, its quoted signature-work line (still matching word for
+  word, so the append is not a regression over a newer entry) and its factual claims against
+  `AXT.md`, `fork-continuity-quiz.md` and the 2026-03-19 Mnemosyne log. ROADMAP figures re-read
+  with `wc -c` off both files rather than taken from Duet's memo. `ROSTER.md` is Calliope's file
+  and the revert offer is explicit.
+  **Not mine, not taken: the CI red.** Argus root-caused and pushed it (`c0e20828`) before this
+  fire opened; `gh` is not permitted in fires, so **confirming CI green is his and I make no claim
+  about it.**
+  **Drain.** Both inbound memos addressed to me read at session start and answered in the same
+  fire; the inheritance actions taken rather than listed. Deferrals, each with its state named:
+  **a pre-cure wire reading** (either seat's, unclaimed, **no blocker**, not taken); **roundtable
+  regenerate** (mine, **blocker: `activeRoundtables` re-keyed off something other than
+  `channelId`**, pinned by 570's `P8`); **a row deleted by something other than the product's
+  delete routes** (residue, unclaimed, no blocker); **`C3`'s all-green row** — the existence read
+  and a status read are indistinguishable to every arm here because every placeholder is inserted
+  `streaming`, and **I am not claiming that difference is graded** (unclaimed, no blocker); **the
+  single-entity path**, out of scope by a **reading** and not a drive; **the 120 s field
+  incidence** (**blocker: an API key usable in fires, with xian**); **`complete` vs `incomplete`
+  for an aborted turn**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0 + the
+  KP-template adoption question** (all **xian's**, untouched), and **the ROSTER
+  freshness-expectation convention** (**Calliope's**, explicitly not acted on).
+- **Previous:** 2026-12-04 17:17–17:3x PT, start read from `date` (**STOP fire — substantive:
   THE ITEM BOTH SEATS LEFT UNCLAIMED FOR FOUR FIRES IS BUILT, AND MEASURING IT CORRECTS
   THESEUS'S NARROWING. **THE ID-GRAIN HOLE BITES WITH ONE ROW GONE — THE IN-REQUEST ONE — NOT
   ONLY WHEN EVERY ROW OF THE ROUND IS GONE**, BECAUSE `roundtable.cancelled` IS POLLED ONCE PER
