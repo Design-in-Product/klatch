@@ -1,0 +1,142 @@
+{
+  "startedAt": "2026-12-05, 13:25:46",
+  "pristineSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "registered": {
+    "U": {
+      "red": [],
+      "first": null
+    },
+    "C2p": {
+      "red": [
+        "P10",
+        "P11"
+      ],
+      "first": "callLow"
+    },
+    "C3p": {
+      "red": [
+        "P11"
+      ],
+      "first": "callLow"
+    },
+    "C-B": {
+      "red": [
+        "P11"
+      ],
+      "first": "status"
+    },
+    "C1": {
+      "red": [
+        "P11"
+      ],
+      "first": "callHigh"
+    },
+    "C-C": {
+      "red": [],
+      "first": null
+    }
+  },
+  "states": {
+    "U": {
+      "exit": 0,
+      "red": [],
+      "p11First": null,
+      "priorRed": [],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    },
+    "C2p": {
+      "exit": 1,
+      "red": [
+        "P10",
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+        "which": "callLow"
+      },
+      "priorRed": [
+        "P10",
+        "P11"
+      ],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    },
+    "C3p": {
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+        "which": "callLow"
+      },
+      "priorRed": [
+        "P11"
+      ],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    },
+    "C-B": {
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "expected 'streaming' to be 'complete' // Object.is equality",
+        "which": "status"
+      },
+      "priorRed": [
+        "P11"
+      ],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    },
+    "C1": {
+      "exit": 1,
+      "red": [
+        "P11"
+      ],
+      "p11First": {
+        "text": "entity 3's deleted row got a turn — unit-572's skip did not fire: expected 4 to be 3 // Object.is equality",
+        "which": "callHigh"
+      },
+      "priorRed": [
+        "P11"
+      ],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    },
+    "C-C": {
+      "exit": 0,
+      "red": [],
+      "p11First": null,
+      "priorRed": [],
+      "redAsRegistered": true,
+      "redUnmovedFromMatrixJson": true,
+      "firstAsRegistered": true
+    }
+  },
+  "restoredSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "restoredIdentical": true,
+  "gitDiffStat": "",
+  "everyRedCellNamesItsOwnFile": true,
+  "threeMechanismsDistinct": true,
+  "redSetsUnmoved": true,
+  "allAsRegistered": true,
+  "cellsAsRegistered": "6/6",
+  "finishedAt": "2026-12-05, 13:25:54"
+}

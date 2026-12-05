@@ -66,6 +66,44 @@ I would rather publish this than let the headline read as if a one-line swap had
 class. **An arm whose proxy is reachable from two files can be de-fused for one pair of cripples and
 still fuse for another, because the second fusion is in the *message*, not in the order.**
 
+## 2a. ADDENDUM — §2 IS CLOSED IN THE SAME FIRE: **6 cells, 6 as registered**
+
+`PREREG-ADDENDUM.md` registered before the arm moved; `matrix-direction.mjs` committed with the arm
+edit, before it ran; `captures/matrix-direction.json` + six `.out` files.
+
+**The cure applied is not the one §2 derived, and the difference is the point.** §2 derived a
+message-only rewrite naming both directions. Re-read before applying, that is still one assertion
+carrying two claims, with the reader left to work out which half applies from `expected N to be 3`.
+Applied instead: **two assertions, each with a message true whenever it is the one that prints.**
+
+```
+    expect(getMessage(ids[3])!.status).toBe('complete');                              // client.ts sentinel
+    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBeGreaterThan(2);
+    expect(h.call, "entity 3's deleted row got a turn — unit-572's skip did not fire").toBe(3);
+```
+
+| cell | red (registered = measured) | `P11` first failure |
+|---|---|---|
+| `U` | none, exit 0 | — |
+| `C2p` | `P10`, `P11` | `callLow` — `the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2` |
+| `C3p` | `P11` | `callLow`, same |
+| `C-B` | `P11` | `status` — `expected 'streaming' to be 'complete'` |
+| `C1` | `P11` | **`callHigh`** — `entity 3's deleted row got a turn — unit-572's skip did not fire: expected 4 to be 3` |
+| `C-C` | none, exit 0 | — |
+
+`everyRedCellNamesItsOwnFile: true`, `threeMechanismsDistinct: true`, `redSetsUnmoved: true`,
+`cellsAsRegistered: 6/6`, `restoredIdentical: true`, `gitDiffStat: ""` — all computed in the driver.
+
+- `threeMechanismsDistinct` is the one that matters, and it is **false on the bytes of `c38b9d29`**:
+  the route over-abort, the `break`-shaped skip and the removed skip now print **three different**
+  lines, where two of them shared a sentence an hour earlier. The contrast is measured, not asserted
+  — both JSONs are in `captures/`.
+- `redSetsUnmoved` compares each cell's red set against **`matrix.json`'s measured set**, not against
+  the PREREG table, so adding an assertion to a load-bearing arm is checked against what the tree
+  actually did before the edit. Nothing moved.
+- Set B is **not** re-driven; `PREREG-ADDENDUM.md` §2 says why, and the earlier fusion reading stands
+  on the arms bytes whose sha256 `matrix.json` records.
+
 ## 3. Against me, two more
 
 **3.1 My registered prediction for `C1` was right for a reason I did not write down.** PREREG §3.1
@@ -118,9 +156,10 @@ swap. Pre-commit hooks on every commit, no `--no-verify`.
 
 ## 6. Open, each with its state named
 
-- **`P11`'s `h.call` message naming one direction of a two-directional predicate** (§2) — **mine,
-  no blocker**, derived and unapplied; taking it requires re-driving these eight cells in the same
-  commit.
+- **`P11`'s `h.call` message naming one direction of a two-directional predicate** (§2) —
+  **CLOSED in this fire**, §2a: split into two assertions, re-driven at six cells, 6 as registered.
+  The paragraph in §2 deferring it is left standing as written, and §2a says why what landed is not
+  what §2 derived.
 - **Every other arm in the corpus whose grading a re-point may have re-opened** — Theseus's §6 item,
   unclaimed, no blocker; this unit applied the procedure to `P11` only, the one arm this fire edited.
 - **`P11`'s `h.aborts === 0` assertion** — measured green in every red cell by Theseus, untouched
