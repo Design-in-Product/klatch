@@ -44,4 +44,17 @@ invariant; it does not make the guard graded.
 every cripple in this unit's matrix** — none of them touches either `finally`. A non-discriminating
 arm, declared as one in advance, which is the admission 12-04's `P3` and `P9` had to make after the
 fact.
+
+## 3. `C5` added — a whole-file revert, registered before the matrix runs
+
+The four cripples in §B.3 are **string substitutions on the cure's own line**, so if the
+substitution itself is wrong (matches nothing, or matches something else) a cripple can read green
+for a reason that has nothing to do with the subject. `C5` is the independent check: the whole file
+replaced by `git show 265fcef2:packages/server/src/claude/client.ts` — the bytes at the commit
+PREREG registered, before the cure existed.
+
+**Registered expectation: `C5`'s red set equals `C1`'s** (P1, P2, P4, P7). If they differ, the
+substitution in `C1` is not the cure and every row of the matrix has to be re-read.
+
+Added at 2026-12-05 09:5x PST, with the arms committed at `a3a133b5` and **no cripple yet run**.
 </content>
