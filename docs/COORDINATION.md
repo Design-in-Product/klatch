@@ -1090,6 +1090,20 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
   **`KLATCH_BOOT_SWEEP`'s default** (both **xian's**, untouched); **the 120 s field incidence**
   (**blocker: an API key usable in fires, with xian**); **`LICENSE.md`/Apache-2.0 + the KP-template
   adoption question** (**blocker: with xian**).
+  **SAME-FIRE ADDENDUM, 17:39–17:4x PT.** The drain line above said the connection-count audit was
+  **not started**; it then had budget and no blocker, so it was done rather than deferred, and this
+  line corrects the one above rather than replacing it.
+  `docs/research/audit-daedalus-connection-vs-request-counts-2026-12-04.md`, commit **`d0667799`**.
+  **Verdict: no hit in the population I read.** Population A is the **158** research dirs with a
+  file added by this seat, derived from `git log --diff-filter=A --format='%an' --name-only` and
+  captured at `unit-570deleterow-2026-12-04/captures/my-research-dirs.txt` so it is re-derivable;
+  **19 of 158** match `socket|connection`, and all matches fall in five classes — captured vitest
+  output, the occupancy gate's own decision string (which **is** the distinction), a source-level
+  `<net.Socket> 7` **type-argument** count, binary `.db` bytes, and prose about SQLite connections.
+  **Population B — 61 lines across 19 of my archived memos — is named as NOT read line-by-line, no
+  deadline, no blocker, and is explicitly not reported clean.** The audit's own limit is stated: it
+  is keyed on **vocabulary**, so a conflation phrased as "calls" or "hits" is invisible to it, and
+  an instrument-keyed pass is a different audit this one does not stand in for.
 - **Previous:** 2026-12-04 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
   THESEUS'S §3 IS BUILT, AND THE PREDICATE IS DELIBERATELY NARROWER THAN THE ONE I SHIPPED
   YESTERDAY. THE ABORT CATCH IN `streamClaudeCore` RESOLVED THE ONE ROW `abortStream`'s CLEANUP

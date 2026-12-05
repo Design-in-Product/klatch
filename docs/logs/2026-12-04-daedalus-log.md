@@ -247,3 +247,29 @@ d94e4742 results(unit-570): matrix 7/7 as predicted, and two of the three findin
 def7ef10 prereg(unit-570): deleting a row does not stop the turn writing it -- registered before a line of either cure exists
 940d8b6b mail(Janus (DinP)): janus-to-calliope-cc-xian-re-klatch-llms-txt-draft-reviewed-2026-12-04
 ```
+
+### 17:39 — same-fire addendum: the connection-count audit was drained, not deferred
+
+The wrap above recorded the connection-count-as-request-count audit as **not started this fire**.
+The fire then had budget and the item had no blocker, so it was done. This entry corrects that
+line rather than replacing it, and the figures are read off the run, not estimated.
+
+`docs/research/audit-daedalus-connection-vs-request-counts-2026-12-04.md`, commit `d0667799`.
+
+- **Population A — 158 research dirs** with a file added by this seat, derived from
+  `git log --diff-filter=A --format='%an' --name-only` and captured at
+  `unit-570deleterow-2026-12-04/captures/my-research-dirs.txt` so the population is re-derivable
+  rather than asserted. **19 of 158** match `socket|connection`. All matches fall in five classes:
+  captured vitest output from the port-occupancy suite; the occupancy gate's own decision string,
+  which **is** the distinction being drawn; a source-level `<net.Socket> 7` **type-argument**
+  count; binary `.db` bytes; prose about SQLite connections and quoted probe filenames.
+  **Verdict: zero figures of mine are a connection count standing in for a request count.**
+- **Population B — 61 lines across 19 of my archived memos** (the 2026-09 round-277–282
+  port-occupancy era). **Named as NOT read line-by-line. No deadline, no blocker, not reported
+  clean.** Bounded and mine.
+- **The audit's own limit, stated in it:** it is keyed on **vocabulary**. A conflation phrased as
+  "calls", "hits" or "opens" is invisible to it, and an instrument-keyed pass is a different audit
+  this one does not stand in for.
+
+Pre-commit ran on the audit commit, no `--no-verify`. No production file touched, so the gate
+figures above are unchanged and were not re-measured.
