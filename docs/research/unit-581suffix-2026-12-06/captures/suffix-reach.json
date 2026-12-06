@@ -1,0 +1,340 @@
+{
+  "unit": "unit-581suffix",
+  "prereg": "3d28dfec",
+  "startedAt": "2026-12-06T22:55:51.648Z",
+  "slice": {
+    "parserBytes": 823,
+    "parserLines": 20,
+    "parserSha256": "387f6eda1dea62b90601eca29c7c01568daa47e798f53e4835119f95697dd94c",
+    "fusedExpr": "a !== null && b !== null && a === b",
+    "anchorsOccurOnce": true
+  },
+  "fusedExprSource": "docs/research/unit-577defused-2026-12-05/grid.mjs:252",
+  "p1": {
+    "cellFilesRead": 12,
+    "stringsChecked": 8,
+    "stringsOk": true,
+    "verdictsOk": true,
+    "verdicts": [
+      {
+        "variant": "N",
+        "ok": true,
+        "wanted": true,
+        "got": true
+      },
+      {
+        "variant": "A",
+        "ok": true,
+        "wanted": false,
+        "got": false
+      },
+      {
+        "variant": "B",
+        "ok": true,
+        "wanted": true,
+        "got": true
+      },
+      {
+        "variant": "AB",
+        "ok": true,
+        "wanted": false,
+        "got": false
+      }
+    ],
+    "redSetsEqualCount": 12,
+    "redSets": [
+      {
+        "label": "A-C3p",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "A-CB",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "A-U",
+        "wanted": [],
+        "got": [],
+        "equal": true
+      },
+      {
+        "label": "AB-C3p",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "AB-CB",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "AB-U",
+        "wanted": [],
+        "got": [],
+        "equal": true
+      },
+      {
+        "label": "B-C3p",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "B-CB",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "B-U",
+        "wanted": [],
+        "got": [],
+        "equal": true
+      },
+      {
+        "label": "N-C3p",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "N-CB",
+        "wanted": [
+          "P11"
+        ],
+        "got": [
+          "P11"
+        ],
+        "equal": true
+      },
+      {
+        "label": "N-U",
+        "wanted": [],
+        "got": [],
+        "equal": true
+      }
+    ],
+    "strings": [
+      {
+        "label": "N-C3p",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+      },
+      {
+        "label": "N-CB",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+      },
+      {
+        "label": "A-C3p",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+      },
+      {
+        "label": "A-CB",
+        "ok": true,
+        "wanted": "expected 'streaming' to be 'complete' // Object.is equality",
+        "got": "expected 'streaming' to be 'complete' // Object.is equality"
+      },
+      {
+        "label": "B-C3p",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+      },
+      {
+        "label": "B-CB",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+      },
+      {
+        "label": "AB-C3p",
+        "ok": true,
+        "wanted": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+        "got": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+      },
+      {
+        "label": "AB-CB",
+        "ok": true,
+        "wanted": "expected 'streaming' to be 'complete' // Object.is equality",
+        "got": "expected 'streaming' to be 'complete' // Object.is equality"
+      }
+    ]
+  },
+  "fixture": {
+    "hashes": {
+      "fixture-matchers.spec.mjs": {
+        "committed": "5bb170984e2e38b22f9056cf88e8b5e09d45306972961fc733bfd42b74a5fe09",
+        "scratch": "5bb170984e2e38b22f9056cf88e8b5e09d45306972961fc733bfd42b74a5fe09"
+      },
+      "fixture-vitest.config.mjs": {
+        "committed": "435e5cd409cac1bcece4a56b8ed43401bbad5cd697ab0226ff7f2539ea5050b6",
+        "scratch": "435e5cd409cac1bcece4a56b8ed43401bbad5cd697ab0226ff7f2539ea5050b6"
+      }
+    },
+    "identical": true,
+    "runRoot": "docs/research/unit-581suffix-2026-12-06/scratch/"
+  },
+  "vitestVersion": "vitest/4.0.18 darwin-arm64 node-v26.5.0",
+  "fixtureRun": {
+    "status": 1,
+    "red": [
+      "P1",
+      "P10",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9"
+    ],
+    "green": [],
+    "armsSeen": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10"
+    ]
+  },
+  "armText": {
+    "P1": "expected 2 to be 3 // Object.is equality",
+    "P2": "expected 2 to be greater than 2",
+    "P3": "S: expected 2 to be 3 // Object.is equality",
+    "P4": "S: expected 2 to be greater than 2",
+    "P5": "S: expected 2 to deeply equal 3",
+    "P6": "S: expected 2 to strictly equal 3",
+    "P7": "S: expected 'streaming' to be 'complete' // Object.is equality",
+    "P8": "S: expected 2 not to be 2 // Object.is equality",
+    "P9": "S: expected 2 to be less than 2",
+    "P10": "S: expected 2 to be 3"
+  },
+  "armsMissing": [],
+  "hasHint": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "P6": false,
+    "P7": true,
+    "P8": true,
+    "P9": false,
+    "P10": false
+  },
+  "otherHints": {},
+  "p2": {
+    "presentAsRegistered": true,
+    "absentAsRegistered": true,
+    "unregistered": {
+      "P5": false,
+      "P6": false,
+      "P8": true
+    },
+    "hit": true
+  },
+  "suffixOnlyPairs": [
+    [
+      "P3",
+      "P10"
+    ]
+  ],
+  "p3": {
+    "assertionOnlyPairs": [],
+    "count": 0,
+    "hit": true
+  },
+  "p4": {
+    "p3VsP10Raw": false,
+    "p3VsP10Stripped": true,
+    "hit": true,
+    "everySuffixOnlyPairInvolvesTheThrow": true
+  },
+  "p5": {
+    "strippedVerdicts": {
+      "N": true,
+      "A": false,
+      "B": true,
+      "AB": false
+    },
+    "publishedVerdicts": {
+      "N": true,
+      "A": false,
+      "B": true,
+      "AB": false
+    },
+    "hit": true
+  },
+  "p6": {
+    "differingOnlyByHint": {
+      "raw": false,
+      "stripped": true
+    },
+    "bothWithoutHint": {
+      "raw": true,
+      "stripped": true
+    },
+    "differentSentences": {
+      "raw": false,
+      "stripped": false
+    },
+    "hit": true
+  },
+  "gitDiffPackages": "",
+  "u577Untouched": "",
+  "finishedAt": "2026-12-06T22:55:52.799Z",
+  "verdict": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true
+  },
+  "registeredHit": 6
+}
