@@ -1,0 +1,147 @@
+{
+  "verdict": {
+    "head": "294382f556b0a3af669ea51251edfa78adc6d792",
+    "inputSha256": {
+      "unit-575 census.mjs": "fcf9e5f61a8d7bfaed4b5c2c1614a4be49a54e9737a3c990744c7a0b4a307e82",
+      "unit-575 census.json": "7096c07d7ee15c4aef7782871b218fc9ef60bfaa1f8b5768c14c4cd8a93fb82b",
+      "unit-579 census-repaired.json": "224e4de5e8a5454323ef07bd0546e7911ad6cd025f894744f6bca79cea8c0b83"
+    },
+    "sliceSha256": "2d70913efd8aabc23475dde665c56f80d8281c4de2d8e6d8ce3c39109915e483",
+    "sliceLineCount": 59,
+    "sliceFirstLine": "function classifyCommit(sha, file) {",
+    "sliceLastLine": "}",
+    "sliceAnchorOccurrences": 1,
+    "P6_sliceReproducesPublished": true,
+    "P6_perCommit": [
+      {
+        "short": "33c9c35e",
+        "publishedTier": "A",
+        "reDerivedTier": "A",
+        "publishedRemoved": 3,
+        "reDerivedRemoved": 3,
+        "publishedAdded": 16,
+        "reDerivedAdded": 16
+      },
+      {
+        "short": "233704d9",
+        "publishedTier": "A",
+        "reDerivedTier": "A",
+        "publishedRemoved": 1,
+        "reDerivedRemoved": 1,
+        "publishedAdded": 26,
+        "reDerivedAdded": 26
+      },
+      {
+        "short": "328b465d",
+        "publishedTier": "A",
+        "reDerivedTier": "A",
+        "publishedRemoved": 4,
+        "reDerivedRemoved": 4,
+        "publishedAdded": 35,
+        "reDerivedAdded": 35
+      }
+    ],
+    "P7_allFourHit": true,
+    "P7_branchesReached": [
+      "A",
+      "B",
+      "C"
+    ],
+    "P7_rows": [
+      {
+        "id": "F-A",
+        "why": "one real removal",
+        "expectedTier": "A",
+        "observedTier": "A",
+        "tierHit": true,
+        "removedLines": 1,
+        "addedLines": 1,
+        "outside": [],
+        "reasonExpected": null,
+        "reasonHit": null
+      },
+      {
+        "id": "F-B",
+        "why": "addition into a block the diff did NOT add",
+        "expectedTier": "B",
+        "observedTier": "B",
+        "tierHit": true,
+        "removedLines": 0,
+        "addedLines": 1,
+        "outside": [
+          {
+            "line": 5,
+            "reason": "inside pre-existing block opened at line 3"
+          }
+        ],
+        "reasonExpected": "/inside pre-existing block opened at line 3/",
+        "reasonHit": true
+      },
+      {
+        "id": "F-C",
+        "why": "additions wholly inside an it() the same diff added",
+        "expectedTier": "C",
+        "observedTier": "C",
+        "tierHit": true,
+        "removedLines": 0,
+        "addedLines": 3,
+        "outside": [],
+        "reasonExpected": null,
+        "reasonHit": null
+      },
+      {
+        "id": "F-TOP",
+        "why": "one addition at top level — shared setup every arm reads, the real re-opening shape",
+        "expectedTier": "B",
+        "observedTier": "B",
+        "tierHit": true,
+        "removedLines": 0,
+        "addedLines": 1,
+        "outside": [
+          {
+            "line": 2,
+            "reason": "no enclosing it/test — shared scope"
+          }
+        ],
+        "reasonExpected": "/no enclosing it\\/test — shared scope/",
+        "reasonHit": true
+      }
+    ],
+    "L3_intersectionSize": 11,
+    "L3_allTiersUnmoved": true,
+    "L3_noGradingCommitMoved": true,
+    "L3_newReopeningCount": 0,
+    "L3_newReopenings": [],
+    "L3_isNonVacuous": true,
+    "L3_newMembersOutsideDelta": [
+      {
+        "unit": "unit-575reopened-2026-12-05",
+        "basename": "raw-json-writer.test.ts",
+        "attribution": "unattributed"
+      },
+      {
+        "unit": "unit-575reopened-2026-12-05",
+        "basename": "unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+        "attribution": "unattributed"
+      },
+      {
+        "unit": "unit-575reopened-2026-12-05",
+        "basename": "unit559-throw-reach.test.ts",
+        "attribution": "unattributed"
+      },
+      {
+        "unit": "unit-575reopened-2026-12-05",
+        "basename": "unit570-delete-stops-the-turn.test.ts",
+        "attribution": "unattributed"
+      },
+      {
+        "unit": "unit-577defused-2026-12-05",
+        "basename": "unit570-delete-stops-the-turn.test.ts",
+        "attribution": "runViaConst"
+      }
+    ],
+    "productDiffEmpty": true,
+    "inputsUnmoved": true
+  },
+  "slice": "function classifyCommit(sha, file) {\n  const diff = git('diff', '--unified=0', `${sha}^`, sha, '--', file);\n  const addedNewLines = new Set();\n  let removedReal = 0;\n  let newLine = 0;\n  for (const raw of diff.split('\\n')) {\n    if (raw.startsWith('@@')) {\n      const m = /^@@ -\\d+(?:,\\d+)? \\+(\\d+)(?:,\\d+)? @@/.exec(raw);\n      if (m) newLine = Number(m[1]);\n      continue;\n    }\n    if (raw.startsWith('+++') || raw.startsWith('---')) continue;\n    if (raw.startsWith('+')) {\n      addedNewLines.add(newLine);\n      newLine += 1;\n    } else if (raw.startsWith('-')) {\n      if (raw.slice(1).trim() !== '') removedReal += 1;\n    } else if (raw.startsWith(' ')) {\n      newLine += 1;\n    }\n  }\n  if (removedReal > 0) {\n    return { tier: 'A', removedLines: removedReal, addedLines: addedNewLines.size, outside: [] };\n  }\n  // additions only: is each added line inside a block THIS diff added?\n  let after;\n  try {\n    after = git('show', `${sha}:${file}`).split('\\n');\n  } catch {\n    return {\n      tier: 'B',\n      removedLines: 0,\n      addedLines: addedNewLines.size,\n      outside: ['file unreadable at that commit'],\n    };\n  }\n  const BLOCK = /\\b(it|test)(\\.\\w+)?\\s*\\(/;\n  const outside = [];\n  for (const ln of [...addedNewLines].sort((a, b) => a - b)) {\n    const self = after[ln - 1] ?? '';\n    if (BLOCK.test(self)) continue; // the added line opens its own block\n    let owner = null;\n    for (let i = ln - 1; i >= 1; i -= 1) {\n      if (BLOCK.test(after[i - 1] ?? '')) {\n        owner = i;\n        break;\n      }\n    }\n    if (owner === null) outside.push({ line: ln, reason: 'no enclosing it/test — shared scope' });\n    else if (!addedNewLines.has(owner))\n      outside.push({ line: ln, reason: `inside pre-existing block opened at line ${owner}` });\n  }\n  return {\n    tier: outside.length ? 'B' : 'C',\n    removedLines: 0,\n    addedLines: addedNewLines.size,\n    outside: outside.slice(0, 6),\n  };\n}"
+}
