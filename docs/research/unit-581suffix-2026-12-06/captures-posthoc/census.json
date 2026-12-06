@@ -1,0 +1,41 @@
+{
+  "unit": "unit-581suffix",
+  "leg": "posthoc-is-it-in-the-repo",
+  "at": "2026-12-06T22:58:30.038Z",
+  "fusedExpr": "a !== null && b !== null && a === b",
+  "q1": {
+    "u577Contributions": 16,
+    "allFourC3pHarvested": true,
+    "hit": true
+  },
+  "q2": {
+    "raw": false,
+    "stripped": true,
+    "hit": true
+  },
+  "q3": {
+    "suffixOnlyPairs": 0,
+    "pairs": [],
+    "hit": true
+  },
+  "q4": {
+    "jsonFilesScanned": 127,
+    "unparseable": [],
+    "filesContributingText": 6,
+    "occurrencesByKey": 32,
+    "distinctStrings": 6,
+    "hintedStrings": 5,
+    "pairsCompared": 15,
+    "shapeHarvestDistinct": 23,
+    "keyMinusShapeGap": 17,
+    "perFile": {
+      "docs/research/unit-573p11reproof-2026-12-05/captures/discriminator.json": 4,
+      "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json": 4,
+      "docs/research/unit-573p11reproof-2026-12-05/captures/posthoc-unreached-assertion.json": 2,
+      "docs/research/unit-577defused-2026-12-05/captures-addendum/addendum.json": 2,
+      "docs/research/unit-577defused-2026-12-05/captures-grid/grid.json": 16,
+      "docs/research/unit-577defused-2026-12-05/captures-posthoc2/posthoc.json": 4
+    }
+  },
+  "gitDiffPackages": ""
+}
