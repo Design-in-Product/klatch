@@ -1,0 +1,178 @@
+{
+  "startedAt": "2026-12-05, 19:56:43",
+  "prereg": "this file's docblock, committed before it ran",
+  "grid": "00b652f6 / captures-grid",
+  "bootHashes": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "synthesized": {
+    "AC": {
+      "sha": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b",
+      "basis": "328b465d bytes, two statement lines swapped, no comment"
+    },
+    "CMT": {
+      "sha": "5d6030def9eee030576a200c5ce02c9903270badd0c1b2cfe2783252e04bd5f7",
+      "basis": "328b465d bytes + 25-line comment sliced from 233704d9, no reorder"
+    }
+  },
+  "commentLines": 25,
+  "cells": {
+    "AC-U": {
+      "variant": "AC",
+      "state": "U",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "failures": [],
+        "testsLine": "11 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:45"
+    },
+    "AC-C3p": {
+      "variant": "AC",
+      "state": "C3p",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "449:70"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:46"
+    },
+    "AC-CB": {
+      "variant": "AC",
+      "state": "CB",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "6db8b7050d44a1891d2f6f9aec774cd91d60f9c9777f61e49689e5ae0d72fa8b",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "expected 'streaming' to be 'complete' // Object.is equality",
+            "pinned": "448:40"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:47"
+    },
+    "CMT-U": {
+      "variant": "CMT",
+      "state": "U",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "5d6030def9eee030576a200c5ce02c9903270badd0c1b2cfe2783252e04bd5f7",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "failures": [],
+        "testsLine": "11 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:49"
+    },
+    "CMT-C3p": {
+      "variant": "CMT",
+      "state": "C3p",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "5d6030def9eee030576a200c5ce02c9903270badd0c1b2cfe2783252e04bd5f7",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "473:70"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:50"
+    },
+    "CMT-CB": {
+      "variant": "CMT",
+      "state": "CB",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "5d6030def9eee030576a200c5ce02c9903270badd0c1b2cfe2783252e04bd5f7",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "473:70"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 19:56:51"
+    }
+  },
+  "restoreByteIdentical": true,
+  "gitDiffPackages": "",
+  "R1": {
+    "c3p": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "cb": "expected 'streaming' to be 'complete' // Object.is equality",
+    "defused": true,
+    "cbIsStatusSentinel": true,
+    "holds": true
+  },
+  "R2": {
+    "fused": true,
+    "messageByteIdenticalToGridN": true,
+    "gridNPin": "448:70",
+    "cmtPin": "473:70",
+    "pinShift": 25,
+    "pinShiftEqualsCommentLines": true,
+    "holds": true
+  },
+  "R3": {
+    "holds": true
+  },
+  "R4": {
+    "holds": true
+  },
+  "attribution": "THE REORDER — 233704d9 minus its comment still de-fuses the pair",
+  "allFourHold": true,
+  "finishedAt": "2026-12-05, 19:56:51"
+}
