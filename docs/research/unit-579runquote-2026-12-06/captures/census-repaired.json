@@ -1,0 +1,1315 @@
+{
+  "verdict": {
+    "head": "34d35f13192154a1f6641e3b42c894c3f5a5de8f",
+    "priorCaptureSha256": "7096c07d7ee15c4aef7782871b218fc9ef60bfaa1f8b5768c14c4cd8a93fb82b",
+    "priorPairs": 15,
+    "P1_knownNegative_quotedOnly": true,
+    "P1_detail": {
+      "attribution": "quotedOnly",
+      "vitestInvokingFiles": 0
+    },
+    "P2_knownPositive_runViaConst": true,
+    "P2_detail": {
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-573p11reproof-2026-12-05/matrix.mjs"
+    },
+    "P3_run": 16,
+    "P3_quotedOnly": 4,
+    "P3_as_registered": false,
+    "P3_quotedUnits": [
+      "unit-465byteslabel-2026-11-13",
+      "unit-465foilchain-2026-11-13",
+      "unit-465s6bounds-2026-11-13",
+      "unit-465srckeys-2026-11-12"
+    ],
+    "P4_allPriorTierARetained": true,
+    "P4_priorTierACount": 4,
+    "P4_rows": [
+      {
+        "unit": "unit-559cure-2026-12-02",
+        "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+        "retained": true,
+        "attribution": "unattributed"
+      },
+      {
+        "unit": "unit-570deleterow-2026-12-04",
+        "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+        "retained": true,
+        "attribution": "runViaConst"
+      },
+      {
+        "unit": "unit-572deadrow-2026-12-05",
+        "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+        "retained": true,
+        "attribution": "runViaConst"
+      },
+      {
+        "unit": "unit-573p11reproof-2026-12-05",
+        "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+        "retained": true,
+        "attribution": "runViaConst"
+      }
+    ],
+    "P4_throwReach_unattributed_and_retained": true,
+    "P5_unattributedCount": 7,
+    "P5_everyQuotedOnlyHasZeroInvokers": true,
+    "P5_as_registered": true,
+    "P8_allRetainedInPriorCapture": false,
+    "P8_tiersUnmoved": false,
+    "tierCountsRetained": {
+      "N": 7,
+      "A": 4,
+      "?": 5
+    },
+    "priorTierCounts": {
+      "N": 11,
+      "A": 4
+    },
+    "attributionCounts": {
+      "quotedOnly": 4,
+      "unattributed": 7,
+      "runViaConst": 9
+    },
+    "productDiffEmpty": true,
+    "priorCaptureUnmoved": true
+  },
+  "rows": [
+    {
+      "unit": "unit-465byteslabel-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "basename": "round465-data-delta.test.ts",
+      "vitestInvokingFiles": 0,
+      "attribution": "quotedOnly",
+      "reason": "unit contains no argv-position vitest token",
+      "namedIn": null,
+      "retained": false
+    },
+    {
+      "unit": "unit-465foilchain-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "basename": "round465-data-delta.test.ts",
+      "vitestInvokingFiles": 0,
+      "attribution": "quotedOnly",
+      "reason": "unit contains no argv-position vitest token",
+      "namedIn": null,
+      "retained": false
+    },
+    {
+      "unit": "unit-465s6bounds-2026-11-13",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "basename": "round465-data-delta.test.ts",
+      "vitestInvokingFiles": 0,
+      "attribution": "quotedOnly",
+      "reason": "unit contains no argv-position vitest token",
+      "namedIn": null,
+      "retained": false
+    },
+    {
+      "unit": "unit-465srckeys-2026-11-12",
+      "file": "packages/server/src/__tests__/round465-data-delta.test.ts",
+      "basename": "round465-data-delta.test.ts",
+      "vitestInvokingFiles": 0,
+      "attribution": "quotedOnly",
+      "reason": "unit contains no argv-position vitest token",
+      "namedIn": null,
+      "retained": false
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/raw-json-writer.test.ts",
+      "basename": "raw-json-writer.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "basename": "unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+      "basename": "unit559-throw-reach.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true,
+      "tier": "A",
+      "laterCommitCount": 1
+    },
+    {
+      "unit": "unit-563bootsweep-2026-12-03",
+      "file": "packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts",
+      "basename": "unit563-boot-sweep-orphaned-streaming-rows.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-565chanstop-2026-12-04",
+      "file": "packages/server/src/__tests__/unit565-stop-two-authorities.test.ts",
+      "basename": "unit565-stop-two-authorities.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-567abortcatch-2026-12-04",
+      "file": "packages/server/src/__tests__/unit567-abort-catch-standing.test.ts",
+      "basename": "unit567-abort-catch-standing.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "runViaConst",
+      "reason": "const TEST used in the vitest call",
+      "namedIn": "docs/research/unit-567abortcatch-2026-12-04/matrix.mjs",
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-570deleterow-2026-12-04",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-570deleterow-2026-12-04/matrix.mjs",
+      "retained": true,
+      "tier": "A",
+      "laterCommitCount": 3
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 2,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-572deadrow-2026-12-05/matrix-addendum-p11.mjs",
+      "retained": true,
+      "tier": "A",
+      "laterCommitCount": 2
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit572-dead-row-turn.test.ts",
+      "basename": "unit572-dead-row-turn.test.ts",
+      "vitestInvokingFiles": 2,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-572deadrow-2026-12-05/matrix.mjs",
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-573p11reproof-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 3,
+      "attribution": "runViaConst",
+      "reason": "const ARMS used in the vitest call",
+      "namedIn": "docs/research/unit-573p11reproof-2026-12-05/matrix.mjs",
+      "retained": true,
+      "tier": "A",
+      "laterCommitCount": 2
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 2,
+      "attribution": "runViaConst",
+      "reason": "const ARMS_REL used in the vitest call",
+      "namedIn": "docs/research/unit-574p11swap-2026-12-05/matrix-direction.mjs",
+      "retained": true,
+      "tier": "N",
+      "laterCommitCount": 0
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/raw-json-writer.test.ts",
+      "basename": "raw-json-writer.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "basename": "unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+      "basename": "unit559-throw-reach.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 1,
+      "attribution": "unattributed",
+      "reason": "unit invokes vitest; no rule reaches this literal",
+      "namedIn": null,
+      "retained": true
+    },
+    {
+      "unit": "unit-577defused-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "basename": "unit570-delete-stops-the-turn.test.ts",
+      "vitestInvokingFiles": 3,
+      "attribution": "runViaConst",
+      "reason": "const ARMS_REL used in the vitest call",
+      "namedIn": "docs/research/unit-577defused-2026-12-05/addendum-what-the-split-earns.mjs",
+      "retained": true
+    }
+  ],
+  "unitGate": {
+    "ground-rules-phase2-2026-11-16": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464absorb-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464acons-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464addarm-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464authored-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464bucket-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464cell-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464class-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464conj-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464cons-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464cure3-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464dir-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464drift-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464frozen-2026-11-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464gentry-2026-11-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464grep-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464immov-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464inspan-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464kind-2026-11-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464kpspan-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464mapkey-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464moves-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464mysites-2026-11-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464nomoved-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464notes-2026-11-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464order-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464outside-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464pins-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464prec-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464presc-2026-11-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464reach-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464reach-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464rec-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464rec3-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464redkey-2026-11-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464rekey-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464sat-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464steal-2026-11-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464subkind-2026-11-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464t2b-sat-2026-10-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464t8-mapdecay-2026-10-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464v21map-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464v2map-2026-10-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-464vac-2026-10-31": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465adopt-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465anchor-census-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465armd-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465attestdenial-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465bareline-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465byteslabel-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465census-v2-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465cfgdir-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465chainfloor-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465declpop-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465declprose-2026-11-08": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465drop-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465expect-2026-11-08": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465fixture-2026-11-11": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465floorstates-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465foilchain-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465guard-2026-11-08": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465guard374-2026-11-08": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465guard375-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465headpop-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465keyed-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465keys-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465leadcure-2026-11-11": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465maildurable-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465mailsweep-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465migrate-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465oncegate-2026-11-11": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465p12site-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465plant-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465promote-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465reach375-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465readerset-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465recall-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465refusalfate-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465rekey374-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465rekey377-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465repromote-2026-11-08": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465route375-2026-11-09": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465routecure-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465rowdelta-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465rows-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465s6bounds-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465scanopts-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465schemacollide-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465screen-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465sizeguard-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465skipE-2026-11-07": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465srckeys-2026-11-12": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465t3agree-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465t3nonempty-2026-11-13": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465walcell-2026-11-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-465widen-2026-11-10": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-466limitreach-2026-11-15": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-466reasontok-2026-11-15": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-466rhscap-2026-11-14": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-466striplift-2026-11-15": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-466xjoin-2026-11-15": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-467importprice-2026-11-16": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-467importroute-2026-11-16": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-467rawjson-2026-11-16": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-468createlit-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-469braceslice-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-470bodyslice-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-471sharedreader-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-472publishedfigure-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-473b7subject-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-474sweptmagnitude-2026-11-17": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-475arrowrefusal-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-475schemasource-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-476phantomdenom-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-477ddlcolumns-2026-11-18": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-477ddlcolumns-2026-11-18/arm-schemaagreement.test.ts"
+      ]
+    },
+    "unit-478migrationarm-2026-11-18": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-478migrationarm-2026-11-18/arm-migrationpoint.test.ts"
+      ]
+    },
+    "unit-479braceslicekeys-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-480guardorder-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-481disjunctiononly-2026-11-18": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-482floorceiling-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-483columnnarrow-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-484popnarrow-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-486markerstale-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-487markerreport-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-488markedkeykp-2026-11-19": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-489markedrekey-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-490partitionformat-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-491partitionbuild-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-492frozenredrive-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-493ceilingreplication-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-494lineendingreach-2026-11-20": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-495lineendingguard-2026-11-21": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-496guardkeyreach-2026-11-21": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-497paddedlabelclosure-2026-11-21": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-498closureatthegate-2026-11-21": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-499livekeypositivecontrol-2026-11-21": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-500trackedcomplement-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-501redbranchpin-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-502streampin-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-503stalelabelwidth-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-504mixedstalelabels-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-505markedabsentpair-2026-11-22": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-506labelmultiset-2026-11-23": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-507pathlabelpairs-2026-11-23": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-508grainvsextraction-2026-11-23": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-509extractionrefusal-2026-11-23": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-510quotepathskip-2026-11-23": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-511readcountname-2026-11-24": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-512matchersubject-2026-11-24": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-513consumernull-2026-11-24": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-514equalityconsumer-2026-11-24": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-515keyekp-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-516secondargfixture-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-517branchorder-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-518routedternaryreach-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-519positionblindkey-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-520builtlabelreach-2026-11-25": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-521setsizefalsegreen-2026-11-26": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-522lengthasbytes-2026-11-26": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-523indirectsize-2026-11-26": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-524sixtyvsfiftyfour-2026-11-26": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-526fiftyeight-2026-11-26": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-527setgeneric-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-528prefixform-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-529defaultparam-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-530compose-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-531conserve-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-532orphan-2026-11-27": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-533exhaust-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-534unsound-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-535sound-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-536destructure-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-537driftthird-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-538arrival-2026-11-28": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-539regime-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-540regrade-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-541sixthrow-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-542consumerlabel-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-543marginofone-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-544forinit-2026-11-29": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-545curedkey-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-546bracelessbody-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-547stmtpath-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-548viafield-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-549viacure-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-550anchorshadow-2026-11-30": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-551shadowwiden-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-552regimeword-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-553cellgrain-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-554overcapture-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-555unitnum-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-556rawjsonseam-2026-12-01": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-557seamreach-2026-12-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-558stripexport-2026-12-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-559cure-2026-12-02": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs"
+      ]
+    },
+    "unit-559throwreach-2026-12-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-560cure-2026-12-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-560orphanrestart-2026-12-02": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-561cure-2026-12-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-561falseorphan-2026-12-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-562claimedhang-2026-12-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-563bootsweep-2026-12-03": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs"
+      ]
+    },
+    "unit-564sharedb-2026-12-03": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-565chanstop-2026-12-04": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-565chanstop-2026-12-04/drive.mjs"
+      ]
+    },
+    "unit-566abortcatch-2026-12-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-567abortcatch-2026-12-04": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-567abortcatch-2026-12-04/matrix.mjs"
+      ]
+    },
+    "unit-568modeldetector-2026-12-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-569abortcure-2026-12-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-570deleterow-2026-12-04": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-570deleterow-2026-12-04/matrix.mjs"
+      ]
+    },
+    "unit-571streamhalf-2026-12-04": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-572deadrow-2026-12-05": {
+      "vitestInvokingFiles": 2,
+      "invoking": [
+        "docs/research/unit-572deadrow-2026-12-05/matrix-addendum-p11.mjs",
+        "docs/research/unit-572deadrow-2026-12-05/matrix.mjs"
+      ]
+    },
+    "unit-573p11reproof-2026-12-05": {
+      "vitestInvokingFiles": 3,
+      "invoking": [
+        "docs/research/unit-573p11reproof-2026-12-05/matrix.mjs",
+        "docs/research/unit-573p11reproof-2026-12-05/posthoc-discriminator.mjs",
+        "docs/research/unit-573p11reproof-2026-12-05/posthoc-unreached-assertion.mjs"
+      ]
+    },
+    "unit-574p11swap-2026-12-05": {
+      "vitestInvokingFiles": 2,
+      "invoking": [
+        "docs/research/unit-574p11swap-2026-12-05/matrix-direction.mjs",
+        "docs/research/unit-574p11swap-2026-12-05/matrix.mjs"
+      ]
+    },
+    "unit-575reopened-2026-12-05": {
+      "vitestInvokingFiles": 1,
+      "invoking": [
+        "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs"
+      ]
+    },
+    "unit-576samesentence-2026-12-05": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    },
+    "unit-577defused-2026-12-05": {
+      "vitestInvokingFiles": 3,
+      "invoking": [
+        "docs/research/unit-577defused-2026-12-05/addendum-what-the-split-earns.mjs",
+        "docs/research/unit-577defused-2026-12-05/grid.mjs",
+        "docs/research/unit-577defused-2026-12-05/posthoc-reorder-vs-comment.mjs"
+      ]
+    },
+    "unit-578capacity-2026-12-06": {
+      "vitestInvokingFiles": 0,
+      "invoking": []
+    }
+  },
+  "deltaRows": [
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/raw-json-writer.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-559cure-2026-12-02",
+      "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+      "priorTier": "A",
+      "priorLaterCommitCount": 1,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-563bootsweep-2026-12-03",
+      "file": "packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-565chanstop-2026-12-04",
+      "file": "packages/server/src/__tests__/unit565-stop-two-authorities.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-567abortcatch-2026-12-04",
+      "file": "packages/server/src/__tests__/unit567-abort-catch-standing.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-570deleterow-2026-12-04",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": "A",
+      "priorLaterCommitCount": 3,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": "A",
+      "priorLaterCommitCount": 2,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "file": "packages/server/src/__tests__/unit572-dead-row-turn.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-573p11reproof-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": "A",
+      "priorLaterCommitCount": 2,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": "N",
+      "priorLaterCommitCount": 0,
+      "inPriorCapture": true
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/raw-json-writer.test.ts",
+      "priorTier": null,
+      "priorLaterCommitCount": null,
+      "inPriorCapture": false
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts",
+      "priorTier": null,
+      "priorLaterCommitCount": null,
+      "inPriorCapture": false
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit559-throw-reach.test.ts",
+      "priorTier": null,
+      "priorLaterCommitCount": null,
+      "inPriorCapture": false
+    },
+    {
+      "unit": "unit-575reopened-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": null,
+      "priorLaterCommitCount": null,
+      "inPriorCapture": false
+    },
+    {
+      "unit": "unit-577defused-2026-12-05",
+      "file": "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts",
+      "priorTier": null,
+      "priorLaterCommitCount": null,
+      "inPriorCapture": false
+    }
+  ]
+}

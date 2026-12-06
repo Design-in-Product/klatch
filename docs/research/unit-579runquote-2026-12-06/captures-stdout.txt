@@ -1,0 +1,51 @@
+HEAD 34d35f13192154a1f6641e3b42c894c3f5a5de8f
+prior capture sha256 7096c07d7ee15c4aef7782871b218fc9ef60bfaa1f8b5768c14c4cd8a93fb82b
+population: run 16 · quotedOnly 4 (prior pairs 15)
+attribution: {"quotedOnly":4,"unattributed":7,"runViaConst":9}
+tiers (retained): {"N":7,"A":4,"?":5} prior: {"N":11,"A":4}
+
+  -  quotedOnly     unit-465byteslabel-2026-11-13  ×  round465-data-delta.test.ts
+  -  quotedOnly     unit-465foilchain-2026-11-13  ×  round465-data-delta.test.ts
+  -  quotedOnly     unit-465s6bounds-2026-11-13  ×  round465-data-delta.test.ts
+  -  quotedOnly     unit-465srckeys-2026-11-12  ×  round465-data-delta.test.ts
+  N  unattributed   unit-559cure-2026-12-02  ×  raw-json-writer.test.ts
+  N  unattributed   unit-559cure-2026-12-02  ×  unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts
+  A  unattributed   unit-559cure-2026-12-02  ×  unit559-throw-reach.test.ts
+  N  runViaConst    unit-563bootsweep-2026-12-03  ×  unit563-boot-sweep-orphaned-streaming-rows.test.ts
+  N  runViaConst    unit-565chanstop-2026-12-04  ×  unit565-stop-two-authorities.test.ts
+  N  runViaConst    unit-567abortcatch-2026-12-04  ×  unit567-abort-catch-standing.test.ts
+  A  runViaConst    unit-570deleterow-2026-12-04  ×  unit570-delete-stops-the-turn.test.ts
+  A  runViaConst    unit-572deadrow-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts
+  N  runViaConst    unit-572deadrow-2026-12-05  ×  unit572-dead-row-turn.test.ts
+  A  runViaConst    unit-573p11reproof-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts
+  N  runViaConst    unit-574p11swap-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts
+  ?  unattributed   unit-575reopened-2026-12-05  ×  raw-json-writer.test.ts
+  ?  unattributed   unit-575reopened-2026-12-05  ×  unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts
+  ?  unattributed   unit-575reopened-2026-12-05  ×  unit559-throw-reach.test.ts
+  ?  unattributed   unit-575reopened-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts
+  ?  runViaConst    unit-577defused-2026-12-05  ×  unit570-delete-stops-the-turn.test.ts
+
+VERDICT
+  head = 34d35f13192154a1f6641e3b42c894c3f5a5de8f
+  priorCaptureSha256 = 7096c07d7ee15c4aef7782871b218fc9ef60bfaa1f8b5768c14c4cd8a93fb82b
+  priorPairs = 15
+  P1_knownNegative_quotedOnly = true
+  P2_knownPositive_runViaConst = true
+  P3_run = 16
+  P3_quotedOnly = 4
+  P3_as_registered = false
+  P4_allPriorTierARetained = true
+  P4_priorTierACount = 4
+  P4_throwReach_unattributed_and_retained = true
+  P5_unattributedCount = 7
+  P5_everyQuotedOnlyHasZeroInvokers = true
+  P5_as_registered = true
+  P8_allRetainedInPriorCapture = false
+  P8_tiersUnmoved = false
+  productDiffEmpty = true
+  priorCaptureUnmoved = true
+  P1_detail = {"attribution":"quotedOnly","vitestInvokingFiles":0}
+  P2_detail = {"attribution":"runViaConst","reason":"const ARMS used in the vitest call","namedIn":"docs/research/unit-573p11reproof-2026-12-05/matrix.mjs"}
+  P3_quotedUnits = ["unit-465byteslabel-2026-11-13","unit-465foilchain-2026-11-13","unit-465s6bounds-2026-11-13","unit-465srckeys-2026-11-12"]
+  P4_rows = [{"unit":"unit-559cure-2026-12-02","file":"packages/server/src/__tests__/unit559-throw-reach.test.ts","retained":true,"attribution":"unattributed"},{"unit":"unit-570deleterow-2026-12-04","file":"packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts","retained":true,"attribution":"runViaConst"},{"unit":"unit-572deadrow-2026-12-05","file":"packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts","retained":true,"attribution":"runViaConst"},{"unit":"unit-573p11reproof-2026-12-05","file":"packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts","retained":true,"attribution":"runViaConst"}]
+  attributionCounts = {"quotedOnly":4,"unattributed":7,"runViaConst":9}
