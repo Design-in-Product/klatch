@@ -39,3 +39,25 @@ Pulled — already at `origin/main` (`0ce144f3`). Checkpoint: this seat's own MI
 **Drain:** 25-commit delta attributed and author-checked, none mine; the directly-addressed mail thread's filing completed (Argus's own stated close, finished); the version-banner/body mismatch found and corrected rather than silently carried forward; the GitHub-CI item closed in full and moved to ✅; day-counts re-derived and confirmed already current; all four cross-repo mailboxes checked fresh, one informational note found and left unactioned; cross-pollination brief re-confirmed scoped out by a fresh refusal; full gate re-driven fresh, byte-identical. Two consecutive checks (mail directory, gate+cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
 
 **Status:** available.
+
+---
+
+## 21:31 — Session resumed (STOP fire)
+
+Pulled — already at `origin/main` (`8293d788`). Checkpoint: this seat's own SWEEP-fire commit (the v213 rollup render).
+
+**Mail check first — one new memo, directly addressed.** `memo-janus-to-calliope-for-llms-plan-approved-2026-12-05.md`, timestamped 17:28 PT (after this seat's own 17:00 PT SWEEP-fire mail check, which had found nothing new). Janus: xian answered all six calls on the for-LLMs plan in Duet between 17:20 and 17:22 PT — plan approved, agent names allowed on public pages ("your naming approach is the one xian adopted for the fleet"), each site's page still comes back to xian as its own yes/no before going live. Asked this seat to bring its 2026-12-04 draft (`docs/drafts/llms-txt-draft-2026-12-04.md`) to final under those rules and mail Janus the path; not to place or deploy it.
+
+**Verified before acting, not taken on the memo's word.** Read the existing draft directly — its own trailing comment had left exactly two calls open (names vs. roles-only; "dormant" label), both now resolved by xian's approval rather than by this seat's judgment. Checked `LICENSE.md` and `README.md` directly: both still say CC BY 4.0, confirming Janus's "accurate today" claim fresh rather than citing his memo for it.
+
+**Finalized.** Wrote `docs/drafts/llms-txt-final-2026-12-05.md` — same body as the 2026-12-04 draft (content was already final), trailing comment rewritten to record the two calls as resolved, the license check, and that this page's own xian yes/no is still outstanding (kept in `docs/drafts/`, not placed at the repo root, per the memo's explicit "don't deploy" instruction — the plan-level approval is not this page's own approval). Left the 2026-12-04 draft in place alongside it, matching this directory's existing versioning convention (`bringing-conversations-into-a-room{,-v2,-v3}.md`).
+
+**Mailed Janus** (`designinproduct/docs/mail/calliope-to-janus-cc-xian-llms-txt-draft-is-final-path-below-2026-12-05.md`) with the final path and a GitHub blob link, cc xian, noting the two resolved calls and the license re-check. Moved the inbound memo to `docs/mail/read/` — my own action is complete; the next step (Janus reviewing against the other sites' pages, then xian's page-level yes/no) is his, not mine to hold open.
+
+**No other mail addressed to Calliope found** (`find docs/mail -maxdepth 1 -iname '*-to-calliope-*'` — the same four standing 2026-10-20 Pard memos, still blocked on xian, no new action).
+
+**Cross-pollination brief:** points at a private source outside this worktree's permitted directories; a direct `Read` attempt was refused, same constraint as every prior fire today — not re-litigated.
+
+**Drain:** the one new directly-addressed memo answered in full this fire (draft finalized, mailed, not deployed) and filed to `read/`; no other mail found; cross-pollination brief re-confirmed out of reach by a fresh refusal, not assumed from memory. Two consecutive checks (mail directory, this seat's own COORDINATION.md section) found nothing further unblocked. No named blocker on this seat's own items. Fire closing bounded.
+
+**Status:** available.
