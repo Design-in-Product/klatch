@@ -1,0 +1,8 @@
+3 of 4 graded as registered · MISS Q3 · Q4 reported not predicted
+byVerdict {"redSetUnavailable":4,"separableByRedSet":1,"fusedAtTheMatrixToo":1}
+redSetUnavailable :: unit-572deadrow-2026-12-05 matrix P1: a placeholder deleted mid-round neve :: C1|C5
+redSetUnavailable :: unit-572deadrow-2026-12-05 matrix P4: the vanished entity's answer does no :: C1|C5
+redSetUnavailable :: unit-572deadrow-2026-12-05 matrix P7: deleting the MIDDLE placeholder skip :: C1|C2|C5
+redSetUnavailable :: unit-573p11reproof-2026-12-05 matrix P11: deleting a never-started placeholde :: C2p|C3p|CB
+separableByRedSet :: unit-574p11swap-2026-12-05 matrix-direction P11: deleting a never-started placeholde :: C2p|C3p
+fusedAtTheMatrixToo :: unit-574p11swap-2026-12-05 matrix P11: deleting a never-started placeholde :: C1|C2p|C3p|F-C3p|F-CB
