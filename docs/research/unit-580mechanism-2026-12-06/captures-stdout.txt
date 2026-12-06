@@ -1,0 +1,15 @@
+7 of 7 as registered
+byVerdict       {"nestedProductEdit":2,"disjointFiles":5,"identicalProductEdit":1}
+crossTab        {"fusedWithCapacity -> nestedProductEdit":1,"fusedAndForced -> disjointFiles":5,"fusedAndForced -> nestedProductEdit":1,"fusedAndForced -> identicalProductEdit":1}
+graded          {"P1":true,"P2":true,"P3":true,"P4":true,"P5":true,"P6":true,"P7":true}
+fidelity        39 file-hashes matched their own published capture, 0 unchecked
+branchesReached ["disjointFiles","identicalProductEdit","nestedProductEdit","overlappingNotNested"]
+armsBytes       recovered at 233704d9b075e242ca80ef79281289a1ed7b36f0 by content-addressed search over 5 commits
+  -57 C1|C5        fusedWithCapacity  -> nestedProductEdit  (C1 subset of C5)
+  -57 C3p|CB       fusedAndForced     -> disjointFiles
+  -57 C1|C3p       fusedAndForced     -> disjointFiles
+  -57 C1|F-C3p     fusedAndForced     -> disjointFiles
+  -57 C1|F-CB      fusedAndForced     -> nestedProductEdit  (C1 subset of F-CB)
+  -57 C3p|F-C3p    fusedAndForced     -> identicalProductEdit  (equal)
+  -57 C3p|F-CB     fusedAndForced     -> disjointFiles
+  -57 F-C3p|F-CB   fusedAndForced     -> disjointFiles

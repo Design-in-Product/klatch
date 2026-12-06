@@ -1,0 +1,412 @@
+{
+  "unit": "unit-580mechanism-2026-12-06",
+  "leg": "mechanism identity behind unit-578's equal red sets",
+  "ranAt": "2026-12-06, 13:24:38",
+  "prereg": "b6eed4d6",
+  "head": "2490d402",
+  "inputs": {
+    "registeredSha": {
+      "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+      "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+      "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9"
+    },
+    "armsBytesFoundAt": "233704d9b075e242ca80ef79281289a1ed7b36f0",
+    "armsHistoryLength": 5,
+    "preCureCommit": "265fcef2",
+    "preSwapSha": "2e3f14242c047fc8469c4c9891dc306c0a934122937593ab8a2a5785ebb156b1"
+  },
+  "population": {
+    "pairs": 8,
+    "units": [
+      "unit-572deadrow-2026-12-05",
+      "unit-573p11reproof-2026-12-05",
+      "unit-574p11swap-2026-12-05"
+    ]
+  },
+  "fidelity": {
+    "filesChecked": 39,
+    "unchecked": []
+  },
+  "byVerdict": {
+    "nestedProductEdit": 2,
+    "disjointFiles": 5,
+    "identicalProductEdit": 1
+  },
+  "rows": [
+    {
+      "unit": "unit-572deadrow-2026-12-05",
+      "pair": [
+        "C1",
+        "C5"
+      ],
+      "unit578Verdict": "fusedWithCapacity",
+      "verdict": "nestedProductEdit",
+      "subsetDirection": "C1 subset of C5",
+      "productEditSize": {
+        "C1": 1,
+        "C5": 36
+      },
+      "productFiles": {
+        "C1": [
+          "packages/server/src/claude/client.ts"
+        ],
+        "C5": [
+          "packages/server/src/claude/client.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C1": 0,
+        "C5": 0
+      },
+      "instrumentDiffers": false
+    },
+    {
+      "unit": "unit-573p11reproof-2026-12-05",
+      "pair": [
+        "C3p",
+        "CB"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "disjointFiles",
+      "subsetDirection": null,
+      "productEditSize": {
+        "C3p": 2,
+        "CB": 2
+      },
+      "productFiles": {
+        "C3p": [
+          "packages/server/src/routes/messages.ts"
+        ],
+        "CB": [
+          "packages/server/src/claude/client.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C3p": 0,
+        "CB": 0
+      },
+      "instrumentDiffers": false
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "C1",
+        "C3p"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "disjointFiles",
+      "subsetDirection": null,
+      "productEditSize": {
+        "C1": 1,
+        "C3p": 2
+      },
+      "productFiles": {
+        "C1": [
+          "packages/server/src/claude/client.ts"
+        ],
+        "C3p": [
+          "packages/server/src/routes/messages.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C1": 0,
+        "C3p": 0
+      },
+      "instrumentDiffers": false
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "C1",
+        "F-C3p"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "disjointFiles",
+      "subsetDirection": null,
+      "productEditSize": {
+        "C1": 1,
+        "F-C3p": 2
+      },
+      "productFiles": {
+        "C1": [
+          "packages/server/src/claude/client.ts"
+        ],
+        "F-C3p": [
+          "packages/server/src/routes/messages.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C1": 0,
+        "F-C3p": 4
+      },
+      "instrumentDiffers": true
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "C1",
+        "F-CB"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "nestedProductEdit",
+      "subsetDirection": "C1 subset of F-CB",
+      "productEditSize": {
+        "C1": 1,
+        "F-CB": 2
+      },
+      "productFiles": {
+        "C1": [
+          "packages/server/src/claude/client.ts"
+        ],
+        "F-CB": [
+          "packages/server/src/claude/client.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C1": 0,
+        "F-CB": 4
+      },
+      "instrumentDiffers": true
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "C3p",
+        "F-C3p"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "identicalProductEdit",
+      "subsetDirection": "equal",
+      "productEditSize": {
+        "C3p": 2,
+        "F-C3p": 2
+      },
+      "productFiles": {
+        "C3p": [
+          "packages/server/src/routes/messages.ts"
+        ],
+        "F-C3p": [
+          "packages/server/src/routes/messages.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C3p": 0,
+        "F-C3p": 4
+      },
+      "instrumentDiffers": true
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "C3p",
+        "F-CB"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "disjointFiles",
+      "subsetDirection": null,
+      "productEditSize": {
+        "C3p": 2,
+        "F-CB": 2
+      },
+      "productFiles": {
+        "C3p": [
+          "packages/server/src/routes/messages.ts"
+        ],
+        "F-CB": [
+          "packages/server/src/claude/client.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "C3p": 0,
+        "F-CB": 4
+      },
+      "instrumentDiffers": true
+    },
+    {
+      "unit": "unit-574p11swap-2026-12-05",
+      "pair": [
+        "F-C3p",
+        "F-CB"
+      ],
+      "unit578Verdict": "fusedAndForced",
+      "verdict": "disjointFiles",
+      "subsetDirection": null,
+      "productEditSize": {
+        "F-C3p": 2,
+        "F-CB": 2
+      },
+      "productFiles": {
+        "F-C3p": [
+          "packages/server/src/routes/messages.ts"
+        ],
+        "F-CB": [
+          "packages/server/src/claude/client.ts"
+        ]
+      },
+      "instrumentEditSize": {
+        "F-C3p": 4,
+        "F-CB": 4
+      },
+      "instrumentDiffers": false
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "F-IDENT",
+      "expect": "identicalProductEdit",
+      "got": "identicalProductEdit",
+      "hit": true
+    },
+    {
+      "id": "F-NEST",
+      "expect": "nestedProductEdit",
+      "got": "nestedProductEdit",
+      "hit": true
+    },
+    {
+      "id": "F-DISJOINT",
+      "expect": "disjointFiles",
+      "got": "disjointFiles",
+      "hit": true
+    },
+    {
+      "id": "F-OVERLAP",
+      "expect": "overlappingNotNested",
+      "got": "overlappingNotNested",
+      "hit": true
+    }
+  ],
+  "branchesReached": [
+    "disjointFiles",
+    "identicalProductEdit",
+    "nestedProductEdit",
+    "overlappingNotNested"
+  ],
+  "p7Rows": [
+    {
+      "pair": "unit-572deadrow-2026-12-05|C1|C5",
+      "redX": [
+        "P1",
+        "P4",
+        "P7"
+      ],
+      "redY": [
+        "P1",
+        "P4",
+        "P7"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-573p11reproof-2026-12-05|C3p|CB",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|C1|C3p",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|C1|F-C3p",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|C1|F-CB",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|C3p|F-C3p",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|C3p|F-CB",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    },
+    {
+      "pair": "unit-574p11swap-2026-12-05|F-C3p|F-CB",
+      "redX": [
+        "P11"
+      ],
+      "redY": [
+        "P11"
+      ],
+      "bothPresent": true,
+      "equalInSourceCapture": true
+    }
+  ],
+  "graded": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+  },
+  "summary": "7 of 7 as registered",
+  "reportedNotPredicted": {
+    "crossTab": {
+      "fusedWithCapacity -> nestedProductEdit": 1,
+      "fusedAndForced -> disjointFiles": 5,
+      "fusedAndForced -> nestedProductEdit": 1,
+      "fusedAndForced -> identicalProductEdit": 1
+    },
+    "forcedByMechanism": [
+      "unit-574p11swap-2026-12-05|C3p|F-C3p"
+    ],
+    "instrumentOnlyDifference": [
+      "unit-574p11swap-2026-12-05|C3p|F-C3p"
+    ],
+    "unit578ForcedCount": 7,
+    "unit578ForcedThatAreDisjointFiles": 5
+  },
+  "gate": {
+    "productFileWritten": false,
+    "vitestRun": false,
+    "gitStatusShort": "?? docs/research/unit-580mechanism-2026-12-06/captures-stdout.txt",
+    "gitDiffPackages": "",
+    "note": "git status is read BEFORE mechanism.json is written in this same block — unit-578 §4.2, carried deliberately rather than silently reordered."
+  }
+}
