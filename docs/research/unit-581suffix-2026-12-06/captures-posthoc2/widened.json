@@ -1,0 +1,83 @@
+{
+  "unit": "unit-581suffix",
+  "leg": "posthoc2-widen-the-harvest",
+  "at": "2026-12-06T23:05:30.055Z",
+  "slice": {
+    "parserSha256": "387f6eda1dea62b90601eca29c7c01568daa47e798f53e4835119f95697dd94c",
+    "fusedExpr": "a !== null && b !== null && a === b"
+  },
+  "r1": {
+    "raw": false,
+    "stripped": true,
+    "hit": true
+  },
+  "r2": {
+    "allFourC3pInUnion": true,
+    "u577P11FromOutFiles": 8,
+    "hit": true
+  },
+  "r3": {
+    "pairsAll": 1,
+    "pairsShaped": 1,
+    "equal": true,
+    "hintedStrings": 12,
+    "hintedWithoutExpected": [],
+    "hit": true
+  },
+  "r4": {
+    "suffixOnlyPairs": 1,
+    "pairs": [
+      [
+        "S: expected 2 to be 3 // Object.is equality",
+        "S: expected 2 to be 3"
+      ]
+    ],
+    "hit": false
+  },
+  "r5": {
+    "jsonFilesTracked": 127,
+    "outFilesTracked": 1797,
+    "unparseable": [],
+    "bytesReadJson": 6358068,
+    "bytesReadOut": 13137904,
+    "armAssertionsFromOutFiles": 54,
+    "distinctUnion": 27,
+    "distinctShaped": 27,
+    "fromAOnly": 7,
+    "fromBOnly": 4,
+    "fromBoth": 16,
+    "jsonKeyHistogram": {
+      "assertion": 24,
+      "text": 10,
+      "got": 9,
+      "wanted": 8,
+      "prose": 5,
+      "subject": 5,
+      "c3pMessage": 4,
+      "cbMessage": 4,
+      "label": 3,
+      "sentence": 2,
+      "c3p": 1,
+      "cb": 1,
+      "P1": 1,
+      "P2": 1,
+      "P3": 1,
+      "P4": 1,
+      "P5": 1,
+      "P6": 1,
+      "P7": 1,
+      "P8": 1,
+      "P9": 1,
+      "P10": 1
+    },
+    "pairsCompared": 351,
+    "elapsedMs": 837
+  },
+  "gitDiffPackages": "",
+  "verdict": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false
+  }
+}
