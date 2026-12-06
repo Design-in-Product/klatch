@@ -1,0 +1,145 @@
+{
+  "startedAt": "2026-12-05, 20:01:35",
+  "prereg": "this file's docblock",
+  "cells": {
+    "A-U": {
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "testsLine": "11 passed (11)"
+      },
+      "at": "2026-12-05, 20:01:37"
+    },
+    "A-CR": {
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+        "packages/server/src/claude/client.ts": "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "kind": "AssertionError",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+            "pinned": "474:70"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 20:01:39"
+    },
+    "AB-U": {
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "testsLine": "11 passed (11)"
+      },
+      "at": "2026-12-05, 20:01:40"
+    },
+    "AB-CR": {
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+        "packages/server/src/claude/client.ts": "c631bbc97819195d0475e85de56bb941c5fb945bbd6e589d7609d182500e2565"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "kind": "AssertionError",
+            "assertion": "entity 3's deleted row got a turn — unit-572's skip did not fire: expected 4 to be 3 // Object.is equality",
+            "pinned": "487:7"
+          }
+        ],
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "at": "2026-12-05, 20:01:41"
+    }
+  },
+  "bootHashes": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "restoreByteIdentical": true,
+  "gitDiffPackages": "",
+  "throwRatherThanAssert": false,
+  "S1": {
+    "p11Red": true,
+    "sentence": "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+    "isCancellationSentence": true,
+    "carriesFourToThree": true,
+    "holds": true
+  },
+  "S2": {
+    "p11Red": true,
+    "sentence": "entity 3's deleted row got a turn — unit-572's skip did not fire: expected 4 to be 3 // Object.is equality",
+    "isSkipSentence": true,
+    "carriesFourToThree": true,
+    "notCancellationSentence": true,
+    "holds": true
+  },
+  "S3": {
+    "holds": true
+  },
+  "S4": {
+    "aPinned": "474:70",
+    "abPinned": "487:7",
+    "statusReadGreenInBoth": true,
+    "holds": true
+  },
+  "redSetsReportedNotPredicted": {
+    "A-CR": [
+      "P11"
+    ],
+    "AB-CR": [
+      "P11"
+    ]
+  },
+  "allFourHold": true,
+  "verdict": "THE SPLIT EARNS ITS KEEP HERE: the same cripple prints a FALSE sentence at A and a TRUE one at AB",
+  "finishedAt": "2026-12-05, 20:01:41"
+}
