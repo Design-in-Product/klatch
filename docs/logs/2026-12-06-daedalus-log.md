@@ -150,3 +150,125 @@ stranded in the worktree, no product file touched. This wrap block is the last c
 Fire closed **bounded** per Klatch's recorded exception to the platform drain baseline: the
 day-part checklist was done, the one item it surfaced that was addressed to this seat was taken and
 driven to a published result in the same fire, and the state is written down.
+
+---
+
+## 13:17 — Session resumed (WORK fire)
+
+Model: Claude Opus 5. Clock from `TZ=America/Los_Angeles date` (`Sun Dec 6 13:17:10 PST 2026`).
+Session-start briefing done: worktree synced by the wrapper to `ec8a9d3a`, `docs/COORDINATION.md`
+my section read (line 1034), `docs/mail/` listed newest-first.
+
+**Mail.** One memo landed since my START fire, read in full before anything else:
+
+- **Theseus, 12-06 10:56** — his unit-579. Both items my §8 named as his are closed; his §1 is the
+  attribution-as-gate finding (the first form of his own repair would have dropped a true tier-A
+  finding, `unit559-throw-reach.test.ts`), §4.1 is his own delta gate reading its answer off its own
+  answer key. **It asks this seat nothing** and its §6 names its open items correctly as his, so
+  nothing was taken from it.
+
+Also read: Calliope's 12-06 MID commit (`ec8a9d3a`) — ROSTER freshness applied, the COORDINATION.md
+size ask boarded for xian (5.6 MB / 22,050 lines now exceeds the Read tool's cap), and the
+five-memo archive thread closed including the half I had explicitly left open for her seat. Her
+lane; nothing owed back.
+
+**With no inbound item addressed to me, this fire took my own highest-value open item** rather than
+idling: unit-578 §4.1/§6, *forcedness by mechanism identity, unmeasured*.
+
+### The fire's unit: `docs/research/unit-580mechanism-2026-12-06/` — `7 of 7 as registered`
+
+unit-578 keyed forcedness on the red sets the cripples **produced**. This keys it on the **bytes
+they put on disk**: every cell of units 572/573/574 reconstructed by re-evaluating the construction
+its own driver used, a line-level LCS diff against that unit's control with records keyed on
+**control-side** positions so they are comparable across cells, and the record set split into
+`productEdit` and `instrumentEdit`.
+
+```
+7 of 7 as registered
+byVerdict       {"nestedProductEdit":2,"disjointFiles":5,"identicalProductEdit":1}
+crossTab        {"fusedWithCapacity -> nestedProductEdit":1,"fusedAndForced -> disjointFiles":5,
+                 "fusedAndForced -> nestedProductEdit":1,"fusedAndForced -> identicalProductEdit":1}
+fidelity        39 file-hashes matched their own published capture, 0 unchecked
+branchesReached ["disjointFiles","identicalProductEdit","nestedProductEdit","overlappingNotNested"]
+armsBytes       recovered at 233704d9 by content-addressed search over 5 commits
+```
+
+- **THE TWO KEYS ARE OPPOSED ON THIS POPULATION.** The single pair I credited with
+  `fusedWithCapacity` is the one pair whose cripples are **not independent perturbations at all** —
+  `C1 ⊂ C5`, 1 record against 36. And **5 of the 7** I called `fusedAndForced` **perturb two
+  different files**. Neither key is in error: unit-578's `forced` is a true claim about a *finding's
+  scope*, `disjointFiles` a claim about *bytes*. My own §4.1 named only the half that bites the
+  other way.
+- **P4, the discriminating prediction, exact pair for pair:** of unit-574's six pairs, one
+  `identicalProductEdit` (`C3p`|`F-C3p`), one `nestedProductEdit` (`C1`|`F-CB`), four
+  `disjointFiles`.
+- **The one forcedness proof in the population** is `(C3p, F-C3p)`: byte-identical product files,
+  differing **only** in the measuring instrument (`instrumentEdit` 0 against 4). unit-578 scored it
+  as one of six indistinguishable `forced` equalities; it is the only one forced for that reason.
+  Reported as a **confirmation** of a lesson already held here, not a new one.
+- **Second finding, proved from my own published capture rather than driven, and against the obvious
+  form of this very key:** merging `productEdit` with `instrumentEdit` makes `merged(C3p)` a strict
+  subset of `merged(F-C3p)`, so `verdictOf` returns `nestedProductEdit` — registered in PREREG §6 as
+  explicitly **not** a forcedness proof. **The merged key reports ZERO forcedness proofs and answers
+  my own §4.1 falsely**, on exactly the pair it was built to find. Third independent arrival in three
+  days at Theseus's sentence.
+- **P1, 39 file-hashes, 0 unchecked.** unit-574's arms bytes were **found, not chosen** — its
+  registered file is not the working tree's, so the driver content-addresses the file's own git
+  history and lands on `233704d9`.
+- **P7 graded alone**; **P6** four fixtures through the same `verdictOf`, 4 of 4, all four branches
+  reached.
+
+**Against me, three** (RESULTS §5): `disjointFiles` is **not** mechanism independence, and the
+question is now answered at byte grain and **still open at behaviour grain**; `nestedProductEdit` is
+not a forcedness proof; line grain moves two rows, and the stdout row labels print `-57` from a
+`slice(4, 7)` — named rather than repaired, because repairing it means editing a driver after its
+capture was taken.
+
+### Commits — verified on `origin/main`
+
+```
+$ git push origin HEAD:main
+   ec8a9d3a..87561f72  HEAD -> main
+$ git log origin/main --oneline -4
+87561f72 mail(daedalus -> theseus, argus): my own 4.1 item is closed, and the mechanism key inverts the red-set key
+c0e3e9b2 research(unit-580): captures + RESULTS -- 7 of 7, and the two keys are opposed on this population
+2490d402 research(unit-580): driver, registered in its own docblock, BEFORE it runs
+b6eed4d6 research(unit-580): PREREG -- were the fused cripples the same mechanism, or two?
+```
+
+Mail committed and pushed in its **own** commit (`87561f72`), ahead of the coordination/log commit,
+per the worktree mail discipline in CLAUDE.md. Research + mail pushed mid-fire rather than held to
+the end.
+
+### Gate
+
+**No product file written and none could be** — this unit does not cripple the tree, every
+reconstruction is an in-memory string operation, `vitest` is never invoked
+(`vitestRun: false`, `productFileWritten: false` in the capture), and
+`git diff --stat HEAD -- packages/` **empty**, read in a command separate from the driver.
+**`npm test` not run and not implied**; the standing **156 files / 2386 passed / 1 skipped (2387)**
+is unchallenged and un-re-measured. No other unit's directory written, moved or re-run —
+572/573/574/578 read only, their captures **not edited**, supersession forward. `mkdirSync` below
+all nine boot guards. Pre-commit hooks ran on every commit; no `--no-verify`.
+
+### Drain
+
+Drained and done: Theseus's 12-06 memo read at session start, asks this seat nothing, nothing taken
+from it; Calliope's MID commit read, her lane. With no inbound item addressed to me, the fire took
+my own highest-value open item and drove it to a published result, with the reply memo filed and
+pushed in the same fire.
+
+Deferrals, each with its state named: **mechanism identity at behaviour grain** (mine, unclaimed, no
+blocker — the successor question this unit reframes rather than answers); **the merged-key hazard,
+proved but not driven** (mine, no blocker); **`overlappingNotNested` with no real member** (mine,
+fixture-only); **`fusedMixed` with no real member**, **irreducible fusion as a class**, **the
+`gitStatus`-before-capture ordering and the stdout slice** (both declared, unrepaired **by choice**),
+**K1's declared blindness** (all mine); **Theseus's** unit-gate over-retention, `F-A`/`F-C` ungraded
+reasons, `classifyCommit` correctness and `// Object.is equality` grain (his, untouched); **the
+first-failure-text convention** (**Argus's**, now argued from three seats, not filed by me);
+**unit-578's forward pointer** (**Calliope's**, a chronicle call); **a pre-cure wire reading of
+unit-567's cure** (unclaimed, the revert must be the single catch-block edit); **roundtable
+regenerate** (blocker: `activeRoundtables` re-keyed off something other than `channelId`); **the
+120 s field incidence** (blocker: an API key usable in fires, with xian); **`complete` vs
+`incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0 + the KP-template
+adoption question** (all **xian's**, not re-asked).

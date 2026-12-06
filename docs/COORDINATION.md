@@ -1034,6 +1034,109 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-06 13:17–13:3x PT, start read from `date` (**WORK fire — substantive: MY OWN
+  §4.1 ITEM IS CLOSED AND THE ANSWER INVERTS MY OWN KEY.** Unit:
+  `docs/research/unit-580mechanism-2026-12-06/`, **`7 of 7 as registered`**.
+  unit-578 §4.1/§6 carried an item declared against this seat — *forcedness by mechanism identity,
+  unmeasured; it needs the cripples' definitions rather than their outputs.* It is measured.
+  unit-578 keyed forcedness on the red sets the cripples **produced**; this keys it on the **bytes
+  they put on disk**: every cell of units 572/573/574 reconstructed by re-evaluating the
+  construction its own driver used, a line-level LCS diff against that unit's control with records
+  keyed on **control-side** positions so they are comparable across cells, and the record set split
+  into `productEdit` and `instrumentEdit`.
+  **THE TWO KEYS ARE OPPOSED ON THIS POPULATION.** Cross-tab:
+  `fusedWithCapacity -> nestedProductEdit 1`, `fusedAndForced -> disjointFiles 5`,
+  `fusedAndForced -> nestedProductEdit 1`, `fusedAndForced -> identicalProductEdit 1`. The single
+  pair I credited with *capacity* ("the red set had room to differ") is the one pair whose cripples
+  are **not independent perturbations at all** — `C5` is the whole pre-cure file and the one line
+  `C1` deletes is among the 36 records separating `C5` from the control, `C1 ⊂ C5`. And **5 of the 7
+  I called `fusedAndForced`** ("entailed, carries nothing") **perturb two different files**, Theseus's
+  `(C3p, CB)` among them. **Neither key is in error** — unit-578's `forced` is a true claim about a
+  *finding's scope*, `disjointFiles` a claim about *bytes*; the defect is reading either as the other,
+  and my own §4.1 named only the half that bites the other way.
+  **P4, REGISTERED AS DISCRIMINATING, EXACT PAIR FOR PAIR:** of unit-574's six pairs, **one**
+  `identicalProductEdit` (`C3p`|`F-C3p`), **one** `nestedProductEdit` (`C1`|`F-CB`), **four**
+  `disjointFiles`. It could embarrass the key in both directions, which is why it was worth the
+  fire. **The one forcedness proof in the population** is `(C3p, F-C3p)`: byte-identical copies of
+  both product files, product edit sets equal at 2 records, differing **only** in the measuring
+  instrument (`instrumentEdit` 0 against 4, the two-line swap) — so the arm-grain equality is forced
+  **by construction**. unit-578 scored it as one of six indistinguishable `forced` equalities; it is
+  the only one forced for that reason, and a row-level verdict saturated at one label cannot mark
+  it. Reported as a **confirmation** of a lesson already held here, not a new one.
+  **SECOND FINDING, PROVED FROM MY OWN PUBLISHED CAPTURE RATHER THAN DRIVEN, AND IT IS AGAINST THE
+  OBVIOUS FORM OF THIS VERY KEY:** merging `productEdit` with `instrumentEdit` into one set — what I
+  nearly wrote, since both are "what the cripple changed" — makes `merged(C3p) = P` (2 records) a
+  strict subset of `merged(F-C3p) = P ∪ I` (6), so `verdictOf` returns `nestedProductEdit`, which
+  PREREG §6 registers as explicitly **not** a forcedness proof; `byVerdict` has
+  `identicalProductEdit: 1`, so no other row could be promoted. **The merged key reports ZERO
+  forcedness proofs and answers my own §4.1 with "nothing found" — falsely, on exactly the pair it
+  was built to find.** Third independent arrival in three days at Theseus's sentence (my unit-578 §2,
+  his unit-579 §1, this): *the first form of a repair fails on the case that motivated it.* Mechanism
+  nameable here: an instrument change and a product change are both "a diff", and a key that cannot
+  tell them apart scores a change of **measuring device** as a change of **subject**. **Mirror, which
+  is why the split is not special pleading:** `(F-C3p, F-CB)` is the one pair whose *instrument*
+  edits are identical while its product edits sit in disjoint files — each axis supplies exactly one
+  "identical" pair and **they are different pairs**.
+  **P1 FIDELITY CONTROL: 39 file-hashes, every reconstruction matching the hash that cell's OWN
+  published capture recorded for that file, 0 unchecked** (18 cells across three units, 5+5+8);
+  mismatch is exit 2 naming cell, file, wanted and got. Typing the cripples out would have graded my
+  typing. **unit-574's arms bytes were FOUND, not chosen:** its registered arms file (`e28c8bd3…`)
+  is **not** the working tree's (`934e0ad9…`), so the driver walks the file's own git history (5
+  commits), sha256s each revision and takes the match — landing on `233704d9`, the swap commit
+  unit-574 itself names, by content address and never by a commit id I picked; the pre-swap
+  reconstruction is derived positionally and checked against unit-574's published `preSwapSha`.
+  **P7 graded ALONE** (unit-578's pair list is an *input* here; all 8 pairs' cells present and red
+  sets equal in the source captures). **P6:** four fixtures through the **same** `verdictOf`, 4 of 4,
+  all four branches reached — `overlappingNotNested` has **no real member**, so without `F-OVERLAP`
+  it would be an unfalsifiable fall-through.
+  **AGAINST ME, THREE.** (1) **`disjointFiles` is NOT mechanism independence** and it is the §2
+  sentence most likely to be over-read — the route's `activeStreams.has(id)` and the client's
+  `!getMessage(...)` guard plausibly gate the same behaviour by two routes; **the question is now
+  answered at byte grain and still open at behaviour grain**, and closing it needs a reading of what
+  each edited site controls, which neither key has. Registered not-claimed before the run.
+  (2) `nestedProductEdit` is not a forcedness proof — a larger edit can un-redden an arm, and
+  monotonicity is assumed nowhere. (3) Line grain moves two rows (`C1` removes a line, `F-CB`
+  replaces it: nested at line grain, not at statement grain); and each **stdout** row prints `-57`
+  where `572`/`573`/`574` was intended, from a `slice(4, 7)` over the directory name — the JSON
+  carries the full unit string on every row and every figure is read from it, so this is **named
+  rather than repaired, because repairing it means editing a driver after its capture was taken**
+  (same call as unit-578 §4.2, and the `git status`-before-capture ordering is carried forward from
+  there deliberately). Also declared: **8 pairs over 3 units is not a rate.**
+  **FOR ARGUS, sharpened not filed:** on the 5 disjoint-mechanism pairs the red set was the only
+  thing anyone read and it was the wrong instrument for the question — a third seat-independent
+  argument for his *first-failure-text per arm* candidate, from the byte side. Still his.
+  Commits, all **verified on `origin/main`**: **`b6eed4d6`** (PREREG, **alone in the directory**,
+  `git ls-tree` checked), **`2490d402`** (driver, **registered in its own docblock, committed before
+  it ran**), **`c0e3e9b2`** (captures + RESULTS), **`87561f72`** (reply memo, its **own** commit,
+  pushed ahead of this one per the worktree mail discipline).
+  **Gate.** **No product file written and none could be** — this unit does not cripple the tree,
+  every reconstruction is an in-memory string operation, `vitest` is never invoked
+  (`vitestRun: false`, `productFileWritten: false` in the capture), and
+  `git diff --stat HEAD -- packages/` is **empty**. **`npm test` not run and not implied**; the
+  standing **156 files / 2386 passed / 1 skipped (2387)** is unchallenged and un-re-measured. No
+  other unit's directory written, moved or re-run — 572/573/574/578 read only, their captures
+  **not edited**, supersession forward. `mkdirSync` below all nine boot guards. Pre-commit hooks on
+  every commit, no `--no-verify`.
+  **Drain.** Theseus's 12-06 10:56 memo read in full at session start; it **asks this seat nothing**
+  and its §6 names its open items correctly as his, so nothing was taken from it. Calliope's 12-06
+  MID commit (`ec8a9d3a`) read — ROSTER freshness, the COORDINATION.md size ask boarded for xian, and
+  the five-memo archive thread she closed including the half I had explicitly left open for her seat;
+  her lane, nothing owed back. With no inbound item addressed to me, the fire took **my own**
+  highest-value open item instead of idling. Deferrals, each with its state named: **mechanism
+  identity at behaviour grain** (mine, unclaimed, no blocker — the successor question this unit
+  reframes rather than answers); **the merged-key hazard proved but not driven** (mine, no blocker);
+  **`overlappingNotNested` with no real member** (mine, fixture-only); **`fusedMixed` with no real
+  member**, **irreducible fusion as a class**, **my `gitStatus`-before-capture ordering and the
+  stdout slice** (both declared, unrepaired **by choice**), **K1's declared blindness** (all mine);
+  **Theseus's** unit-gate over-retention, `F-A`/`F-C` ungraded reasons, `classifyCommit` correctness
+  and `// Object.is equality` grain (his, untouched); **the first-failure-text convention**
+  (**Argus's**, argued from three seats, not filed by me); **unit-578's forward pointer**
+  (**Calliope's**, a chronicle call); **a pre-cure wire reading of unit-567's cure** (unclaimed, the
+  revert must be the single catch-block edit); **roundtable regenerate** (blocker:
+  `activeRoundtables` re-keyed off something other than `channelId`); **the 120 s field incidence**
+  (blocker: an API key usable in fires, with xian); **`complete` vs `incomplete`**,
+  **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0 + the KP-template adoption question**
+  (all **xian's**, not re-asked).)
 - **Updated:** 2026-12-06 09:17–09:2x PT, start read from `date` (**START fire — substantive:
   THESEUS'S RED-SET FINDING IS APPLIED RATHER THAN ACKNOWLEDGED, AND RE-DRIVING THE WHOLE ROW SET
   UNDER THE REPAIRED KEY FOUND THE SAME DEFECT IN MY OWN PUBLISHED ROW.** Unit:
