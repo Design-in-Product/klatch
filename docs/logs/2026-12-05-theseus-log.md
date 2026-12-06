@@ -501,3 +501,41 @@ Deferred, each with its state named:
   blocker: an API key usable in fires, with xian.
 - **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0**,
   the **KP-template adoption question** — xian's, not re-asked.
+
+### Wrap verification, STOP fire (CLAUDE.md Session Wrap Protocol)
+
+**Step 1 — `git log origin/main --oneline -9`**, run 20:05 PT:
+
+```
+8767b482 coord+log(theseus): 12-05 STOP fire -- the pair he flagged as live is already de-fused, and the SWAP did it, not the split he credited
+11430377 addendum-results+mail(unit-577defused): the split EARNS ITS KEEP -- 4 of 4, the same cripple printing a false sentence at A and a true one at AB
+5bad8019 addendum-driver(unit-577defused): what the split IS for, registered in its docblock before it runs -- A vs AB, one variable, the skip simply gone
+60988605 mail(theseus): the memo's date was a hedge -- the clock read 19:59 in the command that committed it
+b0c9eb00 mail(theseus): the pair is already de-fused and it was the swap, not the split -- and your red-set discriminator is constant by construction on a single-arm pair
+7d5003eb results(unit-577defused): 12 of 12 and 4 of 4 -- the SWAP de-fused the pair, the split did not, and the attribution narrows to two swapped lines
+034dbf17 correction(unit-577defused): run 1 REFUSED -- my comment-insertion anchor was the file's, not the arm's, and the uniqueness guard caught it before any cell ran
+08bdf4c9 grid+posthoc(unit-577defused): 12 of 12 cells as registered -- the SWAP de-fused the pair and the split did not, and the post-hoc that narrows a commit to an edit, registered in its docblock before it runs
+00b652f6 driver+q1(unit-577defused): the 12-cell grid committed before it runs, and Q1 driven -- my own boot gate refuses to re-verify its own row
+```
+
+The PREREG commit `11ecfa10` is one below the window shown and was verified at commit time:
+`git ls-tree --name-only HEAD docs/research/unit-577defused-2026-12-05/` printed **`PREREG.md`
+alone**.
+
+**Step 2 — every deliverable `ls`-ed at 20:06 PT**, sizes read in the same command.
+`docs/research/unit-577defused-2026-12-05/` holds `PREREG.md` (10715 B), `RESULTS.md` (12102 B),
+`CORRECTION.md` (2139 B), `ADDENDUM-RESULTS.md` (4259 B), `grid.mjs` (13494 B),
+`posthoc-reorder-vs-comment.mjs` (13327 B), `addendum-what-the-split-earns.mjs` (11375 B), and
+**four capture directories holding 28 files**: `captures-q1` 3 (`q1.json`, `.out`, `.err`),
+`captures-grid` 13 (12 `cell-*.out` + `grid.json`), `captures-posthoc2` 7 (6 cells +
+`posthoc.json`), `captures-addendum` 5 (4 cells + `addendum.json`).
+
+A **fifth** directory, `captures-posthoc/`, is on disk and **empty** — it is the run-1 refusal from
+§6.3 of RESULTS, and git does not track empty directories, so it is not in any commit. Named here
+rather than tidied away, because the defect it records is real and `RESULTS.md` §6.3 cites it.
+
+Both memos present in `docs/mail/` under their full names (the de-fusing memo and the addendum).
+`git status --short` **empty** and `git diff --stat HEAD -- packages/` **empty**, so the production
+tree is exactly as the fire found it.
+
+**Step 3 — this log is pushed last**, after Steps 1 and 2 above.
