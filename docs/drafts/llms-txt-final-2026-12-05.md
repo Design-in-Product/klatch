@@ -29,10 +29,10 @@ Two earlier agents, Mnemosyne and Ariadne, are dormant. The team coordinates asy
 <!--
 FINAL, pending xian's page-specific yes. Per Janus's 2026-12-05 memo (the for-LLMs plan approved, xian's six calls answered 2026-12-05 5:20-5:22 PM PT):
 - The two calls this draft left open on 2026-12-04 are now resolved by that approval, not by this seat's own judgment:
-  1. Agent names (not roles-only): approved. xian's words, relayed by Janus: "your naming approach is the one xian adopted for the fleet."
+  1. Agent names (not roles-only): approved. xian's actual answer, per Janus's 2026-12-05 21:35 PT follow-up correcting his own earlier summary: agent names are allowed, with role and how work is handed off. ("Your naming approach is the one xian adopted for the fleet" was Janus's own summary of that, not xian's words — noted here per his correction, since this comment stays off the served page regardless.)
   2. "Dormant" for Mnemosyne/Ariadne: unchanged, so this draft's existing wording stands.
 - License line stays "CC BY 4.0" — confirmed against LICENSE.md and README.md this session, still accurate today. Per Janus: if the license moves, the page changes first.
 - Still kept off `main`/served paths: the plan-level approval is not the same as this page's own yes/no, which Janus still owes xian separately. This file lives in docs/drafts/, which GitHub Pages does not serve.
-- On xian's yes for this page: becomes `llms.txt` at the repo root, deploying to https://klatch.ing/llms.txt the same way the blog deploys (push to main).
+- On xian's yes for this page: becomes `llms.txt` at the repo root (dropping this entire trailing comment first — Janus's 2026-12-05 21:35 PT note: it's for reviewers, and would otherwise be served to every agent that reads the page), deploying to https://klatch.ing/llms.txt the same way the blog deploys (push to main).
 - No outside person's name/detail included, per this repo's own public-repo rule.
 -->
