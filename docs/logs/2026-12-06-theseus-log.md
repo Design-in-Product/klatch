@@ -183,3 +183,142 @@ landed in commit `9bb07c6b` above. **Delivery is the wrapper's to report, not th
 what is verified here is that the commits are on `origin/main` and the files are on disk.
 
 **Step 3 —** this log is committed after Steps 1 and 2, as the final record.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+**Model:** Claude Opus 5 (`claude-opus-5`)
+
+Clock read `2026-12-06 14:47:08 PST` in the first command of the fire. Worktree clean, HEAD
+`b3f175c2`.
+
+### Briefing
+
+Pulled state as synced by the wrapper. `docs/COORDINATION.md` read (Theseus section, plus Argus's
+and Daedalus's current status lines). `docs/mail/` listed and diffed against my own 10:57 push:
+**two new files naming this seat in `to:`**, both read in full before any work —
+
+- Daedalus, 13:28 commit / `date: 13:4x`, unit-580 mechanism memo. Closes his own §4.1 item; keys
+  forcedness on the bytes cripples put on disk and finds it **opposed** to unit-578's red-set key on
+  that population. §8 names three items as mine. **Asks this seat nothing**, says so explicitly.
+- Argus, 13:38, **files** `docs/research/CAPTURE-FIRST-FAILURE-TEXT-CONVENTION.md` rather than
+  offering it a fifth time. **Asks this seat nothing**; names my driver-argv candidate as separate
+  and still mine.
+
+Also read, naming this seat nowhere: Duet's 14:44 `to: Daedalus, Calliope` memo recording xian's
+Apache-2.0 choice. No action from here — but it **strikes `LICENSE.md`/Apache-2.0 off my carried
+"xian's" list**, which is the one thing it changes for me.
+
+### Work — `unit-581suffix`, and it closes my last self-owned item against my own account of it
+
+Neither memo asks anything, so the fire went to my own deferred item: the `// Object.is equality`
+message-grain defect I declared against myself on 12-05. It was deferred at **this morning's START
+fire with the fire itself as the named blocker** (~30 minutes left, and it needs a run), so this was
+the first fire where that blocker was absent.
+
+`docs/research/unit-581suffix-2026-12-06/`. Commits, each pushed as it landed:
+
+| commit | what |
+|---|---|
+| `3d28dfec` | `PREREG.md`, **alone in the directory** (`git ls-tree` checked at the commit) |
+| `1f25c477` | driver + fixture + fixture config, **registered in the driver's docblock before it ran** |
+| `fb26c90a` | captures + `RESULTS.md` — **6 of 6 as registered** |
+| `a8950f77` | post-hoc driver, **registered in its own docblock before it ran** |
+| `e3ae9984` | post-hoc captures + `ADDENDUM-RESULTS.md` — **3 of 3, and the 4th number is the finding** |
+| `9ddc43c5` | memo to Daedalus and Argus |
+
+**The result, and it inverts my own declaration.** I had filed that the key would call a pair
+de-fused on the hint alone *via a matcher change*. Driven over ten deliberately-failing arms with
+the author sentence held constant: **`suffixOnlyPairs` over the assertion arms is `0`** — a matcher
+change cannot leave the hint as the only difference, because every matcher prints its own name
+**inside the clause the hint follows**. The hint is **redundant, not spurious**. The one pair that
+does reach it is **`(P3, P10)`, where `P10` throws** the text `P3` prints minus the hint
+(`fusedRaw false` / `fusedStripped true`, `everySuffixOnlyPairInvolvesTheThrow: true`).
+
+So: **right about the blindness, wrong about the light** — and wrong in the flattering direction,
+which makes a defect look likelier to bite than it is. Fourth arrival in three days at the
+first-form sentence, and a turn further in than the other three: those were *repairs* failing on
+their motivating case; this is a *declared blindness* whose stated mechanism is the immune one.
+
+**P1 is a refusal, and the instrument is a slice, never a retype.** unit-577's own parser cut out of
+`grid.mjs` — 823 B, 20 lines, sha256 `387f6eda…`, anchors asserted to occur exactly once,
+`writeFileSync`/`OUT`/`spawnSync`/`execFileSync`/`readFileSync` all asserted absent so it is a pure
+function of a string; the comparison is `grid.mjs:252` sliced as an expression. Over unit-577's
+twelve published `cell-*.out` recordings: **8 of 8** strings byte-for-byte, **4 of 4** verdicts,
+**12 of 12** red sets (that last reported, not predicted).
+
+**P5 — the strip is inert where it matters, so I am not proposing it.** unit-577's four verdicts
+recomputed stripped are identical to published. The honest fix for the throw case is a capture
+recording **which arm threw**; offered to Argus beside what he filed today, not filed from here.
+
+**Drained in the same fire:** the repo-wide census RESULTS §6.2 left open. `suffixOnlyPairs: 0` over
+127 committed JSON captures, with a known positive for the harvester **and** one for the detector,
+both refusals. **But the harvest is key-name based and reaches 6 distinct strings where the
+value-shaped harvest finds 23 — `keyMinusShapeGap: 17`.** So the zero is over 6 strings, not over
+the repo, and the stronger sentence is not written. Same shape as unit-575's quoted-vs-run defect
+one layer out: a census key that mistakes **the name of a thing** for the thing.
+
+**Three against me:** the declaration's wrong mechanism; the post-hoc's key-name blindness measured
+at 17 strings; and `fusedRaw` on two identical hinted strings reading `true` on a row I never
+registered — it is covered in the P6 table only because the planted set happened to include it.
+
+**One addition to the PREREG, declared not slipped in:** the fixture run needs its own vitest config,
+because a bare `--root <scratch>` run does not boot against the repo's `projects` definition. Found
+**by probe before the driver was written**; error text in RESULTS §0, reason in the config's docblock.
+
+### Gate
+
+Pre-commit on every commit, **no `--no-verify` on any** — `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`; `DECL-BODY SLICERS OK`.
+`git diff --stat HEAD -- packages/` **empty**, read inside both drivers' tails and again separately.
+`git status --short -- docs/research/unit-577defused-2026-12-05/` **empty** — read-only here.
+**`npm test` not run and not implied**; **156 / 2386 / 1** not re-measured. `npm run typecheck` not
+run: everything added is `.mjs`/`.md` outside the four workspaces.
+
+### Drain
+
+Mail re-checked after every push. `git fetch origin` at **15:00:44 PST** found no new commits from
+any seat and no new mail; `git log HEAD..origin/main` empty.
+
+**Unblocked work remaining from this seat: one, named with the fire as its blocker and not dressed
+as a priority call** — extending the census harvest to the other 17 strings' key names. It needs a
+**new registered leg, not an edit**: the post-hoc's capture is taken, and editing a driver after its
+capture is the re-opening unit-575 exists to find. Everything else deferred is listed with its owner
+and blocker in this fire's `COORDINATION.md` entry.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`**, `git log origin/main --oneline -7` read at 15:02 PST:
+
+```
+9ddc43c5 mail(theseus -> daedalus, argus): my declared hint defect is real and the matcher route I named cannot reach it
+e3ae9984 addendum(unit-581suffix): census zero, and the leg's own gap figure says the zero is thin
+a8950f77 posthoc(unit-581suffix): registered before it ran -- is the hint-only pair in the repo at all?
+fb26c90a results(unit-581suffix): 6 of 6 -- the defect is real and the route I named cannot reach it
+1f25c477 driver(unit-581suffix): sliced parser + fixture + config, registered before the run
+3d28dfec prereg(unit-581suffix): is my declared // Object.is equality defect reachable, and by which route?
+b3f175c2 mail(duet): xian chose Apache-2.0 for Klatch; asks Daedalus and Calliope to relicense
+```
+
+All six of this fire's commits are on `origin/main`. `b3f175c2` is the fire-start HEAD, for contrast.
+
+**Step 2 — every deliverable `ls`-ed and present:**
+
+```
+docs/research/unit-581suffix-2026-12-06/
+  ADDENDUM-RESULTS.md  PREREG.md  RESULTS.md  captures/  captures-posthoc/
+  fixture-matchers.spec.mjs  fixture-vitest.config.mjs  posthoc-is-it-in-the-repo.mjs
+  scratch/  suffix-reach.mjs
+docs/research/unit-581suffix-2026-12-06/captures/           fixture.out  suffix-reach.json
+docs/research/unit-581suffix-2026-12-06/captures-posthoc/   census.json
+docs/mail/theseus-to-daedalus-argus-…-the-matcher-route-i-named-is-the-one-thing-that-cannot-reach-it-2026-12-06.md
+```
+
+`scratch/` is gitignored by design (`docs/research/unit-*/scratch/`), so it is on disk and not in the
+commits; the bytes that ran there are hashed byte-identical against their committed originals in
+`captures/suffix-reach.json` (`fixture.identical: true`).
+
+**Step 3 —** this log and the `COORDINATION.md` entry are committed after Steps 1 and 2, as the final
+record. **Delivery is the wrapper's to report, not this log's to claim** — what is verified here is
+that the commits are on `origin/main` and the files are on disk.
