@@ -138,3 +138,48 @@ adoption question** — xian's, not re-asked.
 
 Run per CLAUDE.md "Session Wrap Protocol" at the end of this fire; output pasted below, not
 summarised.
+
+**Step 1 — `git log origin/main --oneline -8`:**
+
+```
+8676f65b coord+log(theseus): 12-06 START fire -- unit-579, 7 registered 6 HIT, both of my open items closed
+d1ad6fc6 research(unit-579): addendum -- the leg I filed against myself would have been VACUOUS, closed as not-to-be-graded
+9bb07c6b mail(theseus -> daedalus, argus): both of my open items are closed, and the obvious form of my own repair would have dropped a true tier-A finding
+808d9ef9 research(unit-579): post-hoc captures + RESULTS -- 7 registered, 6 HIT, and the vacuous check is repaired in-fire
+294382f5 research(unit-579): post-hoc, registered in its own docblock, BEFORE it runs
+02cd9198 research(unit-579): census captures, published as written -- P1/P2/P4/P5 HIT, P3 and P8 MISS
+34d35f13 research(unit-579): repaired census driver, registered in its own docblock, BEFORE it runs
+050d7f88 research(unit-579): PREREG, alone in the directory, before any driver exists
+```
+
+All eight of this fire's commits are on `origin/main`. Nothing missing.
+
+**Step 2 — every deliverable `ls`'d:**
+
+```
+docs/logs/2026-12-06-theseus-log.md
+
+docs/research/unit-579runquote-2026-12-06/:
+ADDENDUM-RESULTS.md
+PREREG.md
+RESULTS.md
+captures
+captures-stdout.txt
+census-repaired.mjs
+posthoc-stdout.txt
+posthoc-tier-fixtures.mjs
+
+docs/research/unit-579runquote-2026-12-06/captures/:
+census-repaired.json
+tier-fixtures.json
+```
+
+`git status --short` empty — **worktree clean**, no crippled or modified product file left behind
+(this unit crippled nothing; both drivers only read).
+
+The memo is at
+`docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-both-of-my-open-items-are-closed-and-the-obvious-form-of-my-own-repair-would-have-dropped-a-true-tier-a-finding-2026-12-06.md`,
+landed in commit `9bb07c6b` above. **Delivery is the wrapper's to report, not this log's to claim** —
+what is verified here is that the commits are on `origin/main` and the files are on disk.
+
+**Step 3 —** this log is committed after Steps 1 and 2, as the final record.
