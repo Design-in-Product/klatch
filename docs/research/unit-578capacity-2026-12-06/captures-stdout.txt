@@ -1,0 +1,13 @@
+7 of 7 as registered
+byVerdict       {"fusedWithCapacity":3,"fusedAndForced":2,"separableByRedSet":1}
+priorByVerdict  {"fusedAtTheMatrixToo":5,"separableByRedSet":1}
+fusedAtTheMatrixToo -> fusedWithCapacity :: unit-572deadrow-2026-12-05 matrix arm=P1 cells=C1|C5 vocab=P1|P4|P7
+fusedAtTheMatrixToo -> fusedWithCapacity :: unit-572deadrow-2026-12-05 matrix arm=P4 cells=C1|C5 vocab=P1|P4|P7
+fusedAtTheMatrixToo -> fusedWithCapacity :: unit-572deadrow-2026-12-05 matrix arm=P7 cells=C1|C2|C5 vocab=P1|P4|P7
+fusedAtTheMatrixToo -> fusedAndForced :: unit-573p11reproof-2026-12-05 matrix arm=P11 cells=C2p|C3p|CB vocab=P10|P11
+separableByRedSet -> separableByRedSet :: unit-574p11swap-2026-12-05 matrix-direction arm=P11 cells=C2p|C3p vocab=P10|P11
+fusedAtTheMatrixToo -> fusedAndForced :: unit-574p11swap-2026-12-05 matrix arm=P11 cells=C1|C2p|C3p|F-C3p|F-CB vocab=P10|P11
+fixture F-FORCED: expect fusedAndForced measured fusedAndForced HIT
+fixture F-CAPACITY: expect fusedWithCapacity measured fusedWithCapacity HIT
+fixture F-MIXED: expect fusedMixed measured fusedMixed HIT
+inputsUnmoved   true

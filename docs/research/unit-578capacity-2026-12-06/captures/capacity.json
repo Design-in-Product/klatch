@@ -1,0 +1,916 @@
+{
+ "unit": "unit-578capacity-2026-12-06",
+ "leg": "capacity",
+ "ranAt": "2026-12-06, 09:21:57",
+ "head": "8c702cd9dbcbf5cfd2103c4a95abfb5aa6800845",
+ "inputRead": "docs/research/unit-576samesentence-2026-12-05/captures/posthoc-separable-run2.json",
+ "byVerdict": {
+  "fusedWithCapacity": 3,
+  "fusedAndForced": 2,
+  "separableByRedSet": 1
+ },
+ "priorByVerdict": {
+  "fusedAtTheMatrixToo": 5,
+  "separableByRedSet": 1
+ },
+ "graded": {
+  "P1": {
+   "registered": "per-row equalRedSetPairs identical to unit-576 run 2, 6 of 6",
+   "measured": [
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P1",
+     "reproduces": true
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P4",
+     "reproduces": true
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P7",
+     "reproduces": true
+    },
+    {
+     "unit": "unit-573p11reproof-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P11",
+     "reproduces": true
+    },
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "matrix": "matrix-direction",
+     "armId": "P11",
+     "reproduces": true
+    },
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P11",
+     "reproduces": true
+    }
+   ],
+   "hit": true
+  },
+  "P2": {
+   "registered": "unit-573 matrix C2p|C3p|CB -> fusedAndForced",
+   "measured": {
+    "verdict": "fusedAndForced",
+    "pairs": [
+     {
+      "pair": [
+       "C3p",
+       "CB"
+      ],
+      "beyond": {
+       "C3p": [],
+       "CB": []
+      },
+      "forced": true
+     }
+    ]
+   },
+   "hit": true
+  },
+  "P3": {
+   "registered": "unit-574 matrix C1|C2p|C3p|F-C3p|F-CB -> fusedAndForced",
+   "measured": {
+    "verdict": "fusedAndForced",
+    "equalPairs": 6,
+    "forced": 6
+   },
+   "hit": true
+  },
+  "P4": {
+   "registered": "all three unit-572 matrix rows -> fusedWithCapacity",
+   "measured": [
+    {
+     "armId": "P1",
+     "verdict": "fusedWithCapacity",
+     "beyond": [
+      {
+       "C1": [
+        "P4",
+        "P7"
+       ],
+       "C5": [
+        "P4",
+        "P7"
+       ]
+      }
+     ]
+    },
+    {
+     "armId": "P4",
+     "verdict": "fusedWithCapacity",
+     "beyond": [
+      {
+       "C1": [
+        "P1",
+        "P7"
+       ],
+       "C5": [
+        "P1",
+        "P7"
+       ]
+      }
+     ]
+    },
+    {
+     "armId": "P7",
+     "verdict": "fusedWithCapacity",
+     "beyond": [
+      {
+       "C1": [
+        "P1",
+        "P4"
+       ],
+       "C5": [
+        "P1",
+        "P4"
+       ]
+      }
+     ]
+    }
+   ],
+   "hit": true
+  },
+  "P5": {
+   "registered": "unit-574 matrix-direction C2p|C3p -> separableByRedSet",
+   "measured": {
+    "verdict": "separableByRedSet"
+   },
+   "hit": true
+  },
+  "P6": {
+   "registered": "three synthesized fixtures land in their named branches, 3 of 3",
+   "measured": [
+    {
+     "name": "F-FORCED",
+     "expect": "fusedAndForced",
+     "measured": "fusedAndForced",
+     "hit": true
+    },
+    {
+     "name": "F-CAPACITY",
+     "expect": "fusedWithCapacity",
+     "measured": "fusedWithCapacity",
+     "hit": true
+    },
+    {
+     "name": "F-MIXED",
+     "expect": "fusedMixed",
+     "measured": "fusedMixed",
+     "hit": true
+    }
+   ],
+   "hit": true
+  },
+  "P7": {
+   "registered": "armInEveryRedSet true for all 6 real findings (the selector control, graded alone)",
+   "measured": [
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P1",
+     "armInEveryRedSet": true
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P4",
+     "armInEveryRedSet": true
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P7",
+     "armInEveryRedSet": true
+    },
+    {
+     "unit": "unit-573p11reproof-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P11",
+     "armInEveryRedSet": true
+    },
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "matrix": "matrix-direction",
+     "armId": "P11",
+     "armInEveryRedSet": true
+    },
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "matrix": "matrix",
+     "armId": "P11",
+     "armInEveryRedSet": true
+    }
+   ],
+   "hit": true
+  }
+ },
+ "reportedNotPredicted": {
+  "captureRedVocabulary": [
+   {
+    "unit": "unit-572deadrow-2026-12-05",
+    "matrix": "matrix",
+    "vocab": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   {
+    "unit": "unit-572deadrow-2026-12-05",
+    "matrix": "matrix",
+    "vocab": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   {
+    "unit": "unit-572deadrow-2026-12-05",
+    "matrix": "matrix",
+    "vocab": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   {
+    "unit": "unit-573p11reproof-2026-12-05",
+    "matrix": "matrix",
+    "vocab": [
+     "P10",
+     "P11"
+    ]
+   },
+   {
+    "unit": "unit-574p11swap-2026-12-05",
+    "matrix": "matrix-direction",
+    "vocab": [
+     "P10",
+     "P11"
+    ]
+   },
+   {
+    "unit": "unit-574p11swap-2026-12-05",
+    "matrix": "matrix",
+    "vocab": [
+     "P10",
+     "P11"
+    ]
+   }
+  ],
+  "captureLevelCheckDisagreesWithPairLevel": [
+   {
+    "unit": "unit-573p11reproof-2026-12-05",
+    "matrix": "matrix",
+    "armId": "P11",
+    "captureRedVocabulary": [
+     "P10",
+     "P11"
+    ],
+    "pairLevel": "fusedAndForced"
+   },
+   {
+    "unit": "unit-574p11swap-2026-12-05",
+    "matrix": "matrix",
+    "armId": "P11",
+    "captureRedVocabulary": [
+     "P10",
+     "P11"
+    ],
+    "pairLevel": "fusedAndForced"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "armId": "P1",
+   "armTitle": "P1: a placeholder deleted mid-round never gets a model call",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "redSets": {
+    "C1": [
+     "P1",
+     "P4",
+     "P7"
+    ],
+    "C5": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "priorVerdict": "fusedAtTheMatrixToo",
+   "priorEqualRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalitiesReproduce": true,
+   "pairs": [
+    {
+     "pair": [
+      "C1",
+      "C5"
+     ],
+     "beyond": {
+      "C1": [
+       "P4",
+       "P7"
+      ],
+      "C5": [
+       "P4",
+       "P7"
+      ]
+     },
+     "forced": false
+    }
+   ],
+   "verdict": "fusedWithCapacity",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P1",
+    "P4",
+    "P7"
+   ],
+   "captureVocabularySaysCapacity": true
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "armId": "P4",
+   "armTitle": "P4: the vanished entity's answer does not become the next entity's context",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "redSets": {
+    "C1": [
+     "P1",
+     "P4",
+     "P7"
+    ],
+    "C5": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "priorVerdict": "fusedAtTheMatrixToo",
+   "priorEqualRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalitiesReproduce": true,
+   "pairs": [
+    {
+     "pair": [
+      "C1",
+      "C5"
+     ],
+     "beyond": {
+      "C1": [
+       "P1",
+       "P7"
+      ],
+      "C5": [
+       "P1",
+       "P7"
+      ]
+     },
+     "forced": false
+    }
+   ],
+   "verdict": "fusedWithCapacity",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P1",
+    "P4",
+    "P7"
+   ],
+   "captureVocabularySaysCapacity": true
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "armId": "P7",
+   "armTitle": "P7: deleting the MIDDLE placeholder skips that entity and runs the next",
+   "cells": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "redSets": {
+    "C1": [
+     "P1",
+     "P4",
+     "P7"
+    ],
+    "C2": [
+     "P4",
+     "P7"
+    ],
+    "C5": [
+     "P1",
+     "P4",
+     "P7"
+    ]
+   },
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "priorVerdict": "fusedAtTheMatrixToo",
+   "priorEqualRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalRedSetPairs": [
+    [
+     "C1",
+     "C5"
+    ]
+   ],
+   "equalitiesReproduce": true,
+   "pairs": [
+    {
+     "pair": [
+      "C1",
+      "C5"
+     ],
+     "beyond": {
+      "C1": [
+       "P1",
+       "P4"
+      ],
+      "C5": [
+       "P1",
+       "P4"
+      ]
+     },
+     "forced": false
+    }
+   ],
+   "verdict": "fusedWithCapacity",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P1",
+    "P4",
+    "P7"
+   ],
+   "captureVocabularySaysCapacity": true
+  },
+  {
+   "unit": "unit-573p11reproof-2026-12-05",
+   "matrix": "matrix",
+   "armId": "P11",
+   "armTitle": "P11: deleting a never-started placeholder does not cancel the round",
+   "cells": [
+    "C2p",
+    "C3p",
+    "CB"
+   ],
+   "redSets": {
+    "C2p": [
+     "P10",
+     "P11"
+    ],
+    "C3p": [
+     "P11"
+    ],
+    "CB": [
+     "P11"
+    ]
+   },
+   "redSetSource": "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json",
+   "priorVerdict": "fusedAtTheMatrixToo",
+   "priorEqualRedSetPairs": [
+    [
+     "C3p",
+     "CB"
+    ]
+   ],
+   "equalRedSetPairs": [
+    [
+     "C3p",
+     "CB"
+    ]
+   ],
+   "equalitiesReproduce": true,
+   "pairs": [
+    {
+     "pair": [
+      "C3p",
+      "CB"
+     ],
+     "beyond": {
+      "C3p": [],
+      "CB": []
+     },
+     "forced": true
+    }
+   ],
+   "verdict": "fusedAndForced",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P10",
+    "P11"
+   ],
+   "captureVocabularySaysCapacity": true
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix-direction",
+   "armId": "P11",
+   "armTitle": "P11: deleting a never-started placeholder does not cancel the round",
+   "cells": [
+    "C2p",
+    "C3p"
+   ],
+   "redSets": {
+    "C2p": [
+     "P10",
+     "P11"
+    ],
+    "C3p": [
+     "P11"
+    ]
+   },
+   "redSetSource": "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json",
+   "priorVerdict": "separableByRedSet",
+   "priorEqualRedSetPairs": [],
+   "equalRedSetPairs": [],
+   "equalitiesReproduce": true,
+   "pairs": [],
+   "verdict": "separableByRedSet",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P10",
+    "P11"
+   ],
+   "captureVocabularySaysCapacity": true
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix",
+   "armId": "P11",
+   "armTitle": "P11: deleting a never-started placeholder does not cancel the round",
+   "cells": [
+    "C1",
+    "C2p",
+    "C3p",
+    "F-C3p",
+    "F-CB"
+   ],
+   "redSets": {
+    "C1": [
+     "P11"
+    ],
+    "C2p": [
+     "P10",
+     "P11"
+    ],
+    "C3p": [
+     "P11"
+    ],
+    "F-C3p": [
+     "P11"
+    ],
+    "F-CB": [
+     "P11"
+    ]
+   },
+   "redSetSource": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "priorVerdict": "fusedAtTheMatrixToo",
+   "priorEqualRedSetPairs": [
+    [
+     "C1",
+     "C3p"
+    ],
+    [
+     "C1",
+     "F-C3p"
+    ],
+    [
+     "C1",
+     "F-CB"
+    ],
+    [
+     "C3p",
+     "F-C3p"
+    ],
+    [
+     "C3p",
+     "F-CB"
+    ],
+    [
+     "F-C3p",
+     "F-CB"
+    ]
+   ],
+   "equalRedSetPairs": [
+    [
+     "C1",
+     "C3p"
+    ],
+    [
+     "C1",
+     "F-C3p"
+    ],
+    [
+     "C1",
+     "F-CB"
+    ],
+    [
+     "C3p",
+     "F-C3p"
+    ],
+    [
+     "C3p",
+     "F-CB"
+    ],
+    [
+     "F-C3p",
+     "F-CB"
+    ]
+   ],
+   "equalitiesReproduce": true,
+   "pairs": [
+    {
+     "pair": [
+      "C1",
+      "C3p"
+     ],
+     "beyond": {
+      "C1": [],
+      "C3p": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "C1",
+      "F-C3p"
+     ],
+     "beyond": {
+      "C1": [],
+      "F-C3p": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "C1",
+      "F-CB"
+     ],
+     "beyond": {
+      "C1": [],
+      "F-CB": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "C3p",
+      "F-C3p"
+     ],
+     "beyond": {
+      "C3p": [],
+      "F-C3p": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "C3p",
+      "F-CB"
+     ],
+     "beyond": {
+      "C3p": [],
+      "F-CB": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "F-C3p",
+      "F-CB"
+     ],
+     "beyond": {
+      "F-C3p": [],
+      "F-CB": []
+     },
+     "forced": true
+    }
+   ],
+   "verdict": "fusedAndForced",
+   "armInEveryRedSet": true,
+   "captureRedVocabulary": [
+    "P10",
+    "P11"
+   ],
+   "captureVocabularySaysCapacity": true
+  }
+ ],
+ "fixtures": [
+  {
+   "name": "F-FORCED",
+   "expect": "fusedAndForced",
+   "row": {
+    "cells": [
+     "X1",
+     "X2"
+    ],
+    "redSets": {
+     "X1": [
+      "P11"
+     ],
+     "X2": [
+      "P11"
+     ]
+    }
+   },
+   "measured": "fusedAndForced",
+   "equalRedSetPairs": [
+    [
+     "X1",
+     "X2"
+    ]
+   ],
+   "pairs": [
+    {
+     "pair": [
+      "X1",
+      "X2"
+     ],
+     "beyond": {
+      "X1": [],
+      "X2": []
+     },
+     "forced": true
+    }
+   ],
+   "hit": true
+  },
+  {
+   "name": "F-CAPACITY",
+   "expect": "fusedWithCapacity",
+   "row": {
+    "cells": [
+     "X1",
+     "X2"
+    ],
+    "redSets": {
+     "X1": [
+      "P11",
+      "PX"
+     ],
+     "X2": [
+      "PX",
+      "P11"
+     ]
+    }
+   },
+   "measured": "fusedWithCapacity",
+   "equalRedSetPairs": [
+    [
+     "X1",
+     "X2"
+    ]
+   ],
+   "pairs": [
+    {
+     "pair": [
+      "X1",
+      "X2"
+     ],
+     "beyond": {
+      "X1": [
+       "PX"
+      ],
+      "X2": [
+       "PX"
+      ]
+     },
+     "forced": false
+    }
+   ],
+   "hit": true
+  },
+  {
+   "name": "F-MIXED",
+   "expect": "fusedMixed",
+   "row": {
+    "cells": [
+     "X1",
+     "X2",
+     "X3",
+     "X4"
+    ],
+    "redSets": {
+     "X1": [
+      "P11"
+     ],
+     "X2": [
+      "P11"
+     ],
+     "X3": [
+      "P11",
+      "PX"
+     ],
+     "X4": [
+      "PX",
+      "P11"
+     ]
+    }
+   },
+   "measured": "fusedMixed",
+   "equalRedSetPairs": [
+    [
+     "X1",
+     "X2"
+    ],
+    [
+     "X3",
+     "X4"
+    ]
+   ],
+   "pairs": [
+    {
+     "pair": [
+      "X1",
+      "X2"
+     ],
+     "beyond": {
+      "X1": [],
+      "X2": []
+     },
+     "forced": true
+    },
+    {
+     "pair": [
+      "X3",
+      "X4"
+     ],
+     "beyond": {
+      "X3": [
+       "PX"
+      ],
+      "X4": [
+       "PX"
+      ]
+     },
+     "forced": false
+    }
+   ],
+   "hit": true
+  }
+ ],
+ "summary": "7 of 7 as registered",
+ "gate": {
+  "hashesBefore": {
+   "docs/research/unit-576samesentence-2026-12-05/captures/posthoc-separable-run2.json": "860cf068e147b86b3328d42e3d86fdac0d828c2c7f561c011eb9c71cd00ccac1",
+   "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json": "a2800838ebe21bb5e15aa2d5f4e2f16e542dc1c5ee39363546ff23e2ceace2e1",
+   "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json": "b2092daf622984ed10290aee76cdcc0512b9ff0e935b0cb0334208925d9bf8e8",
+   "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json": "29d91674704a531b75863a059998b95153e2c720e542b1b24d8c8bcdd80548ce",
+   "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json": "0dc87b4015db12c06308bd92b776978554fafa01421380586181a66ac6c98003"
+  },
+  "hashesAfter": {
+   "docs/research/unit-576samesentence-2026-12-05/captures/posthoc-separable-run2.json": "860cf068e147b86b3328d42e3d86fdac0d828c2c7f561c011eb9c71cd00ccac1",
+   "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json": "a2800838ebe21bb5e15aa2d5f4e2f16e542dc1c5ee39363546ff23e2ceace2e1",
+   "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json": "b2092daf622984ed10290aee76cdcc0512b9ff0e935b0cb0334208925d9bf8e8",
+   "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json": "29d91674704a531b75863a059998b95153e2c720e542b1b24d8c8bcdd80548ce",
+   "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json": "0dc87b4015db12c06308bd92b776978554fafa01421380586181a66ac6c98003"
+  },
+  "inputsUnmoved": true,
+  "gitStatusShort": "?? docs/research/unit-578capacity-2026-12-06/captures-stdout.txt"
+ }
+}
