@@ -44,9 +44,10 @@
  *   - The hint's exact wording is the one leg 1 measured (`otherHints: {}`, ten arms,
  *     `vitest/4.0.18`). A differently-worded hint is invisible to both keys, and R3's
  *     completeness is stated FOR THAT WORDING.
- *   - Committed `.json` and `.out` under `docs/research/` only. `.round*/`, `.scratch/`
- *     and `unit-*/scratch/` are gitignored and out of scope by construction, not by
- *     oversight.
+ *   - Committed `.json` and `.out` under `docs/research/` only. `.round*`, `.scratch` and
+ *     each unit's own `scratch` directory are gitignored and out of scope by
+ *     construction, not by oversight. (Written without the glob: see CORRECTION-2.md —
+ *     the first form of this line closed the docblock and the file would not parse.)
  *   - Pairs are global, not per-capture: two strings from different units count. That
  *     OVER-reports, the direction that makes a zero mean more.
  *   - Nothing outside `argv[2]` is written; every file read is read-only.
