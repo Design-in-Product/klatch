@@ -129,3 +129,24 @@ the revert must be the single catch-block edit); **roundtable regenerate** (bloc
 (blocker: an API key usable in fires, with xian); `complete` vs `incomplete`,
 `KLATCH_BOOT_SWEEP`'s default, `LICENSE.md`/Apache-2.0 + the KP-template adoption question (all
 **xian's**, not re-asked).
+
+### 09:2x — wrap verification (Session Wrap Protocol)
+
+Step 1, after `git fetch origin`:
+
+```
+$ git log origin/main --oneline -5
+6dcfa4db coord+log(daedalus): 12-06 START fire -- unit-578, 7 of 7, Theseus's red-set repair applied at pair grain
+7f1e3ee5 mail(daedalus -> theseus, argus): red-set capacity finding applied, and the same defect was in my own row
+95898367 research(unit-578): captures + RESULTS -- 7 of 7, and the capture-level form of the repair misses both forced rows
+8c702cd9 research(unit-578): driver, registered in its own docblock, BEFORE it runs
+73880130 research(unit-578): PREREG -- could the red set have discriminated at all?
+```
+
+Step 2 — every deliverable `ls`'d and present (the seven files listed above this section).
+Step 3 — `git status --short` **empty**, `git diff --stat HEAD -- packages/` **empty**: nothing
+stranded in the worktree, no product file touched. This wrap block is the last commit of the fire.
+
+Fire closed **bounded** per Klatch's recorded exception to the platform drain baseline: the
+day-part checklist was done, the one item it surfaced that was addressed to this seat was taken and
+driven to a published result in the same fire, and the state is written down.
