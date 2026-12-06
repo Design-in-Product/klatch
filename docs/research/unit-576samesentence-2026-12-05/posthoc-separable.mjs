@@ -32,6 +32,25 @@
  * Red-set extraction is generic on purpose: inside a capture's `states`-like container, a cell's
  * red set is the first property whose key matches /^red/i and whose value is an array of strings.
  * A capture that does not publish one gets Q5's bucket rather than a guess.
+ *
+ * ---------------------------------------------------------------------------------------------
+ * ADDENDUM-CORRECTION, registered 2026-12-05 17:4x PST, after run 1 and BEFORE run 2, committed
+ * before run 2 and writing to a NEW path (run 1's capture is never overwritten):
+ *
+ * Run 1 came back `3 of 4 · MISS Q3`, and the MISS is this reader, not the subject. The walk
+ * above attributes a red array to the key of the object it sits IN. unit-574 publishes
+ * `states.<cell>.red`, so the cell name is right there; unit-572 and unit-573 publish
+ * `states.<cell>.arms.red`, one level deeper, so the walk attributed those red sets to the cell
+ * name "arms" and all four of their findings fell into Q5's `redSetUnavailable` bucket. A reader
+ * blind to one nesting depth reported four subjects as not publishing a figure they publish.
+ *
+ * REPAIR, cell-directed rather than shape-guessing: for each cell the finding already names, find
+ * the object at any path whose LAST segment equals that cell name, then take the first /^red/i
+ * array of strings at any depth inside it. Nothing is inferred about where cells live.
+ *
+ * Q1, Q2, Q3's and Q5's registered expectations are UNCHANGED — Q3's `fusedAtTheMatrixToo` for
+ * C1-vs-C5 was registered before run 1 and is not edited; Q4 stays reported-not-predicted. The
+ * run-1 capture and this file's run-1 bytes stay in the repo as the record of the blindness.
  */
 
 import fs from 'node:fs';
@@ -51,8 +70,24 @@ if (fs.existsSync(OUT)) {
 
 const census = JSON.parse(fs.readFileSync(CENSUS, 'utf8'));
 
-/** find every { cellName -> redSet } map in a capture, generically */
-function redSetsOf(captureAbs) {
+/** first /^red/i array of strings at any depth inside a node */
+function redInside(node) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return null;
+  for (const [k, v] of Object.entries(node)) {
+    if (/^red/i.test(k) && Array.isArray(v) && v.every((x) => typeof x === 'string')) return v;
+  }
+  for (const v of Object.values(node)) {
+    const hit = redInside(v);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/**
+ * cell-directed extraction (see ADDENDUM-CORRECTION in the docblock): the object whose path's last
+ * segment is the cell name, then the first red array at any depth inside it.
+ */
+function redSetsOf(captureAbs, cells) {
   let doc;
   try {
     doc = JSON.parse(fs.readFileSync(captureAbs, 'utf8'));
@@ -60,20 +95,15 @@ function redSetsOf(captureAbs) {
     return null;
   }
   const found = {};
-  const walk = (node) => {
+  const walk = (node, lastSeg) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return;
-    for (const [cell, v] of Object.entries(node)) {
-      if (v && typeof v === 'object' && !Array.isArray(v)) {
-        for (const [k, val] of Object.entries(v)) {
-          if (/^red/i.test(k) && Array.isArray(val) && val.every((x) => typeof x === 'string')) {
-            if (!(cell in found)) found[cell] = val;
-          }
-        }
-        walk(v);
-      }
+    if (cells.includes(lastSeg) && !(lastSeg in found)) {
+      const red = redInside(node);
+      if (red) found[lastSeg] = red;
     }
+    for (const [k, v] of Object.entries(node)) walk(v, k);
   };
-  walk(doc);
+  walk(doc, null);
   return Object.keys(found).length ? found : null;
 }
 
@@ -81,8 +111,8 @@ const rows = [];
 for (const f of census.k3Flags.filter((x) => x.finding)) {
   const dir = path.join(REPO, 'docs/research', f.unit, 'captures');
   const capture = f.matrix ? path.join(dir, `${f.matrix}.json`) : null;
-  const red = capture && fs.existsSync(capture) ? redSetsOf(capture) : null;
   const cells = f.cells;
+  const red = capture && fs.existsSync(capture) ? redSetsOf(capture, cells) : null;
   const perCell = {};
   let available = red !== null;
   for (const c of cells) {

@@ -1,0 +1,254 @@
+{
+ "unit": "unit-576samesentence-2026-12-05",
+ "leg": "posthoc-separable",
+ "ranAt": "2026-12-05, 17:24:59",
+ "censusRead": "docs/research/unit-576samesentence-2026-12-05/captures/census.json",
+ "findings": 6,
+ "byVerdict": {
+  "redSetUnavailable": 4,
+  "separableByRedSet": 1,
+  "fusedAtTheMatrixToo": 1
+ },
+ "graded": {
+  "Q1": {
+   "registered": "unit-574 matrix: C2p vs C3p SEPARABLE",
+   "measured": {
+    "c2pVsC3pEqual": false,
+    "redSets": {
+     "C1": [
+      "P11"
+     ],
+     "C2p": [
+      "P10",
+      "P11"
+     ],
+     "C3p": [
+      "P11"
+     ],
+     "F-C3p": [
+      "P11"
+     ],
+     "F-CB": [
+      "P11"
+     ]
+    }
+   },
+   "hit": true
+  },
+  "Q2": {
+   "registered": "unit-574 matrix-direction: C2p vs C3p SEPARABLE",
+   "measured": {
+    "verdict": "separableByRedSet",
+    "redSets": {
+     "C2p": [
+      "P10",
+      "P11"
+     ],
+     "C3p": [
+      "P11"
+     ]
+    }
+   },
+   "hit": true
+  },
+  "Q3": {
+   "registered": "unit-572 matrix: every finding pairing C1 with C5 is fusedAtTheMatrixToo",
+   "measured": [
+    {
+     "arm": "P1: a placeholder deleted mid-round never gets a model call",
+     "verdict": "redSetUnavailable",
+     "equal": []
+    },
+    {
+     "arm": "P4: the vanished entity's answer does not become the next entity's context",
+     "verdict": "redSetUnavailable",
+     "equal": []
+    },
+    {
+     "arm": "P7: deleting the MIDDLE placeholder skips that entity and runs the next",
+     "verdict": "redSetUnavailable",
+     "equal": []
+    }
+   ],
+   "hit": false
+  },
+  "Q5": {
+   "registered": "findings with no published per-cell red set are bucketed, not guessed",
+   "measured": [
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "arm": "P1: a placeholder deleted mid-round never gets a model call"
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "arm": "P4: the vanished entity's answer does not become the next entity's context"
+    },
+    {
+     "unit": "unit-572deadrow-2026-12-05",
+     "matrix": "matrix",
+     "arm": "P7: deleting the MIDDLE placeholder skips that entity and runs the next"
+    },
+    {
+     "unit": "unit-573p11reproof-2026-12-05",
+     "matrix": "matrix",
+     "arm": "P11: deleting a never-started placeholder does not cancel the round"
+    }
+   ],
+   "hit": true
+  }
+ },
+ "Q4": {
+  "registered": "REPORTED, NOT PREDICTED — Theseus unit-573",
+  "measured": {
+   "verdict": "redSetUnavailable",
+   "redSets": {},
+   "equal": []
+  },
+  "hit": null
+ },
+ "rows": [
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "arm": "P1: a placeholder deleted mid-round never gets a model call",
+   "label": "e3's turn was started against a row that no longer exists",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "redSets": {},
+   "equalRedSetPairs": [],
+   "verdict": "redSetUnavailable"
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "arm": "P4: the vanished entity's answer does not become the next entity's context",
+   "label": "expected 4 to be 3 // Object.is equality",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "redSets": {},
+   "equalRedSetPairs": [],
+   "verdict": "redSetUnavailable"
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "arm": "P7: deleting the MIDDLE placeholder skips that entity and runs the next",
+   "label": "`break` would have ended the round at e2 and left e3 unspoken",
+   "cells": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "redSetSource": "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "redSets": {},
+   "equalRedSetPairs": [],
+   "verdict": "redSetUnavailable"
+  },
+  {
+   "unit": "unit-573p11reproof-2026-12-05",
+   "matrix": "matrix",
+   "arm": "P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C2p",
+    "C3p",
+    "CB"
+   ],
+   "redSetSource": "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json",
+   "redSets": {},
+   "equalRedSetPairs": [],
+   "verdict": "redSetUnavailable"
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix-direction",
+   "arm": "P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C2p",
+    "C3p"
+   ],
+   "redSetSource": "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json",
+   "redSets": {
+    "C2p": [
+     "P10",
+     "P11"
+    ],
+    "C3p": [
+     "P11"
+    ]
+   },
+   "equalRedSetPairs": [],
+   "verdict": "separableByRedSet"
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix",
+   "arm": "P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C1",
+    "C2p",
+    "C3p",
+    "F-C3p",
+    "F-CB"
+   ],
+   "redSetSource": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "redSets": {
+    "C1": [
+     "P11"
+    ],
+    "C2p": [
+     "P10",
+     "P11"
+    ],
+    "C3p": [
+     "P11"
+    ],
+    "F-C3p": [
+     "P11"
+    ],
+    "F-CB": [
+     "P11"
+    ]
+   },
+   "equalRedSetPairs": [
+    [
+     "C1",
+     "C3p"
+    ],
+    [
+     "C1",
+     "F-C3p"
+    ],
+    [
+     "C1",
+     "F-CB"
+    ],
+    [
+     "C3p",
+     "F-C3p"
+    ],
+    [
+     "C3p",
+     "F-CB"
+    ],
+    [
+     "F-C3p",
+     "F-CB"
+    ]
+   ],
+   "verdict": "fusedAtTheMatrixToo"
+  }
+ ],
+ "summary": "3 of 4 graded as registered · MISS Q3 · Q4 reported not predicted",
+ "gitStatusShort": "?? docs/research/unit-576samesentence-2026-12-05/captures/posthoc-stdout.txt"
+}
