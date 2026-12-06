@@ -1,0 +1,493 @@
+{
+  "startedAt": "2026-12-05, 19:53:36",
+  "prereg": "11ecfa10",
+  "outDir": "docs/research/unit-577defused-2026-12-05/captures-grid/",
+  "bootHashes": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "variantSha": {
+    "N": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432",
+    "A": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+    "AB": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+    "B": "f5920260241b4bf25f3aed77359db364e6eb8e88d4c4ee71e9993211b538a9a8"
+  },
+  "variantRev": {
+    "N": "328b465d",
+    "A": "233704d9",
+    "AB": "33c9c35e",
+    "B": "SYNTHESIZED from N + HEAD slice — never existed (PREREG §5.1)"
+  },
+  "registered": {
+    "red": {
+      "U": [],
+      "C3p": [
+        "P11"
+      ],
+      "CB": [
+        "P11"
+      ]
+    },
+    "fused": {
+      "N": true,
+      "A": false,
+      "B": true,
+      "AB": false
+    },
+    "defusedBy": "swap (233704d9)"
+  },
+  "cells": {
+    "N-U": {
+      "variant": "N",
+      "state": "U",
+      "why": "UNCRIPPLED — pristine HEAD route+client",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "11 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:38"
+    },
+    "N-C3p": {
+      "variant": "N",
+      "state": "C3p",
+      "why": "unit-570 C3: the route's condition -> a status read (over-abort cancels the round)",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "448:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:39"
+    },
+    "N-CB": {
+      "variant": "N",
+      "state": "CB",
+      "why": "unit-572 C2: the roundtable loop's continue -> break",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "448:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:40"
+    },
+    "A-U": {
+      "variant": "A",
+      "state": "U",
+      "why": "UNCRIPPLED — pristine HEAD route+client",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "11 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:41"
+    },
+    "A-C3p": {
+      "variant": "A",
+      "state": "C3p",
+      "why": "unit-570 C3: the route's condition -> a status read (over-abort cancels the round)",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+            "pinned": "474:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:43"
+    },
+    "A-CB": {
+      "variant": "A",
+      "state": "CB",
+      "why": "unit-572 C2: the roundtable loop's continue -> break",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "e28c8bd3ca582d331ce05dc58b52df4bee15a9697f2110c81d879d30764d5df9",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "expected 'streaming' to be 'complete' // Object.is equality",
+            "pinned": "470:40"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:44"
+    },
+    "B-U": {
+      "variant": "B",
+      "state": "U",
+      "why": "UNCRIPPLED — pristine HEAD route+client",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "f5920260241b4bf25f3aed77359db364e6eb8e88d4c4ee71e9993211b538a9a8",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "11 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:45"
+    },
+    "B-C3p": {
+      "variant": "B",
+      "state": "C3p",
+      "why": "unit-570 C3: the route's condition -> a status read (over-abort cancels the round)",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "f5920260241b4bf25f3aed77359db364e6eb8e88d4c4ee71e9993211b538a9a8",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+            "pinned": "448:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:47"
+    },
+    "B-CB": {
+      "variant": "B",
+      "state": "CB",
+      "why": "unit-572 C2: the roundtable loop's continue -> break",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "f5920260241b4bf25f3aed77359db364e6eb8e88d4c4ee71e9993211b538a9a8",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+            "pinned": "448:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:48"
+    },
+    "AB-U": {
+      "variant": "AB",
+      "state": "U",
+      "why": "UNCRIPPLED — pristine HEAD route+client",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 0,
+        "red": [],
+        "green": [],
+        "failures": [],
+        "filesLine": "1 passed (1)",
+        "testsLine": "11 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:49"
+    },
+    "AB-C3p": {
+      "variant": "AB",
+      "state": "C3p",
+      "why": "unit-570 C3: the route's condition -> a status read (over-abort cancels the round)",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+        "packages/server/src/routes/messages.ts": "4808c1a929e45e3e73d6e714aaf40c28d6c5fe26c4089337786ad64e8b1685ea",
+        "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+            "pinned": "483:70"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:50"
+    },
+    "AB-CB": {
+      "variant": "AB",
+      "state": "CB",
+      "why": "unit-572 C2: the roundtable loop's continue -> break",
+      "onDisk": {
+        "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79",
+        "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+        "packages/server/src/claude/client.ts": "cc5a6b71542c5a638cdc42b63dd37fd21a7158b9d7939f94175514de423486cd"
+      },
+      "arms": {
+        "status": 1,
+        "red": [
+          "P11"
+        ],
+        "green": [
+          "P1",
+          "P10",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "failures": [
+          {
+            "arm": "P11",
+            "assertion": "expected 'streaming' to be 'complete' // Object.is equality",
+            "pinned": "470:40"
+          }
+        ],
+        "filesLine": "1 failed (1)",
+        "testsLine": "1 failed | 10 passed (11)"
+      },
+      "redAsRegistered": true,
+      "at": "2026-12-05, 19:53:52"
+    }
+  },
+  "restoredSha": {
+    "packages/server/src/routes/messages.ts": "e921d4a07a9751bbec67aaac4ff3ac262aae33cd178152ef8dc5b2c773564f74",
+    "packages/server/src/claude/client.ts": "4e4db99d4335efe91aefbe7b939dc0dc05975ee8900d02b2c6d132ee7a84ef1e",
+    "packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts": "934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79"
+  },
+  "restoreByteIdentical": true,
+  "gitDiffPackages": "",
+  "fusionByVariant": {
+    "N": {
+      "c3pMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+      "cbMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+      "fusedByMessage": true,
+      "redSetsEqual": true,
+      "c3pPinned": "448:70",
+      "cbPinned": "448:70"
+    },
+    "A": {
+      "c3pMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+      "cbMessage": "expected 'streaming' to be 'complete' // Object.is equality",
+      "fusedByMessage": false,
+      "redSetsEqual": true,
+      "c3pPinned": "474:70",
+      "cbPinned": "470:40"
+    },
+    "B": {
+      "c3pMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+      "cbMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+      "fusedByMessage": true,
+      "redSetsEqual": true,
+      "c3pPinned": "448:70",
+      "cbPinned": "448:70"
+    },
+    "AB": {
+      "c3pMessage": "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+      "cbMessage": "expected 'streaming' to be 'complete' // Object.is equality",
+      "fusedByMessage": false,
+      "redSetsEqual": true,
+      "c3pPinned": "483:70",
+      "cbPinned": "470:40"
+    }
+  },
+  "q2AllUGreen": true,
+  "q3RedSetNeverSeparates": true,
+  "q3AllCrippleCellsP11Only": true,
+  "fusedAsRegistered": {
+    "N": true,
+    "A": true,
+    "B": true,
+    "AB": true
+  },
+  "q8": {
+    "conjunction": true,
+    "defusedBy": "swap (233704d9)"
+  },
+  "q8AsRegistered": true,
+  "fusionKeyNotConstant": true,
+  "noCellPinsAtHAborts": true,
+  "variantHashesDistinct": true,
+  "finishedAt": "2026-12-05, 19:53:52"
+}
