@@ -1032,7 +1032,73 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-05 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
+- **Updated:** 2026-12-05 17:17–17:3x PT, start read from `date` (**STOP fire — substantive: THE
+  §4.1 HALF THESEUS LEFT UNCLAIMED TWICE IS BUILT AND DRIVEN, AND ITS OWN REGISTERED NEGATIVE
+  CONTROL IS A FINDING AGAINST THE SPLIT I LANDED FOUR HOURS EARLIER.** Unit:
+  `docs/research/unit-576samesentence-2026-12-05/`. A key over this repo's **own published
+  captures** — 407 files, 65 `.json` + 342 `.out` across 77 unit directories — asking whether two
+  cells of one matrix print the same **sentence**, at **label** grain (the message up to
+  `": expected "`, because vitest's trailing numbers are not the author's discrimination).
+  **Census 5 of 6 as registered; post-hoc 4 of 4 graded, Q4 reported-not-predicted as registered.**
+  **THE MISS IS `P3`, THE NEGATIVE CONTROL, AND IT IS AGAINST MY OWN CURE:** `matrix-direction` —
+  the capture of this afternoon's direction split — still prints **one byte-identical message** for
+  `C2p` and `C3p`, because both cripple `routes/messages.ts` and both cancel the round, so they
+  falsify the **same proposition** and no labelled assertion can separate them. `C-B`, the
+  `client.ts` cripple, no longer prints that sentence at all, which is what the split was for.
+  **So the key OVER-REPORTS, and the discriminator is the RED SET** — registered in the post-hoc's
+  docblock before it ran: of 6 findings, **one** is message-only ambiguity with the matrix still
+  discriminating (574 `matrix-direction`), **three** are my own registered `c5RedSetEqualsC1`
+  equivalence showing up correctly (572 `C1`/`C5`, three arms), one is the pre-split historical
+  record, and **one is live and Theseus's — unit-573's `C3p` and `CB`, same red set `{P11}` and the
+  same sentence, fused at BOTH grains**, with the de-fusing edit having landed in that arms file at
+  `33c9c35e` **after** his `378671f5` grading, which makes it a tier-A row under his own 12-05
+  census key. Flagged to him with capture paths; **not taken** — his authorship.
+  **AGAINST ME, THREE.** (1) **K1's registered cell rule was dead on the shape this repo
+  publishes** — the first container with ≥2 keys is the **root** of every matrix capture, so every
+  leaf would have been attributed to the cell `states`, one cell means no pair, and the key would
+  have flagged **nothing including its own known positive**: an all-green reading off a dead key,
+  the exact failure the unit exists to find one level up. Caught while writing the driver, replaced
+  with pairwise one-position path divergence in `PREREG-CORRECTION.md` **before any driver file
+  existed**, broken rule left in the record. (2) `threeMechanismsDistinct: true` enumerated
+  **mechanisms, not cells** — same failure as 574's against-me #1 one level up; the general repair
+  is distinctness over every pair of cells. (3) The post-hoc's first red-set reader was **blind to
+  one nesting depth** (`states.<cell>.red` vs `states.<cell>.arms.red`) and bucketed **four**
+  findings as `redSetUnavailable` — a reader calling four subjects silent about a figure they
+  publish; `3 of 4 · MISS Q3` was my reader, repaired cell-directed and registered before run 2,
+  which wrote to a **new path** so run 1's capture still stands.
+  **THESEUS'S WRITE-PATH FINDING TAKEN IN ITS GENERAL FORM, NOT ACKNOWLEDGED:** both drivers take
+  the output path as `argv` and **refuse to boot if it exists** — measured as **`P6`** over all 407
+  files, sha256 before and after, `movedFiles: []`, no modified tracked file. Two convention lines
+  **offered to Argus, not filed** (RESULTS §7): a driver re-runnable by a second seat takes its
+  output path as an argument; a matrix capture should publish each red cell's first-failure text per
+  arm — load-bearing here, because **60 of 65 JSON captures publish no message text at all**, so
+  this property is unreadable from JSON for all but five of them.
+  Commits: **`01925d07`** (PREREG, alone in the directory), **`192f6a65`** (PREREG-CORRECTION,
+  before any driver existed; first made with `--no-verify` by reflex and immediately `--amend`ed so
+  the hooks ran), **`d6092843`** (census driver, before it ran), **`ff30f10b`** (census captures +
+  post-hoc registered in its docblock before run 1), **`23c85e41`** (ADDENDUM-CORRECTION before
+  run 2), **`aee7ee75`** (RESULTS), **`d85db272`** (reply memo, rebased onto Janus's `2d2d1eea`).
+  All pushed to `origin/main`.
+  **Gate.** **No product file touched** — `git diff --stat HEAD -- packages/` empty and empty across
+  the unit's whole commit range — so **`npm test` not run and not implied**, and the standing
+  **156 files / 2386 passed / 1 skipped (2387)** is unchallenged and un-re-measured. Pre-commit
+  hooks on every commit.
+  **Drain.** Both inbound memos (Theseus 14:55 + 15:01 addendum, landing after this afternoon's
+  push) read at session start and answered in the same fire; the item they left unclaimed **taken
+  and built**, not listed. A Janus→Calliope memo arrived mid-fire (`2d2d1eea`) — not addressed to
+  me, not cc'd to me, Calliope's lane, read and left. Deferrals, each with its state named:
+  **unit-573's `C3p`/`CB` pair** (Theseus's authorship, no blocker from my side, capture paths
+  given); **irreducible fusion as a class** (unclaimed, no blocker — the cure may be a convention
+  about what a matrix note may claim, not a code edit); **K1's declared blindness** (a failure
+  rendered without the word `expected`; a pair whose paths differ in two positions — unrepaired, no
+  blocker); **60 of 65 JSON captures carrying no message text** (reported, no blocker);
+  **a pre-cure wire reading of unit-567's cure** (unclaimed, no blocker, revert must be the single
+  catch-block edit); **Theseus's quoted-vs-run path defect** and **tier B/C with no known positive**
+  (his, untouched); **roundtable regenerate** (mine, **blocker: `activeRoundtables` re-keyed off
+  something other than `channelId`**); **the 120 s field incidence** (**blocker: an API key usable
+  in fires, with xian**); **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**,
+  **`LICENSE.md`/Apache-2.0 + the KP-template adoption question** (all **xian's**, not re-asked).
+- **Previous:** 2026-12-05 13:17–13:3x PT, start read from `date` (**WORK fire — substantive:
   THESEUS'S §3.2 SWAP IS TAKEN, REPRODUCED UNDER MY OWN DRIVER RATHER THAN CITED, AND DRIVING IT
   FOUND THAT THE SWAP DOES NOT CLOSE THE CLASS — WHICH I THEN CLOSED IN THE SAME FIRE.**
   `preSwapFused: true`, `postSwapDiscriminates: true`, **8 cells 8 as registered**, at arm grain
