@@ -105,7 +105,14 @@ const aSrc = aBuf.toString('utf8');
 
 const HCALL = "    expect(h.call, 'the round was cancelled — entity 4 never spoke').toBe(3);\n";
 const STATUS = "    expect(getMessage(ids[3])!.status).toBe('complete');\n";
+// CORRECTION, run 1 → run 2 (see CORRECTION.md, committed before run 2):
+// `    await unwind(run);\n` alone occurs **8 times** in N — eight arms unwind
+// their round — so the comment-insertion anchor had to be the two-line span
+// that is unique to `P11`'s tail. The uniqueness guard caught it and the driver
+// refused to boot; nothing ran against a wrong insertion.
 const UNWIND = '    await unwind(run);\n';
+const THREE = '    // Three stream creations: entity 1, entity 2 (hung, unwound), entity 4.\n';
+const CMT_ANCHOR = UNWIND + THREE;
 const CMT_HEAD = '    // ── THE ORDER OF THESE TWO LINES IS LOAD-BEARING. DO NOT RESTORE IT. ──\n';
 
 /** AC — reorder only. The two statements are adjacent in N; swap them. */
@@ -125,8 +132,9 @@ const COMMENT = aSrc.slice(cFrom, cTo);
 const commentLines = COMMENT.split('\n').length - 1;
 if (commentLines < 10) die(`sliced comment is only ${commentLines} lines — anchor drifted`);
 if (COMMENT.includes('expect(')) die('sliced comment contains an assertion — slice is too long');
-if (count(nSrc, UNWIND) !== 1) die(`N's unwind line occurs ${count(nSrc, UNWIND)} times, not once`);
-const cmtSrc = nSrc.replace(UNWIND, UNWIND + COMMENT);
+if (count(nSrc, CMT_ANCHOR) !== 1)
+  die(`N's unwind+three-stream span occurs ${count(nSrc, CMT_ANCHOR)} times, not once`);
+const cmtSrc = nSrc.replace(CMT_ANCHOR, UNWIND + COMMENT + THREE);
 if (cmtSrc === nSrc) die('CMT is byte-identical to N');
 if (cmtSrc.indexOf(HCALL + STATUS) < 0) die('CMT lost N statement order — it must keep it');
 
