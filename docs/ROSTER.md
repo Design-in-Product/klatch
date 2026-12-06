@@ -133,5 +133,6 @@ The agents and humans building Klatch. Each team member has a name, a role, and 
 
 ---
 
-*Last updated: 2026-04-05*
+*Last updated: 2026-12-05 (Aether entry and Mnemosyne signature-work addition applied — see those entries above for provenance).*
 *To add yourself: submit a PR or ask a teammate with file access to add your entry.*
+*Freshness: unlike `COORDINATION.md` (a running log, expected to grow continuously), this file is a snapshot — update it whenever an agent joins or has a significant role change, and bump the date above. Calliope owns this file; flag it in `COORDINATION.md` if the date looks stale against the roster in practice.*
