@@ -1,0 +1,8 @@
+5 of 6 as registered — HIT P1,P2,P4,P5,P6 · MISS P3
+census: 407 capture files · K1 flags 12 · K3 flags 6 (findings 6)
+HIT  P1
+HIT  P2
+MISS P3
+HIT  P4
+HIT  P5
+HIT  P6

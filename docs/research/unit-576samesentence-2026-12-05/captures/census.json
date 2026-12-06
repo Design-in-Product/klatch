@@ -1,0 +1,550 @@
+{
+ "unit": "unit-576samesentence-2026-12-05",
+ "ranAt": "2026-12-05, 17:23:20",
+ "head": "d60928438be6fcf2d321afccf12ced51fabf3f8f",
+ "outputPath": "docs/research/unit-576samesentence-2026-12-05/captures/census.json",
+ "census": {
+  "unitsWithCaptures": 77,
+  "populationFiles": 407,
+  "jsonCaptures": 65,
+  "outCaptures": 342,
+  "k1MessageLeaves": 20,
+  "k1JsonWithNoMessageText": 60,
+  "k1Unparseable": [],
+  "k3OutWithNoParsedFailure": 321,
+  "k3CellFailureRows": 30,
+  "k3OutUnattributedToAMatrix": 1
+ },
+ "predictions": {
+  "P1": {
+   "prediction": "KP, K3: unit-574 matrix flags P11 across >=3 substantive cells incl C1 and C3p",
+   "expectation": "FLAG",
+   "cells": [
+    "C1",
+    "C2p",
+    "C3p"
+   ],
+   "flagged": true,
+   "atLeastThree": true,
+   "includesC1AndC3p": true,
+   "hit": true
+  },
+  "P2": {
+   "prediction": "KP, K1: 574 matrix.json flags at label grain, >=2 cells incl C1 and C3p",
+   "expectation": "FLAG",
+   "cells": [
+    "C1",
+    "C2p",
+    "C3p",
+    "F-C3p",
+    "F-CB"
+   ],
+   "flagged": true,
+   "includesC1AndC3p": true,
+   "hit": true
+  },
+  "P3": {
+   "prediction": "CONTROL: 574 post-split artefacts do NOT flag P11 at label grain",
+   "expectation": "NO FLAG",
+   "k1Flags": 1,
+   "k3Flags": 1,
+   "k1FlagDetail": [
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json",
+     "armTemplate": "states.*.p11First.text",
+     "cells": [
+      "C2p",
+      "C3p"
+     ],
+     "label": "the round was cancelled — entity 4 never spoke",
+     "messagesIdentical": true,
+     "messages": [
+      "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+      "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+     ]
+    }
+   ],
+   "k3FlagDetail": [
+    {
+     "unit": "unit-574p11swap-2026-12-05",
+     "matrix": "matrix-direction",
+     "matrixAttributed": true,
+     "title": "src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P11: deleting a never-started placeholder does not cancel the round",
+     "label": "the round was cancelled — entity 4 never spoke",
+     "cells": [
+      "C2p",
+      "C3p"
+     ],
+     "byDesignCells": [],
+     "substantiveCells": [
+      "C2p",
+      "C3p"
+     ],
+     "finding": true,
+     "messagesIdentical": true,
+     "distinctMessages": [
+      "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+     ],
+     "captures": [
+      "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction-C2p.out",
+      "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction-C3p.out"
+     ]
+    }
+   ],
+   "hit": false
+  },
+  "P4": {
+   "prediction": "CENSUS: >=1 unit other than 574 flags under K3 after by-design pairs are set aside",
+   "expectation": ">=1 other unit",
+   "otherUnits": [
+    "unit-572deadrow-2026-12-05",
+    "unit-573p11reproof-2026-12-05"
+   ],
+   "count": 2,
+   "hit": true
+  },
+  "P5": {
+   "prediction": "KEY AGREEMENT: every unit K1 flags is also flagged by K3",
+   "expectation": "true",
+   "k1Units": [
+    "unit-573p11reproof-2026-12-05",
+    "unit-574p11swap-2026-12-05"
+   ],
+   "k3FindingUnits": [
+    "unit-572deadrow-2026-12-05",
+    "unit-573p11reproof-2026-12-05",
+    "unit-574p11swap-2026-12-05"
+   ],
+   "flaggedByK1NotK3": [],
+   "hit": true
+  },
+  "P6": {
+   "prediction": "NO-OVERWRITE: one file written, the one given as argv[2]; population byte-identical",
+   "expectation": "populationUnchanged: true",
+   "populationFiles": 407,
+   "movedFiles": [],
+   "gitStatusShort": "?? docs/research/unit-576samesentence-2026-12-05/captures/",
+   "modifiedTracked": [],
+   "hit": true
+  }
+ },
+ "summary": "5 of 6 as registered — HIT P1,P2,P4,P5,P6 · MISS P3",
+ "k1Flags": [
+  {
+   "unit": "unit-573p11reproof-2026-12-05",
+   "capture": "docs/research/unit-573p11reproof-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.arms.failures.0.assertion",
+   "cells": [
+    "C3p",
+    "CB"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C2p",
+    "C3p"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C2p",
+    "C3p"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C2p",
+    "C1"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": false,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C2p",
+    "F-C3p"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C2p",
+    "F-CB"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C3p",
+    "C1"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": false,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C3p",
+    "F-C3p"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C3p",
+    "F-CB"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C1",
+    "F-C3p"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": false,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "C1",
+    "F-CB"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": false,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "capture": "docs/research/unit-574p11swap-2026-12-05/captures/matrix.json",
+   "armTemplate": "states.*.p11First.text",
+   "cells": [
+    "F-C3p",
+    "F-CB"
+   ],
+   "label": "the round was cancelled — entity 4 never spoke",
+   "messagesIdentical": true,
+   "messages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ]
+  }
+ ],
+ "k3Flags": [
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit572-dead-row-turn.test.ts > unit-572 — a round does not start a turn for a row that was deleted > P1: a placeholder deleted mid-round never gets a model call",
+   "label": "e3's turn was started against a row that no longer exists",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "byDesignCells": [],
+   "substantiveCells": [
+    "C1",
+    "C5"
+   ],
+   "finding": true,
+   "messagesIdentical": true,
+   "distinctMessages": [
+    "e3's turn was started against a row that no longer exists: expected 3 to be 2 // Object.is equality"
+   ],
+   "captures": [
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C1.out",
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C5.out"
+   ]
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit572-dead-row-turn.test.ts > unit-572 — a round does not start a turn for a row that was deleted > P4: the vanished entity's answer does not become the next entity's context",
+   "label": "expected 4 to be 3 // Object.is equality",
+   "cells": [
+    "C1",
+    "C5"
+   ],
+   "byDesignCells": [],
+   "substantiveCells": [
+    "C1",
+    "C5"
+   ],
+   "finding": true,
+   "messagesIdentical": true,
+   "distinctMessages": [
+    "expected 4 to be 3 // Object.is equality"
+   ],
+   "captures": [
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C1.out",
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C5.out"
+   ]
+  },
+  {
+   "unit": "unit-572deadrow-2026-12-05",
+   "matrix": "matrix",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit572-dead-row-turn.test.ts > unit-572 — a round does not start a turn for a row that was deleted > P7: deleting the MIDDLE placeholder skips that entity and runs the next",
+   "label": "`break` would have ended the round at e2 and left e3 unspoken",
+   "cells": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "byDesignCells": [],
+   "substantiveCells": [
+    "C1",
+    "C2",
+    "C5"
+   ],
+   "finding": true,
+   "messagesIdentical": false,
+   "distinctMessages": [
+    "`break` would have ended the round at e2 and left e3 unspoken: expected 3 to be 2 // Object.is equality",
+    "`break` would have ended the round at e2 and left e3 unspoken: expected 1 to be 2 // Object.is equality"
+   ],
+   "captures": [
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C1.out",
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C2.out",
+    "docs/research/unit-572deadrow-2026-12-05/captures/matrix-C5.out"
+   ]
+  },
+  {
+   "unit": "unit-573p11reproof-2026-12-05",
+   "matrix": "matrix",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C2p",
+    "C3p",
+    "CB"
+   ],
+   "byDesignCells": [],
+   "substantiveCells": [
+    "C2p",
+    "C3p",
+    "CB"
+   ],
+   "finding": true,
+   "messagesIdentical": true,
+   "distinctMessages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ],
+   "captures": [
+    "docs/research/unit-573p11reproof-2026-12-05/captures/matrix-C2p.out",
+    "docs/research/unit-573p11reproof-2026-12-05/captures/matrix-C3p.out",
+    "docs/research/unit-573p11reproof-2026-12-05/captures/matrix-CB.out"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix-direction",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C2p",
+    "C3p"
+   ],
+   "byDesignCells": [],
+   "substantiveCells": [
+    "C2p",
+    "C3p"
+   ],
+   "finding": true,
+   "messagesIdentical": true,
+   "distinctMessages": [
+    "the round was cancelled — entity 4 never spoke: expected 2 to be greater than 2"
+   ],
+   "captures": [
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction-C2p.out",
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-direction-C3p.out"
+   ]
+  },
+  {
+   "unit": "unit-574p11swap-2026-12-05",
+   "matrix": "matrix",
+   "matrixAttributed": true,
+   "title": "src/__tests__/unit570-delete-stops-the-turn.test.ts > unit-570 — the delete routes stop the turn before removing its row > P11: deleting a never-started placeholder does not cancel the round",
+   "label": "the round was cancelled — entity 4 never spoke",
+   "cells": [
+    "C1",
+    "C2p",
+    "C3p",
+    "F-C3p",
+    "F-CB"
+   ],
+   "byDesignCells": [
+    "F-C3p",
+    "F-CB"
+   ],
+   "substantiveCells": [
+    "C1",
+    "C2p",
+    "C3p"
+   ],
+   "finding": true,
+   "messagesIdentical": false,
+   "distinctMessages": [
+    "the round was cancelled — entity 4 never spoke: expected 4 to be 3 // Object.is equality",
+    "the round was cancelled — entity 4 never spoke: expected 2 to be 3 // Object.is equality"
+   ],
+   "captures": [
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-C1.out",
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-C2p.out",
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-C3p.out",
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-F-C3p.out",
+    "docs/research/unit-574p11swap-2026-12-05/captures/matrix-F-CB.out"
+   ]
+  }
+ ],
+ "notFlaggedIsNotClean": {
+  "k1JsonWithNoMessageText": [
+   "docs/research/unit-501redbranchpin-2026-11-22/captures/figures.json",
+   "docs/research/unit-502streampin-2026-11-22/captures/arm-stream-pin.json",
+   "docs/research/unit-502streampin-2026-11-22/captures/landing-state.json",
+   "docs/research/unit-502streampin-2026-11-22/captures/posthoc-landing.json",
+   "docs/research/unit-504mixedstalelabels-2026-11-22/captures/P1-derive.json",
+   "docs/research/unit-504mixedstalelabels-2026-11-22/captures/P1c-posthoc-anchored.json",
+   "docs/research/unit-504mixedstalelabels-2026-11-22/captures/P2-P5-arm.json",
+   "docs/research/unit-506labelmultiset-2026-11-23/captures/P1-P5-arm.json",
+   "docs/research/unit-506labelmultiset-2026-11-23/captures/P6-standing-linewise.json",
+   "docs/research/unit-507pathlabelpairs-2026-11-23/captures/arm-output.json",
+   "docs/research/unit-508grainvsextraction-2026-11-23/captures/P1-P4-arm.json",
+   "docs/research/unit-509extractionrefusal-2026-11-23/captures/P1-P5-arm.json",
+   "docs/research/unit-509extractionrefusal-2026-11-23/captures/posthoc-wsfile.json",
+   "docs/research/unit-510quotepathskip-2026-11-23/captures/arm-quotepathskip.json",
+   "docs/research/unit-510quotepathskip-2026-11-23/captures/confirm-landed.json",
+   "docs/research/unit-510quotepathskip-2026-11-23/captures/posthoc-quoting-and-identity.json",
+   "docs/research/unit-511readcountname-2026-11-24/captures/ARM-CENSUS.json",
+   "docs/research/unit-511readcountname-2026-11-24/captures/CONFIRM-LANDED.json",
+   "docs/research/unit-511readcountname-2026-11-24/captures/POSTHOC-ANCHORS.json",
+   "docs/research/unit-511readcountname-2026-11-24/captures/POSTHOC-MATCHER.json",
+   "docs/research/unit-512matchersubject-2026-11-24/captures/ARM-R2.json",
+   "docs/research/unit-512matchersubject-2026-11-24/captures/ARM.json",
+   "docs/research/unit-512matchersubject-2026-11-24/captures/POSTHOC-APPMODE.json",
+   "docs/research/unit-512matchersubject-2026-11-24/captures/POSTHOC-RENAME-KP.json",
+   "docs/research/unit-512matchersubject-2026-11-24/captures/POSTHOC-RESOLVE.json",
+   "docs/research/unit-513consumernull-2026-11-24/captures/ARM.json",
+   "docs/research/unit-513consumernull-2026-11-24/captures/POSTHOC-APPSUBJECT.json",
+   "docs/research/unit-513consumernull-2026-11-24/captures/POSTHOC-HELPER.json",
+   "docs/research/unit-513consumernull-2026-11-24/captures/POSTHOC-SHAPES.json",
+   "docs/research/unit-515keyekp-2026-11-25/captures/ARM-KEYEKP.json",
+   "docs/research/unit-515keyekp-2026-11-25/captures/POSTHOC-SRCSUBJECT.json",
+   "docs/research/unit-517branchorder-2026-11-25/captures/ARM-BRANCHORDER.json",
+   "docs/research/unit-517branchorder-2026-11-25/captures/POSTHOC-HAZARD.json",
+   "docs/research/unit-519positionblindkey-2026-11-25/captures/ARM-POSITIONBLINDKEY.json",
+   "docs/research/unit-519positionblindkey-2026-11-25/captures/POSTHOC-OVERADMISSION.json",
+   "docs/research/unit-560orphanrestart-2026-12-02/captures/drive.json",
+   "docs/research/unit-560orphanrestart-2026-12-02/captures/posthoc-hang-repeats.json",
+   "docs/research/unit-561falseorphan-2026-12-03/captures/drive.json",
+   "docs/research/unit-561falseorphan-2026-12-03/captures/posthoc-late-emitter.json",
+   "docs/research/unit-561falseorphan-2026-12-03/captures/posthoc-multi-event.json",
+   "docs/research/unit-562claimedhang-2026-12-03/captures/drive.json",
+   "docs/research/unit-564sharedb-2026-12-03/captures/drive.json",
+   "docs/research/unit-565chanstop-2026-12-04/captures/matrix.json",
+   "docs/research/unit-566abortcatch-2026-12-04/captures/drive.json",
+   "docs/research/unit-566abortcatch-2026-12-04/captures/posthoc-name-the-caller.json",
+   "docs/research/unit-566abortcatch-2026-12-04/captures/posthoc-sink-per-stop.json",
+   "docs/research/unit-567abortcatch-2026-12-04/captures/boot.json",
+   "docs/research/unit-567abortcatch-2026-12-04/captures/matrix.json",
+   "docs/research/unit-569abortcure-2026-12-04/captures/drive.json",
+   "docs/research/unit-569abortcure-2026-12-04/captures/mixed-cell.json",
+   "docs/research/unit-570deleterow-2026-12-04/captures/matrix-run1-cascaded.json",
+   "docs/research/unit-570deleterow-2026-12-04/captures/matrix-run2-p3-conjoined.json",
+   "docs/research/unit-570deleterow-2026-12-04/captures/matrix.json",
+   "docs/research/unit-571streamhalf-2026-12-04/captures/matrix.json",
+   "docs/research/unit-571streamhalf-2026-12-04/captures/operand-reading.json",
+   "docs/research/unit-572deadrow-2026-12-05/captures/matrix-p11.json",
+   "docs/research/unit-572deadrow-2026-12-05/captures/matrix.json",
+   "docs/research/unit-572deadrow-2026-12-05/captures/section-a.json",
+   "docs/research/unit-575reopened-2026-12-05/captures/census.json",
+   "docs/research/unit-575reopened-2026-12-05/captures/posthoc-neutrality.json"
+  ],
+  "k3OutWithNoParsedFailure": 321
+ }
+}
