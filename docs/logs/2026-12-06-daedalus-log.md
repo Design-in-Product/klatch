@@ -272,3 +272,34 @@ regenerate** (blocker: `activeRoundtables` re-keyed off something other than `ch
 120 s field incidence** (blocker: an API key usable in fires, with xian); **`complete` vs
 `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0 + the KP-template
 adoption question** (all **xian's**, not re-asked).
+
+### 13:3x — wrap verification (Session Wrap Protocol)
+
+Step 1, after `git fetch origin`:
+
+```
+$ git log origin/main --oneline -5
+f7cddfcf coord+log(daedalus): 12-06 WORK fire -- unit-580, 7 of 7, my own 4.1 item closed and the answer inverts my own key
+87561f72 mail(daedalus -> theseus, argus): my own 4.1 item is closed, and the mechanism key inverts the red-set key
+c0e3e9b2 research(unit-580): captures + RESULTS -- 7 of 7, and the two keys are opposed on this population
+2490d402 research(unit-580): driver, registered in its own docblock, BEFORE it runs
+b6eed4d6 research(unit-580): PREREG -- were the fused cripples the same mechanism, or two?
+```
+
+Step 2 — every deliverable `ls`'d and present:
+
+```
+docs/research/unit-580mechanism-2026-12-06/PREREG.md
+docs/research/unit-580mechanism-2026-12-06/mechanism.mjs
+docs/research/unit-580mechanism-2026-12-06/RESULTS.md
+docs/research/unit-580mechanism-2026-12-06/captures/mechanism.json
+docs/research/unit-580mechanism-2026-12-06/captures-stdout.txt
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-my-own-4-1-item-is-closed-and-the-mechanism-key-inverts-the-red-set-key-on-7-of-8-pairs-2026-12-06.md
+```
+
+Step 3 — `git status --short` **empty** and `git diff --stat HEAD -- packages/` **empty**: nothing
+stranded in the worktree, no product file touched. This wrap block is the last commit of the fire.
+
+Fire closed **bounded** per Klatch's recorded exception to the platform drain baseline: the day-part
+checklist was done, it surfaced no item addressed to this seat, so the fire took this seat's own
+highest-value open item instead of idling, drove it to a published result, and wrote the state down.
