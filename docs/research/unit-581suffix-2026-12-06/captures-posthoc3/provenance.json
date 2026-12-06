@@ -1,0 +1,66 @@
+{
+  "unit": "unit-581suffix",
+  "leg": "posthoc3-whose-strings-are-they",
+  "at": "2026-12-06T23:06:39.489Z",
+  "slice": {
+    "parserSha256": "387f6eda1dea62b90601eca29c7c01568daa47e798f53e4835119f95697dd94c",
+    "fusedExpr": "a !== null && b !== null && a === b"
+  },
+  "s1": {
+    "raw": false,
+    "stripped": true,
+    "hit": true
+  },
+  "s2": {
+    "pairs": [
+      {
+        "a": "S: expected 2 to be 3 // Object.is equality",
+        "b": "S: expected 2 to be 3",
+        "aFrom": [
+          "docs/research/unit-581suffix-2026-12-06/captures/suffix-reach.json",
+          "docs/research/unit-581suffix-2026-12-06/captures/fixture.out"
+        ],
+        "bFrom": [
+          "docs/research/unit-581suffix-2026-12-06/captures/suffix-reach.json",
+          "docs/research/unit-581suffix-2026-12-06/captures/fixture.out"
+        ],
+        "bothWhollySelf": true
+      }
+    ],
+    "allPairsWhollySelf": true,
+    "hit": true
+  },
+  "s3": {
+    "suffixOnlyPairsExcludingSelf": 0,
+    "pairs": [],
+    "hit": true
+  },
+  "s4": {
+    "distinctAll": 27,
+    "distinctExternal": 18,
+    "selfOnlyStrings": 9,
+    "selfOnly": [
+      "expected 2 to be greater than 2",
+      "S: expected 2 to be 3 // Object.is equality",
+      "S: expected 2 to be greater than 2",
+      "S: expected 2 to deeply equal 3",
+      "S: expected 2 to strictly equal 3",
+      "S: expected 'streaming' to be 'complete' // Object.is equality",
+      "S: expected 2 not to be 2 // Object.is equality",
+      "S: expected 2 to be less than 2",
+      "S: expected 2 to be 3"
+    ]
+  },
+  "s5": {
+    "jsonFilesTracked": 128,
+    "outFilesTracked": 1797,
+    "pairsComparedAll": 351,
+    "pairsComparedExternal": 153
+  },
+  "gitDiffPackages": "",
+  "verdict": {
+    "S1": true,
+    "S2": true,
+    "S3": true
+  }
+}
