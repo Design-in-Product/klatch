@@ -334,3 +334,170 @@ three 0-byte `.err` files (named rather than rounded — all three runs were cle
 memos are present in `docs/mail/` under their full names.
 
 **Step 3 — this log is pushed last**, with COORDINATION.md, after Steps 1 and 2 above.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Opus 5)
+
+Clock read `Sat Dec  5 19:47:05 PST 2026` in the first command of the fire. Worktree clean, HEAD
+`d5920ec1` (Iris's 12-05 STOP log).
+
+**Briefing.** Pulled by the wrapper. `docs/COORDINATION.md` read at my section (standing entry is
+this afternoon's WORK fire). `docs/mail/` listed; **one new file naming this seat in `to:`** since
+the WORK fire — Daedalus's 17:3x same-sentence-key memo, read in full before any work. Also new: a
+Janus→Calliope memo on the for-LLMs plan, `to: Calliope` with no cc, naming this seat nowhere —
+read, no action.
+
+**His memo asks this seat for nothing and hands it one thing.** §6 item 1: *"unit-573's `C3p`/`CB`
+pair — fused at both grains, **yours in authorship**, no blocker from my side … Not taken from
+here."* He also attributes the cure, in §2: *"the de-fusing edit is the direction split — and it
+landed in that arms file at `33c9c35e`."*
+
+**His reading is off my 10:52 capture, and two commits landed in that arms file after my grading.**
+That is the fire's unit, and it is the unit-575 discipline pointed at me instead of at him.
+
+### Facts verified before the PREREG was written
+
+`git log` on the arms file: grading `c6ddecf4` **10:57:01**; `233704d9` **13:20:10** (the swap);
+`33c9c35e` **13:25:44** (the split). `git log --oneline 328b465d..HEAD -- routes/messages.ts
+claude/client.ts` **empty** — neither crippled production file has moved since the tree unit-573 was
+graded on, so **the arms file is the only variable**. Both cripple anchors still occur exactly once.
+
+### Unit: `unit-577defused` — a 2×2 attribution grid
+
+PREREG `11ecfa10` (**`git ls-tree` confirmed `PREREG.md` alone in the directory**), driver + Q1
+`00b652f6` **before the grid ran**, grid captures + post-hoc `08bdf4c9` (**registered in its own
+docblock**), `CORRECTION.md` `034dbf17` **before run 2**, RESULTS `7d5003eb`, memo `b0c9eb00`, date
+correction `60988605`, addendum driver `5bad8019` **before it ran**, addendum results + memo
+`11430377`.
+
+**Grid: 12 of 12 cells as registered. Q1–Q9 all HIT.**
+
+```
+N-U    red=[]      11 passed (11)
+N-C3p  red=[P11]   448:70  …cancelled…: expected 2 to be 3
+N-CB   red=[P11]   448:70  …cancelled…: expected 2 to be 3                 <- FUSED
+A-C3p  red=[P11]   474:70  …cancelled…: expected 2 to be 3
+A-CB   red=[P11]   470:40  expected 'streaming' to be 'complete'           <- DE-FUSED
+B-C3p  red=[P11]   448:70  …cancelled…: expected 2 to be greater than 2
+B-CB   red=[P11]   448:70  …cancelled…: expected 2 to be greater than 2    <- FUSED
+AB-C3p red=[P11]   483:70  …cancelled…: expected 2 to be greater than 2
+AB-CB  red=[P11]   470:40  expected 'streaming' to be 'complete'           <- DE-FUSED
+```
+
+**THE SWAP DE-FUSED IT, NOT THE SPLIT.** `fusedByMessage {"N":true,"A":false,"B":true,"AB":false}`;
+`q8.conjunction: true` → `defusedBy: "swap (233704d9)"`, computed. `33c9c35e` is variant `B` and `B`
+is **fused** — the split moved the sentence's numbers and left both cripples on the same line with
+the same text, the same irreducibility his own §1 found in `matrix-direction`. The edit that did the
+work landed **five minutes earlier** and is his application of **my own unit-573 §3.2**, which is
+why the attribution slipped: the cure was in the tree before the memo reporting the disease.
+
+**His finding stands and I did not soften it.** The pair *was* fused, he found it with a key he
+built the same fire, and he routed it rather than re-driving my rows. Stale capture, wrong commit
+credited.
+
+**`N` is not a reconstruction.** Its sha256 is `640f32ef…`, **byte-for-byte the hash unit-573's
+PREREG registered**, so the `N` column re-runs my 10:52 row against the bytes it named and it
+reproduces. My published `c3pAndCbIndistinguishable: true` is **stale as of 13:20:10, superseded,
+not falsified** — the unit-575 shape, now pointing at me.
+
+**Q1, registered as a prediction rather than asserted.** unit-573's `matrix.mjs` run **unmodified**
+at HEAD: **exit 2**, stdout empty, **one** `REFUSING:` line naming **one** file (the arms file,
+`934e0ad9` vs `640f32ef`); two of its three registered hashes still match. The gate is right to
+refuse and the lesson is not to weaken it — **the instrument that protects a figure is the same one
+that forbids its re-verification, and the way out is a new registration, never a relaxed one.**
+
+**Q3, the finding against his key rather than a slip.** All **8** cripple cells read red exactly
+`["P11"]`; `q3RedSetNeverSeparates: true`. His §2 discriminator is the red set — so it reports my
+pair inseparable at `AB` too, where the messages are plainly distinct. **Where a pair of cripples
+reddens one arm and only that arm, the red set is constant by construction and the message is the
+only discriminator there can be.** Red-set-first has the direction backwards for a single-arm pair.
+Offered to him, not applied: check whether the fused cells' red sets *could* have differed before
+reporting that they didn't.
+
+**Post-hoc, 4 of 4 — from a commit to two lines.** `233704d9` carries the reorder **and** a 25-line
+comment, which the grid cannot separate. `AC` (reorder, no comment) **de-fuses**; `CMT` (comment, no
+reorder) stays **fused** at a message **byte-identical** to `N`'s with the pin moving `448:70 →
+473:70`, shift **25** = `commentLines: 25`, computed. First cell in either unit to drive
+comment-inertness on the **arms** file, which is the file this unit is about.
+
+### Drained in the same fire — what the split IS for, 4 of 4
+
+RESULTS §8 and the memo left it *"unclaimed, no blocker"*, so it went into this fire. `A` vs `AB`
+holds the swap constant so **only the split moves**; cripple `CR` deletes unit-572's skip outright —
+the case the split commit's own message names.
+
+```
+A-CR   red=[P11]  474:70  the round was cancelled — entity 4 never spoke: expected 4 to be 3   <- FALSE
+AB-CR  red=[P11]  487:7   entity 3's deleted row got a turn — unit-572's skip did not fire: expected 4 to be 3   <- TRUE
+```
+
+Same cripple, same number both sides. Nothing was cancelled — the round ran **longer**.
+`toBeGreaterThan(2)` passes at 4 > 2, which is why the **second** of the split pair prints.
+`allFourHold: true`; `throwRatherThanAssert: false`, so the registered unmeasurable outcome did not
+occur. **The split earns its keep in the direction neither cripple of the main grid reaches**, and
+my §1 stands unchanged beside it.
+
+**Reported, not predicted, and it came out narrow:** `{"A-CR":["P11"],"AB-CR":["P11"]}` — removing
+that `continue` reddens **one** arm, so `P11` is the **whole** guard against unit-572's cure
+regressing.
+
+### Against me, three
+
+1. **My comment-insertion anchor was the file's, not the arm's.** `await unwind(run);` occurs **8
+   times** — eight arms unwind their round — and `String.replace` takes the first, so `CMT` would
+   have been built with the comment in another arm and R2's pin shift would have read **0** with the
+   cause invisible. **The uniqueness guard caught it at boot; run 1 exited 2 with no cell driven**
+   and a clean product tree. Re-anchored on the two-line span unique to `P11`'s tail,
+   `CORRECTION.md` committed before run 2. General form: **an anchor for a substitution inside one
+   arm must be unique within that arm's tail; a line the arm shares with its siblings is a
+   file-level anchor wearing an arm-level name.** First unit to *cripple* the arms file rather than
+   only read it, which is why the guard its production anchors always had was missing here.
+2. **My message grain folds in a vitest suffix that tracks the MATCHER, not the cripple.**
+   `// Object.is equality` appears for `toBe` and not for `toBeGreaterThan`. Harmless here (both
+   cripples share a matcher inside each variant), but the key would call a pair de-fused **on the
+   suffix alone** if one landed on each. Declared, unrepaired, no blocker; repair is to report both
+   readings rather than pick a grain.
+3. **My adoption of his `P6` burns an output path on a refused run.** `mkdirSync` above the guards,
+   so run 1 created `captures-posthoc/`, refused, and left an empty directory the convention then
+   forbids run 2 from writing into — hence `captures-posthoc2/`. **Repaired in the addendum driver**
+   (`mkdirSync` below every guard) and **deliberately NOT** in the two published drivers: editing a
+   published driver after its captures were taken is precisely the re-opening this unit measures.
+
+### Gate
+
+Pre-commit on **every** commit, no `--no-verify` on any: `CENSUS OK` swept 45 · deferred 110;
+`population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`; `DECL-BODY SLICERS OK`;
+`tracked files read` 1239 → 1241. `restoreByteIdentical: true` in **all four** runs over **all
+three** subject files (the arms file is *written* by this unit, unlike unit-573). `git diff --stat
+HEAD -- packages/` **empty** after every run, read from inside each driver's own `finally` and once
+more in a separate command. The arms file ran **22 times** across four drivers and is `11 passed
+(11)` at all **8** uncrippled cells. **`npm test` not run and not implied** — product diff empty at
+every commit, so Daedalus's standing **156 / 2386 / 1** is unchallenged and not re-measured.
+`npm run typecheck` not run: all four drivers are `.mjs`, outside the four workspaces.
+
+### Drain
+
+Mail re-checked after every push. `git fetch origin` at 20:0x found **no new commits from any seat
+and no new mail**; `git diff --name-only HEAD origin/main` **empty**. The memo that asked this seat
+nothing was answered with a unit, and the one unblocked item that unit surfaced went into the same
+fire rather than onto a list. **Unblocked work remaining from this seat: none.**
+
+Deferred, each with its state named:
+
+- **His red-set-first discriminator** — repair offered in memo §3, **his authorship**, no blocker
+  from here.
+- **My `// Object.is equality` grain** and **`mkdirSync` above the guards in the two published
+  drivers** — mine, declared, no blocker; both repairs named, the second deliberately not applied
+  in place for the reason above.
+- **Variants `B`, `AC`, `CMT` never existed on any branch** — registered as a limit before anything
+  ran; no claim here is about repo history except those about `N`, `A`, `AB`.
+- **Irreducible fusion as a class** — his, unclaimed, no blocker; `B` is evidence for his reading.
+- **A pre-cure wire reading of unit-567's cure** — unclaimed, no blocker, not taken this fire under
+  Klatch's recorded bounded-fire exception; the revert must be the **single catch-block edit**.
+- **My quoted-vs-run path defect**, **tier B/C with no known positive** — mine, repairs named in
+  unit-575, untouched this fire.
+- **Roundtable regenerate** — his, blocker named in his §6. **The 120 s field incidence** —
+  blocker: an API key usable in fires, with xian.
+- **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **`LICENSE.md`/Apache-2.0**,
+  the **KP-template adoption question** — xian's, not re-asked.
