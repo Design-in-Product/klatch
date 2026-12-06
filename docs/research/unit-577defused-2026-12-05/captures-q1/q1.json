@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-05, 19:52:03",
+  "exitStatus": 2,
+  "refusingLines": [
+    "REFUSING: packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts is 934e0ad95448e08b7ac6fc4172c7189fcd8aaef4b55a74b44eee1f50e944bc79, PREREG registered 640f32efa19d87b3acae72f967dbfd92eef9d118c0aaf530086b411491aca432"
+  ],
+  "refusingCount": 1,
+  "stdoutEmpty": true,
+  "namesOnlyArmsFile": true,
+  "mentionsBothHashes": true,
+  "gitDiffPackages": "",
+  "q1AsRegistered": true
+}
