@@ -1,0 +1,229 @@
+{
+  "unit": "unit-584lockfileresolve-2026-12-07",
+  "seat": "Daedalus",
+  "prereg": "b32d5119 (PREREG.md, alone in this directory)",
+  "subjectHead": "ccdfbd2aaddc42afb9e0164258d0de8ac2411453",
+  "ranAt": "2026-12-07T17:23:00.770Z",
+  "toolVersions": {
+    "npm": "11.17.0",
+    "node": "v26.5.0"
+  },
+  "invocation": "npm install --package-lock-only --ignore-scripts",
+  "pre": {
+    "lockfile": {
+      "sha": "8894958df0a2384d",
+      "bytes": 274945
+    },
+    "lockfileEqualsHead": true,
+    "entries": 552,
+    "sharedConfig": {
+      "path": "/Users/xian/Development/klatch/.git/config",
+      "sha": "720a3b5568839f72"
+    },
+    "hooksPath": "scripts/hooks",
+    "nodeModules": {
+      "hiddenLockSha": "f02fe98d257cab3a",
+      "directChildren": 375
+    },
+    "ownLicenseKeys": 0
+  },
+  "post": {
+    "lockfile": {
+      "sha": "ba994b6b873618f6",
+      "bytes": 275069
+    },
+    "entries": 552,
+    "sharedConfigSha": "720a3b5568839f72",
+    "hooksPath": "scripts/hooks",
+    "nodeModules": {
+      "hiddenLockSha": "51b5823256db800d",
+      "directChildren": 375
+    },
+    "numstat": {
+      "insertions": 5,
+      "deletions": 1,
+      "raw": "5\t1\tpackage-lock.json"
+    }
+  },
+  "delta": {
+    "added": [
+      {
+        "path": "/packages//license",
+        "value": "Apache-2.0"
+      },
+      {
+        "path": "/packages/packages/client/license",
+        "value": "Apache-2.0"
+      },
+      {
+        "path": "/packages/packages/server/license",
+        "value": "Apache-2.0"
+      },
+      {
+        "path": "/packages/packages/shared/license",
+        "value": "Apache-2.0"
+      }
+    ],
+    "removed": [],
+    "changed": [],
+    "leafCount": {
+      "before": 4548,
+      "after": 4552
+    }
+  },
+  "predictions": {
+    "P1": {
+      "claim": "the resolve's result is byte-identical to unit-583's published scratch result",
+      "registered": "ba994b6b873618f6",
+      "measured": "ba994b6b873618f6",
+      "verdict": "HIT",
+      "refusal": false
+    },
+    "P2": {
+      "claim": "the semantic delta is exactly four added license leaves and nothing else",
+      "registered": {
+        "added": 4,
+        "removed": 0,
+        "changed": 0,
+        "entriesBefore": 552,
+        "entriesAfter": 552
+      },
+      "measured": {
+        "added": 4,
+        "removed": 0,
+        "changed": 0,
+        "entriesBefore": 552,
+        "entriesAfter": 552,
+        "addedPaths": [
+          "/packages//license",
+          "/packages/packages/client/license",
+          "/packages/packages/server/license",
+          "/packages/packages/shared/license"
+        ],
+        "addedValuesAllApache": true
+      },
+      "verdict": "HIT",
+      "refusal": true
+    },
+    "P3": {
+      "claim": "the raw diff is 5 insertions / 1 deletion, not \"four lines\"",
+      "registered": {
+        "insertions": 5,
+        "deletions": 1
+      },
+      "rivalNamed": {
+        "insertions": 6,
+        "deletions": 2,
+        "when": "npm places root license after devDependencies"
+      },
+      "measured": {
+        "insertions": 5,
+        "deletions": 1
+      },
+      "verdict": "HIT",
+      "refusal": false
+    },
+    "P4a": {
+      "claim": "the shared git config is byte-identical before and after",
+      "registered": {
+        "shaUnmoved": true,
+        "hooksPath": "scripts/hooks"
+      },
+      "measured": {
+        "shaBefore": "720a3b5568839f72",
+        "shaAfter": "720a3b5568839f72",
+        "shaUnmoved": true,
+        "hooksPathBefore": "scripts/hooks",
+        "hooksPathAfter": "scripts/hooks",
+        "path": "/Users/xian/Development/klatch/.git/config"
+      },
+      "verdict": "HIT",
+      "refusal": true
+    },
+    "P4b": {
+      "claim": "the prepare hook never ran — no prepare / core.hooksPath line in captured output",
+      "registered": {
+        "prepareLine": false,
+        "hooksPathLine": false
+      },
+      "measured": {
+        "prepareLine": false,
+        "hooksPathLine": false,
+        "stdoutBytes": 351,
+        "stderrBytes": 0
+      },
+      "verdict": "HIT",
+      "refusal": false
+    },
+    "P5": {
+      "claim": "node_modules is not touched",
+      "registered": "hidden lockfile sha and direct-child count both unmoved",
+      "measured": {
+        "hiddenLockShaBefore": "f02fe98d257cab3a",
+        "hiddenLockShaAfter": "51b5823256db800d",
+        "directChildrenBefore": 375,
+        "directChildrenAfter": 375
+      },
+      "verdict": "MISSED",
+      "refusal": false
+    },
+    "P6a": {
+      "claim": "negative control — comparator(control, control) reports nothing",
+      "registered": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "measured": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "verdict": "HIT",
+      "refusal": true
+    },
+    "P6b": {
+      "claim": "known positive — comparator sees one planted version change and names its path",
+      "registered": {
+        "changed": 1,
+        "path": "/packages/node_modules/@acemir/cssom/version"
+      },
+      "measured": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "paths": [
+          "/packages/node_modules/@acemir/cssom/version"
+        ],
+        "planted": {
+          "path": "/packages/node_modules/@acemir/cssom/version",
+          "from": "0.9.31",
+          "to": "0.9.31-unit584-planted"
+        }
+      },
+      "verdict": "HIT",
+      "refusal": true
+    }
+  },
+  "firstFailureText": {
+    "P5": "registered \"hidden lockfile sha and direct-child count both unmoved\" / measured {\"hiddenLockShaBefore\":\"f02fe98d257cab3a\",\"hiddenLockShaAfter\":\"51b5823256db800d\",\"directChildrenBefore\":375,\"directChildrenAfter\":375}"
+  },
+  "refused": false,
+  "gate": {
+    "packagesDiffStat": "",
+    "packagesDiffEmpty": true,
+    "npmTestRun": false,
+    "standingTestFigure": "156 / 2386 / 1 (un-re-measured)",
+    "trackedFilesWritten": [
+      "package-lock.json"
+    ],
+    "npm": {
+      "exit": 0,
+      "ms": 2702
+    }
+  },
+  "npmOutput": {
+    "stdout": "\nup to date, audited 457 packages in 2s\n\n166 packages are looking for funding\n  run `npm fund` for details\n\n27 vulnerabilities (2 low, 7 moderate, 13 high, 5 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+    "stderr": ""
+  }
+}
