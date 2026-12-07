@@ -1,0 +1,334 @@
+{
+  "rev": "ef5200037bf17b83d42daee4fa15d35b1a5e18ed",
+  "clock": "2026-12-07T21:25:30.693Z",
+  "subject": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+  "p0": {
+    "dirFiles": [
+      "README.md",
+      "attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "dispose-of-w10-and-repair-the-lifter-it-needs.mjs",
+      "drive1.attribution.err",
+      "drive1.attribution.out",
+      "drive2.w10-disposition.err",
+      "drive2.w10-disposition.out"
+    ],
+    "authors": [
+      "Theseus (Klatch)"
+    ],
+    "authorsByFile": {
+      "README.md": [
+        "Theseus (Klatch)"
+      ],
+      "attribute-each-restamp-to-the-file-it-stamps.mjs": [
+        "Theseus (Klatch)"
+      ],
+      "dispose-of-w10-and-repair-the-lifter-it-needs.mjs": [
+        "Theseus (Klatch)"
+      ],
+      "drive1.attribution.err": [
+        "Theseus (Klatch)"
+      ],
+      "drive1.attribution.out": [
+        "Theseus (Klatch)"
+      ],
+      "drive2.w10-disposition.err": [
+        "Theseus (Klatch)"
+      ],
+      "drive2.w10-disposition.out": [
+        "Theseus (Klatch)"
+      ]
+    }
+  },
+  "p1": {
+    "callSitesCode": [
+      90
+    ],
+    "callSitesRaw": [
+      90
+    ],
+    "imported": false,
+    "declared": false,
+    "slicedImportLine": {
+      "n": 31,
+      "text": "import { readFileSync } from 'node:fs';"
+    },
+    "slicedCallLine": {
+      "n": 90,
+      "text": "  for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });"
+    },
+    "syntheticExit": 1,
+    "syntheticStderr": "file:///private/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586-YJmuqt/kp-unbound-rmsync.mjs:7 for (const p of [1]) rmSync(VICTIM, { force: true, recursive: true }); ^ ReferenceError: rmSync is not defined at file:///private/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586-YJmuqt/kp-unbound-rmsync.mjs:7:24 at ModuleJob.run (node:internal/modules/esm/module_job:569:25) at async node:internal/modules/esm/loader:650:26 at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) Node.js v26.5.0"
+  },
+  "p2": {
+    "recordings": [
+      "drive1.attribution.err",
+      "drive1.attribution.out",
+      "drive2.w10-disposition.err",
+      "drive2.w10-disposition.out"
+    ],
+    "restoreFailedTotal": 0,
+    "refErrorTotal": 0,
+    "perFile": {
+      "drive1.attribution.err": {
+        "bytes": 0,
+        "restoreFailed": 0,
+        "referenceError": 0
+      },
+      "drive1.attribution.out": {
+        "bytes": 5803,
+        "restoreFailed": 0,
+        "referenceError": 0
+      },
+      "drive2.w10-disposition.err": {
+        "bytes": 0,
+        "restoreFailed": 0,
+        "referenceError": 0
+      },
+      "drive2.w10-disposition.out": {
+        "bytes": 5244,
+        "restoreFailed": 0,
+        "referenceError": 0
+      }
+    }
+  },
+  "p3": {
+    "restorableDefs": [
+      {
+        "n": 81,
+        "text": "const RESTORABLE = 'docs/research/';"
+      }
+    ],
+    "restorableValue": "'docs/research/'",
+    "restorableMentions": [
+      {
+        "n": 81,
+        "text": "const RESTORABLE = 'docs/research/';"
+      },
+      {
+        "n": 84,
+        "text": "  const mine = paths.filter((p) => p.startsWith(RESTORABLE));"
+      },
+      {
+        "n": 85,
+        "text": "  for (const p of paths) if (!p.startsWith(RESTORABLE)) refusedRestores.push(p);"
+      },
+      {
+        "n": 268,
+        "text": "const hisOutside = hisRows.flatMap((r) => r.stamped.filter((p) => !p.startsWith(RESTORABLE)));"
+      },
+      {
+        "n": 279,
+        "text": "  + `${hisQuiet.length} · stamps outside ${RESTORABLE}: ${JSON.stringify(hisOutside)} · rows `"
+      },
+      {
+        "n": 315,
+        "text": "  `restorable surface \\`${RESTORABLE}\\` · restores refused and left in place: `"
+      },
+      {
+        "n": 317,
+        "text": "  rows.every((r) => r.stamped.every((p) => p.startsWith(RESTORABLE) || refusedRestores.includes(p))));"
+      }
+    ],
+    "refusedPushSites": [
+      {
+        "n": 85,
+        "text": "  for (const p of paths) if (!p.startsWith(RESTORABLE)) refusedRestores.push(p);"
+      }
+    ],
+    "refusedInLegSites": [
+      316,
+      317
+    ],
+    "a5": [
+      308
+    ]
+  },
+  "p4": {
+    "tokens": [
+      "%an",
+      "author",
+      "blame",
+      "mtime",
+      "statSync",
+      "uid",
+      "whoami"
+    ],
+    "raw": [
+      "74:author"
+    ],
+    "nonComment": []
+  },
+  "p5": {
+    "candidates": [
+      "rmSync",
+      "unlinkSync",
+      "rmdirSync",
+      "writeFileSync",
+      "readFileSync",
+      "appendFileSync",
+      "mkdirSync",
+      "existsSync",
+      "renameSync",
+      "copyFileSync",
+      "cpSync",
+      "statSync",
+      "lstatSync",
+      "readdirSync",
+      "chmodSync",
+      "openSync",
+      "closeSync",
+      "mkdtempSync",
+      "realpathSync",
+      "symlinkSync",
+      "truncateSync",
+      "utimesSync",
+      "readlinkSync",
+      "accessSync"
+    ],
+    "walked": 801,
+    "members": [
+      {
+        "rel": "docs/research/round380-instruments/measure-b1-legs.mjs",
+        "hits": [
+          "copyFileSync@52"
+        ]
+      },
+      {
+        "rel": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+        "hits": [
+          "writeFileSync@112"
+        ]
+      },
+      {
+        "rel": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+        "hits": [
+          "writeFileSync@633"
+        ]
+      },
+      {
+        "rel": "docs/research/round449-instruments/postcommit-rediff.mjs",
+        "hits": [
+          "writeFileSync@47"
+        ]
+      },
+      {
+        "rel": "docs/research/round449-instruments/probe-the-argument-shapes.mjs",
+        "hits": [
+          "writeFileSync@31"
+        ]
+      },
+      {
+        "rel": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+        "hits": [
+          "rmSync@560",
+          "unlinkSync@560",
+          "writeFileSync@139",
+          "writeFileSync@396",
+          "writeFileSync@397",
+          "writeFileSync@398",
+          "writeFileSync@399",
+          "writeFileSync@400",
+          "writeFileSync@402",
+          "writeFileSync@403",
+          "writeFileSync@579",
+          "appendFileSync@559",
+          "appendFileSync@573",
+          "appendFileSync@575",
+          "renameSync@560",
+          "renameSync@573",
+          "renameSync@576",
+          "copyFileSync@559",
+          "cpSync@560",
+          "truncateSync@560"
+        ]
+      },
+      {
+        "rel": "docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs",
+        "hits": [
+          "readFileSync@131",
+          "readFileSync@132",
+          "readFileSync@133",
+          "readFileSync@150",
+          "readFileSync@151"
+        ]
+      },
+      {
+        "rel": "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+        "hits": [
+          "readFileSync@137",
+          "readFileSync@138",
+          "readFileSync@146"
+        ]
+      },
+      {
+        "rel": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+        "hits": [
+          "rmSync@90"
+        ]
+      },
+      {
+        "rel": "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+        "hits": [
+          "readFileSync@351",
+          "readFileSync@449",
+          "readFileSync@455",
+          "readFileSync@457"
+        ]
+      },
+      {
+        "rel": "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+        "hits": [
+          "readFileSync@276"
+        ]
+      },
+      {
+        "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+        "hits": [
+          "readFileSync@209",
+          "readFileSync@210"
+        ]
+      },
+      {
+        "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+        "hits": [
+          "readFileSync@209",
+          "readFileSync@210"
+        ]
+      },
+      {
+        "rel": "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+        "hits": [
+          "writeFileSync@162"
+        ]
+      }
+    ],
+    "keyGraded": true,
+    "kpHits": [
+      "rmSync@3"
+    ],
+    "knHits": [],
+    "kn2Hits": [],
+    "selfRow": null
+  },
+  "guards": {
+    "pkgDiff": "",
+    "before": 1,
+    "after": 1,
+    "moved": [],
+    "spawned": [
+      "git rev-parse HEAD",
+      "git status --porcelain -z",
+      "git log --format=%an -- docs/research/round455-instruments/README.md",
+      "git log --format=%an -- docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "git log --format=%an -- docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs",
+      "git log --format=%an -- docs/research/round455-instruments/drive1.attribution.err",
+      "git log --format=%an -- docs/research/round455-instruments/drive1.attribution.out",
+      "git log --format=%an -- docs/research/round455-instruments/drive2.w10-disposition.err",
+      "git log --format=%an -- docs/research/round455-instruments/drive2.w10-disposition.out",
+      "node /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586-YJmuqt/kp-unbound-rmsync.mjs",
+      "git diff --stat HEAD -- packages/",
+      "git status --porcelain -z"
+    ],
+    "tmp": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586-YJmuqt"
+  }
+}
