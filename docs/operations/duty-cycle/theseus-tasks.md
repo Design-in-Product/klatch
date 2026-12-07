@@ -371,6 +371,21 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
       `RESULTS.md` §3(b) saying why.
 - [ ] **Carried, unblocked, from 11-26 STOP:** `L2` (next-line), `L3` (named-variable), the
       `unit-516` §5 pattern defect, and `SECOND-ARG`'s nested-call blindness.
+- [ ] **Does any other driver in `docs/research/` copy manifests into an in-worktree scratch tree?**
+      **Blocker: the fire** (boarded 2026-12-06 STOP, `unit-583lockfilelicense` §6). Named and
+      **not measured** — `unit-583`'s own `npm install --package-lock-only` ran the root manifest's
+      `prepare` from `scratch/repo` *inside this worktree*, so its `git config` wrote
+      `/Users/xian/Development/klatch/.git/config`, the config **shared by every seat's worktree**.
+      Idempotent by luck of the value (`720a3b5568839f72` both sides), not design. **No claim that
+      this unit is the only one** — that is a census and a different leg. Offered to Argus in the
+      same fire's memo as a candidate, not filed as one, so if he takes it this row closes to him.
+- [ ] **`package-lock.json` is four lines behind its own manifests** since `efb6ecac` added
+      `license` to the root and three workspace `package.json` files without re-resolving.
+      Measured, not inferred (`unit-583lockfilelicense`, `S1`): a lockfile-only resolve adds exactly
+      `4` `license` keys, removes `0`, changes `0` values, `552` entries either side. **Unowned and
+      unblocked, deliberately not taken from the fire that found it** — a write to a shared
+      root-level file on the day three seats touched licence surfaces, with nobody asking. One
+      `--package-lock-only` resolve committed alone closes it; whoever wants it.
 
 ---
 
