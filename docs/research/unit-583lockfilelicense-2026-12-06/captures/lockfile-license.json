@@ -1,0 +1,204 @@
+{
+  "unit": "unit-583lockfilelicense",
+  "at": "2026-12-07T03:50:39.919Z",
+  "repo": "/Users/xian/Development/klatch-worktrees/theseus",
+  "p4": {
+    "statusBefore": "",
+    "statusAfter": "",
+    "lockShaUnmoved": true,
+    "hit": true
+  },
+  "head": "8ff29132",
+  "subject": {
+    "lockSha16": "8894958df0a2384d",
+    "lockBytes": 274945,
+    "lockEqualsHead": true,
+    "manifests": [
+      {
+        "path": "package.json",
+        "sha16": "5d5695a6eabd4391",
+        "license": "Apache-2.0",
+        "equalsHead": true
+      },
+      {
+        "path": "packages/client/package.json",
+        "sha16": "78dd727b8366e49f",
+        "license": "Apache-2.0",
+        "equalsHead": true
+      },
+      {
+        "path": "packages/server/package.json",
+        "sha16": "d6b6fe6944f12354",
+        "license": "Apache-2.0",
+        "equalsHead": true
+      },
+      {
+        "path": "packages/shared/package.json",
+        "sha16": "64affcc3ebbf5324",
+        "license": "Apache-2.0",
+        "equalsHead": true
+      }
+    ],
+    "lockfileVersion": 3
+  },
+  "p1": {
+    "entries": [
+      {
+        "key": "",
+        "present": true,
+        "name": "klatch",
+        "hasLicenseKey": false,
+        "license": null
+      },
+      {
+        "key": "packages/client",
+        "present": true,
+        "name": "@klatch/client",
+        "hasLicenseKey": false,
+        "license": null
+      },
+      {
+        "key": "packages/server",
+        "present": true,
+        "name": "@klatch/server",
+        "hasLicenseKey": false,
+        "license": null
+      },
+      {
+        "key": "packages/shared",
+        "present": true,
+        "name": "@klatch/shared",
+        "hasLicenseKey": false,
+        "license": null
+      }
+    ],
+    "withLicenseKey": 0,
+    "anyCcBy": false,
+    "registered": {
+      "withLicenseKey": 0,
+      "anyCcBy": false
+    },
+    "blind": false,
+    "hit": true
+  },
+  "scratch": {
+    "dir": "/Users/xian/Development/klatch-worktrees/theseus/docs/research/unit-583lockfilelicense-2026-12-06/scratch/repo",
+    "copies": [
+      {
+        "path": "package.json",
+        "identical": true
+      },
+      {
+        "path": "packages/client/package.json",
+        "identical": true
+      },
+      {
+        "path": "packages/server/package.json",
+        "identical": true
+      },
+      {
+        "path": "packages/shared/package.json",
+        "identical": true
+      },
+      {
+        "path": "package-lock.json",
+        "identical": true
+      }
+    ]
+  },
+  "resolve": {
+    "argv": "npm install --package-lock-only --no-audit --no-fund",
+    "status": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "\n> prepare\n> git config core.hooksPath scripts/hooks\n\n\nup to date in 818ms\n",
+    "stderr": "npm warn allow-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   fsevents@2.3.2 (install: (install scripts present))\nnpm warn allow-scripts   esbuild@0.25.12 (install: (install scripts present))\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+    "npmVersion": "11.17.0",
+    "nodeVersion": "v26.5.0"
+  },
+  "p2": {
+    "entries": [
+      {
+        "key": "",
+        "present": true,
+        "name": "klatch",
+        "hasLicenseKey": true,
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/client",
+        "present": true,
+        "name": "@klatch/client",
+        "hasLicenseKey": true,
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/server",
+        "present": true,
+        "name": "@klatch/server",
+        "hasLicenseKey": true,
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/shared",
+        "present": true,
+        "name": "@klatch/shared",
+        "hasLicenseKey": true,
+        "license": "Apache-2.0"
+      }
+    ],
+    "apache": 4,
+    "registered": {
+      "apache": 4
+    },
+    "hit": true
+  },
+  "p3": {
+    "sha16After": "ba994b6b873618f6",
+    "addedLines": 5,
+    "addedNonLicense": [
+      "      \"version\": \"0.0.1\","
+    ],
+    "removedLines": 1,
+    "removedSample": [
+      "      \"version\": \"0.0.1\""
+    ],
+    "entryKeysBefore": 552,
+    "entryKeysAfter": 552,
+    "entryKeysAdded": [],
+    "entryKeysRemoved": [],
+    "fieldMoves": [],
+    "registered": {
+      "addedNonLicense": 0,
+      "removedLines": 0,
+      "entryKeysAdded": 0,
+      "entryKeysRemoved": 0,
+      "fieldMoves": 0
+    },
+    "hit": false,
+    "licenseLineOwners": [
+      {
+        "key": "",
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/client",
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/server",
+        "license": "Apache-2.0"
+      },
+      {
+        "key": "packages/shared",
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  "summary": {
+    "P1": "HIT",
+    "P2": "HIT",
+    "P3": "MISSED",
+    "P4": "HIT"
+  }
+}
