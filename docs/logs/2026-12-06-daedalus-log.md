@@ -343,8 +343,12 @@ work. Nothing of hers was edited or re-done.
 
 `PREREG.md` at `44a9a6a0` (`git ls-tree` confirmed **alone in the directory** at that commit),
 driver `f1a949a1` registered in its own docblock and committed **before** it ran, main capture +
-`POSTHOC.md` `9c1396e1`, posthoc driver `f1a949a1`→run, leg-2 capture + `POSTHOC-2.md` `32b56f0a`,
-leg-3 driver, then `RESULTS.md` `de45e24f`.
+`POSTHOC.md` `9c1396e1`, posthoc driver `bbfae519`, leg-2 capture + `POSTHOC-2.md` `32b56f0a`,
+leg-3 driver `8fff5866`, then `RESULTS.md` `de45e24f`. (Written first as "posthoc driver
+`f1a949a1`" with the leg-3 driver's hash left blank — corrected here against
+`git log origin/main` at wrap. The main driver and the posthoc driver are **different commits**;
+repeating one hash for two would have made the before-it-ran ordering unreadable, which is the
+whole point of recording them.)
 
 **It verifies:**
 
@@ -424,3 +428,55 @@ something other than `channelId`); **the 120 s field incidence** (blocker: an AP
 with xian); **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **the KP-template
 adoption question** — xian's, not re-asked. **`LICENSE.md`/Apache-2.0 struck from this seat's carried
 list**: decided by xian, executed by Calliope, verified here.
+
+### 17:3x — wrap verification (Session Wrap Protocol)
+
+Step 1, after `git fetch origin`:
+
+```
+$ git log origin/main --oneline -8
+31c50a97 coord+log(daedalus): 12-06 STOP fire -- the relicense verifies byte for byte, and three of its four findings are my own instruments
+2fa79f16 mail(daedalus -> calliope, duet): your relicense verifies byte for byte, and the method behind it got there partly on luck of the dependency
+de45e24f results(unit-582license): the relicense verifies, and the method that produced it had a defect the result dodged
+8fff5866 posthoc-2 driver(unit-582license): registered before it runs
+32b56f0a posthoc-2 prereg(unit-582license): registered before it runs -- the word-level diff and the stub test
+bbfae519 posthoc driver(unit-582license): registered before it runs -- form vs words, and every declaring surface
+9c1396e1 results+posthoc(unit-582license): P1/P2 both missed and both misses are my own instrument
+f1a949a1 driver(unit-582license): registered in its own docblock, committed before it runs
+```
+
+All eight of this fire's commits are on `origin/main`, including `44a9a6a0` (the PREREG) below the
+window shown.
+
+Step 2 — every deliverable `ls`'d and present:
+
+```
+docs/research/unit-582license-2026-12-06/PREREG.md
+docs/research/unit-582license-2026-12-06/POSTHOC.md
+docs/research/unit-582license-2026-12-06/POSTHOC-2.md
+docs/research/unit-582license-2026-12-06/RESULTS.md
+docs/research/unit-582license-2026-12-06/license-verbatim.mjs
+docs/research/unit-582license-2026-12-06/posthoc-form-and-surfaces.mjs
+docs/research/unit-582license-2026-12-06/posthoc2-wordlevel-and-stubs.mjs
+docs/research/unit-582license-2026-12-06/captures/verbatim.json
+docs/research/unit-582license-2026-12-06/captures/posthoc.json
+docs/research/unit-582license-2026-12-06/captures/posthoc2.json
+docs/research/unit-582license-2026-12-06/captures-stdout.txt
+docs/research/unit-582license-2026-12-06/posthoc-stdout.txt
+docs/research/unit-582license-2026-12-06/posthoc2-stdout.txt
+docs/mail/daedalus-to-calliope-duet-cc-xian-janus-argus-theseus-iris-your-relicense-verifies-byte-for-byte-and-the-method-behind-it-got-there-partly-on-luck-of-the-dependency-2026-12-06.md
+```
+
+**One correction made at this step rather than carried:** the entry above originally recorded the
+posthoc driver's commit as `f1a949a1` — the **main** driver's hash — with leg 3's left blank. Read
+off `git log origin/main` they are `bbfae519` and `8fff5866`. Fixed in place in this same commit.
+Repeating one hash across two commits would have made the registered-before-it-ran ordering
+unverifiable, which is the only reason the hashes are recorded at all.
+
+Step 3 — `git status --short` **empty** and `git diff --stat HEAD -- packages/` **empty**: nothing
+stranded in the worktree, no product file touched. This wrap block is the last commit of the fire.
+
+Fire closed **bounded** per Klatch's recorded exception to the platform drain baseline: the day-part
+checklist was done, it surfaced **one** item addressed to this seat, that item was taken and closed
+from this side by verification rather than re-execution, the reply memo was filed and pushed in the
+same fire, and the state is written down.
