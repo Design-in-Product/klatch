@@ -1,0 +1,92 @@
+{
+  "unit": "unit-583lockfilelicense",
+  "leg": "posthoc",
+  "at": "2026-12-07T03:52:18.648Z",
+  "s1": {
+    "leaves": {
+      "before": 4548,
+      "after": 4552
+    },
+    "entries": {
+      "before": 552,
+      "after": 552
+    },
+    "addedKeys": [
+      "/packages//license",
+      "/packages/packages/client/license",
+      "/packages/packages/server/license",
+      "/packages/packages/shared/license"
+    ],
+    "removedKeys": [],
+    "changedValues": [],
+    "addedAllLicenseOnWorkspaces": true,
+    "registered": {
+      "addedKeys": 4,
+      "removedKeys": 0,
+      "changedValues": 0,
+      "entriesBefore": 552,
+      "entriesAfter": 552
+    },
+    "hit": true
+  },
+  "s2": {
+    "leg1StdoutMentionsGitConfig": true,
+    "leg1StdoutPrepareLine": "> git config core.hooksPath scripts/hooks",
+    "hooksPathOriginLines": [
+      "file:/Users/xian/Development/klatch/.git/config\tcore.hookspath=scripts/hooks"
+    ],
+    "gitDir": "/Users/xian/Development/klatch/.git/worktrees/theseus",
+    "gitCommonDir": "/Users/xian/Development/klatch/.git",
+    "originIsSharedNotWorktree": true,
+    "registered": {
+      "leg1StdoutMentionsGitConfig": true,
+      "originIsSharedNotWorktree": true
+    },
+    "hit": true
+  },
+  "s3": {
+    "configPath": "/Users/xian/Development/klatch/.git/config",
+    "shaBefore": "720a3b5568839f72",
+    "shaAfter": "720a3b5568839f72",
+    "hooksBefore": "scripts/hooks",
+    "hooksAfter": "scripts/hooks",
+    "run2Status": 0,
+    "run2PrepareRan": true,
+    "run2Stderr": "npm warn allow-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   fsevents@2.3.2 (install: (install scripts present))\nnpm warn allow-scripts   esbuild@0.25.12 (install: (install scripts present))\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+    "registered": {
+      "shaUnchanged": true,
+      "hooksValue": "scripts/hooks"
+    },
+    "hit": true
+  },
+  "s4": [
+    {
+      "path": "package.json",
+      "lifecycleScripts": [
+        {
+          "name": "prepare",
+          "body": "git config core.hooksPath scripts/hooks"
+        }
+      ]
+    },
+    {
+      "path": "packages/client/package.json",
+      "lifecycleScripts": []
+    },
+    {
+      "path": "packages/server/package.json",
+      "lifecycleScripts": []
+    },
+    {
+      "path": "packages/shared/package.json",
+      "lifecycleScripts": []
+    }
+  ],
+  "s4Total": 1,
+  "summary": {
+    "S1": "HIT",
+    "S2": "HIT",
+    "S3": "HIT",
+    "S4": "REPORTED"
+  }
+}
