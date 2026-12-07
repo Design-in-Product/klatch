@@ -1,0 +1,204 @@
+{
+  "unit": "unit-582license",
+  "leg": "posthoc2-wordlevel-and-stubs",
+  "seat": "Daedalus",
+  "fire": "2026-12-06 STOP",
+  "node": "v26.5.0",
+  "r1": {
+    "pinnedFromLeg2": "59d8f0ba87ad9a2f",
+    "measured": {
+      "klatch": "59d8f0ba87ad9a2f",
+      "playwright-core": "59d8f0ba87ad9a2f",
+      "detect-libc": "59d8f0ba87ad9a2f"
+    },
+    "passed": true
+  },
+  "q4": {
+    "registered": "difference confined to FRONT-MATTER, none in OPERATIVE-1-9",
+    "klatchWords": 1413,
+    "typescriptWords": 1409,
+    "definitionsAt": {
+      "klatch": 15,
+      "typescript": 15
+    },
+    "runs": [
+      {
+        "klatchWordIndex": 712,
+        "typescriptWordIndex": 712,
+        "region": "OPERATIVE-1-9",
+        "klatchSide": "(a)",
+        "typescriptSide": ""
+      },
+      {
+        "klatchWordIndex": 731,
+        "typescriptWordIndex": 730,
+        "region": "OPERATIVE-1-9",
+        "klatchSide": "(b)",
+        "typescriptSide": ""
+      },
+      {
+        "klatchWordIndex": 749,
+        "typescriptWordIndex": 747,
+        "region": "OPERATIVE-1-9",
+        "klatchSide": "(c)",
+        "typescriptSide": ""
+      },
+      {
+        "klatchWordIndex": 793,
+        "typescriptWordIndex": 790,
+        "region": "OPERATIVE-1-9",
+        "klatchSide": "(d)",
+        "typescriptSide": ""
+      }
+    ],
+    "frontMatterRuns": 0,
+    "operativeRuns": 4,
+    "hit": false
+  },
+  "q5": {
+    "registered": "all web/ pages are redirect stubs (<1200 B AND a redirect mechanism)",
+    "thresholds": {
+      "bytes": 1200,
+      "mechanisms": [
+        "meta-refresh",
+        "window.location",
+        "link-canonical"
+      ]
+    },
+    "rows": [
+      {
+        "file": "web/blog/axt-agent-experience-testing.html",
+        "bytes": 334,
+        "small": true,
+        "mechanisms": [
+          "meta-refresh",
+          "window.location"
+        ],
+        "isStub": true
+      },
+      {
+        "file": "web/blog/index.html",
+        "bytes": 235,
+        "small": true,
+        "mechanisms": [
+          "meta-refresh",
+          "window.location"
+        ],
+        "isStub": true
+      },
+      {
+        "file": "web/blog/wireframe-first-design.html",
+        "bytes": 316,
+        "small": true,
+        "mechanisms": [
+          "meta-refresh",
+          "window.location"
+        ],
+        "isStub": true
+      },
+      {
+        "file": "web/index.html",
+        "bytes": 220,
+        "small": true,
+        "mechanisms": [
+          "meta-refresh",
+          "window.location"
+        ],
+        "isStub": true
+      },
+      {
+        "file": "web/log.html",
+        "bytes": 244,
+        "small": true,
+        "mechanisms": [
+          "meta-refresh",
+          "window.location"
+        ],
+        "isStub": true
+      }
+    ],
+    "notStubs": [],
+    "hit": true
+  },
+  "q6": {
+    "registered": "reported, not predicted",
+    "rows": [
+      {
+        "file": "_layouts/default.html",
+        "bytes": 1540,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/before-you-go.html",
+        "bytes": 23678,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/bringing-conversations-into-a-room.html",
+        "bytes": 21398,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/paste-it-again.html",
+        "bytes": 23748,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/prompt-assembly.html",
+        "bytes": 20210,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/tip-of-my-tongue.html",
+        "bytes": 17695,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/what-doesnt-transfer.html",
+        "bytes": 21992,
+        "hasFooter": false
+      },
+      {
+        "file": "blog/your-model-or-theirs.html",
+        "bytes": 20078,
+        "hasFooter": false
+      },
+      {
+        "file": "dispatch-experience.html",
+        "bytes": 7730,
+        "hasFooter": false
+      },
+      {
+        "file": "docs/drafts/before-you-go-illustration.html",
+        "bytes": 8008,
+        "hasFooter": false
+      },
+      {
+        "file": "docs/drafts/bringing-conversations-illustration.html",
+        "bytes": 5673,
+        "hasFooter": false
+      },
+      {
+        "file": "docs/operations/attention-rollup.html",
+        "bytes": 406915,
+        "hasFooter": false
+      },
+      {
+        "file": "logo-preview.html",
+        "bytes": 13774,
+        "hasFooter": false
+      },
+      {
+        "file": "packages/client/index.html",
+        "bytes": 1121,
+        "hasFooter": false
+      }
+    ],
+    "withFooterAndNoLicence": []
+  },
+  "gate": {
+    "productDiffHeadPackages": "EMPTY",
+    "vitestRun": false,
+    "productFileWritten": false
+  }
+}

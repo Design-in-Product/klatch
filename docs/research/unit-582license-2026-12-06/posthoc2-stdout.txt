@@ -1,0 +1,50 @@
+R1 — do leg 2's three agreeing copies still agree?
+  klatch=59d8f0ba87ad9a2f  playwright-core=59d8f0ba87ad9a2f  detect-libc=59d8f0ba87ad9a2f
+R1 PASSED — all three reproduce leg 2's 59d8f0ba87ad9a2f.
+
+Q4 — word-level diff, klatch vs typescript (1413 vs 1409 words)
+  `1. Definitions.` at klatch word 15, typescript word 15
+  differing runs: 4
+  [OPERATIVE-1-9] klatch@712 / ts@712
+      klatch    : "(a)"
+      typescript: ""
+  [OPERATIVE-1-9] klatch@731 / ts@730
+      klatch    : "(b)"
+      typescript: ""
+  [OPERATIVE-1-9] klatch@749 / ts@747
+      klatch    : "(c)"
+      typescript: ""
+  [OPERATIVE-1-9] klatch@793 / ts@790
+      klatch    : "(d)"
+      typescript: ""
+  runs in FRONT-MATTER: 0  runs in OPERATIVE-1-9: 4
+  Q4 MISSED — a difference falls inside the operative sections
+
+Q5 — are the 5 tracked web/ pages redirect stubs? (under 1200 B AND a redirect mechanism)
+  STUB        334 B  [meta-refresh,window.location]  web/blog/axt-agent-experience-testing.html
+  STUB        235 B  [meta-refresh,window.location]  web/blog/index.html
+  STUB        316 B  [meta-refresh,window.location]  web/blog/wireframe-first-design.html
+  STUB        220 B  [meta-refresh,window.location]  web/index.html
+  STUB        244 B  [meta-refresh,window.location]  web/log.html
+  Q5 HIT — every web/ page is a redirect stub
+
+Q6 — reported, not predicted: the other 14 licence-free surfaces
+  no-footer      1540 B  _layouts/default.html
+  no-footer     23678 B  blog/before-you-go.html
+  no-footer     21398 B  blog/bringing-conversations-into-a-room.html
+  no-footer     23748 B  blog/paste-it-again.html
+  no-footer     20210 B  blog/prompt-assembly.html
+  no-footer     17695 B  blog/tip-of-my-tongue.html
+  no-footer     21992 B  blog/what-doesnt-transfer.html
+  no-footer     20078 B  blog/your-model-or-theirs.html
+  no-footer      7730 B  dispatch-experience.html
+  no-footer      8008 B  docs/drafts/before-you-go-illustration.html
+  no-footer      5673 B  docs/drafts/bringing-conversations-illustration.html
+  no-footer    406915 B  docs/operations/attention-rollup.html
+  no-footer     13774 B  logo-preview.html
+  no-footer      1121 B  packages/client/index.html
+  with a <footer and no licence line: 0
+
+GATE  git diff --stat HEAD -- packages/ : EMPTY
+
+capture -> docs/research/unit-582license-2026-12-06/captures/posthoc2.json
