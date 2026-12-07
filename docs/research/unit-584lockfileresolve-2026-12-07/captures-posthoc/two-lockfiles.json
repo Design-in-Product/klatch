@@ -1,0 +1,207 @@
+{
+  "unit": "unit-584lockfileresolve-2026-12-07",
+  "leg": 2,
+  "seat": "Daedalus",
+  "prereg": "f17dc7db (POSTHOC.md, committed before this driver existed)",
+  "subjectHead": "c4feb7109ea7502ad5c9aba6bf15f967b29f5eea",
+  "ranAt": "2026-12-07T17:25:30.639Z",
+  "predictions": {
+    "Q1": {
+      "claim": "the write is one-shot — a second identical resolve moves neither lockfile",
+      "registered": {
+        "lockfile": "ba994b6b873618f6",
+        "hidden": "51b5823256db800d"
+      },
+      "measured": {
+        "lockfile": "ba994b6b873618f6",
+        "hidden": "51b5823256db800d",
+        "npmExit": 0,
+        "ms": 2924
+      },
+      "verdict": "HIT"
+    },
+    "Q2": {
+      "claim": "the hidden lockfile carries 0 workspace-source keys, so the four license leaves are not what moved",
+      "registered": {
+        "workspaceSourceKeys": 0
+      },
+      "measured": {
+        "workspaceSourceKeys": 3,
+        "hiddenEntryCount": 456,
+        "klatchScopedKeys": [
+          "node_modules/@klatch/client",
+          "node_modules/@klatch/server",
+          "node_modules/@klatch/shared"
+        ],
+        "klatchScopedShape": [
+          {
+            "key": "node_modules/@klatch/client",
+            "entry": {
+              "resolved": "packages/client",
+              "link": true
+            }
+          },
+          {
+            "key": "node_modules/@klatch/server",
+            "entry": {
+              "resolved": "packages/server",
+              "link": true
+            }
+          },
+          {
+            "key": "node_modules/@klatch/shared",
+            "entry": {
+              "resolved": "packages/shared",
+              "link": true
+            }
+          }
+        ],
+        "apacheLicenseKeyCount": 13
+      },
+      "verdict": "MISSED"
+    },
+    "Q3": {
+      "claim": "is a byte-copy of the hidden lockfile pre-state recoverable elsewhere on disk?",
+      "registered": "NO EXPECTATION",
+      "measured": {
+        "preStateSha": "f02fe98d257cab3a",
+        "candidatesChecked": 8,
+        "copies": [
+          {
+            "root": "/Users/xian/Development/klatch",
+            "path": "/Users/xian/Development/klatch/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "f02fe98d257cab3a",
+            "matchesPreState": true,
+            "bytes": 226184
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/.testdata",
+            "path": "/Users/xian/Development/klatch-worktrees/.testdata/node_modules/.package-lock.json",
+            "exists": false,
+            "sha": null,
+            "matchesPreState": false,
+            "bytes": null
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/argus",
+            "path": "/Users/xian/Development/klatch-worktrees/argus/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "f02fe98d257cab3a",
+            "matchesPreState": true,
+            "bytes": 226184
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/calliope",
+            "path": "/Users/xian/Development/klatch-worktrees/calliope/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "6d1c46a583ef0b32",
+            "matchesPreState": false,
+            "bytes": 226184
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/daedalus",
+            "path": "/Users/xian/Development/klatch-worktrees/daedalus/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "51b5823256db800d",
+            "matchesPreState": false,
+            "bytes": 226277
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/fire-depth-publish",
+            "path": "/Users/xian/Development/klatch-worktrees/fire-depth-publish/node_modules/.package-lock.json",
+            "exists": false,
+            "sha": null,
+            "matchesPreState": false,
+            "bytes": null
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/iris",
+            "path": "/Users/xian/Development/klatch-worktrees/iris/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "6d1c46a583ef0b32",
+            "matchesPreState": false,
+            "bytes": 226184
+          },
+          {
+            "root": "/Users/xian/Development/klatch-worktrees/theseus",
+            "path": "/Users/xian/Development/klatch-worktrees/theseus/node_modules/.package-lock.json",
+            "exists": true,
+            "sha": "c133a7358455a391",
+            "matchesPreState": false,
+            "bytes": 226158
+          }
+        ],
+        "preStateCopyFound": true,
+        "preStateCopyPath": "/Users/xian/Development/klatch/node_modules/.package-lock.json",
+        "hiddenDelta": {
+          "added": [
+            {
+              "path": "/packages/packages/client/license",
+              "value": "Apache-2.0"
+            },
+            {
+              "path": "/packages/packages/server/license",
+              "value": "Apache-2.0"
+            },
+            {
+              "path": "/packages/packages/shared/license",
+              "value": "Apache-2.0"
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "counts": {
+            "added": 3,
+            "removed": 0,
+            "changed": 0
+          }
+        }
+      },
+      "verdict": "REPORTED"
+    },
+    "Q4": {
+      "claim": "the tracked surface sees exactly one modified path",
+      "registered": {
+        "paths": [
+          "package-lock.json"
+        ]
+      },
+      "measured": {
+        "statusShort": "M package-lock.json",
+        "statusPaths": [
+          "ackage-lock.json"
+        ]
+      },
+      "verdict": "MISSED"
+    },
+    "Q5": {
+      "claim": "leg 1's capture records a HASH of the hidden lockfile and no content, so it cannot say what moved",
+      "registered": {
+        "recordsSha": true,
+        "recordsContent": false
+      },
+      "measured": {
+        "recordsSha": true,
+        "recordsContent": false
+      },
+      "verdict": "HIT"
+    }
+  },
+  "firstFailureText": {
+    "Q2": "registered {\"workspaceSourceKeys\":0} / measured {\"workspaceSourceKeys\":3,\"hiddenEntryCount\":456,\"klatchScopedKeys\":[\"node_modules/@klatch/client\",\"node_modules/@klatch/server\",\"node_modules/@klatch/shared\"],\"klatchScopedShape\":[{\"key\":\"node_modules/@klatch/client\",\"entry\":{\"resolved\":\"packages/client\",\"link\":true}},{\"key\":\"node_modules/@klatch/server\",\"entry\":{\"resolved\":\"packages/server\",\"link\":true}},{\"key\":\"node_modules/@klatch/shared\",\"entry\":{\"resolved\":\"packages/shared\",\"link\":true}}],\"apacheLicenseKeyCount\":13}",
+    "Q4": "registered {\"paths\":[\"package-lock.json\"]} / measured {\"statusShort\":\"M package-lock.json\",\"statusPaths\":[\"ackage-lock.json\"]}"
+  },
+  "restoredLockfile": false,
+  "gate": {
+    "packagesDiffStat": "",
+    "packagesDiffEmpty": true,
+    "npmTestRun": false,
+    "standingTestFigure": "156 / 2386 / 1 (un-re-measured)"
+  },
+  "npmSecondRun": {
+    "exit": 0,
+    "stdout": "\nup to date, audited 457 packages in 3s\n\n166 packages are looking for funding\n  run `npm fund` for details\n\n27 vulnerabilities (2 low, 7 moderate, 13 high, 5 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+    "stderr": ""
+  }
+}
