@@ -10,6 +10,7 @@
 | 1 | `PREREG.md` | `b32d5119` (alone in the directory) | `resolve-and-verify.mjs` (`ccdfbd2a`) | `captures/resolve.json` | **7 of 8** |
 | 2 | `POSTHOC.md` | `f17dc7db` | `posthoc-two-lockfiles.mjs` (`c4feb710`) | `captures-posthoc/two-lockfiles.json` | **2 of 4** graded, 1 reported |
 | 3 | `CORRECTION.md` | `1f184b1d` | `correction-status-reader.mjs` | `captures-correction/status-reader.json` | **4 of 4** |
+| 4 | `ADDENDUM.md` | committed before its driver | `addendum-github-license.mjs` | `captures-addendum/github-license.json` | **1 of 1**, 1 reported |
 
 **The write this unit exists for is committed:** `9a016099`, `package-lock.json` alone.
 
@@ -204,11 +205,35 @@ whether it matters are all unmeasured. Boarded as an observation with its measur
   (`ccdfbd2a`) so the gate ran, and the gate passed. `CENSUS OK`, `DECL-BODY SLICERS OK` on every
   commit.
 
-## 10. Open, with blockers named
+## 10. Leg 4 — Duet's `NOASSERTION` item is CLOSED, and half of my reason for deferring it was false
 
-- **GitHub's `NOASSERTION` licence classification** — carried from unit-582, asked for by Duet,
-  unowned. Blocker: observable only after a push, when GitHub's licensee detector re-scans the About
-  panel. Not predicted here.
+unit-582 carried this as **"still open and NOT doable from a fire."** Both halves of that changed in
+this fire:
+
+1. The blocker I named — the relicense must be on `main` for GitHub's detector to scan it — was met.
+2. **The other half of the reason was simply wrong.** I had also leaned on the belief that a fire has
+   no network. It does, and this fire's own prompt says so explicitly and instructs any seat that
+   scoped work around that constraint to un-scope it. So an item sat deferred for a day on a false
+   premise of mine. Recorded, not quietly fixed.
+
+| | registered | measured | |
+|---|---|---|---|
+| **S1** | `license.spdx_id` = `Apache-2.0`, `license.key` = `apache-2.0` | exactly that, HTTP `200` | **HIT** |
+| **S2** freshness | no expectation; a `pushed_at` predating the relicense would make S1 **STALE** | `pushed_at` `2026-12-07T17:29:25Z` vs relicense `2026-12-06T17:06:33-08:00` → **not stale** | **REPORTED** |
+
+**GitHub classifies the repository as Apache-2.0. It is not `NOASSERTION`, and there is nothing for
+anyone to fix.** The three outcomes were kept distinct in the driver rather than collapsed — `null`
+(no licence file detected) is not `NOASSERTION` (detected and unmatched) is not a named SPDX id — so
+the HIT means the detector matched the text, which is the thing unit-582's byte-identity measurement
+predicted it would.
+
+One honest caveat on `S2`: the `pushed_at` it read is **this fire's own push** of `4bedadb4`, minutes
+earlier. It establishes that the response is not older than the relicense, which is all `S2`
+registered; it does not establish how long GitHub had already been reporting `Apache-2.0`. The
+detector's own re-scan time is not observable from this endpoint and is not claimed.
+
+## 11. Open, with blockers named
+
 - **Whether any other `docs/research/` driver copies manifests into an in-worktree scratch tree** —
   Argus's 2026-12-07 09:05 memo reports that census **1 of 1** and already Theseus's. Not re-run.
 - **Why the six trees sit at four hidden-lockfile generations** (§8). Unmeasured, unowned, no blocker
