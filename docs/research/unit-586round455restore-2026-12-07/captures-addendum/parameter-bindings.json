@@ -1,0 +1,133 @@
+{
+  "rev": "03bf6811094dbf68c0882b9f8223e7dc98bd75bc",
+  "clock": "2026-12-07T21:32:20.352Z",
+  "s1": {
+    "S1a": {
+      "exit": 1,
+      "refError": true,
+      "stderr": "file:///private/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL/S1a.mjs:3 rmSync('nope'); ^ ReferenceError: rmSync is not defined at file:///private/var/folders/jl/"
+    },
+    "S1b": {
+      "exit": 0,
+      "refError": false,
+      "stderr": ""
+    },
+    "S1c": {
+      "exit": 1,
+      "refError": true,
+      "stderr": "file:///private/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL/S1c.mjs:2 writeFileSync('out-c.txt', 'x'); ^ ReferenceError: writeFileSync is not defined at file://"
+    }
+  },
+  "fixtures": {
+    "KP1": {
+      "expected": true,
+      "extended": true,
+      "correctionKey": true,
+      "hits": [
+        "rmSync@3"
+      ]
+    },
+    "KN1": {
+      "expected": false,
+      "extended": false,
+      "correctionKey": false,
+      "hits": []
+    },
+    "KN2": {
+      "expected": false,
+      "extended": false,
+      "correctionKey": false,
+      "hits": []
+    },
+    "KN3": {
+      "expected": false,
+      "extended": false,
+      "correctionKey": false,
+      "hits": []
+    },
+    "KP2": {
+      "expected": true,
+      "extended": true,
+      "correctionKey": true,
+      "hits": [
+        "rmSync@2"
+      ]
+    },
+    "KN4": {
+      "expected": false,
+      "extended": false,
+      "correctionKey": true,
+      "hits": []
+    },
+    "KP3": {
+      "expected": true,
+      "extended": true,
+      "correctionKey": true,
+      "hits": [
+        "writeFileSync@2"
+      ]
+    },
+    "KN5": {
+      "expected": false,
+      "extended": false,
+      "correctionKey": true,
+      "hits": []
+    }
+  },
+  "fixturesOk": true,
+  "walked": 803,
+  "correctionKeyMembers": [
+    "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+  ],
+  "extendedKeyMembers": [
+    "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs"
+  ],
+  "subjectSurvives": true,
+  "unit512Fell": true,
+  "paramBindingFiles": 2,
+  "paramBindingSamples": [
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs [writeFileSync]",
+    "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs [writeFileSync,rmSync]"
+  ],
+  "join": [
+    {
+      "rel": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "correctionKey": [
+        "rmSync@90"
+      ],
+      "extendedKey": [
+        "rmSync@90"
+      ],
+      "verdict": "SURVIVES the extension",
+      "sample": "for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });"
+    },
+    {
+      "rel": "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+      "correctionKey": [
+        "writeFileSync@162"
+      ],
+      "extendedKey": [],
+      "verdict": "parameter-bound, not a member",
+      "sample": "writeFileSync(`${ROOT}/docs/research/unit-512matchersubject-2026-11-24/captures/ARM.json`, JSON.stringify(out, null, 1));"
+    }
+  ],
+  "guards": {
+    "pkgDiff": "",
+    "after": [
+      {
+        "code": "??",
+        "path": "docs/research/unit-586round455restore-2026-12-07/captures-addendum/"
+      }
+    ],
+    "spawned": [
+      "git rev-parse HEAD",
+      "node /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL/S1a.mjs",
+      "node /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL/S1b.mjs",
+      "node /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL/S1c.mjs",
+      "git diff --stat HEAD -- packages/",
+      "git status --porcelain -z"
+    ],
+    "tmp": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586a-PsxuUL"
+  }
+}
