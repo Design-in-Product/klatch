@@ -1,0 +1,57 @@
+Q1 — whitespace-normalised token stream, four copies
+  klatch           raw 59899c6091b54058  norm 59d8f0ba87ad9a2f    9129 chars /  1413 words  (Klatch's own, Calliope's 12-06 paste)
+  playwright-core  raw 9d89e4c05bce204e  norm 59d8f0ba87ad9a2f    9129 chars /  1413 words  (independent vendor, not hers)
+  typescript       raw ed5963edf827347b  norm da0ea9556182ec66    9113 chars /  1409 words  (independent vendor, not hers; REFLOWED+CRLF)
+  detect-libc      raw 59899c6091b54058  norm 59d8f0ba87ad9a2f    9129 chars /  1413 words  (Calliope's stated source)
+  distinct normalised sha256s: 2
+  matched Klatch: playwright-core, detect-libc
+  differed      : typescript
+  Q1 MISSED
+
+Q2 — the three DECLARING hits, re-decided by reading the file
+  docs/drafts/llms-txt-draft-2026-12-04.md  (1 match line(s))
+    :13  …ithub.com/Design-in-Product/klatch](https://github.com/Design-in-Product/klatch) (public, CC BY 4.0)…
+  exports/sessions/theseus-2026-03-22.jsonl  (1 match line(s))
+    :597  …\n    62→    <!-- end entry 2026-03-14 -->\n    63→\n    64→    <footer>\n    65→      <p>CC BY 4.0 &middot; <a href=\"https://github.com/Design-in-Pr…
+  package-lock.json  (1 match line(s))
+    :2527  …"license": "CC-BY-4.0"…
+
+Q3 — reported, not predicted: 32 tracked declaring/served surfaces
+  APACHE      ccby=0 apache=1  README.md
+  none        ccby=0 apache=0  _layouts/default.html
+  APACHE      ccby=0 apache=1  blog/axt-agent-experience-testing.html
+  none        ccby=0 apache=0  blog/before-you-go.html
+  none        ccby=0 apache=0  blog/bringing-conversations-into-a-room.html
+  APACHE      ccby=0 apache=1  blog/index.html
+  none        ccby=0 apache=0  blog/paste-it-again.html
+  none        ccby=0 apache=0  blog/prompt-assembly.html
+  none        ccby=0 apache=0  blog/tip-of-my-tongue.html
+  none        ccby=0 apache=0  blog/what-doesnt-transfer.html
+  APACHE      ccby=0 apache=1  blog/wireframe-first-design-draft.html
+  APACHE      ccby=0 apache=1  blog/wireframe-first-design-edit.html
+  APACHE      ccby=0 apache=1  blog/wireframe-first-design.html
+  none        ccby=0 apache=0  blog/your-model-or-theirs.html
+  none        ccby=0 apache=0  dispatch-experience.html
+  APACHE      ccby=0 apache=1  docs/BLOG-TEMPLATE.md
+  none        ccby=0 apache=0  docs/drafts/before-you-go-illustration.html
+  none        ccby=0 apache=0  docs/drafts/bringing-conversations-illustration.html
+  none        ccby=0 apache=0  docs/operations/attention-rollup.html
+  APACHE      ccby=0 apache=1  index.html
+  APACHE      ccby=0 apache=1  log.html
+  none        ccby=0 apache=0  logo-preview.html
+  APACHE      ccby=0 apache=1  package.json
+  none        ccby=0 apache=0  packages/client/index.html
+  APACHE      ccby=0 apache=1  packages/client/package.json
+  APACHE      ccby=0 apache=1  packages/server/package.json
+  APACHE      ccby=0 apache=1  packages/shared/package.json
+  none        ccby=0 apache=0  web/blog/axt-agent-experience-testing.html
+  none        ccby=0 apache=0  web/blog/index.html
+  none        ccby=0 apache=0  web/blog/wireframe-first-design.html
+  none        ccby=0 apache=0  web/index.html
+  none        ccby=0 apache=0  web/log.html
+  byVerdict {"APACHE":13,"none":19}
+  surfaces still carrying a CC BY string: 0
+
+GATE  git diff --stat HEAD -- packages/ : EMPTY
+
+capture -> docs/research/unit-582license-2026-12-06/captures/posthoc.json

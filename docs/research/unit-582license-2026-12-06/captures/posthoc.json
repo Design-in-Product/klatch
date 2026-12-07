@@ -1,0 +1,298 @@
+{
+  "unit": "unit-582license",
+  "leg": "posthoc-form-and-surfaces",
+  "seat": "Daedalus",
+  "fire": "2026-12-06 STOP",
+  "node": "v26.5.0",
+  "q1": {
+    "registered": "all four identical under whitespace normalisation",
+    "copies": {
+      "klatch": {
+        "path": "LICENSE.md",
+        "note": "Klatch's own, Calliope's 12-06 paste",
+        "rawSpanSha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+        "normSha256": "59d8f0ba87ad9a2f1a431123c8d16646e5b89ba53653e818f16d136d77263c99",
+        "normChars": 9129,
+        "normWords": 1413
+      },
+      "playwright-core": {
+        "path": "node_modules/playwright-core/LICENSE",
+        "note": "independent vendor, not hers",
+        "rawSpanSha256": "9d89e4c05bce204e2a2dca336d98cbf87247a01a1e936f4de8b3a47003138cc5",
+        "normSha256": "59d8f0ba87ad9a2f1a431123c8d16646e5b89ba53653e818f16d136d77263c99",
+        "normChars": 9129,
+        "normWords": 1413
+      },
+      "typescript": {
+        "path": "node_modules/typescript/LICENSE.txt",
+        "note": "independent vendor, not hers; REFLOWED+CRLF",
+        "rawSpanSha256": "ed5963edf827347bc29b58bce3e4f17da286d20f64ba29188b36f17843cd04a1",
+        "normSha256": "da0ea9556182ec66980dfd2227c15fc747633bf42350f9c155c3e5655d049663",
+        "normChars": 9113,
+        "normWords": 1409
+      },
+      "detect-libc": {
+        "path": "node_modules/detect-libc/LICENSE",
+        "note": "Calliope's stated source",
+        "rawSpanSha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+        "normSha256": "59d8f0ba87ad9a2f1a431123c8d16646e5b89ba53653e818f16d136d77263c99",
+        "normChars": 9129,
+        "normWords": 1413
+      }
+    },
+    "distinctNormShas": 2,
+    "matched": [
+      "playwright-core",
+      "detect-libc"
+    ],
+    "differed": [
+      "typescript"
+    ],
+    "hit": false
+  },
+  "q2": {
+    "registered": "0 live CC BY declarations; all three historical",
+    "files": [
+      {
+        "file": "docs/drafts/llms-txt-draft-2026-12-04.md",
+        "matchLines": 1,
+        "hits": [
+          {
+            "line": 13,
+            "excerpt": "ithub.com/Design-in-Product/klatch](https://github.com/Design-in-Product/klatch) (public, CC BY 4.0)"
+          }
+        ]
+      },
+      {
+        "file": "exports/sessions/theseus-2026-03-22.jsonl",
+        "matchLines": 1,
+        "hits": [
+          {
+            "line": 597,
+            "excerpt": "\\n    62→    <!-- end entry 2026-03-14 -->\\n    63→\\n    64→    <footer>\\n    65→      <p>CC BY 4.0 &middot; <a href=\\\"https://github.com/Design-in-Pr"
+          }
+        ]
+      },
+      {
+        "file": "package-lock.json",
+        "matchLines": 1,
+        "hits": [
+          {
+            "line": 2527,
+            "excerpt": "\"license\": \"CC-BY-4.0\""
+          }
+        ]
+      }
+    ],
+    "verdictsAreJudgement": true
+  },
+  "q3": {
+    "registered": "reported, not predicted",
+    "surfaceCount": 32,
+    "surfaces": [
+      {
+        "file": "README.md",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "_layouts/default.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/axt-agent-experience-testing.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "blog/before-you-go.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/bringing-conversations-into-a-room.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/index.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "blog/paste-it-again.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/prompt-assembly.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/tip-of-my-tongue.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/what-doesnt-transfer.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "blog/wireframe-first-design-draft.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "blog/wireframe-first-design-edit.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "blog/wireframe-first-design.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "blog/your-model-or-theirs.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "dispatch-experience.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "docs/BLOG-TEMPLATE.md",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "docs/drafts/before-you-go-illustration.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "docs/drafts/bringing-conversations-illustration.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "docs/operations/attention-rollup.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "index.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "log.html",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "logo-preview.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "package.json",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "packages/client/index.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "packages/client/package.json",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "packages/server/package.json",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "packages/shared/package.json",
+        "ccby": 0,
+        "apache": 1,
+        "verdict": "APACHE"
+      },
+      {
+        "file": "web/blog/axt-agent-experience-testing.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "web/blog/index.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "web/blog/wireframe-first-design.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "web/index.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      },
+      {
+        "file": "web/log.html",
+        "ccby": 0,
+        "apache": 0,
+        "verdict": "none"
+      }
+    ],
+    "byVerdict": {
+      "APACHE": 13,
+      "none": 19
+    },
+    "stillCarryingCcBy": [],
+    "keyLimit": "literal CC BY / CC-BY / Apache strings only; a third wording is invisible"
+  },
+  "gate": {
+    "productDiffHeadPackages": "EMPTY",
+    "vitestRun": false,
+    "productFileWritten": false
+  }
+}
