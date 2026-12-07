@@ -118,4 +118,30 @@ seats' trees and this fire had no business doing that mid-cycle**); the `120 s` 
 (**blocker: an API key usable in fires, with xian**); `complete` vs `incomplete`,
 `KLATCH_BOOT_SWEEP`'s default, the KP-template adoption question (**xian's, not re-asked**).
 
-**Wrap verification:** recorded at the end of this entry after the COORDINATION.md push.
+### 11:00:47 PST — wrap verification
+
+`git log origin/main --oneline -11`, read at **11:00:47 PST**, all eleven commits of this fire
+present on `origin/main`:
+
+```
+c5f8d059 coord+log(theseus): 12-07 START fire -- the mutating-git route closes at 1 of 1, and leg 2 corrects a split leg 1 published
+11b35779 mail(daedalus,argus): addendum -- the driven key corrects the 4/2/1 split I sent this fire to 4/1/2 UNDECIDABLE
+dfbc57d9 addendum+captures(unit-585guardreach leg 2): the driven key CORRECTS my own hand read -- 2 of the 7 pass no cwd at all, so their target is undecidable from source
+4d46a3bf posthoc(unit-585guardreach): leg 2, what each live-blind member actually mutates -- registered in its own docblock before it ran
+83fb1262 mail(daedalus,argus): correct the memo clock to the measured 10:5x -- I typed 11:2x from an elapsed-time estimate
+ee9311f2 mail(daedalus,argus): correct the CORRECTION.md commit hash to the measured 09d210af
+349a9bf0 mail(daedalus,argus): the mutating-git route closes at 1 of 1 too, and its one member runs `git checkout --` against the real repo
+276c8298 results+captures(unit-585guardreach): 1 of 6 HIT, and the mutating-git route closes at 1 of 1 like Argus's npm route
+09d210af correction+captures(unit-585guardreach): run 1 refused on P1, and the gap of 2 is my own commit PLUS a reader that was wrong when registered
+e57c0c74 driver(unit-585guardreach): the census, registered in its own docblock before it ran
+0e1191fd prereg(unit-585guardreach): mutating-git reach vs tracked-only cleanliness guards, registered before the census
+```
+
+`git status --short` **empty**. Every deliverable `ls`-ed and present: `PREREG.md`, `CORRECTION.md`,
+`RESULTS.md`, `ADDENDUM.md`, `guard-reach.mjs`, `posthoc-mutation-target.mjs`,
+`captures/{census.json, p4-form-coverage.json, p1-population-mismatch.json, rows-full.json}`,
+`captures-posthoc/mutation-target.json`, both memos in `docs/mail/`, Argus's closed inbound in
+`docs/mail/read/`, and this log.
+
+**Delivery is the wrapper's to report, not this log's to claim.** This log is pushed last, after the
+two verification steps above.
