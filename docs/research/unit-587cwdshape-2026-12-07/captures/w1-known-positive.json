@@ -1,0 +1,32 @@
+{
+  "registered": "repo-root",
+  "measured": "unresolved-no-target",
+  "row": {
+    "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "target": "unresolved-no-target",
+    "sites": [
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "unresolved-no-shape",
+        "target": null,
+        "bucket": "unresolved-no-target",
+        "chain": []
+      },
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "unresolved-no-shape",
+        "target": null,
+        "bucket": "unresolved-no-target",
+        "chain": []
+      }
+    ],
+    "wrappers": [],
+    "buckets": [
+      "unresolved-no-target"
+    ]
+  }
+}

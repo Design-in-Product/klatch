@@ -257,12 +257,39 @@ const classifyToken = (code, tok) => {
   return { bucket: 'unresolved-opaque-expr', chain };
 };
 
+/**
+ * A concise arrow's expression body, which `decl-body.mjs` reports as `kind:'concise', body:null`
+ * BY DESIGN -- an expression-bodied arrow has no brace-delimited body to slice. Run 1 of this
+ * driver skipped every such declaration and so lost the known positive; see CORRECTION.md.
+ * Bounded and paren/brace-balanced, never taken to end-of-file.
+ */
+const conciseBody = (code, parenClose) => {
+  const arrow = code.indexOf('=>', parenClose);
+  if (arrow < 0 || arrow > parenClose + 40) return null;
+  let i = arrow + 2;
+  let depth = 0;
+  const start = i;
+  for (; i < code.length && i < start + 4000; i++) {
+    const ch = code[i];
+    if ('([{'.includes(ch)) depth++;
+    else if (')]}'.includes(ch)) {
+      depth--;
+      if (depth < 0) break;
+    } else if (ch === ';' && depth === 0) break;
+  }
+  const body = code.slice(start, i);
+  return body.trim().length ? body : null;
+};
+
 /** File-local git wrappers, with the parameter that names the target directory. */
 const wrappersIn = (code) => {
   const out = [];
+  const refusedDecls = [];
   for (const d of declBodies(code)) {
-    if (d.kind === 'refused' || !d.body) continue;
-    if (!/(?:execFileSync|spawnSync|execFile|exec|execSync)\s*\(\s*['"`]git['"`]/.test(d.body)) continue;
+    if (d.kind === 'refused') { refusedDecls.push({ name: d.name, reason: d.reason }); continue; }
+    const body = d.body !== null ? d.body : conciseBody(code, d.parenClose);
+    if (!body) continue;
+    if (!/(?:execFileSync|spawnSync|execFile|exec|execSync)\s*\(\s*['"`]git['"`]/.test(body)) continue;
     const params = d.params
       .split(',')
       .map((p) => p.trim())
@@ -273,17 +300,17 @@ const wrappersIn = (code) => {
     for (let i = 0; i < params.length; i++) {
       const n = params[i].name;
       if (!n || !/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(n)) continue;
-      if (new RegExp(`['"\`]-C['"\`]\\s*,\\s*${n}\\b`).test(d.body)) { dirIndex = i; shape = 'wrapper-C'; break; }
-      if (new RegExp(`cwd:\\s*${n}\\b`).test(d.body)) { dirIndex = i; shape = 'wrapper-cwd'; break; }
+      if (new RegExp(`['"\`]-C['"\`]\\s*,\\s*${n}\\b`).test(body)) { dirIndex = i; shape = 'wrapper-C'; break; }
+      if (new RegExp(`cwd:\\s*${n}\\b`).test(body)) { dirIndex = i; shape = 'wrapper-cwd'; break; }
     }
     let fixedDir = null;
     if (dirIndex === -1) {
-      const m = d.body.match(/cwd:\s*([A-Za-z_$][A-Za-z0-9_$]*)/);
+      const m = body.match(/cwd:\s*([A-Za-z_$][A-Za-z0-9_$]*)/);
       if (m) { fixedDir = m[1]; shape = 'wrapper-fixed-cwd'; }
     }
-    out.push({ name: d.name, params, dirIndex, dirDefault: dirIndex >= 0 ? params[dirIndex].dflt : null, fixedDir, shape });
+    out.push({ name: d.name, params, dirIndex, dirDefault: dirIndex >= 0 ? params[dirIndex].dflt : null, fixedDir, shape, declKind: d.kind });
   }
-  return out;
+  return { list: out, refusedDecls };
 };
 
 /** Split a top-level argument list body on commas, respecting nesting. */
@@ -354,7 +381,7 @@ const BUCKET_RANK = { 'repo-root': 5, 'unresolved-unassigned-token': 4, 'unresol
 function curedClassify(file) {
   const src = readFileSync(join(REPO, file), 'utf8');
   const code = stripSource(src, false);
-  const wrappers = wrappersIn(code);
+  const { list: wrappers, refusedDecls } = wrappersIn(code);
   const foreignWrapper = /from\s+['"][^'"]*\bgit\b[^'"]*['"]/.test(code) && wrappers.length === 0;
   const sites = mutatingTargets(code, wrappers);
   const rows = sites.map((s) => {
@@ -380,7 +407,7 @@ function curedClassify(file) {
     target = rows.map((r) => r.bucket).sort((a, b) => (BUCKET_RANK[b] || 0) - (BUCKET_RANK[a] || 0))[0];
   }
   if (foreignWrapper && target.startsWith('unresolved')) target = 'unresolved-foreign-wrapper';
-  return { file, target, sites: rows, wrappers, buckets: [...new Set(rows.map((r) => r.bucket))] };
+  return { file, target, sites: rows, wrappers, refusedDecls, buckets: [...new Set(rows.map((r) => r.bucket))] };
 }
 
 // --- W1 FIRST: the known positive, before any other figure ----------------------------------
@@ -492,6 +519,8 @@ const result = {
     oldBucketsOverTheTwenty: byBucket(leg2.rows),
     shapeCensusOverTheTwenty: curedRows.flatMap((r) => r.sites.map((s) => s.shape)).reduce((a, s) => ((a[s] = (a[s] || 0) + 1), a), {}),
     sandboxUnderRootMembers: curedRows.filter((r) => r.target === 'sandbox-under-root').map((r) => r.file),
+    refusedDecls: curedRows.filter((r) => r.refusedDecls && r.refusedDecls.length).map((r) => ({ file: r.file, refused: r.refusedDecls })),
+    wrapperDeclKinds: curedRows.flatMap((r) => r.wrappers.map((w) => w.declKind)).reduce((a, k) => ((a[k] = (a[k] || 0) + 1), a), {}),
     wrapperDefaultsThatAreRepoRoot: curedRows
       .map((r) => ({ file: r.file, wrappers: r.wrappers.filter((w) => w.dirDefault && ROOT_EXPR.some((re) => re.test(String(w.dirDefault)))).map((w) => ({ name: w.name, dflt: w.dirDefault, shape: w.shape })) }))
       .filter((x) => x.wrappers.length),

@@ -1,0 +1,31 @@
+{
+  "registered": "0 for each key",
+  "fpCommitted": [],
+  "fpWidened": [],
+  "rows": [
+    {
+      "id": "F6-config-get-is-a-read",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F7-status-short",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F9-comment-only",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    }
+  ]
+}
