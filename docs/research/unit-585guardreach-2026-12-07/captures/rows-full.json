@@ -1,0 +1,856 @@
+[
+  {
+    "file": "docs/research/round365-instruments/live-counterfactual.mjs",
+    "narrow": [],
+    "wide": [
+      "config"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round393-instruments/grade-the-grade-that-is-green-on-one-machine.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round394-instruments/record-drives.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "wide": [
+      "add",
+      "config",
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round395-instruments/record-drives.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round396-instruments/record-drives.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round397-instruments/record-drives.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round402-instruments/key-from-round400.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round405-instruments/census-the-pin-population.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "commit",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round420-instruments/drive-his-419.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round420-instruments/grade-the-418-repair.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round420-instruments/his-old-cell-is-keyed-on-head.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round436-instruments/grade-the-cures-against-a-runtime-oracle.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round442-instruments/cripple-and-regrade.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs",
+    "narrow": [],
+    "wide": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round452-instruments/census2-reconcile-his-26-and-hand-read-the-drops.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "narrow": [
+      "checkout"
+    ],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+    "narrow": [],
+    "wide": [
+      "config"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464absorb-2026-10-31/grade-filed-maps.INSTRUMENTED.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464acons-2026-11-04/probe-crosstab.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464acons-2026-11-04/read-consumers.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+    "narrow": [
+      "commit"
+    ],
+    "wide": [],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+    "narrow": [],
+    "wide": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-464cons-2026-11-04/grade-cons.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+    "narrow": [
+      "commit"
+    ],
+    "wide": [],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+    "narrow": [
+      "commit"
+    ],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464drift-2026-10-30/insert-coord-entry.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464frozen-2026-11-05/drive1-arms.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464grep-2026-11-01/grep-census.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464kind-2026-11-05/kind-resolve.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464kind-2026-11-05/probe-redundant.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464kind-2026-11-05/probe-redundant2.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464mapkey-2026-10-30/grade-filed-maps.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464nomoved-2026-10-30/drive.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464notes-2026-11-05/drive-arms.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/grade-filed-maps.CURED.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/grade-filed-maps.DEAD.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/grade-filed-maps.SCRATCH.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/grade-filed-maps.TOKCENSUS.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464rec-2026-10-31/probe-is-it-live.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-464rekey-2026-10-30/insert-coord-entry.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+    "narrow": [
+      "commit"
+    ],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-464t2-surface-2026-10-28/grade-the-exit-code.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-465routecure-2026-11-13/arm-routecure-b.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-465routecure-2026-11-13/arm-routecure-c.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-465rowdelta-2026-11-06/cripple.mjs",
+    "narrow": [],
+    "wide": [
+      "restore",
+      "clean"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "wide": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-492frozenredrive-2026-11-20/arm-frozenredrive.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-500trackedcomplement-2026-11-22/arm-tracked-complement.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "reset"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-500trackedcomplement-2026-11-22/posthoc-the-red-is-on-stderr.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "reset"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-500trackedcomplement-2026-11-22/posthoc-what-the-red-says.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "reset"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-501redbranchpin-2026-11-22/arm-redbranchpin.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "reset"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "narrow": [],
+    "wide": [
+      "add",
+      "reset"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+    "narrow": [
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "add",
+      "clean"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+    "narrow": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+    "narrow": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+    "narrow": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+    "narrow": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/confirm-landed.mjs",
+    "narrow": [],
+    "wide": [
+      "config",
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-512matchersubject-2026-11-24/posthoc-rename-kp.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-514equalityconsumer-2026-11-24/arm-strict-p8-drive.mjs",
+    "narrow": [],
+    "wide": [
+      "add"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-population-partition.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-prefix-and-binding.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-516secondargfixture-2026-11-25/posthoc-granularity.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+    "narrow": [
+      "checkout"
+    ],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+    "narrow": [
+      "checkout"
+    ],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "none"
+  },
+  {
+    "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+    "narrow": [],
+    "wide": [
+      "checkout"
+    ],
+    "guard": "tracked-only"
+  },
+  {
+    "file": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-581suffix-2026-12-06/posthoc2-widen-the-harvest.mjs",
+    "narrow": [],
+    "wide": [
+      "commit"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-583lockfilelicense-2026-12-06/posthoc-rekey-and-sideeffect.mjs",
+    "narrow": [],
+    "wide": [
+      "config"
+    ],
+    "guard": "untracked-aware-only"
+  },
+  {
+    "file": "docs/research/unit-584lockfileresolve-2026-12-07/resolve-and-verify.mjs",
+    "narrow": [],
+    "wide": [
+      "config"
+    ],
+    "guard": "both"
+  },
+  {
+    "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+    "narrow": [
+      "config",
+      "checkout",
+      "add"
+    ],
+    "wide": [
+      "config",
+      "checkout",
+      "add",
+      "stash",
+      "reset",
+      "commit"
+    ],
+    "guard": "both"
+  }
+]
