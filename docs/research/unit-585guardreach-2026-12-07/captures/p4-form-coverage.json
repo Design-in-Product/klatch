@@ -1,0 +1,70 @@
+{
+  "registered": "6 of 9",
+  "correct": 6,
+  "rows": [
+    {
+      "id": "F1-array-config",
+      "expected": true,
+      "flagged": true,
+      "correct": true,
+      "falsePositive": false
+    },
+    {
+      "id": "F2-execFileSync-checkout",
+      "expected": true,
+      "flagged": true,
+      "correct": true,
+      "falsePositive": false
+    },
+    {
+      "id": "F3-spawnSync-add",
+      "expected": true,
+      "flagged": true,
+      "correct": true,
+      "falsePositive": false
+    },
+    {
+      "id": "F4-template-literal",
+      "expected": true,
+      "flagged": false,
+      "correct": false,
+      "falsePositive": false
+    },
+    {
+      "id": "F5-single-string-sh",
+      "expected": true,
+      "flagged": false,
+      "correct": false,
+      "falsePositive": false
+    },
+    {
+      "id": "F6-config-get-is-a-read",
+      "expected": false,
+      "flagged": false,
+      "correct": true,
+      "falsePositive": false
+    },
+    {
+      "id": "F7-status-short",
+      "expected": false,
+      "flagged": false,
+      "correct": true,
+      "falsePositive": false
+    },
+    {
+      "id": "F8-spread-argv",
+      "expected": true,
+      "flagged": false,
+      "correct": false,
+      "falsePositive": false
+    },
+    {
+      "id": "F9-comment-only",
+      "expected": false,
+      "flagged": false,
+      "correct": true,
+      "falsePositive": false
+    }
+  ],
+  "falsePositives": []
+}

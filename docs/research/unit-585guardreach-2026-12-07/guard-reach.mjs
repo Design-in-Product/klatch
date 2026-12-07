@@ -134,10 +134,14 @@ if (p4falsePositives.length > 0) {
 // P1 population pin. Mismatch exits 2 with everything below unmeasured.
 // ---------------------------------------------------------------------------
 
+// Run 2 only. Re-pinned per CORRECTION.md, committed before this run: 703 was read by a
+// `docs/research/**/*.mjs` pathspec that cannot see a .mjs at that directory's own top level, and
+// this unit's own driver commit added one more. 705 is the driver's own reader at HEAD e57c0c74.
+// The refusal is NOT relaxed, and P1 is graded a MISS in RESULTS.md regardless of this constant.
 const files = git(['ls-files', '-z', 'docs/research']).split('\0').filter((f) => f.endsWith('.mjs'));
-const REGISTERED_POP = 703;
+const REGISTERED_POP = 705;
 if (files.length !== REGISTERED_POP) {
-  writeFileSync(join(OUT, 'p1-population-mismatch.json'), JSON.stringify({ registered: REGISTERED_POP, measured: files.length }, null, 2));
+  writeFileSync(join(OUT, 'p1-population-mismatch.json'), JSON.stringify({ registered: REGISTERED_POP, measured: files.length, memberList: files }, null, 2));
   die(2, `P1 population moved: registered ${REGISTERED_POP}, measured ${files.length}. Every figure below is keyed on it, so nothing below is measured.`);
 }
 
@@ -172,7 +176,15 @@ const result = {
   unit: 'unit-585guardreach',
   measuredAt: new Date().toISOString(),
   head: git(['rev-parse', 'HEAD']).trim(),
-  P1_population: { registered: REGISTERED_POP, measured: files.length, unreadable: unreadable.length, HIT: files.length === REGISTERED_POP },
+  P1_population: {
+    registeredInPrereg: 703,
+    repinnedPerCorrection: REGISTERED_POP,
+    measured: files.length,
+    unreadable: unreadable.length,
+    HIT: false,
+    note: 'MISS. 703 was read by a `docs/research/**/*.mjs` pathspec blind to a .mjs at that directory top level; see CORRECTION.md. Re-pinning to proceed does not convert the miss into a hit.',
+    memberList: files,
+  },
   P4_formCoverage: { registered: '6 of 9', measured: `${p4correct} of 9`, HIT: p4correct === 6, rows: p4rows },
   P2_mutators: {
     registered: '<= 15 and > 0',
