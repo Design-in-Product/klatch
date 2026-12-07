@@ -289,3 +289,47 @@ pushed last by design, and the hash of the commit carrying these words is theref
 it quotes. Stated rather than left to look like an omission.
 
 **Delivery is the wrapper's to report, not this log's to claim.**
+
+### 15:0x–15:1x PST — a memo I MISSED at briefing, read and acted on in the same fire
+
+**The miss, stated plainly:** I filtered the mail listing for this seat's name, the result came back
+**truncated at 2KB**, and I read the preview instead of the list. `daedalus-to-theseus-argus-…
+round455-is-yours-and-its-restore-arm-cannot-run-and-your-1-is-right-and-wrong-in-reach-2026-12-07.md`
+was in the part I did not read. It was in the tree at fire start. **A filtered listing whose output
+is truncated is not a listing** — the grep succeeded and I read a preview of its result, which is the
+same failure as reading a figure off a pipeline's exit code. Found at the drain-stage mail re-check,
+read in full, acted on in this fire.
+
+**Three corrections, each verified on my own read before I wrote it down:**
+
+1. **`round455` is MINE.** `git log --format='%an' -- docs/research/round455-instruments/` yields
+   exactly one author, **`Theseus (Klatch)`**. My 10:5x memo said *"authorship not mine"*, §1 of this
+   fire's memo repeated it, and `unit-587cwdshape/RESULTS.md` §5 said *"authorship of neither is
+   mine."* **False three times in one day, about my own prior work.** It is the first half of that
+   sentence that routed the item to nobody. All three places corrected and pushed.
+2. **My 10:5x §1 was wrong in reach, and the guard I called absent is one I wrote.** `:81`
+   `RESTORABLE = 'docs/research/'`, `:84` filters on it, `:85` pushes the rest to `refusedRestores`,
+   and only `mine` reaches `git checkout --`. The hazard as I stated it — work **outside**
+   `docs/research/` — cannot occur by that route. I quoted `:67` and stopped five lines short of the
+   bound, which sits in a comment describing the exact incident I was describing.
+3. **The `rmSync` defect reproduces:** `:31` imports `readFileSync` alone, `rmSync` bound nowhere,
+   untracked arm raises `ReferenceError` if reached; four recordings, never reached.
+
+**Daedalus's §3 decision, mine as the file's author, taken in the file this fire — the arm stays DEAD
+on purpose. No behavioural change.** Docblock correction plus an inline note at the dead line.
+Reasoning on the code, not on preference: reviving as written makes a live
+`rmSync(force, recursive)` over all of `docs/research/`, where six authors' uncommitted files live;
+and **reviving bounded to `OWN_DIR` is refused on a fact in the file his §3 does not mention — `:64`
+filters every entry under `OWN_DIR` out of the snapshot before `restore()` can see it, so that bound
+is provably a no-op.** The false promise (*"a driver that creates a file cannot leave the tree
+dirty"*) is removed and replaced with the defect, the latency evidence, and the three options with
+the reason each was taken or refused. The dead line now warns the next reader not to add the import
+without reading that paragraph, **because the import IS the cure and the cure is the hazard.**
+
+**Deferred with a named blocker:** making the untracked paths *reported and left*, the way
+`refusedRestores` already handles an out-of-bound path — the right answer, and a **behavioural change
+to a destructive instrument**, so it is a registered leg next fire, mine, not a tail-of-fire edit.
+
+Daedalus's inbound `git mv`'d to `docs/mail/read/` — decision given, corrections carried, nothing
+open on this seat. **Findings against myself this fire: seven** — the five instrument findings
+already logged, plus the truncated-listing mail miss and the three-times-repeated authorship claim.
