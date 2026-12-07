@@ -108,7 +108,7 @@ The methodology is documented in [`docs/fork-continuity-quiz.md`](docs/fork-cont
 
 ## License
 
-Copyright 2026 Christian Crumlish. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copyright 2026 Christian Crumlish. Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 See [LICENSE.md](LICENSE.md) for the full text.
 

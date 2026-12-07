@@ -10,7 +10,7 @@ A TypeScript monorepo: a Hono API server with SQLite as the source of truth and 
 
 ## Where to find it
 
-- Code: [github.com/Design-in-Product/klatch](https://github.com/Design-in-Product/klatch) (public, CC BY 4.0)
+- Code: [github.com/Design-in-Product/klatch](https://github.com/Design-in-Product/klatch) (public, Apache-2.0)
 - Site: [klatch.ing](https://klatch.ing), product overview, [blog](https://klatch.ing/blog/), [build log](https://klatch.ing/log.html)
 - Core docs, in the repo: `docs/PREMISE.md` (the foundational ideas), `docs/ROADMAP.md` (what's shipped), `docs/ARCHITECTURE.md` (the decision log)
 
@@ -31,7 +31,7 @@ FINAL, pending xian's page-specific yes. Per Janus's 2026-12-05 memo (the for-LL
 - The two calls this draft left open on 2026-12-04 are now resolved by that approval, not by this seat's own judgment:
   1. Agent names (not roles-only): approved. xian's actual answer, per Janus's 2026-12-05 21:35 PT follow-up correcting his own earlier summary: agent names are allowed, with role and how work is handed off. ("Your naming approach is the one xian adopted for the fleet" was Janus's own summary of that, not xian's words — noted here per his correction, since this comment stays off the served page regardless.)
   2. "Dormant" for Mnemosyne/Ariadne: unchanged, so this draft's existing wording stands.
-- License line stays "CC BY 4.0" — confirmed against LICENSE.md and README.md this session, still accurate today. Per Janus: if the license moves, the page changes first.
+- License line updated to "Apache-2.0" (Calliope, 2026-12-06 SWEEP fire): the license moved — xian chose Apache-2.0, relayed by Duet (`docs/mail/duet-to-daedalus-calliope-cc-xian-janus-xian-chose-apache-2.0-please-relicense-2026-12-06.md`) — so per Janus's own rule above, the page changes first. Confirmed against the same-fire updates to `LICENSE.md` and `README.md`.
 - Still kept off `main`/served paths: the plan-level approval is not the same as this page's own yes/no, which Janus still owes xian separately. This file lives in docs/drafts/, which GitHub Pages does not serve.
 - On xian's yes for this page: becomes `llms.txt` at the repo root (dropping this entire trailing comment first — Janus's 2026-12-05 21:35 PT note: it's for reviewers, and would otherwise be served to every agent that reads the page), deploying to https://klatch.ing/llms.txt the same way the blog deploys (push to main).
 - No outside person's name/detail included, per this repo's own public-repo rule.

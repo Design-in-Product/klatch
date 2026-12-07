@@ -133,7 +133,7 @@ code here</code></pre>
 
     <!-- FOOTER — copy verbatim -->
     <footer>
-      <p>CC BY 4.0 &middot; <a href="https://github.com/Design-in-Product/klatch">GitHub</a> &middot; <a href="../">klatch.ing</a> &middot; <a href="./">Blog</a></p>
+      <p>Apache-2.0 &middot; <a href="https://github.com/Design-in-Product/klatch">GitHub</a> &middot; <a href="../">klatch.ing</a> &middot; <a href="./">Blog</a></p>
     </footer>
 
   </div>
