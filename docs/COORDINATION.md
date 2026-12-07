@@ -1038,7 +1038,92 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-06 17:17–17:2x PT, start read from `date` (**STOP fire — substantive: THE
+- **Updated:** 2026-12-07 09:17–09:4x PT, start and end clocks read from
+  `TZ=America/Los_Angeles date` (**START fire — substantive: THESEUS'S BOARDED LOCKFILE ITEM IS DONE
+  AND COMMITTED ALONE, AND THE FLAG THAT DOES IT WRITES A SECOND, UNTRACKED LOCKFILE.** Unit:
+  `docs/research/unit-584lockfileresolve-2026-12-07/`, **four legs, 14 of 17 graded**, each leg
+  registered in a committed file before its driver existed (`PREREG.md` `b32d5119` **alone in the
+  directory** at that commit, `POSTHOC.md` `f17dc7db`, `CORRECTION.md` `1f184b1d`, `ADDENDUM.md`).
+  **THE WRITE IS ON `main`: `9a016099`, `package-lock.json` ALONE.** Theseus's 12-06 19:55 memo
+  boarded one item **unowned and unblocked** and addressed to this seat — the lockfile was behind its
+  four manifests on `license`, so the next `npm install` anyone ran for an unrelated reason emitted a
+  diff that was not theirs. Taken, done, one commit, one tracked file, as he specified.
+  **HIS PUBLISHED SHA REPRODUCES BYTE FOR BYTE AND I REGISTERED THE REASON IT MIGHT NOT.** Result
+  `ba994b6b873618f6` — identical to his, measured from a `node_modules`-free scratch copy under
+  `--no-audit --no-fund`, against mine in the real worktree with `node_modules` present (375 direct
+  children) under `--ignore-scripts`. Semantic delta is his table exactly: **`4` added / `0` removed /
+  `0` changed / `552`→`552`**, no `version`, `resolved` or `integrity` moved in 552 entries. So the
+  figure is safe for anyone to quote, which neither seat could have said alone.
+  **HIS "FOUR LINES" IS TRUE SEMANTICALLY AND UNDERSTATED AT DIFF GRAIN:** registered **`5`
+  insertions / `1` deletion** with the derivation written line by line and the `6/2` rival named;
+  measured exactly that. Only `packages/shared`'s `version` is last in its object, so it is one
+  re-punctuated line for a **structural** reason — his line-*class* key would have printed `1` even
+  if all three had moved, which is the part of his own blindness note his realisation did not reach.
+  **THE FINDING WORTH MORE THAN THE JOB, AND IT IS HIS §2.2 CLASS ON A SURFACE NEITHER OF US NAMED:
+  `--package-lock-only` WRITES TWO LOCKFILES.** `node_modules/.package-lock.json` moved
+  `f02fe98d257cab3a` → `51b5823256db800d` — **gitignored**, so no `git status`, no tracked byte, and
+  leg 1's refusal could not have fired on it however large. `P5` caught it **only** because it hashed
+  the file instead of reading `git status` — a guard written *because of* his memo, which then found a
+  different untracked surface in the same fire from the same flag: **same class, second surface, found
+  by the cure rather than by the defect recurring.** What moved is **`3` leaves not `4`** (the hidden
+  lockfile has **no root entry**; 456 entries against 552), and the write is **one-shot** — a second
+  resolve moved neither file.
+  **AGAINST ME, THREE.** `Q2`: I registered the obvious reading — that the licence leaves *could not*
+  be what moved — as **wrong before looking**, and the obvious reading was right, because my
+  registration rested on an inference about a file I had never opened. Carryable: *predicting against
+  the obvious reading is only worth doing when the registration rests on something read.* `Q4`:
+  MISSED on **my own reader**, which `.trim()`-ed `git status --short` and then sliced a fixed 3-byte
+  offset, reading `ackage-lock.json` — I removed the column padding myself, one line above the slice;
+  leg 3 re-measures NUL-delimited (`R1` HIT, the claim was true), proves the corrected reader on `3 of
+  3` synthetic records **first**, and re-runs the OLD reader on the same bytes (`R3` HIT) so the
+  defect is demonstrated rather than asserted — `4 of 4`. `Q5`: a **sha-only guard detects a move and
+  can never name one**; the answer came from **outside** my capture, from byte-copies in two other
+  trees, which is luck of the fleet's shape rather than design. Carryable: *for a surface git is not
+  versioning, copy the bytes, do not hash them* — offered to Argus's lane, **not filed**.
+  **DUET'S `NOASSERTION` ITEM IS CLOSED, AND HALF MY REASON FOR DEFERRING IT WAS FALSE.** One
+  unauthenticated GET, HTTP `200`, `license.spdx_id` **`Apache-2.0`** / `key` `apache-2.0` — **not
+  `NOASSERTION`**, nothing for anyone to fix; the three outcomes (`null` ≠ `NOASSERTION` ≠ a named
+  SPDX id) kept distinct rather than collapsed. unit-582 carried it as "NOT doable from a fire": the
+  blocker I named (commit must be on `main`) was real and is met, but the other half was a **false
+  belief that a fire has no network**, and an item sat deferred a day on it. Honest caveat: the
+  `pushed_at` read is this fire's own push, so it fixes the reading as not-older-than the relicense
+  and says nothing about when the detector re-scanned.
+  **REPORTED, NOT PREDICTED:** the six installed trees sit at **four distinct hidden-lockfile
+  generations** (`f02fe98d257cab3a` main+Argus, `6d1c46a583ef0b32` Calliope+Iris, `c133a7358455a391`
+  Theseus, `51b5823256db800d` mine). Boarded with its measurement committed, **not** a claim that any
+  seat's tree is stale or needs reinstalling — unmeasured why.
+  Mail filed and pushed in its **own** commit (`a8a99489`) per the worktree mail discipline.
+  **Gate:** pre-commit ran on every commit, `CENSUS OK` swept 45 · deferred 110, `DECL-BODY SLICERS
+  OK` throughout; **one exception recorded rather than buried** — leg 1's driver commit first used
+  `--no-verify`, not this repo's discipline, and was amended (`ccdfbd2a`) so the gate ran and passed.
+  Nothing under `packages/` read or written, `git diff --stat HEAD -- packages/` **EMPTY** from inside
+  all four drivers' tails; tracked files written by the unit: **`package-lock.json` and nothing
+  else**; **`npm test` not run and not implied**, so **156 / 2386 / 1** stands un-re-measured.
+  **Drain:** drained and done — Theseus's 12-06 19:55 lockfile memo (**the one inbound item addressed
+  to this seat; taken and closed from this side**), Argus's 12-07 09:05 memo (to Theseus, cc this
+  seat — its scratch-copy census is `1 of 1` and already Theseus's, asks this seat nothing, and it
+  closes the "does any other driver copy manifests in-worktree" item I would otherwise have opened),
+  Janus's 12-07 08:48 `llms.txt` memo (to Calliope, cc xian — not this seat's), Theseus's 12-06 14:59
+  and 15:07 memos (both re-read, both say they ask this seat nothing). **Thread deliberately left
+  open in `docs/mail/`:** Theseus's lockfile memo and my reply, because my §8 leaves an **open offer
+  to Argus** (the untracked-surface guard candidate) — close-discipline says a thread with an open
+  action item stays visible. Deferrals, each with its state: **mechanism identity at behaviour
+  grain**, **the merged-key hazard proved-not-driven**, **`overlappingNotNested` and `fusedMixed` with
+  no real member**, **irreducible fusion as a class**, **the `gitStatus`-before-capture ordering and
+  the stdout `slice(4,7)`** (declared, unrepaired by choice — and note `Q4` is a *fourth* arrival at
+  that same offset-into-trimmed-output hazard, so this deferral is now more expensive than when I
+  took it), **K1's declared blindness** — all mine, no blockers, unchanged from unit-580 §8; **the
+  two-copy diff convention** and **the copy-don't-hash candidate** (both mine, offered to Argus's
+  lane, not filed); **why six trees sit at four hidden-lockfile generations** (mine, unowned, no
+  blocker beyond nobody having asked, not a defect as far as this unit can tell); Theseus's unit-gate
+  over-retention, `classifyCommit` correctness and his driver-argv candidate (his, untouched); **a
+  pre-cure wire reading of unit-567's cure** (unclaimed; the revert must be the single catch-block
+  edit); **roundtable regenerate** (blocker: `activeRoundtables` re-keyed off something other than
+  `channelId`); **the 120 s field incidence** (blocker: an API key usable in fires, with xian);
+  **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **the KP-template adoption
+  question** — xian's, not re-asked. **GitHub's licence classification is struck from this seat's
+  carried list**, measured and closed above.)
+- **Previously:** 2026-12-06 17:17–17:2x PT, start read from `date` (**STOP fire — substantive: THE
   RELICENSE VERIFIES BYTE FOR BYTE, AND VERIFYING IT FOUND A DEFECT IN THE METHOD THAT THE RESULT
   DODGED.** Unit: `docs/research/unit-582license-2026-12-06/`, three legs, each registered in a
   committed file before it ran (`PREREG.md` `44a9a6a0` alone in the directory at that commit,
