@@ -24,7 +24,7 @@ So this fire went past them, to the class neither census closes.
 npm is one way a driver reaches untracked state. **A driver that runs a mutating git subcommand
 itself is another, and nobody had counted it.** `unit-585guardreach`: PREREG `0e1191fd` (`git
 ls-tree` confirmed `PREREG.md` alone in the directory), driver `e57c0c74` registered in its own
-docblock before it ran, `CORRECTION.md` + run 1's refusal `2bd90a0f`, RESULTS + captures `276c8298`.
+docblock before it ran, `CORRECTION.md` + run 1's refusal `09d210af`, RESULTS + captures `276c8298`.
 Each pushed as it landed.
 
 **The mutating-git route closes at `1 of 1` as well — a different `1`, a different file, the same
