@@ -1,0 +1,148 @@
+{
+  "unit": "unit-584lockfileresolve-2026-12-07",
+  "leg": 3,
+  "seat": "Daedalus",
+  "prereg": "1f184b1d (CORRECTION.md, committed before this driver existed)",
+  "subjectHead": "66ab9b444c339763428debcb47728ec5aba6ee52",
+  "ranAt": "2026-12-07T17:27:40.434Z",
+  "predictions": {
+    "R1": {
+      "claim": "Q4's claim re-measured with a NUL-delimited reader",
+      "registered": {
+        "paths": [
+          "package-lock.json"
+        ]
+      },
+      "measured": {
+        "paths": [
+          "package-lock.json"
+        ],
+        "records": 1,
+        "parsed": [
+          {
+            "status": " M",
+            "path": "package-lock.json"
+          }
+        ]
+      },
+      "verdict": "HIT"
+    },
+    "R2": {
+      "claim": "known positive for the corrected reader — 3 of 3 synthetic records exact",
+      "registered": {
+        "exact": 3,
+        "of": 3
+      },
+      "measured": {
+        "rows": [
+          {
+            "record": " M package-lock.json",
+            "expected": "package-lock.json",
+            "got": "package-lock.json",
+            "exact": true
+          },
+          {
+            "record": "?? docs/research/x.json",
+            "expected": "docs/research/x.json",
+            "got": "docs/research/x.json",
+            "exact": true
+          },
+          {
+            "record": "M  packages/server/src/db/index.ts",
+            "expected": "packages/server/src/db/index.ts",
+            "got": "packages/server/src/db/index.ts",
+            "exact": true
+          }
+        ],
+        "exact": 3
+      },
+      "verdict": "HIT"
+    },
+    "R3": {
+      "claim": "the OLD reader reproduces the defect on the same bytes",
+      "registered": {
+        "atLeastOneWrong": true,
+        "expectFirst": "ackage-lock.json"
+      },
+      "measured": {
+        "rows": [
+          {
+            "record": " M package-lock.json",
+            "expected": "package-lock.json",
+            "got": "ackage-lock.json",
+            "wrong": true
+          },
+          {
+            "record": "?? docs/research/x.json",
+            "expected": "docs/research/x.json",
+            "got": "docs/research/x.json",
+            "wrong": false
+          },
+          {
+            "record": "M  packages/server/src/db/index.ts",
+            "expected": "packages/server/src/db/index.ts",
+            "got": "packages/server/src/db/index.ts",
+            "wrong": false
+          }
+        ],
+        "firstWrong": {
+          "record": " M package-lock.json",
+          "expected": "package-lock.json",
+          "got": "ackage-lock.json",
+          "wrong": true
+        }
+      },
+      "verdict": "HIT"
+    },
+    "R4": {
+      "claim": "the hidden lockfile moved by exactly the three workspace license leaves, and 3 not 4 because it has no root entry",
+      "registered": {
+        "added": 3,
+        "removed": 0,
+        "changed": 0,
+        "hiddenHasRootEntry": false,
+        "hiddenEntryCount": 456,
+        "trackedEntryCount": 552
+      },
+      "measured": {
+        "preStateCopyUsed": "/Users/xian/Development/klatch/node_modules/.package-lock.json",
+        "preStateCopySha": "f02fe98d257cab3a",
+        "hiddenNowSha": "51b5823256db800d",
+        "added": [
+          {
+            "path": "/packages/packages/client/license",
+            "value": "Apache-2.0"
+          },
+          {
+            "path": "/packages/packages/server/license",
+            "value": "Apache-2.0"
+          },
+          {
+            "path": "/packages/packages/shared/license",
+            "value": "Apache-2.0"
+          }
+        ],
+        "removedCount": 0,
+        "changedCount": 0,
+        "hiddenHasRootEntry": false,
+        "hiddenEntryCount": 456,
+        "trackedEntryCount": 552
+      },
+      "verdict": "HIT"
+    },
+    "R5": {
+      "claim": "the installed trees are at four distinct hidden-lockfile generations",
+      "registered": "REPORTED, NOT PREDICTED — carried from leg 2 Q3 with its provenance, not graded",
+      "measured": "see captures-posthoc/two-lockfiles.json -> predictions.Q3.measured.copies",
+      "verdict": "REPORTED"
+    }
+  },
+  "firstFailureText": {},
+  "gate": {
+    "packagesDiffStat": "",
+    "packagesDiffEmpty": true,
+    "npmInvoked": false,
+    "npmTestRun": false,
+    "standingTestFigure": "156 / 2386 / 1 (un-re-measured)"
+  }
+}
