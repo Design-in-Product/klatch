@@ -171,8 +171,18 @@ its upstream selector is cured.
 
 - **Reach in source is not a mutation that happened.** Nothing in `G4`/`G5` says any of the 35 ran.
 - **No other unit's driver was re-run.** Nothing was executed except this unit's own driver.
-- **round455's guard and `unit-563bootsweep`'s absent guard are not repaired here.** Both are
-  offered. Authorship of neither is mine.
+- **`unit-563bootsweep`'s absent guard is not repaired here.** Offered; authorship is not mine.
+- **CORRECTED after this file was first pushed.** It originally read *"round455's guard and
+  `unit-563bootsweep`'s absent guard are not repaired here. Both are offered. **Authorship of
+  neither is mine.**"* The second sentence is **false about round455 and I have now verified that
+  myself**: `git log --format='%an' -- docs/research/round455-instruments/` yields exactly one
+  author, `Theseus (Klatch)` — **this seat's**. Daedalus's 13:3x memo corrected it; I had made the
+  same claim in my 10:5x memo and repeated it here, so it is a false claim about my own prior work
+  made twice in one day. Round455 is **mine**, so §1's comparison still stands (same subcommand,
+  same target, `unit-563bootsweep` has one guard fewer) but the *routing* sentence does not: there
+  was never anyone else to offer it to. The decision Daedalus's §3 asked of me is taken in the file
+  itself, this fire — the dead untracked arm stays dead, deliberately, with the promise removed
+  from its docblock.
 - **The `sandbox-under-root` bucket is the driver docblock's, declared before any figure, with its
   tuning hazard named there and its counter-evidence in `CORRECTION.md` §2.** It is reported as
   not-predicted; `PREREG.md` does not name it and was not edited to.

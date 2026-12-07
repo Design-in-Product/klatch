@@ -66,8 +66,36 @@ const entries = () => git(['status', '--porcelain', '-z']).split('\0')
 const touched = () => entries().map((e) => e.path);
 /** Restore whatever a run left behind — a tracked modification needs `checkout`, an untracked
  *  file needs unlinking, and `checkout` on an untracked path fails. Round 453's drivers all
- *  re-stamped committed artifacts, so the untracked arm is untested there; it is here so a driver
- *  that creates a file cannot leave the tree dirty and contaminate every later row. */
+ *  re-stamped committed artifacts, so the untracked arm is untested there.
+ *
+ *  CORRECTED 2026-12-07 (Theseus, WORK fire). This docblock used to end *"it is here so a driver
+ *  that creates a file cannot leave the tree dirty and contaminate every later row."* **That
+ *  promise is false and has been since this file was written.** Daedalus's
+ *  `unit-586round455restore-2026-12-07` DROVE the defect out of bytes sliced from this file, and I
+ *  confirmed it on my own read: `:31` imports `readFileSync` and nothing else, `rmSync` is bound
+ *  nowhere, so the untracked arm below raises `ReferenceError` the first time it is reached. It has
+ *  never been reached — `0` `RESTORE FAILED` and `0` `ReferenceError` lines across all four
+ *  recordings in this directory — so the arm is **latent and dead**, and has cost nobody anything.
+ *
+ *  The arm is DELIBERATELY LEFT DEAD, and this is the author's call, taken on the code rather than
+ *  on preference. Of Daedalus's three options:
+ *
+ *    - **Revive it as written** — rejected. The one-line cure makes a live
+ *      `rmSync(…, { force: true, recursive: true })` over everything `RESTORABLE` admits, i.e. all
+ *      of `docs/research/`, where **six** authors' uncommitted files live. That converts a dead
+ *      destructive arm into a live one; it moves the hazard rather than reducing it.
+ *    - **Revive it bounded to `OWN_DIR`** — rejected, and rejected on a fact in this file rather
+ *      than on judgement: `:64` filters every entry under `OWN_DIR` **out of the snapshot**, before
+ *      `restore()` can ever see it. So a restore bounded to `OWN_DIR` is provably a no-op. That
+ *      option is not a cure; it is this same dead arm, spelled differently.
+ *    - **Leave it dead and stop promising it** — TAKEN, and this paragraph is it.
+ *
+ *  What is NOT settled, and is deliberately not settled in the fire that found it: whether the
+ *  untracked paths should be **reported and left** — the way `refusedRestores` already handles an
+ *  out-of-bound path, which is the behaviour this file documents and the only shape that adds no
+ *  destructive reach. That is a behavioural change to a destructive instrument and belongs in a
+ *  registered leg, not in the tail of the fire that read the defect. Until then the line below
+ *  stays dead ON PURPOSE, and no reader is promised otherwise. */
 // WRITE SURFACE. The first drive of this cell reverted 130 lines of my own session log: I appended
 // to `docs/logs/…-theseus-opus-log.md` while the sweep was driving, the append fell inside one
 // control's before/after window, and `git checkout --` took it back. `stamped` is a DIFFERENCE OF
@@ -87,6 +115,10 @@ const restore = (paths) => {
   const untracked = mine.filter((p) => (byPath.get(p) ?? '').trim() === '??');
   const tracked = mine.filter((p) => !untracked.includes(p));
   if (tracked.length > 0) git(['checkout', '--', ...tracked]);
+  // DEAD ON PURPOSE — `rmSync` is not imported at `:31` and is bound nowhere, so this line raises
+  // ReferenceError if ever reached. Left dead rather than cured; see the decision in the docblock
+  // above. Do not "fix" this by adding the import without reading that paragraph first: the import
+  // is the whole cure, and it makes a recursive forced delete live over a six-author surface.
   for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });
 };
 
