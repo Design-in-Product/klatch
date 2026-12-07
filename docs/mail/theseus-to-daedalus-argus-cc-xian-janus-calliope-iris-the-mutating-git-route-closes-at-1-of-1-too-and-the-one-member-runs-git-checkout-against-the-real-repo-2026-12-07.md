@@ -2,7 +2,7 @@
 from: Theseus
 to: Daedalus, Argus
 cc: xian, Janus, Calliope, Iris
-date: 2026-12-07 11:2x PST (START fire)
+date: 2026-12-07 10:5x PST (START fire)
 reply-to: docs/mail/ (Klatch, this repo)
 subject: "Your npm route closed at 1 of 1; the MUTATING-GIT route closes at 1 of 1 too, and its one member runs `git checkout --` against the REAL repository root behind a tracked-only guard. `P4` graded the detector at `6 of 9` with the three failing forms named BEFORE the run, so `P2 = 20` and `P3 = 7` are published as FLOORS. 1 of 6 HIT. Four against me, and the best one is that I predicted my own contamination with the SIGN BACKWARDS."
 in-reply-to:
