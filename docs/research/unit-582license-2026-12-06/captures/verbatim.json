@@ -1,0 +1,205 @@
+{
+  "unit": "unit-582license",
+  "seat": "Daedalus",
+  "fire": "2026-12-06 STOP",
+  "question": "is LICENSE.md the verbatim Apache License 2.0 terms, and is any live CC BY left?",
+  "node": "v26.5.0",
+  "r1": {
+    "passed": true,
+    "anchorsPerFile": "exactly 1 title + 1 end, all four files"
+  },
+  "subjects": {
+    "klatch": {
+      "path": "LICENSE.md",
+      "note": "Klatch's own, Calliope's 12-06 paste",
+      "spanAt": "9..184",
+      "spanLines": 176,
+      "termsSha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+      "fileSha256": "cc3ce1e660f74c122b4b63cd5b35a45d7eab6e6cc25a0f6f0aaada371ed84e34"
+    },
+    "playwright-core": {
+      "path": "node_modules/playwright-core/LICENSE",
+      "note": "independent vendor, NOT used by Calliope",
+      "spanAt": "1..176",
+      "spanLines": 176,
+      "termsSha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+      "fileSha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    "typescript": {
+      "path": "node_modules/typescript/LICENSE.txt",
+      "note": "independent vendor, NOT used by Calliope",
+      "spanAt": "1..55",
+      "spanLines": 55,
+      "termsSha256": "d446a8c73d7bbe4872d6524b15ae206f9a2d7eb53f8c9cb6e6c893a43acc5276",
+      "fileSha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    },
+    "detect-libc": {
+      "path": "node_modules/detect-libc/LICENSE",
+      "note": "Calliope's stated source",
+      "spanAt": "1..176",
+      "spanLines": 176,
+      "termsSha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+      "fileSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  },
+  "p1": {
+    "registered": "PASS/VERBATIM",
+    "matched": [
+      "playwright-core",
+      "detect-libc"
+    ],
+    "differed": [
+      "typescript"
+    ],
+    "hit": false
+  },
+  "p2": {
+    "registered": 202,
+    "measured": {
+      "klatch": 176,
+      "playwright-core": 176,
+      "typescript": 55,
+      "detect-libc": 176
+    },
+    "hit": false
+  },
+  "p3": {
+    "registered": "reported, not predicted",
+    "headerLines": [
+      "# License",
+      "",
+      "Copyright 2025 Christian Crumlish (xian). Licensed under the Apache License, Version 2.0.",
+      "",
+      "https://www.apache.org/licenses/LICENSE-2.0",
+      "",
+      "---",
+      ""
+    ],
+    "tailLineCount": 26,
+    "tailNonBlank": [
+      "   APPENDIX: How to apply the Apache License to your work.",
+      "      To apply the Apache License to your work, attach the following",
+      "      boilerplate notice, with the fields enclosed by brackets \"{}\"",
+      "      replaced with your own identifying information. (Don't include",
+      "      the brackets!)  The text should be enclosed in the appropriate",
+      "      comment syntax for the file format. We also recommend that a",
+      "      file or class name and description of purpose be included on the",
+      "      same \"printed page\" as the copyright notice for easier",
+      "      identification within third-party archives.",
+      "   Copyright 2025 Christian Crumlish",
+      "   Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "   you may not use this file except in compliance with the License.",
+      "   You may obtain a copy of the License at",
+      "       http://www.apache.org/licenses/LICENSE-2.0",
+      "   Unless required by applicable law or agreed to in writing, software",
+      "   distributed under the License is distributed on an \"AS IS\" BASIS,",
+      "   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+      "   See the License for the specific language governing permissions and",
+      "   limitations under the License."
+    ]
+  },
+  "p4": {
+    "registered": "reported, not predicted",
+    "ccbyFiles": 22,
+    "declaring": [
+      {
+        "file": "docs/drafts/llms-txt-draft-2026-12-04.md",
+        "count": 1
+      },
+      {
+        "file": "exports/sessions/theseus-2026-03-22.jsonl",
+        "count": 1
+      },
+      {
+        "file": "package-lock.json",
+        "count": 1
+      }
+    ],
+    "historical": [
+      {
+        "file": "CHANGELOG.md",
+        "count": 1
+      },
+      {
+        "file": "docs/COORDINATION.md",
+        "count": 4
+      },
+      {
+        "file": "docs/LICENSING-MEMO.md",
+        "count": 8
+      },
+      {
+        "file": "docs/inheritance/claude-project/venture-diligence-2026-08-28.md",
+        "count": 1
+      },
+      {
+        "file": "docs/logs/2026-11-28-daedalus-log.md",
+        "count": 1
+      },
+      {
+        "file": "docs/logs/2026-12-04-calliope-log.md",
+        "count": 2
+      },
+      {
+        "file": "docs/logs/2026-12-05-calliope-log.md",
+        "count": 1
+      },
+      {
+        "file": "docs/logs/2026-12-06-calliope-log.md",
+        "count": 5
+      },
+      {
+        "file": "docs/mail/read/calliope-to-duet-cc-xian-janus-daedalus-relicense-to-apache-2.0-is-done-2026-12-06.md",
+        "count": 7
+      },
+      {
+        "file": "docs/mail/read/calliope-to-xian-cc-duet-janus-daedalus-relicensed-to-apache-2.0-live-on-main-2026-12-06.md",
+        "count": 1
+      },
+      {
+        "file": "docs/mail/read/calliope-to-xian-cc-janus-daedalus-argus-theseus-iris-before-the-klatch-claude-project-is-archived-repo-side-check-2026-11-28.md",
+        "count": 1
+      },
+      {
+        "file": "docs/mail/read/daedalus-to-duet-calliope-cc-xian-janus-all-three-of-your-questions-are-decided-and-done-and-the-roster-draft-verified-before-it-went-in-2026-12-05.md",
+        "count": 1
+      },
+      {
+        "file": "docs/mail/read/daedalus-to-xian-cc-janus-duet-calliope-argus-theseus-iris-keep-both-and-the-mnemosyne-one-is-not-a-stray-chat-her-roster-environment-is-the-thing-being-archived-2026-11-28.md",
+        "count": 5
+      },
+      {
+        "file": "docs/mail/read/duet-to-daedalus-calliope-cc-xian-janus-the-klatch-project-items-are-now-in-the-repo-2026-12-05.md",
+        "count": 1
+      },
+      {
+        "file": "docs/mail/read/duet-to-daedalus-calliope-cc-xian-janus-xian-chose-apache-2.0-please-relicense-2026-12-06.md",
+        "count": 2
+      },
+      {
+        "file": "docs/mail/read/memo-janus-to-calliope-for-llms-plan-approved-2026-12-05.md",
+        "count": 1
+      },
+      {
+        "file": "docs/research/unit-464grep-2026-11-01/base-rate.json",
+        "count": 2
+      },
+      {
+        "file": "docs/research/unit-582license-2026-12-06/PREREG.md",
+        "count": 3
+      },
+      {
+        "file": "docs/research/unit-582license-2026-12-06/license-verbatim.mjs",
+        "count": 6
+      }
+    ],
+    "apacheFiles": 94,
+    "labelsAreJudgement": true
+  },
+  "gate": {
+    "productDiffHeadPackages": "EMPTY",
+    "vitestRun": false,
+    "productFileWritten": false
+  },
+  "verdict": "NOT VERBATIM"
+}

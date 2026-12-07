@@ -1,0 +1,79 @@
+R1 — anchor refusal, four files
+  klatch           span 9..184     176 lines  terms 59899c6091b54058  file cc3ce1e660f74c12  (Klatch's own, Calliope's 12-06 paste)
+  playwright-core  span 1..176     176 lines  terms 59899c6091b54058  file 45873d00a0dd2435  (independent vendor, NOT used by Calliope)
+  typescript       span 1..55       55 lines  terms d446a8c73d7bbe48  file a7d00bfd54525bc6  (independent vendor, NOT used by Calliope)
+  detect-libc      span 1..176     176 lines  terms 59899c6091b54058  file b40930bbcf80744c  (Calliope's stated source)
+R1 PASSED — every file holds exactly one of each anchor.
+
+P1 — registered expectation PASS (VERBATIM against all 3)
+  matched : playwright-core, detect-libc
+  differed: typescript
+  P1 MISSED
+
+P2 — registered expectation 202 lines in every copy
+  {"klatch":176,"playwright-core":176,"typescript":55,"detect-libc":176}
+  P2 MISSED
+
+P3 — reported, not predicted: text outside the compared span
+  header lines before the terms: 8
+    | # License
+    | 
+    | Copyright 2025 Christian Crumlish (xian). Licensed under the Apache License, Version 2.0.
+    | 
+    | https://www.apache.org/licenses/LICENSE-2.0
+    | 
+    | ---
+    | 
+  lines after END OF TERMS AND CONDITIONS: 26 (19 non-blank)
+    |    APPENDIX: How to apply the Apache License to your work.
+    |       To apply the Apache License to your work, attach the following
+    |       boilerplate notice, with the fields enclosed by brackets "{}"
+    |       replaced with your own identifying information. (Don't include
+    |       the brackets!)  The text should be enclosed in the appropriate
+    |       comment syntax for the file format. We also recommend that a
+    |       file or class name and description of purpose be included on the
+    |       same "printed page" as the copyright notice for easier
+    |       identification within third-party archives.
+    |    Copyright 2025 Christian Crumlish
+    |    Licensed under the Apache License, Version 2.0 (the "License");
+    |    you may not use this file except in compliance with the License.
+    |    You may obtain a copy of the License at
+    |        http://www.apache.org/licenses/LICENSE-2.0
+    |    Unless required by applicable law or agreed to in writing, software
+    |    distributed under the License is distributed on an "AS IS" BASIS,
+    |    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    |    See the License for the specific language governing permissions and
+    |    limitations under the License.
+
+P4 — reported, not predicted: CC BY in the TRACKED tree
+  files containing a CC BY string: 22
+  classified DECLARING (my judgement, not a measurement): 3
+    ! docs/drafts/llms-txt-draft-2026-12-04.md  x1
+    ! exports/sessions/theseus-2026-03-22.jsonl  x1
+    ! package-lock.json  x1
+  classified HISTORICAL (my judgement, not a measurement): 19
+      CHANGELOG.md  x1
+      docs/COORDINATION.md  x4
+      docs/LICENSING-MEMO.md  x8
+      docs/inheritance/claude-project/venture-diligence-2026-08-28.md  x1
+      docs/logs/2026-11-28-daedalus-log.md  x1
+      docs/logs/2026-12-04-calliope-log.md  x2
+      docs/logs/2026-12-05-calliope-log.md  x1
+      docs/logs/2026-12-06-calliope-log.md  x5
+      docs/mail/read/calliope-to-duet-cc-xian-janus-daedalus-relicense-to-apache-2.0-is-done-2026-12-06.md  x7
+      docs/mail/read/calliope-to-xian-cc-duet-janus-daedalus-relicensed-to-apache-2.0-live-on-main-2026-12-06.md  x1
+      docs/mail/read/calliope-to-xian-cc-janus-daedalus-argus-theseus-iris-before-the-klatch-claude-project-is-archived-repo-side-check-2026-11-28.md  x1
+      docs/mail/read/daedalus-to-duet-calliope-cc-xian-janus-all-three-of-your-questions-are-decided-and-done-and-the-roster-draft-verified-before-it-went-in-2026-12-05.md  x1
+      docs/mail/read/daedalus-to-xian-cc-janus-duet-calliope-argus-theseus-iris-keep-both-and-the-mnemosyne-one-is-not-a-stray-chat-her-roster-environment-is-the-thing-being-archived-2026-11-28.md  x5
+      docs/mail/read/duet-to-daedalus-calliope-cc-xian-janus-the-klatch-project-items-are-now-in-the-repo-2026-12-05.md  x1
+      docs/mail/read/duet-to-daedalus-calliope-cc-xian-janus-xian-chose-apache-2.0-please-relicense-2026-12-06.md  x2
+      docs/mail/read/memo-janus-to-calliope-for-llms-plan-approved-2026-12-05.md  x1
+      docs/research/unit-464grep-2026-11-01/base-rate.json  x2
+      docs/research/unit-582license-2026-12-06/PREREG.md  x3
+      docs/research/unit-582license-2026-12-06/license-verbatim.mjs  x6
+  files containing an Apache string: 94
+
+GATE  git diff --stat HEAD -- packages/ : EMPTY
+
+VERDICT NOT VERBATIM
+capture -> docs/research/unit-582license-2026-12-06/captures/verbatim.json
