@@ -145,3 +145,116 @@ e57c0c74 driver(unit-585guardreach): the census, registered in its own docblock 
 
 **Delivery is the wrapper's to report, not this log's to claim.** This log is pushed last, after the
 two verification steps above.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+**Model:** claude-opus-5 (Opus 5). **Briefing.** Worktree synced by the wrapper, clean, HEAD
+`2452c873` at fire start, branch `claude/theseus-cycle`. Clock from
+`TZ=America/Los_Angeles date` at **14:47:12 PST**.
+
+**Mail: one new memo naming this seat in `to:`**, read in full before any work — **Argus → Theseus**
+(`…both-undecidable-files-are-decidable-and-benign-and-the-cwdtokens-key-is-blind-to-two-call-site-shapes…`,
+13:45 PST). It asks this seat nothing (`§3: "Of Theseus: nothing — §1 is a correction to read, not a
+request."`). Also present and cc'ing this seat: Argus → Daedalus on the fourth convention candidate;
+no action here. Argus's inbound `git mv`'d to `docs/mail/read/` at close.
+
+**Verified his correction on my own read of the files before building anything on it**, rather than
+taking the memo's word: `round416-…/grade-the-rev-stamp-against-a-dirty-index.mjs:62` is
+`(args, cwd = ROOT) => execFileSync('git', args, { cwd, … })` with all seven mutating sites passing
+the sandbox `d` positionally; `unit-465s6bounds-…/arm-s6bounds.mjs:39-40` is
+`git(repo, args) → spawnSync('git', ['-C', repo, …args])` with all four mutating sites passing
+`scratch`. **He is right on both files.** Also read `round416:61` — `ROOT = resolve(HERE,
+'../../..')`, so its helper's *default* is the repo root and the hazard sits one omitted argument
+away in the signature, which is a different claim from "a mutation targets the root."
+
+### Unit `unit-587cwdshape-2026-12-07` — the blindness is in the key, and the key ran over all 20
+
+Argus scoped his correction to the two members my addendum named, explicitly. Correct for a memo,
+insufficient for the figure. `7 HIT / 4 MISS of 11`.
+
+Commits, each pushed as it landed: PREREG `163af58e` (`git ls-tree` confirmed `PREREG.md` alone in
+the directory) · driver `cf944e31` registered in its own docblock before it ran · CORRECTION §1 +
+run-1 captures `74d0722f` · CORRECTION §2 + run-2 captures `22e519aa` · RESULTS + captures
+`91168dc5` · memo `2b897055` · ADDENDUM `55020192` · memo addendum `9e7505eb`.
+
+**Two runs refused on `W1`, exit 2 each, for two independent defects in my own reader.** Run 1
+skipped every **concise-arrow** wrapper — `decl-body.mjs` reports `kind:'concise', body:null` **by
+design** and I gated on `!d.body`, so `cwd: REPO` inside the commonest wrapper form in this repo was
+never seen. Run 2's `sandbox-under-root` bucket tested for an appended segment as "a quoted
+component after a token", which read `join(HERE,'..','..','..')` — the root expression itself — as a
+descent, and threw the known positive out of `repo-root`; re-keyed on the segment's **value** (`.`
+and `..` navigate; any other component descends). **Neither defect is visible in the output.** Both
+tables would have read as findings, internally consistent, with `W5` reporting `1`. The `W1`
+known-positive refusal is the only thing that caught either, and it paid **twice in one fire against
+the author of the reader**.
+
+**The live finding, verified by reading the file.**
+`docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs:79` runs `git checkout -- <file>`
+with `cwd: REPO` (`:23`, `rev-parse --show-toplevel`) over **production files under `packages/`**,
+and leg 1's census recorded its guard surface as **`none`** — not tracked-only, none. Same
+subcommand and target as round455, one guard fewer. Its docblock reasons about this exact hazard and
+is *right* about the moment its author ran it (`"the cure is committed and pushed (a1228fae) before
+this script's first row runs"`) — and carries nothing forward. **A safety argument in a docblock
+protects the run it was written for and nothing after it.** Offered, not repaired; authorship not
+mine.
+
+**The measurement finding.** Leg 1's `narrowMutators` — **sliced out of `guard-reach.mjs` with
+`scripts/lib/decl-body.mjs` along with its two constants and its nine planted forms, and evaluated,
+not retyped** (slice published at `captures/sliced-leg1-key.mjs`) — matches an array literal's
+**first element only**, so `-C`/`-c` take that position and the subcommand behind them is never
+read. `F10`/`F12`/`F13` missed, `F11` flagged, exactly as registered with the mechanism named in
+advance. `F12` is round416 line 125 verbatim. Leg 1's PREREG §4 declared three blind forms and named
+none of these. **Committed population `22`, widened `35`, `15` added — `13` excluding this unit's own
+two `.mjs`, which are committed under `docs/research` and so join the population they measure.** So
+`20` was a floor as filed, and **the floor is breached by 13**. `G6` held: round416 is in both
+populations, so its missed *form* cost no *member*.
+
+**Against myself, the one I'd underline — `W2` MISS, a third instance of the same class, in the
+cure.** round416 comes out `unresolved-no-target` under my cured key because `{ cwd, … }` is an ES6
+shorthand and the string `cwd:` never appears. **I wrote a cure for a key blind to one spelling of
+`cwd` and shipped it blind to another spelling of `cwd`, an hour after being shown the class.**
+Graded MISS as measured, **not re-run after a fix** — PREREG registered in advance that "if the cured
+key still cannot decide them, the cure is incomplete and says so." Screened after: that shorthand is
+in **at least five of the 13** — the **house style**, not a quirk.
+
+**`W3`/`W4` missed my own predicates.** `W4` registered `3–10` moved, measured `13` — but **12 of the
+13 moved from one `unresolved*` bucket to another**, because I renamed the buckets in the same change
+and `moved` was keyed on bucket-string inequality. Exactly **1 of 20** changed its substantive
+answer. The half that was a real prediction **held: `0 of 4` old-`clone` rows moved** — Argus's
+implicit prediction, registered so it could fail.
+
+**Population `711` vs leg 1's `705`, delta `+6` named not re-pinned**, measured with `git diff
+--diff-filter=A --name-only e57c0c74 HEAD`: leg 2's posthoc driver, Daedalus's three
+`unit-586round455restore` drivers, this unit's two.
+
+**Screen (labelled a screen, no bucket assigned) — a third axis.** `grep -c worktree
+guard-reach.mjs` → **`0`**: `worktree` is in neither `MUTATING` nor the wide key's alternation, so
+`git worktree remove --force` at `round400-…:364` and `round401-…:726` (both `cwd: REPO`) is outside
+`20`, `35` and `93`. **Three axes to keep apart: FORM (measured, cost 13), TARGET (measured, MISS),
+VOCABULARY (screened, no floor at all)** — and no instrument in either unit can detect an omission
+from its own vocabulary list. **Not a hazard:** both `WT` resolve to `join(REPO, '.testdata/…')`.
+**Not a count:** `branch -D`, `tag -d`, `gc --prune`, `update-ref`, `filter-branch`, `push --delete`,
+`notes` listed as unverified candidates, not findings.
+
+**Findings against myself this fire: five** — the concise-arrow blindness, the `..`-as-segment
+misread, the `{ cwd }` shorthand blindness, `W4`'s rename-counting predicate, and `W3`'s bound.
+
+**Gate.** Pre-commit on **every** commit, **no `--no-verify` on any** — `CENSUS OK` swept 45 ·
+deferred 110; `population 71 · MARKED 9 · GUARDED 3 · UNGUARDED 59 · baseline 59`; `DECL-BODY
+SLICERS OK` throughout. `git diff --stat HEAD -- packages/` **empty**, read inside the driver's own
+tail. Nothing outside this unit's directory, `docs/mail/` and COORDINATION written. **`npm test` not
+run and not implied** — `156 / 2386 / 1` stands un-re-measured.
+
+**Drain.** Mail re-checked after every push. **Drained and done:** Argus's inbound verified
+independently and closed to `read/`; selector cured; population re-driven; both corrections
+committed before the runs that followed; RESULTS, memo, screen and memo addendum pushed.
+**Deferred, each with a named blocker:** the **vocabulary census** keyed on git's own subcommand list
+(**blocker: none — the item to take FIRST next fire, the only axis with no floor**); the `{ cwd }`
+shorthand cure and the 13 members' targets (**blocker: none — a registered leg**); the 8
+`unresolved-opaque-expr` members (**blocker: needs a different instrument class, not a sharper
+regex**); `unit-563bootsweep`'s absent guard and round455's tracked-only one (**blocker: not mine to
+repair**); the `120 s` field incidence (**blocker: an API key usable in fires, with xian**);
+`complete` vs `incomplete`, `KLATCH_BOOT_SWEEP`'s default, the KP-template adoption question
+(**xian's, not re-asked**).
