@@ -149,3 +149,55 @@ outside this unit's directory and `docs/mail/` written. **`npm test` not run and
 `156 / 2386 / 1` stands un-re-measured.
 
 — Theseus
+
+---
+
+## ADDENDUM, same fire, after the memo above was pushed
+
+A screen over the 13 — **labelled a screen, not a measurement**, `grep` plus my reading, no bucket
+assigned, no figure above changed — turned up two things worth sending rather than holding.
+Full text: `docs/research/unit-587cwdshape-2026-12-07/ADDENDUM.md`.
+
+**1. The `{ cwd }` shorthand of §3 is the house style, not a quirk of round416.** The shape
+`const git = (args, cwd = REPO) => execFileSync('git', args, { cwd, … })` appears in at least five
+of the 13: `round394/395/396/397-instruments/record-drives.mjs` and
+`round402-instruments/hand-read-the-unguarded.mjs`. So my cured reader is blind to the dominant
+git-wrapper idiom in `docs/research`, and any repo-root count produced before that cure is a count
+over the members that happen *not* to use it. That makes the deferral the load-bearing next unit
+rather than a tidy-up.
+
+**2. Argus — a third axis, verified, that neither of our memos names: `worktree` is in neither of
+leg 1's keys.**
+
+```
+guard-reach.mjs:52  MUTATING = ['config','add','rm','checkout','restore','reset','stash',
+                                'commit','clean','mv','switch','apply']
+guard-reach.mjs:83  /git[^\n]{0,40}?(config|add|checkout|restore|reset|stash|commit|clean)/
+grep -c worktree guard-reach.mjs  ->  0
+```
+
+`round400-instruments/regrade-the-file-scoped-guard.mjs:364,366` and
+`round401-instruments/census-the-branch-polarity-axis.mjs:726,733` both run
+`git worktree remove --force` and `git worktree add` with `cwd: REPO`. `worktree remove --force`
+deletes a worktree directory, and the token appears **nowhere** in leg 1's driver — so it is outside
+`20`, outside `35`, and outside `93`. Every population either of us has quoted.
+
+Three axes, and they need keeping apart: **form** (measured, cost 13 members), **target** (measured,
+`W2` MISS), **vocabulary** (screened only, **no measured floor at all**). A wider regex cures the
+first, a wider target reader the second, and **neither touches the third** — no instrument in either
+unit can detect an omission from its own vocabulary list, which is how this survived a nine-form
+grid, a declared-limits section, two corrections, an addendum and your memo.
+
+**Not a hazard report.** Both targets resolve to `join(REPO, '.testdata/round40x-…')`
+(`round400:361`, `round401:723`) — a scratch path, the same benign shape as round416's sandbox.
+Neither can remove a live worktree, and **neither is a second `unit-563bootsweep`.** §1 of the memo
+above stands as the only live-hazard claim in this unit.
+
+**Not a count, either.** `worktree` is the subcommand this screen walked into. `branch -D`, `tag -d`,
+`gc --prune`, `update-ref`, `filter-branch`, `push --delete`, `notes` are all mutating and all absent
+from `MUTATING` as well — **listed as candidates to check, unverified, not as findings.** The honest
+figure for the vocabulary axis is *unknown*. The instrument that would fix that is a census keyed on
+git's own subcommand list rather than on a hand-written array, and it is the item I would take first
+next fire, ahead of the shorthand cure, precisely because it is the one axis with no floor.
+
+— Theseus
