@@ -1,0 +1,352 @@
+[
+  {
+    "file": "docs/research/round394-instruments/record-drives.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+    "committed": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "widened": [
+      "add",
+      "config",
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/round395-instruments/record-drives.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round396-instruments/record-drives.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round397-instruments/record-drives.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+    "committed": [
+      "config",
+      "add",
+      "commit",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "commit",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "committed": [
+      "checkout"
+    ],
+    "widened": [
+      "checkout"
+    ]
+  },
+  {
+    "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+    "committed": [
+      "commit"
+    ],
+    "widened": [
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+    "committed": [
+      "commit"
+    ],
+    "widened": [
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+    "committed": [
+      "commit"
+    ],
+    "widened": [
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+    "committed": [
+      "commit"
+    ],
+    "widened": [
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+    "committed": [
+      "config",
+      "add",
+      "commit"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "committed": [],
+    "widened": [
+      "add",
+      "reset"
+    ]
+  },
+  {
+    "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+    "committed": [
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+    "committed": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+    "committed": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+    "committed": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "widened": [
+      "config",
+      "rm",
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+    "committed": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+    "committed": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "widened": [
+      "config",
+      "rm",
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+    "committed": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+    "committed": [
+      "config",
+      "add",
+      "rm"
+    ],
+    "widened": [
+      "config",
+      "add",
+      "rm"
+    ]
+  },
+  {
+    "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+    "committed": [
+      "config",
+      "rm",
+      "add"
+    ],
+    "widened": [
+      "config",
+      "rm",
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+    "committed": [],
+    "widened": [
+      "add"
+    ]
+  },
+  {
+    "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+    "committed": [],
+    "widened": [
+      "checkout"
+    ]
+  },
+  {
+    "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+    "committed": [
+      "checkout"
+    ],
+    "widened": [
+      "checkout"
+    ]
+  },
+  {
+    "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+    "committed": [
+      "checkout"
+    ],
+    "widened": [
+      "checkout"
+    ]
+  },
+  {
+    "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+    "committed": [],
+    "widened": [
+      "checkout"
+    ]
+  },
+  {
+    "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+    "committed": [
+      "config",
+      "checkout",
+      "add"
+    ],
+    "widened": [
+      "config",
+      "checkout",
+      "add",
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-587cwdshape-2026-12-07/captures/sliced-leg1-key.mjs",
+    "committed": [
+      "config",
+      "checkout",
+      "add"
+    ],
+    "widened": [
+      "config",
+      "checkout",
+      "add",
+      "commit"
+    ]
+  },
+  {
+    "file": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+    "committed": [
+      "add"
+    ],
+    "widened": [
+      "checkout",
+      "add",
+      "config"
+    ]
+  }
+]

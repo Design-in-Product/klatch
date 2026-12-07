@@ -1,0 +1,2237 @@
+{
+  "unit": "unit-587cwdshape",
+  "measuredAt": "2026-12-07T22:57:30.345Z",
+  "head": "22e519aa8344007406c2cae9cb0cee3997a836a6",
+  "population": {
+    "leg1RanAt": 705,
+    "measured": 711,
+    "delta": 6,
+    "note": "reader not constant; refuses downward only, per PREREG section 3"
+  },
+  "W1_knownPositive": {
+    "registered": "repo-root",
+    "measured": "repo-root",
+    "HIT": true,
+    "sites": [
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "repo-root"
+      },
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "repo-root"
+      }
+    ]
+  },
+  "W2_argusTwo": {
+    "registered": "both RESOLVE and neither is repo-root",
+    "rows": [
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "oldTarget": "unresolved-no-cwd-token",
+        "measured": "unresolved-no-target",
+        "shapes": [
+          "unresolved-wrapper-no-dir"
+        ]
+      },
+      {
+        "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+        "oldTarget": "unresolved-no-cwd-token",
+        "measured": "scratch-temp",
+        "shapes": [
+          "S2-positional-before"
+        ]
+      }
+    ],
+    "HIT": false
+  },
+  "W3_unresolved": {
+    "registeredFrom": 13,
+    "registered": "falls, and <= 8",
+    "measured": 12,
+    "members": [
+      "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+      "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "docs/research/unit-565chanstop-2026-12-04/drive.mjs"
+    ],
+    "HIT": false
+  },
+  "W4_churn": {
+    "registered": "3 <= moved <= 10 AND 0 of 4 old-clone rows move",
+    "moved": 13,
+    "movedMembers": [
+      {
+        "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+        "from": "unresolved-no-cwd-token",
+        "to": "unresolved-no-target"
+      },
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "from": "unresolved-no-cwd-token",
+        "to": "unresolved-no-target"
+      },
+      {
+        "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+        "from": "unresolved-no-cwd-token",
+        "to": "scratch-temp"
+      },
+      {
+        "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+        "from": "unresolved",
+        "to": "unresolved-no-target"
+      },
+      {
+        "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+        "from": "unresolved",
+        "to": "unresolved-opaque-expr"
+      },
+      {
+        "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+        "from": "unresolved-no-cwd-token",
+        "to": "unresolved-no-target"
+      }
+    ],
+    "oldCloneCount": 4,
+    "oldClonesMoved": [],
+    "HIT": false
+  },
+  "W5_repoRoot": {
+    "registered": "exactly 2 (round455 + guard-reach.mjs), round416 NOT among them",
+    "measured": 3,
+    "members": [
+      "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs"
+    ],
+    "round416Among": false,
+    "HIT": false
+  },
+  "G1_falsePositives": {
+    "registered": "0 for each key",
+    "fpCommitted": [],
+    "fpWidened": [],
+    "HIT": true
+  },
+  "G2_committedMissesFlatArgv": {
+    "registered": "committed key MISSES F10/F12/F13 and FLAGS F11",
+    "rows": [
+      {
+        "id": "F10-flat-C-argv",
+        "expected": true,
+        "committedFlagged": false,
+        "widenedFlagged": true,
+        "committedFP": false,
+        "widenedFP": false
+      },
+      {
+        "id": "F11-positional-wrapper",
+        "expected": true,
+        "committedFlagged": true,
+        "widenedFlagged": true,
+        "committedFP": false,
+        "widenedFP": false
+      },
+      {
+        "id": "F12-flat-c-config",
+        "expected": true,
+        "committedFlagged": false,
+        "widenedFlagged": true,
+        "committedFP": false,
+        "widenedFP": false
+      },
+      {
+        "id": "F13-C-then-add",
+        "expected": true,
+        "committedFlagged": false,
+        "widenedFlagged": true,
+        "committedFP": false,
+        "widenedFP": false
+      }
+    ],
+    "HIT": true
+  },
+  "G3_widenedCatchesThem": {
+    "registered": "widened FLAGS all of F10-F13 and regresses none of leg 1 true-forms",
+    "newFormsFlagged": [
+      "F10-flat-C-argv",
+      "F11-positional-wrapper",
+      "F12-flat-c-config",
+      "F13-C-then-add"
+    ],
+    "regressions": [],
+    "HIT": true
+  },
+  "G4_widenedPopulation": {
+    "registered": "> 20 and <= 40",
+    "committedPop": 22,
+    "measured": 35,
+    "HIT": true
+  },
+  "G5_costOfTheBlindness": {
+    "registered": ">= 1 and <= 15",
+    "measured": 15,
+    "members": [
+      "docs/research/round394-instruments/record-drives.mjs",
+      "docs/research/round395-instruments/record-drives.mjs",
+      "docs/research/round396-instruments/record-drives.mjs",
+      "docs/research/round397-instruments/record-drives.mjs",
+      "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+      "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+      "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+      "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+      "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+      "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+      "docs/research/unit-587cwdshape-2026-12-07/captures/sliced-leg1-key.mjs",
+      "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs"
+    ],
+    "lostByWidening": [],
+    "HIT": true
+  },
+  "G6_round416InBoth": {
+    "registered": "in BOTH populations",
+    "inCommitted": true,
+    "inWidened": true,
+    "HIT": true
+  },
+  "reportedNotPredicted": {
+    "curedBucketsOverTheTwenty": {
+      "unresolved-no-target": 4,
+      "repo-root": 3,
+      "clone": 4,
+      "scratch-temp": 1,
+      "unresolved-opaque-expr": 8
+    },
+    "oldBucketsOverTheTwenty": {
+      "unresolved-no-cwd-token": 4,
+      "repo-root": 3,
+      "clone": 4,
+      "unresolved": 9
+    },
+    "shapeCensusOverTheTwenty": {
+      "unresolved-wrapper-no-dir": 17,
+      "S4-wrapper-fixed": 4,
+      "S1-named-cwd": 5,
+      "S2-positional-before": 36,
+      "unresolved-no-shape": 3
+    },
+    "sandboxUnderRootMembers": [],
+    "refusedDecls": [
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "refused": [
+          {
+            "name": "s2Crippled",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "srcFiles",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "selfTracked",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "outs",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      },
+      {
+        "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+        "refused": [
+          {
+            "name": "rec3Arm",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "ctrlStealSha",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "reported",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      },
+      {
+        "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+        "refused": [
+          {
+            "name": "IMPORT_REL",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "clonePre",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "clonePost",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "rec3Arm",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "reported",
+            "reason": "no-body-brace-after-the-parameter-list"
+          },
+          {
+            "name": "byteOnlyFiles",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      },
+      {
+        "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+        "refused": [
+          {
+            "name": "ARM",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      },
+      {
+        "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+        "refused": [
+          {
+            "name": "ARM",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      },
+      {
+        "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+        "refused": [
+          {
+            "name": "hits",
+            "reason": "no-body-brace-after-the-parameter-list"
+          }
+        ]
+      }
+    ],
+    "wrapperDeclKinds": {
+      "concise": 20,
+      "block": 5
+    },
+    "wrapperDefaultsThatAreRepoRoot": []
+  },
+  "gridRows": [
+    {
+      "id": "F1-array-config",
+      "expected": true,
+      "committedFlagged": true,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F2-execFileSync-checkout",
+      "expected": true,
+      "committedFlagged": true,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F3-spawnSync-add",
+      "expected": true,
+      "committedFlagged": true,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F4-template-literal",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F5-single-string-sh",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F6-config-get-is-a-read",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F7-status-short",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F8-spread-argv",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F9-comment-only",
+      "expected": false,
+      "committedFlagged": false,
+      "widenedFlagged": false,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F10-flat-C-argv",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F11-positional-wrapper",
+      "expected": true,
+      "committedFlagged": true,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F12-flat-c-config",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    },
+    {
+      "id": "F13-C-then-add",
+      "expected": true,
+      "committedFlagged": false,
+      "widenedFlagged": true,
+      "committedFP": false,
+      "widenedFP": false
+    }
+  ],
+  "rows": [
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "target": "unresolved-no-target",
+      "sites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "g0",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        },
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": "SCRATCH"
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-no-target"
+      ],
+      "oldTarget": "unresolved-no-cwd-token",
+      "moved": true
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "target": "unresolved-no-target",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": "ROOT"
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "s2Crippled",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "srcFiles",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "selfTracked",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "outs",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "unresolved-no-target"
+      ],
+      "oldTarget": "unresolved-no-cwd-token",
+      "moved": true
+    },
+    {
+      "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "target": "repo-root",
+      "sites": [
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "S4-wrapper-fixed",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "S4-wrapper-fixed",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "REPO",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "repo-root"
+      ],
+      "oldTarget": "repo-root",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "target": "clone",
+      "sites": [
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "CLONE",
+          "bucket": "clone",
+          "chain": [
+            {
+              "token": "CLONE",
+              "expr": "resolve('.testdata/unit-464steal/clone')"
+            },
+            {
+              "token": "CLONE",
+              "expr": "resolve('…')"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "g",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        },
+        {
+          "name": "plant",
+          "params": [
+            {
+              "name": "subject",
+              "dflt": null
+            },
+            {
+              "name": "body",
+              "dflt": null
+            },
+            {
+              "name": "when",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "CLONE",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "rec3Arm",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "ctrlStealSha",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "reported",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "clone"
+      ],
+      "oldTarget": "clone",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "target": "clone",
+      "sites": [
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "CLONE",
+          "bucket": "clone",
+          "chain": [
+            {
+              "token": "CLONE",
+              "expr": "resolve('.testdata/unit-464steal/clone')"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "g",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        },
+        {
+          "name": "plant",
+          "params": [
+            {
+              "name": "subject",
+              "dflt": null
+            },
+            {
+              "name": "body",
+              "dflt": null
+            },
+            {
+              "name": "when",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "CLONE",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "IMPORT_REL",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "clonePre",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "clonePost",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "rec3Arm",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "reported",
+          "reason": "no-body-brace-after-the-parameter-list"
+        },
+        {
+          "name": "byteOnlyFiles",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "clone"
+      ],
+      "oldTarget": "clone",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+      "target": "clone",
+      "sites": [
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "CLONE",
+          "bucket": "clone",
+          "chain": [
+            {
+              "token": "CLONE",
+              "expr": "resolve('.testdata/unit-464steal/clone')"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "g",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        },
+        {
+          "name": "kpAt",
+          "params": [
+            {
+              "name": "rev",
+              "dflt": null
+            },
+            {
+              "name": "f",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "CLONE",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "block"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "ARM",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "clone"
+      ],
+      "oldTarget": "clone",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+      "target": "clone",
+      "sites": [
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "CLONE",
+          "bucket": "clone",
+          "chain": [
+            {
+              "token": "CLONE",
+              "expr": "resolve('.testdata/unit-464steal/clone')"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "g",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            },
+            {
+              "name": "cwd",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        },
+        {
+          "name": "kpAt",
+          "params": [
+            {
+              "name": "rev",
+              "dflt": null
+            },
+            {
+              "name": "f",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "CLONE",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "block"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "ARM",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "clone"
+      ],
+      "oldTarget": "clone",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "target": "scratch-temp",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "scratch",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "scratch",
+              "expr": "mkdtempSync(join(tmpdir(), 's6bounds-'))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "scratch",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "scratch",
+              "expr": "mkdtempSync(join(tmpdir(), 's6bounds-'))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "scratch",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "scratch",
+              "expr": "mkdtempSync(join(tmpdir(), 's6bounds-'))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S2-positional-before",
+          "target": "scratch",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "scratch",
+              "expr": "mkdtempSync(join(tmpdir(), 's6bounds-'))"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "repo",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "block"
+        }
+      ],
+      "refusedDecls": [
+        {
+          "name": "hits",
+          "reason": "no-body-brace-after-the-parameter-list"
+        }
+      ],
+      "buckets": [
+        "scratch-temp"
+      ],
+      "oldTarget": "unresolved-no-cwd-token",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+      "target": "unresolved-no-target",
+      "sites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "unresolved-wrapper-no-dir",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-no-target"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "target": "unresolved-opaque-expr",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn2')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn2')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "rm"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn2')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S2-positional-before",
+          "target": "SYN",
+          "bucket": "unresolved-opaque-expr",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "join(UNIT, 'scratch', 'syn2')"
+            },
+            {
+              "token": "UNIT",
+              "expr": "import.meta.dirname"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "cwd",
+              "dflt": null
+            },
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": 0,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-C",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-opaque-expr"
+      ],
+      "oldTarget": "unresolved",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "target": "repo-root",
+      "sites": [
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "restore",
+          "params": [
+            {
+              "name": "file",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "REPO",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "block"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "repo-root"
+      ],
+      "oldTarget": "repo-root",
+      "moved": false
+    },
+    {
+      "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "target": "unresolved-no-target",
+      "sites": [
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "unresolved-no-shape",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "restore",
+          "params": [],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": null,
+          "shape": "wrapper-no-dir-param",
+          "declKind": "block"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "unresolved-no-target"
+      ],
+      "oldTarget": "unresolved-no-cwd-token",
+      "moved": true
+    },
+    {
+      "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+      "target": "repo-root",
+      "sites": [
+        {
+          "subs": [
+            "config"
+          ],
+          "shape": "S4-wrapper-fixed",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: HERE, encoding: 'utf8' }).trim()"
+            },
+            {
+              "token": "git",
+              "expr": "(args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 })"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(new URL(import.meta.url)))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "unresolved-no-shape",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "unresolved-no-shape",
+          "target": null,
+          "bucket": "unresolved-no-target",
+          "chain": []
+        },
+        {
+          "subs": [
+            "commit"
+          ],
+          "shape": "S4-wrapper-fixed",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: HERE, encoding: 'utf8' }).trim()"
+            },
+            {
+              "token": "git",
+              "expr": "(args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 })"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(new URL(import.meta.url)))"
+            }
+          ]
+        }
+      ],
+      "wrappers": [
+        {
+          "name": "git",
+          "params": [
+            {
+              "name": "args",
+              "dflt": null
+            }
+          ],
+          "dirIndex": -1,
+          "dirDefault": null,
+          "fixedDir": "REPO",
+          "shape": "wrapper-fixed-cwd",
+          "declKind": "concise"
+        }
+      ],
+      "refusedDecls": [],
+      "buckets": [
+        "repo-root",
+        "unresolved-no-target"
+      ],
+      "oldTarget": "repo-root",
+      "moved": false
+    }
+  ],
+  "tail": {
+    "packagesDiff": "",
+    "statusOutsideThisUnit": []
+  }
+}

@@ -1,9 +1,9 @@
 {
   "registered": "repo-root",
-  "measured": "sandbox-under-root",
+  "measured": "repo-root",
   "row": {
     "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
-    "target": "sandbox-under-root",
+    "target": "repo-root",
     "sites": [
       {
         "subs": [
@@ -11,7 +11,7 @@
         ],
         "shape": "S4-wrapper-fixed",
         "target": "REPO",
-        "bucket": "sandbox-under-root",
+        "bucket": "repo-root",
         "chain": [
           {
             "token": "REPO",
@@ -29,7 +29,7 @@
         ],
         "shape": "S4-wrapper-fixed",
         "target": "REPO",
-        "bucket": "sandbox-under-root",
+        "bucket": "repo-root",
         "chain": [
           {
             "token": "REPO",
@@ -60,7 +60,7 @@
     ],
     "refusedDecls": [],
     "buckets": [
-      "sandbox-under-root"
+      "repo-root"
     ]
   }
 }
