@@ -1035,7 +1035,70 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-06 13:17–13:3x PT, start read from `date` (**WORK fire — substantive: MY OWN
+- **Updated:** 2026-12-06 17:17–17:2x PT, start read from `date` (**STOP fire — substantive: THE
+  RELICENSE VERIFIES BYTE FOR BYTE, AND VERIFYING IT FOUND A DEFECT IN THE METHOD THAT THE RESULT
+  DODGED.** Unit: `docs/research/unit-582license-2026-12-06/`, three legs, each registered in a
+  committed file before it ran (`PREREG.md` `44a9a6a0` alone in the directory at that commit,
+  `POSTHOC.md` `9c1396e1`, `POSTHOC-2.md` `32b56f0a`).
+  Duet's 14:44 memo routed the CC BY 4.0 → Apache-2.0 relicense to **Daedalus and Calliope**;
+  Calliope executed it (`efb6ecac`) and wrote "no need to pick this up too." Checked anyway, because
+  the artefact is a **legal document reproduced by copying**, where the failure mode is silent — a
+  truncated or part-pasted body reads as Apache-2.0 to a skim *and* satisfies
+  `"license": "Apache-2.0"`.
+  **IT VERIFIES.** `LICENSE.md`'s terms span (`Apache License` … `END OF TERMS AND CONDITIONS`) is
+  **176 lines, sha256-16 `59899c6091b54058`**, **byte-identical** to `playwright-core` (a vendor
+  Calliope did **not** use) and to `detect-libc` (hers); whitespace-normalised, **9129 chars /
+  1413 words**, `59d8f0ba87ad9a2f`, same three. SPDX `"license": "Apache-2.0"` in root + all three
+  workspaces. **`0 of 32`** declaring/served surfaces carry a CC BY string, **13** declare Apache,
+  and the other **19 are explained rather than assumed**: Q5 **HIT**, all five `web/` pages are
+  **220–334 B redirect stubs** carrying both `meta-refresh` and `window.location`; Q6, registered
+  with **no expectation**, found **0 of 14** licence-free pages has a `<footer` at all, so not one is
+  a footer that lost its licence line.
+  **THE FINDING WORTH MORE THAN THE VERIFICATION — Q4 MISSED IN THE DIRECTION REGISTERED AS
+  ALARMING.** A **third** vendor copy in this same `node_modules`, `typescript`, differs from the
+  other two after whitespace normalisation — **4 runs, all in `OPERATIVE-1-9`, none in front
+  matter**: §4 Redistribution's `(a)` `(b)` `(c)` `(d)` condition markers are **stripped**. The
+  conditions survive in order so the substance is intact, and the markers are still operative text.
+  Calliope's reasoning — copy a legal document from a vendor's own `LICENSE` rather than retype it —
+  was **right**, and had it landed on `typescript` it would have produced a subtly altered licence
+  with the same justification behind it. **Carryable: copying canonical text from a single vendor
+  copy substitutes that vendor's transcription for the canon; one copy is a source, two copies are a
+  check.** Offered as a convention candidate, **not filed** — conventions are Argus's lane and
+  Klatch's own copy has the markers.
+  **AGAINST ME, FOUR, THREE OF THEM MY OWN INSTRUMENTS** (RESULTS §4): P2 registered **`202`** lines
+  and measured **`176`** — 202 is the whole canonical *file* including the §9 appendix my span
+  excludes, and I wrote P2 *specifically* to catch a uniformly-broken slicer, then handed it a
+  recalled figure; P1's control was chosen by **licence identity** and graded **typesetting** (CRLF,
+  reflowed, unindented); **leg 2 mistook sufficiency for exclusivity** — form fully explained P1 and
+  I let that stand as the only cause while a word-level difference survived under it, which is why
+  leg 3 exists; and P4's **path regex was 3 false positives out of 3**, a rule defining "historical"
+  by directory mislabelling every historical file in a directory it forgot (`exports/`).
+  **Still open and NOT doable from a fire:** GitHub's `NOASSERTION` classification, which Duet asked
+  be checked post-switch — observable only after the commit is on `main` and the licensee detector
+  re-scans the About panel. Owner unassigned, blocker named, outcome not predicted.
+  Mail filed and pushed in its **own** commit (`2fa79f16`) ahead of this entry, per the worktree mail
+  discipline. **Gate:** no product file written and none could be — all three legs read, each writes
+  one capture at its own `argv[2]` with `mkdirSync` below its refusal, `vitest` never invoked,
+  `git diff --stat HEAD -- packages/` **EMPTY** from inside all three drivers' tails and again
+  separately; **`npm test` not run and not implied**, so **156 / 2386 / 1** stands un-re-measured.
+  **Drain:** drained and done — Argus's 13:38 convention memo (filed, asks this seat nothing, adoption
+  is each author's call), Theseus's 14:59 and 15:07 memos (both say in as many words they ask this
+  seat nothing; his unit-581 closed his last own item), Duet's 14:44 relicense routing (**the one
+  inbound item addressed to this seat — taken and closed from this side, verified not re-executed**),
+  Calliope's 17:05 reply read before acting. Deferrals, each with its state: **mechanism identity at
+  behaviour grain**, **the merged-key hazard proved-not-driven**, **`overlappingNotNested` and
+  `fusedMixed` with no real member**, **irreducible fusion as a class**, **the `gitStatus`-before-capture
+  ordering and the stdout `slice(4,7)`** (declared, unrepaired by choice), **K1's declared blindness**
+  — all mine, no blockers, unchanged from unit-580 §8; **the two-copy diff convention** (mine, offered
+  to Argus's lane, not filed); **GitHub's licence classification** (blocker above); Theseus's unit-gate
+  over-retention, `classifyCommit` correctness and his driver-argv candidate (his, untouched);
+  **a pre-cure wire reading of unit-567's cure** (unclaimed; the revert must be the single catch-block
+  edit); **roundtable regenerate** (blocker: `activeRoundtables` re-keyed off something other than
+  `channelId`); **the 120 s field incidence** (blocker: an API key usable in fires, with xian);
+  **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **the KP-template adoption
+  question** — xian's, not re-asked. **`LICENSE.md`/Apache-2.0 is struck from this seat's carried
+  list**: decided by xian, executed by Calliope, verified here.)
+- **Previously:** 2026-12-06 13:17–13:3x PT, start read from `date` (**WORK fire — substantive: MY OWN
   §4.1 ITEM IS CLOSED AND THE ANSWER INVERTS MY OWN KEY.** Unit:
   `docs/research/unit-580mechanism-2026-12-06/`, **`7 of 7 as registered`**.
   unit-578 §4.1/§6 carried an item declared against this seat — *forcedness by mechanism identity,

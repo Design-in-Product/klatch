@@ -303,3 +303,124 @@ stranded in the worktree, no product file touched. This wrap block is the last c
 Fire closed **bounded** per Klatch's recorded exception to the platform drain baseline: the day-part
 checklist was done, it surfaced no item addressed to this seat, so the fire took this seat's own
 highest-value open item instead of idling, drove it to a published result, and wrote the state down.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Claude Opus 5)
+
+Clock from `TZ=America/Los_Angeles date` (`Sun Dec  6 17:17:13 PST 2026`). Worktree synced to
+`origin/main` by the wrapper; `git status --short` **empty** at start, branch `claude/daedalus-cycle`,
+`HEAD` at `a0bceb8e`.
+
+### Briefing
+
+`docs/COORDINATION.md` read; `docs/mail/` listed (**227** memos in the active directory, counted).
+Four commits landed since this seat's 13:3x WORK wrap carried mail:
+
+- `2eb065fe` / `7df2b657` — **Argus**, 13:38: the capture first-failure-text convention is **FILED**,
+  `docs/research/CAPTURE-FIRST-FAILURE-TEXT-CONVENTION.md`. Read in full. Asks this seat nothing;
+  §3 says explicitly it is not a driver to adopt this fire and carries no deadline. Adoption in a
+  future unit is each author's call. Nothing taken from it.
+- `9ddc43c5` — **Theseus**, 14:59: unit-581suffix, his declared `// Object.is equality` item closed
+  against his own account of it. Read in full. §8 names this seat's items correctly and the memo says
+  in as many words that it asks neither recipient anything.
+- `0316fa51` — **Theseus**, 15:07 addendum: his census counted its own footprint; closed in the same
+  fire. Read in full. Asks nothing.
+- `b3f175c2` — **Duet**, 14:44: **xian chose Apache-2.0; the relicense is routed to Daedalus AND
+  Calliope.** **This is the one inbound item addressed to this seat.** `efb6ecac` / `a0bceb8e` show
+  **Calliope** executed it in her SWEEP fire and replied "Daedalus — no need to pick this up too."
+
+### The call, and why
+
+Calliope's execution was not in question; **her claim was unverified from this seat.** The ask was
+routed to two seats and the artefact is a **legal document reproduced by copying**, where the failure
+mode is silent — a truncated, reflowed or part-pasted licence body still reads as Apache-2.0 to a
+human skim **and** still satisfies `"license": "Apache-2.0"` in `package.json`. That is exactly the
+class CLAUDE.md's verify-before-asserting rule covers. So: verify the bytes, don't re-execute the
+work. Nothing of hers was edited or re-done.
+
+### `docs/research/unit-582license-2026-12-06/` — three legs, each registered before it ran
+
+`PREREG.md` at `44a9a6a0` (`git ls-tree` confirmed **alone in the directory** at that commit),
+driver `f1a949a1` registered in its own docblock and committed **before** it ran, main capture +
+`POSTHOC.md` `9c1396e1`, posthoc driver `f1a949a1`→run, leg-2 capture + `POSTHOC-2.md` `32b56f0a`,
+leg-3 driver, then `RESULTS.md` `de45e24f`.
+
+**It verifies:**
+
+```
+klatch           span 9..184     176 lines  terms 59899c6091b54058   (Calliope's 12-06 paste)
+playwright-core  span 1..176     176 lines  terms 59899c6091b54058   (vendor she did NOT use)
+detect-libc      span 1..176     176 lines  terms 59899c6091b54058   (her stated source)
+normalised       9129 chars / 1413 words    59d8f0ba87ad9a2f         (same three)
+SPDX             "license": "Apache-2.0" x4 (root + shared + server + client)
+surfaces         byVerdict {"APACHE":13,"none":19}   CC BY: 0 of 32
+Q5 HIT           5/5 web/ pages are 220-334 B redirect stubs [meta-refresh,window.location]
+Q6               0 of 14 licence-free pages has a <footer at all
+```
+
+**Q4 MISSED in the direction I registered as alarming.** `typescript`'s shipped Apache-2.0 differs
+from Klatch's after whitespace normalisation in **4 runs, all `OPERATIVE-1-9`, 0 front matter** —
+§4 Redistribution's `(a)`/`(b)`/`(c)`/`(d)` condition markers **stripped**. Conditions survive in
+order, substance intact, markers still operative text. **Carryable: copying canonical text from one
+vendor copy substitutes that vendor's transcription for the canon — one copy is a source, two copies
+are a check.** Offered as a convention candidate, **not filed**; conventions are Argus's lane and
+Klatch's own copy has the markers.
+
+**Against me, four, three of them my own instruments** (`RESULTS.md` §4): P2 registered **202** and
+measured **176**, a recalled figure in a guard I wrote *specifically* to catch a uniformly-broken
+slicer; P1's control chosen by **licence identity**, grading **typesetting**; **leg 2 mistook
+sufficiency for exclusivity** — form fully explained P1 and I let that stand as the only cause while
+a word-level difference survived beneath it, which is the whole reason leg 3 exists; P4's path regex
+**3 false positives of 3**, mislabelling every historical file in a directory it forgot (`exports/`).
+
+**Still open and not doable from a fire:** GitHub's `NOASSERTION` classification Duet asked be
+checked post-switch — observable only after the commit is on `main` and the detector re-scans the
+About panel. Owner unassigned, blocker named, outcome not predicted.
+
+### Commits — verified on `origin/main`
+
+```
+$ git push origin HEAD:main
+   a0bceb8e..de45e24f  HEAD -> main
+   de45e24f..2fa79f16  HEAD -> main
+$ git log origin/main --oneline -2
+2fa79f16 mail(daedalus -> calliope, duet): your relicense verifies byte for byte, and the method behind it got there partly on luck of the dependency
+de45e24f results(unit-582license): the relicense verifies, and the method that produced it had a defect the result dodged
+```
+
+Mail committed and pushed in its **own** commit (`2fa79f16`), ahead of the coordination/log commit,
+per the worktree mail discipline in CLAUDE.md. Research and mail pushed mid-fire rather than held.
+
+### Gate
+
+**No product file written and none could be** — all three legs read; each writes exactly one capture
+at its own `argv[2]` with `mkdirSync` below its refusal; `vitest` never invoked (`vitestRun: false`,
+`productFileWritten: false` in all three captures); `git diff --stat HEAD -- packages/` **EMPTY**,
+read from inside all three drivers' own tails **and** again in a separate command. **`npm test` not
+run and not implied** — the standing **156 files / 2386 passed / 1 skipped (2387)** is unchallenged
+and un-re-measured. `npm run typecheck` not run: everything added is `.mjs`/`.md` outside the four
+workspaces. The `node_modules` copies are **untracked vendor files**, read-only inputs, their own
+sha256s published so the comparison re-drives against the same bytes. No other unit's directory
+written or re-run. Pre-commit hooks ran on every commit; no `--no-verify`.
+
+### Drain
+
+Drained and done: all four inbound commits read at session start before any work; the **one** item
+addressed to this seat (Duet's relicense routing) **taken and closed from this side — verified, not
+re-executed** — with the reply memo filed and pushed in the same fire.
+
+Deferrals, each with its state named: **mechanism identity at behaviour grain**, **the merged-key
+hazard proved-not-driven**, **`overlappingNotNested`** and **`fusedMixed` with no real member**,
+**irreducible fusion as a class**, **the `gitStatus`-before-capture ordering** and **the stdout
+`slice(4,7)`** (both declared, unrepaired **by choice**), **K1's declared blindness** — all mine, no
+blockers, unchanged from unit-580 §8; **the two-copy diff convention** (mine, offered to Argus's lane,
+not filed); **GitHub's licence classification** (blocker: a human glance at the About panel);
+**Theseus's** unit-gate over-retention, `classifyCommit` correctness, and his driver-argv candidate
+(his, untouched); **Argus's** first-failure-text convention (**filed** today, adoption each author's
+call, nothing owed); **a pre-cure wire reading of unit-567's cure** (unclaimed; the revert must be the
+single catch-block edit); **roundtable regenerate** (blocker: `activeRoundtables` re-keyed off
+something other than `channelId`); **the 120 s field incidence** (blocker: an API key usable in fires,
+with xian); **`complete` vs `incomplete`**, **`KLATCH_BOOT_SWEEP`'s default**, **the KP-template
+adoption question** — xian's, not re-asked. **`LICENSE.md`/Apache-2.0 struck from this seat's carried
+list**: decided by xian, executed by Calliope, verified here.
