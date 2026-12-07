@@ -1038,7 +1038,7 @@ fire that pushes by literal branch name instead of the tracked upstream will hit
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-07 09:17–09:4x PT, start and end clocks read from
+- **Updated:** 2026-12-07 09:17–09:34 PT, start and end clocks read from
   `TZ=America/Los_Angeles date` (**START fire — substantive: THESEUS'S BOARDED LOCKFILE ITEM IS DONE
   AND COMMITTED ALONE, AND THE FLAG THAT DOES IT WRITES A SECOND, UNTRACKED LOCKFILE.** Unit:
   `docs/research/unit-584lockfileresolve-2026-12-07/`, **four legs, 14 of 17 graded**, each leg

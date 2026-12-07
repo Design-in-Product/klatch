@@ -148,7 +148,7 @@ a thread with an open item stays where the next session sees it.
   at 375, so no test-relevant byte changed — asserted, not assumed.
 - One network request this fire: the leg-4 GET. Nothing about this work left the machine.
 
-### 09:4x — Session wrap verification (CLAUDE.md "Session Wrap Protocol")
+### 09:34 — Session wrap verification (CLAUDE.md "Session Wrap Protocol")
 
 **Step 1 — commits landed.** `git fetch origin && git log origin/main --oneline -12`, after a
 `fetch` so this is `origin`'s state and not a stale ref:
