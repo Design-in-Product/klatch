@@ -1,0 +1,258 @@
+{
+  "rev": "f31f951f0a7475698a19e580966b3ff2a24ef74b",
+  "clock": "2026-12-07T21:29:01.365Z",
+  "fixtures": {
+    "KP1": {
+      "expected": true,
+      "newKey": true,
+      "oldKey": true,
+      "hits": [
+        "rmSync@3"
+      ]
+    },
+    "KN1": {
+      "expected": false,
+      "newKey": false,
+      "oldKey": false,
+      "hits": []
+    },
+    "KN2": {
+      "expected": false,
+      "newKey": false,
+      "oldKey": false,
+      "hits": []
+    },
+    "KN3": {
+      "expected": false,
+      "newKey": false,
+      "oldKey": true,
+      "hits": []
+    },
+    "KP2": {
+      "expected": true,
+      "newKey": true,
+      "oldKey": true,
+      "hits": [
+        "rmSync@2"
+      ]
+    }
+  },
+  "fixturesOk": true,
+  "walked": 802,
+  "oldMembers": [
+    "docs/research/round380-instruments/measure-b1-legs.mjs",
+    "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+    "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+    "docs/research/round449-instruments/postcommit-rediff.mjs",
+    "docs/research/round449-instruments/probe-the-argument-shapes.mjs",
+    "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+    "docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs",
+    "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+    "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+    "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+    "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+    "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+  ],
+  "newMembers": [
+    "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+  ],
+  "nonSubjectOld": [
+    "docs/research/round380-instruments/measure-b1-legs.mjs",
+    "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+    "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+    "docs/research/round449-instruments/postcommit-rediff.mjs",
+    "docs/research/round449-instruments/probe-the-argument-shapes.mjs",
+    "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+    "docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs",
+    "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+    "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+    "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+    "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+    "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+  ],
+  "nonSubjectNew": [
+    "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+  ],
+  "subjectSurvives": true,
+  "join": [
+    {
+      "rel": "docs/research/round380-instruments/measure-b1-legs.mjs",
+      "old": [
+        "copyFileSync@52"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "\" copyFileSync(join(HERE, R374), join(SANDBOX, 'probe-round374-x.mts'));\","
+    },
+    {
+      "rel": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "old": [
+        "writeFileSync@112"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "at: \" writeFileSync(TEMP, old.slice(0, cutAt) + '\\\\nexport { classUnder, LIVE };\\\\n');\","
+    },
+    {
+      "rel": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+      "old": [
+        "writeFileSync@633"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "+ 'arbitrary: it is a small set of UNCONDITIONAL `writeFileSync(join(HERE|REPO, \\'<lit>\\'))` '"
+    },
+    {
+      "rel": "docs/research/round449-instruments/postcommit-rediff.mjs",
+      "old": [
+        "writeFileSync@47"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "{ key: 'blind `writeFileSync(` token count', why: 'this round\\'s .mjs files are in the population' },"
+    },
+    {
+      "rel": "docs/research/round449-instruments/probe-the-argument-shapes.mjs",
+      "old": [
+        "writeFileSync@31"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "const TOKEN = 'writeFileSync(';"
+    },
+    {
+      "rel": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+      "old": [
+        "rmSync@560",
+        "unlinkSync@560",
+        "writeFileSync@139",
+        "writeFileSync@396",
+        "writeFileSync@397",
+        "writeFileSync@398",
+        "writeFileSync@399",
+        "writeFileSync@400",
+        "writeFileSync@402",
+        "writeFileSync@403",
+        "writeFileSync@579",
+        "appendFileSync@559",
+        "appendFileSync@573",
+        "appendFileSync@575",
+        "renameSync@560",
+        "renameSync@573",
+        "renameSync@576",
+        "copyFileSync@559",
+        "cpSync@560",
+        "truncateSync@560"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "'cpSync(', 'renameSync(', 'rmSync(', 'unlinkSync(', 'truncateSync(', 'writeSync(',"
+    },
+    {
+      "rel": "docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs",
+      "old": [
+        "readFileSync@131",
+        "readFileSync@132",
+        "readFileSync@133",
+        "readFileSync@150",
+        "readFileSync@151"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "['stripSource(readFileSync(p), true)', 'BUFFER:readFileSync-no-encoding'],"
+    },
+    {
+      "rel": "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+      "old": [
+        "readFileSync@137",
+        "readFileSync@138",
+        "readFileSync@146"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "['const src = readFileSync(p);\\nstripSource(src, true);', 'src', 'RESOLVED-TO-BUFFER'],"
+    },
+    {
+      "rel": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "old": [
+        "rmSync@90"
+      ],
+      "new": [
+        "rmSync@90"
+      ],
+      "verdict": "SURVIVES",
+      "sample": "for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });"
+    },
+    {
+      "rel": "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+      "old": [
+        "readFileSync@351",
+        "readFileSync@449",
+        "readFileSync@455",
+        "readFileSync@457"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "\" const cellNow = cell(readFileSync(join(LIVE, 'map.tsv'), 'utf8'));\","
+    },
+    {
+      "rel": "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+      "old": [
+        "readFileSync@276"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "\" const cellNow = cell(readFileSync(join(LIVE, 'map.tsv'), 'utf8'));\","
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+      "old": [
+        "readFileSync@209",
+        "readFileSync@210"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "+ 'The usual cause is `readFileSync(p)` with the encoding argument omitted; pass '"
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+      "old": [
+        "readFileSync@209",
+        "readFileSync@210"
+      ],
+      "new": [],
+      "verdict": "was a quoted needle",
+      "sample": "+ 'The usual cause is `readFileSync(p)` with the encoding argument omitted; pass '"
+    },
+    {
+      "rel": "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+      "old": [
+        "writeFileSync@162"
+      ],
+      "new": [
+        "writeFileSync@162"
+      ],
+      "verdict": "SURVIVES",
+      "sample": "writeFileSync(`${ROOT}/docs/research/unit-512matchersubject-2026-11-24/captures/ARM.json`, JSON.stringify(out, null, 1));"
+    }
+  ],
+  "guards": {
+    "pkgDiff": "",
+    "after": [
+      {
+        "code": "??",
+        "path": "docs/research/unit-586round455restore-2026-12-07/captures-correction/"
+      }
+    ],
+    "spawned": [
+      "git rev-parse HEAD",
+      "git diff --stat HEAD -- packages/",
+      "git status --porcelain -z"
+    ],
+    "tmp": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit586c-dIrLFs"
+  }
+}
