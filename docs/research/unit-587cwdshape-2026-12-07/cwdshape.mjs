@@ -206,7 +206,19 @@ const ROOT_EXPR = [
   /join\(\s*(?:HERE|__dirname)\s*,\s*'\.\.'[^)]*\)/,
   /resolve\(\s*(?:HERE|__dirname)\s*,\s*'(?:\.\.\/)*\.\.'\s*\)/,
 ];
-const SEGMENT_APPENDED = [/\$\{[A-Za-z_$][A-Za-z0-9_$]*\}\//, /join\(\s*[A-Za-z_$][A-Za-z0-9_$]*\s*,\s*['"`]/];
+/**
+ * An APPENDED path segment, i.e. the thing that makes a target a subdirectory of the root rather
+ * than the root. Run 2 refused because the first spelling of this read `join(HERE,'..','..','..')`
+ * -- the root expression ITSELF -- as an appended segment, and threw the known positive out of
+ * `repo-root`. The rule is now stated on the segment's VALUE, direction-neutrally: `..` and `.`
+ * navigate, and are how a root is BUILT; any other component is a descent into a subdirectory.
+ * See CORRECTION.md section 2.
+ */
+const SEGMENT_APPENDED = [
+  /\$\{[A-Za-z_$][A-Za-z0-9_$]*\}\//, // `${TOKEN}/…` — a slash after an interpolation is a descent
+  /join\(\s*[A-Za-z_$][A-Za-z0-9_$]*\s*,\s*(?!['"`]\.\.?['"`])['"`]/, // join(X, 'seg'), seg not . or ..
+  /join\(\s*[A-Za-z_$][A-Za-z0-9_$]*\s*,\s*[A-Za-z_$]/, // join(X, variable)
+];
 const TEMP_EXPR = [/mkdtemp/, /tmpdir\(\)/];
 const CLONE_EXPR = [/clone/i];
 

@@ -1,0 +1,66 @@
+{
+  "registered": "repo-root",
+  "measured": "sandbox-under-root",
+  "row": {
+    "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "target": "sandbox-under-root",
+    "sites": [
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "sandbox-under-root",
+        "chain": [
+          {
+            "token": "REPO",
+            "expr": "join(HERE, '..', '..', '..')"
+          },
+          {
+            "token": "HERE",
+            "expr": "dirname(fileURLToPath(import.meta.url))"
+          }
+        ]
+      },
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "sandbox-under-root",
+        "chain": [
+          {
+            "token": "REPO",
+            "expr": "join(HERE, '..', '..', '..')"
+          },
+          {
+            "token": "HERE",
+            "expr": "dirname(fileURLToPath(import.meta.url))"
+          }
+        ]
+      }
+    ],
+    "wrappers": [
+      {
+        "name": "git",
+        "params": [
+          {
+            "name": "args",
+            "dflt": null
+          }
+        ],
+        "dirIndex": -1,
+        "dirDefault": null,
+        "fixedDir": "REPO",
+        "shape": "wrapper-fixed-cwd",
+        "declKind": "concise"
+      }
+    ],
+    "refusedDecls": [],
+    "buckets": [
+      "sandbox-under-root"
+    ]
+  }
+}

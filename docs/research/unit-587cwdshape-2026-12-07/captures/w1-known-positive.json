@@ -1,32 +1,66 @@
 {
   "registered": "repo-root",
-  "measured": "unresolved-no-target",
+  "measured": "sandbox-under-root",
   "row": {
     "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
-    "target": "unresolved-no-target",
+    "target": "sandbox-under-root",
     "sites": [
       {
         "subs": [
           "checkout"
         ],
-        "shape": "unresolved-no-shape",
-        "target": null,
-        "bucket": "unresolved-no-target",
-        "chain": []
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "sandbox-under-root",
+        "chain": [
+          {
+            "token": "REPO",
+            "expr": "join(HERE, '..', '..', '..')"
+          },
+          {
+            "token": "HERE",
+            "expr": "dirname(fileURLToPath(import.meta.url))"
+          }
+        ]
       },
       {
         "subs": [
           "checkout"
         ],
-        "shape": "unresolved-no-shape",
-        "target": null,
-        "bucket": "unresolved-no-target",
-        "chain": []
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "sandbox-under-root",
+        "chain": [
+          {
+            "token": "REPO",
+            "expr": "join(HERE, '..', '..', '..')"
+          },
+          {
+            "token": "HERE",
+            "expr": "dirname(fileURLToPath(import.meta.url))"
+          }
+        ]
       }
     ],
-    "wrappers": [],
+    "wrappers": [
+      {
+        "name": "git",
+        "params": [
+          {
+            "name": "args",
+            "dflt": null
+          }
+        ],
+        "dirIndex": -1,
+        "dirDefault": null,
+        "fixedDir": "REPO",
+        "shape": "wrapper-fixed-cwd",
+        "declKind": "concise"
+      }
+    ],
+    "refusedDecls": [],
     "buckets": [
-      "unresolved-no-target"
+      "sandbox-under-root"
     ]
   }
 }
