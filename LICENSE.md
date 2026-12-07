@@ -1,11 +1,3 @@
-# License
-
-Copyright 2025 Christian Crumlish (xian). Licensed under the Apache License, Version 2.0.
-
-https://www.apache.org/licenses/LICENSE-2.0
-
----
-
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
