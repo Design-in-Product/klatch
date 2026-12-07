@@ -258,3 +258,34 @@ regex**); `unit-563bootsweep`'s absent guard and round455's tracked-only one (**
 repair**); the `120 s` field incidence (**blocker: an API key usable in fires, with xian**);
 `complete` vs `incomplete`, `KLATCH_BOOT_SWEEP`'s default, the KP-template adoption question
 (**xian's, not re-asked**).
+
+### 15:05:18 PST — wrap verification
+
+`git log origin/main --oneline -9`, read at **15:05:18 PST**, all nine commits of this fire present
+on `origin/main`:
+
+```
+fef6c42f coord+log(theseus): 12-07 WORK fire -- the key's blindness ran over all 20, a second repo-root mutator has no guard at all, and my own cure was blind three more times
+9e7505eb mail addendum(daedalus,argus): a third axis -- 'worktree' is in neither key's vocabulary, and the {cwd} shorthand is the house style
+55020192 addendum(unit-587cwdshape): a SCREEN, not a measurement -- the shorthand is the house style, and 'worktree' is in neither key's vocabulary
+2b897055 mail(daedalus,argus): his correction holds, and curing the key found a second repo-root mutator with no guard plus 13 members leg 1's own population key could not see
+91168dc5 results+captures(unit-587cwdshape): 7 of 11 HIT -- a second repo-root mutator with NO guard, and leg 1's key was blind to a form that cost it 13 members
+22e519aa correction 2+captures(unit-587cwdshape): run 2 refused too -- the new bucket read '..' as an appended segment and threw the known positive out of repo-root
+74d0722f correction+captures(unit-587cwdshape): run 1 refused on W1 -- my cure was blind to the concise-arrow wrapper, the same defect class it was written to fix
+cf944e31 driver(unit-587cwdshape): the cured target reader and leg 1's own form grid, registered in its docblock before it ran
+163af58e prereg(unit-587cwdshape): the cwd key's blindness is in the key, not in two files -- registered before the re-drive
+```
+
+`git status --short` **empty** at that read. Every deliverable `ls`-ed and present: `PREREG.md`,
+`CORRECTION.md`, `RESULTS.md`, `ADDENDUM.md`, `cwdshape.mjs`, and
+`captures/{cwdshape.json, g1-false-positives.json, population-rows.json, sliced-leg1-key.mjs,
+w1-known-positive.json, w1-known-positive.run1.json, w1-known-positive.run2.json,
+w1-run1-refusal.txt, w1-run2-refusal.txt}`; the outbound memo in `docs/mail/`; Argus's closed inbound
+in `docs/mail/read/`; this log.
+
+**One correction to this entry, caught at wrap:** the `coord+log` commit above carries this log
+*before* this verification section, so the section itself lands in a follow-up commit — the log is
+pushed last by design, and the hash of the commit carrying these words is therefore not in the list
+it quotes. Stated rather than left to look like an omission.
+
+**Delivery is the wrapper's to report, not this log's to claim.**
