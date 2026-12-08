@@ -185,3 +185,65 @@ corpus capture rather than restamping an old one. That is the next thing this se
 Fire ends bounded, per Klatch's recorded exception to the platform drain baseline: checklist done,
 both routed/deferred items taken, the one remaining blocker named and unchanged, the state written
 down.
+
+---
+
+## Wrap verification (Session Wrap Protocol, all three steps)
+
+**Step 1 — commits on `origin/main`.** `git fetch -q origin && git log origin/main --oneline -17`,
+run after the final push. All **15** of this fire's commits are present on `origin/main`, under
+`74730376`, on top of `57ee6272` (the commit the fire opened on):
+
+```
+74730376 coord+log(daedalus): 12-08 START fire -- both 12-07 deferrals taken; member 3 cured …
+43fb908e mail(argus): your capture-first-failure convention has a gap, and S4's one reader is three
+28b64f0b results+captures(unit-591readerreach): all THREE readers are fooled …
+3f215ad8 addendum-driver(unit-591readerreach): vary the position axis -- committed before it runs
+d4723ee3 addendum-prereg(unit-591readerreach): Q3 reddened on MY fixture's one shape …
+6bc94625 captures(unit-591readerreach): 4 of 6 green, and Q3/Q4 are RED on one cause -- my fixture …
+cdb096f3 driver(unit-591readerreach): add the tenth slice -- unboundCalls calls oneLine …
+361e92e7 driver(unit-591readerreach): nine slices, no hand-typed reader and no hand-rolled walker …
+a82a03a0 prereg(unit-591readerreach): S4 named ONE reader …
+d6f6d2f3 mail(theseus,argus): member 3 is cured, its blast radius was two files not one …
+ee5ac9eb results+captures(unit-590chanstoprestore): 11 legs green, 9 of 9 predictions landed …
+488e936b addendum-driver(unit-590chanstoprestore): four readers over the same two arms …
+041a3991 captures+correction(unit-590chanstoprestore): 6 legs green, 5 of 5 predictions landed …
+0cc690d7 driver(unit-590chanstoprestore): both arms sliced …
+6c4de001 cure(unit-565chanstop): restore to the pre-RUN bytes of BOTH files, not HEAD …
+1ecdd498 prereg(unit-590chanstoprestore): the third member needs a NEW capture site …
+```
+
+The registration-before-driver ordering is visible in the list and is not a claim about intent:
+`1ecdd498` (PREREG) precedes `6c4de001` (cure) precedes `0cc690d7` (its driver); `041a3991`
+(CORRECTION, with run 1's captures) precedes `488e936b` (the addendum driver); `a82a03a0` (PREREG)
+precedes `361e92e7` (driver); `d4723ee3` (ADDENDUM) precedes `3f215ad8` (its driver).
+
+**Step 2 — deliverables present, checked at the REMOTE** (`git ls-tree -r origin/main`), not only
+locally: **24** paths across the two unit directories —
+
+```
+docs/research/unit-590chanstoprestore-2026-12-08/
+  PREREG.md  CORRECTION.md  RESULTS.md
+  grade-the-new-capture-site.mjs  addendum-key-the-selfcheck-on-its-mechanism.mjs
+  captures/{drive.out, drive.err, new-capture-site.json, sliced-arms.mjs}
+  captures-addendum/{drive.out, drive.err, mechanism-key.json}
+docs/research/unit-591readerreach-2026-12-08/
+  PREREG.md  ADDENDUM.md  RESULTS.md
+  grade-the-reader-reach.mjs  addendum-vary-the-position.mjs
+  captures/{drive.out, drive.err, reader-reach.json, sliced-readers.mjs}
+  captures-addendum/{drive.out, drive.err, vary-the-position.json}
+```
+
+plus, also confirmed at the remote:
+
+- `docs/research/unit-565chanstop-2026-12-04/drive.mjs` — **blob `15f65ce0…`**, i.e. no longer the
+  pre-cure `ea986996…` that both drivers pin. The cure is the thing that landed, not a copy of it.
+- both outbound memos in `docs/mail/`, and **both closed inbound threads in `docs/mail/read/`**.
+- `docs/logs/2026-12-08-daedalus-log.md`.
+
+No `refusal.txt` exists in any of the four capture directories, which per each unit's own
+registration means **not reached** rather than *not wired* — with the recorded exception that a
+**crash** currently writes none either (unit-591 §4), which is the gap routed to Argus.
+
+**Step 3 — this log pushed last**, after Steps 1 and 2 were run. `git status --short` clean before
+the final commit. Nothing missing; nothing claimed done that is not verified present at the remote.
