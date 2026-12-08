@@ -1,0 +1,103 @@
+{
+  "unit": "unit-591readerreach-2026-12-08",
+  "when": "2026-12-08 09:32:14 PST",
+  "subject": "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+  "subjectBlob": "39d88536c62f9f64d892c2a1b474aa38fea46dbf",
+  "slicedChars": {
+    "blankLiterals": 427,
+    "paramBoundNames": 598,
+    "importedNames": 817,
+    "declaredNames": 204,
+    "unboundCalls": 564,
+    "oneLine": 62,
+    "splitNames": 409,
+    "FS_CANDIDATES": 374,
+    "CALL_RE": 68,
+    "isComment": 62
+  },
+  "scratch": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit591-yFuiAs",
+  "readers": {
+    "needleErased": {
+      "PARAM_STR": true,
+      "IMPORT_STR": true,
+      "DECL_STR": true
+    },
+    "q1": true,
+    "q2": true,
+    "q3": false,
+    "q4": {
+      "BASE": 1,
+      "PARAM_STR": 0,
+      "IMPORT_STR": 0,
+      "DECL_STR": 1
+    },
+    "blankedFalse": {
+      "param": false,
+      "import": false,
+      "decl": false
+    },
+    "blankedTrue": {
+      "param": true,
+      "import": true,
+      "decl": true
+    }
+  },
+  "legs": [
+    {
+      "id": "K0",
+      "claim": "all ten slices obtained, and each string-literal fixture's needle is erased by blankLiterals",
+      "registered": "all three erased = true",
+      "measured": "{\"PARAM_STR\":true,\"IMPORT_STR\":true,\"DECL_STR\":true}",
+      "verdict": "green"
+    },
+    {
+      "id": "Q1",
+      "claim": "paramBoundNames is fooled by a destructure inside a string literal (S4's named reader)",
+      "registered": "has rmSync = true",
+      "measured": "has:true",
+      "verdict": "green"
+    },
+    {
+      "id": "Q2",
+      "claim": "importedNames is fooled by an import inside a string literal — a reader S4 did NOT name",
+      "registered": "has rmSync = true",
+      "measured": "has:true",
+      "verdict": "green"
+    },
+    {
+      "id": "Q3",
+      "claim": "declaredNames is fooled by a const inside a string literal — also not named by S4",
+      "registered": "has rmSync = true",
+      "measured": "has:false",
+      "verdict": "RED"
+    },
+    {
+      "id": "Q4",
+      "claim": "the direction: a quoted binding silently DROPS the real destructive-call hit, in all three readers",
+      "registered": "BASE 1, and 0 for each of the three string-literal variants",
+      "measured": "{\"BASE\":1,\"PARAM_STR\":0,\"IMPORT_STR\":0,\"DECL_STR\":1}",
+      "verdict": "RED"
+    },
+    {
+      "id": "Q5",
+      "claim": "blanking is the right cure HERE, unlike unit-590's A3: the quoted binds die and the GENUINE binds survive",
+      "registered": "three false AND three true",
+      "measured": "false:{\"param\":false,\"import\":false,\"decl\":false} true:{\"param\":true,\"import\":true,\"decl\":true}",
+      "verdict": "green"
+    }
+  ],
+  "red": [
+    "Q3",
+    "Q4"
+  ],
+  "tail": {
+    "packagesDiff": "",
+    "packagesDiffEmpty": true,
+    "porcelainPaths": [
+      "docs/research/unit-591readerreach-2026-12-08/captures/"
+    ],
+    "wroteIntoUnit586": 0,
+    "corpusFilesWalked": 0,
+    "mutatingGitArgvs": 0
+  }
+}

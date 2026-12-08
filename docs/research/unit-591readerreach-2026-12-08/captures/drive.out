@@ -1,0 +1,23 @@
+ok   K0  all ten slices obtained, and each string-literal fixture's needle is erased by blankLiterals
+      registered: all three erased = true
+      measured:   {"PARAM_STR":true,"IMPORT_STR":true,"DECL_STR":true}
+ok   Q1  paramBoundNames is fooled by a destructure inside a string literal (S4's named reader)
+      registered: has rmSync = true
+      measured:   has:true
+ok   Q2  importedNames is fooled by an import inside a string literal — a reader S4 did NOT name
+      registered: has rmSync = true
+      measured:   has:true
+RED  Q3  declaredNames is fooled by a const inside a string literal — also not named by S4
+      registered: has rmSync = true
+      measured:   has:false
+RED  Q4  the direction: a quoted binding silently DROPS the real destructive-call hit, in all three readers
+      registered: BASE 1, and 0 for each of the three string-literal variants
+      measured:   {"BASE":1,"PARAM_STR":0,"IMPORT_STR":0,"DECL_STR":1}
+ok   Q5  blanking is the right cure HERE, unlike unit-590's A3: the quoted binds die and the GENUINE binds survive
+      registered: three false AND three true
+      measured:   false:{"param":false,"import":false,"decl":false} true:{"param":true,"import":true,"decl":true}
+
+tail: packagesDiff=EMPTY · wroteIntoUnit586=0 · corpusFilesWalked=0 · mutatingGitArgvs=0
+porcelain: docs/research/unit-591readerreach-2026-12-08/captures/
+
+legs=6 red=[Q3,Q4] refused=[] preds=5 controls=1
