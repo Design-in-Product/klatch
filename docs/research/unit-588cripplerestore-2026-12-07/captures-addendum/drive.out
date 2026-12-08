@@ -1,0 +1,20 @@
+ok   KQ0  the CURED restore is sliceable and carries no checkout
+      registered: slices, includes('checkout') false
+      measured:   sliced:true includesCheckout:false
+ok   Q1  dirty start, the SHIPPED cured body: the uncommitted edit is preserved
+      registered: after === before === V2
+      measured:   after===before:true after===V2:true
+ok   Q4  the cured check reports where the HEAD-keyed one read `clean` on destroyed work
+      registered: cured: 'exact (pre-row bytes)'; pre-cure: headKeyed '' with after !== before
+      measured:   cured:"exact (pre-row bytes)" precureHeadKeyed:"" precureDestroyed:true
+ok   Q2  CLEAN start: the shipped cure and the pre-cure form leave byte-identical content
+      registered: identical, and === V1
+      measured:   identical:true ===V1:true
+ok   Q3  the shipped cure writes the row's own path and nothing else in the tree
+      registered: porcelain names exactly ['prod.ts']
+      measured:   ["prod.ts"]
+
+tail: packagesDiff=EMPTY · childArgvs=16 · mutatingInsideRepo=0 (ran: 0) · nodeSpawns=0
+porcelain: docs/research/unit-588cripplerestore-2026-12-07/captures-addendum/
+
+legs=5 red=[] refused=[] preds=4 controls=1 refuted=[]

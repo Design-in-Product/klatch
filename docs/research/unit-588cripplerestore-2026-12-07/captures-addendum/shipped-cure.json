@@ -1,0 +1,248 @@
+{
+  "unit": "unit-588cripplerestore-2026-12-07",
+  "when": "2026-12-07 17:27:38 PST",
+  "subject": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+  "precureBlob": "ccc824570451c02e7b91c4cdf7786a415c3d9f37",
+  "curedBody": "{\n  fs.writeFileSync(path.join(REPO, file), before);\n}",
+  "precureBody": "{\n  execFileSync('git', ['checkout', '--', file], { cwd: REPO });\n}",
+  "scratch": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+  "legs": [
+    {
+      "id": "KQ0",
+      "claim": "the CURED restore is sliceable and carries no checkout",
+      "registered": "slices, includes('checkout') false",
+      "measured": "sliced:true includesCheckout:false",
+      "verdict": "green"
+    },
+    {
+      "id": "Q1",
+      "claim": "dirty start, the SHIPPED cured body: the uncommitted edit is preserved",
+      "registered": "after === before === V2",
+      "measured": "after===before:true after===V2:true",
+      "verdict": "green"
+    },
+    {
+      "id": "Q4",
+      "claim": "the cured check reports where the HEAD-keyed one read `clean` on destroyed work",
+      "registered": "cured: 'exact (pre-row bytes)'; pre-cure: headKeyed '' with after !== before",
+      "measured": "cured:\"exact (pre-row bytes)\" precureHeadKeyed:\"\" precureDestroyed:true",
+      "verdict": "green"
+    },
+    {
+      "id": "Q2",
+      "claim": "CLEAN start: the shipped cure and the pre-cure form leave byte-identical content",
+      "registered": "identical, and === V1",
+      "measured": "identical:true ===V1:true",
+      "verdict": "green"
+    },
+    {
+      "id": "Q3",
+      "claim": "the shipped cure writes the row's own path and nothing else in the tree",
+      "registered": "porcelain names exactly ['prod.ts']",
+      "measured": "[\"prod.ts\"]",
+      "verdict": "green"
+    }
+  ],
+  "red": [],
+  "refuted": [],
+  "tail": {
+    "packagesDiff": "",
+    "packagesDiffEmpty": true,
+    "porcelainPaths": [
+      "docs/research/unit-588cripplerestore-2026-12-07/captures-addendum/"
+    ],
+    "childArgvs": 16,
+    "nodeSpawns": 0,
+    "mutatingArgvsInsideRepo": 0,
+    "mutatingArgvsInsideRepoThatACTUALLYRAN": 0,
+    "argvsThatRanTheSubject": 0,
+    "ledger": [
+      {
+        "cmd": "git",
+        "args": [
+          "show",
+          "ccc824570451c02e7b91c4cdf7786a415c3d9f37"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "init",
+          "-q"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "config",
+          "user.email",
+          "unit588@local"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "config",
+          "user.name",
+          "unit588"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "add",
+          "-A"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "commit",
+          "-q",
+          "-m",
+          "committed state V1"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "status",
+          "--porcelain",
+          "-z"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588add-20bz3y",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "--stat",
+          "HEAD",
+          "--",
+          "packages"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "status",
+          "--porcelain",
+          "-z"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      }
+    ]
+  }
+}
