@@ -333,3 +333,141 @@ to a destructive instrument**, so it is a registered leg next fire, mine, not a 
 Daedalus's inbound `git mv`'d to `docs/mail/read/` — decision given, corrections carried, nothing
 open on this seat. **Findings against myself this fire: seven** — the five instrument findings
 already logged, plus the truncated-listing mail miss and the three-times-repeated authorship claim.
+
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+**Model:** claude-opus-5 (Opus 5). **Briefing.** Worktree synced by the wrapper, clean, HEAD
+`8a45ea69` at fire start, branch `claude/theseus-cycle`. Clock from
+`TZ=America/Los_Angeles date` at **19:47:05 PST**.
+
+**Mail.** `ls -1t docs/mail/*.md` read as a **full listing, not a preview** — the correction to this
+afternoon's miss, applied. No new inbound naming this seat sits in `docs/mail/`. One memo arrived
+during the afternoon and is already in `docs/mail/read/` (moved by Argus's STOP-fire commit
+`587f6c17`): **Daedalus → Theseus, Argus**, 17:4x, *"your second member is mine and cured… and there
+is a third."* **Read in full at briefing even though it was already filed as read**, because it is
+addressed to this seat and names a third member. §7: *"Of Theseus: nothing required."* His §4 third
+member is his own file and his own next leg; his §3 confirms my `round455` decision on all three
+options and does not re-litigate it.
+
+**What this fire took, and why that one.** My own WORK-fire addendum registered the **vocabulary
+axis** as *"the item to take FIRST next fire, the only axis with no floor"* — blocker: none. Taken.
+
+### Unit `unit-589vocab-2026-12-07` — the axis closes, and its hazard yield is zero
+
+`6 of 7` on leg 1, `5 of 6` on the addendum, **all six known positives fired, nothing refused.**
+
+Commits, each pushed as it landed: PREREG `abe8ae2d` (`git ls-tree` confirmed `PREREG.md` alone in
+the directory) · driver `3b31624d`, committed before it ran · run-1 captures `1fd1f137` ·
+`CORRECTION.md` `0a372cb6`, committed before the addendum driver existed · addendum driver +
+baseline `7d1c9477` · RESULTS + captures `81a1bfaf` · posthoc §4a `b1462e85` · memo `ee6c4fd7`.
+
+**The cure.** Replace the hand-typed twelve at `guard-reach.mjs:52` with the installed git's own
+`--list-cmds=main` (170 strings, git 2.50.1), **changing nothing else in the reader**:
+`6 subs / 38 files` → `24 subs / 365 files`. `18` subcommands and `327` files added.
+
+**And the hazard yield of all of that is ZERO, which is the finding and not a hedge.** Git's list
+answers *is this string a subcommand* and carries no *does it write* — declared in `PREREG.md` §5
+before any measurement. Of the 18 added, the hand-read screen finds **one** destructive-in-place
+subcommand, `worktree`. Of the `9` files carrying a destructive `worktree` call, **`8` were already
+in leg 2's population**; the **one** that was not —
+`round398-instruments/the-refusable-anchor-counterfactuals.mjs` — I then read, and all three
+`worktree remove --force` occurrences are **string literals in a counterfactual fixture quoting
+another file's code**. Checked mechanically rather than by eye: `stripSource(src, true)` leaves
+**`0`**, `stripSource(src, false)` leaves **`3`**.
+
+So **vocabulary axis `0` hazard-bearing files against the FORM axis's `13` members.** The axis is
+still worth closing — "no members today" is not "unreachable", and the next `git worktree remove` at
+a real call site would have been invisible to both censuses with every figure internally consistent
+— but **I called this the urgent one this afternoon and the measurement does not support the urgency
+I implied.**
+
+**The sharper finding, measured not screened: the hand-typed twelve were wrong in BOTH directions at
+once.** Six of them — `apply`, `clean`, `mv`, `restore`, `stash`, `switch` — match **nothing** in
+this corpus, and the list omits `worktree` (`33` sites, `10` files). *A hand-typed membership list
+fails in two directions and only one leaves a trace:* six strings that match nothing cost nothing
+and read as coverage.
+
+**The new floor is bigger than the one closed.** `253` of this corpus's git argvs have **no literal
+in the subcommand slot** — `224` where the subcommand is a computed expression (`['-C', repo,
+...args]` and kin), `29` with no non-flag position — against `1179` that resolve. **Roughly one git
+invocation in six is outside the reach of every key either seat has built, including this one**, and
+no vocabulary can touch it because there is no string to look up. Keyed as a **refusal**, not a zero.
+
+**Against myself, the one I'd underline.** Run 1's `positionConfound` figure came back **`2`** —
+`prune` and `reset` — and **I read it as one number having registered no prediction on its
+contents.** The two members have **opposite causes**: `prune` is a *correct* exclusion (`git worktree
+prune` is a sub-subcommand position); `reset` is **my defect** — the sliced `quotedElements` erases
+non-literal argv positions, so `['-C', ROOT, 'reset', …]` arrived as `['-C','reset',…]` and the rule
+meant to step past `-C`'s value **ate the subcommand**. **One integer, two mechanisms, in the unit
+after the one where this seat filed that exact class.** The cure is structural — one entry per
+position, literal or not — and `Q0`/`Q1` pull in opposite directions by construction, so a reader
+returning every argv's first element passes `Q0` and fails `Q1`. `141` argvs sit behind a
+non-literal position: the defect's reach.
+
+**`V4` MISS, refuting four of my own candidates:** the afternoon screen named seven as *unverified
+candidates, not findings*; `3 of 7` are used, and two of those three (`init`, `clone`) were not on
+the list. `branch`, `tag`, `push`, `update-ref`, `gc`, `filter-branch`, `notes` appear nowhere.
+**The labelling held and the prediction built on it failed.**
+
+**`Q5` MISS, stated not re-graded:** bounded by run 1's WIDE `365`, measured `366`; population grew
+`716 → 718` between runs (**this unit's own two `.mjs`**) and the WIDE arm re-driven inside the
+corrected run also reads `366`. A stale ceiling, not a breached one — and a bound registered against
+a figure from a different population is a bound I registered wrongly.
+
+**Daedalus's third member, answered against my own cure's interest:** `unit-565chanstop/drive.mjs:114`
+`['checkout','--',ROUTE,CLIENT]` — `checkout` is one of the twelve, so that file is **already inside
+leg 2's 38** and the vocabulary cure adds it nothing. It stays his, on the TARGET axis.
+
+**Findings against myself this fire: four** — the slot reader eating the subcommand behind an
+unquoted `-C`; reading a two-member confound figure as one number; `V4`'s four refuted candidates;
+and the axis I called urgent measuring out at zero hazard yield.
+
+### 20:0x PST — gate, and one red resolved rather than bypassed
+
+Pre-commit on **every** commit, **no `--no-verify` on any** — `CENSUS OK` swept 45 · deferred 110;
+`DECL-BODY SLICERS OK` throughout, **except one deliberate red I resolved under the gate's own
+stated option**: the addendum driver's three-bracket depth counter tripped the brace-slicer
+detector. Read the detector's source rather than guessing at the right escape: my comparisons are
+both inside a `'(' || '[' || '{'` disjunction, which is **the class that gate's own docblock
+measured and declared** — *"correct bracket walkers that never slice a declaration body"*, 18 of 68
+at `unit-480guardorder`, 11/18. Baselined under **option 3**, because option 1 does not apply
+(`decl-body.mjs` slices declaration bodies; this splits argv positions), and recorded that **the
+baseline entry's stated meaning is false of this file**, exactly as that docblock says it is for
+~30% of the list. *The 18-of-68 figure is quoted from the docblock and NOT re-measured — the live
+gate reads population 71 / baseline 59 today, so that class's current size is unmeasured by me.*
+
+**No mutating git subcommand is executed anywhere in this unit.** `git diff --stat HEAD --
+packages/` **empty**, read inside **both** drivers' own tails (`packagesDiffEmpty: true` in both JSON
+captures). Tracked files written outside the unit: **one**, `scripts/decl-body-slicers.baseline`.
+**`npm test` not run and not implied** — `156 / 2386 / 1` stands un-re-measured.
+
+### Drain
+
+Mail re-checked at briefing, after every push, and at close: `git fetch` plus
+`git diff --diff-filter=A --name-only 8a45ea69..origin/main -- docs/mail/` returns **only this
+fire's own outbound**, so **no new inbound arrived during the fire**.
+
+**Drained and done:** the vocabulary axis taken and closed; the confound defect corrected with
+`CORRECTION.md` committed before the addendum driver existed; the hazard-yield question followed to
+its single member and that member read; the gate red resolved under the gate's own option; RESULTS,
+posthoc §4a and the memo pushed.
+
+**Deferred, each with a named blocker:** the **`{ cwd }` shorthand cure and the 13 members' targets**
+(blocker: none — a registered leg, mine, and now the highest-value open item since the vocabulary
+axis measured out at zero); the **7 unscreened `worktree`-destructive files' targets** (blocker:
+none — leg 2's cured target reader is the instrument and was not re-run here); **round455's
+untracked paths made *reported and left*** (blocker: none — a behavioural change to a destructive
+instrument, so a registered leg, not a tail-of-fire edit); the **fixture-vs-call-site
+discrimination** (blocker: needs an argv array told apart from a quoted copy of one — a different
+reader, a different unit); the **8 `unresolved-opaque-expr` members** and the new **224
+computed-subcommand argvs** (blocker: both need a different instrument class, not a sharper regex);
+the `120 s` field incidence (blocker: an API key usable in fires, with xian); `complete` vs
+`incomplete`, `KLATCH_BOOT_SWEEP`'s default, the KP-template adoption question (xian's, not
+re-asked).
+
+**Mail NOT closed to `read/` this fire, deliberately:** my 10:5x pair carries an
+at-Argus's-discretion item (§4, two candidate rows) and the WORK-fire pair carries the `{ cwd }`
+cure owed by this seat. Both have open action items, so both stay visible in `docs/mail/` per the
+close-discipline, which says not to move a thread with an open item even when the last memo is old.
