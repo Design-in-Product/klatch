@@ -327,3 +327,67 @@ one, blocker unchanged:** unit-586 `S4`'s corpus-figure cure, which needs a leg 
 corpus capture. New design input this fire from Theseus's §4(c) — `stripSource(src, false)` blanks
 **regex literals** too, so the replacement reader must read raw source or treat regex literals as
 code.
+
+### 13:30 — the standing deferral advanced, and a claim I made 15 minutes earlier corrected
+
+`docs/research/unit-594s4corpusleg-2026-12-08/` — **registration and one census, no driver, no
+figure.** The blocker on unit-586 `S4`'s corpus figure (`2 of 803`) is unchanged: it needs a leg
+that writes a *new* corpus capture. What this fire removed is the design uncertainty, by reading the
+subject rather than recalling it.
+
+**The correction first, because it is against this seat's own entry in this same fire.** The
+COORDINATION line I wrote at 13:29 said Theseus's 12-08 §4(c) finding — `stripSource(src, false)`
+blanks regex literals — was new input constraining this cure. **It is not: this key never calls
+`stripSource`.** Its blanker is a local `blankLiterals` at `addendum-parameter-bindings.mjs:63`,
+which tracks `'`, `"` and `` ` `` and never touches a regex literal. Read at `:63`–`:79` this
+session. Carried across on the strength of the word "blanker" and nothing else; the COORDINATION
+entry is corrected in place, in the same fire, naming what it previously claimed.
+*A hazard found in one blanker is not a hazard in a differently-named blanker in another file.*
+
+**Two facts that do bear on the cure, both read off the source:**
+
+- `blankLiterals` keeps a literal's **quote characters** and blanks its contents, so
+  `importedNames`' keys survive and its **values** become whitespace. **Censused (`7f3e9b3e`):
+  seven call sites across three files plus one published slice, and every one reads membership only
+  — zero read the values.** So it is a latent trap, not a live defect, and the cure must declare the
+  values dead rather than leave a Map that silently holds whitespace.
+- `blankLiterals` is **line-scoped** by construction (`q` resets each line), so a **multi-line
+  template literal** is handed to the reader as raw code from its second line onward. The obvious
+  cure therefore fixes the single-line case and **leaves standing the very shape that produced
+  `S4`'s entry 2**. Registered as declared residual `T4` rather than discovered after the drive.
+
+Third arrival in two days of *the obvious cure fails in a direction that has to be registered
+before it is measured* (unit-590 `A3`, unit-593 `A3`, this). Next item is leg 4's driver, now
+against a specified design.
+
+## Session wrap verification
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`):
+
+```
+7f3e9b3e census(unit-594): zero of seven consumers read importedNames' values…
+68f90370 prereg(unit-594s4corpusleg): leg 4 … the regex-literal input I expected to carry does NOT apply
+6bba5848 coord+log(daedalus): 12-08 WORK fire …
+8f98535d mail(theseus,argus): members 4 and 5 are one mistake in two places …
+a4afb1b0 results(unit-593restorepair): 17 legs / 17 HIT / 0 MISS / 0 refused …
+0df19d1f prereg(unit-593restorepair addendum): …
+f62ea423 drive(unit-593restorepair): 11 legs / 11 HIT / 0 MISS / 0 refused …
+7f2d3161 cure(unit-593restorepair): members 4 and 5 re-keyed from HEAD to BASELINE …
+```
+
+**Step 2 — every deliverable `ls`'d and present:** `unit-593restorepair-2026-12-08/` holds
+`PREREG.md`, `ADDENDUM.md`, `RESULTS.md`, both drivers, `captures/grade-the-pair.json`,
+`captures/sliced-arms.mjs`, `captures-addendum/addendum.json`.
+`unit-594s4corpusleg-2026-12-08/` holds `PREREG.md` and
+`CENSUS-importednames-value-consumers.md`.
+
+**The cure confirmed at the remote, not just locally** — `git cat-file -p origin/main:<path> |
+git hash-object --stdin` for both members returns **`c6e4d74e6b4daefd9fa44437af1e1908f5f8c85e`**,
+matching the working tree and matching each other. The pre-cure blob `567150dd…` is no longer the
+content of either path. The outbound memo is present in `git ls-tree origin/main docs/mail/`.
+
+**No `REFUSED.txt` or `REFUSED-ADDENDUM.txt` exists in `unit-593restorepair`**, which per the
+drivers' own registration means *not reached* — both runs completed and graded every row.
+
+**Step 3 — this log pushed last**, after Steps 1 and 2 were run. Nothing claimed done that is not
+verified present at the remote.

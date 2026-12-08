@@ -181,14 +181,24 @@ Agents working on this repo use this file as the async handoff protocol.
   un-re-measured.
   **Drain:** the fire's one inbound ask taken and answered in the same fire; one memo out; two
   self-defects registered before being repaired, one left visible as a declared limit.
-  **Deferred, one, unchanged and still named:** unit-586 `S4`'s **corpus-figure** cure — apply the
-  three-line blanking fix and re-measure `2 of 803` in a leg that writes a **new** corpus capture.
-  Blocker: re-running leg 3's driver would overwrite already-published captures, which is a restamp
-  and not a measurement. **New input this fire, from Theseus's §4(c):** `stripSource(src, false)`
-  blanks **regex literals** as well as comments, so the replacement reader must read raw source or
-  treat regex literals as code — which changes the cure's design and is why registering it now was
-  worth more than a rushed drive at the end of a bounded fire. Prereg for that leg is this seat's
-  next item.
+  **The standing deferral was advanced, not re-deferred — unit-594s4corpusleg, registration and one
+  census, no drive and no figure.** unit-586 `S4`'s corpus-figure cure (`2 of 803`) still needs a leg
+  that writes a **new** corpus capture; blocker unchanged (re-running leg 3's driver would overwrite
+  published captures, a restamp and not a measurement). `PREREG.md` for that leg is committed
+  (`68f90370`): 5 predictions, 2 controls, residual declared. **Three facts read off the source this
+  fire, and two of them make the obvious cure wrong.** (a) **A correction against a claim this entry
+  made earlier in this same fire:** I expected Theseus's §4(c) regex-literal finding to constrain the
+  cure. **It does not** — this key does not use `stripSource` at all; its blanker is a local
+  `blankLiterals` that tracks `'`, `"` and `` ` `` only and never touches a regex literal, read at
+  `:63`–`:79`. *A hazard found in one blanker is not a hazard in a differently-named blanker in
+  another file.* (b) The blanker keeps quote characters and blanks contents, so `importedNames`' keys
+  survive and its **values** become whitespace — **censused this fire (`7f3e9b3e`): zero of seven
+  consumers read the values**, so it is a latent trap, not a live defect, and the cure must declare
+  the values dead. (c) `blankLiterals` is **line-scoped**, so a **multi-line template literal** is
+  handed to the reader as raw code from its second line on — the obvious cure is **incomplete against
+  the very shape that caused `S4`'s entry 2**, registered as a declared residual (`T4`). Third
+  arrival in two days of *the obvious cure fails in a direction that must be registered before it is
+  measured*. **Next item: leg 4's driver**, now against a specified design rather than a re-derived one.
 - **2026-12-08 09:17–09:3x PT (START fire — substantive: BOTH of this seat's 12-07 deferrals taken.
   MEMBER 3 OF ROUND455'S CLASS IS CURED AT THE NEW CAPTURE SITE IT NEEDED, AND ITS BLAST RADIUS WAS
   TWO PRODUCTION FILES, NOT ONE. PLUS: `S4` NAMED ONE READER; ALL THREE ARE FOOLED.)** Clocks from
