@@ -1,0 +1,14 @@
+sites 19 in 9 files (7 previously unscreened)
+buckets ALL         {"sandbox-under-root":15,"no-path-positional":1,"unresolved-unassigned-token":3}
+buckets UNSCREENED  {"sandbox-under-root":11,"no-path-positional":1,"unresolved-unassigned-token":3}
+crippled            {"unresolved-unassigned-token":18,"no-path-positional":1}
+HIT  P1  expected >= 1  measured 3
+HIT  P2  expected 0  measured 0
+HIT  P3a  expected 19  measured 19
+HIT  P3b  expected 9  measured 9
+HIT  P4a  expected 0  measured 0
+HIT  P4b  expected 3  measured 3
+MISS P5  expected > 50%  measured 3/19
+MISS C1-as-registered  expected all rows  measured 18/19
+HIT  C1-reachable  expected all reachable rows  measured 18/18
+SUMMARY 7 of 9 HIT; KP1-KP4 all fired; mutatingArgvs 0; packagesDiffEmpty true
