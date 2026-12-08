@@ -11,9 +11,25 @@
  * UNCRIPPLED row at the top — a cripple table with no uncrippled row is all
  * green on a dead detector.
  *
- * **Restore discipline.** The cure is committed (`464f5661`) BEFORE this runs,
- * so `git checkout --` restores the cure rather than discarding it. That is the
- * ordering this seat has lost a measurement to before.
+ * **Restore discipline — re-keyed 2026-12-08, unit-593restorepair.** This file
+ * used to restore with `git checkout --` and argue, right here, that committing
+ * the cure first made that safe. The argument was about *committed* bytes in a
+ * function whose whole exposure is *uncommitted* ones: a `checkout` reverts to
+ * `HEAD`, so any uncommitted edit present when the matrix started was destroyed
+ * at the top of row 1 — and the `git diff --stat`-keyed self-check below it read
+ * EMPTY in exactly that case, because after a checkout the file does match
+ * `HEAD`. It reported `clean` on destroyed work. A safety argument in a docblock
+ * is not a guard (Theseus, 12-07).
+ *
+ * The removed form, declared here so a token-keyed census does not book it live:
+ * `execFileSync('git', ['-C', REPO, 'checkout', '--', CLIENT, INDEX])`.
+ *
+ * The restore is now keyed on `BASELINE` — the bytes of the two production files
+ * as this matrix found them — which is the question the line exists to ask: did
+ * the row put the files back as the row found them?
+ *
+ * Routed as a candidate by Theseus 2026-12-08 11:0x (round455's class, members 4
+ * and 5); the bytes are this seat's, so it was cured rather than weighed.
  *
  * Usage: `node docs/research/unit-559cure-2026-12-02/cripple-drive.mjs`
  */
@@ -92,10 +108,25 @@ function patch(file, from, to) {
   fs.writeFileSync(file, src.replace(from, to), 'utf8');
 }
 
+/**
+ * The bytes of the two production files as this matrix found them, read once,
+ * before the first `restore()` call and therefore before row 1's `apply()`.
+ * This is the capture site the old form did not have: `restore()` took no
+ * arguments and read no `before` bytes, so it could only ever restore to `HEAD`.
+ */
+const BASELINE = new Map([CLIENT, INDEX].map((f) => [f, fs.readFileSync(f, 'utf8')]));
+
 function restore() {
-  execFileSync('git', ['-C', REPO, 'checkout', '--', CLIENT, INDEX]);
-  const dirty = execFileSync('git', ['-C', REPO, 'diff', '--stat', '--', CLIENT, INDEX], { encoding: 'utf8' }).trim();
-  if (dirty !== '') throw new Error(`restore left the subject dirty:\n${dirty}`);
+  const notRestored = [];
+  for (const [file, bytes] of BASELINE) {
+    if (fs.readFileSync(file, 'utf8') !== bytes) fs.writeFileSync(file, bytes, 'utf8');
+    // Re-read: the check is keyed on what is on disk versus BASELINE, not on
+    // whether the write was attempted, and not on HEAD.
+    if (fs.readFileSync(file, 'utf8') !== bytes) notRestored.push(path.basename(file));
+  }
+  if (notRestored.length > 0) {
+    throw new Error(`restore did not put the subject back to BASELINE: ${notRestored.join(', ')}`);
+  }
 }
 
 /** Runs vitest and returns the failing arm titles, read off the FAIL lines. */
@@ -135,8 +166,17 @@ for (const c of CRIPPLES) {
   for (const f of row.failed) console.log(`             - ${f}`);
 }
 
-console.log('\n── subject restored ──────────────────────────────');
-console.log(execFileSync('git', ['-C', REPO, 'status', '--short'], { encoding: 'utf8' }).trim() || '(clean)');
+console.log('\n── subject restored, keyed on BASELINE ───────────');
+for (const [file, bytes] of BASELINE) {
+  const now = fs.readFileSync(file, 'utf8');
+  console.log(
+    `  ${path.basename(file)}: ${now === bytes ? 'restored to BASELINE' : `NOT RESTORED — ${now.length} bytes on disk vs ${bytes.length} at baseline`}`,
+  );
+}
+// HEAD-keyed, informational only, and labelled: this line reads clean on
+// destroyed uncommitted work, which is why it is not the restore check.
+console.log('  (HEAD-keyed, informational) git status --short:');
+console.log(execFileSync('git', ['-C', REPO, 'status', '--short'], { encoding: 'utf8' }).trim() || '  (clean)');
 fs.writeFileSync(
   path.join(path.dirname(new URL(import.meta.url).pathname), 'cripple-drive.json'),
   JSON.stringify(rows, null, 2) + '\n',
