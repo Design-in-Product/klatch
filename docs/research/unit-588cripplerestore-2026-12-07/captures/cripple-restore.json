@@ -1,0 +1,308 @@
+{
+  "unit": "unit-588cripplerestore-2026-12-07",
+  "when": "2026-12-07 17:23:41 PST",
+  "subject": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+  "subjectAuthors": [
+    "Daedalus (Klatch)"
+  ],
+  "scratch": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+  "legs": [
+    {
+      "id": "KP0",
+      "claim": "sliced restore returns a crippled file to its committed bytes (CLEAN start)",
+      "registered": "restores exactly",
+      "measured": "restored exactly",
+      "verdict": "green"
+    },
+    {
+      "id": "KP1",
+      "claim": "this driver's own guard refuses a mutating git argv aimed at the repository",
+      "registered": "throws before execFileSync is reached",
+      "measured": "threw: GUARD: refused mutating git argv inside the repository: [\"checkout\",\"--\",\"packages/server/src/db/boot-sweep.ts\"] cwd=/Users/xian/Development/klatch-worktrees/daedalus",
+      "verdict": "green"
+    },
+    {
+      "id": "P1",
+      "claim": "dirty start, arm A: the uncommitted edit is DESTROYED",
+      "registered": "after === V1 and after !== before (DESTROYED)",
+      "measured": "after===V1:true after===before:false",
+      "verdict": "green"
+    },
+    {
+      "id": "P2",
+      "claim": "arm A's own `:110` self-check in that same case",
+      "registered": "empty string — prints `restored: clean` while the work is gone",
+      "measured": "\"\"",
+      "verdict": "green"
+    },
+    {
+      "id": "P3",
+      "claim": "dirty start, arm B: the uncommitted edit is PRESERVED byte for byte",
+      "registered": "after === before === V2",
+      "measured": "after===before:true after===V2:true",
+      "verdict": "green"
+    },
+    {
+      "id": "P4",
+      "claim": "against the simple cure: arm B leaves the subject's HEAD-keyed check reading NOT CLEAN",
+      "registered": "non-empty — the cure is incomplete without re-keying the check to `before`",
+      "measured": "\"prod.ts | 1 +\\n 1 file changed, 1 insertion(+)\"",
+      "verdict": "green"
+    },
+    {
+      "id": "P5",
+      "claim": "CLEAN start: arm A and arm B are byte-identical, and so are their checks",
+      "registered": "identical content and identical (empty) checks",
+      "measured": "content:true checks:[\"\",\"\"]",
+      "verdict": "green"
+    },
+    {
+      "id": "P6",
+      "claim": "exactly one `['checkout'` argv in the subject, inside bodyOf(src,'restore')",
+      "registered": "1, and inside the sliced body",
+      "measured": "count:1 inSlicedBody:true",
+      "verdict": "green"
+    }
+  ],
+  "red": [],
+  "refused": [],
+  "refuted": [],
+  "screen": {
+    "label": "SCREEN, not a measurement — a hand-written subcommand list cannot detect an omission from its own vocabulary",
+    "hits": [
+      "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+      "docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs"
+    ],
+    "hitsExcludingThisUnit": [
+      "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs"
+    ],
+    "counts": {
+      "withSelf": 4,
+      "withoutSelf": 3
+    }
+  },
+  "latency": {
+    "label": "UNKNOWABLE from the record, registered as such before looking",
+    "capturedRestoredReadings": 0,
+    "why": "the subject console.logs its `restored:` reading at :110-:112 and never writes it to a capture file, so 0 recorded failures is consistent both with 'never dirty at start' and with 'destroyed silently'"
+  },
+  "tail": {
+    "packagesDiff": "",
+    "packagesDiffEmpty": true,
+    "porcelainPaths": [
+      "docs/research/unit-588cripplerestore-2026-12-07/captures/"
+    ],
+    "nodeSpawns": 0,
+    "childArgvs": 17,
+    "mutatingArgvsInsideRepo": 1,
+    "mutatingArgvsInsideRepoThatACTUALLYRAN": 0,
+    "mutatingInsideRepoNote": "the non-zero count is KP1, this driver's own guard control; every member was refused before execFileSync was reached, which is why the ACTUALLY-RAN figure is the load-bearing one",
+    "argvsMentioningTheSubject": 0,
+    "argvsThatRanTheSubject": 0,
+    "ledger": [
+      {
+        "cmd": "git",
+        "args": [
+          "init",
+          "-q"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "config",
+          "user.email",
+          "unit588@local"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "config",
+          "user.name",
+          "unit588"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "add",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "commit",
+          "-q",
+          "-m",
+          "committed state V1"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "packages/server/src/db/boot-sweep.ts"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": true,
+        "refusedByGuard": true
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "checkout",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": true,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "HEAD",
+          "--stat",
+          "--",
+          "prod.ts"
+        ],
+        "cwd": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit588-O3kWWA",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "diff",
+          "--stat",
+          "HEAD",
+          "--",
+          "packages"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "status",
+          "--porcelain",
+          "-z"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      },
+      {
+        "cmd": "git",
+        "args": [
+          "log",
+          "--format=%an",
+          "--",
+          "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs"
+        ],
+        "cwd": "/Users/xian/Development/klatch-worktrees/daedalus",
+        "mutating": false,
+        "refusedByGuard": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+ok   KP0  sliced restore returns a crippled file to its committed bytes (CLEAN start)
+      registered: restores exactly
+      measured:   restored exactly
+ok   KP1  this driver's own guard refuses a mutating git argv aimed at the repository
+      registered: throws before execFileSync is reached
+      measured:   threw: GUARD: refused mutating git argv inside the repository: ["checkout","--","packages/server/src/db/boot-sweep.ts"] cwd=/Users/xian/Development/klatch-worktrees/daedalus
+ok   P1  dirty start, arm A: the uncommitted edit is DESTROYED
+      registered: after === V1 and after !== before (DESTROYED)
+      measured:   after===V1:true after===before:false
+ok   P2  arm A's own `:110` self-check in that same case
+      registered: empty string — prints `restored: clean` while the work is gone
+      measured:   ""
+ok   P3  dirty start, arm B: the uncommitted edit is PRESERVED byte for byte
+      registered: after === before === V2
+      measured:   after===before:true after===V2:true
+ok   P4  against the simple cure: arm B leaves the subject's HEAD-keyed check reading NOT CLEAN
+      registered: non-empty — the cure is incomplete without re-keying the check to `before`
+      measured:   "prod.ts | 1 +\n 1 file changed, 1 insertion(+)"
+ok   P5  CLEAN start: arm A and arm B are byte-identical, and so are their checks
+      registered: identical content and identical (empty) checks
+      measured:   content:true checks:["",""]
+ok   P6  exactly one `['checkout'` argv in the subject, inside bodyOf(src,'restore')
+      registered: 1, and inside the sliced body
+      measured:   count:1 inSlicedBody:true
+
+SCREEN (not a measurement): 4 file(s) with a mutating git argv and a 'packages' path, 3 excluding this unit
+      docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs
+      docs/research/unit-565chanstop-2026-12-04/drive.mjs
+      docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs
+
+tail: packagesDiff=EMPTY · childArgvs=17 · mutatingInsideRepo=1 (ran: 0) · nodeSpawns=0 · argvMentioningSubject=0 · argvThatRanSubject=0
+porcelain: docs/research/unit-588cripplerestore-2026-12-07/captures/
+
+legs=8 red=[] refused=[] preds=6 controls=2 refuted=[]
