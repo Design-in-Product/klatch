@@ -1,0 +1,85 @@
+{
+  "unit": "unit-590chanstoprestore-2026-12-08",
+  "addendum": "key the self-check reader on its mechanism",
+  "when": "2026-12-08 09:25:17 PST",
+  "subject": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+  "precureBlob": "ea98699656443d8d0a9ad6633e3a768d980ebf79",
+  "readers": {
+    "mechanism": {
+      "cured": {
+        "slices": true,
+        "declAt": 6400,
+        "occurrences": 2,
+        "callSites": 1,
+        "verdict": true
+      },
+      "precure": {
+        "slices": false,
+        "declAt": -1,
+        "occurrences": 0,
+        "callSites": 0,
+        "verdict": false
+      }
+    },
+    "token": {
+      "cured": true,
+      "precure": true
+    },
+    "registered": {
+      "precure": false
+    },
+    "stripped": {
+      "cured": false,
+      "precure": false
+    }
+  },
+  "curedSelfCheckBody": "{\n  for (const [file, bytes] of BASELINE) {\n    const after = readFileSync(file, 'utf8');\n    console.log(`  ${tag} restored ${file}: ${after === bytes ? 'exact (pre-run bytes)' : 'NOT RESTORED'}`);\n  }\n}",
+  "legs": [
+    {
+      "id": "K1",
+      "claim": "bodyOf slices reportRestored out of the CURED working-tree subject",
+      "registered": "slices = true",
+      "measured": "slices:true declAt:6400",
+      "verdict": "green"
+    },
+    {
+      "id": "A1",
+      "claim": "the MECHANISM key separates the arms where the token key did not",
+      "registered": "cured verdict true, pre-cure verdict false",
+      "measured": "cured:{slices:true,callSites:1,verdict:true} precure:{slices:false,callSites:0,verdict:false}",
+      "verdict": "green"
+    },
+    {
+      "id": "A2",
+      "claim": "run 1's token key is constant-TRUE across both arms, so it graded nothing",
+      "registered": "cured true AND pre-cure true",
+      "measured": "cured:true precure:true",
+      "verdict": "green"
+    },
+    {
+      "id": "A3",
+      "claim": "the obvious cure (stripSource) is constant-FALSE across both arms — including on the file that carries the self-check",
+      "registered": "cured false AND pre-cure false",
+      "measured": "cured:false precure:false",
+      "verdict": "green"
+    },
+    {
+      "id": "A4",
+      "claim": "PREREG's registered key and the key the driver ran genuinely differ on the pre-cure arm",
+      "registered": "/restored:/ false, /restored / || /restored:/ true",
+      "measured": "registered:false driven:true",
+      "verdict": "green"
+    }
+  ],
+  "red": [],
+  "tail": {
+    "packagesDiff": "",
+    "packagesDiffEmpty": true,
+    "porcelainPaths": [
+      "docs/research/unit-590chanstoprestore-2026-12-08/captures-addendum/"
+    ],
+    "gitArgvs": 4,
+    "mutatingGitArgvs": 0,
+    "argvsThatRanTheSubject": 0
+  }
+}

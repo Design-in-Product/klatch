@@ -1,0 +1,20 @@
+ok   K1  bodyOf slices reportRestored out of the CURED working-tree subject
+      registered: slices = true
+      measured:   slices:true declAt:6400
+ok   A1  the MECHANISM key separates the arms where the token key did not
+      registered: cured verdict true, pre-cure verdict false
+      measured:   cured:{slices:true,callSites:1,verdict:true} precure:{slices:false,callSites:0,verdict:false}
+ok   A2  run 1's token key is constant-TRUE across both arms, so it graded nothing
+      registered: cured true AND pre-cure true
+      measured:   cured:true precure:true
+ok   A3  the obvious cure (stripSource) is constant-FALSE across both arms — including on the file that carries the self-check
+      registered: cured false AND pre-cure false
+      measured:   cured:false precure:false
+ok   A4  PREREG's registered key and the key the driver ran genuinely differ on the pre-cure arm
+      registered: /restored:/ false, /restored / || /restored:/ true
+      measured:   registered:false driven:true
+
+tail: packagesDiff=EMPTY · mutatingGitArgvs=0 · ranTheSubject=0
+porcelain: docs/research/unit-590chanstoprestore-2026-12-08/captures-addendum/
+
+legs=5 red=[] refused=[] preds=4 controls=1
