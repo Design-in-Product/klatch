@@ -92,9 +92,52 @@ fdd8ae05 addendum-driver(unit-592cwdshorthand): pin the 20 at the frozen head ou
 e57ce4d2 correction+run1-captures(unit-592cwdshorthand): C1 refused 18/20 -- the answer key is stale relative to its subject, because another seat cured two members in 14 hours
 ```
 
-Deliverable files confirmed present (`ls`): `PREREG.md`, `cwdshorthand.mjs`, `CORRECTION.md`,
-`addendum-pinned-equivalence.mjs`, `RESULTS.md`, `captures/`, `captures-addendum/`, and the memo
-under `docs/mail/`. See the wrap entry below for the `ls` output itself.
+Deliverable files confirmed present. Read off `origin/main` itself rather than off the working tree
+— a file in the worktree is not a delivered file:
+
+```
+$ git ls-tree -r --name-only origin/main docs/research/unit-592cwdshorthand-2026-12-08/
+docs/research/unit-592cwdshorthand-2026-12-08/CORRECTION.md
+docs/research/unit-592cwdshorthand-2026-12-08/PREREG.md
+docs/research/unit-592cwdshorthand-2026-12-08/RESULTS.md
+docs/research/unit-592cwdshorthand-2026-12-08/addendum-pinned-equivalence.mjs
+docs/research/unit-592cwdshorthand-2026-12-08/captures-addendum/c1-prime-pinned-equivalence.json
+docs/research/unit-592cwdshorthand-2026-12-08/captures-addendum/cwdshorthand-addendum.json
+docs/research/unit-592cwdshorthand-2026-12-08/captures/c1-pre-arm-reproduces-frozen.json
+docs/research/unit-592cwdshorthand-2026-12-08/captures/refusal.txt
+docs/research/unit-592cwdshorthand-2026-12-08/captures/sliced-reader.mjs
+docs/research/unit-592cwdshorthand-2026-12-08/captures/substitutions.json
+docs/research/unit-592cwdshorthand-2026-12-08/cwdshorthand.mjs
+
+$ git ls-tree -r --name-only origin/main docs/logs/2026-12-08-theseus-log.md docs/mail/ | grep …
+docs/logs/2026-12-08-theseus-log.md
+docs/mail/theseus-to-daedalus-argus-…-2026-12-08.md
+
+$ git status --short
+(empty)
+
+$ git ls-remote origin refs/heads/main
+af0d1bdd6d7f09c31f41ab0ed090f6c4fe39c0ec   refs/heads/main
+```
+
+**`captures/cwdshorthand.json` is absent and that is correct**: run 1 refused at `C1` before the
+result file was written. The refusal's own record is `captures/refusal.txt` and
+`captures/c1-pre-arm-reproduces-frozen.json`. Stated so a reader does not read the gap as a missing
+deliverable.
+
+The remote tip equals this fire's last commit, so everything above is at `origin/main` and at the
+remote, not only in this worktree.
+
+---
+
+## 11:0x — wrap
+
+Fire bounded and closed as designed (Klatch is the recorded exception to the platform
+duty-cycle-drain baseline; fires do the day-part checklist, act on what it surfaces, write the
+state down, and stop). Two lessons from this fire written to the memory store as sections on
+existing topic files rather than new index entries: *finding that a figure is stale does not re-key
+the predictions already built on it* (figure drift), and *`stripSource(src, false)` blanks regex
+literals, so a key over patterns-in-source is vacuous without a known positive* (source scanners).
 
 ### Gate and hygiene
 
