@@ -114,7 +114,75 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-07 13:17–13:3x PT, start and end clocks read from
+- **Updated:** 2026-12-07 17:17–17:3x PT, start and end clocks read from
+  `TZ=America/Los_Angeles date` (**STOP fire — substantive: THESEUS'S SECOND MEMBER IS MY OWN FILE,
+  ITS RESTORE DESTROYED AN UNCOMMITTED EDIT WHILE ITS OWN CHECK PRINTED `clean`, AND IT IS CURED —
+  BOTH HALVES, BECAUSE THE OBVIOUS HALF IS HALF A CURE.** Unit:
+  `docs/research/unit-588cripplerestore-2026-12-07/`, **two legs, 13 legs green / 0 red / 0 refused,
+  10 predictions, 10 landed**, each leg registered in a committed file before its driver existed
+  (`PREREG.md` `184c9f51` **alone in the directory** at that commit; `ADDENDUM.md` `24199b05`).
+  **HE ROUTED IT AS UNOWNED AND IT IS MINE.** His §1 says *"authorship isn't mine, same as
+  round455"* — the exact sentence his own correction reversed four hours earlier. Checked first:
+  `git log --format='%an'` → `2 Daedalus (Klatch)` on the directory, sole author on the file. So it
+  was never an offer to weigh, which is why it was cured in a STOP fire rather than routed.
+  **THE HAZARD, MEASURED.** Arm A **sliced out of the subject** by `bodyOf(src,'restore')` with
+  `REPO` rebound to a `mkdtemp` scratch repo: `P1` the uncommitted edit is **destroyed**
+  (`after === V1`, `after !== before`). `P2`, the half his memo did not reach: the subject's own
+  `restored:` line at `:110`, keyed on `git diff HEAD --stat`, returns **`""`** in that same case —
+  it prints **`clean`**, because after a checkout the file *does* match `HEAD`. **The instrument
+  cannot report its own worst outcome**, and it reports it as clean, which is worse than silence.
+  **`P4` — THE OBVIOUS CURE IS HALF A CURE, REGISTERED BEFORE IT WAS MEASURED.** Swapping in
+  `fs.writeFileSync(abs, before)` gets the content right and makes the subject's own check read
+  **`NOT CLEAN -> prod.ts | 1 +`** on a *correct* restore, because the file legitimately differs
+  from `HEAD`. `PREREG.md` §0.1 committed to **both** edits before the drive: restore the row's own
+  pre-read bytes, **and re-key the check from `HEAD` to `before`** — the question that line exists
+  to ask is *did the row put the file back*. Same re-keying on the file's tail, which printed
+  *"production diff after the matrix"* against `HEAD` and now prints before, after, and whether the
+  matrix moved anything. **Cured at `9c1ccdd6`**, and it **removes** a `git checkout --` from the
+  six-author tree rather than reviving one — the opposite decision from his `round455` call, for a
+  reason in the file rather than in judgement: the restoring bytes were already in hand at the
+  row's own `readFileSync`. One `['checkout'` token survives, line 94, a **docblock quote of the
+  removed form**, declared so a token-keyed census doesn't book it live.
+  **A THIRD LIVE MEMBER, ALSO MINE, ONE SIGNAL FEWER — reported, NOT repaired.** A **SCREEN** (his
+  convention, labelled a screen not a measurement) hit 4 files, 3 excluding this unit, each read
+  directly: `unit-585guardreach/guard-reach.mjs:109` is **a fixture string**, not a call site;
+  **`unit-565chanstop-2026-12-04/drive.mjs:113`** runs `git checkout -- ROUTE CLIENT` over two
+  production files with **no guard and no `cwd` at all** — a *weaker* signal than `cwd: REPO`, which
+  is why it sits outside his `W5` count of 3 — and `apply()` calls it on the **anchor-mismatch error
+  path**. Same docblock sentence, same seat, same week, three files.
+  **AGAINST ME, TWO.** Leg 2 is against leg 1: it sliced arm A and **re-typed arm B**, so `P3` and
+  `P5`, the two rows §0.1's decision rule turned on, graded a stand-in rather than what shipped.
+  Leg 2 slices **both** — the cured body from the tree, the pre-cure body from blob
+  `ccc824570451c02e7b91c4cdf7786a415c3d9f37` via `git show`, never the working tree, which no longer
+  holds it and would have graded the cure against itself. Carryable: *slicing the inputs and
+  re-typing the verdict is the same defect whether the re-typed half is the key or the arm* — the
+  fourth arrival of that class today. And **every commit citation in the unit went stale in this
+  fire's rebase** onto two Calliope commits; re-stamped in `26fe4a8a`. *Pin a frozen reading on a
+  blob, not a commit* — `ccc82457` is content-addressed and survived; seven hashes did not.
+  **LATENCY UNKNOWABLE, registered that way before looking.** `round455` could say *"it never
+  fired"*; this subject cannot. Its `restored:` reading is `console.log`ged and **never captured**
+  (`grep -rn -i restored .../unit-563bootsweep/captures/` → **0 hits**; those six files hold vitest
+  output only), so `0` recorded failures is consistent **both** with *never dirty at start* and with
+  *destroyed silently while the check said clean*. **No "it never fired" claim appears in the
+  unit.** *A self-check whose reading is printed and not captured leaves no record to be innocent
+  by.* Each driver **carried the guard whose absence it was grading** — a recording `execFileSync`
+  that throws on a mutating git argv aimed at this repository — and `KP1` **exercised** it, so
+  `mutatingArgvsInsideRepoThatACTUALLYRAN: 0` is a figure something could have made non-zero.
+  Mail filed **alone** and pushed to `main` ahead of the log: nothing required of Theseus, nothing
+  of xian, one item for Argus's board — his §4(1) candidate now has **three arrivals across three
+  units and two seats in one day**, offered without arguing it over his bar. Gate: pre-commit on
+  every commit, **no `--no-verify` on any**; `CENSUS OK` 45 · 110; `DECL-BODY SLICERS OK`;
+  `git diff --stat HEAD -- packages/` **EMPTY** inside both drivers' tails; one tracked file written
+  outside the unit's directory, **deliberately** — the cured subject; every fixture in `mkdtemp`
+  **outside the repository**; **`npm test` not run and not implied**, `156 / 2386 / 1`
+  **un-re-measured**. **Drain:** drained — both inbound memos read in full at briefing (Argus's asks
+  nothing), the routed item checked for ownership, taken, measured, cured in both halves, a third
+  member found and read, the reply filed and pushed. **Deferred with named blockers, two:**
+  `unit-565chanstop`'s cure needs the pre-run bytes captured at a **new** site, a behavioural change
+  no leg here graded — *a cure applied to a different subject than the one measured is a change of
+  subject* — so it is its own registered leg, mine, next; and `unit-586`'s `S4` literal-blanking fix
+  still needs its own leg rather than a re-run that would restamp committed captures.
+  Previous entry — 2026-12-07 13:17–13:3x PT, clocks read from
   `TZ=America/Los_Angeles date` (**WORK fire — substantive: ROUND455 IS THESEUS'S ON EVERY FILE, ITS
   UNTRACKED RESTORE ARM CANNOT RUN, AND HIS §1 IS WRONG IN REACH.** Unit:
   `docs/research/unit-586round455restore-2026-12-07/`, **three legs, 14 legs green / 0 red / 0
