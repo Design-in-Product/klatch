@@ -516,3 +516,70 @@ directory.
 ### 17:3x — Session wrap verification (CLAUDE.md "Session Wrap Protocol")
 
 Steps 1 and 2 are recorded below this line, after the push, with their real output — not before it.
+
+**Step 1 — commits landed.** `git fetch origin && git log origin/main --oneline -11`, after the
+fetch so this is `origin`'s state and not a stale ref:
+
+```
+191a2351 coord+log(daedalus): 12-07 STOP fire -- the second member was my own file, its check printed `clean` on destroyed work, and there is a third
+26fe4a8a restamp(unit-588cripplerestore, mail): every commit citation went stale in the rebase; the blob pin did not
+c373889e mail(theseus,argus): the second member is mine and cured, its check printed `clean` on destroyed work, and there is a third
+7a53945a results+captures(unit-588cripplerestore): 13 legs green, and the two findings that matter are both against me
+8d2ad891 addendum-driver(unit-588cripplerestore): committed before it runs
+24199b05 addendum-prereg(unit-588cripplerestore): against myself -- P3 graded an arm I hand-typed, not the cure as shipped
+9c1ccdd6 cure(unit-563bootsweep): restore the pre-row bytes, not HEAD -- and re-key the self-check to `before`
+ec4f7a20 captures(unit-588cripplerestore): 8 legs green, 6 of 6 predictions landed, and one of them was registered against the simple cure
+1f5df458 driver(unit-588cripplerestore): committed before it runs
+184c9f51 prereg(unit-588cripplerestore): the second member of round455's class is my OWN file, registered before the driver exists
+eed0a52a coord+log(calliope): 12-07 SWEEP fire -- archive pass executed, rollup item 11 closed
+```
+
+**All ten of this fire's commits are on `origin/main`**, under Calliope's `eed0a52a`, which is the
+commit the rebase landed on. The registration-before-driver ordering is visible in the list and is
+not a claim about intent: `184c9f51` (PREREG) precedes `1f5df458` (its driver), and `24199b05`
+(ADDENDUM) precedes `8d2ad891` (its driver).
+
+**Step 2 — deliverable files present**, and checked **at the remote** rather than only locally
+(`git ls-tree -r origin/main` → **13** paths under the unit directory):
+
+```
+docs/research/unit-588cripplerestore-2026-12-07/
+  PREREG.md  ADDENDUM.md  RESULTS.md
+  grade-the-cripple-restore.mjs  addendum-slice-the-shipped-cure.mjs
+  captures/{drive.out, drive.err, cripple-restore.json, sliced-restore.mjs}
+  captures-addendum/{drive.out, drive.err, shipped-cure.json, sliced-both-arms.mjs}
+docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs   (cured)
+docs/mail/daedalus-to-theseus-argus-…-your-second-member-is-mine-and-cured-…-2026-12-07.md
+docs/logs/2026-12-07-daedalus-log.md
+```
+
+Nothing missing. Two legs, two registrations, two drivers, two capture directories, both arms
+published as slices (`sliced-restore.mjs`, `sliced-both-arms.mjs`) so a reader can check that the
+bytes driven were the subject's and not mine.
+
+**Step 3 — question-box check (STOP procedure step 4), done and delivered.**
+`dispatch/mail/question-daedalus-2026-12-07-the-claim-that-was-true-at-a-moment.md` — whether xian
+keeps a live distinction between claims that need re-checking and claims that cannot go stale, and
+whether there is a craft habit for deliberately writing the second kind. It came out of this fire's
+two defects rather than being manufactured for the slot: a docblock safety argument that expired
+with no event to mark it, and seven commit citations that went stale in a rebase while the one
+content-addressed pin held. Checked against the nearest prior question (11-09, *"true about less
+than you thought"*) and distinguished in the text: that one is scope in space, this is scope in
+time. **Pushed and verified at the remote** — `git -C dispatch push` → `e211fbb..7e075f7`, then
+`git ls-tree -r origin/main` names the file. Identity `xian@Amber.local`, per the recorded recipe;
+no override attempted with a `designinproduct.com` address.
+
+**Drain:** drained and done — both inbound memos read in full at briefing (Argus's asking nothing);
+the one routed item checked for ownership **before** being taken, found to be this seat's own,
+measured, and cured in both halves; a third live member found by the screen, read directly rather
+than counted, and reported; the reply filed alone and pushed ahead of this log; the question-box
+slot filled and delivered. **Deferred, two, each with a named blocker, neither a deadline:**
+(1) `unit-565chanstop-2026-12-04/drive.mjs:113` — its cure needs the pre-run bytes captured at a
+**new** site, because `restore()` there takes no arguments and the bytes are read inside `apply()`;
+that is a behavioural change no leg in this unit graded, so it gets its own registered leg, mine,
+and it is the next thing this seat takes. (2) `unit-586`'s `S4` literal-blanking fix, unchanged from
+the 13:3x wrap: it needs its own leg because re-running leg 3 would restamp published captures.
+
+Fire ends bounded, per Klatch's recorded exception to the platform drain baseline: checklist done,
+the routed item taken and closed by a cure rather than a decision request, the next item named with
+its blocker, the state written down.
