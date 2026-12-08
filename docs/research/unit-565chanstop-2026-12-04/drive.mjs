@@ -3,9 +3,29 @@
  * unit-565 cripple driver.
  *
  * Applies each registered cripple to the *committed* cure (HEAD = 9c11994d), runs
- * the unit's arms, records which named arms reddened, and restores the file from
- * HEAD before the next row. The cure is committed and pushed before this runs,
- * so `git checkout --` can only discard a cripple, never a cure.
+ * the unit's arms, records which named arms reddened, and restores both production
+ * files to **the bytes this driver read before its first row** (NOT to `HEAD`; see
+ * `BASELINE` and `restore`).
+ *
+ * **CORRECTED 2026-12-08 by `docs/research/unit-590chanstoprestore-2026-12-08`.**
+ * The form this replaced was `execFileSync('git', ['checkout', '--', ROUTE, CLIENT],
+ * { stdio: 'inherit' })` — no `cwd`, no guard — under the docblock sentence *"The cure
+ * is committed and pushed before this runs, so `git checkout --` can only discard a
+ * cripple, never a cure."* That sentence is true about a **cure** and silent about the
+ * thing actually at risk: a seat's **uncommitted** edit in either file. `git checkout --`
+ * restores to `HEAD`, so any such edit was destroyed — and destroyed by the **first**
+ * `restore()` at the top of row 1, before any cripple was applied and before any arm
+ * ran. Worse here than in the sibling this class was first measured on
+ * (`unit-563bootsweep-2026-12-03/cripple-matrix.mjs`, cured by unit-588): that one named
+ * one path, this one names **two**, so a row that crippled `CLIENT` also reverted
+ * `ROUTE`, which it never touched. Both halves measured, not reasoned — unit-590 sliced
+ * this function and this loop out of this file and drove them against a scratch
+ * repository outside the tree.
+ *
+ * `BASELINE` is read **once, before the first row**, and therefore AFTER any pre-existing
+ * uncommitted edit: that edit is what gets restored. A once-per-run capture is equivalent
+ * to a per-row one *for this driver*, because every row begins with `restore()` — measured
+ * as unit-590's `P5`, not assumed.
  *
  * Every replacement asserts it matched **exactly once** and throws otherwise: a
  * cripple that silently fails to apply produces an all-green row that reads
@@ -110,8 +130,28 @@ const CRIPPLES = [
   },
 ];
 
+/**
+ * The bytes of both production files as they stood before this run's first row —
+ * read once, at module scope, so a pre-existing uncommitted edit is captured rather
+ * than discarded. Keyed on content, not on `HEAD`: see the docblock's CORRECTED note.
+ */
+const BASELINE = new Map([ROUTE, CLIENT].map((f) => [f, readFileSync(f, 'utf8')]));
+
 function restore() {
-  execFileSync('git', ['checkout', '--', ROUTE, CLIENT], { stdio: 'inherit' });
+  for (const [file, bytes] of BASELINE) writeFileSync(file, bytes);
+}
+
+/**
+ * Did the row actually put both files back? Keyed on `BASELINE`, never on `HEAD` —
+ * a HEAD-keyed check reads `clean` on a restore that destroyed a seat's work, which is
+ * exactly how this class stayed invisible in the sibling driver for four days. There was
+ * no self-check here at all before unit-590; silence is not better than a lying line.
+ */
+function reportRestored(tag) {
+  for (const [file, bytes] of BASELINE) {
+    const after = readFileSync(file, 'utf8');
+    console.log(`  ${tag} restored ${file}: ${after === bytes ? 'exact (pre-run bytes)' : 'NOT RESTORED'}`);
+  }
 }
 
 function apply(edits) {
@@ -163,6 +203,7 @@ for (const c of CRIPPLES) {
   apply(c.edits);
   const results = runArms(c.id);
   restore();
+  reportRestored(c.id);
   const red = results.filter((r) => r.status !== 'passed').map((r) => r.name);
   matrix.push({ id: c.id, note: c.note, total: results.length, red });
   console.log(`${c.id}: ${results.length} arms, ${red.length} red${red.length ? ' → ' + red.map((n) => n.split(':')[0]).join(', ') : ''}`);
