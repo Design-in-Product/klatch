@@ -1,0 +1,9 @@
+KQ0 pass (published slice verbatim from the committed subject, 380 bytes)
+KQ1 1 binding -> pass; KQ2 2 bindings, buckets ["sandbox-under-root","repo-root"] -> pass
+sandbox-under-root rows 15: attributable (1 binding) 11, FUSED (>=2) 4
+files with fusion 2: ["docs/research/round394-instruments/record-drives.mjs","docs/research/round395-instruments/probe-the-header-restates-its-input.mjs"]
+rows whose bindings DISAGREE on bucket: 0
+HIT  A1  expected >= 1 and <= 14  measured 11/15
+HIT  A2  expected >= 1  measured 2
+RPT  A3  expected reported, no floor  measured 0
+SUMMARY 2 of 2 graded HIT, 1 reported; mutatingArgvs 0; packagesDiffEmpty true

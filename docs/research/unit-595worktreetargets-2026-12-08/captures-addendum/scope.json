@@ -1,0 +1,662 @@
+{
+  "unit": "unit-595worktreetargets-2026-12-08",
+  "addendum": 1,
+  "ranAt": "2026-12-08T22:54:36.503Z",
+  "kq0": {
+    "pass": true,
+    "bytes": 380
+  },
+  "kq": {
+    "KQ1": {
+      "exprs": [
+        "join(REPO, '.testdata', 'plant-one')"
+      ],
+      "count": 1,
+      "pass": true
+    },
+    "KQ2": {
+      "exprs": [
+        "join(REPO, '.testdata', 'plant-two')",
+        "REPO"
+      ],
+      "count": 2,
+      "buckets": [
+        "sandbox-under-root",
+        "repo-root"
+      ],
+      "pass": true
+    }
+  },
+  "sandboxTotal": 15,
+  "attributable": [
+    {
+      "file": "docs/research/round395-instruments/record-drives.mjs",
+      "line": 58,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round395-instruments/record-drives.mjs",
+      "line": 141,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round396-instruments/record-drives.mjs",
+      "line": 67,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round396-instruments/record-drives.mjs",
+      "line": 173,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round397-instruments/record-drives.mjs",
+      "line": 68,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round397-instruments/record-drives.mjs",
+      "line": 145,
+      "token": "p",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "line": 364,
+      "token": "WT",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "line": 448,
+      "token": "WT",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "line": 504,
+      "token": "WT",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "line": 726,
+      "token": "WT",
+      "bindings": 1
+    },
+    {
+      "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "line": 283,
+      "token": "WT",
+      "bindings": 1
+    }
+  ],
+  "fused": [
+    {
+      "file": "docs/research/round394-instruments/record-drives.mjs",
+      "line": 128,
+      "token": "p",
+      "bindings": 4,
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "exprs": [
+        "join(HERE, name)",
+        "join(TREES, `r394-${tag}`)",
+        "join(postMoveTree, MINE_392)",
+        "join(curedTree, MINE_392)"
+      ]
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "line": 37,
+      "token": "p",
+      "bindings": 2,
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ]
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "line": 93,
+      "token": "p",
+      "bindings": 2,
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ]
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "line": 110,
+      "token": "p",
+      "bindings": 2,
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ]
+    }
+  ],
+  "filesWithFusion": [
+    "docs/research/round394-instruments/record-drives.mjs",
+    "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs"
+  ],
+  "disagreeing": [],
+  "rows": [
+    {
+      "file": "docs/research/round394-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 128,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(HERE, name)",
+        "p = join(TREES, `r394-${tag}`)",
+        "p = join(postMoveTree, MINE_392)",
+        "p = join(curedTree, MINE_392)",
+        "HERE = dirname(fileURLToPath(import.meta.url))",
+        "TREES = join(REPO, '.testdata')"
+      ],
+      "bindings": 4,
+      "exprs": [
+        "join(HERE, name)",
+        "join(TREES, `r394-${tag}`)",
+        "join(postMoveTree, MINE_392)",
+        "join(curedTree, MINE_392)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "screenedBefore": false,
+      "line": 37,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, \\`r394-\\${tag}\\`)",
+        "p = join(TREES, `r394-${tag}`)",
+        "TREES = join(SCRATCH, '.testdata')",
+        "SCRATCH = join(MAIN, '.testdata', 'r395-headerprobe')",
+        "MAIN = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 2,
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "screenedBefore": false,
+      "line": 93,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, \\`r394-\\${tag}\\`)",
+        "p = join(TREES, `r394-${tag}`)",
+        "TREES = join(SCRATCH, '.testdata')",
+        "SCRATCH = join(MAIN, '.testdata', 'r395-headerprobe')",
+        "MAIN = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 2,
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "screenedBefore": false,
+      "line": 100,
+      "argv": "'worktree', 'prune'",
+      "verb": "prune",
+      "positional": [],
+      "token": null,
+      "bucket": "no-path-positional",
+      "chain": [],
+      "bindings": 0,
+      "exprs": [],
+      "perBindingBuckets": [],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "screenedBefore": false,
+      "line": 110,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, \\`r394-\\${tag}\\`)",
+        "p = join(TREES, `r394-${tag}`)",
+        "TREES = join(SCRATCH, '.testdata')",
+        "SCRATCH = join(MAIN, '.testdata', 'r395-headerprobe')",
+        "MAIN = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 2,
+      "exprs": [
+        "join(TREES, \\`r394-\\${tag}\\`)",
+        "join(TREES, `r394-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 58,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r395-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r395-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round395-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 141,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r395-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r395-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round396-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 67,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r396-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r396-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round396-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 173,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r396-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r396-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round397-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 68,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r397-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r397-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round397-instruments/record-drives.mjs",
+      "screenedBefore": false,
+      "line": 145,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "p = join(TREES, `r397-${tag}`)",
+        "TREES = join(REPO, '.testdata')",
+        "REPO = join(HERE, '..', '..', '..')",
+        "HERE = dirname(fileURLToPath(import.meta.url))"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(TREES, `r397-${tag}`)"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round398-instruments/the-refusable-anchor-counterfactuals.mjs",
+      "screenedBefore": false,
+      "line": 174,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "unresolved-unassigned-token",
+      "chain": [],
+      "bindings": 0,
+      "exprs": [],
+      "perBindingBuckets": [],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round398-instruments/the-refusable-anchor-counterfactuals.mjs",
+      "screenedBefore": false,
+      "line": 184,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "unresolved-unassigned-token",
+      "chain": [],
+      "bindings": 0,
+      "exprs": [],
+      "perBindingBuckets": [],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round398-instruments/the-refusable-anchor-counterfactuals.mjs",
+      "screenedBefore": false,
+      "line": 185,
+      "argv": "'worktree', 'remove', '--force', p",
+      "verb": "remove",
+      "positional": [
+        "p"
+      ],
+      "token": "p",
+      "bucket": "unresolved-unassigned-token",
+      "chain": [],
+      "bindings": 0,
+      "exprs": [],
+      "perBindingBuckets": [],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "screenedBefore": true,
+      "line": 364,
+      "argv": "'worktree', 'remove', '--force', WT",
+      "verb": "remove",
+      "positional": [
+        "WT"
+      ],
+      "token": "WT",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "WT = join(REPO, '.testdata/round400-his399-rev')",
+        "REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(REPO, '.testdata/round400-his399-rev')"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "screenedBefore": true,
+      "line": 448,
+      "argv": "'worktree', 'remove', '--force', WT",
+      "verb": "remove",
+      "positional": [
+        "WT"
+      ],
+      "token": "WT",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "WT = join(REPO, '.testdata/round400-his399-rev')",
+        "REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(REPO, '.testdata/round400-his399-rev')"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "screenedBefore": true,
+      "line": 504,
+      "argv": "'worktree', 'remove', '--force', WT",
+      "verb": "remove",
+      "positional": [
+        "WT"
+      ],
+      "token": "WT",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "WT = join(REPO, '.testdata/round400-his399-rev')",
+        "REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(REPO, '.testdata/round400-his399-rev')"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "screenedBefore": true,
+      "line": 726,
+      "argv": "'worktree', 'remove', '--force', WT",
+      "verb": "remove",
+      "positional": [
+        "WT"
+      ],
+      "token": "WT",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "WT = join(REPO, '.testdata/round401-his400-rev')",
+        "REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(REPO, '.testdata/round401-his400-rev')"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    },
+    {
+      "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "screenedBefore": false,
+      "line": 283,
+      "argv": "'worktree', 'remove', '--force', WT",
+      "verb": "remove",
+      "positional": [
+        "WT"
+      ],
+      "token": "WT",
+      "bucket": "sandbox-under-root",
+      "chain": [
+        "WT = join(REPO, '.testdata/round402-pin')",
+        "REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()",
+        "git = (args, cwd = REPO) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 })",
+        "rev = /REGRADE OK at ([0-9a-f]{40})/.exec(txt)",
+        "cwd = REPO) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 })",
+        "at = git(['rev-parse', 'HEAD'], WT).trim()"
+      ],
+      "bindings": 1,
+      "exprs": [
+        "join(REPO, '.testdata/round402-pin')"
+      ],
+      "perBindingBuckets": [
+        "sandbox-under-root"
+      ],
+      "disagrees": false
+    }
+  ],
+  "predictions": [
+    {
+      "id": "A1",
+      "claim": "of the 15 sandbox-under-root rows, how many rest on exactly ONE in-file binding",
+      "expected": ">= 1 and <= 14",
+      "measured": "11/15",
+      "hit": true
+    },
+    {
+      "id": "A2",
+      "claim": "distinct files in which a destructive-worktree token has >= 2 in-file bindings",
+      "expected": ">= 1",
+      "measured": 2,
+      "hit": true
+    },
+    {
+      "id": "A3",
+      "claim": "rows whose fused bindings DISAGREE on bucket",
+      "expected": "reported, no floor",
+      "measured": 0,
+      "hit": true,
+      "reportedOnly": true
+    }
+  ],
+  "packagesDiff": "",
+  "packagesDiffEmpty": true,
+  "childArgvs": [
+    [
+      "diff",
+      "--stat",
+      "HEAD",
+      "--",
+      "packages/"
+    ]
+  ],
+  "mutatingArgvs": []
+}
