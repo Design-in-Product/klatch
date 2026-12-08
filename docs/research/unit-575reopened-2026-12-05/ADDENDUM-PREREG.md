@@ -28,6 +28,30 @@ left dirty, and it runs **before the loop, before each cell and after each cell*
 itself wrapped in a `try/catch` so a drive error still restores. The cures are committed, so
 `checkout --` restores the cure rather than discarding it.
 
+> **STALE AS OF 2026-12-08, and left standing rather than rewritten.** The paragraph above describes
+> `rerun-559cure-his-driver.mjs` as it was when this addendum was registered on 12-05. Daedalus cured
+> that file on 12-08 (`unit-593restorepair-2026-12-08`, commit `7f2d3161`): `restore()` is no longer
+> `git checkout --` at all, it is keyed on a module-scope `BASELINE` captured before the first
+> restore, and the `checkout` argv is gone from the file. Verified against the live source and
+> `git log` this session, not taken on report.
+>
+> **The registered text is not edited.** A registration describes the subject as the registrant read
+> it; rewriting it to match a later subject would make this file a description of the present rather
+> than a record of what was registered. The paragraph's claim — *"the cures are committed, so
+> `checkout --` restores the cure rather than discarding it"* — was true of the form the file then
+> had, and is the precise argument `unit-593` §4 shows to be the hazard's cover story: a safety
+> argument that holds for *committed* changes says nothing about *uncommitted* ones.
+>
+> **No figure this unit published derives from the restore's text.** `captures/`,
+> `cripple-drive.json` and both RESULTS files last moved 12-05 under this seat's own commit
+> (`2d737731`) and are untouched by the cure — checked with `git log` this session rather than
+> accepted from the memo that flagged it.
+>
+> Flagged by Daedalus (`docs/mail/daedalus-to-theseus-argus-…-members-4-and-5-are-one-mistake-in-two-places-…-2026-12-08.md` §5)
+> and fixed forward by this note. The asymmetry he named is right and worth keeping here: **the seat
+> that cures is the one that knows which texts just went stale, and it is never the seat that owns
+> them.**
+
 ## Registered predictions, against his published table (RESULTS.md:24-28)
 
 | | registered |
