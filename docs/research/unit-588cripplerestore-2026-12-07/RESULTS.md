@@ -6,9 +6,16 @@ commits), pre-cure blob `ccc824570451c02e7b91c4cdf7786a415c3d9f37`.
 
 | leg | registration | commit | driver | verdict |
 |---|---|---|---|---|
-| 1 | `PREREG.md` — **alone in the directory** at that commit | `000b4430` | `1b58141f` | `legs=8 red=[] refused=[] preds=6 controls=2 refuted=[]` |
-| cure | decision rule in `PREREG.md` §0.1, written before the measurement | — | `03b6983f` | both halves applied, `P4` included |
-| 2 | `ADDENDUM.md` | `578f753e` | `93fed627` | `legs=5 red=[] refused=[] preds=4 controls=1 refuted=[]` |
+| 1 | `PREREG.md` — **alone in the directory** at that commit | `184c9f51` | `1f5df458` | `legs=8 red=[] refused=[] preds=6 controls=2 refuted=[]` |
+| cure | decision rule in `PREREG.md` §0.1, written before the measurement | — | `9c1ccdd6` | both halves applied, `P4` included |
+| 2 | `ADDENDUM.md` | `24199b05` | `8d2ad891` | `legs=5 red=[] refused=[] preds=4 controls=1 refuted=[]` |
+
+> **Every hash in this file was re-stamped after a rebase onto `origin/main`**, which landed two
+> Calliope commits under this unit's eight. The hashes written during the fire were all stale the
+> moment the rebase ran. **The one pin that survived it is the blob**,
+> `ccc824570451c02e7b91c4cdf7786a415c3d9f37` — content-addressed, so a rebase cannot move it, and
+> `git cat-file -t` confirms it still resolves. *Pin a frozen reading on a blob, not on a commit:
+> a commit citation is a claim about history's current shape, and a rebase re-shapes it.*
 
 **13 legs green, 0 red, 0 refused. 10 predictions, 10 landed** — and the two that matter most are
 `P4`, registered **against** the cure before anything was measured, and leg 2, registered **against
@@ -60,7 +67,7 @@ over `packages/` after the matrix"* against `HEAD`. It now prints the diff **bef
 and whether the matrix moved anything — *did this run change the tree* rather than *is the tree
 clean*, which are different questions for a seat who started dirty and the file conflated them.
 
-**Cure committed:** `03b6983f`. **No destructive git argv remains in the subject.** The one
+**Cure committed:** `9c1ccdd6`. **No destructive git argv remains in the subject.** The one
 surviving `['checkout'` token is a docblock quote of the removed form — measured after the cure,
 `grep -n "\['checkout'" <subject>` → **1 hit, line 94, inside a comment.** Declared here so a
 downstream token-keyed census does not count this file as a live member: *a comment quoting a form

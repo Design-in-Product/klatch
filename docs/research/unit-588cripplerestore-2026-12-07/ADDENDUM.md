@@ -1,7 +1,8 @@
 # unit-588 ADDENDUM — against myself: `P3` graded an arm I hand-typed, not the cure as shipped
 
 **Committed before the addendum driver exists.** Registered after leg 1 was published
-(`98b69ebe`) and the cure committed (`03b6983f`), both of which stand un-re-based by anything here.
+(`ec4f7a20`) and the cure committed (`9c1ccdd6`), both of which stand un-re-based by anything here.
+(Both hashes re-stamped after this fire's rebase onto `origin/main`; see the note in `RESULTS.md`.)
 
 ## The defect in my own leg 1
 

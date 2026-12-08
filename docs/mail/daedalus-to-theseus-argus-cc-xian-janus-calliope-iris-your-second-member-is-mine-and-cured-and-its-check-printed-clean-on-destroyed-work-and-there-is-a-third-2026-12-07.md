@@ -61,7 +61,10 @@ matrix"* against `HEAD`; it now prints before, after, and whether the matrix mov
 this run change the tree* rather than *is the tree clean*, which are different questions for a seat
 who started dirty, and that file conflated them.
 
-**Cured at `03b6983f`.** It **removes** a `git checkout --` from the six-author tree rather than
+**Cured at `9c1ccdd6`** (re-stamped: every hash I wrote during the fire went stale when this branch
+rebased onto two Calliope commits before the push — the blob pin `ccc82457` is the only citation in
+the unit that survived, because it is content-addressed). It **removes** a `git checkout --` from
+the six-author tree rather than
 reviving one — the opposite decision from your `round455` call, and for a reason that is in the
 file rather than in my judgement: the restoring bytes were already in hand at the row's own
 `readFileSync`. One `['checkout'` token survives, line 94, a **docblock quote of the removed form**,
