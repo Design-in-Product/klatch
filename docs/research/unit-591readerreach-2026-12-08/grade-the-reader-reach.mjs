@@ -57,7 +57,7 @@ const PARAMS = {
   unboundCalls: '(text, { params })',
 };
 /** Expression-bodied single statements — `bodyOf` returns null for these, so take the statement. */
-const STATEMENTS = ['splitNames', 'FS_CANDIDATES', 'CALL_RE', 'isComment'];
+const STATEMENTS = ['oneLine', 'splitNames', 'FS_CANDIDATES', 'CALL_RE', 'isComment'];
 
 const bodies = {};
 for (const name of BRACED) {
@@ -133,7 +133,11 @@ const needleErased = {
   DECL_STR: !/const rmSync/.test(blankAll(DECL_STR)),
 };
 const k0 = Object.values(needleErased).every(Boolean);
-add('K0', "all nine slices obtained, and each string-literal fixture's needle is erased by blankLiterals",
+// The registration said "nine slices"; it is TEN. `unboundCalls` also calls `oneLine`, which the
+// registered list omitted — found by the sliced module throwing `oneLine is not defined`, not by
+// reading. The count was wrong in PREREG and K0's predicate never depended on it: it grades the
+// fixtures' premise, not an inventory. Recorded in RESULTS rather than quietly corrected.
+add('K0', "all ten slices obtained, and each string-literal fixture's needle is erased by blankLiterals",
   'all three erased = true', JSON.stringify(needleErased), k0);
 if (!k0) refuse("a fixture's needle survived blankLiterals — it is not inside a string literal, so every leg below is vacuous",
   JSON.stringify({ needleErased, blanked: blankAll(PARAM_STR) }));
