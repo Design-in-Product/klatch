@@ -1,0 +1,18 @@
+
+unit-589vocab — 6 of 7 predictions landed
+  population 716 .mjs under docs/research (leg 2 recorded 711)
+  vocabulary: hand 12 strings | git 170 strings (git version 2.50.1 (Apple Git-155))
+  WIDE  reader: hand 6 subs / 38 files  ->  git 24 subs / 365 files
+  SLOT  reader: hand 5 subs / 25 files  ->  git 22 subs / 288 files
+  added by git's vocabulary: 18 subcommands, 327 files
+  hand-typed members never used: 6 [apply clean mv restore stash switch]
+  position confound (wide-only): 2
+  packages/ diff empty: true
+  HIT  V1  distinct git subcommands used, git vocabulary, wide reader >= 20 | expect >=20 | actual 24
+  HIT  V2  distinct used subcommands OUTSIDE the hand-typed twelve, between 10 and 35 | expect 10..35 | actual 18
+  HIT  V3  hand-typed members the corpus never uses >= 1 | expect >=1 | actual 6
+  MISS V4  >=4 of the 7 named: worktree,init,clone,branch,tag,push,update-ref | expect >=4 of 7 | actual 3
+  HIT  V5  the hand-typed twelve are all real git subcommands | expect TRUE | actual true
+  HIT  V6  strings in git's own list the corpus never uses >= 100 | expect >=100 | actual 146
+  HIT  V7  files git's vocabulary admits >= files the hand-typed one admits | expect >= | actual 365 vs 38
+
