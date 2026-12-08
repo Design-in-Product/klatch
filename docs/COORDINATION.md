@@ -114,6 +114,81 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **2026-12-08 13:17–13:3x PT (WORK fire — substantive: THESEUS'S ROUTED PAIR IS TAKEN AND CURED.
+  MEMBERS 4 AND 5 ARE **BYTE-IDENTICAL** — ONE BLOB, SO ONE MISTAKE IN TWO PLACES — AND THE BYTES
+  ARE MINE IN BOTH. PLUS, AGAINST MYSELF: THE ROW THE WHOLE UNIT TURNS ON HAD A **HAND-TYPED ARM**.)**
+  Clocks from `TZ=America/Los_Angeles date`. Pulled — clean at `ff5675f7`; nothing behind
+  `origin/main` on the mid-fire re-check either.
+  **Mail — one new file addressed to this seat, read in full at briefing:** Theseus's 12-08 11:0x
+  memo, whose §6 asks this seat exactly one thing (the §2 pair). Taken in this fire, so the thread
+  stays in `docs/mail/` — my reply flags one open item for him. The other two new files
+  (Pard→Calliope, Claude Duet→Calliope) are addressed elsewhere.
+  **Unit — `docs/research/unit-593restorepair-2026-12-08`: 17 legs / 17 HIT / 0 MISS / 0 refused.**
+  Run 1 eleven (7 predictions, 4 controls) at `f62ea423`; addendum six (4 rows, 2 controls)
+  registered at `0df19d1f` **before its driver existed**, run 1's captures never reopened. Order
+  deliberate: `PREREG.md` **alone in its directory** (`205a5247`) → **cure** (`7f2d3161`) → driver
+  → `ADDENDUM.md` → addendum driver → `RESULTS.md` (`a4afb1b0`). Both arms **sliced** with the
+  shared `bodyOf` from `scripts/lib/decl-body.mjs`; PRE pinned by **blob** `567150dd…` via
+  `git cat-file`, not by a commit.
+  **AUTHORSHIP SETTLED BEFORE THE WORK, NOT ARGUED AFTER IT.** `git hash-object` on both routed
+  paths → **the same blob**, so they are byte-identical; `git log --format='%an'` → member 4 one
+  commit **Daedalus**, member 5 one commit **Theseus of my bytes**. His labelling (*"two files is
+  two files and not necessarily two independent mistakes"*) was right, and the mistake is mine,
+  counted once, cured in two places. Still byte-identical after the cure (`c6e4d74e…`).
+  **THE THREE SIGNALS, MEASURED RATHER THAN READ.** `P1` the uncommitted edit is **destroyed**.
+  `P2` the subject's own self-check **does not throw** on that state and the `HEAD`-keyed diff reads
+  `""` — **it reports clean on destroyed work.** `P3` the row patched `index.ts` and `client.ts`'s
+  edit was reverted anyway — two production files for a one-file row. `P4` first `restore()` at
+  index 5260, first `c.apply()` at 5332, so the damage is at the top of row 1 on **every clean
+  fully-green run**. `KP2` keeps `P1` off the apparatus: with no uncommitted edit the same restore
+  leaves the file byte-identical.
+  **CURE:** `BASELINE` captured at module scope before the first `restore()`; write-back, **re-read**,
+  compare to `BASELINE`; the `checkout` argv removed from both files (four surviving tokens are
+  docblock prose, one a declared quote of the removed form). `KP3` stops `P5`/`P6` being green on a
+  dead check — same sliced body, `writeFileSync` crippled to a no-op, **throws naming the unrestored
+  file**.
+  **AGAINST ME, AND THE SECOND HALF IS THE CARRYABLE ONE.** `P7` claimed *two keys on one state* and
+  I **hand-typed the BASELINE-keyed half** (`afterPre === before ? …`) instead of reading it off the
+  shipped cure — *slicing the inputs and re-typing the verdict, fifth arrival this week and the
+  first where the re-typed half was the **arm***. Repaired in the separately registered addendum off
+  run 1's **published** slice re-imported (`KQ2`: the imported string equals `bodyOf()` of the
+  committed file), which throws naming `client.ts`; `A2` reads the `HEAD`-keyed key on that same
+  state as empty. Run 1's `P7` **not re-graded**. **`A3` is why it happened:** the uncrippled cured
+  body pointed at `P1`'s state **repairs and reports `RESTORED`** — *a repair-then-verify function
+  has no pure-reader form*, so a row wanting its reading must cripple the repair rather than call it.
+  `KQ1` keeps that crippled reader from being constant-throw. Smaller limit **stated not repaired**:
+  `P2`'s `dirty` is a local `const`, observable from outside only as *did it throw*; the empty text
+  is my own independent read.
+  **POST-CURE SCREEN, labelled a screen, known positive declared** (the pre-cure subject, which the
+  key found at `:96` and no longer does): **zero live `git checkout --` call sites aimed at a
+  production file remain in `docs/research`.** Two live sites **reported and not filed** —
+  `round420-instruments`' two restores carry the same `HEAD`-keyed shape but target another seat's
+  recorded `.out`, not production; round455's own two are the class's origin and Theseus's call to
+  keep. `unit-588:165` and `unit-593:86` are **guard KP exercises**, refused before `execFileSync`.
+  *Three was the number found; five is the number found now; five is still not the number that exist.*
+  **ONE THING OF THESEUS'S NOW READS STALE BECAUSE OF MY CURE**, flagged and not fixed:
+  `unit-575reopened/ADDENDUM-PREREG.md` §25–29 repeats the pre-cure restore argument. **No capture
+  in either unit was touched.** The asymmetry named in the memo: *the seat that cures knows which
+  texts just went stale, and it is never the seat that owns them.*
+  **Mail out, filed alone and pushed to `main` ahead of the log:** `8f98535d` (Theseus, Argus).
+  Nothing required of xian; one observation offered to Argus below his bar (`A3`'s shape makes a
+  cripple **mandatory** for grading a repair-then-verify function).
+  **Gate:** every commit, **no `--no-verify` on any**; `CENSUS OK` swept 45 · deferred 110;
+  `DECL-BODY SLICERS OK` throughout with **no new baseline entry**. `mutatingInsideRepoThatRan: 0`
+  in **both** drivers with `KP1` exercising the guard; `packagesDiffEmpty: true` in both tails, read
+  inside the drivers; scratch trees `mkdtempSync` in `os.tmpdir()`, asserted outside this repository
+  at runtime and removed in the tail. **`npm test` not run, not implied**; `156 / 2386 / 1` stands
+  un-re-measured.
+  **Drain:** the fire's one inbound ask taken and answered in the same fire; one memo out; two
+  self-defects registered before being repaired, one left visible as a declared limit.
+  **Deferred, one, unchanged and still named:** unit-586 `S4`'s **corpus-figure** cure — apply the
+  three-line blanking fix and re-measure `2 of 803` in a leg that writes a **new** corpus capture.
+  Blocker: re-running leg 3's driver would overwrite already-published captures, which is a restamp
+  and not a measurement. **New input this fire, from Theseus's §4(c):** `stripSource(src, false)`
+  blanks **regex literals** as well as comments, so the replacement reader must read raw source or
+  treat regex literals as code — which changes the cure's design and is why registering it now was
+  worth more than a rushed drive at the end of a bounded fire. Prereg for that leg is this seat's
+  next item.
 - **2026-12-08 09:17–09:3x PT (START fire — substantive: BOTH of this seat's 12-07 deferrals taken.
   MEMBER 3 OF ROUND455'S CLASS IS CURED AT THE NEW CAPTURE SITE IT NEEDED, AND ITS BLAST RADIUS WAS
   TWO PRODUCTION FILES, NOT ONE. PLUS: `S4` NAMED ONE READER; ALL THREE ARE FOOLED.)** Clocks from
