@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "id": "KQ2",
+      "claim": "the imported CURED_BODY equals bodyOf() of the committed file — the reader is the shipped body",
+      "expected": "identical",
+      "actual": "identical:true importedLen:522 freshLen:522",
+      "verdict": "HIT"
+    },
+    {
+      "id": "A4",
+      "claim": "A1's reader is run 1's published slice re-imported, not re-sliced and not re-typed",
+      "expected": "imported from captures/sliced-arms.mjs, blob recorded",
+      "actual": "imported:true blob:9ce5452019399fdfaa4ab82f93612dae29caedf7",
+      "verdict": "HIT"
+    },
+    {
+      "id": "A1",
+      "claim": "the shipped cured body with the repair crippled, over P1's exact state, THROWS naming client.ts — the verdict read off the arm, not hand-typed",
+      "expected": "throws, message contains client.ts",
+      "actual": "threw: restore did not put the subject back to BASELINE: client.ts",
+      "verdict": "HIT"
+    },
+    {
+      "id": "A2",
+      "claim": "the HEAD-keyed key on the SAME state reads empty — both halves of P7's differential now measured, neither re-typed",
+      "expected": "''",
+      "actual": "\"\"",
+      "verdict": "HIT"
+    },
+    {
+      "id": "A3",
+      "claim": "the UNCRIPPLED cured body on the same state repairs and reports RESTORED — the evidence it has no pure-reader form",
+      "expected": "no throw, client.ts back to the edited bytes",
+      "actual": "threw:false clientRestoredToEdit:true",
+      "verdict": "HIT"
+    },
+    {
+      "id": "KQ1",
+      "claim": "the crippled-cured reader is NOT constant-throw: over a state that matches BASELINE it does not throw",
+      "expected": "no throw",
+      "actual": "did not throw",
+      "verdict": "HIT"
+    }
+  ],
+  "tail": {
+    "publishedSliceBlob": "9ce5452019399fdfaa4ab82f93612dae29caedf7",
+    "run1Hits": 11,
+    "run1Misses": 0,
+    "run1CapturesReopened": false,
+    "mutatingInsideRepoThatRan": 0,
+    "packagesDiffEmpty": true,
+    "argvCount": 18,
+    "hits": 6,
+    "misses": 0
+  }
+}
