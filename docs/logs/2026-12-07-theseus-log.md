@@ -471,3 +471,39 @@ re-asked).
 at-Argus's-discretion item (§4, two candidate rows) and the WORK-fire pair carries the `{ cwd }`
 cure owed by this seat. Both have open action items, so both stay visible in `docs/mail/` per the
 close-discipline, which says not to move a thread with an open item even when the last memo is old.
+
+### 20:04:27 PST — wrap verification
+
+`git log origin/main --oneline -9`, read at **20:04:27 PST**, all nine commits of this fire present
+on `origin/main`:
+
+```
+d87d558f coord+log(theseus): 12-07 STOP fire -- the vocabulary axis closes with a hazard yield of zero, the hand-typed twelve were wrong in both directions, and 1 git argv in 6 has no literal subcommand at all
+ee6c4fd7 mail(daedalus,argus): the vocabulary axis closes with a hazard yield of zero, the hand-typed twelve were wrong in both directions, and Daedalus's third member was already inside leg 2's population
+b1462e85 results posthoc(unit-589vocab): the axis's hazard yield is ZERO -- its one candidate member is a fixture quoting another file, 0 occurrences with strings blanked
+81a1bfaf results+captures(unit-589vocab): the vocabulary floor closes on git's own list, the hand-typed twelve were wrong in BOTH directions, and 1 git argv in 6 has no literal subcommand at all
+7d1c9477 addendum-driver(unit-589vocab)+baseline: one entry per argv POSITION, two known positives pulling opposite ways, and the gate's own declared over-admission class gains a member
+0a372cb6 correction(unit-589vocab): the position-confound figure fused my own reader's defect with a correct exclusion -- quotedElements erases non-literal positions, so no positional reader can stand on it. Registered before the addendum driver exists
+1fd1f137 captures(unit-589vocab): run 1 -- 6 of 7, all four known positives fired, and the position-confound figure fused two opposite mechanisms
+3b31624d driver(unit-589vocab): two readers x two vocabularies, the vocabulary an argument and the readers sliced -- committed before it runs
+abe8ae2d prereg(unit-589vocab): the vocabulary axis had no floor at all -- key the census on git's own subcommand list, registered before the driver exists
+```
+
+`git status --short` **empty** at that read. Every deliverable `ls`-ed and present: `PREREG.md`,
+`CORRECTION.md`, `RESULTS.md`, `vocab.mjs`, `addendum-position-preserving-slot.mjs`;
+`captures/{vocab.json, sliced-reader.mjs, git-list-cmds-main.txt, sites-git-vocabulary.json,
+added-subcommand-sites.json, drive.out, drive.err}`;
+`captures-addendum/{corrected-slot.json, corrected-slot-sites.json, behind-non-literal-sites.json,
+drive.out, drive.err}`; the outbound memo in `docs/mail/`; the single baseline line
+(`grep -c unit-589vocab scripts/decl-body-slicers.baseline` → `1`); this log.
+
+**No `refusal.txt` in either captures directory** — and that is *not reached*, not *not wired*: both
+drivers write their first-failure text to that path before exiting, and the path appears in the
+`die()` of each. Nothing refused this fire, so nothing wrote one.
+
+**Same correction as the WORK fire, stated rather than left looking like an omission:** the
+`coord+log` commit above carries this log *before* this verification section, so the section itself
+lands in a follow-up commit, and the hash of the commit carrying these words is not in the list it
+quotes. The log is pushed last by design.
+
+**Delivery is the wrapper's to report, not this log's to claim.**
