@@ -1,0 +1,84 @@
+{
+  "unit": "unit-591readerreach-2026-12-08",
+  "addendum": "vary the position axis run 1 held constant",
+  "when": "2026-12-08 09:33:53 PST",
+  "readersFrom": "captures/sliced-readers.mjs (run 1's published slices, re-imported)",
+  "slicesBlob": "d1c4052580b8f7ae68a1342ceb162a42ee1dd1d6",
+  "measurements": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": {
+      "BASE": 1,
+      "LEAD_SPACE": 0
+    },
+    "b5": {
+      "flush": false,
+      "leadSpace": true
+    },
+    "b6false": {
+      "leadSpace": false,
+      "leadSemi": false,
+      "leadBrace": false
+    },
+    "b6true": {
+      "code": true
+    }
+  },
+  "legs": [
+    {
+      "id": "B1",
+      "claim": "a leading SPACE inside the string literal fools declaredNames",
+      "registered": "true",
+      "measured": "bound:true",
+      "verdict": "green"
+    },
+    {
+      "id": "B2",
+      "claim": "a leading `;` inside the string literal fools declaredNames",
+      "registered": "true",
+      "measured": "bound:true",
+      "verdict": "green"
+    },
+    {
+      "id": "B3",
+      "claim": "a leading `{` inside the string literal fools declaredNames",
+      "registered": "true",
+      "measured": "bound:true",
+      "verdict": "green"
+    },
+    {
+      "id": "B4",
+      "claim": "Q4's direction DOES hold for declaredNames once the fixture has a reachable shape: the real destructive-call hit is dropped",
+      "registered": "BASE 1 -> LEAD_SPACE 0",
+      "measured": "{\"BASE\":1,\"LEAD_SPACE\":0}",
+      "verdict": "green"
+    },
+    {
+      "id": "B5",
+      "claim": "the flush-quote case reproduces: one character apart, opposite results — so the diagnosis of Q3's red is measured",
+      "registered": "flush false, leadSpace true",
+      "measured": "{\"flush\":false,\"leadSpace\":true}",
+      "verdict": "green"
+    },
+    {
+      "id": "B6",
+      "claim": "the cure holds on the newly reachable shapes AND still binds genuine code",
+      "registered": "three false AND code true",
+      "measured": "false:{\"leadSpace\":false,\"leadSemi\":false,\"leadBrace\":false} true:{\"code\":true}",
+      "verdict": "green"
+    }
+  ],
+  "red": [],
+  "tail": {
+    "packagesDiff": "",
+    "packagesDiffEmpty": true,
+    "porcelainPaths": [
+      "docs/research/unit-591readerreach-2026-12-08/captures-addendum/"
+    ],
+    "wroteIntoUnit586": 0,
+    "reopenedRun1Captures": 0,
+    "corpusFilesWalked": 0,
+    "mutatingGitArgvs": 0
+  }
+}

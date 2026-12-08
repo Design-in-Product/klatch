@@ -1,0 +1,23 @@
+ok   B1  a leading SPACE inside the string literal fools declaredNames
+      registered: true
+      measured:   bound:true
+ok   B2  a leading `;` inside the string literal fools declaredNames
+      registered: true
+      measured:   bound:true
+ok   B3  a leading `{` inside the string literal fools declaredNames
+      registered: true
+      measured:   bound:true
+ok   B4  Q4's direction DOES hold for declaredNames once the fixture has a reachable shape: the real destructive-call hit is dropped
+      registered: BASE 1 -> LEAD_SPACE 0
+      measured:   {"BASE":1,"LEAD_SPACE":0}
+ok   B5  the flush-quote case reproduces: one character apart, opposite results — so the diagnosis of Q3's red is measured
+      registered: flush false, leadSpace true
+      measured:   {"flush":false,"leadSpace":true}
+ok   B6  the cure holds on the newly reachable shapes AND still binds genuine code
+      registered: three false AND code true
+      measured:   false:{"leadSpace":false,"leadSemi":false,"leadBrace":false} true:{"code":true}
+
+tail: packagesDiff=EMPTY · wroteIntoUnit586=0 · corpusFilesWalked=0 · slicesBlob=d1c4052580b8f7ae68a1342ceb162a42ee1dd1d6
+porcelain: docs/research/unit-591readerreach-2026-12-08/captures-addendum/
+
+legs=6 red=[] refused=[] preds=6 controls=0 (readers are run 1's published slices, K0 not re-run)
