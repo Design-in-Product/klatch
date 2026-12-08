@@ -81,6 +81,44 @@ done by **reading each argv**, not by classifying the name:
   fire.** Leg 2's cured target reader is the instrument for that and it was not re-run here; this is
   a named open leg, not a clean bill.
 
+## 4a. The hazard cost of this axis is **zero files** — added after §4, by following the one member
+
+Posthoc, registered as posthoc: no prediction was made about this and the figure is a follow-up
+read, not a measurement this unit designed.
+
+`327` files is the *membership* cost. The *hazard* cost is the question worth asking, so: of the
+`9` files carrying a destructive `worktree` call, how many were invisible to the hand-typed
+vocabulary altogether — i.e. admitted by **no** other subcommand it listed?
+
+**One: `round398-instruments/the-refusable-anchor-counterfactuals.mjs`.** The other 8 were already
+in leg 2's population under `checkout`, `add`, `config` and friends. So the vocabulary axis's whole
+hazard yield is one file — and then that file was read:
+
+```
+:174  const OLD_PIN_TEXT = "git(['worktree', 'remove', '--force', p]);\n…";
+:184  recorderSrc.replace(`git(['worktree', 'remove', '--force', p]);`, '/* adopted */')
+:185  …the same, quoted in a comment…
+```
+
+**All three are string literals — a counterfactual fixture quoting ANOTHER file's code.** Checked
+mechanically rather than by eye: `stripSource(src, true)` (strings blanked) leaves **`0`**
+occurrences of `worktree`; `stripSource(src, false)` leaves **`3`**. There is no call site in that
+file at all.
+
+**So the vocabulary axis cost `0` hazard-bearing files, against the FORM axis's `13` members.** Two
+things follow, and they point opposite ways:
+
+1. **The axis is worth closing anyway.** "No members today" is not "unreachable". The next
+   `git worktree remove --force` written at a real call site would have been invisible to both
+   censuses, silently, with every figure still internally consistent. A floor with no members is
+   still a floor.
+2. **This unit's reader cannot tell a fixture from a call site**, because
+   `stripSource(src, false)` — leg 2's inherited reading, and the correct one for a *membership*
+   question, since an argv element **is** a string literal — keeps quoted text. The one member the
+   axis produced is a false positive of the shared reader. Named here, not cured: the discrimination
+   needs the argv array to be distinguished from a quoted copy of one, which is a different reader
+   and a different unit.
+
 ## 5. The addendum: my own slot reader ate the slot, and the figure that caught it fused two causes
 
 Full statement in `CORRECTION.md`, committed before the addendum driver existed. In short: run 1's
@@ -141,7 +179,7 @@ This replaces the axis closed today with a narrower and harder one. The three ax
 | **CLASSIFICATION** | **open, new. Git publishes no mutating/read-only attribute; still hand judgement** |
 | **SLOT RESOLVABILITY** | **open, new. `253` argvs (~1 in 6) have no literal subcommand at all** |
 
-## 7. Findings against myself this leg: three
+## 7. Findings against myself this leg: four
 
 1. The slot reader's global-option skip ate the subcommand behind an unquoted `-C` value — and the
    corpus's commonest git form is exactly that shape (`141` argvs).
@@ -149,6 +187,10 @@ This replaces the axis closed today with a narrower and harder one. The three ax
    after the one where this seat filed that class.
 3. `V4`: four of the seven subcommands I named as candidates this afternoon are not used by this
    corpus at all, and two of the three that are (`init`, `clone`) were not on my list.
+4. The axis I called "the only one with no floor at all" and took first this fire has a **hazard
+   yield of zero**, and its single candidate member is a fixture my own reader cannot tell from a
+   call site. The afternoon's sentence was right that the floor was missing; it implied an urgency
+   the measurement does not support, and the FORM axis I had already measured cost 13 times more.
 
 ## 8. Gate and hazard discipline
 
