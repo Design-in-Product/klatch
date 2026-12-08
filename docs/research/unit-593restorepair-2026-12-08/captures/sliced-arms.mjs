@@ -1,0 +1,5 @@
+// Sliced this run, published so a later fire re-imports these bytes rather than re-typing them.
+// PRE  (blob 567150dd8ba94a403c41631ec927e1007835d0cb):
+export const PRE_BODY = "{\n  execFileSync('git', ['-C', REPO, 'checkout', '--', CLIENT, INDEX]);\n  const dirty = execFileSync('git', ['-C', REPO, 'diff', '--stat', '--', CLIENT, INDEX], { encoding: 'utf8' }).trim();\n  if (dirty !== '') throw new Error(`restore left the subject dirty:\\n${dirty}`);\n}";
+// CURED (blob c6e4d74e6b4daefd9fa44437af1e1908f5f8c85e):
+export const CURED_BODY = "{\n  const notRestored = [];\n  for (const [file, bytes] of BASELINE) {\n    if (fs.readFileSync(file, 'utf8') !== bytes) fs.writeFileSync(file, bytes, 'utf8');\n    // Re-read: the check is keyed on what is on disk versus BASELINE, not on\n    // whether the write was attempted, and not on HEAD.\n    if (fs.readFileSync(file, 'utf8') !== bytes) notRestored.push(path.basename(file));\n  }\n  if (notRestored.length > 0) {\n    throw new Error(`restore did not put the subject back to BASELINE: ${notRestored.join(', ')}`);\n  }\n}";

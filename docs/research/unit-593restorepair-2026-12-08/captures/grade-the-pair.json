@@ -1,0 +1,120 @@
+{
+  "rows": [
+    {
+      "id": "KP0",
+      "claim": "PRE slice includes 'checkout', CURED slice does not",
+      "expected": "true|false",
+      "actual": "true|false",
+      "verdict": "HIT"
+    },
+    {
+      "id": "KP1",
+      "claim": "this driver's own guard refuses a mutating git argv aimed at this repository",
+      "expected": "throws before execFileSync is reached",
+      "actual": "threw: GUARD: refusing a mutating git argv aimed at this repository: git -C /Users/xian/Development/klatch-worktrees/daedalus checkout -- packages/server/src/index.ts",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P1",
+      "claim": "PRE arm: the uncommitted edit to CLIENT is DESTROYED by restore()",
+      "expected": "after === V0 && after !== before",
+      "actual": "after===V0:true after!==before:true",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P2",
+      "claim": "PRE arm: the subject's own HEAD-keyed self-check does not throw and reads EMPTY — it reports clean on destroyed work",
+      "expected": "dirty === '' && threw === false",
+      "actual": "dirty:\"\" threw:false",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P3",
+      "claim": "PRE arm: the blast radius is two files for a one-file row — the row patched INDEX only, and CLIENT was reverted anyway",
+      "expected": "rowPatched=index.ts only && clientReverted=true",
+      "actual": "indexRestored:true clientReverted:true argvNamesTwo:true",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P4",
+      "claim": "the destruction happens at the top of row 1 on every clean, fully-green run: the first restore() call precedes the first c.apply()",
+      "expected": "firstRestoreIdx < firstApplyIdx, both found",
+      "actual": "restore@5260 apply@5332",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P7",
+      "claim": "the differential, two keys on one state: HEAD-keyed reads clean where BASELINE-keyed reads NOT RESTORED",
+      "expected": "headKeyed === '' && baselineKeyed === 'NOT RESTORED'",
+      "actual": "headKeyed:\"\" baselineKeyed:NOT RESTORED",
+      "verdict": "HIT"
+    },
+    {
+      "id": "KP2",
+      "claim": "with NO uncommitted edit, the PRE restore leaves CLIENT unchanged — P1's destruction is caused by the edit's presence, not by the scratch setup",
+      "expected": "after === before === V0",
+      "actual": "after===before:true ===V0:true",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P5",
+      "claim": "CURED arm, same state: the uncommitted edit SURVIVES",
+      "expected": "after === before",
+      "actual": "after===before:true threw:false",
+      "verdict": "HIT"
+    },
+    {
+      "id": "P6",
+      "claim": "CURED arm: INDEX is returned to BASELINE, and BASELINE for CLIENT is the EDITED bytes, not HEAD's",
+      "expected": "index === baselineIndex && baselineClient === V1",
+      "actual": "index===baseline:true baselineClient===V1:true",
+      "verdict": "HIT"
+    },
+    {
+      "id": "KP3",
+      "claim": "CRIPPLED-CURED: with writeFileSync a no-op, the BASELINE-keyed check THROWS naming the unrestored file — so P5/P6 are not green on a dead check",
+      "expected": "throws, names index.ts",
+      "actual": "threw: restore did not put the subject back to BASELINE: index.ts",
+      "verdict": "HIT"
+    }
+  ],
+  "tail": {
+    "preBlob": "567150dd8ba94a403c41631ec927e1007835d0cb",
+    "curedBlob": "c6e4d74e6b4daefd9fa44437af1e1908f5f8c85e",
+    "copyBlob": "c6e4d74e6b4daefd9fa44437af1e1908f5f8c85e",
+    "mutatingInsideRepoThatRan": 0,
+    "packagesDiffEmpty": true,
+    "packagesDiff": "",
+    "argvCount": 26,
+    "argvs": [
+      "git -C /Users/xian/Development/klatch-worktrees/daedalus checkout -- packages/server/src/index.ts [cwd=-] ran=false",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm init -q [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.email unit593@example.invalid [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.name unit593 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm add -A [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm commit -q -m V0 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm checkout -- /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/claude/client.ts /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/index.ts [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm diff --stat -- /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/claude/client.ts /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/index.ts [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm diff --stat -- /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/claude/client.ts /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/index.ts [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm init -q [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.email unit593@example.invalid [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.name unit593 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm add -A [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm commit -q -m V0 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm checkout -- /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/claude/client.ts /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/index.ts [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm diff --stat -- /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/claude/client.ts /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm/packages/server/src/index.ts [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm init -q [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.email unit593@example.invalid [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.name unit593 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm add -A [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm commit -q -m V0 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm init -q [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.email unit593@example.invalid [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm config user.name unit593 [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm add -A [cwd=-] ran=true",
+      "git -C /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit593-DrGRHm commit -q -m V0 [cwd=-] ran=true"
+    ],
+    "hits": 11,
+    "misses": 0
+  }
+}
