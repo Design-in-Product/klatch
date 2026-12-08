@@ -1,0 +1,24 @@
+ok   K0  both arms slice; pre-cure carries `checkout`, cured does not
+      registered: precure includes checkout = true, cured = false
+      measured:   precureIncludes:true curedIncludes:false
+ok   P1  pre-cure: the uncommitted edit in the crippled file is destroyed
+      registered: final.client === committed V1, !== dirty
+      measured:   ===V1:true ===dirty:false
+ok   P2  pre-cure: the edit in the file the row never touched is destroyed as well
+      registered: final.route === committed V1 AND final.client === committed V1
+      measured:   route===V1:true client===V1:true routeWasDirty:true
+ok   P3  pre-cure loop: the first restore() is BEFORE apply(c.edits), so destruction precedes every cripple
+      registered: idx(restore()) < idx(apply(c.edits)), both > -1, searched independently from the loop header
+      measured:   loopStart:5320 idxRestore:5350 idxApply:5760 less:true
+ok   P4  the cure as SHIPPED: both uncommitted edits survive a two-row matrix
+      registered: final.route === ROUTE_DIRTY AND final.client === CLIENT_DIRTY
+      measured:   route===dirty:true client===dirty:true rows:2
+ok   P5  CLEAN start: cured and pre-cure leave byte-identical content in both files
+      registered: identical across both files, and === committed V1
+      measured:   routeIdentical:true clientIdentical:true ===V1:true
+
+R2 (recorded, not predicted): precure restore-line present=true · cured=true
+tail: packagesDiff=EMPTY · childArgvs=16 · mutatingInsideRepo=0 (ran: 0) · ranTheSubject=0
+porcelain: docs/research/unit-590chanstoprestore-2026-12-08/captures/
+
+legs=6 red=[] refused=[] preds=5 controls=1 recorded=1
