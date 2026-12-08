@@ -1,0 +1,615 @@
+{
+  "unit": "unit-589vocab-2026-12-07",
+  "leg": "addendum — position-preserving slot reader",
+  "ranAt": "2026-12-08T03:58:48.112Z",
+  "gitVersion": "git version 2.50.1 (Apple Git-155)",
+  "population": 718,
+  "kp": {
+    "Q0": {
+      "line": 154,
+      "argv": "'-C', ROOT, 'reset', '-q', '--', rel",
+      "slot": "reset",
+      "behindNonLiteral": true,
+      "reason": null,
+      "inVocab": true
+    },
+    "Q1": {
+      "line": 100,
+      "argv": "'worktree', 'prune'",
+      "slot": "worktree",
+      "behindNonLiteral": false,
+      "reason": null,
+      "inVocab": true
+    }
+  },
+  "corrected": {
+    "subs": [
+      "add",
+      "cat-file",
+      "check-ignore",
+      "checkout",
+      "clone",
+      "commit",
+      "config",
+      "diff",
+      "fetch",
+      "grep",
+      "hash-object",
+      "init",
+      "log",
+      "ls-files",
+      "ls-tree",
+      "merge-base",
+      "reset",
+      "rev-list",
+      "rev-parse",
+      "rm",
+      "show",
+      "status",
+      "worktree"
+    ],
+    "subCount": 23,
+    "fileCount": 366,
+    "siteCount": 1179
+  },
+  "run1": {
+    "slotSubs": 22,
+    "slotFiles": 288,
+    "wideFiles": 365
+  },
+  "wide": {
+    "subs": [
+      "add",
+      "cat-file",
+      "check-ignore",
+      "checkout",
+      "clone",
+      "commit",
+      "config",
+      "diff",
+      "fetch",
+      "grep",
+      "hash-object",
+      "init",
+      "log",
+      "ls-files",
+      "ls-tree",
+      "merge-base",
+      "prune",
+      "reset",
+      "rev-list",
+      "rev-parse",
+      "rm",
+      "show",
+      "status",
+      "worktree"
+    ],
+    "subCount": 24,
+    "fileCount": 366
+  },
+  "behindNonLiteral": {
+    "count": 141,
+    "sample": [
+      {
+        "file": "docs/research/lib/verdict.mjs",
+        "line": 726,
+        "argv": "'-C', repo, 'ls-files', '--error-unmatch', relative(repo, abs)",
+        "slot": "ls-files",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round418-instruments/installed-sdk-and-sec4-by-shape.mjs",
+        "line": 86,
+        "argv": "'-C', REPO, 'log', '-1', '--format=%h %an %ad', '--date=short', '--', 'package-lock.json'",
+        "slot": "log",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round419-instruments/drive-his-418.mjs",
+        "line": 31,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+        "line": 61,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+        "line": 97,
+        "argv": "'-C', REPO, 'show', `${rev}:${GRADED_REL}`",
+        "slot": "show",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+        "line": 99,
+        "argv": "'-C', REPO, 'log', '--format=%H', '--', GRADED_REL",
+        "slot": "log",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round420-instruments/his-old-cell-is-keyed-on-head.mjs",
+        "line": 177,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round421-instruments/grade-the-420-repair.mjs",
+        "line": 103,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+        "line": 82,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+        "line": 491,
+        "argv": "'-C', REPO, 'diff', '--stat', '--', INSTR_REL",
+        "slot": "diff",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+        "line": 494,
+        "argv": "'-C', REPO, 'status', '--porcelain', '--', 'docs/research'",
+        "slot": "status",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round423-instruments/grade-the-422-cures.mjs",
+        "line": 124,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs",
+        "line": 66,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs",
+        "line": 209,
+        "argv": "'-C', REPO, 'diff', 'HEAD', '--stat', '--', B_REL, INSTR_REL",
+        "slot": "diff",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+        "line": 243,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round441-instruments/cripple-and-regrade.mjs",
+        "line": 167,
+        "argv": "'-C', join(HERE, '..', '..', '..'), 'diff', '--name-only', 'HEAD'",
+        "slot": "diff",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round445-capability-test/klatch-capability-test.mjs",
+        "line": 147,
+        "argv": "'-C', dir, 'rev-parse', '--short', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+        "line": 499,
+        "argv": "'-C', REPO, 'cat-file', '-e', `${REV}:${p}`",
+        "slot": "cat-file",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round453-instruments/pin450/lib/verdict.mjs",
+        "line": 283,
+        "argv": "'-C', repo, 'ls-files', '--error-unmatch', relative(repo, abs)",
+        "slot": "ls-files",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round464-instruments/grade-the-lib-mjs-gate.mjs",
+        "line": 94,
+        "argv": "'-C', REPO, 'status', '--porcelain', '--', 'scripts/lib'",
+        "slot": "status",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/round464-instruments/verify-theseus-two-eights.mjs",
+        "line": 19,
+        "argv": "'-C', REPO, 'log', rev, `--since=${since}`, '--name-only', '--format='",
+        "slot": "log",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/unit-307c4-blast-radius-2026-10-27/cell-attribution.mjs",
+        "line": 29,
+        "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+        "slot": "rev-parse",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/unit-464bucket-2026-11-01/grade-his-attrib-gate.mjs",
+        "line": 99,
+        "argv": "'-C', LIVE, 'status', '--porcelain', '--', 'packages/', 'scripts/'",
+        "slot": "status",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/unit-464grep-2026-11-01/lift-reader.mjs",
+        "line": 26,
+        "argv": "'-C', REPO, 'show', `${SRC_REV}:${SRC_PATH}`",
+        "slot": "show",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      },
+      {
+        "file": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+        "line": 75,
+        "argv": "'-C', REPO, 'show', `${BASELINE_REV}:${CHECKER_PATH}`",
+        "slot": "show",
+        "behindNonLiteral": true,
+        "reason": null,
+        "inVocab": true
+      }
+    ]
+  },
+  "unknownSlot": {
+    "count": 253,
+    "reasons": {
+      "non-literal in option position": 224,
+      "no non-flag position": 29
+    },
+    "sample": [
+      {
+        "file": "docs/research/lib/attested-rounds.mjs",
+        "line": 550,
+        "argv": "'-C', repo, ...args",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs",
+        "line": 202,
+        "argv": "${liveIdents.join(', ')}",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round397-instruments/record-drives.mjs",
+        "line": 148,
+        "argv": "",
+        "slot": null,
+        "behindNonLiteral": false,
+        "reason": "no non-flag position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+        "line": 644,
+        "argv": "",
+        "slot": null,
+        "behindNonLiteral": false,
+        "reason": "no non-flag position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round405-instruments/census-the-pin-population.mjs",
+        "line": 260,
+        "argv": "\",                                                                             \n  \"  'show',\",\n  \"  `${PIN}:docs/research/round405-instruments/a-path-long-enoug",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round412-instruments/explore-the-ternary-neighbourhood.mjs",
+        "line": 16,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round414-instruments/grade-the-refusing-half-and-reconcile-the-ten.mjs",
+        "line": 40,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round415-instruments/census-the-index-keyed-population.mjs",
+        "line": 187,
+        "argv": "\",\n  \"  'ls-files',\",\n  \"  'docs/research',\",\n  \"",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "line": 66,
+        "argv": "",
+        "slot": null,
+        "behindNonLiteral": false,
+        "reason": "no non-flag position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "line": 99,
+        "argv": "...TREE_TOKENS, rev, '--', ...pathspecs",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "line": 103,
+        "argv": "...IDX_TOKENS, ...pathspecs",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs",
+        "line": 43,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs",
+        "line": 46,
+        "argv": "",
+        "slot": null,
+        "behindNonLiteral": false,
+        "reason": "no non-flag position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/drive-his-419.mjs",
+        "line": 30,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/drive-his-419.mjs",
+        "line": 98,
+        "argv": "rec",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/grade-the-418-repair.mjs",
+        "line": 45,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/his-old-cell-is-keyed-on-head.mjs",
+        "line": 55,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/tool-surface-is-a-scope-label-not-a-censused-surface.mjs",
+        "line": 45,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round420-instruments/tool-surface-is-a-scope-label-not-a-censused-surface.mjs",
+        "line": 48,
+        "argv": "",
+        "slot": null,
+        "behindNonLiteral": false,
+        "reason": "no non-flag position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round421-instruments/grade-the-420-repair.mjs",
+        "line": 65,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round422-instruments/drive-his-421.mjs",
+        "line": 60,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round422-instruments/his-census-only-21-is-ungated.mjs",
+        "line": 83,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round422-instruments/his-scope-census-cannot-see-a-hoisted-pattern.mjs",
+        "line": 80,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round423-instruments/grade-the-422-cures.mjs",
+        "line": 88,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      },
+      {
+        "file": "docs/research/round424-instruments/an-exit-code-is-not-the-gate-that-fired.mjs",
+        "line": 81,
+        "argv": "'-C', REPO, ...a",
+        "slot": null,
+        "behindNonLiteral": true,
+        "reason": "non-literal in option position",
+        "inVocab": false
+      }
+    ]
+  },
+  "confound": {
+    "subs": [
+      "prune"
+    ],
+    "sites": [
+      {
+        "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+        "line": 100,
+        "sub": "prune",
+        "argv": "'worktree', 'prune'"
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "id": "Q0",
+      "claim": "arm-stream-pin.mjs:154 resolves to reset",
+      "expect": "reset",
+      "actual": "reset",
+      "hit": true
+    },
+    {
+      "id": "Q1",
+      "claim": "probe-the-header…:100 resolves to worktree, not prune",
+      "expect": "worktree",
+      "actual": "worktree",
+      "hit": true
+    },
+    {
+      "id": "Q2",
+      "claim": "git argvs whose subcommand sits behind a non-literal position >= 50",
+      "expect": ">=50",
+      "actual": 141,
+      "hit": true
+    },
+    {
+      "id": "Q3",
+      "claim": "distinct corrected-SLOT subcommands > run 1's 22",
+      "expect": ">22",
+      "actual": 23,
+      "hit": true
+    },
+    {
+      "id": "Q4",
+      "claim": "confound >= 1 and prune among its members",
+      "expect": ">=1 incl prune",
+      "actual": "1 [prune]",
+      "hit": true
+    },
+    {
+      "id": "Q5",
+      "claim": "corrected-SLOT files between 288 and 365",
+      "expect": "288..365",
+      "actual": 366,
+      "hit": false
+    }
+  ],
+  "hits": 5,
+  "total": 6,
+  "packagesDiffEmpty": true,
+  "packagesDiff": ""
+}

@@ -1,0 +1,16 @@
+
+unit-589vocab ADDENDUM — 5 of 6 predictions landed
+  population 718 .mjs under docs/research
+  corrected SLOT: 23 subs / 366 files / 1179 sites   (run 1: 22 subs / 288 files)
+  WIDE, same run: 24 subs / 366 files
+  subcommand behind a non-literal position: 141 argvs
+  slot unresolved: 253 argvs  {"non-literal in option position":224,"no non-flag position":29}
+  confound (WIDE sees, SLOT does not): 1 [prune]
+  packages/ diff empty: true
+  HIT  Q0  arm-stream-pin.mjs:154 resolves to reset | expect reset | actual reset
+  HIT  Q1  probe-the-header…:100 resolves to worktree, not prune | expect worktree | actual worktree
+  HIT  Q2  git argvs whose subcommand sits behind a non-literal position >= 50 | expect >=50 | actual 141
+  HIT  Q3  distinct corrected-SLOT subcommands > run 1's 22 | expect >22 | actual 23
+  HIT  Q4  confound >= 1 and prune among its members | expect >=1 incl prune | actual 1 [prune]
+  MISS Q5  corrected-SLOT files between 288 and 365 | expect 288..365 | actual 366
+

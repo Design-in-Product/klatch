@@ -1,0 +1,1271 @@
+[
+  {
+    "file": "docs/research/lib/verdict.mjs",
+    "line": 726,
+    "argv": "'-C', repo, 'ls-files', '--error-unmatch', relative(repo, abs)",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round418-instruments/installed-sdk-and-sec4-by-shape.mjs",
+    "line": 86,
+    "argv": "'-C', REPO, 'log', '-1', '--format=%h %an %ad', '--date=short', '--', 'package-lock.json'",
+    "slot": "log",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round419-instruments/drive-his-418.mjs",
+    "line": 31,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+    "line": 61,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+    "line": 97,
+    "argv": "'-C', REPO, 'show', `${rev}:${GRADED_REL}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round419-instruments/grade-the-417-repairs.mjs",
+    "line": 99,
+    "argv": "'-C', REPO, 'log', '--format=%H', '--', GRADED_REL",
+    "slot": "log",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round420-instruments/his-old-cell-is-keyed-on-head.mjs",
+    "line": 177,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round421-instruments/grade-the-420-repair.mjs",
+    "line": 103,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+    "line": 82,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+    "line": 491,
+    "argv": "'-C', REPO, 'diff', '--stat', '--', INSTR_REL",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+    "line": 494,
+    "argv": "'-C', REPO, 'status', '--porcelain', '--', 'docs/research'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round423-instruments/grade-the-422-cures.mjs",
+    "line": 124,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs",
+    "line": 66,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs",
+    "line": 209,
+    "argv": "'-C', REPO, 'diff', 'HEAD', '--stat', '--', B_REL, INSTR_REL",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+    "line": 243,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round441-instruments/cripple-and-regrade.mjs",
+    "line": 167,
+    "argv": "'-C', join(HERE, '..', '..', '..'), 'diff', '--name-only', 'HEAD'",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round445-capability-test/klatch-capability-test.mjs",
+    "line": 147,
+    "argv": "'-C', dir, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+    "line": 499,
+    "argv": "'-C', REPO, 'cat-file', '-e', `${REV}:${p}`",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round453-instruments/pin450/lib/verdict.mjs",
+    "line": 283,
+    "argv": "'-C', repo, 'ls-files', '--error-unmatch', relative(repo, abs)",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round464-instruments/grade-the-lib-mjs-gate.mjs",
+    "line": 94,
+    "argv": "'-C', REPO, 'status', '--porcelain', '--', 'scripts/lib'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/round464-instruments/verify-theseus-two-eights.mjs",
+    "line": 19,
+    "argv": "'-C', REPO, 'log', rev, `--since=${since}`, '--name-only', '--format='",
+    "slot": "log",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-307c4-blast-radius-2026-10-27/cell-attribution.mjs",
+    "line": 29,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464bucket-2026-11-01/grade-his-attrib-gate.mjs",
+    "line": 99,
+    "argv": "'-C', LIVE, 'status', '--porcelain', '--', 'packages/', 'scripts/'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464grep-2026-11-01/lift-reader.mjs",
+    "line": 26,
+    "argv": "'-C', REPO, 'show', `${SRC_REV}:${SRC_PATH}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+    "line": 75,
+    "argv": "'-C', REPO, 'show', `${BASELINE_REV}:${CHECKER_PATH}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+    "line": 274,
+    "argv": "'-C', REPO, 'ls-tree', '-r', '--name-only', BASELINE_REV",
+    "slot": "ls-tree",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+    "line": 290,
+    "argv": "'-C', REPO, 'show', `${BASELINE_REV}:${f}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464reach-2026-10-31/why-zero-price.mjs",
+    "line": 25,
+    "argv": "'-C', REPO, 'show', `${BASELINE_REV}:${CHECKER_PATH}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464t2-population-2026-10-28/drive.mjs",
+    "line": 42,
+    "argv": "'-C', HERE, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464t2-reaim-2026-10-28/grade-the-credit-key.mjs",
+    "line": 70,
+    "argv": "'-C', import.meta.dirname, 'rev-parse', '--show-toplevel'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464t2-reaim-2026-10-28/recon-credit-provenance.mjs",
+    "line": 43,
+    "argv": "'-C', import.meta.dirname, 'rev-parse', '--show-toplevel'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-464t2-surface-2026-10-28/drive.mjs",
+    "line": 42,
+    "argv": "'-C', HERE, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465armd-2026-11-07/drive-probe.mjs",
+    "line": 43,
+    "argv": "'-C', REPO, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465armd-2026-11-07/drive-probe.mjs",
+    "line": 46,
+    "argv": "'-C', REPO, 'status', '--short', '--', 'packages/', 'scripts/'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465attestdenial-2026-11-12/grade-the-denial-rekey.mjs",
+    "line": 168,
+    "argv": "'-C', REPO, 'merge-base', '--is-ancestor', REV_PRIOR, REV_NOW",
+    "slot": "merge-base",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465guard374-2026-11-08/drive-cells.mjs",
+    "line": 86,
+    "argv": "'-C', REPO, 'show', `${CURE_BASE}:${SUBJECT_REL}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465guard374-2026-11-08/drive-cells.mjs",
+    "line": 93,
+    "argv": "'-C', REPO, 'show', `${subjectArg}:${SUBJECT_REL}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465guard375-2026-11-09/grade.mjs",
+    "line": 56,
+    "argv": "'-C', REPO, 'show', `${rev}:${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465headpop-2026-11-14/arm-headpop-a.mjs",
+    "line": 51,
+    "argv": "'-C', ROOT, 'cat-file', '--batch'",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465headpop-2026-11-14/arm-headpop-b.mjs",
+    "line": 40,
+    "argv": "'-C', ROOT, 'cat-file', '--batch'",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465headpop-2026-11-14/arm-headpop-c.mjs",
+    "line": 45,
+    "argv": "'-C', ROOT, 'cat-file', '--batch'",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465plant-2026-11-10/screen-added-declaration.mjs",
+    "line": 51,
+    "argv": "'-C', REPO, 'show', `${rev}:${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465plant-2026-11-10/screen-added-declaration.mjs",
+    "line": 175,
+    "argv": "'-C', REPO, 'log', '-1', '--format=%h %an %ad %s', '--date=iso', r",
+    "slot": "log",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465plant-2026-11-10/screen-added-declaration.mjs",
+    "line": 280,
+    "argv": "'-C', REPO, 'diff', '--name-only', B, C, '--', 'scripts/'",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465readerset-2026-11-14/arm-readerset-b.mjs",
+    "line": 194,
+    "argv": "'-C', ROOT, 'cat-file', '--batch'",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465readerset-2026-11-14/arm-readerset-c.mjs",
+    "line": 150,
+    "argv": "'-C', ROOT, 'cat-file', '--batch'",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465rekey374-2026-11-09/grade.mjs",
+    "line": 59,
+    "argv": "'-C', REPO, 'show', `${rev}:${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465rekey377-2026-11-09/grade-the-headline-rekey.mjs",
+    "line": 58,
+    "argv": "'-C', REPO, 'show', `${BASE}:${SUBJECT}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465screen-2026-11-10/screen-declaring-file.mjs",
+    "line": 245,
+    "argv": "'-C', REPO, 'show', `${rev}:scripts/${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465widen-2026-11-10/posthoc-all-routes.mjs",
+    "line": 105,
+    "argv": "'-C', REPO, 'ls-files', 'scripts/probe-round377*.mts'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-465widen-2026-11-10/widen-key.mjs",
+    "line": 142,
+    "argv": "'-C', REPO, 'ls-files', 'scripts/probe-round377*.mts'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-466limitreach-2026-11-15/arm-limitreach-a.mjs",
+    "line": 176,
+    "argv": "\"-C\", REPO_ROOT, \"ls-tree\", \"-r\", \"--name-only\", rev, \"--\", SELFDIR",
+    "slot": "ls-tree",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-475arrowrefusal-2026-11-18/arm-arrowrefusal-a.mjs",
+    "line": 40,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-475arrowrefusal-2026-11-18/drive2-diagnose.mjs",
+    "line": 22,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs",
+    "line": 55,
+    "argv": "'-C', ROOT, 'show', `${PRECURE_REV}:scripts/lib/decl-body.mjs`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs",
+    "line": 85,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-c-pinfigures.mjs",
+    "line": 88,
+    "argv": "'-C', ROOT, 'show', `${PUBLISHED_REV}:${rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-479braceslicekeys-2026-11-18/arm-braceslicekeys-a.mjs",
+    "line": 150,
+    "argv": "'-C', ROOT, 'merge-base', '--is-ancestor', h, PUBLISHING_REV",
+    "slot": "merge-base",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-479braceslicekeys-2026-11-18/arm-braceslicekeys-b.mjs",
+    "line": 143,
+    "argv": "'-C', ROOT, 'check-ignore', '-v', p",
+    "slot": "check-ignore",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-480guardorder-2026-11-18/arm-b.mjs",
+    "line": 45,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-480guardorder-2026-11-18/arm.mjs",
+    "line": 75,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs",
+    "line": 138,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-482floorceiling-2026-11-19/arm.mjs",
+    "line": 118,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-482floorceiling-2026-11-19/posthoc-quoted-fixtures.mjs",
+    "line": 126,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-482floorceiling-2026-11-19/posthoc-string-bodies.mjs",
+    "line": 72,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-483columnnarrow-2026-11-19/arm-columnnarrow.mjs",
+    "line": 177,
+    "argv": "'-C', ROOT, 'diff', '--name-only', `${CHECKPOINT}..HEAD`",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/arm.mjs",
+    "line": 103,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/cripple-span-extension.mjs",
+    "line": 115,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-drift-cured.mjs",
+    "line": 52,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-drift-cured.mjs",
+    "line": 56,
+    "argv": "'-C', ROOT, 'diff', '--name-only', '--diff-filter=A', `${REV}..HEAD`",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-readings-unmoved.mjs",
+    "line": 31,
+    "argv": "'-C', ROOT, 'show', `${REV}:scripts/lib/strip-source.mjs`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-readings-unmoved.mjs",
+    "line": 65,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-486markerstale-2026-11-19/arm-markerstale.mjs",
+    "line": 175,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-486markerstale-2026-11-19/posthoc-whose-seven.mjs",
+    "line": 71,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-486markerstale-2026-11-19/posthoc-whose-seven.mjs",
+    "line": 92,
+    "argv": "'-C', ROOT, 'cat-file', '-e', `${rev}:${rel}`",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-486markerstale-2026-11-19/posthoc-whose-seven.mjs",
+    "line": 99,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', REV",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-487markerreport-2026-11-19/drive0.mjs",
+    "line": 21,
+    "argv": "'-C', ROOT, 'show', `${REV}:scripts/verify-decl-body-slicers.mjs`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-487markerreport-2026-11-19/posthoc-declared-vs-quoted.mjs",
+    "line": 57,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+    "line": 133,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+    "line": 198,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+    "line": 462,
+    "argv": "'-C', ROOT, 'status', '--porcelain', 'scripts', 'packages'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-491partitionbuild-2026-11-20/cripple-partitionbuild.mjs",
+    "line": 70,
+    "argv": "'-C', ROOT, 'show', `${PREREG_REV}:scripts/verify-decl-body-slicers.mjs`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-496guardkeyreach-2026-11-21/posthoc-verdict-terminal-rekey.mjs",
+    "line": 36,
+    "argv": "'-C', HERE, 'rev-parse', '--show-toplevel'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs",
+    "line": 25,
+    "argv": "'-C', HERE, 'rev-parse', '--show-toplevel'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 115,
+    "argv": "'-C', ROOT, 'add', '-N', a1rel",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 130,
+    "argv": "'-C', ROOT, 'add', '-N', rel",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 154,
+    "argv": "'-C', ROOT, 'reset', '-q', '--', rel",
+    "slot": "reset",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 158,
+    "argv": "'-C', ROOT, 'status', '--porcelain'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 166,
+    "argv": "'-C', ROOT, 'ls-files', '--error-unmatch', rel",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+    "line": 197,
+    "argv": "'-C', ROOT, 'check-ignore', '-q', join(SCRATCH, 'x')",
+    "slot": "check-ignore",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-502streampin-2026-11-22/posthoc-landing.mjs",
+    "line": 50,
+    "argv": "'-C', ROOT, 'rev-parse', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-505markedabsentpair-2026-11-22/posthoc-line-citations.mjs",
+    "line": 26,
+    "argv": "'-C', ROOT, 'show', `${rev}:${GATE_REL}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-505markedabsentpair-2026-11-22/posthoc-line-citations.mjs",
+    "line": 52,
+    "argv": "'-C', ROOT, 'grep', '-n', '--', STALE_FILTER",
+    "slot": "grep",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+    "line": 84,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 76,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 87,
+    "argv": "'-C', ROOT, '-c', 'core.quotePath=false', 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 89,
+    "argv": "'-C', ROOT, 'ls-files', '-z'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 92,
+    "argv": "'-C', ROOT, 'ls-files', '-z'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 116,
+    "argv": "'-C', SYN, 'init', '-q'",
+    "slot": "init",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 129,
+    "argv": "'-C', SYN, 'add', '--', cell.rel",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+    "line": 130,
+    "argv": "'-C', SYN, 'ls-files', '-z'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+    "line": 79,
+    "argv": "'-C', SYN, 'init', '-q'",
+    "slot": "init",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+    "line": 89,
+    "argv": "'-C', SYN, 'add', '--', cell.rel",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+    "line": 90,
+    "argv": "'-C', SYN, 'ls-files', '-z'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+    "line": 51,
+    "argv": "'-C', SYN, 'init', '-q'",
+    "slot": "init",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+    "line": 54,
+    "argv": "'-C', SYN, 'add', '--', rel",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "line": 79,
+    "argv": "'-C', ROOT, 'ls-files', '-z'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "line": 121,
+    "argv": "'-C', ROOT, 'ls-tree', '-r', '--name-only', '-z', commit",
+    "slot": "ls-tree",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "line": 128,
+    "argv": "'-C', ROOT, 'show', `${commit}:${rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "line": 194,
+    "argv": "'-C', ROOT, 'show', `${PRE_REG_COMMIT}:${hit.rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+    "line": 220,
+    "argv": "'-C', ROOT, 'show', `${PRE_REG_COMMIT}:${victim.rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/confirm-landed.mjs",
+    "line": 47,
+    "argv": "'-C', ROOT, 'show', `${PRE_REG_COMMIT}:${GATE_REL}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/posthoc-anchor-census.mjs",
+    "line": 41,
+    "argv": "'-C', ROOT, 'show', `${PRE_REG_COMMIT}:${rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-511readcountname-2026-11-24/posthoc-matcher-vs-prose.mjs",
+    "line": 40,
+    "argv": "'-C', ROOT, 'show', `${PRE_REG_COMMIT}:${rel}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/arm-consumernull.mjs",
+    "line": 45,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/arm-consumernull.mjs",
+    "line": 268,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs",
+    "line": 46,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs",
+    "line": 167,
+    "argv": "'-C', ROOT, 'status', '--porcelain'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-helper-resolution.mjs",
+    "line": 203,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs",
+    "line": 99,
+    "argv": "'-C', ROOT, 'show', `${commit}:${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs",
+    "line": 130,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-nonliteral-matchers.mjs",
+    "line": 190,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs",
+    "line": 94,
+    "argv": "'-C', ROOT, 'cat-file', '-e', `${commit}:${path}`",
+    "slot": "cat-file",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs",
+    "line": 136,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+    "line": 111,
+    "argv": "'-C', ROOT, 'show', `${commit}:${path}`",
+    "slot": "show",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+    "line": 142,
+    "argv": "'-C', ROOT, 'ls-files'",
+    "slot": "ls-files",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-513consumernull-2026-11-24/posthoc-shape-classes.mjs",
+    "line": 253,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs",
+    "line": 41,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs",
+    "line": 307,
+    "argv": "'-C', ROOT, 'diff', '--stat', 'HEAD', '--', 'packages/', 'scripts/'",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-515keyekp-2026-11-25/posthoc-source-subject.mjs",
+    "line": 35,
+    "argv": "'-C', ROOT, 'rev-parse', '--short', 'HEAD'",
+    "slot": "rev-parse",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-515keyekp-2026-11-25/posthoc-source-subject.mjs",
+    "line": 197,
+    "argv": "'-C', ROOT, 'diff', '--stat', 'HEAD', '--', 'packages/', 'scripts/'",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+    "line": 96,
+    "argv": "'-C', REPO, 'checkout', '--', CLIENT, INDEX",
+    "slot": "checkout",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+    "line": 97,
+    "argv": "'-C', REPO, 'diff', '--stat', '--', CLIENT, INDEX",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+    "line": 139,
+    "argv": "'-C', REPO, 'status', '--short'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+    "line": 96,
+    "argv": "'-C', REPO, 'checkout', '--', CLIENT, INDEX",
+    "slot": "checkout",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+    "line": 97,
+    "argv": "'-C', REPO, 'diff', '--stat', '--', CLIENT, INDEX",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+    "line": 139,
+    "argv": "'-C', REPO, 'status', '--short'",
+    "slot": "status",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-582license-2026-12-06/license-verbatim.mjs",
+    "line": 154,
+    "argv": "'-C', REPO, 'grep', '-cIi', '-e', pattern, '--', '.'",
+    "slot": "grep",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-582license-2026-12-06/license-verbatim.mjs",
+    "line": 197,
+    "argv": "'-C', REPO, 'diff', '--stat', 'HEAD', '--', 'packages/'",
+    "slot": "diff",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+    "line": 170,
+    "argv": "'-C', d, 'checkout', '--', 'f'",
+    "slot": "checkout",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  },
+  {
+    "file": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+    "line": 173,
+    "argv": "'-C', scratch, 'add', '-A'",
+    "slot": "add",
+    "behindNonLiteral": true,
+    "reason": null,
+    "inVocab": true
+  }
+]
