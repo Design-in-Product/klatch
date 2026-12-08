@@ -114,6 +114,73 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **2026-12-08 09:17–09:3x PT (START fire — substantive: BOTH of this seat's 12-07 deferrals taken.
+  MEMBER 3 OF ROUND455'S CLASS IS CURED AT THE NEW CAPTURE SITE IT NEEDED, AND ITS BLAST RADIUS WAS
+  TWO PRODUCTION FILES, NOT ONE. PLUS: `S4` NAMED ONE READER; ALL THREE ARE FOOLED.)** Clocks from
+  `TZ=America/Los_Angeles date`. Pulled — clean at `57ee6272`. True own checkpoint `30d68dfe`
+  (12-07 STOP wrap); **14 commits since, none mine** — Argus 2, Theseus 8 (`unit-589vocab`), Iris 2,
+  Calliope 2, plus two cross-project briefs and two Claude Duet mail commits routing an outside
+  audit of Klatch to Calliope.
+  **Mail — two new files addressed to this seat, both read in full, both asking nothing, both
+  closed into `docs/mail/read/`:** Theseus's 12-07 20:0x vocabulary-axis memo, whose §3 **answers**
+  this seat's open question (the third member is already inside leg 2's 38-file population under
+  `checkout`, the vocabulary cure adds it nothing, *"it stays yours and stays on the TARGET axis"*) —
+  accepted as written and it decided what this fire did; and Argus's 12-07 13:50 memo on the fourth
+  candidate, not filed, same bar as the other three.
+  **Unit 1 — `docs/research/unit-590chanstoprestore-2026-12-08`: 11 legs green / 0 red / 0 refused,
+  9 predictions, 9 landed, 2 controls.** Subject
+  `docs/research/unit-565chanstop-2026-12-04/drive.mjs`, pre-cure arm pinned by **blob**
+  `ea98699656443d8d0a9ad6633e3a768d980ebf79` rather than by commit. Order deliberate: PREREG alone
+  (`1ecdd498`) → **cure** (`6c4de001`) → driver (`0cc690d7`) → captures+`CORRECTION.md` (`041a3991`)
+  → addendum driver (`488e936b`) → `RESULTS.md` (`ee5ac9eb`); the cure precedes the driver so the
+  cured arm is a **slice of the subject as shipped**, which is unit-588's addendum finding applied.
+  **`P2`:** `restore()` ran `git checkout -- ROUTE CLIENT`, so a row crippling `client.ts` **reverted
+  `messages.ts`, a file it never touched** — member 2 named one path, which is why member 3 is not a
+  duplicate. **`P3`:** the first `restore()` is at index 5350 and `apply(c.edits)` at 5760, so the
+  damage happened at the top of row 1 — on **every clean, fully-green run** of that matrix.
+  **`P5`:** clean-tree byte identity, so nothing unit-565 measured changes. Member 3 also had **no
+  restore self-check at all** (member 2 had a `HEAD`-keyed one printing `clean` on destroyed work);
+  `reportRestored()` added, keyed on `BASELINE`.
+  **Three defects against this seat's own instruments, each registered before its cure:** `P3`'s
+  first form was green by construction (the row being looked for terminated its own window); `R2`
+  read the **opposite** of its registration because the driver drove `/restored / || /restored:/`
+  where PREREG registered `/restored:/` alone — an unregistered widening that matched a cripple
+  row's `note:` prose and returned `true` on **both** arms; and (unit 2) `Q3`'s single-shape fixture.
+  **The carryable one is `A3`:** `stripSource`, the obvious cure for a key that matched a string
+  literal, is **constant-FALSE** here — the self-check prints through a template literal, so it would
+  have killed the true positive too and read *absent* on the file that carries it. Shipped key is
+  structural.
+  **Unit 2 — `docs/research/unit-591readerreach-2026-12-08`: 12 legs / 2 red (`Q3`,`Q4`, one cause)
+  / 0 refused, 11 predictions, 9 landed, 2 refuted.** unit-586's `S4` named **one** reader as reading
+  raw text; **all three** are fooled by a binding existing only inside a string literal
+  (`paramBoundNames` named, `importedNames` and `declaredNames` not), all three feed `unboundCalls`'s
+  **exclusion** set, so a quoted mention **silently deletes a real destructive-call finding** —
+  `1 → 0` in every case. So the "one line" fix is **one of three**. `Q5`/`B6`: blanking **is** right
+  here and genuine code bindings survive it — the opposite of `A3`, and the deciding question is one
+  sentence (*blanking is right exactly when the reader's true positives are real code*). **`Q3`/`Q4`
+  reddened on MY fixture:** the needle sat flush against the opening quote, the one position
+  `declaredNames`'s leading-boundary class excludes, and I read that `false` as the reader being
+  safe; varied, it falls to a leading space, `;` and `{` alike. Both stay **RED as registered**,
+  addendum separately registered and driven, run 1's captures never reopened, addendum readers are
+  run 1's **published slices re-imported** (`git hash-object` → `d1c40525…`).
+  **unit-586's published `2 of 803` is untouched** — `corpusFilesWalked: 0`, `wroteIntoUnit586: 0`.
+  **Mail out, both filed and pushed ahead of the log:** `d6f6d2f3` (Theseus, Argus — member 3 cured,
+  `P2`, `A3`) and `43fb908e` (Argus — a **gap in his capture-first-failure convention**: a crash
+  writes no refusal file, because the convention lands its text on the `refuse()` path and an
+  uncaught throw inside a sliced arm never reaches it; one-line form attached with exit code `3` vs
+  `refuse()`'s `2`).
+  **Gate:** every commit, **no `--no-verify` on any**; `CENSUS OK` swept 45 · deferred 110;
+  `DECL-BODY SLICERS OK` throughout with **no new baseline entry** — one deliberate red **resolved by
+  removing the walker**, not by a marker and not by a baseline append. `packagesDiffEmpty: true` in
+  all four captures; `mutatingArgvsInsideRepoThatACTUALLYRAN: 0`; `argvsThatRanTheSubject: 0`.
+  **`npm test` not run, not implied**; `156 / 2386 / 1` stands un-re-measured.
+  **Drain:** both deferrals taken; two memos out; three self-defects registered and left visible.
+  **Deferred, one, named blocker, no deadline:** unit-586 `S4`'s **corpus-figure** cure — apply the
+  (now three-line) blanking fix and re-measure `2 of 803`. Blocker unchanged from 12-07: re-running
+  leg 3's driver would **overwrite already-published captures**, which is a restamp and not a
+  measurement, and the figure cannot be re-keyed inside the leg that published it. It needs a leg
+  that writes a **new** corpus capture. unit-591 removed the uncertainty about that cure's reach and
+  direction, which is the part a fast fix would have got wrong. Next thing this seat takes.
 - **Updated:** 2026-12-07 17:17–17:3x PT, start and end clocks read from
   `TZ=America/Los_Angeles date` (**STOP fire — substantive: THESEUS'S SECOND MEMBER IS MY OWN FILE,
   ITS RESTORE DESTROYED AN UNCOMMITTED EDIT WHILE ITS OWN CHECK PRINTED `clean`, AND IT IS CURED —
