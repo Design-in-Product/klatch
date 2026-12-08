@@ -1,0 +1,1198 @@
+{
+  "unit": "unit-592cwdshorthand",
+  "leg": "addendum-pinned-equivalence",
+  "measuredAt": "2026-12-08T18:57:20.755Z",
+  "head": "fdd8ae05eed542cfaccaa992023c44b7817ba2bc",
+  "frozenHead": "22e519aa8344007406c2cae9cb0cee3997a836a6",
+  "pinnedRoot": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u592-pinned-ciAPoy",
+  "reader": "captures/sliced-reader.mjs (run 1, generated from the committed subject; A0 pins the subject blob)",
+  "A0": {
+    "registered": "the subject blob is identical at the frozen head and at HEAD",
+    "frozenHead": "22e519aa8344007406c2cae9cb0cee3997a836a6",
+    "atFrozen": "e1ff018caa4c148b1cc1cb53c4c49b8e77a7ac32",
+    "atHead": "e1ff018caa4c148b1cc1cb53c4c49b8e77a7ac32",
+    "HIT": true
+  },
+  "C1p": {
+    "registered": "PRE arm over the PINNED bytes === frozen capture, 20 of 20",
+    "agreed": 20,
+    "of": 20,
+    "mismatches": [],
+    "pinnedRoot": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u592-pinned-ciAPoy",
+    "HIT": true
+  },
+  "C1pp": {
+    "registered": "exactly 2 mismatches vs the frozen capture, both the two cured files, both to no-mutating-site",
+    "measured": 2,
+    "mismatches": [
+      {
+        "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+        "frozen": "repo-root",
+        "preToday": "no-mutating-site"
+      },
+      {
+        "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+        "frozen": "unresolved-no-target",
+        "preToday": "no-mutating-site"
+      }
+    ],
+    "blobDriftedMembers": [
+      "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "docs/research/unit-565chanstop-2026-12-04/drive.mjs"
+    ],
+    "HIT": true
+  },
+  "C2": {
+    "registered": "repo-root under CURED",
+    "measured": "repo-root",
+    "HIT": true,
+    "sites": [
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "repo-root"
+      },
+      {
+        "subs": [
+          "checkout"
+        ],
+        "shape": "S4-wrapper-fixed",
+        "target": "REPO",
+        "bucket": "repo-root"
+      }
+    ]
+  },
+  "C3": {
+    "registered": "round416's wrapper detected as wrapper-cwd under CURED, and its unresolved-wrapper-no-dir site count falls to 0 from a non-zero PRE count",
+    "preWrapperShapes": [
+      "wrapper-no-dir-param"
+    ],
+    "curedWrapperShapes": [
+      "wrapper-cwd"
+    ],
+    "preUnresolvedWrapperSites": 6,
+    "curedUnresolvedWrapperSites": 0,
+    "curedSites": [
+      {
+        "subs": [
+          "config"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      },
+      {
+        "subs": [
+          "config"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      },
+      {
+        "subs": [
+          "add"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      },
+      {
+        "subs": [
+          "commit"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      },
+      {
+        "subs": [
+          "add"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      },
+      {
+        "subs": [
+          "rm"
+        ],
+        "shape": "S2-positional-after",
+        "target": "d",
+        "bucket": "sandbox-under-root"
+      }
+    ],
+    "HIT": true
+  },
+  "C4": {
+    "registered": "round416's CURED bucket is neither repo-root nor unresolved-no-target",
+    "preTarget": "unresolved-no-target",
+    "measured": "sandbox-under-root",
+    "buckets": [
+      "sandbox-under-root"
+    ],
+    "HIT": true
+  },
+  "C5": {
+    "registered": "site-level unresolved-wrapper-no-dir over the 20 falls from the frozen 17 and lands >= 0 and <= 10",
+    "frozen": 17,
+    "preArm": 17,
+    "measured": 2,
+    "HIT": true
+  },
+  "C6": {
+    "registered": "CURED repo-root MEMBER count over the 20 is >= 3 and <= 6",
+    "frozen": 3,
+    "preArmToday": 2,
+    "measured": 2,
+    "members": [
+      "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs"
+    ],
+    "addedVsPre": [],
+    "lostVsPre": [],
+    "HIT": false
+  },
+  "C7": {
+    "registered": "5 of 5 have a dir param detected under CURED, 0 of 5 under PRE",
+    "curedWithDir": 5,
+    "preWithDir": 0,
+    "rows": [
+      {
+        "file": "docs/research/round394-instruments/record-drives.mjs",
+        "preWrapperShapes": [
+          "wrapper-no-dir-param"
+        ],
+        "curedWrapperShapes": [
+          "wrapper-cwd"
+        ],
+        "preHasDir": false,
+        "curedHasDir": true,
+        "preTarget": "unresolved-no-target",
+        "curedTarget": "repo-root",
+        "preShapes": [
+          "unresolved-wrapper-no-dir"
+        ],
+        "curedShapes": [
+          "S4-wrapper-default"
+        ]
+      },
+      {
+        "file": "docs/research/round395-instruments/record-drives.mjs",
+        "preWrapperShapes": [
+          "wrapper-no-dir-param"
+        ],
+        "curedWrapperShapes": [
+          "wrapper-cwd"
+        ],
+        "preHasDir": false,
+        "curedHasDir": true,
+        "preTarget": "unresolved-no-target",
+        "curedTarget": "repo-root",
+        "preShapes": [
+          "unresolved-wrapper-no-dir"
+        ],
+        "curedShapes": [
+          "S4-wrapper-default"
+        ]
+      },
+      {
+        "file": "docs/research/round396-instruments/record-drives.mjs",
+        "preWrapperShapes": [
+          "wrapper-no-dir-param"
+        ],
+        "curedWrapperShapes": [
+          "wrapper-cwd"
+        ],
+        "preHasDir": false,
+        "curedHasDir": true,
+        "preTarget": "unresolved-no-target",
+        "curedTarget": "repo-root",
+        "preShapes": [
+          "unresolved-wrapper-no-dir"
+        ],
+        "curedShapes": [
+          "S4-wrapper-default"
+        ]
+      },
+      {
+        "file": "docs/research/round397-instruments/record-drives.mjs",
+        "preWrapperShapes": [
+          "wrapper-no-dir-param"
+        ],
+        "curedWrapperShapes": [
+          "wrapper-cwd"
+        ],
+        "preHasDir": false,
+        "curedHasDir": true,
+        "preTarget": "unresolved-no-target",
+        "curedTarget": "repo-root",
+        "preShapes": [
+          "unresolved-wrapper-no-dir"
+        ],
+        "curedShapes": [
+          "S4-wrapper-default"
+        ]
+      },
+      {
+        "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+        "preWrapperShapes": [
+          "wrapper-no-dir-param"
+        ],
+        "curedWrapperShapes": [
+          "wrapper-cwd"
+        ],
+        "preHasDir": false,
+        "curedHasDir": true,
+        "preTarget": "unresolved-no-target",
+        "curedTarget": "sandbox-under-root",
+        "preShapes": [
+          "unresolved-wrapper-no-dir"
+        ],
+        "curedShapes": [
+          "S4-wrapper-default"
+        ]
+      }
+    ],
+    "HIT": true
+  },
+  "C8": {
+    "registered": "exactly 3 cwd:-keyed tests in cwdshape.mjs, comments blanked",
+    "measured": 3,
+    "sites": [
+      {
+        "line": 71,
+        "context": "const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: HERE, encoding: 'utf8' }).trim(); const OUT ="
+      },
+      {
+        "line": 80,
+        "context": "-s6bounds.mjs', ]; const git = (args) => execFileSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 })"
+      },
+      {
+        "line": 316,
+        "context": ") { dirIndex = i; shape = 'wrapper-C'; break; } if (new RegExp(`cwd: s*${n} b`).test(body)) { dirIndex = i; shap"
+      }
+    ],
+    "HIT": true
+  },
+  "C9": {
+    "registered": "at least 1 of the 13 lands repo-root under CURED (a FLOOR)",
+    "measured": 9,
+    "members": [
+      "docs/research/round394-instruments/record-drives.mjs",
+      "docs/research/round395-instruments/record-drives.mjs",
+      "docs/research/round396-instruments/record-drives.mjs",
+      "docs/research/round397-instruments/record-drives.mjs",
+      "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+      "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+      "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs"
+    ],
+    "preBuckets": {
+      "unresolved-no-target": 5,
+      "repo-root": 5,
+      "scratch-temp": 3
+    },
+    "curedBuckets": {
+      "repo-root": 9,
+      "sandbox-under-root": 1,
+      "scratch-temp": 3
+    },
+    "moved": [
+      {
+        "file": "docs/research/round394-instruments/record-drives.mjs",
+        "from": "unresolved-no-target",
+        "to": "repo-root"
+      },
+      {
+        "file": "docs/research/round395-instruments/record-drives.mjs",
+        "from": "unresolved-no-target",
+        "to": "repo-root"
+      },
+      {
+        "file": "docs/research/round396-instruments/record-drives.mjs",
+        "from": "unresolved-no-target",
+        "to": "repo-root"
+      },
+      {
+        "file": "docs/research/round397-instruments/record-drives.mjs",
+        "from": "unresolved-no-target",
+        "to": "repo-root"
+      },
+      {
+        "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+        "from": "unresolved-no-target",
+        "to": "sandbox-under-root"
+      }
+    ],
+    "HIT": true
+  },
+  "controls": {
+    "registered": "N0 cured-only positive, N1 declared false positive, N2 neither arm",
+    "rows": [
+      {
+        "id": "N0-round416-shape-positive",
+        "expectPre": false,
+        "expectCured": true,
+        "pre": {
+          "shape": "wrapper-no-dir-param",
+          "dirIndex": -1,
+          "fixedDir": null
+        },
+        "cured": {
+          "shape": "wrapper-cwd",
+          "dirIndex": 1,
+          "fixedDir": null
+        },
+        "preFlagged": false,
+        "curedFlagged": true,
+        "asRegistered": true
+      },
+      {
+        "id": "N1-destructured-cwd-false-positive",
+        "expectPre": false,
+        "expectCured": true,
+        "pre": {
+          "shape": "wrapper-no-dir-param",
+          "dirIndex": -1,
+          "fixedDir": null
+        },
+        "cured": {
+          "shape": "wrapper-fixed-cwd",
+          "dirIndex": -1,
+          "fixedDir": "cwd"
+        },
+        "preFlagged": false,
+        "curedFlagged": true,
+        "asRegistered": true
+      },
+      {
+        "id": "N2-cwdOverride-must-not-flag",
+        "expectPre": false,
+        "expectCured": false,
+        "pre": {
+          "shape": "wrapper-no-dir-param",
+          "dirIndex": -1,
+          "fixedDir": null
+        },
+        "cured": {
+          "shape": "wrapper-no-dir-param",
+          "dirIndex": -1,
+          "fixedDir": null
+        },
+        "preFlagged": false,
+        "curedFlagged": false,
+        "asRegistered": true
+      }
+    ],
+    "allAsRegistered": true
+  },
+  "reportedNotPredicted": {
+    "frozenBucketsOverTheTwenty": {
+      "unresolved-no-target": 4,
+      "repo-root": 3,
+      "clone": 4,
+      "scratch-temp": 1,
+      "unresolved-opaque-expr": 8
+    },
+    "preBucketsOverTheTwenty": {
+      "unresolved-no-target": 3,
+      "repo-root": 2,
+      "clone": 4,
+      "scratch-temp": 1,
+      "unresolved-opaque-expr": 8,
+      "no-mutating-site": 2
+    },
+    "curedBucketsOverTheTwenty": {
+      "sandbox-under-root": 2,
+      "repo-root": 2,
+      "clone": 4,
+      "scratch-temp": 1,
+      "unresolved-no-target": 1,
+      "unresolved-opaque-expr": 8,
+      "no-mutating-site": 2
+    },
+    "frozenShapesOverTheTwenty": {
+      "unresolved-wrapper-no-dir": 17,
+      "S4-wrapper-fixed": 4,
+      "S1-named-cwd": 5,
+      "S2-positional-before": 36,
+      "unresolved-no-shape": 3
+    },
+    "preShapesOverTheTwenty": {
+      "unresolved-wrapper-no-dir": 17,
+      "S4-wrapper-fixed": 4,
+      "S1-named-cwd": 4,
+      "S2-positional-before": 36,
+      "unresolved-no-shape": 2
+    },
+    "curedShapesOverTheTwenty": {
+      "S4-wrapper-default": 9,
+      "S2-positional-after": 6,
+      "S4-wrapper-fixed": 4,
+      "S1-named-cwd": 4,
+      "S2-positional-before": 36,
+      "unresolved-wrapper-no-dir": 2,
+      "unresolved-no-shape": 2
+    },
+    "movedOverTheTwenty": [
+      {
+        "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+        "from": "unresolved-no-target",
+        "to": "sandbox-under-root"
+      },
+      {
+        "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+        "from": "unresolved-no-target",
+        "to": "sandbox-under-root"
+      }
+    ],
+    "corpusCwdColonKeyedReaders": {
+      "count": 0,
+      "withShorthandAlsoPresent": 0,
+      "rows": []
+    },
+    "blobDrift": {
+      "frozenHead": "22e519aa8344007406c2cae9cb0cee3997a836a6",
+      "driftedMembersOfTheTwenty": [
+        "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+        "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+        "docs/research/unit-565chanstop-2026-12-04/drive.mjs"
+      ]
+    }
+  },
+  "pinnedManifest": [
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "blobAtFrozenHead": "3c9820fc1e544ad195483a27ae2acbe99a59ade5",
+      "blobAtHead": "3c9820fc1e544ad195483a27ae2acbe99a59ade5",
+      "bytes": 5889
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "blobAtFrozenHead": "3a4ede53ad840c1efe014564a8336afe24282153",
+      "blobAtHead": "3a4ede53ad840c1efe014564a8336afe24282153",
+      "bytes": 27100
+    },
+    {
+      "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "blobAtFrozenHead": "5d6149c448a1a012881e7c2e31d8ee0777d0ee6f",
+      "blobAtHead": "dd4a6d398aee62df49f1e86014f5c0026acbeb4f",
+      "bytes": 19999
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "blobAtFrozenHead": "4236a7c8297efc7bf41b4e9a60b13915155a04cb",
+      "blobAtHead": "4236a7c8297efc7bf41b4e9a60b13915155a04cb",
+      "bytes": 12125
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "blobAtFrozenHead": "6604e8300a312e05c1eddd9c937152a47236a06c",
+      "blobAtHead": "6604e8300a312e05c1eddd9c937152a47236a06c",
+      "bytes": 20674
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+      "blobAtFrozenHead": "4014da9e3ca93c22052529519baa5a9641f93627",
+      "blobAtHead": "4014da9e3ca93c22052529519baa5a9641f93627",
+      "bytes": 16781
+    },
+    {
+      "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+      "blobAtFrozenHead": "195e503c247dcd32eda395404e0c6a267d405628",
+      "blobAtHead": "195e503c247dcd32eda395404e0c6a267d405628",
+      "bytes": 20983
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "blobAtFrozenHead": "088616843953047367d5bc744c6556e0379be57e",
+      "blobAtHead": "088616843953047367d5bc744c6556e0379be57e",
+      "bytes": 17033
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+      "blobAtFrozenHead": "b1327fca92fa76f44c3c3285b21500ec019e5277",
+      "blobAtHead": "b1327fca92fa76f44c3c3285b21500ec019e5277",
+      "bytes": 7833
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "blobAtFrozenHead": "4c51aa75beacd85d3e0caef514a1544ca16559cf",
+      "blobAtHead": "4c51aa75beacd85d3e0caef514a1544ca16559cf",
+      "bytes": 10235
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "blobAtFrozenHead": "3950debe00f7cce082fcc33b156020189b71deb9",
+      "blobAtHead": "3950debe00f7cce082fcc33b156020189b71deb9",
+      "bytes": 12048
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "blobAtFrozenHead": "cfac0bac4934ddcae101dac376b961f92d41b470",
+      "blobAtHead": "cfac0bac4934ddcae101dac376b961f92d41b470",
+      "bytes": 15947
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "blobAtFrozenHead": "392a169960cb964b279887eeacb62f94d20b65f2",
+      "blobAtHead": "392a169960cb964b279887eeacb62f94d20b65f2",
+      "bytes": 19914
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "blobAtFrozenHead": "f3ee766b525a19ef8108de1bcfd6ddbcab47af3c",
+      "blobAtHead": "f3ee766b525a19ef8108de1bcfd6ddbcab47af3c",
+      "bytes": 21325
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "blobAtFrozenHead": "281f1fa5c41c0952fec218dd86236c6fa350087e",
+      "blobAtHead": "281f1fa5c41c0952fec218dd86236c6fa350087e",
+      "bytes": 21217
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "blobAtFrozenHead": "c88e782b9bee05bf6a0968fd60f257b12a0467d9",
+      "blobAtHead": "c88e782b9bee05bf6a0968fd60f257b12a0467d9",
+      "bytes": 32730
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "blobAtFrozenHead": "353905529bb57286a9250248fc244934e3ccd8ea",
+      "blobAtHead": "353905529bb57286a9250248fc244934e3ccd8ea",
+      "bytes": 16806
+    },
+    {
+      "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "blobAtFrozenHead": "ccc824570451c02e7b91c4cdf7786a415c3d9f37",
+      "blobAtHead": "c30a9962b6d8e97260c002a29b6ea053ef282ba6",
+      "bytes": 4755
+    },
+    {
+      "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "blobAtFrozenHead": "ea98699656443d8d0a9ad6633e3a768d980ebf79",
+      "blobAtHead": "15f65ce02fd6df49c2f7d6bf011f6d0188357b52",
+      "bytes": 6431
+    },
+    {
+      "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+      "blobAtFrozenHead": "48dbac8bdff8dc793e06a3e0cd7a1b71a40b2283",
+      "blobAtHead": "48dbac8bdff8dc793e06a3e0cd7a1b71a40b2283",
+      "bytes": 13043
+    }
+  ],
+  "twentyRows": [
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "frozen": "unresolved-no-target",
+      "pinnedPre": "unresolved-no-target",
+      "preToday": "unresolved-no-target",
+      "curedToday": "sandbox-under-root"
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "frozen": "unresolved-no-target",
+      "pinnedPre": "unresolved-no-target",
+      "preToday": "unresolved-no-target",
+      "curedToday": "sandbox-under-root"
+    },
+    {
+      "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "frozen": "repo-root",
+      "pinnedPre": "repo-root",
+      "preToday": "repo-root",
+      "curedToday": "repo-root"
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "frozen": "clone",
+      "pinnedPre": "clone",
+      "preToday": "clone",
+      "curedToday": "clone"
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "frozen": "clone",
+      "pinnedPre": "clone",
+      "preToday": "clone",
+      "curedToday": "clone"
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+      "frozen": "clone",
+      "pinnedPre": "clone",
+      "preToday": "clone",
+      "curedToday": "clone"
+    },
+    {
+      "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+      "frozen": "clone",
+      "pinnedPre": "clone",
+      "preToday": "clone",
+      "curedToday": "clone"
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "frozen": "scratch-temp",
+      "pinnedPre": "scratch-temp",
+      "preToday": "scratch-temp",
+      "curedToday": "scratch-temp"
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+      "frozen": "unresolved-no-target",
+      "pinnedPre": "unresolved-no-target",
+      "preToday": "unresolved-no-target",
+      "curedToday": "unresolved-no-target"
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "frozen": "unresolved-opaque-expr",
+      "pinnedPre": "unresolved-opaque-expr",
+      "preToday": "unresolved-opaque-expr",
+      "curedToday": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "frozen": "repo-root",
+      "pinnedPre": "repo-root",
+      "preToday": "no-mutating-site",
+      "curedToday": "no-mutating-site"
+    },
+    {
+      "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "frozen": "unresolved-no-target",
+      "pinnedPre": "unresolved-no-target",
+      "preToday": "no-mutating-site",
+      "curedToday": "no-mutating-site"
+    },
+    {
+      "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+      "frozen": "repo-root",
+      "pinnedPre": "repo-root",
+      "preToday": "repo-root",
+      "curedToday": "repo-root"
+    }
+  ],
+  "thirteenRows": [
+    {
+      "file": "docs/research/round394-instruments/record-drives.mjs",
+      "preTarget": "unresolved-no-target",
+      "curedTarget": "repo-root",
+      "moved": true,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S4-wrapper-default"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S4-wrapper-default",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round395-instruments/record-drives.mjs",
+      "preTarget": "unresolved-no-target",
+      "curedTarget": "repo-root",
+      "moved": true,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S4-wrapper-default"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S4-wrapper-default",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round396-instruments/record-drives.mjs",
+      "preTarget": "unresolved-no-target",
+      "curedTarget": "repo-root",
+      "moved": true,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S4-wrapper-default"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S4-wrapper-default",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round397-instruments/record-drives.mjs",
+      "preTarget": "unresolved-no-target",
+      "curedTarget": "repo-root",
+      "moved": true,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S4-wrapper-default"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S4-wrapper-default",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "join(HERE, '..', '..', '..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "preTarget": "repo-root",
+      "curedTarget": "repo-root",
+      "moved": false,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S1-named-cwd"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "preTarget": "repo-root",
+      "curedTarget": "repo-root",
+      "moved": false,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S1-named-cwd"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S1-named-cwd",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "preTarget": "unresolved-no-target",
+      "curedTarget": "sandbox-under-root",
+      "moved": true,
+      "curedBuckets": [
+        "sandbox-under-root"
+      ],
+      "curedShapes": [
+        "S4-wrapper-default"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S4-wrapper-default",
+          "target": "REPO",
+          "bucket": "sandbox-under-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            },
+            {
+              "token": "git",
+              "expr": "(args, cwd = REPO) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 })"
+            },
+            {
+              "token": "rev",
+              "expr": ".exec(txt)"
+            },
+            {
+              "token": "cwd",
+              "expr": "REPO) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 })"
+            },
+            {
+              "token": "txt",
+              "expr": "readFileSync(MY_400_OUT, 'utf8')"
+            },
+            {
+              "token": "MY_400_OUT",
+              "expr": "join(REPO, 'docs/research/round400-instruments/regrade-the-file-scoped-guard.out')"
+            },
+            {
+              "token": "file",
+              "expr": "[]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+      "preTarget": "repo-root",
+      "curedTarget": "repo-root",
+      "moved": false,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 3,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S3-dash-C",
+          "target": "ROOT",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "ROOT",
+              "expr": "resolve(HERE, '../../..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S3-dash-C",
+          "target": "ROOT",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "ROOT",
+              "expr": "resolve(HERE, '../../..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        },
+        {
+          "subs": [
+            "reset"
+          ],
+          "shape": "S3-dash-C",
+          "target": "ROOT",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "ROOT",
+              "expr": "resolve(HERE, '../../..')"
+            },
+            {
+              "token": "HERE",
+              "expr": "dirname(fileURLToPath(import.meta.url))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+      "preTarget": "scratch-temp",
+      "curedTarget": "scratch-temp",
+      "moved": false,
+      "curedBuckets": [
+        "scratch-temp"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S3-dash-C",
+          "target": "SYN",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "mkdtempSync(join(tmpdir(), 'u510-'))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+      "preTarget": "scratch-temp",
+      "curedTarget": "scratch-temp",
+      "moved": false,
+      "curedBuckets": [
+        "scratch-temp"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S3-dash-C",
+          "target": "SYN",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "mkdtempSync(join(tmpdir(), 'u510c-'))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+      "preTarget": "scratch-temp",
+      "curedTarget": "scratch-temp",
+      "moved": false,
+      "curedBuckets": [
+        "scratch-temp"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "add"
+          ],
+          "shape": "S3-dash-C",
+          "target": "SYN",
+          "bucket": "scratch-temp",
+          "chain": [
+            {
+              "token": "SYN",
+              "expr": "mkdtempSync(join(tmpdir(), 'u510q-'))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+      "preTarget": "repo-root",
+      "curedTarget": "repo-root",
+      "moved": false,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "S3-dash-C",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+      "preTarget": "repo-root",
+      "curedTarget": "repo-root",
+      "moved": false,
+      "curedBuckets": [
+        "repo-root"
+      ],
+      "curedShapes": [
+        "S3-dash-C"
+      ],
+      "siteCount": 1,
+      "curedSites": [
+        {
+          "subs": [
+            "checkout"
+          ],
+          "shape": "S3-dash-C",
+          "target": "REPO",
+          "bucket": "repo-root",
+          "chain": [
+            {
+              "token": "REPO",
+              "expr": "execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tail": {
+    "packagesDiff": "",
+    "statusOutsideThisUnit": [],
+    "childArgvCount": 67,
+    "mutatingArgvs": []
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "C1p": {
+    "registered": "PRE arm over the PINNED bytes === frozen capture, 20 of 20",
+    "agreed": 20,
+    "of": 20,
+    "mismatches": [],
+    "pinnedRoot": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u592-pinned-ciAPoy",
+    "HIT": true
+  },
+  "manifest": [
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "blobAtFrozenHead": "3c9820fc1e544ad195483a27ae2acbe99a59ade5",
+      "blobAtHead": "3c9820fc1e544ad195483a27ae2acbe99a59ade5",
+      "bytes": 5889
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "blobAtFrozenHead": "3a4ede53ad840c1efe014564a8336afe24282153",
+      "blobAtHead": "3a4ede53ad840c1efe014564a8336afe24282153",
+      "bytes": 27100
+    },
+    {
+      "file": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+      "blobAtFrozenHead": "5d6149c448a1a012881e7c2e31d8ee0777d0ee6f",
+      "blobAtHead": "dd4a6d398aee62df49f1e86014f5c0026acbeb4f",
+      "bytes": 19999
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "blobAtFrozenHead": "4236a7c8297efc7bf41b4e9a60b13915155a04cb",
+      "blobAtHead": "4236a7c8297efc7bf41b4e9a60b13915155a04cb",
+      "bytes": 12125
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "blobAtFrozenHead": "6604e8300a312e05c1eddd9c937152a47236a06c",
+      "blobAtHead": "6604e8300a312e05c1eddd9c937152a47236a06c",
+      "bytes": 20674
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+      "blobAtFrozenHead": "4014da9e3ca93c22052529519baa5a9641f93627",
+      "blobAtHead": "4014da9e3ca93c22052529519baa5a9641f93627",
+      "bytes": 16781
+    },
+    {
+      "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+      "blobAtFrozenHead": "195e503c247dcd32eda395404e0c6a267d405628",
+      "blobAtHead": "195e503c247dcd32eda395404e0c6a267d405628",
+      "bytes": 20983
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "blobAtFrozenHead": "088616843953047367d5bc744c6556e0379be57e",
+      "blobAtHead": "088616843953047367d5bc744c6556e0379be57e",
+      "bytes": 17033
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs",
+      "blobAtFrozenHead": "b1327fca92fa76f44c3c3285b21500ec019e5277",
+      "blobAtHead": "b1327fca92fa76f44c3c3285b21500ec019e5277",
+      "bytes": 7833
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "blobAtFrozenHead": "4c51aa75beacd85d3e0caef514a1544ca16559cf",
+      "blobAtHead": "4c51aa75beacd85d3e0caef514a1544ca16559cf",
+      "bytes": 10235
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "blobAtFrozenHead": "3950debe00f7cce082fcc33b156020189b71deb9",
+      "blobAtHead": "3950debe00f7cce082fcc33b156020189b71deb9",
+      "bytes": 12048
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "blobAtFrozenHead": "cfac0bac4934ddcae101dac376b961f92d41b470",
+      "blobAtHead": "cfac0bac4934ddcae101dac376b961f92d41b470",
+      "bytes": 15947
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "blobAtFrozenHead": "392a169960cb964b279887eeacb62f94d20b65f2",
+      "blobAtHead": "392a169960cb964b279887eeacb62f94d20b65f2",
+      "bytes": 19914
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "blobAtFrozenHead": "f3ee766b525a19ef8108de1bcfd6ddbcab47af3c",
+      "blobAtHead": "f3ee766b525a19ef8108de1bcfd6ddbcab47af3c",
+      "bytes": 21325
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "blobAtFrozenHead": "281f1fa5c41c0952fec218dd86236c6fa350087e",
+      "blobAtHead": "281f1fa5c41c0952fec218dd86236c6fa350087e",
+      "bytes": 21217
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "blobAtFrozenHead": "c88e782b9bee05bf6a0968fd60f257b12a0467d9",
+      "blobAtHead": "c88e782b9bee05bf6a0968fd60f257b12a0467d9",
+      "bytes": 32730
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "blobAtFrozenHead": "353905529bb57286a9250248fc244934e3ccd8ea",
+      "blobAtHead": "353905529bb57286a9250248fc244934e3ccd8ea",
+      "bytes": 16806
+    },
+    {
+      "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "blobAtFrozenHead": "ccc824570451c02e7b91c4cdf7786a415c3d9f37",
+      "blobAtHead": "c30a9962b6d8e97260c002a29b6ea053ef282ba6",
+      "bytes": 4755
+    },
+    {
+      "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "blobAtFrozenHead": "ea98699656443d8d0a9ad6633e3a768d980ebf79",
+      "blobAtHead": "15f65ce02fd6df49c2f7d6bf011f6d0188357b52",
+      "bytes": 6431
+    },
+    {
+      "file": "docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs",
+      "blobAtFrozenHead": "48dbac8bdff8dc793e06a3e0cd7a1b71a40b2283",
+      "blobAtHead": "48dbac8bdff8dc793e06a3e0cd7a1b71a40b2283",
+      "bytes": 13043
+    }
+  ],
+  "drifted": [
+    "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+    "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+    "docs/research/unit-565chanstop-2026-12-04/drive.mjs"
+  ]
+}
