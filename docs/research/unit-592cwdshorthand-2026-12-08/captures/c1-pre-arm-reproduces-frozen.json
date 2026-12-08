@@ -1,0 +1,18 @@
+{
+  "registered": "PRE arm target === frozen 12-07 capture target, 20 of 20",
+  "agreed": 18,
+  "of": 20,
+  "mismatches": [
+    {
+      "file": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "frozen": "repo-root",
+      "preArm": "no-mutating-site"
+    },
+    {
+      "file": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "frozen": "unresolved-no-target",
+      "preArm": "no-mutating-site"
+    }
+  ],
+  "HIT": false
+}

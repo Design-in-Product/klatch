@@ -1,0 +1,2 @@
+REFUSED 2 @ 2026-12-08T18:54:03.490Z
+C1: the PRE arm disagrees with the frozen 12-07 capture on 2 of 20 members: [{"file":"docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs","frozen":"repo-root","preArm":"no-mutating-site"},{"file":"docs/research/unit-565chanstop-2026-12-04/drive.mjs","frozen":"unresolved-no-target","preArm":"no-mutating-site"}]. Parameterising the three cwd tests changed an answer, so the arms differ in more than one thing and no differential below is readable. Nothing measured.

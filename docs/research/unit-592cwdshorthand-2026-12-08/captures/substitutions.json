@@ -1,0 +1,29 @@
+{
+  "substReport": [
+    {
+      "id": "S-namesParam",
+      "what": "wrappersIn: does parameter `n` name the cwd in this wrapper body",
+      "from": "new RegExp(`cwd:\\\\s*${n}\\\\b`).test(body)",
+      "to": "CWD.namesParam(body, n)",
+      "occurrences": 1,
+      "lineInSubject": 316
+    },
+    {
+      "id": "S-fixedToken",
+      "what": "wrappersIn: a wrapper with no dir PARAM but a fixed cwd token in its body",
+      "from": "body.match(/cwd:\\s*([A-Za-z_$][A-Za-z0-9_$]*)/)",
+      "to": "CWD.fixedToken(body)",
+      "occurrences": 1,
+      "lineInSubject": 319
+    },
+    {
+      "id": "S-optToken",
+      "what": "mutatingTargets S1: a named cwd option in the options object after the argv",
+      "from": "after.match(/^\\s*,\\s*\\{[^}]*cwd:\\s*([A-Za-z_$][A-Za-z0-9_$]*)/)",
+      "to": "CWD.optToken(after)",
+      "occurrences": 1,
+      "lineInSubject": 367
+    }
+  ],
+  "leftoverCwdColonInParameterisedSpan": []
+}
