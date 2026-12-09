@@ -1,0 +1,24 @@
+capture        20 sites / 20 files (init 16, clone 4)
+rows TOP       20 · BOTTOM 20
+argv filter    {"wide":18,"narrow":2} (length agreement is the control on offset recovery)
+slots TOP      {"S5-argv-destination":4,"unresolved-wrapper-no-dir":2,"S2-positional-before":9,"S3-dash-C":3,"S1-named-cwd":2}
+slots BOTTOM   {"S5-argv-destination":4,"unresolved-wrapper-no-dir":2,"S2-positional-before":9,"S3-dash-C":3,"S1-named-cwd":2}
+via TOP        {"S5":4,"none":2,"base":14}
+buckets TOP    {"unresolved-opaque-expr":10,"unresolved-no-target":2,"clone":2,"scratch-temp":6}
+coverage       base 14 · S5 4 · union 18 · intersection 0 · residual 2
+disagreement   0
+KP2 shape pop  3
+P8 attribution by-text 2 · by-offset 4
+C2 spurious    1
+HIT  P1  expected 20 sites / 20 files (init 16, clone 4)  measured 20 sites / 20 files (init 16, clone 4)
+HIT  P2  expected 0 of 4, shapes [unresolved-no-shape]  measured 0 of 4, shapes ["unresolved-no-shape"]
+HIT  P3  expected 4 of 4, all last-positional  measured 4 of 4, last-positional 4
+HIT  P4  expected 0 of 16  measured 0 of 16
+HIT  P5  expected 14 / 4 / 18 / 0 / 2  measured 14 / 4 / 18 / 0 / 2
+HIT  P6  expected 0 of 20  measured 0 of 20
+HIT  P7  expected 3  measured 3
+HIT  P8  expected 2 vs 4  measured 2 vs 4
+HIT  C1  expected identical true, clone resolved 0  measured identical true, clone resolved 4 -> 0
+MISS C2  expected >= 3  measured 1
+HIT  C3  expected both orders driven, set reported  measured top 20 rows, bottom 20 rows, disagreement 0
+SUMMARY 10 of 11 HIT; KP1-KP3 all fired; mutatingArgvs 0; packagesDiffEmpty true

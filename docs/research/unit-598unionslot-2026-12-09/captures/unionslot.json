@@ -1,0 +1,1216 @@
+{
+  "unit": "unit-598unionslot-2026-12-09",
+  "seat": "Theseus",
+  "ranAt": "2026-12-09T18:54:37.240Z",
+  "subjectSliced": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+  "populationSource": "docs/research/unit-589vocab-2026-12-07/captures/added-subcommand-sites.json",
+  "u596Capture": "docs/research/unit-596initclonetargets-2026-12-08/captures/initclonetargets.json",
+  "capture": {
+    "sites": 20,
+    "files": 20,
+    "init": 16,
+    "clone": 4
+  },
+  "argvFilterAgreement": {
+    "top": {
+      "wide": 18,
+      "narrow": 2
+    },
+    "bottom": {
+      "wide": 18,
+      "narrow": 2
+    }
+  },
+  "kp": {
+    "KP1": {
+      "drawnFrom": "unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs:100-112",
+      "want": {
+        "slot": "S5-argv-destination",
+        "target": "CLONE"
+      },
+      "got": [
+        {
+          "slot": "S5-argv-destination",
+          "target": "CLONE",
+          "via": "S5"
+        }
+      ],
+      "pass": true
+    },
+    "KP2": {
+      "drawnFrom": "unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs:108-120",
+      "want": {
+        "s5Target": null,
+        "slot": "S3-dash-C",
+        "target": "SYN"
+      },
+      "got": [
+        {
+          "slot": "S3-dash-C",
+          "target": "SYN",
+          "s5Target": null,
+          "via": "base"
+        }
+      ],
+      "pass": true
+    },
+    "KP3": {
+      "planted": true,
+      "declared": "bucket-and-ordering only, never coverage — P6 registers the population at 0 for this shape",
+      "want": {
+        "top": {
+          "slot": "S5-argv-destination",
+          "target": "DEST"
+        },
+        "bottom": {
+          "slot": "S3-dash-C",
+          "target": "BASE"
+        }
+      },
+      "gotTop": [
+        {
+          "slot": "S5-argv-destination",
+          "target": "DEST",
+          "via": "S5"
+        }
+      ],
+      "gotBottom": [
+        {
+          "slot": "S3-dash-C",
+          "target": "BASE",
+          "via": "base"
+        }
+      ],
+      "pass": true
+    }
+  },
+  "rowsTop": [
+    {
+      "file": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "at": 2010,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "dir",
+      "s5Positionals": [
+        "REPO",
+        "dir"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "via": "S5",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "dir = join(ROOT, name)",
+        "dir = mint(arm.name.slice(0, 24).replace(            gi, '-').toLowerCase())",
+        "ROOT = join(REPO, '.testdata', 'r378')",
+        "mint = (name) => {",
+        "REPO = process.cwd()"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "file": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "at": 2148,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "dir",
+      "s5Positionals": [
+        "REPO",
+        "dir"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "via": "S5",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "dir = join(ROOT, name)",
+        "dir = mint(ARMS.indexOf(arm) + '-' + arm.name.slice(0, 18).replace(            gi, '-').toLowerCase())",
+        "ROOT = join(REPO, '.testdata', 'r378-a2')",
+        "mint = (name) => {",
+        "ARMS = [",
+        "REPO = process.cwd()"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "at": 2850,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "unresolved-wrapper-no-dir",
+      "baseTarget": null,
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "unresolved-wrapper-no-dir",
+      "target": null,
+      "via": "none",
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "argv": "'init', '-q', '-b', 'main'"
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "at": 7951,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "unresolved-wrapper-no-dir",
+      "baseTarget": null,
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "unresolved-wrapper-no-dir",
+      "target": null,
+      "via": "none",
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "argv": "'init', '-q', '--initial-branch=main'"
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "at": 6560,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "CLONE",
+      "s5Positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "via": "S5",
+      "bucket": "clone",
+      "chain": [
+        "CLONE = resolve('.testdata/unit-464steal/clone')",
+        "CLONE = resolve('…')"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "at": 8502,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "CLONE",
+      "s5Positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "via": "S5",
+      "bucket": "clone",
+      "chain": [
+        "CLONE = resolve('.testdata/unit-464steal/clone')"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "at": 4805,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = mkdtempSync(join(tmpdir(), 's6bounds-'))"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "at": 5750,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "at": 5451,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "at": 6393,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "at": 9212,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "at": 8585,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "at": 9793,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "at": 14652,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "at": 5323,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn2')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+      "at": 6130,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+      "at": 3853,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510c-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+      "at": 2437,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510q-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+      "at": 4560,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S1-named-cwd",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S1-named-cwd",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588add-'))"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs",
+      "at": 5517,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S1-named-cwd",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S1-named-cwd",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588-'))"
+      ],
+      "argv": "'init', '-q'"
+    }
+  ],
+  "rowsBottom": [
+    {
+      "file": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "at": 2010,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "dir",
+      "s5Positionals": [
+        "REPO",
+        "dir"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "via": "S5",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "dir = join(ROOT, name)",
+        "dir = mint(arm.name.slice(0, 24).replace(            gi, '-').toLowerCase())",
+        "ROOT = join(REPO, '.testdata', 'r378')",
+        "mint = (name) => {",
+        "REPO = process.cwd()"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "file": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "at": 2148,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "dir",
+      "s5Positionals": [
+        "REPO",
+        "dir"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "via": "S5",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "dir = join(ROOT, name)",
+        "dir = mint(ARMS.indexOf(arm) + '-' + arm.name.slice(0, 18).replace(            gi, '-').toLowerCase())",
+        "ROOT = join(REPO, '.testdata', 'r378-a2')",
+        "mint = (name) => {",
+        "ARMS = [",
+        "REPO = process.cwd()"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "at": 2850,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "unresolved-wrapper-no-dir",
+      "baseTarget": null,
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "unresolved-wrapper-no-dir",
+      "target": null,
+      "via": "none",
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "argv": "'init', '-q', '-b', 'main'"
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "at": 7951,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "unresolved-wrapper-no-dir",
+      "baseTarget": null,
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "unresolved-wrapper-no-dir",
+      "target": null,
+      "via": "none",
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "argv": "'init', '-q', '--initial-branch=main'"
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "at": 6560,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "CLONE",
+      "s5Positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "via": "S5",
+      "bucket": "clone",
+      "chain": [
+        "CLONE = resolve('.testdata/unit-464steal/clone')",
+        "CLONE = resolve('…')"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "at": 8502,
+      "subs": [
+        "clone"
+      ],
+      "baseSlot": "unresolved-no-shape",
+      "baseTarget": null,
+      "s5Shape": "S5-argv-destination",
+      "s5Target": "CLONE",
+      "s5Positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "s5Consumed": [],
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "via": "S5",
+      "bucket": "clone",
+      "chain": [
+        "CLONE = resolve('.testdata/unit-464steal/clone')"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "at": 4805,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = mkdtempSync(join(tmpdir(), 's6bounds-'))"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "at": 5750,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "at": 5451,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "at": 6393,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "at": 9212,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "at": 8585,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "at": 9793,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "at": 14652,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "at": 5323,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S2-positional-before",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S2-positional-before",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn2')",
+        "UNIT = import.meta.dirname"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+      "at": 6130,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+      "at": 3853,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510c-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+      "at": 2437,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S3-dash-C",
+      "baseTarget": "SYN",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S3-dash-C",
+      "target": "SYN",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510q-'))"
+      ],
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+      "at": 4560,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S1-named-cwd",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S1-named-cwd",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588add-'))"
+      ],
+      "argv": "'init', '-q'"
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs",
+      "at": 5517,
+      "subs": [
+        "init"
+      ],
+      "baseSlot": "S1-named-cwd",
+      "baseTarget": "scratch",
+      "s5Shape": null,
+      "s5Target": null,
+      "s5Positionals": [],
+      "s5Consumed": [],
+      "slot": "S1-named-cwd",
+      "target": "scratch",
+      "via": "base",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588-'))"
+      ],
+      "argv": "'init', '-q'"
+    }
+  ],
+  "slotsTop": {
+    "S5-argv-destination": 4,
+    "unresolved-wrapper-no-dir": 2,
+    "S2-positional-before": 9,
+    "S3-dash-C": 3,
+    "S1-named-cwd": 2
+  },
+  "slotsBottom": {
+    "S5-argv-destination": 4,
+    "unresolved-wrapper-no-dir": 2,
+    "S2-positional-before": 9,
+    "S3-dash-C": 3,
+    "S1-named-cwd": 2
+  },
+  "bucketsTop": {
+    "unresolved-opaque-expr": 10,
+    "unresolved-no-target": 2,
+    "clone": 2,
+    "scratch-temp": 6
+  },
+  "bucketsBottom": {
+    "unresolved-opaque-expr": 10,
+    "unresolved-no-target": 2,
+    "clone": 2,
+    "scratch-temp": 6
+  },
+  "viaTop": {
+    "S5": 4,
+    "none": 2,
+    "base": 14
+  },
+  "baseResolved": 14,
+  "s5Resolved": 4,
+  "unionResolved": 18,
+  "intersection": [],
+  "residual": [
+    {
+      "at": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs@2850",
+      "slot": "unresolved-wrapper-no-dir",
+      "argv": "'init', '-q', '-b', 'main'"
+    },
+    {
+      "at": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs@7951",
+      "slot": "unresolved-wrapper-no-dir",
+      "argv": "'init', '-q', '--initial-branch=main'"
+    }
+  ],
+  "disagree": [],
+  "kp2Shape": [
+    {
+      "at": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs@6130",
+      "target": "SYN",
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "at": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs@3853",
+      "target": "SYN",
+      "argv": "'-C', SYN, 'init', '-q'"
+    },
+    {
+      "at": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs@2437",
+      "target": "SYN",
+      "argv": "'-C', SYN, 'init', '-q'"
+    }
+  ],
+  "p8": {
+    "byArgvText": [
+      "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs"
+    ],
+    "byFileOffset": [
+      "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs"
+    ]
+  },
+  "c1Identical": true,
+  "c1CloneResolved": 0,
+  "c2SpuriousInit": [
+    {
+      "at": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs@2850",
+      "gained": "'main'",
+      "argv": "'init', '-q', '-b', 'main'"
+    }
+  ],
+  "cloneRows": [
+    {
+      "at": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs@2010",
+      "baseSlot": "unresolved-no-shape",
+      "s5Target": "dir",
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "bucket": "unresolved-opaque-expr",
+      "positionals": [
+        "REPO",
+        "dir"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "at": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs@2148",
+      "baseSlot": "unresolved-no-shape",
+      "s5Target": "dir",
+      "slot": "S5-argv-destination",
+      "target": "dir",
+      "bucket": "unresolved-opaque-expr",
+      "positionals": [
+        "REPO",
+        "dir"
+      ],
+      "argv": "'clone', '-q', REPO, dir"
+    },
+    {
+      "at": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs@6560",
+      "baseSlot": "unresolved-no-shape",
+      "s5Target": "CLONE",
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "bucket": "clone",
+      "positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    },
+    {
+      "at": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs@8502",
+      "baseSlot": "unresolved-no-shape",
+      "s5Target": "CLONE",
+      "slot": "S5-argv-destination",
+      "target": "CLONE",
+      "bucket": "clone",
+      "positionals": [
+        "LIVE",
+        "CLONE"
+      ],
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "P1",
+      "claim": "population re-read from unit-589 capture",
+      "expected": "20 sites / 20 files (init 16, clone 4)",
+      "measured": "20 sites / 20 files (init 16, clone 4)",
+      "hit": true
+    },
+    {
+      "id": "P2",
+      "claim": "baseline: clone rows with a non-null target under mutatingTargets alone, all unresolved-no-shape",
+      "expected": "0 of 4, shapes [unresolved-no-shape]",
+      "measured": "0 of 4, shapes [\"unresolved-no-shape\"]",
+      "hit": true
+    },
+    {
+      "id": "P3",
+      "claim": "clone rows resolved by S5, each target the LAST after-subcommand positional",
+      "expected": "4 of 4, all last-positional",
+      "measured": "4 of 4, last-positional 4",
+      "hit": true
+    },
+    {
+      "id": "P4",
+      "claim": "init rows resolved by S5 (structural key, not unit-595 containment key)",
+      "expected": "0 of 16",
+      "measured": "0 of 16",
+      "hit": true
+    },
+    {
+      "id": "P5",
+      "claim": "union coverage and disjointness: base / S5 / union / intersection / residual",
+      "expected": "14 / 4 / 18 / 0 / 2",
+      "measured": "14 / 4 / 18 / 0 / 2",
+      "hit": true
+    },
+    {
+      "id": "P6",
+      "claim": "rows where the S5-first and S5-last unions disagree (latent here, see PREREG §3)",
+      "expected": "0 of 20",
+      "measured": "0 of 20",
+      "hit": true
+    },
+    {
+      "id": "P7",
+      "claim": "KP2's shape across the population: base slot S3-dash-C with no after-subcommand positional",
+      "expected": "3",
+      "measured": 3,
+      "hit": true
+    },
+    {
+      "id": "P8",
+      "claim": "unit-596 cloneSplit file attribution: distinct files by argv TEXT vs by (file, offset)",
+      "expected": "2 vs 4",
+      "measured": "2 vs 4",
+      "hit": true
+    },
+    {
+      "id": "C1",
+      "claim": "S5 crippled to no-positional => union collapses byte-identically onto the baseline, clone resolved 4 -> 0",
+      "expected": "identical true, clone resolved 0",
+      "measured": "identical true, clone resolved 4 -> 0",
+      "hit": true
+    },
+    {
+      "id": "C2",
+      "claim": "operand consumption crippled => init rows gaining a SPURIOUS S5 destination",
+      "expected": ">= 3",
+      "measured": 1,
+      "hit": false
+    },
+    {
+      "id": "C3",
+      "claim": "ordering foil drives both orders and reports the disagreement set (grades P6 and KP3)",
+      "expected": "both orders driven, set reported",
+      "measured": "top 20 rows, bottom 20 rows, disagreement 0",
+      "hit": true
+    }
+  ],
+  "hits": 10,
+  "total": 11,
+  "packagesDiff": "",
+  "packagesDiffEmpty": true,
+  "childArgvs": [
+    [
+      "diff",
+      "--stat",
+      "HEAD",
+      "--",
+      "packages/"
+    ]
+  ],
+  "mutatingArgvs": []
+}

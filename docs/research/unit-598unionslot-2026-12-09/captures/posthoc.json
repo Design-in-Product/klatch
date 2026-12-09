@@ -1,0 +1,143 @@
+{
+  "unit": "unit-598unionslot-2026-12-09",
+  "leg": "posthoc",
+  "seat": "Theseus",
+  "ranAt": "2026-12-09T18:56:00.661Z",
+  "L1": {
+    "rows": 20,
+    "bad": 0,
+    "badRows": [],
+    "sample": [
+      {
+        "at": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs@2010",
+        "line": 34,
+        "openBracket": true,
+        "subs": [
+          "clone"
+        ],
+        "subsPresent": true,
+        "innerHead": "'clone', '-q', REPO, dir",
+        "ok": true
+      },
+      {
+        "at": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs@2148",
+        "line": 41,
+        "openBracket": true,
+        "subs": [
+          "clone"
+        ],
+        "subsPresent": true,
+        "innerHead": "'clone', '-q', REPO, dir",
+        "ok": true
+      },
+      {
+        "at": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs@2850",
+        "line": 51,
+        "openBracket": true,
+        "subs": [
+          "init"
+        ],
+        "subsPresent": true,
+        "innerHead": "'init', '-q', '-b', 'main'",
+        "ok": true
+      },
+      {
+        "at": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs@7951",
+        "line": 124,
+        "openBracket": true,
+        "subs": [
+          "init"
+        ],
+        "subsPresent": true,
+        "innerHead": "'init', '-q', '--initial-branch=main'",
+        "ok": true
+      }
+    ]
+  },
+  "L2": {
+    "rowsWithOperandFlags": 5,
+    "operandFlagBeforeSubcommand": 3,
+    "dashCRowsWithOperandBeforeSubcommand": 3,
+    "afterSubcommandSeparated": 1,
+    "afterSubcommandEqualsForm": 1,
+    "detail": [
+      {
+        "at": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs@2850",
+        "baseSlot": "unresolved-wrapper-no-dir",
+        "subIdx": 0,
+        "argv": "'init', '-q', '-b', 'main'",
+        "flags": [
+          {
+            "flag": "-b",
+            "index": 2,
+            "side": "AFTER",
+            "separated": true,
+            "operand": "'main'"
+          }
+        ]
+      },
+      {
+        "at": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs@7951",
+        "baseSlot": "unresolved-wrapper-no-dir",
+        "subIdx": 0,
+        "argv": "'init', '-q', '--initial-branch=main'",
+        "flags": [
+          {
+            "flag": "--initial-branch=main",
+            "index": 2,
+            "side": "AFTER",
+            "separated": false,
+            "operand": null
+          }
+        ]
+      },
+      {
+        "at": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs@6130",
+        "baseSlot": "S3-dash-C",
+        "subIdx": 2,
+        "argv": "'-C', SYN, 'init', '-q'",
+        "flags": [
+          {
+            "flag": "-C",
+            "index": 0,
+            "side": "BEFORE",
+            "separated": true,
+            "operand": "SYN"
+          }
+        ]
+      },
+      {
+        "at": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs@3853",
+        "baseSlot": "S3-dash-C",
+        "subIdx": 2,
+        "argv": "'-C', SYN, 'init', '-q'",
+        "flags": [
+          {
+            "flag": "-C",
+            "index": 0,
+            "side": "BEFORE",
+            "separated": true,
+            "operand": "SYN"
+          }
+        ]
+      },
+      {
+        "at": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs@2437",
+        "baseSlot": "S3-dash-C",
+        "subIdx": 2,
+        "argv": "'-C', SYN, 'init', '-q'",
+        "flags": [
+          {
+            "flag": "-C",
+            "index": 0,
+            "side": "BEFORE",
+            "separated": true,
+            "operand": "SYN"
+          }
+        ]
+      }
+    ]
+  },
+  "c2RegisteredOver": 3,
+  "c2Measured": 1
+}

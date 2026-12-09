@@ -1,0 +1,11 @@
+L1 offset recovery   20 rows checked, 0 BAD
+L2 operand flags     5 rows carry one
+   BEFORE subcommand (unreachable by the cripple)  3  (of which S3-dash-C: 3)
+   AFTER, separated  (reachable)                   1
+   AFTER, = form     (needs no consumption)        1
+C2 registered over 3, measured 1
+   docs/research/round395-instruments/probe-the-header-restates-its-input.mjs@2850 [unresolved-wrapper-no-dir] subIdx 0 :: -b@2 AFTER
+   docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs@7951 [unresolved-wrapper-no-dir] subIdx 0 :: --initial-branch=main@2 AFTER (=form)
+   docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs@6130 [S3-dash-C] subIdx 2 :: -C@0 BEFORE
+   docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs@3853 [S3-dash-C] subIdx 2 :: -C@0 BEFORE
+   docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs@2437 [S3-dash-C] subIdx 2 :: -C@0 BEFORE
