@@ -1,0 +1,132 @@
+{
+  "thisRev": "a9964a46edd2fbe42124004315e3a692cce88220",
+  "run1Rev": "3579b8a20f1aa993f0a40711afefcd2027bd7059",
+  "clock": "2026-12-09T01:26:18.902Z",
+  "ka0": {
+    "pinnable": true,
+    "rebuiltSha256": "f6a969c1349cad0a587072aca85ed8a4cc04ed603f49af3ec0b332dfaad38b1c",
+    "run1Sha256": "f6a969c1349cad0a587072aca85ed8a4cc04ed603f49af3ec0b332dfaad38b1c",
+    "equal": true
+  },
+  "keys": {
+    "published": [
+      "dirname",
+      "execFileSync",
+      "fileURLToPath",
+      "fs",
+      "join",
+      "measured",
+      "mkdirSync",
+      "mkdtempSync",
+      "readFileSync",
+      "readdirSync",
+      "renderTail",
+      "rmSync",
+      "tmpdir",
+      "writeFileSync"
+    ],
+    "cured": [
+      "dirname",
+      "execFileSync",
+      "fileURLToPath",
+      "join",
+      "measured",
+      "mkdirSync",
+      "mkdtempSync",
+      "readFileSync",
+      "readdirSync",
+      "renderTail",
+      "tmpdir",
+      "writeFileSync"
+    ],
+    "lost": [
+      "fs",
+      "rmSync"
+    ],
+    "gained": []
+  },
+  "attribution": {
+    "fs": {
+      "statement": "import * as fs from 'node:fs'",
+      "rawLine": 204,
+      "presentInRaw": true,
+      "removedByBlanking": true,
+      "lostFromCuredKeys": true
+    },
+    "rmSync": {
+      "statement": "import { readFileSync, rmSync } from 'node:fs'",
+      "rawLine": 203,
+      "presentInRaw": true,
+      "removedByBlanking": true,
+      "lostFromCuredKeys": true
+    }
+  },
+  "split": {
+    "specifierEntries": 14,
+    "keyPresentValueBlank": [
+      "dirname",
+      "execFileSync",
+      "fileURLToPath",
+      "join",
+      "measured",
+      "mkdirSync",
+      "mkdtempSync",
+      "readFileSync",
+      "readdirSync",
+      "renderTail",
+      "tmpdir",
+      "writeFileSync"
+    ],
+    "keyAbsent": [
+      "fs",
+      "rmSync"
+    ],
+    "keyPresentValueOther": []
+  },
+  "subPopulation": {
+    "a3": {
+      "published": [
+        [
+          "rmSync",
+          "node:fs"
+        ]
+      ],
+      "cured": [
+        [
+          "rmSync",
+          "       "
+        ]
+      ]
+    },
+    "a4": {
+      "published": [
+        [
+          "rmSync",
+          "node:fs"
+        ]
+      ],
+      "cured": []
+    }
+  },
+  "guards": {
+    "pkgDiff": "",
+    "porcelain": [],
+    "spawned": [
+      "git rev-parse HEAD",
+      "git show HEAD:docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+      "git diff --stat HEAD -- packages/",
+      "git status --porcelain -z"
+    ],
+    "written": [
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594a-arBGVz/keys.mjs",
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594a-arBGVz/fixtures/A3.mjs",
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594a-arBGVz/fixtures/A4.mjs"
+    ],
+    "tmp": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594a-arBGVz",
+    "unit586FilesHashed": 16,
+    "unit586Changed": [],
+    "unit586Added": [],
+    "run1CaptureSha256": "00ae8afc9dfa28f751bd998dcd683bed3e27c066edc9e1db187645e15dd9efce"
+  },
+  "renderedTail": "LEG K0 ok RUN 1'S CAPTURE IS READ, NEVER REWRITTEN, and unit-586's directory is untouched — both measured by hash rather than promised. This addendum's figures go in their own file unit-586 files hashed 16 · changed 0 [] · added 0 · run-1 capture sha256 00ae8afc9dfa28f7 · writes by this driver 3, inside the repository 0 []\nLEG K1 ok nothing under `packages/` was read or written, read inside this driver's own tail git diff --stat HEAD -- packages/ : EMPTY\nLEG K2 ok tree hygiene, NUL-delimited and slice(3) PER RECORD: nothing outside this unit's own directory is dirty at the end of the run porcelain 0 [] · outside docs/research/unit-594s4corpusleg-2026-12-08/: 0 []\nLEG K3 ok NEITHER SUBJECT IS EXECUTED and no mutating git subcommand runs; the scratch tree is outside the repository, asserted at run time rather than by path inspection child argvs 4 · node spawns 0 · mutating git 0 [] · scratch \"/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594a-arBGVz\" · outside repo true\nPRED KA0 LANDED CONTROL — the readers driven here ARE run 1's: the same contiguous slice of the same subject, rebuilt and stamped with run 1's own recorded rev (read out of run 1's capture, not from current HEAD, because the ADDENDUM commit landed between the runs). Its sha256 must equal the one run 1 recorded, or this addendum is grading a different reader slice pinnable true · rebuilt sha256 f6a969c1349cad0a · run 1 recorded f6a969c1349cad0a · equal true · this rev a9964a46 differs from run 1's 3579b8a2: true\nPRED A1 LANDED THE TWO LOST KEYS ARE ATTRIBUTED, AND TO STATEMENTS NAMED IN ADVANCE: `fs` from KN2's `import * as fs from 'node:fs'` and `rmSync` from KN1's `import { readFileSync, rmSync } from 'node:fs'`, each of which lives INSIDE a fixture string in the subject. \"Inside a string literal\" is proved by blanking REMOVING the statement from its own line, not by reading the line. No third key is lost and none is gained lost 2 [\"fs\",\"rmSync\"] · gained 0 [] · attribution {\"fs\":{\"statement\":\"import * as fs from 'node:fs'\",\"rawLine\":204,\"presentInRaw\":true,\"removedByBlanking\":true,\"lostFromCuredKeys\":true},\"rmSync\":{\"statement\":\"import { readFileSync, rmSync } from 'node:fs'\",\"rawLine\":203,\"presentInRaw\":true,\"removedByBlanking\":true,\"lostFromCuredKeys\":true}}\nPRED A2 LANDED RUN 1'S `cured blank 14` SPLIT, with the `?? ''` default removed: of the 14 published specifier entries, 12 must have a key under the cured reader whose VALUE is whitespace, and 2 must have NO KEY AT ALL. Run 1 counted both as \"blank\" because a nullish default turned an absent member into an empty one published specifier entries 14 (run 1 recorded 14) · key present + value whitespace 12 · key ABSENT 2 [\"fs\",\"rmSync\"] · key present + value non-whitespace 0 [] · sum 14\nPRED KA1 LANDED CONTROL — the split is DETECTABLE, so A2's numbers are not an artefact of the reading: read with `Map.has` the three buckets must still total the published entry count, and the absent bucket must be NON-ZERO. A zero there would make A2 unfalsifiable by construction, the same way run 1's default made it invisible total 14 vs published 14 · absent bucket 2 · non-zero true\nPRED A3 LANDED THE CLAIM HOLDS ON THE SUB-POPULATION IT WAS ALWAYS ABOUT: for a GENUINE import, the key survives blanking (it lives outside the quoted specifier) and only the VALUE goes to whitespace. This is the row run 1's T5 should have been keyed on A3 published key present true value \"node:fs\" · cured key present true value \" \"\nPRED A4 LANDED THE MIRROR THAT MAKES A3 MEAN SOMETHING: for a QUOTED import — the entire statement inside a string literal — the published reader has the key and the cured reader does NOT. Without this row, A3 alone is consistent with blanking never removing any key, which is exactly what run 1 predicted and is false A4 published key present true · cured key present false · published size 1 · cured size 0\n\nVERDICT/1 ok legs=4 red=[] refused=[] preds=6 refuted=[] prefused=[]"
+}
