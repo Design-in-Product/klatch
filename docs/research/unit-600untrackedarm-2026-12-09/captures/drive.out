@@ -1,0 +1,25 @@
+rev            bce8b916
+slice          docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs · span 15 lines · sha ae7a57aafdec6078 · unique true
+arms           line diff 1 · DEAD rmSync unbound · CURED push
+DEAD throws    ["F2","F4"] (ReferenceError/rmSync ["F2","F4"])
+CURED throws   [] · left F2 ["docs/research/roundX/new.out"] F4 ["docs/research/roundX/new.out"]
+P4 preserve    F1 true · F3 true · F4 checkout true
+P4 F4 checkout [["checkout","--","docs/research/roundX/a.out"]]
+destructive    0 call(s) []
+latency        4 recordings · ReferenceError 0 · RESTORE FAILED 0
+population     8 (sliced 5 + HIS 3)
+write sites    4 · resolved 3 · UNRESOLVED 1 · blind length preserved true
+reach          0 []
+C1 destruction DEAD throws [] · CURED left total 0
+C2 lossy       left total 0 · throws 0
+HIT  P1  expected start occurrences 1 / span unique true / first+last line true / line diff 1  measured start occurrences 1 / span unique true / first+last line true / line diff 1
+HIT  P2  expected ["F2","F4"] and ReferenceError/rmSync on both  measured ["F2","F4"] · ReferenceError naming rmSync ["F2","F4"]
+HIT  P3  expected throws [] · F1 [] F2 [new.out] F3 [] F4 [new.out]  measured throws [] · F1 [] F2 ["docs/research/roundX/new.out"] F3 [] F4 ["docs/research/roundX/new.out"]
+HIT  P4  expected true / true / true  measured true / true / true
+HIT  P5  expected 0 destructive calls across all four CURED cells  measured 0
+HIT  P6  expected 4 recordings · ReferenceError 0 · RESTORE FAILED 0  measured 4 recordings · ReferenceError 0 · RESTORE FAILED 0
+HIT  P7  expected 0, with UNRESOLVED residue reported separately  measured reach 0 · sites 4 · resolved 3 · UNRESOLVED 1 · population 8
+HIT  C1  expected applied true · DEAD throws [] · CURED left total 0  measured applied true · DEAD throws [] · CURED left total 0
+HIT  C2  expected applied true · left total 0 · throws 0  measured applied true · left total 0 · throws 0
+HIT  KN  expected no throw, non-empty checkout argv  measured threw null · argv [["checkout","--","docs/research/roundX/a.out"]]
+SUMMARY 10 of 10 HIT; mutatingArgvs 0; packagesDiffEmpty true

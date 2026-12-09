@@ -1,0 +1,484 @@
+{
+  "unit": "unit-600untrackedarm-2026-12-09",
+  "seat": "Theseus",
+  "ranAt": "2026-12-09T22:55:49.580Z",
+  "rev": "bce8b91652b61accd4825bba4fcb9368d968c993",
+  "subject": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+  "spanSha": "ae7a57aafdec6078",
+  "subjectSha": "06ec552047475f6b",
+  "spanLines": 15,
+  "rmLine": "  for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });",
+  "curedLine": "  for (const p of untracked) leftUntracked.push(p);",
+  "untrackedClassifier": "  const untracked = mine.filter((p) => (byPath.get(p) ?? '').trim() === '??');",
+  "cells": [
+    {
+      "arm": "DEAD",
+      "fixture": "F1",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F1",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F2",
+      "threw": {
+        "name": "ReferenceError",
+        "message": "rmSync is not defined"
+      },
+      "argv": [],
+      "left": [],
+      "refused": null
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F2",
+      "threw": null,
+      "argv": [],
+      "left": [
+        "docs/research/roundX/new.out"
+      ],
+      "refused": []
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F3",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F3",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F4",
+      "threw": {
+        "name": "ReferenceError",
+        "message": "rmSync is not defined"
+      },
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": null
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F4",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [
+        "docs/research/roundX/new.out"
+      ],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    }
+  ],
+  "c1Cells": [
+    {
+      "arm": "DEAD",
+      "fixture": "F1",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F1",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F2",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/new.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F2",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/new.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F3",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F3",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "DEAD",
+      "fixture": "F4",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out",
+          "docs/research/roundX/new.out"
+        ]
+      ],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F4",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out",
+          "docs/research/roundX/new.out"
+        ]
+      ],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    }
+  ],
+  "c2Cells": [
+    {
+      "arm": "CURED",
+      "fixture": "F1",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F2",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": []
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F3",
+      "threw": null,
+      "argv": [],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    },
+    {
+      "arm": "CURED",
+      "fixture": "F4",
+      "threw": null,
+      "argv": [
+        [
+          "checkout",
+          "--",
+          "docs/research/roundX/a.out"
+        ]
+      ],
+      "left": [],
+      "refused": [
+        "packages/server/src/db/index.ts"
+      ]
+    }
+  ],
+  "p4": {
+    "F1identical": true,
+    "F3identical": true,
+    "F4checkoutIdentical": true,
+    "F1effects": "{\"argv\":[[\"checkout\",\"--\",\"docs/research/roundX/a.out\"]],\"refused\":[],\"left\":[]}",
+    "F4deadCheckout": "[[\"checkout\",\"--\",\"docs/research/roundX/a.out\"]]"
+  },
+  "destructiveCalls": [],
+  "recordings": [
+    "docs/research/round455-instruments/drive1.attribution.err",
+    "docs/research/round455-instruments/drive1.attribution.out",
+    "docs/research/round455-instruments/drive2.w10-disposition.err",
+    "docs/research/round455-instruments/drive2.w10-disposition.out"
+  ],
+  "refErrLines": 0,
+  "restoreFailedLines": 0,
+  "population": [
+    "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+    "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+    "docs/research/round449-instruments/grade-the-cripples.mjs",
+    "docs/research/round451-instruments/settle-the-subset-question-on-real-exemplars.mjs",
+    "docs/research/round452-instruments/census-the-legacy-id-grammar-and-the-liveness-reader.mjs",
+    "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+    "docs/research/round449-instruments/record-drives.mjs",
+    "docs/research/round449-instruments/postcommit-rediff.mjs"
+  ],
+  "slicedCount": 5,
+  "his": [
+    "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+    "docs/research/round449-instruments/record-drives.mjs",
+    "docs/research/round449-instruments/postcommit-rediff.mjs"
+  ],
+  "tokens": [
+    "appendFileSync(",
+    "writeFile(",
+    "appendFile(",
+    "createWriteStream(",
+    "copyFileSync(",
+    "cpSync(",
+    "renameSync(",
+    "rmSync(",
+    "unlinkSync(",
+    "truncateSync(",
+    "writeSync(",
+    "writeFileSync(",
+    "writeRecording("
+  ],
+  "tokenListSlicedFrom": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+  "blindLengthPreserved": true,
+  "sites": [
+    {
+      "file": "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+      "token": "writeFileSync(",
+      "offset": 29423,
+      "target": "docs/research/round407-instruments/census.json",
+      "resolved": true,
+      "inBound": true,
+      "inOwnDir": false,
+      "tracked": true
+    },
+    {
+      "file": "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+      "token": "writeFileSync(",
+      "offset": 45222,
+      "target": "docs/research/round408-instruments/stratification.json",
+      "resolved": true,
+      "inBound": true,
+      "inOwnDir": false,
+      "tracked": true
+    },
+    {
+      "file": "docs/research/round449-instruments/record-drives.mjs",
+      "token": "writeRecording(",
+      "offset": 2967,
+      "target": null,
+      "resolved": false,
+      "inBound": false,
+      "inOwnDir": false,
+      "tracked": null
+    },
+    {
+      "file": "docs/research/round449-instruments/postcommit-rediff.mjs",
+      "token": "writeRecording(",
+      "offset": 7484,
+      "target": "docs/research/round449-instruments/drive22.postcommit-diff.out",
+      "resolved": true,
+      "inBound": true,
+      "inOwnDir": false,
+      "tracked": true
+    }
+  ],
+  "reach": [],
+  "resolved": 3,
+  "unresolved": 1,
+  "predictions": [
+    {
+      "id": "P1",
+      "claim": "the slice is the file's own bytes, both ends pinned, and the arms differ in exactly 1 line",
+      "expected": "start occurrences 1 / span unique true / first+last line true / line diff 1",
+      "measured": "start occurrences 1 / span unique true / first+last line true / line diff 1",
+      "hit": true
+    },
+    {
+      "id": "P2",
+      "claim": "the DEAD arm throws exactly where an untracked path is reached, graded as a NAME SET, each a ReferenceError naming rmSync",
+      "expected": "[\"F2\",\"F4\"] and ReferenceError/rmSync on both",
+      "measured": "[\"F2\",\"F4\"] · ReferenceError naming rmSync [\"F2\",\"F4\"]",
+      "hit": true
+    },
+    {
+      "id": "P3",
+      "claim": "the CURED arm throws nowhere and reports what it left, as sorted lists per fixture",
+      "expected": "throws [] · F1 [] F2 [new.out] F3 [] F4 [new.out]",
+      "measured": "throws [] · F1 [] F2 [\"docs/research/roundX/new.out\"] F3 [] F4 [\"docs/research/roundX/new.out\"]",
+      "hit": true
+    },
+    {
+      "id": "P4",
+      "claim": "behaviour preservation: identical effects on F1 and F3, identical checkout argv on F4",
+      "expected": "true / true / true",
+      "measured": "true / true / true",
+      "hit": true
+    },
+    {
+      "id": "P5",
+      "claim": "the cure's destructive reach, measured by throwing stubs rather than read off source",
+      "expected": "0 destructive calls across all four CURED cells",
+      "measured": "0",
+      "hit": true
+    },
+    {
+      "id": "P6",
+      "claim": "the latency figure re-read under this unit's own drive, not carried",
+      "expected": "4 recordings · ReferenceError 0 · RESTORE FAILED 0",
+      "measured": "4 recordings · ReferenceError 0 · RESTORE FAILED 0",
+      "hit": true
+    },
+    {
+      "id": "P7",
+      "claim": "prospective reach: resolved write targets in bound, outside OWN_DIR, NOT tracked at HEAD",
+      "expected": "0, with UNRESOLVED residue reported separately",
+      "measured": "reach 0 · sites 4 · resolved 3 · UNRESOLVED 1 · population 8",
+      "hit": true
+    },
+    {
+      "id": "C1",
+      "claim": "DESTRUCTION cripple (declared): no path classified ?? => DEAD throws drop to [] and CURED leftUntracked drops to 0",
+      "expected": "applied true · DEAD throws [] · CURED left total 0",
+      "measured": "applied true · DEAD throws [] · CURED left total 0",
+      "hit": true
+    },
+    {
+      "id": "C2",
+      "claim": "report-removal cripple: the CURED arm goes SILENTLY LOSSY, which is what keeps P3 from being vacuous",
+      "expected": "applied true · left total 0 · throws 0",
+      "measured": "applied true · left total 0 · throws 0",
+      "hit": true
+    },
+    {
+      "id": "KN",
+      "claim": "the DEAD arm does NOT throw on F1, so P2's throw is attributable to the untracked arm and not to the slice",
+      "expected": "no throw, non-empty checkout argv",
+      "measured": "threw null · argv [[\"checkout\",\"--\",\"docs/research/roundX/a.out\"]]",
+      "hit": true
+    }
+  ],
+  "hits": 10,
+  "total": 10,
+  "packagesDiff": "",
+  "packagesDiffEmpty": true,
+  "childArgvs": [
+    [
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "ls-files",
+      "docs/research/round455-instruments/"
+    ],
+    [
+      "ls-files",
+      "--error-unmatch",
+      "docs/research/round407-instruments/census.json"
+    ],
+    [
+      "ls-files",
+      "--error-unmatch",
+      "docs/research/round408-instruments/stratification.json"
+    ],
+    [
+      "ls-files",
+      "--error-unmatch",
+      "docs/research/round449-instruments/drive22.postcommit-diff.out"
+    ],
+    [
+      "diff",
+      "--stat",
+      "HEAD",
+      "--",
+      "packages/"
+    ]
+  ],
+  "mutatingArgvs": []
+}
