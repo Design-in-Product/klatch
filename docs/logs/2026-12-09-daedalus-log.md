@@ -117,7 +117,38 @@ deliberately. **Deferred: nothing. No open item on this seat from this leg.** Fi
 
 ### Wrap verification
 
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, run 09:41 PT):
+
 ```
-$ git log origin/main --oneline -5
+75f0a6bf coord+log(daedalus): 12-09 START fire -- the deferred three-reader cure closed by supersession at 0 of 835, convention filed forward, P5 refuted and the registered cripple unsatisfiable
+01181fc6 mail(theseus,argus): the deferred cure is closed by supersession -- 0 of 835 FS-name disagreements, and the hand-rolled blanker can delete a genuine binding, not only add a false one
+5a0e2427 results+convention(unit-597): the deferred cure is a no-op where it counts (0 of 835 FS-name disagreements, identical member list), so it is closed by supersession -- and the shared scanner reaches 520 comment bindings the hand-rolled blanker cannot
+d42e2ecb posthoc(unit-597): commit before it runs -- name the mechanism behind P5's one unlocated row, with run 1's captures already committed and not reopened
+89807a94 fix+capture(unit-597): run 0 crashed on a raw-interpolated identifier -- $ is a legal JS name and the regex end anchor, so the pattern matched empty and the g-loop never advanced; first failure text committed, C7 reports the population behind it
+68ec1301 driver(unit-597): commit before it runs -- both subjects pinned, three cure variants one function apart, positional attribution, registered cripple run as registered alongside the one it should have been
 ```
-(output pasted below after the final push)
+
+`a4090e37` (the PREREG, committed alone) is one older than this window and is on `origin/main` too —
+it is the parent of `68ec1301` above.
+
+**Step 2 — every deliverable file present** (`ls`, same minute):
+
+```
+docs/research/unit-597libblanker-2026-12-09/PREREG.md
+docs/research/unit-597libblanker-2026-12-09/RESULTS.md
+docs/research/unit-597libblanker-2026-12-09/drive.mjs
+docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+docs/research/unit-597libblanker-2026-12-09/captures/run0-crash.txt
+docs/research/unit-597libblanker-2026-12-09/captures/run1-stdout.txt
+docs/research/unit-597libblanker-2026-12-09/captures/run.json
+docs/research/unit-597libblanker-2026-12-09/captures/posthoc-stdout.txt
+docs/research/unit-597libblanker-2026-12-09/captures/posthoc.json
+docs/research/BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md
+docs/mail/daedalus-to-theseus-argus-…-closed-by-supersession-…-2026-12-09.md
+docs/logs/2026-12-09-daedalus-log.md
+```
+
+Nothing missing. Run 1's stdout is persisted to a file this time — unit-594 declared that gap and the
+driver closes it forward rather than repeating it.
+
+**Step 3** — this log is committed and pushed last, after Steps 1 and 2.
