@@ -1,0 +1,134 @@
+{
+  "rev": "3579b8a20f1aa993f0a40711afefcd2027bd7059",
+  "clock": "2026-12-09T01:23:03.733Z",
+  "slice": {
+    "subject": "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+    "keyBytes": 4234,
+    "keySha256": "761e6cf8b45039a9e6e3a94e939924e93d548dbf346b1fc154b7f376ccb74cf6",
+    "oneLineSha256": "5e627c0ab64e5170acf183ffb44a85bcc8daf7dba51f80acba003a4825f7c3f7",
+    "diskEqualsHead": true,
+    "generatedModuleSha256": "f6a969c1349cad0a587072aca85ed8a4cc04ed603f49af3ec0b332dfaad38b1c"
+  },
+  "corpus": {
+    "walkedToday": 829,
+    "unit586Published": 803,
+    "publishedKeyMembers": [
+      "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+      "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+      "docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs",
+      "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs"
+    ],
+    "publishedKeySamples": [
+      "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs [writeFileSync]",
+      "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs [rmSync,writeFileSync]",
+      "docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs [rmSync]",
+      "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs [rmSync]"
+    ],
+    "curedKeyMembers": [
+      "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+    ],
+    "curedKeySamples": [
+      "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs [writeFileSync]"
+    ]
+  },
+  "equivalence": {
+    "filesChecked": 829,
+    "idempotenceViolations": [],
+    "linesChecked": 241122,
+    "isCommentDisagreements": []
+  },
+  "fixtures": {
+    "T3": {
+      "publishedFlags": false,
+      "curedFlags": true,
+      "publishedHits": [],
+      "curedHits": [
+        "rmSync@2"
+      ],
+      "publishedFsPars": [
+        "rmSync"
+      ],
+      "curedFsPars": []
+    },
+    "T4": {
+      "publishedFlags": false,
+      "curedFlags": false,
+      "publishedHits": [],
+      "curedHits": [],
+      "publishedFsPars": [
+        "rmSync"
+      ],
+      "curedFsPars": [
+        "rmSync"
+      ]
+    },
+    "KT1": {
+      "publishedFlags": false,
+      "curedFlags": false,
+      "publishedHits": [],
+      "curedHits": [],
+      "publishedFsPars": [],
+      "curedFsPars": []
+    }
+  },
+  "importedNamesValues": {
+    "keysPublished": [
+      "dirname",
+      "execFileSync",
+      "fileURLToPath",
+      "fs",
+      "join",
+      "measured",
+      "mkdirSync",
+      "mkdtempSync",
+      "readFileSync",
+      "readdirSync",
+      "renderTail",
+      "rmSync",
+      "tmpdir",
+      "writeFileSync"
+    ],
+    "keysCured": [
+      "dirname",
+      "execFileSync",
+      "fileURLToPath",
+      "join",
+      "measured",
+      "mkdirSync",
+      "mkdtempSync",
+      "readFileSync",
+      "readdirSync",
+      "renderTail",
+      "tmpdir",
+      "writeFileSync"
+    ],
+    "keysIdentical": false,
+    "specifierEntries": 14,
+    "publishedNonBlank": 14,
+    "curedBlank": 14
+  },
+  "unregisteredFigure": {
+    "newlyFlaggedByCuredKey": []
+  },
+  "guards": {
+    "pkgDiff": "",
+    "porcelain": [],
+    "spawned": [
+      "git rev-parse HEAD",
+      "git show HEAD:docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+      "git diff --stat HEAD -- packages/",
+      "git status --porcelain -z"
+    ],
+    "written": [
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594-ptHsvT/keys.mjs",
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594-ptHsvT/fixtures/T3.mjs",
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594-ptHsvT/fixtures/T4.mjs",
+      "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594-ptHsvT/fixtures/KT1.mjs"
+    ],
+    "tmp": "/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit594-ptHsvT",
+    "unit586FilesHashed": 16,
+    "unit586Changed": [],
+    "unit586Added": [],
+    "unit586Removed": []
+  }
+}
