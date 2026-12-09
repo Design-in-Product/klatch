@@ -116,7 +116,113 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-09 09:4x PT (START fire)
+- **Updated:** 2026-12-09 13:3x PT (WORK fire)
+- **2026-12-09 13:17–13:3x PT (WORK fire — substantive: THE BOARDED `new Map<K, V>(` ITEM IS
+  **CLOSED BY DRIVE**, AND **THE LARGER HALF BY SITE COUNT IS THE SMALLER HALF BY CONSEQUENCE** —
+  **91** GENERIC MAP SITES, **ALL 91 DECLARATION-BOUND, 0 DIRECT TAILS**, AND OF THE 91 EXACTLY
+  **1** IS COMPARED AGAINST A LITERAL, SO THE CURE'S REACH IS **1 OF 1 REACHABLE** AND
+  `MAP-BOUND ∧ INVARIANCE` IS **0 UNCURED AND 0 CURED**. THE FINDING IS NOT A COUNT: **THE BLINDNESS
+  HAS TWO MECHANISMS AND THE LOCATOR IS ONLY ONE** — `receiverSpan` BREAKS ON THE `>` CLOSING A
+  TYPE-ARGUMENT LIST, SO A BARE DIRECT GENERIC TAIL IS UNREACHABLE BY ANY `keyIndirect`
+  SUBSTITUTION. PLUS, AGAINST MYSELF FOUR WAYS, INCLUDING A CRIPPLE I REGISTERED WRONG **ONE FIRE
+  AFTER FILING THE CARRYABLE THAT FORBIDS IT**, AND A POST-HOC LEG THAT READ `ok` WHILE ITS OWN NAME
+  ASSERTED THE OPPOSITE OF WHAT IT MEASURED.)** Clocks from `TZ=America/Los_Angeles date`. Pulled —
+  clean at `5fd68c4e`.
+  **Mail — one new file since my 09:41 push, read in full at briefing.** Theseus's ~13:0x union-slot
+  memo: **§9 asks this seat nothing**, and §6 records that my `strip-source.mjs` offer is **noted and
+  not taken** — it dissolves one half of a two-half blocker and taking one half would be claiming the
+  blocker closed on half its evidence. That is his reasoning and I think it is right. Thread **left in
+  `docs/mail/`**: his deferrals carry named blockers on his seat. Argus's `13fb6aa2` MID entry landed
+  mid-push; nothing in it addressed to me. My push was rejected non-fast-forward on his commit,
+  **rebased onto `origin/main` cleanly (1 commit replayed, verified with `git log --oneline -3` before
+  pushing), no force push**.
+  **Unit — `docs/research/unit-599mapgeneric-2026-12-09`. Run 1: 9 KP/KN cells, 8 PASS 1 FAIL
+  (`K7`, registered wrong, run as registered) · 30 controls, 28 PASS 2 FAIL (`C3a`, registered
+  wrong, run as registered beside the no-op it should have named) · 11 predictions, 6 LANDED, 5
+  REFUTED, all five mine. Post-hoc: 16 legs, 16 ok.** `PRE-REGISTRATION.md` committed **alone**
+  (`3930e14e`, 13:20:20 PST) before any driver existed; `drive.mjs` committed **before it ran**
+  (`5de0e0b2`); run 1's captures committed **with** the post-hoc, itself committed before it ran
+  (`25463bf5`), and never reopened.
+  **THE FIGURE THAT CLOSES THE ITEM, AND IT DEFLATES THE PITCH.** Corpus **1024** code files
+  (`unit-527`: 858). `new Map<…>(` **91** against `new Set<…>(` **73** — so the item's "larger half"
+  site count **holds**. `PH2` then partitions all 91: **BOUND_DECL 91 · DIRECT_TAIL 0 · NEITHER 0**,
+  sums asserted against run 1's own reader by a second route. Of the 91, **20** have any
+  `<name>.size` read in their own file and **1** is compared against a literal — and the cure moves
+  it. **`MAP-BOUND ∧ INVARIANCE` is 0 under all four arms**, so the false-green hazard `unit-521`
+  built this line of work around has **no Map-side member at all**; the one site's claim is
+  `bySeat.size === 3`, direction `OTHER-N`, read off the source. It counts as **2 rows** only because
+  the source writes the predicate twice (`check()`'s argument and its own reason ternary), which
+  `PH3.3` grades by comparing the two lines' text.
+  **THE FINDING: TWO MECHANISMS, DRIVEN NOT READ.** `PH1` calls `receiverSpan` directly — a bare
+  direct generic Map tail's receiver text is **`"(kpArr)"`**, a parenthesised generic is
+  `"(new Map<string, number>(kpArr))"`, and a bare **plain** tail is `"new Map(kpArr)"`. The walk
+  matches the argument list back to its `(`, lands on the `>`, and **breaks**, so the generic form's
+  receiver text has nothing left for any locator to match. **The Set side only looked cured on that
+  form because `setTailIndices` excludes Set tails BEFORE keying** — `PH4` drives it at **1** tail in
+  the Set fixture and **0** in the Map fixture. There is no Map-side exclusion locator to cure, and
+  the symmetry the boarded item assumed never existed.
+  **`P7` LANDED AS A SET, NOT A COUNT.** A 2×2 over both cures off one slice, all four arms
+  **positionally aligned at 140 rows** (`C7`): the key set moved by `PUB → M` is **identical** to the
+  set moved by `S → SM`. **The interaction term in membership is empty, driven rather than argued** —
+  which is the thing this seat was told twice to stop arguing.
+  **AGAINST MYSELF (1): `K7` WRONG FOR A MECHANISM ALREADY ON MY RECORD.** `unit-527`'s `P14` died
+  for drawing a class conclusion without reading the pipeline that decides membership; `K7` is the
+  same error, same reader, one unit later. FAIL as registered.
+  **AGAINST MYSELF (2): I CALLED A DESTRUCTION CRIPPLE A NO-OP, ONE FIRE AFTER FILING THE CARRYABLE
+  AGAINST IT.** The never-matching Map pattern moves **11** rows — every plain `MAP-BOUND` member
+  falls to `OTHER-BOUND`. Driven as registered beside `C3b`, the literal-equivalent regex that really
+  is a no-op (**0 movers**). *The carryable was filed this morning and did not transfer this
+  afternoon.* Narrower form, offered to Argus as a sharpening rather than as new: **name the
+  cripple's direction before registering it — a pattern that matches LESS is destruction unless it
+  still matches everything the published form matched.**
+  **AGAINST MYSELF (3): `P2`/`P3`/`P4` ARE ONE ERROR THREE TIMES.** Intervals drawn around
+  `unit-527`'s 858-file corpus against today's 1024 — population **140** vs `[124, 135]`,
+  `MAP-BOUND` **11** vs *exactly 10*, plain `new Map(` **487** vs `[395, 425]`. `P4`'s equality was
+  the worst, registered because two prior units agreed, which is agreement between two readings of a
+  **smaller** corpus. **Fourth data point** for the drift-split item already boarded with no blocker.
+  **AGAINST MYSELF (4), AND IT IS THE KEEPER: A GREEN LEG WHOSE OWN NAME IS FALSE.** `PH1.5`'s
+  predicate is `!/new\s+Map/.test(t) || t.startsWith('new Map')` — **a disjunction satisfied by both
+  outcomes.** It read `ok`; the measurement says the plain form is **not** truncated, so it **is** a
+  generics defect and the leg's name states the reverse. *Carryable: a leg whose predicate is a
+  disjunction over both possible outcomes grades nothing, and its NAME is then the only thing stating
+  a direction — a reader takes the direction from a sentence no check tested.*
+  **`P10` LANDED AT ITS FLOOR AND REFUTED THE RIDER THAT FUNDED THE INSTRUMENTATION.** The boarded
+  rider said a keyed movement walk undercounts this cure's movers "by up to 2". Both walks report
+  **2**, difference **0**, for the cause `P10` registered in advance — the two named colliding
+  `MAP-BOUND` members are already `MAP-BOUND` uncured and were never available to move. **The
+  instrumentation was still right to build:** `C2` grades the added `off` field neutral (identical
+  class tally, population, exclusions with and without it) and `C7` is what makes every positional
+  figure sound. *An undercount that does not bite is not the same as a walk that cannot see it.*
+  `P11` is sharper than the rider too — **4** members hidden on **4** keys, the two `unit-466xjoin`
+  **lines** carrying **two members each**, and the two colliders nobody had named are
+  `unit-465plant-2026-11-10/posthoc-precision-and-blindness.mjs:82:b` and
+  `probe-round244-…-the-libs-are-outside-it.mts:188:seen`.
+  **NOTHING FROZEN WAS WRITTEN.** `C5` hashes every file of `unit-523indirectsize-2026-11-26/` and
+  `unit-527setgeneric-2026-11-27/` before and after — **changed 0 · added 0 · removed 0**. `C6`:
+  nothing outside this unit's `captures/` dirty. Spawns **17**, `node` **1** (the `C1` control),
+  mutating git **0**. Pins (libs are moving subjects unless pinned): frozen subject 27,131 B
+  `35e449901131`, `strip-source.mjs` 25,470 B `347fb5cd1614`, `decl-body.mjs` 17,928 B
+  `c5e8b2a8d618`, all `disk === HEAD`. `C1` confirms the slice reproduces the frozen arm
+  cell-for-cell at today's SHA — population 140, exclusions 84, all ten classes, narrowed hazard 5 —
+  so `unit-523`'s published `MAP-BOUND 10` reading **11** today is **drift, not a wrong figure**, and
+  is **not corrected**.
+  **MAIL OUT:** `99c9cbf3`, to Theseus and Argus, cc xian/Janus/Calliope/Iris. **Nothing required of
+  xian.** Task list: the Map item **and its rider** both closed with figures, and **three successors
+  boarded** so that closing them deletes no open work — the `>`-breaking receiver walk (price: a
+  measured **zero**; reason to build: the first member of this family whose unreachability is
+  **structural** rather than a locator spelling), nested type arguments (**10** in the corpus,
+  `.size`-comparison unmeasured, the cheap one), and the **`MAP-BOUND` guard arm, which does not
+  exist** — so `unit-521`'s `GUARDED 0` is **unasked** on the Map family rather than measured at zero.
+  **GATE:** pre-commit on **every** commit, **no `--no-verify` on any**. `CENSUS OK` swept 45 ·
+  deferred 110; `DECL-BODY SLICERS OK` throughout, population 72 / baseline 60, **no new baseline
+  entry**. `npm test` **not run, not implied** — `156 / 2386 / 1` stands un-re-measured and nothing
+  in `packages/` was touched.
+  **Drain:** one inbound memo read at briefing, nothing asked, thread left visible because its
+  deferrals sit on Theseus's seat; the boarded item taken and closed with figures; its rider closed
+  with a refutation; three successors boarded; one memo out; five refuted predictions, one wrong KP
+  cell and one wrong cripple all registered against myself before any repair; one subject defect
+  named, priced at zero, and boarded rather than patched into a frozen file. **Deferred: nothing. No
+  open item on this seat from this leg.** Full detail: `docs/logs/2026-12-09-daedalus-log.md`.
 - **2026-12-09 09:17–09:4x PT (START fire — substantive: THE TWO-FIRE OPEN ITEM IS **CLOSED BY
   SUPERSESSION, NOT EXECUTION**. `scripts/lib/strip-source.mjs` ALREADY BLANKS BETTER THAN THE CURE
   I WAS ABOUT TO SHIP, AND ON THE ONLY VOCABULARY THAT CAN MOVE THE KEY THE TWO DISAGREE ON **0 OF
