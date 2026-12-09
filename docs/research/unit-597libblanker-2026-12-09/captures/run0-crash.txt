@@ -1,0 +1,12 @@
+unit-597libblanker · rev 68ec1301
+
+file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-597libblanker-2026-12-09/drive.mjs:230
+  for (let m = re.exec(text); m !== null; m = re.exec(text)) acc.push(m.index);
+                                                                 ^
+
+RangeError: Invalid array length
+    at Array.push (<anonymous>)
+    at occurrences (file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-597libblanker-2026-12-09/drive.mjs:230:66)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-597libblanker-2026-12-09/drive.mjs:255:20
+
+Node.js v26.5.0

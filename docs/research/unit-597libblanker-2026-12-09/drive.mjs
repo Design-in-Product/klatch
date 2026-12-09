@@ -223,11 +223,25 @@ const classify = (text, b, i) => {
   while (z + 1 < text.length && (inString(z + 1) || text[z + 1] === '\n')) z += 1;
   return text.slice(a, z + 1).includes('\n') ? 'multiline-string' : 'single-line-string';
 };
-/** Every offset at which `name` appears as a whole identifier. */
+/**
+ * Every offset at which `name` appears as a whole identifier.
+ *
+ * RUN 0 CRASHED HERE, and the cause is a finding rather than a typo: `$` is a legal JS identifier
+ * — `declaredNames` binds it — and interpolated RAW into a pattern it is the END ANCHOR. The
+ * resulting regex matches the EMPTY STRING at end of input, `g` never advances `lastIndex` past a
+ * zero-length match, and `acc.push` ran until `RangeError: Invalid array length`. Fixed by escaping
+ * the name AND by refusing to loop on a zero-length match; `C7` reports how many bound names in the
+ * corpus carry a metacharacter, so the population behind the crash is a figure and not an anecdote.
+ * Run 0's first failure text is committed at `captures/run0-crash.txt`.
+ */
+const RE_META = /[.*+?^${}()|[\]\\]/;
 const occurrences = (text, name) => {
-  const re = new RegExp(`(?<![.\\w$])${name}(?![\\w$])`, 'g');
+  const re = new RegExp(`(?<![.\\w$])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w$])`, 'g');
   const acc = [];
-  for (let m = re.exec(text); m !== null; m = re.exec(text)) acc.push(m.index);
+  for (let m = re.exec(text); m !== null; m = re.exec(text)) {
+    acc.push(m.index);
+    if (m[0].length === 0) break;
+  }
   return acc;
 };
 const lineOf = (text, i) => text.slice(0, i).split('\n').length;
@@ -240,11 +254,15 @@ const drops = [];
 /** The same, in the other direction: bound by the lib cure and not by the hand cure. */
 const adds = [];
 const setEq = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+/** Every name either cure binds anywhere in the corpus — `C7`'s population. */
+const allNames = new Set();
 for (const [rel, text] of texts) {
   const b = blankingsOf(text);
   for (const reader of READERS) {
     const h = namesOf(reader, b.H);
     const l = namesOf(reader, b.L);
+    for (const n of h) allNames.add(n);
+    for (const n of l) allNames.add(n);
     if (!setEq(h, l)) {
       disagree[reader].push(rel);
       const hOnly = [...h].filter((n) => !l.has(n));
@@ -471,6 +489,18 @@ leg('C5', 'NO WRITES INSIDE THE REPOSITORY, and the subject directory hashed bef
   changed.length === 0 && added.length === 0 && removed.length === 0
   && !TMP.startsWith(REPO) && insideRepo.length === 0);
 
+const metaNames = [...allNames].filter((n) => RE_META.test(n)).sort();
+leg('C7', 'THE POPULATION BEHIND RUN 0\'S CRASH, reported as a figure rather than left as a fixed '
+  + 'typo: a name interpolated RAW into a pattern is a pattern, and `$` is a legal JS identifier that '
+  + 'is also the END ANCHOR. This counts the bound names in the corpus carrying a regex '
+  + 'metacharacter — every one of them would have mis-matched, and the subset that can match EMPTY '
+  + 'hung the loop. Not an assertion of zero: this leg is ok when the figure is REPORTED with its '
+  + 'members named',
+  `distinct bound names ${allNames.size} · carrying a regex metacharacter ${metaNames.length} `
+  + `${JSON.stringify(metaNames.slice(0, 12))} · run 0 first failure text `
+  + `${join(OWN_DIR_REL, 'captures', 'run0-crash.txt')}`,
+  metaNames.length >= 1);
+
 const nodeSpawns = spawned.filter((s) => /^node\b/.test(s));
 const MUTATING = /^git (add|commit|checkout|reset|rm|mv|clean|stash|push|merge|rebase|restore|switch|apply|init|clone|worktree)\b/;
 const mutatingGit = spawned.filter((s) => MUTATING.test(s));
@@ -503,6 +533,7 @@ writeFileSync(join(CAP, 'run.json'), `${JSON.stringify({
     members: { published: pubMembers, handCured: handMembers, libCured: libMembers },
     drops: { total: drops.length, comment: commentDrops.length, commentFS: commentDropsFS.length, multiline: mlDrops.length, multilineFS: mlDropsFS.length },
     adds: { total: adds.length, located: addsLocated.length },
+    names: { distinct: allNames.size, regexMeta: metaNames },
     cripples: { identity: c4a, blankAll: c4b },
   },
   dropRows: drops,
