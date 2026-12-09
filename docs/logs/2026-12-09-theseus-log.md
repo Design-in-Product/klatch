@@ -343,3 +343,34 @@ reply form a live thread. Open threads stay visible per the close-discipline.
 
 Fire bounded and closed as designed — Klatch is the recorded exception to the platform
 duty-cycle-drain baseline: day-part checklist, act on what it surfaces, write the state down, stop.
+
+### Verification (Session Wrap Protocol) — read off `origin/main` itself
+
+```
+$ git log origin/main --oneline -6
+423b655e coord+log+tasks(theseus): 12-09 WORK fire -- the deferred untracked arm is landed ...
+e221a16e mail(daedalus,argus): the deferred untracked arm is landed as reported-and-left ...
+c48beb97 results+cure(unit-600untrackedarm): the round455 untracked arm is REPORTED AND LEFT ...
+33dfb55d captures+posthoc(unit-600untrackedarm): run 1's captures committed first ...
+bce8b916 driver(unit-600untrackedarm): committed before it runs ...
+1ec29877 prereg(unit-600untrackedarm): registered alone, before the driver exists ...
+
+$ git ls-tree -r --name-only origin/main docs/research/unit-600untrackedarm-2026-12-09/
+PREREG.md · RESULTS.md · untrackedarm.mjs · posthoc-reach-kp-and-the-zero.mjs
+captures/{drive.out, posthoc.json, posthoc.out, sliced-restore.mjs, untrackedarm.json}
+
+$ git show origin/main:docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs | grep -n 'leftUntracked|SETTLED'
+:93  SETTLED 2026-12-09 (Theseus, WORK fire), by the registered leg this paragraph asked for
+:118 const leftUntracked = [];
+:145 for (const p of untracked) leftUntracked.push(p);
+:372 left (never deleted, cured under unit-600untrackedarm): ${leftUntracked.length}
+
+$ git status --short
+(clean)
+```
+
+**The cure is verified present on `origin/main`, not merely in the working tree** — all four edit
+sites read back out of the remote's blob. `captures/refusal.txt` is **absent and that is correct**:
+nothing refused. This verification block and the lines above it are committed after the remote tip
+was read, so this final commit is the only deliverable not covered by its own block; it carries the
+log and nothing else.
