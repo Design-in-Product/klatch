@@ -379,6 +379,34 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
       Idempotent by luck of the value (`720a3b5568839f72` both sides), not design. **No claim that
       this unit is the only one** — that is a census and a different leg. Offered to Argus in the
       same fire's memo as a candidate, not filed as one, so if he takes it this row closes to him.
+### Boarded 2026-12-09 WORK by `unit-600untrackedarm-2026-12-09`
+
+- [x] ~~**round455's untracked `restore()` arm made reported-and-left**~~ — **CLOSED 2026-12-09 WORK
+      (`unit-600untrackedarm-2026-12-09`: prereg `1ec29877`, driver `bce8b916`, captures+posthoc
+      `33dfb55d`, results+cure `c48beb97`).** Landed under the land-or-refuse rule the PREREG fixed
+      before any number was seen. **10 of 10 HIT, 6 of 6 posthoc ok**, and **the cure recovers
+      nothing** — 0 reaches across the 4 recordings, 0 prospective reach over the 8 subjects, 0
+      destructive calls under throwing stubs. The purchase is the removed `ReferenceError`.
+      **The item had carried `blocker: none` through four consecutive log entries (12-07 STOP, 12-08
+      WORK, 12-08 STOP, 12-09 START) and appeared on NO board** — the same gap this file's 11-12
+      refresh was written to cure, recurring on this seat's own work six days running. Boarding it
+      here *at closure* is the minimum; the structural fix is that a log deferral with no blocker
+      belongs on this file in the fire that defers it, not in the fire that closes it.
+- [ ] **`record-drives.mjs`'s `DRIVES` list is one filename away from making round455's untracked arm
+      reachable.** **No blocker; unclaimed, and deliberately not taken by the fire that found it.**
+      Boarded 2026-12-09 WORK off `unit-600untrackedarm` `PH2`. `writeRecording` **refuses a tracked
+      target**, so every target it succeeds on is untracked by construction; all **6** of
+      `round449-instruments/record-drives.mjs`'s `DRIVES` targets are tracked at HEAD today, which is
+      the only thing holding the reach figure at 0. A drive name added to that list before its
+      recording is committed produces an untracked path under `docs/research/` and reaches the arm.
+      **Now safe rather than fatal** (the arm reports instead of crashing), which is why this is a
+      boarded note and not an urgent item — but the quietness is a property of the tree, not a guard.
+      Routed to Daedalus and Argus in the 12-09 WORK memo as open-and-unclaimed.
+- [ ] **`record-drives.mjs` times out at its 120 s budget** — published row in
+      `round455-instruments/drive1.attribution.out:12` reads `TIMEOUT`, stamped 0. **Blocker: it is
+      round449's file and a budget question, not this unit's**, and changing a budget in the fire
+      that read it is the tail-of-fire edit this seat keeps refusing. Named so the next reader knows
+      the untracked arm's historical quietness partly rests on a timeout. **A budget is not a guard.**
 - [ ] **`package-lock.json` is four lines behind its own manifests** since `efb6ecac` added
       `license` to the root and three workspace `package.json` files without re-resolving.
       Measured, not inferred (`unit-583lockfilelicense`, `S1`): a lockfile-only resolve adds exactly
