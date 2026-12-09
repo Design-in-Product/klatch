@@ -1,0 +1,351 @@
+{
+  "sha": "5de0e0b2601b",
+  "clock": "2026-12-09 13:25:37 PST",
+  "corpus": 1024,
+  "reach": {
+    "SET_PLAIN": 1527,
+    "SET_GENERIC": 73,
+    "MAP_PLAIN": 487,
+    "MAP_GENERIC": 91,
+    "MAP_NESTED_GENERIC": 10
+  },
+  "classTable": {
+    "PUB": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 36,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "S": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 30,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "M": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 34,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 13,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "SM": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 28,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 13,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "PUB_NO_I1": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 36,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "M_C3A": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 47,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "M_C3B": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 36,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "SM_C3A": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 41,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    },
+    "SM_C3B": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 30,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 22,
+      "UNRESOLVED": 8
+    }
+  },
+  "population": {
+    "PUB": 140,
+    "S": 140,
+    "M": 140,
+    "SM": 140
+  },
+  "excluded": {
+    "PUB": 84,
+    "S": 84,
+    "M": 84,
+    "SM": 84
+  },
+  "movers": {
+    "PUB->M": 2,
+    "S->SM": 2,
+    "PUB->S": 6,
+    "M->SM": 6
+  },
+  "moversKeyed": 2,
+  "moverRows": [
+    {
+      "key": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9680",
+      "from": "OTHER-BOUND",
+      "to": "MAP-BOUND",
+      "line": "  bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,"
+    },
+    {
+      "key": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9745",
+      "from": "OTHER-BOUND",
+      "to": "MAP-BOUND",
+      "line": "  bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2"
+    }
+  ],
+  "p7": true,
+  "p8": {
+    "a": true,
+    "b": true
+  },
+  "mapInv": {
+    "PUB": 0,
+    "SM": 0
+  },
+  "collisions": {
+    "population": 140,
+    "distinctKeys": 136,
+    "namedPresent": 4
+  },
+  "kp": [
+    {
+      "name": "K1  plain bound Map — MAP-BOUND under all four (regression)",
+      "ok": true,
+      "want": "PUB=MAP-BOUND/INVARIANCE S=MAP-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE",
+      "got": "PUB=MAP-BOUND/INVARIANCE S=MAP-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE"
+    },
+    {
+      "name": "K2  THE CURE'S KNOWN POSITIVE: generic bound Map",
+      "ok": true,
+      "want": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE",
+      "got": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE"
+    },
+    {
+      "name": "K3  KN, declared blindness: a NESTED generic Map is missed by [^<>]*",
+      "ok": true,
+      "want": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=OTHER-BOUND/INVARIANCE SM=OTHER-BOUND/INVARIANCE",
+      "got": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=OTHER-BOUND/INVARIANCE SM=OTHER-BOUND/INVARIANCE"
+    },
+    {
+      "name": "K4  cross-cure independence: generic bound SET is moved by S, not by M",
+      "ok": true,
+      "want": "PUB=OTHER-BOUND/INVARIANCE S=SET-BOUND/INVARIANCE/BLIND M=OTHER-BOUND/INVARIANCE SM=SET-BOUND/INVARIANCE/BLIND",
+      "got": "PUB=OTHER-BOUND/INVARIANCE S=SET-BOUND/INVARIANCE/BLIND M=OTHER-BOUND/INVARIANCE SM=SET-BOUND/INVARIANCE/BLIND"
+    },
+    {
+      "name": "K5  parenthesised generic Map expression receiver — CALL -> MAP-EXPR",
+      "ok": true,
+      "want": "PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE",
+      "got": "PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE"
+    },
+    {
+      "name": "K6  parenthesised PLAIN Map expression — MAP-EXPR under all four (regression guard)",
+      "ok": true,
+      "want": "PUB=MAP-EXPR/INVARIANCE S=MAP-EXPR/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE",
+      "got": "PUB=MAP-EXPR/INVARIANCE S=MAP-EXPR/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE"
+    },
+    {
+      "name": "K7  a DIRECT generic Map tail is IN the population under all four (exclusion is Set-only)",
+      "ok": false,
+      "want": "PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE",
+      "got": "PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=CALL/INVARIANCE SM=CALL/INVARIANCE"
+    },
+    {
+      "name": "K8  direction untouched: generic bound Map compared for CHANGE",
+      "ok": true,
+      "want": "PUB=OTHER-BOUND/CHANGE S=OTHER-BOUND/CHANGE M=MAP-BOUND/CHANGE SM=MAP-BOUND/CHANGE",
+      "got": "PUB=OTHER-BOUND/CHANGE S=OTHER-BOUND/CHANGE M=MAP-BOUND/CHANGE SM=MAP-BOUND/CHANGE"
+    },
+    {
+      "name": "K9  THE GUARD QUESTION IS NEVER ASKED OF MAP: a guarded generic Map lands MAP-BOUND, guard null",
+      "ok": true,
+      "want": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE",
+      "got": "PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE"
+    }
+  ],
+  "control": [
+    {
+      "name": "C1.0  frozen arm drove without error",
+      "ok": true,
+      "got": "rc 0"
+    },
+    {
+      "name": "C1.1  population equal",
+      "ok": true,
+      "got": "frozen=140 slice=140"
+    },
+    {
+      "name": "C1.2  excludedDirectTails equal",
+      "ok": true,
+      "got": "frozen=84 slice=84"
+    },
+    {
+      "name": "C1.3 SET-BOUND",
+      "ok": true,
+      "got": "frozen=40 slice=40"
+    },
+    {
+      "name": "C1.3 SET-EXPR",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C1.3 MAP-BOUND",
+      "ok": true,
+      "got": "frozen=11 slice=11"
+    },
+    {
+      "name": "C1.3 MAP-EXPR",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C1.3 OTHER-BOUND",
+      "ok": true,
+      "got": "frozen=36 slice=36"
+    },
+    {
+      "name": "C1.3 UNRESOLVED",
+      "ok": true,
+      "got": "frozen=8 slice=8"
+    },
+    {
+      "name": "C1.3 PROPERTY",
+      "ok": true,
+      "got": "frozen=16 slice=16"
+    },
+    {
+      "name": "C1.3 CALL",
+      "ok": true,
+      "got": "frozen=22 slice=22"
+    },
+    {
+      "name": "C1.3 RECEIVER-UNKEYED",
+      "ok": true,
+      "got": "frozen=7 slice=7"
+    },
+    {
+      "name": "C1.3 SET-TAIL-DIRECT",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C1.4  narrowed hazard equal",
+      "ok": true,
+      "got": "frozen=5 slice=5"
+    },
+    {
+      "name": "C2.1  I1 neutral on the class tally",
+      "ok": true,
+      "got": "identical"
+    },
+    {
+      "name": "C2.2  I1 neutral on the population",
+      "ok": true,
+      "got": "140 vs 140"
+    },
+    {
+      "name": "C2.3  I1 neutral on excludedDirectTails",
+      "ok": true,
+      "got": "84 vs 84"
+    },
+    {
+      "name": "C3a.1  AS REGISTERED: never-matching Map locator moves 0 rows vs PUB",
+      "ok": false,
+      "got": "11 movers"
+    },
+    {
+      "name": "C3a.2  AS REGISTERED: never-matching Map locator moves 0 rows vs S",
+      "ok": false,
+      "got": "11 movers"
+    },
+    {
+      "name": "C3b.1  NO-OP cripple (literal-equivalent regex) moves 0 rows vs PUB",
+      "ok": true,
+      "got": "0 movers"
+    },
+    {
+      "name": "C3b.2  NO-OP cripple moves 0 rows vs S",
+      "ok": true,
+      "got": "0 movers"
+    },
+    {
+      "name": "C4  pin docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "ok": true,
+      "got": "27131 B · sha256[0:12] 35e449901131 · disk===HEAD true"
+    },
+    {
+      "name": "C4  pin scripts/lib/strip-source.mjs",
+      "ok": true,
+      "got": "25470 B · sha256[0:12] 347fb5cd1614 · disk===HEAD true"
+    },
+    {
+      "name": "C4  pin scripts/lib/decl-body.mjs",
+      "ok": true,
+      "got": "17928 B · sha256[0:12] c5e8b2a8d618 · disk===HEAD true"
+    },
+    {
+      "name": "C7  alignment PUB vs PUB",
+      "ok": true,
+      "got": "140 rows, every (path, off) equal"
+    },
+    {
+      "name": "C7  alignment PUB vs S",
+      "ok": true,
+      "got": "140 rows, every (path, off) equal"
+    },
+    {
+      "name": "C7  alignment PUB vs M",
+      "ok": true,
+      "got": "140 rows, every (path, off) equal"
+    },
+    {
+      "name": "C7  alignment PUB vs SM",
+      "ok": true,
+      "got": "140 rows, every (path, off) equal"
+    },
+    {
+      "name": "C5  no write to either prior unit",
+      "ok": true,
+      "got": "changed 0 · added 0 · removed 0"
+    },
+    {
+      "name": "C6  nothing outside this unit is dirty",
+      "ok": true,
+      "got": "clean"
+    }
+  ],
+  "ungraded": true,
+  "spawns": 17,
+  "nodeSpawns": 1
+}

@@ -1,0 +1,223 @@
+unit-599mapgeneric — drive
+SHA 5de0e0b2601b · clock 2026-12-09 13:25:37 PST
+frozen subject: docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+instrument corpus: 1024 files
+sliced region: 7893 B
+  arm PUB        7907 B  sha256[0:12] 2623621f131a
+  arm S          8117 B  sha256[0:12] 4ff371df3f27
+  arm M          7975 B  sha256[0:12] efc2dd17d70b
+  arm SM         8185 B  sha256[0:12] e87bee9f72ad
+  arm PUB_NO_I1  7893 B  sha256[0:12] 37455314472e
+  arm M_C3A      7967 B  sha256[0:12] 2428c3ece82b
+  arm M_C3B      7927 B  sha256[0:12] 6d5dba91141e
+  arm SM_C3A     8177 B  sha256[0:12] cd9cb181a902
+  arm SM_C3B     8137 B  sha256[0:12] 9dd8989f7c51
+
+─── pins ───────────────────────────────────────────────────────────────────────
+  docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs 27131 B  35e449901131  clean=true
+  scripts/lib/strip-source.mjs                                 25470 B  347fb5cd1614  clean=true
+  scripts/lib/decl-body.mjs                                    17928 B  c5e8b2a8d618  clean=true
+
+─── every substitution, printed whole ──────────────────────────────────────────
+  I1  keyIndirect record gains `off: m.index` (applied to all four arms)
+    FROM: "  return { path, line, cls, dir, op, n, guard, bindLine, receiver: t, whole };"
+    TO:   "  return { path, line, cls, dir, op, n, guard, bindLine, receiver: t, whole, off: m.index };"
+  S1  setTailIndices: needle loop -> generic-tolerant locator loop
+    FROM: "  let i = 0;\n  while ((i = code.indexOf(NEEDLE, i)) !== -1) {\n    const open = i + NEEDLE.length - 1;"
+    TO:   "  const LOC = new RegExp(\"new\\\\s+Set\\\\s*(?:<[^<>]*>)?\\\\s*\\\\(\", 'g');\n  let i = 0;\n  let _m;\n  while ((LOC.lastIndex = i), (_m = LOC.exec(code)) !== null) {\n    i = _m.index;\n    const open = _m.index + _m[0].length - 1;"
+  S2  keyIndirect: isDirectSetTail regex admits a type argument list
+    FROM: "const isDirectSetTail = /^new\\s+Set\\s*\\([\\s\\S]*\\)$/.test(t);"
+    TO:   "const isDirectSetTail = /^new\\s+Set\\s*(?:<[^<>]*>)?\\s*\\([\\s\\S]*\\)$/.test(t);"
+  S3  keyIndirect: SET-EXPR receiver test
+    FROM: "rec.sawParen && t.includes(NEEDLE)"
+    TO:   "rec.sawParen && new RegExp(\"new\\\\s+Set\\\\s*(?:<[^<>]*>)?\\\\s*\\\\(\").test(t)"
+  S4  keyIndirect: SET-BOUND binding test
+    FROM: "b.rhs.includes(NEEDLE)"
+    TO:   "new RegExp(\"new\\\\s+Set\\\\s*(?:<[^<>]*>)?\\\\s*\\\\(\").test(b.rhs)"
+  M1  keyIndirect: MAP-EXPR receiver test
+    FROM: "rec.sawParen && t.includes('new Map(')"
+    TO:   "rec.sawParen && new RegExp(\"new\\\\s+Map\\\\s*(?:<[^<>]*>)?\\\\s*\\\\(\").test(t)"
+  M2  keyIndirect: MAP-BOUND binding test
+    FROM: "b.rhs.includes('new Map(')"
+    TO:   "new RegExp(\"new\\\\s+Map\\\\s*(?:<[^<>]*>)?\\\\s*\\\\(\").test(b.rhs)"
+  cripple locators:
+    C3a MAP_NEVER_SRC   "new\\s+Map\\s*<\\s{99}>\\s*\\("
+    C3b MAP_LITERAL_SRC "new Map\\("
+
+─── KP / KN cells, each evaluated through all four arms ────────────────────────
+  PASS  K1  plain bound Map — MAP-BOUND under all four (regression)
+        want PUB=MAP-BOUND/INVARIANCE S=MAP-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+        got  PUB=MAP-BOUND/INVARIANCE S=MAP-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+  PASS  K2  THE CURE'S KNOWN POSITIVE: generic bound Map
+        want PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+        got  PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+  PASS  K3  KN, declared blindness: a NESTED generic Map is missed by [^<>]*
+        want PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=OTHER-BOUND/INVARIANCE SM=OTHER-BOUND/INVARIANCE
+        got  PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=OTHER-BOUND/INVARIANCE SM=OTHER-BOUND/INVARIANCE
+  PASS  K4  cross-cure independence: generic bound SET is moved by S, not by M
+        want PUB=OTHER-BOUND/INVARIANCE S=SET-BOUND/INVARIANCE/BLIND M=OTHER-BOUND/INVARIANCE SM=SET-BOUND/INVARIANCE/BLIND
+        got  PUB=OTHER-BOUND/INVARIANCE S=SET-BOUND/INVARIANCE/BLIND M=OTHER-BOUND/INVARIANCE SM=SET-BOUND/INVARIANCE/BLIND
+  PASS  K5  parenthesised generic Map expression receiver — CALL -> MAP-EXPR
+        want PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE
+        got  PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE
+  PASS  K6  parenthesised PLAIN Map expression — MAP-EXPR under all four (regression guard)
+        want PUB=MAP-EXPR/INVARIANCE S=MAP-EXPR/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE
+        got  PUB=MAP-EXPR/INVARIANCE S=MAP-EXPR/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE
+  FAIL  K7  a DIRECT generic Map tail is IN the population under all four (exclusion is Set-only)
+        want PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=MAP-EXPR/INVARIANCE SM=MAP-EXPR/INVARIANCE
+        got  PUB=CALL/INVARIANCE S=CALL/INVARIANCE M=CALL/INVARIANCE SM=CALL/INVARIANCE
+  PASS  K8  direction untouched: generic bound Map compared for CHANGE
+        want PUB=OTHER-BOUND/CHANGE S=OTHER-BOUND/CHANGE M=MAP-BOUND/CHANGE SM=MAP-BOUND/CHANGE
+        got  PUB=OTHER-BOUND/CHANGE S=OTHER-BOUND/CHANGE M=MAP-BOUND/CHANGE SM=MAP-BOUND/CHANGE
+  PASS  K9  THE GUARD QUESTION IS NEVER ASKED OF MAP: a guarded generic Map lands MAP-BOUND, guard null
+        want PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+        got  PUB=OTHER-BOUND/INVARIANCE S=OTHER-BOUND/INVARIANCE M=MAP-BOUND/INVARIANCE SM=MAP-BOUND/INVARIANCE
+  KP 8 of 9
+
+─── controls ───────────────────────────────────────────────────────────────────
+  PASS  C1.0  frozen arm drove without error                   rc 0
+  PASS  C1.1  population equal                                 frozen=140 slice=140
+  PASS  C1.2  excludedDirectTails equal                        frozen=84 slice=84
+  PASS  C1.3 SET-BOUND                                         frozen=40 slice=40
+  PASS  C1.3 SET-EXPR                                          frozen=0 slice=0
+  PASS  C1.3 MAP-BOUND                                         frozen=11 slice=11
+  PASS  C1.3 MAP-EXPR                                          frozen=0 slice=0
+  PASS  C1.3 OTHER-BOUND                                       frozen=36 slice=36
+  PASS  C1.3 UNRESOLVED                                        frozen=8 slice=8
+  PASS  C1.3 PROPERTY                                          frozen=16 slice=16
+  PASS  C1.3 CALL                                              frozen=22 slice=22
+  PASS  C1.3 RECEIVER-UNKEYED                                  frozen=7 slice=7
+  PASS  C1.3 SET-TAIL-DIRECT                                   frozen=0 slice=0
+  PASS  C1.4  narrowed hazard equal                            frozen=5 slice=5
+  PASS  C2.1  I1 neutral on the class tally                    identical
+  PASS  C2.2  I1 neutral on the population                     140 vs 140
+  PASS  C2.3  I1 neutral on excludedDirectTails                84 vs 84
+  FAIL  C3a.1  AS REGISTERED: never-matching Map locator moves 0 rows vs PUB 11 movers
+  FAIL  C3a.2  AS REGISTERED: never-matching Map locator moves 0 rows vs S 11 movers
+  PASS  C3b.1  NO-OP cripple (literal-equivalent regex) moves 0 rows vs PUB 0 movers
+  PASS  C3b.2  NO-OP cripple moves 0 rows vs S                 0 movers
+  PASS  C4  pin docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs 27131 B · sha256[0:12] 35e449901131 · disk===HEAD true
+  PASS  C4  pin scripts/lib/strip-source.mjs                   25470 B · sha256[0:12] 347fb5cd1614 · disk===HEAD true
+  PASS  C4  pin scripts/lib/decl-body.mjs                      17928 B · sha256[0:12] c5e8b2a8d618 · disk===HEAD true
+  PASS  C7  alignment PUB vs PUB                               140 rows, every (path, off) equal
+  PASS  C7  alignment PUB vs S                                 140 rows, every (path, off) equal
+  PASS  C7  alignment PUB vs M                                 140 rows, every (path, off) equal
+  PASS  C7  alignment PUB vs SM                                140 rows, every (path, off) equal
+  PASS  C5  no write to either prior unit                      changed 0 · added 0 · removed 0
+  PASS  C6  nothing outside this unit is dirty                 clean
+  CONTROL 28 of 30
+
+*** UNGRADED: a KP cell, the alignment control, or a control other than C3a failed.
+*** Figures below are printed for diagnosis and must not be published as a census.
+
+─── P1/P2: reach of the two string literals over today's corpus ───────────────
+  P1  new Map, GENERIC   91     registered [85, 100]
+  P2  new Map, PLAIN     487     registered [395, 425]
+      new Set, GENERIC   73     (unit-527 measured 71)
+      new Set, PLAIN     1527
+      new Map with a NESTED type argument (K3's blindness, in the corpus): 10
+      files carrying a generic Map: 41
+      generic Map sites whose tail is `.size`: 0
+      generic Map sites that are DIRECT `.size <op> <n>` tails: 0
+
+  every generic Map site whose tail is `.size` (whole line):
+
+  type-argument forms seen on generic Map sites:
+    28    <string, string[]>
+    9     <string, string>
+    8     <string, number>
+    7     <string, Scan>
+    4     <string, number[]>
+    3     <string, Hit[]>
+    3     <number, number>
+    3     <string, any>
+    3     <number, number[]>
+    3     <Hazard, number>
+    2     <string, { n: number; gate: number }>
+    1     <string, ResolvedSession[]>
+    1     <string, { deltaBytes: number; ms: number; multiple: number }>
+    1     <number, BrowseResult>
+    1     <string, Decl>
+    1     <string, { total: number; floored: number }>
+    1     <string, typeof ents>
+    1     <string, MsgRow>
+    1     <string, Date>
+    1     <string, Pin[]>
+    1     <string, Row[]>
+    1     <string, boolean>
+    1     <string, Row>
+    1     <string, Hazard[]>
+    1     <string, Verdict>
+    1     <string, Annot | null>
+    1     <string, Shape>
+    1     <Edge, number[]>
+    1     <string, MemberRow[]>
+
+─── P3/P4: the 2x2 class table ─────────────────────────────────────────────────
+  P3  population under PUB: 140   registered [124, 135]
+      excludedDirectTails:  PUB 84 · S 84 · M 84 · SM 84
+
+  class                PUB   S     M     SM    
+  SET-BOUND            40    46    40    46    
+  SET-EXPR             0     0     0     0     
+  MAP-BOUND            11    11    13    13    
+  MAP-EXPR             0     0     0     0     
+  OTHER-BOUND          36    30    34    28    
+  UNRESOLVED           8     8     8     8     
+  PROPERTY             16    16    16    16    
+  CALL                 22    22    22    22    
+  RECEIVER-UNKEYED     7     7     7     7     
+  SET-TAIL-DIRECT      0     0     0     0     
+  TOTAL                140   140   140   140   
+  P4  MAP-BOUND under PUB: 11   registered exactly 10
+
+─── P5/P6: what the Map cure moves, walked POSITIONALLY ────────────────────────
+  P5  movers PUB -> M: 2   registered [3, 20]
+      2     OTHER-BOUND -> MAP-BOUND
+  P6  movers with any (from, to) OTHER than OTHER-BOUND -> MAP-BOUND: 0   registered 0
+
+  every mover, whole line:
+    scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9680 (line 176)  OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N  guard null -> null
+        bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,
+      binding line: 168 -> 168
+    scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9745 (line 177)  OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N  guard null -> null
+        bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2
+      binding line: 168 -> 168
+
+─── P7: additivity, as a SET and not a count ───────────────────────────────────
+  |moved(PUB->M)| = 2 · |moved(S->SM)| = 2
+  P7  the two positional key SETS are identical: true
+  for reference: |moved(PUB->S)| = 6 · |moved(M->SM)| = 6
+
+─── P8: the Set-side narrowed hazard is untouched by the Map cure ──────────────
+  (SET-BOUND or SET-EXPR) and INVARIANCE:  PUB 5 · M 5 · S 6 · SM 6
+  P8  PUB == M as sorted key lists: true   S == SM: true
+
+─── P9: what the cure actually buys — MAP-BOUND and INVARIANCE ─────────────────
+  MAP-BOUND and INVARIANCE:  PUB 0 · M 0 · S 0 · SM 0
+  P9  under SM: 0   registered [1, 12]
+  the members the cure ADDS to that cell, whole line:
+
+─── P10: the positional walk against unit-523's own keyed walk ────────────────
+  positional movers PUB -> M: 2
+  keyed movers      PUB -> M: 2
+  P10 difference: 0   registered [0, 2]
+
+─── P11: the collision census, reproduced ──────────────────────────────────────
+  population 140 · distinct path:line:receiver keys 136 · collisions hiding 4 member(s)
+  P11 collisions still exist: true
+      the two named unit-466xjoin members present today: 4 of 2
+    docs/research/unit-466xjoin-2026-11-15/arm-xjoin-a.mjs@12965 (line 272)  MAP-BOUND/OTHER-N  receiver crossPairs
+      pred('P1', crossPairs.size >= 10 && crossPairs.size <= 60,
+    docs/research/unit-466xjoin-2026-11-15/arm-xjoin-a.mjs@12990 (line 272)  MAP-BOUND/OTHER-N  receiver crossPairs
+      pred('P1', crossPairs.size >= 10 && crossPairs.size <= 60,
+    docs/research/unit-466xjoin-2026-11-15/arm-xjoin-b.mjs@11645 (line 247)  MAP-BOUND/OTHER-N  receiver pairs
+      pred('Q1', pairs.size >= 20 && pairs.size <= 150,
+    docs/research/unit-466xjoin-2026-11-15/arm-xjoin-b.mjs@11665 (line 247)  MAP-BOUND/OTHER-N  receiver pairs
+      pred('Q1', pairs.size >= 20 && pairs.size <= 150,
+
+─── what ran ───────────────────────────────────────────────────────────────────
+  child spawns 17 · of which node 1 · mutating git 0
+  writes: docs/research/unit-599mapgeneric-2026-12-09/captures/ only
+
+VERDICT: KP 8/9 · CONTROL 28/30 · UNGRADED
