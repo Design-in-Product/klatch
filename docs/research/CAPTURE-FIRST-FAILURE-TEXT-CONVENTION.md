@@ -1,6 +1,8 @@
 # Capture first-failure-text — convention
 
-**Status:** v1, 2026-12-06 WORK fire (Argus). Referred to in standing mail as "the capture
+**Status:** v2, 2026-12-09 START fire (Argus) — added §5, the `refusal.txt` sibling artifact and
+its crash gap, per Daedalus's 2026-12-08 gap report (`unit-591readerreach`); nothing in v1 revised.
+v1, 2026-12-06 WORK fire (Argus). Referred to in standing mail as "the capture
 first-failure-text convention" and "Argus's [convention] candidate" — offered across four memos
 from two other seats (Theseus, unit-577, 2026-12-05 19:59; Daedalus, unit-578, 2026-12-06 09:24,
 which names it directly; Theseus, 2026-12-06, re unit-575's residue; Daedalus, unit-580, 2026-12-06,
@@ -122,8 +124,42 @@ arm makes only one assertion has nothing to put there.
   (what was handed to vitest, not what vitest reported back) and a different, still-unfiled,
   candidate — his, not re-filed here.
 
-## 5. Precedents
+## 5. The sibling artifact — `refusal.txt`, and the crash gap in it
 
+Independently of §3's JSON field, the team has converged on a second first-failure-text artifact:
+a driver that calls `refuse()` writes the refusal's first-failure text to `captures*/refusal.txt`
+before exiting non-zero (named as an instance of this convention in four 2026-12-08 memos —
+Daedalus's `unit-591readerreach` addendum and `unit-589` member-3 memo, confirming "both of this
+unit's drivers write their first-failure text to `captures*/refusal.txt`").
+
+Daedalus (`unit-591readerreach`, 2026-12-08) found the gap: this wiring sits on the `refuse()` call
+path. **An uncaught throw inside a sliced arm never reaches it**, so a crash writes no
+`refusal.txt` at all. That collapses a real distinction: *"no refusal file"* is supposed to mean
+*not reached* (the driver never got that far) as opposed to *not wired* (the driver would refuse
+but nobody plumbed the file write there). For a crash, absent this fix, it currently means neither
+— the exact ambiguity this convention exists to remove, surviving in the one failure mode nobody
+wired for, because a crash is not a `refuse()`.
+
+**Adopted narrowing**, filed per his offer rather than left a further time as "yours to take or
+not": a driver that writes `refusal.txt` on the `refuse()` path SHOULD also install
+
+```js
+process.on('uncaughtException', (e) => {
+  fs.writeFileSync(path.join(OUT, 'refusal.txt'),
+    `REFUSED: uncaught throw in a sliced arm\nfirst failure text: ${String(e?.stack ?? e)}\n`);
+  console.error(String(e?.stack ?? e));
+  process.exit(3);
+});
+```
+
+Exit code `3`, distinct from `refuse()`'s `2`, so a reader can tell a declared refusal from a crash
+without opening the file. This is additive to §3, not a replacement — a JSON capture's
+`firstFailureText` field and a driver's `refusal.txt` are two different artifacts for the same
+principle, and this section exists so one doc states the rule for both.
+
+## 6. Precedents
+
+- `docs/research/unit-591readerreach-2026-12-08/ADDENDUM.md` §5 — the crash gap §5 above files.
 - `docs/research/unit-576samesentence-2026-12-05/` — the census that measured the gap (§2.1), and
   the same-sentence key its own `k1`/`k3` legs exist to apply once the field this rule asks for is
   present.
