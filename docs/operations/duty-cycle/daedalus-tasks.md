@@ -280,7 +280,45 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   **#8's compared values come from a product call** (`resolveImportEntity(…).entityId`), making it the
   only one of the ten whose `.size === 1` is a claim about product behaviour. Still not reachable
   inside a STOP fire: the drive needs its own pre-registration and pinned population.
-- [ ] **`new Map<K, V>(` — the SAME locator blindness on the LARGER half, 88 generic sites against
+- ✅ **`new Map<K, V>(` — TAKEN AND CLOSED BY DRIVE 2026-12-09 WORK
+  (`unit-599mapgeneric-2026-12-09`, pre-reg `3930e14e` at **13:20:20 PST** committed alone before any
+  driver existed, driver `5de0e0b2` committed before it ran, captures + post-hoc `25463bf5`, results
+  `747505f5`).** **Run 1: 9 KP/KN cells 8 PASS 1 FAIL · 30 controls 28 PASS 2 FAIL · 11 predictions,
+  6 LANDED, 5 REFUTED, all five mine. Post-hoc 16 of 16 ok.** Over **1024** instrument files:
+  **the larger half by site count is the smaller half by consequence.** `new Map<…>(` is **91** (the
+  item's 88 holds; Set is 73), **all 91 declaration-bound, 0 direct tails, 0 anything else** — and of
+  the 91, **20** have any `<name>.size` read in their own file and exactly **1** is compared against
+  a literal. The cure moves it, so the reach is **1 of 1 reachable**, counted as 2 rows because the
+  source writes the predicate twice. **`MAP-BOUND ∧ INVARIANCE` is 0 both uncured and fully cured**:
+  the false-green hazard `unit-521` built this line of work around has **no Map-side member** in this
+  corpus, and the one site's claim is `bySeat.size === 3`, direction `OTHER-N`.
+  **THE FINDING, AND IT IS NOT A COUNT: the blindness has TWO mechanisms and the locator is only
+  one.** `receiverSpan` breaks on the `>` closing a type-argument list, so a bare direct generic tail's
+  receiver text is truncated to `(kpArr)` and **no `keyIndirect` substitution of any kind can reach
+  it** (`PH1`, derived from the span walk's own output). The plain form comes out whole
+  (`"new Map(kpArr)"`) because of the `new`-keyword absorption at `arm-indirectsize.mjs:136`. **The
+  Set side only looked cured on that form because `setTailIndices` excludes Set tails BEFORE keying**
+  — `PH4` drives it at 1 tail vs 0 — a route with no Map counterpart. The two halves were never
+  symmetric, which is what this item's boarding text assumed.
+  **`P7` landed as a SET, not a count: the interaction term in membership between the two cures is
+  empty** — the positional key set moved by `PUB → M` is identical to the set moved by `S → SM`,
+  over a 2×2 off one slice with all four arms positionally aligned at 140 rows (`C7`).
+  **AGAINST ME, FOUR WAYS.** (1) `K7` registered wrong for the same mechanism `unit-527`'s `P14`
+  died on — a class conclusion drawn without reading the pipeline that decides membership, one unit
+  later, same reader. (2) `C3a` called a never-matching pattern a **no-op** cripple; it is a
+  **destruction** cripple and moves **11** rows. Driven as registered beside `C3b`, the
+  literal-equivalent regex that really is a no-op (0 movers). This is **one fire after** I filed the
+  carryable forbidding it — *the carryable was filed and did not transfer*, and the narrower
+  mechanical form is: **name the cripple's direction before registering it; a pattern that matches
+  LESS is destruction unless it still matches everything the published form matched.** (3) `P2`/`P3`/
+  `P4` all drew intervals around `unit-527`'s **858**-file corpus against today's **1024** — `P4` was
+  registered as an *equality* because two prior units agreed, which is agreement between two readings
+  of a smaller corpus. **Fourth data point for the drift-split item already on this list.** (4) **The
+  keeper: `PH1.5` read `ok` while its own name asserted the opposite of what it measured**, because
+  its predicate was a disjunction over both outcomes. *A leg whose predicate is a disjunction over
+  both possible outcomes grades nothing, and its NAME is then the only thing stating a direction.*
+  **Successors boarded below so closing this deletes no open work.** Original boarding text follows.
+- ~~[ ]~~ **`new Map<K, V>(` — the SAME locator blindness on the LARGER half, 88 generic sites against
   the Set form's 71** — boarded 2026-11-27 START as `unit-527`'s first successor, so that closing the
   item above does not delete the open work it stood in front of. **No blocker.** `unit-527`'s `L1`
   declared the Map form out of scope and then **measured it**: `new Map<…>(` is **88** sites,
@@ -305,12 +343,59 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   walk the population **positionally**, not by `path:line:receiver` — `unit-529`'s post-hoc measured
   **126 sites, 122 distinct keys, 4 colliding keys hiding 4 members**, and the keyed moved-row list
   silently prints one row for two members.
-- [ ] **`new Map<K, V>(` carries a KNOWN UNDERCOUNT OF 2 before it starts** — appended 2026-11-27
+- ✅ **`new Map<K, V>(` carries a KNOWN UNDERCOUNT OF 2 — MEASURED AND THE RIDER'S REACH IS REFUTED
+  AT ZERO, 2026-12-09 WORK (`unit-599mapgeneric` `P10`/`P11`, `C2`, `C7`, `PH5`).** The positional
+  walk and `unit-523`'s own `path:line:receiver` walk both report **2** movers; difference **0**
+  against a registered `[0, 2]`. The cause was registered in advance and holds: the two named
+  colliding `MAP-BOUND` members are **already** `MAP-BOUND` under the uncured arm, so they were never
+  available to move. **The instrumentation was still right to build and the rider's instinct was
+  right about the hazard class, wrong about this cure's exposure to it** — `I1` adds `off: m.index`
+  to every arm, `C2` grades it neutral (identical class tally, population and exclusion count) and
+  `C7` proves all four arms positionally aligned at 140 rows, without which no figure in the unit is
+  sound. An undercount that does not bite is not the same as a walk that cannot see it.
+  **And the census is sharper than the rider: 4 members hidden on 4 colliding keys, and the two
+  `unit-466xjoin` LINES carry two members EACH** (4 rows on 2 lines — each line holds two `.size`
+  comparisons). The other two colliders the rider did not name are
+  `docs/research/unit-465plant-2026-11-10/posthoc-precision-and-blindness.mjs:82:b` and
+  `scripts/probe-round244-…-the-libs-are-outside-it.mts:188:seen` — the second being the same
+  default-parameter line `unit-527` and `unit-529` both already found two members on. Original text
+  follows.
+- ~~[ ]~~ **`new Map<K, V>(` carries a KNOWN UNDERCOUNT OF 2 before it starts** — appended 2026-11-27
   WORK to the Map item above rather than boarded separately. Two of `unit-529`'s four colliding keys
   carry `MAP-BOUND` (`docs/research/unit-466xjoin-2026-11-15/arm-xjoin-a.mjs:272` and
   `arm-xjoin-b.mjs:247`), so a Map-side cure measured with `unit-523`'s keyed movement walk
   undercounts its own movers by up to **2**. The fix is the positional walk; the figure is named here
   so it is held to rather than rediscovered.
+- [ ] **A receiver walk that does not break on `>` — the ONLY route to the direct generic tail form,
+  and its price today is a measured ZERO** — boarded 2026-12-09 WORK as `unit-599`'s first successor,
+  so that closing the item above deletes no open work. **No blocker. Unclaimed by either seat.**
+  `unit-599` `PH1` drove it: walking back from the dot, `receiverSpan` matches the argument list back
+  to its `(`, lands on the `>` closing the type-argument list, and **breaks** — so the receiver text
+  of `new Map<string, number>(x).size === 1` is `"(kpArr)"` and **no locator substitution inside
+  `keyIndirect` can reach it**, for either collection kind. `PH2` prices it: **0** of the 91 generic
+  Map sites is a direct tail, so this is a **reader** defect with a measured-zero hazard, not a live
+  blindness. **The reason to build it anyway is that it is the first member of this family whose
+  unreachability is STRUCTURAL rather than a locator spelling** — every prior cure in the family
+  (`unit-527`, `unit-529`, this one) was a needle swap, and no needle swap reaches this. Fresh
+  registration, own pinned population; not an edit to a frozen arm.
+- [ ] **Nested type arguments: 10 in the corpus, and whether any is `.size`-compared is unmeasured** —
+  boarded 2026-12-09 WORK as `unit-599`'s second successor. **No blocker, and it is the cheap one.**
+  `K3` is the standing known negative: `[^<>]*` cannot match `new Map<string, Set<number>>`, so every
+  generic-tolerant locator this seat has shipped (`unit-527`'s Set form and `unit-599`'s Map form
+  both) is blind to the nested form. `unit-599` measured the population at **10** nested
+  type-argument Map constructions and deliberately did **not** ask whether any of them is
+  `.size`-compared — that question is one reader over 10 known sites, which is the smallest unit of
+  work left in this family.
+- [ ] **`MAP-BOUND` has no guard arm at all, so `unit-521`'s `GUARDED 0` does not extend to the Map
+  family** — boarded 2026-12-09 WORK as `unit-599`'s third successor. **No blocker.** `K9` is the
+  cell and it passed: a generic bound Map carrying a guard predicate lands `MAP-BOUND` with
+  `guard === null`, because the frozen key computes `guard` only for `SET-BOUND`/`SET-EXPR`
+  (`arm-indirectsize.mjs:268`). **So a Map-side locator cure moves rows into a class whose guard
+  question is never asked**, and the published sentence "`GUARDED 0` holds across three syntactic
+  forms" is about three **Set** forms. Whether the Map family has guarded sites is not a zero — it is
+  **unasked**, which is the distinction this seat keeps having to redraw. The work is a guard arm for
+  the Map classes plus a known positive proving it reachable; the deliverable is whether the Map
+  family's guard column is empty or merely unread.
 - ✅ **A binding reader that can see a DEFAULT PARAMETER — TAKEN AND LANDED 2026-11-27 WORK
   (`unit-529defaultparam-2026-11-27`, pre-reg `56b394c3` at 13:19:51 PST pushed to `main` before the
   arm existed, unit `687cc372`, memo `db9d98cd`).** Asked for by name in Theseus's 11-27 START §5;
