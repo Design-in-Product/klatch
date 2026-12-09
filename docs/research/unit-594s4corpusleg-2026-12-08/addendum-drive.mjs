@@ -1,0 +1,307 @@
+// unit-594s4corpusleg — ADDENDUM DRIVER. Both halves of `T5`'s refutation.
+//
+// REGISTERED IN `ADDENDUM.md` (`dc159413`), COMMITTED BEFORE THIS FILE EXISTED, together with run
+// 1's captures. A1–A4, KA0, KA1 and the declared limits are in that file. Run 1's
+// `captures/leg4.json` is READ, never rewritten.
+//
+// Declared here because it is this driver's own mechanics:
+//
+//   (a) THE MODULE IS REPRODUCED, NOT RE-TYPED AND NOT RE-IMPORTED FROM A TMP PATH. The same
+//       contiguous slice of the same subject is rebuilt, stamped with **run 1's recorded rev read
+//       out of run 1's own capture** rather than with current `HEAD`, because the ADDENDUM commit
+//       landed between the two runs and a `HEAD`-stamped module would differ in bytes while being
+//       the same reader. `KA0` then pins it to run 1's recorded sha256 — if the slice moved, this
+//       driver refuses before any figure.
+//
+//   (b) A1 PROVES "INSIDE A STRING LITERAL" MECHANICALLY rather than by eye: the line carrying each
+//       quoted import must still contain the statement in the RAW source and must NOT contain it
+//       after `blankAll`. A reading that only checked the raw line would be the same mistake this
+//       whole leg is about.
+//
+//   (c) THIS DRIVER WRITES ITS RENDERED TAIL INTO ITS OWN CAPTURE. Run 1's stdout was not persisted
+//       to a file — the shell redirect was refused in that session — so run 1's machine record is
+//       `captures/leg4.json` alone. That gap is declared in `RESULTS.md` and closed here rather
+//       than repeated, and the tail is NOT hand-typed back into run 1's directory.
+
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { renderTail } from '../lib/verdict.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = join(HERE, '..', '..', '..');
+const OWN_DIR_REL = 'docs/research/unit-594s4corpusleg-2026-12-08/';
+const SUBJECT_REL = 'docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs';
+const UNIT586_DIR_REL = 'docs/research/unit-586round455restore-2026-12-07/';
+
+const spawned = [];
+const written = [];
+const run = (file, args, opts = {}) => {
+  spawned.push([file, ...args].join(' '));
+  return execFileSync(file, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts });
+};
+const git = (args) => run('git', args, { cwd: REPO });
+const write = (abs, text) => { written.push(abs); writeFileSync(abs, text); };
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+
+const legs = [];
+const preds = [];
+const oneLine = (s) => String(s).replace(/\s+/g, ' ').trim();
+const leg = (id, what, detail, ok) => { legs.push({ id, ok, what: oneLine(`${what} ${detail}`) }); return ok; };
+const pred = (id, what, detail, landed) => {
+  preds.push({ id, landed, what: oneLine(`${what} ${detail}`) });
+  return landed;
+};
+const say = (s) => { process.stdout.write(`${s}\n`); };
+
+const hashTree = (relDir) => {
+  const out = {};
+  const all = (absDir, rel) => {
+    for (const e of readdirSync(absDir, { withFileTypes: true })) {
+      const abs = join(absDir, e.name);
+      if (e.isDirectory()) { all(abs, `${rel}${e.name}/`); continue; }
+      if (e.isFile()) out[`${rel}${e.name}`] = sha(readFileSync(abs));
+    }
+  };
+  all(join(REPO, relDir), relDir);
+  return out;
+};
+const u586Before = hashTree(UNIT586_DIR_REL);
+
+const REV = git(['rev-parse', 'HEAD']).trim();
+const RUN1 = JSON.parse(readFileSync(join(HERE, 'captures', 'leg4.json'), 'utf8'));
+say(`unit-594s4corpusleg addendum · this rev ${REV.slice(0, 8)} · run 1 rev ${RUN1.rev.slice(0, 8)}`);
+say('');
+
+const TMP = mkdtempSync(join(tmpdir(), 'unit594a-'));
+if (TMP.startsWith(REPO)) throw new Error(`scratch tree landed inside the repository: ${TMP}`);
+
+// ─── KA0 — reproduce run 1's module from the same slice, stamped with run 1's rev ────────────────
+const SUBJ_DISK = readFileSync(join(REPO, SUBJECT_REL), 'utf8');
+const SUBJ_HEAD = git(['show', `HEAD:${SUBJECT_REL}`]);
+const ONELINE_ANCHOR = 'const oneLine = ';
+const KEY_START_ANCHOR = 'const blankLiterals = ';
+const KEY_END_ANCHOR = '\nconst TMP = mkdtempSync(';
+const spanOf = (src) => {
+  const o = src.indexOf(ONELINE_ANCHOR);
+  const oEnd = src.indexOf('\n', o);
+  const a = src.indexOf(KEY_START_ANCHOR);
+  const b = src.indexOf(KEY_END_ANCHOR);
+  if (o === -1 || oEnd === -1 || a === -1 || b === -1 || a >= b) return null;
+  return { oneLine: src.slice(o, oEnd + 1), key: src.slice(a, b) };
+};
+const spanDisk = spanOf(SUBJ_DISK);
+const spanHead = spanOf(SUBJ_HEAD);
+const pinnable = spanDisk !== null && spanHead !== null
+  && spanDisk.key === spanHead.key && spanDisk.oneLine === spanHead.oneLine;
+
+const GEN_SRC = pinnable ? `// GENERATED by unit-594s4corpusleg/leg4-drive.mjs at rev ${RUN1.rev}.
+// Everything between the two markers below is a VERBATIM SLICE of ${SUBJECT_REL} as committed at
+// HEAD, pinned byte-for-byte by leg J2. The only hand-written code in this file is the cure.
+// ── SLICE BEGINS ──
+${spanDisk.oneLine}
+${spanDisk.key}
+// ── SLICE ENDS ──
+const blankAll = (t) => t.split('\\n').map(blankLiterals).join('\\n');
+export const published = {
+  blankLiterals, blankAll, isComment, FS_CANDIDATES, CALL_RE,
+  importedNames, paramBoundNames, declaredNames, unboundCalls,
+};
+export const cured = {
+  importedNames: (t) => importedNames(blankAll(t)),
+  paramBoundNames: (t) => paramBoundNames(blankAll(t)),
+  declaredNames: (t) => declaredNames(blankAll(t)),
+  unboundCalls: (t, o) => unboundCalls(blankAll(t), o),
+};
+` : '';
+const genSha = sha(GEN_SRC);
+const ka0 = pinnable && genSha === RUN1.slice.generatedModuleSha256;
+pred('KA0', 'CONTROL — the readers driven here ARE run 1\'s: the same contiguous slice of the same '
+  + 'subject, rebuilt and stamped with run 1\'s own recorded rev (read out of run 1\'s capture, not '
+  + 'from current HEAD, because the ADDENDUM commit landed between the runs). Its sha256 must equal '
+  + 'the one run 1 recorded, or this addendum is grading a different reader',
+  `slice pinnable ${pinnable} · rebuilt sha256 ${genSha.slice(0, 16)} · run 1 recorded `
+  + `${String(RUN1.slice.generatedModuleSha256).slice(0, 16)} · equal ${ka0} · this rev `
+  + `${REV.slice(0, 8)} differs from run 1's ${RUN1.rev.slice(0, 8)}: ${REV !== RUN1.rev}`,
+  ka0);
+
+if (!ka0) {
+  say(renderTail({ legs, preds }));
+  say('');
+  say('REFUSED before any figure: the rebuilt module is not run 1\'s.');
+  process.exitCode = 1;
+  throw new Error('KA0 failed — no figure is reported against a reader that is not run 1\'s');
+}
+const GEN_PATH = join(TMP, 'keys.mjs');
+write(GEN_PATH, GEN_SRC);
+const { published, cured } = await import(pathToFileURL(GEN_PATH).href);
+const { blankAll } = published;
+
+// ─── A1 — attribute each lost key to a QUOTED import, mechanically ──────────────────────────────
+const impPub = published.importedNames(SUBJ_DISK);
+const impCur = cured.importedNames(SUBJ_DISK);
+const keysPub = [...impPub.keys()].sort();
+const keysCur = [...impCur.keys()].sort();
+const lost = keysPub.filter((k) => !impCur.has(k));
+const gained = keysCur.filter((k) => !impPub.has(k));
+
+const NAMED = {
+  fs: "import * as fs from 'node:fs'",
+  rmSync: "import { readFileSync, rmSync } from 'node:fs'",
+};
+const rawLines = SUBJ_DISK.split('\n');
+const blankedLines = blankAll(SUBJ_DISK).split('\n');
+const attribution = {};
+for (const [key, stmt] of Object.entries(NAMED)) {
+  const i = rawLines.findIndex((l) => l.includes(stmt));
+  attribution[key] = {
+    statement: stmt,
+    rawLine: i === -1 ? null : i + 1,
+    presentInRaw: i !== -1,
+    // (b): the proof that it sits inside a string literal is that blanking REMOVES it.
+    removedByBlanking: i !== -1 && !blankedLines[i].includes(stmt),
+    lostFromCuredKeys: lost.includes(key),
+  };
+}
+const a1 = lost.length === 2 && gained.length === 0
+  && Object.keys(NAMED).every((k) => lost.includes(k))
+  && Object.values(attribution).every((a) => a.presentInRaw && a.removedByBlanking
+    && a.lostFromCuredKeys);
+pred('A1', 'THE TWO LOST KEYS ARE ATTRIBUTED, AND TO STATEMENTS NAMED IN ADVANCE: `fs` from KN2\'s '
+  + '`import * as fs from \'node:fs\'` and `rmSync` from KN1\'s '
+  + '`import { readFileSync, rmSync } from \'node:fs\'`, each of which lives INSIDE a fixture string '
+  + 'in the subject. "Inside a string literal" is proved by blanking REMOVING the statement from its '
+  + 'own line, not by reading the line. No third key is lost and none is gained',
+  `lost ${lost.length} ${JSON.stringify(lost)} · gained ${gained.length} ${JSON.stringify(gained)} `
+  + `· attribution ${JSON.stringify(attribution)}`,
+  a1);
+
+// ─── A2 / KA1 — absence and emptiness, separated ────────────────────────────────────────────────
+const specifierKeys = keysPub.filter((k) => impPub.get(k) !== 'require');
+const absent = specifierKeys.filter((k) => !impCur.has(k));
+const blankValue = specifierKeys.filter((k) => impCur.has(k) && /^\s*$/.test(String(impCur.get(k))));
+const otherValue = specifierKeys.filter((k) => impCur.has(k) && !/^\s*$/.test(String(impCur.get(k))));
+
+pred('A2', 'RUN 1\'S `cured blank 14` SPLIT, with the `?? \'\'` default removed: of the 14 published '
+  + 'specifier entries, 12 must have a key under the cured reader whose VALUE is whitespace, and 2 '
+  + 'must have NO KEY AT ALL. Run 1 counted both as "blank" because a nullish default turned an '
+  + 'absent member into an empty one',
+  `published specifier entries ${specifierKeys.length} (run 1 recorded `
+  + `${RUN1.importedNamesValues.specifierEntries}) · key present + value whitespace `
+  + `${blankValue.length} · key ABSENT ${absent.length} ${JSON.stringify(absent)} · key present + `
+  + `value non-whitespace ${otherValue.length} ${JSON.stringify(otherValue)} · sum `
+  + `${blankValue.length + absent.length + otherValue.length}`,
+  specifierKeys.length === 14 && blankValue.length === 12 && absent.length === 2
+    && otherValue.length === 0);
+
+pred('KA1', 'CONTROL — the split is DETECTABLE, so A2\'s numbers are not an artefact of the reading: '
+  + 'read with `Map.has` the three buckets must still total the published entry count, and the '
+  + 'absent bucket must be NON-ZERO. A zero there would make A2 unfalsifiable by construction, the '
+  + 'same way run 1\'s default made it invisible',
+  `total ${blankValue.length + absent.length + otherValue.length} vs published `
+  + `${specifierKeys.length} · absent bucket ${absent.length} · non-zero `
+  + `${absent.length > 0}`,
+  blankValue.length + absent.length + otherValue.length === specifierKeys.length
+    && absent.length > 0);
+
+// ─── A3 / A4 — the sub-population the claim was always about, and its mirror ─────────────────────
+const FIX = join(TMP, 'fixtures');
+mkdirSync(FIX, { recursive: true });
+const A3_SRC = "import { rmSync } from 'node:fs';\nrmSync('y');\n";
+const A4_SRC = 'const sample = "import { rmSync } from \'node:fs\'";\nprocess.stdout.write(sample);\n';
+write(join(FIX, 'A3.mjs'), A3_SRC);
+write(join(FIX, 'A4.mjs'), A4_SRC);
+const a3Pub = published.importedNames(A3_SRC);
+const a3Cur = cured.importedNames(A3_SRC);
+const a4Pub = published.importedNames(A4_SRC);
+const a4Cur = cured.importedNames(A4_SRC);
+
+pred('A3', 'THE CLAIM HOLDS ON THE SUB-POPULATION IT WAS ALWAYS ABOUT: for a GENUINE import, the '
+  + 'key survives blanking (it lives outside the quoted specifier) and only the VALUE goes to '
+  + 'whitespace. This is the row run 1\'s T5 should have been keyed on',
+  `A3 published key present ${a3Pub.has('rmSync')} value ${JSON.stringify(a3Pub.get('rmSync'))} · `
+  + `cured key present ${a3Cur.has('rmSync')} value ${JSON.stringify(a3Cur.get('rmSync'))}`,
+  a3Pub.has('rmSync') && a3Cur.has('rmSync')
+    && !/^\s*$/.test(String(a3Pub.get('rmSync')))
+    && /^\s*$/.test(String(a3Cur.get('rmSync'))));
+
+pred('A4', 'THE MIRROR THAT MAKES A3 MEAN SOMETHING: for a QUOTED import — the entire statement '
+  + 'inside a string literal — the published reader has the key and the cured reader does NOT. '
+  + 'Without this row, A3 alone is consistent with blanking never removing any key, which is '
+  + 'exactly what run 1 predicted and is false',
+  `A4 published key present ${a4Pub.has('rmSync')} · cured key present ${a4Cur.has('rmSync')} · `
+  + `published size ${a4Pub.size} · cured size ${a4Cur.size}`,
+  a4Pub.has('rmSync') === true && a4Cur.has('rmSync') === false);
+
+// ─── guards ──────────────────────────────────────────────────────────────────────────────────────
+const u586After = hashTree(UNIT586_DIR_REL);
+const u586Changed = Object.keys(u586After).filter((k) => u586Before[k] !== u586After[k]);
+const u586Added = Object.keys(u586After).filter((k) => !(k in u586Before));
+const run1Sha = sha(readFileSync(join(HERE, 'captures', 'leg4.json')));
+leg('K0', 'RUN 1\'S CAPTURE IS READ, NEVER REWRITTEN, and unit-586\'s directory is untouched — both '
+  + 'measured by hash rather than promised. This addendum\'s figures go in their own file',
+  `unit-586 files hashed ${Object.keys(u586After).length} · changed ${u586Changed.length} `
+  + `${JSON.stringify(u586Changed)} · added ${u586Added.length} · run-1 capture sha256 `
+  + `${run1Sha.slice(0, 16)} · writes by this driver ${written.length}, inside the repository `
+  + `${written.filter((p) => p.startsWith(REPO)).length} `
+  + `${JSON.stringify(written.filter((p) => p.startsWith(REPO)).map((p) => p.slice(REPO.length)))}`,
+  u586Changed.length === 0 && u586Added.length === 0);
+
+const pkgDiff = git(['diff', '--stat', 'HEAD', '--', 'packages/']).trim();
+leg('K1', 'nothing under `packages/` was read or written, read inside this driver\'s own tail',
+  `git diff --stat HEAD -- packages/ : ${pkgDiff.length === 0 ? 'EMPTY' : JSON.stringify(pkgDiff)}`,
+  pkgDiff.length === 0);
+
+const after = git(['status', '--porcelain', '-z']).split('\0').filter((s) => s.length > 0)
+  .map((s) => ({ code: s.slice(0, 2), path: s.slice(3) }));
+const outside = after.filter((e) => !e.path.startsWith(OWN_DIR_REL));
+leg('K2', 'tree hygiene, NUL-delimited and slice(3) PER RECORD: nothing outside this unit\'s own '
+  + 'directory is dirty at the end of the run',
+  `porcelain ${after.length} ${JSON.stringify(after.map((e) => `${e.code}|${e.path}`))} · outside `
+  + `${OWN_DIR_REL}: ${outside.length} ${JSON.stringify(outside.map((e) => e.path))}`,
+  outside.length === 0);
+
+const nodeSpawns = spawned.filter((s) => /^node\s/.test(s));
+const mutating = spawned.filter((s) => /^git (checkout|reset|clean|rm|mv|commit|stash|restore|apply|revert)\b/.test(s));
+leg('K3', 'NEITHER SUBJECT IS EXECUTED and no mutating git subcommand runs; the scratch tree is '
+  + 'outside the repository, asserted at run time rather than by path inspection',
+  `child argvs ${spawned.length} · node spawns ${nodeSpawns.length} · mutating git `
+  + `${mutating.length} ${JSON.stringify(mutating)} · scratch ${JSON.stringify(TMP)} · outside repo `
+  + `${!TMP.startsWith(REPO)}`,
+  nodeSpawns.length === 0 && mutating.length === 0 && !TMP.startsWith(REPO));
+
+const TAIL = renderTail({ legs, preds });
+write(join(HERE, 'captures', 'addendum.json'), `${JSON.stringify({
+  thisRev: REV,
+  run1Rev: RUN1.rev,
+  clock: new Date().toISOString(),
+  ka0: { pinnable, rebuiltSha256: genSha, run1Sha256: RUN1.slice.generatedModuleSha256, equal: ka0 },
+  keys: { published: keysPub, cured: keysCur, lost, gained },
+  attribution,
+  split: {
+    specifierEntries: specifierKeys.length,
+    keyPresentValueBlank: blankValue,
+    keyAbsent: absent,
+    keyPresentValueOther: otherValue,
+  },
+  subPopulation: {
+    a3: { published: [...a3Pub], cured: [...a3Cur] },
+    a4: { published: [...a4Pub], cured: [...a4Cur] },
+  },
+  guards: {
+    pkgDiff, porcelain: after, spawned, written, tmp: TMP,
+    unit586FilesHashed: Object.keys(u586After).length,
+    unit586Changed: u586Changed, unit586Added: u586Added,
+    run1CaptureSha256: run1Sha,
+  },
+  // (c): this addendum persists its own rendered tail. Run 1's stdout was not persisted to a file.
+  renderedTail: TAIL,
+}, null, 2)}\n`);
+
+say(TAIL);
+say('');
+say('captures/addendum.json written');
+process.exitCode = legs.some((l) => l.ok === false) ? 1 : 0;
