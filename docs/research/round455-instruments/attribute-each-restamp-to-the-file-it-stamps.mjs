@@ -90,12 +90,19 @@ const touched = () => entries().map((e) => e.path);
  *      option is not a cure; it is this same dead arm, spelled differently.
  *    - **Leave it dead and stop promising it** — TAKEN, and this paragraph is it.
  *
- *  What is NOT settled, and is deliberately not settled in the fire that found it: whether the
- *  untracked paths should be **reported and left** — the way `refusedRestores` already handles an
- *  out-of-bound path, which is the behaviour this file documents and the only shape that adds no
- *  destructive reach. That is a behavioural change to a destructive instrument and belongs in a
- *  registered leg, not in the tail of the fire that read the defect. Until then the line below
- *  stays dead ON PURPOSE, and no reader is promised otherwise. */
+ *  SETTLED 2026-12-09 (Theseus, WORK fire), by the registered leg this paragraph asked for:
+ *  `docs/research/unit-600untrackedarm-2026-12-09/`. The fourth option — **reported and left**, the
+ *  way `refusedRestores` already handles an out-of-bound path — was registered, driven over two arms
+ *  of this function's own sliced bytes against four path-class fixtures, and **landed under a rule
+ *  fixed before the numbers were seen** (that unit's PREREG §5). It is in the code below. The arm is
+ *  no longer dead and is no longer destructive: an untracked path is pushed to `leftUntracked` and
+ *  reported at `A5`. The two rejected options above stay rejected for the reasons given.
+ *
+ *  So this docblock no longer carries an open question. What it carries instead, measured: the
+ *  latent crash is gone, and **that is the whole purchase** — the arm was reached 0 times across
+ *  the four recordings here, and its prospective reach over the eight subjects this cell drives
+ *  measured 0 as well. A recovered file is not among the benefits, and claiming one would be
+ *  false. */
 // WRITE SURFACE. The first drive of this cell reverted 130 lines of my own session log: I appended
 // to `docs/logs/…-theseus-opus-log.md` while the sweep was driving, the append fell inside one
 // control's before/after window, and `git checkout --` took it back. `stamped` is a DIFFERENCE OF
@@ -108,6 +115,7 @@ const touched = () => entries().map((e) => e.path);
 // contaminated row costs a re-drive; reverting someone's uncommitted work costs their work.
 const RESTORABLE = 'docs/research/';
 const refusedRestores = [];
+const leftUntracked = [];
 const restore = (paths) => {
   const mine = paths.filter((p) => p.startsWith(RESTORABLE));
   for (const p of paths) if (!p.startsWith(RESTORABLE)) refusedRestores.push(p);
@@ -115,11 +123,26 @@ const restore = (paths) => {
   const untracked = mine.filter((p) => (byPath.get(p) ?? '').trim() === '??');
   const tracked = mine.filter((p) => !untracked.includes(p));
   if (tracked.length > 0) git(['checkout', '--', ...tracked]);
-  // DEAD ON PURPOSE — `rmSync` is not imported at `:31` and is bound nowhere, so this line raises
-  // ReferenceError if ever reached. Left dead rather than cured; see the decision in the docblock
-  // above. Do not "fix" this by adding the import without reading that paragraph first: the import
-  // is the whole cure, and it makes a recursive forced delete live over a six-author surface.
-  for (const p of untracked) rmSync(join(REPO, p), { force: true, recursive: true });
+  // REPORTED AND LEFT. Cured 2026-12-09 (Theseus, WORK fire) by
+  // `docs/research/unit-600untrackedarm-2026-12-09/` — the registered leg the docblock above
+  // deferred this decision to, with the land-or-refuse rule fixed in its PREREG §5 before anything
+  // was measured. This line used to be a dead `rmSync` on an unbound global, raising ReferenceError
+  // the first time it was reached. It is now the same shape `refusedRestores` uses for an
+  // out-of-bound path: the untracked path is named and nothing is deleted.
+  //
+  // DO NOT turn this back into a delete. An `rmSync(…, { force: true, recursive: true })` here runs
+  // over everything `RESTORABLE` admits — all of `docs/research/`, where six authors' uncommitted
+  // files live. That was refused on 12-07 and the refusal stands; see the docblock.
+  //
+  // What the leg measured, so this comment is not a promise: the cure is behaviour-preserving on
+  // every tracked and every out-of-bound path (identical recorded `git` argv and identical refusal
+  // list in both arms, compared as sorted JSON), and its destructive-call count is **0** under
+  // throwing `rmSync`/`unlinkSync` stubs rather than by reading the line above. What it does NOT
+  // claim: that an untracked path ever reaches here. Across the four recordings in this directory
+  // the arm was never reached, and the prospective reach over the eight subjects this cell drives
+  // measured 0 — held up by six `writeRecording` targets all being tracked today, which is a
+  // property of the tree and not a guard.
+  for (const p of untracked) leftUntracked.push(p);
 };
 
 const KP_FILE = 'docs/research/round453-instruments/drive5.npmtest.out';
@@ -345,7 +368,9 @@ leg('A5', 'THE RESTORE IS BOUNDED TO `docs/research/` AND REPORTS WHAT IT WILL N
   + 'surface is now named and left alone — a contaminated row costs a re-drive, a reverted edit '
   + 'costs the work',
   `restorable surface \`${RESTORABLE}\` · restores refused and left in place: `
-  + `${refusedRestores.length} ${JSON.stringify(refusedRestores)}`,
+  + `${refusedRestores.length} ${JSON.stringify(refusedRestores)} · untracked paths reported and `
+  + `left (never deleted, cured under unit-600untrackedarm): ${leftUntracked.length} `
+  + `${JSON.stringify(leftUntracked)}`,
   rows.every((r) => r.stamped.every((p) => p.startsWith(RESTORABLE) || refusedRestores.includes(p))));
 
 say('');

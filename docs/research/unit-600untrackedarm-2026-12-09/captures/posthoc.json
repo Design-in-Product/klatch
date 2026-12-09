@@ -1,0 +1,166 @@
+{
+  "unit": "unit-600untrackedarm-2026-12-09",
+  "kind": "posthoc",
+  "ranAt": "2026-12-09T22:58:19.084Z",
+  "planted": [
+    {
+      "name": "KP-reachable",
+      "want": true,
+      "got": true
+    },
+    {
+      "name": "KN-tracked",
+      "want": false,
+      "got": false
+    },
+    {
+      "name": "KN-own-dir",
+      "want": false,
+      "got": false
+    },
+    {
+      "name": "KN-out-of-bound",
+      "want": false,
+      "got": false
+    },
+    {
+      "name": "KN-unresolved",
+      "want": false,
+      "got": false
+    }
+  ],
+  "driveNames": [
+    "drive15.final-clean.out",
+    "drive16.final-clean-again.out",
+    "drive17.final-fallthrough-crippled.out",
+    "drive18.final-novar-crippled.out",
+    "drive19.final-tokenonly-crippled.out",
+    "drive20.final-inert-name.out"
+  ],
+  "driveTargets": [
+    {
+      "target": "docs/research/round449-instruments/drive15.final-clean.out",
+      "tracked": true
+    },
+    {
+      "target": "docs/research/round449-instruments/drive16.final-clean-again.out",
+      "tracked": true
+    },
+    {
+      "target": "docs/research/round449-instruments/drive17.final-fallthrough-crippled.out",
+      "tracked": true
+    },
+    {
+      "target": "docs/research/round449-instruments/drive18.final-novar-crippled.out",
+      "tracked": true
+    },
+    {
+      "target": "docs/research/round449-instruments/drive19.final-tokenonly-crippled.out",
+      "tracked": true
+    },
+    {
+      "target": "docs/research/round449-instruments/drive20.final-inert-name.out",
+      "tracked": true
+    }
+  ],
+  "allTracked": true,
+  "refusesTracked": true,
+  "rdRow": "CONTROL-his    120s TIMEOUT       0  docs/research/round449-instruments/record-drives.mjs",
+  "pcRow": "CONTROL-his    120s 1             1  docs/research/round449-instruments/postcommit-rediff.mjs",
+  "gaps": [
+    {
+      "file": "census-the-fixture-as-string-class.mjs",
+      "raw": 1,
+      "live": 1,
+      "hidden": 0
+    },
+    {
+      "file": "stratify-the-live-interval.mjs",
+      "raw": 1,
+      "live": 1,
+      "hidden": 0
+    },
+    {
+      "file": "grade-the-cripples.mjs",
+      "raw": 0,
+      "live": 0,
+      "hidden": 0
+    },
+    {
+      "file": "settle-the-subset-question-on-real-exemplars.mjs",
+      "raw": 0,
+      "live": 0,
+      "hidden": 0
+    },
+    {
+      "file": "census-the-legacy-id-grammar-and-the-liveness-reader.mjs",
+      "raw": 0,
+      "live": 0,
+      "hidden": 0
+    },
+    {
+      "file": "resolve-the-variable-write-targets.mjs",
+      "raw": 31,
+      "live": 0,
+      "hidden": 31
+    },
+    {
+      "file": "record-drives.mjs",
+      "raw": 1,
+      "live": 1,
+      "hidden": 0
+    },
+    {
+      "file": "postcommit-rediff.mjs",
+      "raw": 2,
+      "live": 1,
+      "hidden": 1
+    }
+  ],
+  "totalRaw": 36,
+  "totalLive": 4,
+  "shellWriters": [
+    "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+    "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+    "docs/research/round452-instruments/census-the-legacy-id-grammar-and-the-liveness-reader.mjs",
+    "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs"
+  ],
+  "legs": [
+    {
+      "id": "PH1",
+      "ok": true,
+      "what": "the reach filter is a KNOWN POSITIVE for selecting a reachable site and a known negative for each of the four ways a site is excluded. Without this row run 1's `reach 0` is indistinguishable from a filter that can select nothing",
+      "detail": "[{\"name\":\"KP-reachable\",\"want\":true,\"got\":true},{\"name\":\"KN-tracked\",\"want\":false,\"got\":false},{\"name\":\"KN-own-dir\",\"want\":false,\"got\":false},{\"name\":\"KN-out-of-bound\",\"want\":false,\"got\":false},{\"name\":\"KN-unresolved\",\"want\":false,\"got\":false}]"
+    },
+    {
+      "id": "PH2",
+      "ok": true,
+      "what": "the one UNRESOLVED site resolves, when its own DRIVES list is sliced, to targets that are ALL TRACKED at HEAD — and `writeRecording` REFUSES a tracked target, so this site writes nothing. That is what holds `reach 0` up, and it is a PROPERTY OF TODAY'S TREE, not a guard: a drive name added to that list before its recording is committed makes the site produce an untracked path and the arm reachable",
+      "detail": "DRIVES members 6 · tracked 6 of 6 · [{\"target\":\"docs/research/round449-instruments/drive15.final-clean.out\",\"tracked\":true},{\"target\":\"docs/research/round449-instruments/drive16.final-clean-again.out\",\"tracked\":true},{\"target\":\"docs/research/round449-instruments/drive17.final-fallthrough-crippled.out\",\"tracked\":true},{\"target\":\"docs/research/round449-instruments/drive18.final-novar-crippled.out\",\"tracked\":true},{\"target\":\"docs/research/round449-instruments/drive19.final-tokenonly-crippled.out\",\"tracked\":true},{\"target\":\"docs/research/round449-instruments/drive20.final-inert-name.out\",\"tracked\":true}]"
+    },
+    {
+      "id": "PH2b",
+      "ok": true,
+      "what": "the refusal PH2 rests on is read off `verdict.mjs`'s own source, not recalled: `writeRecording` throws `TrackedTargetError` when the target is tracked and `allowTracked` is false, so every target it SUCCEEDS on is untracked by construction",
+      "detail": "guard present in source: true"
+    },
+    {
+      "id": "PH3",
+      "ok": true,
+      "what": "the historical zero has TWO causes and neither is \"no subject can produce an untracked path\": the one site that could is `record-drives.mjs`, whose published row TIMED OUT at its 120s budget and stamped 0, and the other `writeRecording` site writes a target that is tracked, so it lands in the TRACKED arm. A BUDGET IS NOT A GUARD",
+      "detail": "record-drives row: \"CONTROL-his    120s TIMEOUT       0  docs/research/round449-instruments/record-drives.mjs\" · postcommit-rediff row: \"CONTROL-his    120s 1             1  docs/research/round449-instruments/postcommit-rediff.mjs\""
+    },
+    {
+      "id": "PH4",
+      "ok": true,
+      "what": "the census's own blinding is NON-VACUOUS and its size is published: raw token hits vs hits surviving `stripSource`. A population in which blinding removed nothing would mean the census had no comment/string exposure to remove, and the 4 live sites would be unexplained",
+      "detail": "raw 36 · live 4 · hidden by blinding 32 · [{\"file\":\"census-the-fixture-as-string-class.mjs\",\"raw\":1,\"live\":1,\"hidden\":0},{\"file\":\"stratify-the-live-interval.mjs\",\"raw\":1,\"live\":1,\"hidden\":0},{\"file\":\"grade-the-cripples.mjs\",\"raw\":0,\"live\":0,\"hidden\":0},{\"file\":\"settle-the-subset-question-on-real-exemplars.mjs\",\"raw\":0,\"live\":0,\"hidden\":0},{\"file\":\"census-the-legacy-id-grammar-and-the-liveness-reader.mjs\",\"raw\":0,\"live\":0,\"hidden\":0},{\"file\":\"resolve-the-variable-write-targets.mjs\",\"raw\":31,\"live\":0,\"hidden\":31},{\"file\":\"record-drives.mjs\",\"raw\":1,\"live\":1,\"hidden\":0},{\"file\":\"postcommit-rediff.mjs\",\"raw\":2,\"live\":1,\"hidden\":1}]"
+    },
+    {
+      "id": "PH5",
+      "ok": true,
+      "what": "DECLARED BLINDNESS, measured rather than asserted: a write performed by a child process (a shell redirect, or a subject that itself writes) carries none of the census tokens in the parent's source. This leg counts population members that spawn a shell at all, which bounds that exposure from above for this population",
+      "detail": "members spawning a shell: 4 [\"census-the-fixture-as-string-class.mjs\",\"stratify-the-live-interval.mjs\",\"census-the-legacy-id-grammar-and-the-liveness-reader.mjs\",\"resolve-the-variable-write-targets.mjs\"]"
+    }
+  ]
+}
