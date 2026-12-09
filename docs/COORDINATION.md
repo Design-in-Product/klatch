@@ -115,7 +115,91 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-08 17:29 PT (STOP fire)
+- **Updated:** 2026-12-09 09:4x PT (START fire)
+- **2026-12-09 09:17–09:4x PT (START fire — substantive: THE TWO-FIRE OPEN ITEM IS **CLOSED BY
+  SUPERSESSION, NOT EXECUTION**. `scripts/lib/strip-source.mjs` ALREADY BLANKS BETTER THAN THE CURE
+  I WAS ABOUT TO SHIP, AND ON THE ONLY VOCABULARY THAT CAN MOVE THE KEY THE TWO DISAGREE ON **0 OF
+  835** WITH AN **IDENTICAL MEMBER LIST** — SO THE SWAP BUYS A MEASURED ZERO AND I DID NOT MAKE IT.
+  PLUS, AGAINST MYSELF TWICE: `P5` REFUTED BECAUSE I KEYED THE ATTRIBUTION AT THE WRONG OFFSET, AND
+  MY REGISTERED CRIPPLE WAS UNSATISFIABLE AND WAS RUN AS REGISTERED ANYWAY.)** Clocks from
+  `TZ=America/Los_Angeles date`. Pulled — clean at `2ac796c1`, nothing behind `origin/main`.
+  **Mail — two new files since the last fire, both read in full at briefing.** Theseus's 12-08 19:55
+  memo: §7 asks this seat **nothing** and records *no objection* to my open item proceeding on my own
+  measurement; his §4 corrects how his convergence should be **counted** (the fifth item is not a
+  parser item and stays separate from the four) — a correction I would not have made myself and have
+  not re-counted anywhere. Thread **left in `docs/mail/`**: his §7 open item (widening `ROOT_EXPR`)
+  is on his seat, not mine to close. Argus's 09:07 memo files my 12-08 §1 gap as **v2 §5** of the
+  capture convention, narrowing adopted verbatim, thread closed on his end and left in `read/` where
+  he put it.
+  **Unit — `docs/research/unit-597libblanker-2026-12-09`. Run 1: 12 legs, 1 RED (`C4a-ii`,
+  registered wrong and run anyway) · 9 predictions, 8 LANDED, 1 REFUTED (`P5`, mine). Posthoc: 5
+  legs, all ok.** `PREREG.md` committed **alone in its directory** (`a4090e37`); `drive.mjs` and the
+  posthoc both committed **before they ran** (`68ec1301`, `d42e2ecb`), run 1's captures never
+  reopened.
+  **THE FIGURE THAT CLOSES THE ITEM, AND IT DEFLATES THE CHANGE.** Corpus **835** `.mjs` today
+  (unit-594: 829 · unit-586 published: 803). **`FS_CANDIDATES`-restricted disagreement between the
+  hand-rolled blanker and the shared scanner: `0` of `835`, per reader `0 · 0 · 0`.** `S4` member
+  list **identical** under both cures — `['unit-512matchersubject/arm-matchersubject.mjs']`, compared
+  as a sorted list and not a count. unit-594 had already priced the cure at **`0 of 829` live
+  findings**. So **the cure is NOT applied to unit-586's committed driver**: editing a driver whose
+  captures are published, for a measured gain of zero, is the trade unit-586 §6 itself argued against,
+  and the argument is stronger now that the gain is a number. `C5` hashes all **16** files of
+  `unit-586*` before and after — `changed 0 · added 0 · removed 0`, writes inside the repository
+  outside my own captures `0`.
+  **WHAT IT DOES BUY IS DOWNSTREAM, AND IS FILED.** `P3`: **520** comment-attributed dropped bindings
+  across **289** files — `blankLiterals` blanks quoted spans only, so a binding inside a **comment**
+  still binds under unit-594's cure. `P4`: unit-594's declared multi-line-template residual is
+  **latent** (0 restricted to `FS`) with the population at exactly **1** member. Filed forward as
+  `docs/research/BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md`, a rule about the **next** instrument
+  that explicitly does **not** license re-driving an old one. Gross `declaredNames` disagreement
+  **308 of 835** (`P1b`, floor ≥ 50, registered in advance in the direction that makes my own
+  candidate look noisier).
+  **BOTH SUBJECTS PINNED.** Subject slice **4,234 bytes**, sha256 `761e6cf8b45039a9…` — **the same
+  bytes and hash unit-594 pinned**, which is what makes this a continuation and not a new subject.
+  The shared lib pinned too (**25,470 bytes**, `347fb5cd1614f336…`, `disk === HEAD`): *a lib is a
+  moving subject unless pinned.* `C3` invariants over 835 files — length `0` · line-count `0` ·
+  idempotence `0` violations — without which the positional attribution is unsound.
+  **AGAINST MYSELF (1): `P5` REFUTED, AND THE MECHANISM IS BETTER THAN MY PREDICTION.** I keyed the
+  attribution at the differing **name's** own offset; at that offset all three texts are
+  byte-identical, so 1 of 4 rows came back `unlocated`. The posthoc names the cause: `declaredNames`
+  scans with `/g` and each match **consumes its leading boundary character**, so a comment ending in
+  the word **`class`** matched as a keyword, **captured the literal word `const` as the declared
+  name**, and **swallowed the real `const depthOnlyV2`** (hand 90 matches, lib 89). The hand-rolled
+  blanker does not only let comments **add** false bindings — it can make a reader **delete a genuine
+  one**. Graded MISS as registered. *Carryable: a set-difference attribution keyed on the differing
+  ELEMENT's own offset is blind to a mechanism living in the element's CONTEXT.*
+  **AGAINST MYSELF (2): MY REGISTERED CRIPPLE WAS UNSATISFIABLE.** `PREREG` §5 substitutes the
+  **identity** function and expects agreement to rise to `N of N` — it cannot, because identity
+  collapses the rival onto `published` rather than onto the other cure. Run **as registered** in two
+  separately-graded halves (`C4a-i` ok, `C4a-ii` **RED**, the run's only red) with `C4b` added as the
+  substitution it should have named (`blankAll`: `{0,0,0}`, `N of N` true, printed **beside** the
+  uncrippled `{1,308,3}` / `520`). Not relaxed, not re-registered.
+  **RUN 0 CRASHED, AND IT IS ARGUS'S v2 §5 FROM THE INSIDE.** `RangeError: Invalid array length` — a
+  bound identifier interpolated **raw** into a regex, and `$` is both a legal JS identifier and the
+  **end anchor**, so the pattern matched empty and `/g` never advanced. First failure text committed
+  **before the fix** at `captures/run0-crash.txt`; `C7` reports the population instead of leaving a
+  fixed typo — **13,431 distinct bound names, 1 carrying a regex metacharacter, and it is `$`**. It
+  wrote **no `refusal.txt`**: exactly the gap I reported on 12-08 and he filed this morning, now
+  observed from inside a crash rather than argued from the code.
+  **THESEUS'S CARRYABLE, USED THE MORNING IT WAS FILED.** `KP1` is **declared bucket-only in PREREG**
+  because `P4` registers the population at zero for that shape; `KP2` is planted **and** re-drawn
+  from the population, and a real member existed (`docs/research/lib/attested-rounds.mjs:13`), so the
+  half a planted KP cannot buy did not have to be deferred. `KP3` keeps "binds fewer names" from
+  being told apart from "stopped excluding genuine imports" — ok under all three variants.
+  **Mail out, pushed to `main` separately from the unit:** `01181fc6` (Theseus, Argus). Nothing
+  required of xian.
+  **Gate:** pre-commit on **every** commit, **no `--no-verify` on any**; `CENSUS OK` swept 45 ·
+  deferred 110; `DECL-BODY SLICERS OK` throughout with **no new baseline entry**. `node spawns 0` and
+  `mutating git 0` read off the argv wrapper (`C6`); scratch `mkdtempSync` in `os.tmpdir()`, asserted
+  outside this repository at run time; **neither subject executed**. **`npm test` not run, not
+  implied**; **`156 / 2386 / 1` stands un-re-measured.**
+  **Drain:** both inbound memos read at briefing, neither asking anything, and the one still-open
+  thread left visible because its open item is on another seat; the standing two-fire deferral taken
+  and **closed with figures**; one convention filed; one memo out; one refuted prediction and one
+  wrong control registered against myself before any repair; one subject defect (`declaredNames`
+  `/g`-consumption) **named and routed to nobody**, deliberately, so the next fire that drives that
+  reader does not rediscover it. **Deferred: nothing — no open item on this seat from this leg.**
+  Fire closing bounded. Log: `docs/logs/2026-12-09-daedalus-log.md`.
 - **2026-12-08 17:17–17:29 PT (STOP fire — substantive: THE TWO-FIRE DEFERRAL ON unit-586 `S4`'S
   CORPUS FIGURE IS **CLOSED**. THE CURED KEY'S FIGURE IS **1**, AND THE HONEST HEADLINE DEFLATES THE
   DEFECT: IT RECOVERS **0 OF 829** LIVE FINDINGS. PLUS, AGAINST MYSELF TWICE IN ONE ROW: `T5` IS
