@@ -1,0 +1,48 @@
+unit-599mapgeneric — post-hoc
+frozen subject sha256[0:12] 35e449901131 (pinned to run 1)
+clock 2026-12-09 13:29:01 PST
+
+─── PH1/PH4: why K7 failed, and the route the Set side used instead ────────────
+  receiverSpan on a BARE direct generic Map tail:  "(kpArr)"
+  receiverSpan on a PARENTHESISED generic Map:     "(new Map<string, number>(kpArr))"
+  receiverSpan on a BARE direct PLAIN Map tail:    "new Map(kpArr)"
+
+─── PH2: the ceiling on ANY Map-side keyIndirect cure ─────────────────────────
+  generic Map sites (run 1): 91
+    bound by a const/let/var declaration   91
+    a direct `.size <op> <n>` tail          0
+    neither (argument, property, return, …) 0
+  nested type arguments in the corpus (K3's declared blindness): 10
+  of the 91 declaration-bound generic Maps, bindings whose own file reads `<name>.size`: 20
+  of those, bindings compared against a LITERAL (i.e. able to enter the population): 1
+    scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts:168  bySeat  <string, number[]>  ["bySeat.size === 3","bySeat.size === 3"]
+
+─── PH3: what the cure actually moved ──────────────────────────────────────────
+  scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9680  OTHER-BOUND -> MAP-BOUND   bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,
+  scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9745  OTHER-BOUND -> MAP-BOUND   bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2
+
+─── PH5: the collision residual ────────────────────────────────────────────────
+  colliding path:line:receiver keys: 4, hiding 4 member(s)
+    2 members  docs/research/unit-465plant-2026-11-10/posthoc-precision-and-blindness.mjs:82:b
+    2 members  docs/research/unit-466xjoin-2026-11-15/arm-xjoin-a.mjs:272:crossPairs
+    2 members  docs/research/unit-466xjoin-2026-11-15/arm-xjoin-b.mjs:247:pairs
+    2 members  scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:188:seen
+
+─── legs ───────────────────────────────────────────────────────────────────────
+  ok   PH1.1  K7 receiver text is TRUNCATED to the argument list                    "(kpArr)"
+  ok   PH1.2  K7 receiver text contains no `new Map` for any locator to match       "(kpArr)"
+  ok   PH1.3  K7 sawParen is true, which is why the fall-through cell is CALL       sawParen=true
+  ok   PH1.4  K5 (parenthesised) receiver text is WHOLE — the cure reaches this form "(new Map<string, number>(kpArr))"
+  ok   PH1.5  the PLAIN direct tail is truncated too, so this is not a generics defect "new Map(kpArr)"
+  ok   PH4.1  the Set direct tail is reached by the EXCLUSION locator, not by keyIndirect setTailIndices finds 1 tail(s)
+  ok   PH4.2  there is NO Map-side exclusion locator to cure                        setTailIndices finds 0 Map tail(s)
+  ok   PH2.1  the three-way partition sums to run 1's generic Map site count        91 + 0 + 0 = 91 vs run1 91
+  ok   PH2.2  run 1's "0 direct `.size` tails" reproduces here by a second route    0
+  ok   PH3.1  run 1 moved exactly 2 rows                                            2
+  ok   PH3.2  both movers are in ONE file                                           scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts
+  ok   PH3.3  both movers are ONE predicate, written twice (the check and its own reason ternary) ["bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,","bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2"]
+  ok   PH3.4  both land MAP-BOUND                                                   OTHER-BOUND->MAP-BOUND · OTHER-BOUND->MAP-BOUND
+  ok   PH3.5  MAP-BOUND and INVARIANCE is 0 under BOTH the uncured and the fully cured arm PUB 0 · SM 0
+  ok   PH3.6  the compared literal is 3, so the claim is "exactly three keys", not an absence-blind invariance [3,3]
+  ok   PH5.1  the collision count reproduces run 1                                  4 hidden vs run1 4
+  POSTHOC 16 of 16 ok

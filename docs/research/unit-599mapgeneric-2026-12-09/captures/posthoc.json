@@ -1,0 +1,147 @@
+{
+  "frozenSha": "35e449901131",
+  "receiverSpan": {
+    "bareGenericMapTail": "(kpArr)",
+    "parenthesisedGenericMap": "(new Map<string, number>(kpArr))",
+    "barePlainMapTail": "new Map(kpArr)",
+    "k7SawParen": true
+  },
+  "genericMapPartition": {
+    "BOUND_DECL": 91,
+    "DIRECT_TAIL": 0,
+    "NEITHER": 0
+  },
+  "nestedTypeArgs": 10,
+  "boundWithSizeUse": 20,
+  "boundWithLiteralCmp": [
+    {
+      "path": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts",
+      "line": 168,
+      "name": "bySeat",
+      "typeArgs": "<string, number[]>",
+      "cmp": [
+        "bySeat.size === 3",
+        "bySeat.size === 3"
+      ]
+    }
+  ],
+  "movers": [
+    {
+      "key": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9680",
+      "from": "OTHER-BOUND",
+      "to": "MAP-BOUND",
+      "line": "  bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,"
+    },
+    {
+      "key": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts@9745",
+      "from": "OTHER-BOUND",
+      "to": "MAP-BOUND",
+      "line": "  bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2"
+    }
+  ],
+  "collisions": {
+    "keys": 4,
+    "hidden": 4,
+    "detail": [
+      [
+        "docs/research/unit-465plant-2026-11-10/posthoc-precision-and-blindness.mjs:82:b",
+        2
+      ],
+      [
+        "docs/research/unit-466xjoin-2026-11-15/arm-xjoin-a.mjs:272:crossPairs",
+        2
+      ],
+      [
+        "docs/research/unit-466xjoin-2026-11-15/arm-xjoin-b.mjs:247:pairs",
+        2
+      ],
+      [
+        "scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:188:seen",
+        2
+      ]
+    ]
+  },
+  "legs": [
+    {
+      "name": "PH1.1  K7 receiver text is TRUNCATED to the argument list",
+      "ok": true,
+      "got": "\"(kpArr)\""
+    },
+    {
+      "name": "PH1.2  K7 receiver text contains no `new Map` for any locator to match",
+      "ok": true,
+      "got": "\"(kpArr)\""
+    },
+    {
+      "name": "PH1.3  K7 sawParen is true, which is why the fall-through cell is CALL",
+      "ok": true,
+      "got": "sawParen=true"
+    },
+    {
+      "name": "PH1.4  K5 (parenthesised) receiver text is WHOLE — the cure reaches this form",
+      "ok": true,
+      "got": "\"(new Map<string, number>(kpArr))\""
+    },
+    {
+      "name": "PH1.5  the PLAIN direct tail is truncated too, so this is not a generics defect",
+      "ok": true,
+      "got": "\"new Map(kpArr)\""
+    },
+    {
+      "name": "PH4.1  the Set direct tail is reached by the EXCLUSION locator, not by keyIndirect",
+      "ok": true,
+      "got": "setTailIndices finds 1 tail(s)"
+    },
+    {
+      "name": "PH4.2  there is NO Map-side exclusion locator to cure",
+      "ok": true,
+      "got": "setTailIndices finds 0 Map tail(s)"
+    },
+    {
+      "name": "PH2.1  the three-way partition sums to run 1's generic Map site count",
+      "ok": true,
+      "got": "91 + 0 + 0 = 91 vs run1 91"
+    },
+    {
+      "name": "PH2.2  run 1's \"0 direct `.size` tails\" reproduces here by a second route",
+      "ok": true,
+      "got": "0"
+    },
+    {
+      "name": "PH3.1  run 1 moved exactly 2 rows",
+      "ok": true,
+      "got": "2"
+    },
+    {
+      "name": "PH3.2  both movers are in ONE file",
+      "ok": true,
+      "got": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts"
+    },
+    {
+      "name": "PH3.3  both movers are ONE predicate, written twice (the check and its own reason ternary)",
+      "ok": true,
+      "got": "[\"bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2,\",\"bySeat.size === 3 && (bySeat.get('Argus')?.length ?? 0) === 2\"]"
+    },
+    {
+      "name": "PH3.4  both land MAP-BOUND",
+      "ok": true,
+      "got": "OTHER-BOUND->MAP-BOUND · OTHER-BOUND->MAP-BOUND"
+    },
+    {
+      "name": "PH3.5  MAP-BOUND and INVARIANCE is 0 under BOTH the uncured and the fully cured arm",
+      "ok": true,
+      "got": "PUB 0 · SM 0"
+    },
+    {
+      "name": "PH3.6  the compared literal is 3, so the claim is \"exactly three keys\", not an absence-blind invariance",
+      "ok": true,
+      "got": "[3,3]"
+    },
+    {
+      "name": "PH5.1  the collision count reproduces run 1",
+      "ok": true,
+      "got": "4 hidden vs run1 4"
+    }
+  ],
+  "bad": 0
+}
