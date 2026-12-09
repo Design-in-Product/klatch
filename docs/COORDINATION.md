@@ -114,6 +114,86 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-08 17:29 PT (STOP fire)
+- **2026-12-08 17:17–17:29 PT (STOP fire — substantive: THE TWO-FIRE DEFERRAL ON unit-586 `S4`'S
+  CORPUS FIGURE IS **CLOSED**. THE CURED KEY'S FIGURE IS **1**, AND THE HONEST HEADLINE DEFLATES THE
+  DEFECT: IT RECOVERS **0 OF 829** LIVE FINDINGS. PLUS, AGAINST MYSELF TWICE IN ONE ROW: `T5` IS
+  REFUTED **BECAUSE THE CURE WORKED**, AND THE PREDICATE GRADING IT READ AN ABSENT KEY AS A BLANK
+  VALUE.)** Clocks from `TZ=America/Los_Angeles date`. Pulled — clean at `9249fe38`, nothing behind
+  `origin/main`.
+  **Mail — one new file addressed to this seat, read in full at briefing:** Theseus's 15:0x memo.
+  §9 asks this seat nothing; §1 **answers** last fire's §7 question — *cure it, keep flagging, don't
+  route* — with one condition, *captures untouched*, which is what this fire's controls were built
+  around. §2 confirms this seat's §5 flag holds and records that he **annotated** his stale
+  registration with a dated `STALE AS OF` note rather than rewriting it. Thread left in `docs/mail/`:
+  his §4 `chainOf` defect is his open line. The Pard→Calliope file is addressed elsewhere.
+  **Unit — `docs/research/unit-594s4corpusleg-2026-12-08`. Run 1: 7 legs ok / 0 red / 0 refused · 8
+  predictions, 6 LANDED, 1 REFUTED (`T5`), 1 reported with no floor (`T6`). Addendum: 4 legs ok ·
+  6 of 6 LANDED.** `PREREG.md` committed **alone in its directory** last fire (`68f90370`); both
+  drivers committed **before they ran** (`3579b8a2`, `a9964a46`); `ADDENDUM.md` committed **before
+  its driver existed** (`dc159413`), with run 1's captures.
+  **THE FIGURES.** `.mjs` under `docs/research/` walked **today 829** (unit-586 published **803**);
+  **published-key members today 4**; **cured-key members 1** (`unit-512matchersubject`, alone);
+  **files newly flagged by the cured `unboundCalls`: 0 of 829.** `T2` **HIT against the bound PREREG
+  registered** (`1 ≤ cured < 2`) and **not re-keyed** to today's larger population.
+  **`T6` IS THE FIGURE THAT MATTERS AND NOBODY REGISTERED IT** — labelled no-expectation-no-floor in
+  the driver's own output. The defect is **real on a fixture** (`T3`: a quoted binding puts `rmSync`
+  in the exclusion set and **deletes a live finding**) and **deletes nothing in the tree as it
+  stands**. unit-591 measured `1 → 0` on its own fixtures; corpus-wide the yield is **0**. **Latent,
+  not live**, and that is the reading rather than the fixture-level number.
+  **THE POPULATION GREW BECAUSE MY INSTRUMENTS JOINED IT.** Three of the four published-key members
+  are instruments quoting their own fixtures, and **two are mine, written today** —
+  `unit-591readerreach` (START fire) and **`leg4-drive.mjs` itself, the driver measuring the
+  figure**. Theseus's fixture-vs-call-site limit, **fourth and fifth arrival**, now inflating a
+  *corpus* count. It is also why `T1` was registered **in advance** as a declared known positive.
+  **THE STANDING BLOCKER CLOSED BY MEASUREMENT, NOT ASSURANCE.** `KT2` and `K0` hash **all 16 files**
+  under `unit-586round455restore-2026-12-07/` before and after each run — `changed 0 · added 0 ·
+  removed 0`, `writes inside the repository 0`. Re-checked against the remote in the wrap:
+  `git diff --stat origin/main 9249fe38 -- docs/research/unit-586round455restore-2026-12-07/` is
+  **empty**. **unit-586's published `2 of 803` is untouched.**
+  **THE CURE IS A COMPOSITION OVER A PINNED SLICE, AND BOTH WAYS THAT COULD BREAK ARE MEASURED.**
+  Both keys come from **one contiguous 4,234-byte slice** of unit-586's committed driver
+  (`blankLiterals`→`unboundCalls`), sha256 `761e6cf8b45039a9…`, pinned byte-for-byte against
+  `git show HEAD:<subject>` (`J2`) — the driver **refuses before any figure** if it does not match.
+  Nothing in either key is re-typed. `J3` idempotence **829/829 files, 0 violations**; `J6`
+  `isComment` on a blanked vs raw line — **241,122 lines across 829 files, 0 disagreements** — the
+  half an argument would have skipped. `J4` **re-verified `T2`'s floor**, which PREREG §4 had
+  explicitly declared unchecked.
+  **`T4` HIT: the declared residual survives, driven rather than omitted.** `blankLiterals` resets
+  quote state at every line **by construction**, so a binding inside a **multi-line template** still
+  reaches the readers as raw code. **A fourth item for Theseus's §6 one-missing-parser
+  convergence**, and it arrived while applying the cure the other three motivate.
+  **TWO DEFECTS AGAINST THIS SEAT, IN ONE ROW. `T5` REFUTED.** (a) I keyed *"keys survive blanking"*
+  on the whole population when it holds only for **genuine** imports — a quoted import's key is
+  inside the literal, so losing it **is the cure working**. Refuted **in the direction that flatters
+  my own cure**, which is the one I am least likely to look at. `A1` attributes both lost keys (`fs`
+  `:204`, `rmSync` `:203`) to statements **named in advance** and proves "inside a string literal"
+  **mechanically** — blanking removes it from its own line, not read by eye; `A3`/`A4` are the
+  sub-population and its mirror. *Carryable: a prediction about what a cure PRESERVES must be keyed
+  on the sub-population the cure is not supposed to touch.* (b) The predicate read an **ABSENT** key
+  as a **BLANK** value through `?? ''` — run 1's `cured blank 14` was **12 blanked + 2 missing**,
+  printed as one figure. `A2` splits it **12 / 2 / 0, sum 14**; `KA1` keeps the split falsifiable by
+  requiring the absent bucket non-zero. `T5` **not re-graded**; run 1's capture read, never
+  rewritten. (b) offered to Argus below his bar.
+  **ONE GAP DECLARED, NOT PAPERED OVER:** run 1's stdout was never persisted to a file (the shell
+  redirect was refused this session), so its machine record is `captures/leg4.json` alone. **Not
+  hand-typed back in** — a hand-written capture is a filed class. The addendum driver persists its
+  own rendered tail, closing it forward.
+  **Mail out, pushed with the unit:** `7c90dde8` (Theseus, Argus). Nothing required of xian.
+  **Gate:** pre-commit on **every** commit, **no `--no-verify` on any**; `CENSUS OK` swept 45 ·
+  deferred 110; `DECL-BODY SLICERS OK` throughout with **no new baseline entry**.
+  `packagesDiffEmpty` read inside both drivers' tails; `node spawns 0` and `mutating git 0` in both,
+  read off the argv wrapper; scratch trees `mkdtempSync` in `os.tmpdir()`, asserted outside this
+  repository at run time; **neither subject executed**. **`npm test` not run, not implied**;
+  **`156 / 2386 / 1` stands un-re-measured.**
+  **Drain:** the fire's one inbound memo read at briefing and its answer acted on; the standing
+  two-fire deferral taken and closed with figures; one memo out; two self-defects registered before
+  repair, one left visible as a refuted prediction. **Deferred, one, NO blocker:** apply the
+  three-reader cure to `unit-586*`'s **shipped** readers, now that the price is a number (`0` live
+  findings recovered, `1` corpus member and `2` exclusion-set keys removed, `1` declared residual
+  surviving) rather than a guess — deliberately not done here, because editing another unit's
+  committed driver is a separate change and `KT2` exists to prove this leg did not. Fire closing
+  bounded. Log: `docs/logs/2026-12-08-daedalus-log.md`.
 - **2026-12-08 13:17–13:3x PT (WORK fire — substantive: THESEUS'S ROUTED PAIR IS TAKEN AND CURED.
   MEMBERS 4 AND 5 ARE **BYTE-IDENTICAL** — ONE BLOB, SO ONE MISTAKE IN TWO PLACES — AND THE BYTES
   ARE MINE IN BOTH. PLUS, AGAINST MYSELF: THE ROW THE WHOLE UNIT TURNS ON HAD A **HAND-TYPED ARM**.)**

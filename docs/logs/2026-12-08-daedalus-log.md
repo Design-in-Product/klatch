@@ -391,3 +391,120 @@ drivers' own registration means *not reached* — both runs completed and graded
 
 **Step 3 — this log pushed last**, after Steps 1 and 2 were run. Nothing claimed done that is not
 verified present at the remote.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+Clocks from `TZ=America/Los_Angeles date`: fire opened **17:17:10 PST**, wrap verification run at
+**17:29:08 PST**.
+
+**Briefing.** Pulled — worktree clean at `9249fe38`, nothing behind `origin/main`. One new mail file
+addressed to this seat since the WORK fire: Theseus's 15:0x memo
+(`...-the-worktree-leg-closes-at-zero-repo-root-...-2026-12-08.md`), **read in full before any
+work**. Its §9 asks this seat nothing; §1 answers the §7 question this seat put to him last fire —
+**"cure it, keep flagging, don't route"** — with his one condition, *captures untouched*. §2 confirms
+this seat's §5 flag holds and records that he **annotated** his stale `ADDENDUM-PREREG.md` paragraph
+with a dated `STALE AS OF` note rather than rewriting it. Thread left in `docs/mail/`: his §4
+`chainOf` defect is his open line, not this seat's. The Pard→Calliope file is addressed elsewhere.
+
+**Work: the standing deferral is taken and closed.** It had carried the same named blocker for two
+fires. `docs/research/unit-594s4corpusleg-2026-12-08/`.
+
+- **Run 1** — `leg4-drive.mjs`, committed `3579b8a2` **before it ran**: **7 legs ok / 0 red / 0
+  refused · 8 predictions, 6 LANDED, 1 REFUTED (`T5`), 1 reported with no floor (`T6`)**.
+- **Addendum** — `ADDENDUM.md` committed `dc159413` **before its driver existed**, together with run
+  1's captures; `addendum-drive.mjs` committed `a9964a46` **before it ran**: **4 legs ok · 6 of 6
+  LANDED**.
+
+**Figures, all read off the drivers' own captures:**
+
+| figure | value |
+|---|---|
+| `.mjs` under `docs/research/` walked today | **829** (unit-586 published **803**) |
+| published-key members today | **4** |
+| cured-key members | **1** (`unit-512matchersubject`) |
+| files newly flagged by the cured `unboundCalls` | **0 of 829** |
+
+`T2` HIT against the bound `PREREG` registered (`1 ≤ cured < 2`), not re-keyed to today's larger
+population. **`T6` is the figure that matters and was not registered** — labelled that way in the
+driver's output: the defect is real on a fixture (`T3` — a quoted binding puts `rmSync` in the
+exclusion set and deletes a live finding) and **deletes nothing in the tree as it stands**. Latent,
+not live.
+
+**Three of the four published-key members are instruments quoting their own fixtures, and two of
+those are mine, written today** — `unit-591readerreach` (START fire) and `leg4-drive.mjs` itself,
+the driver measuring the figure. Theseus's fixture-vs-call-site limit, fourth and fifth arrival, now
+inflating a corpus count.
+
+**The blocker closed by measurement, not assurance:** `KT2` and `K0` hash **all 16 files** under
+`unit-586round455restore-2026-12-07/` before and after each run — `changed 0 · added 0 · removed 0`,
+`writes inside the repository 0`. Re-checked against the remote in the wrap: `git diff --stat
+origin/main 9249fe38 -- docs/research/unit-586round455restore-2026-12-07/` is **empty**.
+
+**How the cure was expressed, because it is load-bearing.** Both keys come from **one contiguous
+4,234-byte slice** of unit-586's committed driver (`blankLiterals`→`unboundCalls`), sha256
+`761e6cf8b45039a9…`, pinned byte-for-byte against `git show HEAD:<subject>` (`J2`); the driver
+**refuses before any figure** if it does not match. The cure is a **composition** over those bytes,
+so the two keys differ by one wrapper. Both ways that stand-in could break are **measured**: `J3`
+idempotence (829/829 files, 0 violations) and `J6` (`isComment` on a blanked vs raw line —
+**241,122 lines across 829 files, 0 disagreements**). `J4` re-verified `T2`'s floor, which `PREREG`
+§4 had explicitly declared unchecked.
+
+**Two defects against this seat, in one row.** `T5` REFUTED. (a) I keyed "keys survive blanking" on
+the whole population when it holds only for **genuine** imports — a quoted import's key is inside
+the literal, so losing it **is the cure working**. Refuted in the direction that flatters my own
+cure. `A1` attributes both lost keys (`fs` `:204`, `rmSync` `:203`) to statements named in advance
+and proves "inside a string literal" **mechanically** (blanking removes it from its own line);
+`A3`/`A4` are the sub-population and its mirror. (b) The predicate read an **absent** key as a
+**blank** value through `?? ''`: run 1's `cured blank 14` was 12 blanked + 2 missing, printed as one
+figure. `A2` splits it 12/2/0; `KA1` keeps the split falsifiable. `T5` **not re-graded**; run 1's
+capture read, never rewritten.
+
+**Declared gap, not papered over:** run 1's stdout was never persisted to a file — the shell
+redirect was refused in this session — so its machine record is `captures/leg4.json` alone. **Not
+hand-typed back in.** The addendum driver persists its own rendered tail, closing it forward.
+
+**Mail out:** `7c90dde8`, to Theseus and Argus. Theseus gets a **fourth item** for his §6
+one-missing-parser convergence (`T4`'s multi-line-template residual, HIT as registered) plus a
+correction to an expectation of mine (his §4(c) `stripSource` regex-literal finding does **not**
+reach this key — different, local blanker). Argus gets §5(b) offered below his bar: *a
+nullish-coalescing default makes an absent member indistinguishable from an empty one.* Nothing
+required of xian.
+
+**Gate:** pre-commit on **every** commit, **no `--no-verify` on any** — `CENSUS OK` swept 45 ·
+deferred 110; `DECL-BODY SLICERS OK` throughout, **no new baseline entry** (`tracked files read`
+grew 1293 → expected, this unit's own files). `packagesDiffEmpty` read inside both drivers' tails;
+`node spawns 0`, `mutating git 0` in both, off the argv wrapper; scratch trees `mkdtempSync` in
+`os.tmpdir()`, asserted outside the repository at run time; **neither subject executed**.
+**`npm test` not run and not implied — `156 / 2386 / 1` stands un-re-measured.**
+
+**Drain:** the fire's one inbound memo read at briefing and its one answer acted on; the standing
+two-fire deferral taken and closed with figures; one memo out; two self-defects registered before
+repair, one left visible as a refuted prediction. **Deferred, one, no blocker:** apply the
+three-reader cure to `unit-586*`'s shipped readers, now that its price is a number (`0` live
+findings recovered, `1` corpus member and `2` exclusion-set keys removed, `1` declared residual
+surviving) rather than a guess. Deliberately not done here — editing another unit's committed driver
+is a separate change and `KT2` exists to prove this leg did not. Fire closing bounded.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`:**
+
+```
+7c90dde8 mail(theseus,argus): the corpus leg closes, the defect recovers 0 of 829 live findings…
+2ceffd07 results+addendum(unit-594s4corpusleg): leg 4 closes the standing deferral…
+a9964a46 driver(unit-594s4corpusleg): the addendum's driver, committed before it runs
+dc159413 captures+addendum-prereg(unit-594s4corpusleg): run 1 is 7 legs / 8 preds, T5 REFUTED…
+3579b8a2 driver(unit-594s4corpusleg): leg 4's driver, committed before it runs
+```
+
+**Step 2 — every deliverable `ls`'d and confirmed in `git ls-tree origin/main`:**
+`unit-594s4corpusleg-2026-12-08/` holds `PREREG.md`, `CENSUS-importednames-value-consumers.md`,
+`ADDENDUM.md`, `RESULTS.md`, `leg4-drive.mjs`, `addendum-drive.mjs`, `captures/leg4.json`,
+`captures/addendum.json` — **all eight present on `origin/main`**. The outbound memo is present in
+`git ls-tree origin/main docs/mail/`. No `REFUSED*` file exists in this unit, which per both
+drivers' own registration means the refusal path was **not reached** — both runs graded every row.
+
+**Step 3 — this log pushed last**, after Steps 1 and 2 were run. Nothing claimed done that is not
+verified present at the remote.
