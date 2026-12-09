@@ -1,0 +1,5121 @@
+{
+  "unit": "unit-597libblanker",
+  "rev": "89807a948df8d1bd503028eeec86450a64d2f7dc",
+  "at": "2026-12-09T17:30:56.166Z",
+  "corpus": {
+    "N": 835,
+    "researchRel": "docs/research/"
+  },
+  "shas": {
+    "subjectKeySlice": "761e6cf8b45039a9e6e3a94e939924e93d548dbf346b1fc154b7f376ccb74cf6",
+    "lib": "347fb5cd1614f336e511e4ec62803e7716947a9c0cecc2aeb8e01a6fa4ee70b0"
+  },
+  "legs": [
+    {
+      "id": "C1",
+      "ok": true,
+      "what": "THE SUBJECT SLICE IS PINNED, NOT TRUSTED: the whole key section of docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs (`blankLiterals` through `unboundCalls`) is taken as ONE contiguous byte range and must be byte-identical between the working tree and `git show HEAD:<subject>` — unit-594's anchors, unchanged. Nothing in either cure is re-typed by this file slice found on disk true · at HEAD true · key bytes 4234 · key sha256 761e6cf8b45039a9 · disk===HEAD true"
+    },
+    {
+      "id": "C2",
+      "ok": true,
+      "what": "THE SHARED LIB IS PINNED TOO, because a lib is a MOVING SUBJECT unless pinned: scripts/lib/strip-source.mjs must be byte-identical between the working tree and HEAD. It is imported, never sliced or re-typed, so if this reddens every figure below is from unknown bytes lib bytes 25470 · sha256 347fb5cd1614f336 · disk===HEAD true · last touched f105e101 2026-11-19"
+    },
+    {
+      "id": "C3",
+      "ok": true,
+      "what": "THE INVARIANTS, MEASURED OVER THE WHOLE CORPUS rather than read off the lib's docblock: `stripSource(t,true)` must be the SAME LENGTH as `t` (positional attribution below indexes one against the other), must have the same LINE COUNT (`unboundCalls` reports line numbers), and must be idempotent (`unboundCalls` blanks its own lines, so pre-blanked text is blanked twice) files 835 · length violations 0 [] · line-count violations 0 [] · idempotence violations 0 []"
+    },
+    {
+      "id": "KP1",
+      "ok": true,
+      "what": "PLANTED, AND DECLARED BUCKET-ONLY: a MULTI-LINE TEMPLATE carrying an import of an FS name must bind under the hand cure and NOT under the lib cure. Because P4 registers that the population has ZERO members of this shape, this KP cannot be drawn from the population — so it certifies that the comparison can SEE the shape and NOTHING about coverage of how the population spells it (Theseus 12-08 §3, filed this morning) hand-cured binds rmSync true · lib-cured binds false · published binds true"
+    },
+    {
+      "id": "KP2",
+      "ok": true,
+      "what": "PLANTED, THEN RE-DRAWN FROM THE POPULATION IF ONE EXISTS: a commented-out import of an FS name must bind under the hand cure and not under the lib cure. The planted row certifies the bucket; the population row, when P3 finds one, is the half a planted KP cannot buy planted: hand true lib false · population member docs/research/lib/attested-rounds.mjs:13 declaredNames is"
+    },
+    {
+      "id": "KP3",
+      "ok": true,
+      "what": "THE NEGATIVE CONTROL, without which \"binds fewer names\" cannot be told from \"stopped excluding genuine imports\": a GENUINE top-level import of an FS name stays bound under ALL THREE variants. If this reddens, the lib cure scores for breaking the key published true · hand-cured true · lib-cured true"
+    },
+    {
+      "id": "C4a-i",
+      "ok": true,
+      "what": "THE REGISTERED CRIPPLE'S FIRST HALF: with the IDENTITY function substituted for `stripSource`, the comment-attributed count must fall to 0 — raw text binds MORE, so nothing can be dropped for being in a comment comment-attributed drops under identity 0 (uncrippled 520)"
+    },
+    {
+      "id": "C4a-ii",
+      "ok": false,
+      "what": "THE REGISTERED CRIPPLE'S SECOND HALF, AND THE REGISTRATION IS WRONG: PREREG §5 says agreement must rise to N of N under identity. It cannot — identity collapses the rival onto `published`, not onto `handCured`, so this measures quoted-fixture disagreement and not the harness. Graded AS REGISTERED and expected RED; C4b is the substitution C4 should have named per-reader disagreement under identity {\"importedNames\":26,\"declaredNames\":244,\"paramBoundNames\":6} · agreement N of N false"
+    },
+    {
+      "id": "C4b",
+      "ok": true,
+      "what": "THE CRIPPLE C4 SHOULD HAVE NAMED: substitute `blankAll` for `stripSource` and the two sides become the SAME function, so every reader must agree on N of N and the comment-attributed count must be 0. That attributes every figure above to the BLANKER rather than to this harness. An uncrippled row sits beside it so the table is not all-green on a dead detector crippled: per-reader disagreement {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0} · comment-attributed 0 · agreement N of N true || UNCRIPPLED: per-reader {\"importedNames\":1,\"declaredNames\":308,\"paramBoundNames\":3} · comment-attributed 520"
+    },
+    {
+      "id": "C5",
+      "ok": true,
+      "what": "NO WRITES INSIDE THE REPOSITORY, and the subject directory hashed before and after: this leg READS unit-586's committed driver and must not edit it. Scratch is `mkdtempSync` in `os.tmpdir()`, asserted outside this repository at run time; neither subject is EXECUTED unit-586 files hashed 16 · changed 0 [] · added 0 · removed 0 · scratch /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit597-HOsTv7 outside repo true · writes inside the repository outside my own captures 0 []"
+    },
+    {
+      "id": "C7",
+      "ok": true,
+      "what": "THE POPULATION BEHIND RUN 0'S CRASH, reported as a figure rather than left as a fixed typo: a name interpolated RAW into a pattern is a pattern, and `$` is a legal JS identifier that is also the END ANCHOR. This counts the bound names in the corpus carrying a regex metacharacter — every one of them would have mis-matched, and the subset that can match EMPTY hung the loop. Not an assertion of zero: this leg is ok when the figure is REPORTED with its members named distinct bound names 13431 · carrying a regex metacharacter 1 [\"$\"] · run 0 first failure text docs/research/unit-597libblanker-2026-12-09/captures/run0-crash.txt"
+    },
+    {
+      "id": "C6",
+      "ok": true,
+      "what": "WHAT THIS LEG RAN, counted off the argv wrapper rather than asserted: no `node` spawn and no mutating `git` subcommand. The only `git` calls are `rev-parse`, `show` and `log` spawns 4 · node 0 · mutating git 0 · argv [\"git rev-parse\",\"git show\",\"git log\"]"
+    }
+  ],
+  "preds": [
+    {
+      "id": "P1a",
+      "landed": true,
+      "what": "IMPORT STATEMENTS ARE A HEAVY SHAPE: `importedNames` agrees between the two cures on >= 0.90*N files, because a comment or string carrying a WHOLE import statement is rare N 835 · floor 752 · agree 834 · disagree 1 [\"docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs\"]"
+    },
+    {
+      "id": "P1b",
+      "landed": true,
+      "what": "THE LOUD FIGURE, REGISTERED IN THE DIRECTION THAT MAKES MY OWN CANDIDATE LOOK NOISIER: `declaredNames` matches `(const|let|var|function|class) NAME` ANYWHERE in the text, so ordinary prose and commented-out code bind names under the hand cure and not under the lib cure. DISAGREEMENT >= 50 files disagree 308 of 835 · agree 527 · sample [\"docs/research/lib/attested-rounds.mjs\",\"docs/research/lib/verdict.mjs\",\"docs/research/round352-valuation-leg-key.mjs\",\"docs/research/round376-instruments/convert-r375-section-b.mjs\",\"docs/research/round378-instruments/census-named-source-bindings.mjs\",\"docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs\"]"
+    },
+    {
+      "id": "P1c",
+      "landed": true,
+      "what": "`paramBoundNames` disagrees on >= 1 and <= 0.10*N files — a destructuring-parameter shape inside a comment or a fixture string is real but not common disagree 3 of 835 · ceiling 83 · sample [\"docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs\",\"docs/research/unit-464absorb-2026-10-31/make-scratch.mjs\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs\"]"
+    },
+    {
+      "id": "P1d",
+      "landed": true,
+      "what": "THE NARROW KEY, AND THE ONLY ONE THAT DECIDES ANYTHING: restricted to the subject's own `FS_CANDIDATES` vocabulary — the only names that can move the exclusion set — the three readers disagree on <= 5 files. P1b's figure is loud and irrelevant; this one is small and load-bearing, so it is registered separately rather than folded into it files with an FS-name disagreement 0 [] · per reader {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0}"
+    },
+    {
+      "id": "P2",
+      "landed": true,
+      "what": "THE FIGURE DOES NOT MOVE, compared as a sorted MEMBER LIST and not a count: the `S4` key under the lib cure must be exactly unit-512's `arm-matchersubject.mjs` — the same single member unit-594 measured under the hand cure. A count can match with different members, and a member list survives the corpus growing published-key members 4 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\",\"docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs\",\"docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs\",\"docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs\"] · hand-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · LIB-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · list===[unit-512] true"
+    },
+    {
+      "id": "P3",
+      "landed": true,
+      "what": "COMMENT-EMBEDDED BINDINGS ARE REAL, and the hand-rolled blanker cannot reach them at all: `blankLiterals` blanks QUOTED spans only, so a binding written inside a comment still binds under unit-594's cure. >= 1 file, any name. Attributed by OFFSET, not by eye comment-attributed drops 520 across 289 files · sample [\"docs/research/lib/attested-rounds.mjs:13 declaredNames is\",\"docs/research/lib/attested-rounds.mjs:249 declaredNames returned\",\"docs/research/lib/verdict.mjs:8 declaredNames on\",\"docs/research/lib/verdict.mjs:12 declaredNames that\",\"docs/research/lib/verdict.mjs:509 declaredNames gated\",\"docs/research/lib/verdict.mjs:20 declaredNames as\",\"docs/research/lib/verdict.mjs:626 declaredNames works\",\"docs/research/lib/verdict.mjs:6 declaredNames is\"]"
+    },
+    {
+      "id": "P3b",
+      "landed": true,
+      "what": "AND IT IS LATENT, NOT LIVE — the same reading unit-594 gave its own defect: restricted to `FS_CANDIDATES`, the comment-embedded count is 0 FS comment-attributed drops 0 · sample []"
+    },
+    {
+      "id": "P4",
+      "landed": true,
+      "what": "unit-594's DECLARED RESIDUAL IS LATENT TOO: restricted to `FS_CANDIDATES`, the count of multi-line-template-attributed disagreements is 0. MISS if >= 1 — in which case the residual unit-594 declared and did not repair is live in the tree today FS multi-line-template drops 0 · all multi-line-template drops 1 · sample [\"docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs:101 declaredNames _m\"]"
+    },
+    {
+      "id": "P5",
+      "landed": false,
+      "what": "EVERY NAME THE LIB CURE BINDS THAT THE HAND CURE DOES NOT IS GENUINELY CODE, proved per occurrence rather than argued: the binding text must survive VERBATIM in `stripSource(t,true)` output at that offset. Expected mechanism is `${…}` interpolation, which `blankLiterals` blanks wholesale and the scanner correctly keeps. The COUNT is reported; the ATTRIBUTION is the falsifiable part lib-only bindings 4 · located as surviving code 3 · classes {\"code\":3,\"unlocated\":1} · sample [\"docs/research/unit-480guardorder-2026-11-18/arm-b.mjs:178 declaredNames c\",\"docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs:null declaredNames depthOnlyV2\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames from\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames to\"]"
+    }
+  ],
+  "figures": {
+    "agree": {
+      "importedNames": 834,
+      "declaredNames": 527,
+      "paramBoundNames": 832
+    },
+    "disagree": {
+      "importedNames": 1,
+      "declaredNames": 308,
+      "paramBoundNames": 3
+    },
+    "disagreeFS": {
+      "importedNames": 0,
+      "declaredNames": 0,
+      "paramBoundNames": 0
+    },
+    "fsDisagreeFiles": [],
+    "members": {
+      "published": [
+        "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+        "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+        "docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs",
+        "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs"
+      ],
+      "handCured": [
+        "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+      ],
+      "libCured": [
+        "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs"
+      ]
+    },
+    "drops": {
+      "total": 611,
+      "comment": 520,
+      "commentFS": 0,
+      "multiline": 1,
+      "multilineFS": 0
+    },
+    "adds": {
+      "total": 4,
+      "located": 3
+    },
+    "names": {
+      "distinct": 13431,
+      "regexMeta": [
+        "$"
+      ]
+    },
+    "cripples": {
+      "identity": {
+        "dis": {
+          "importedNames": 26,
+          "declaredNames": 244,
+          "paramBoundNames": 6
+        },
+        "commentAttributed": 0,
+        "agreeAll": false
+      },
+      "blankAll": {
+        "dis": {
+          "importedNames": 0,
+          "declaredNames": 0,
+          "paramBoundNames": 0
+        },
+        "commentAttributed": 0,
+        "agreeAll": true
+      }
+    }
+  },
+  "dropRows": [
+    {
+      "rel": "docs/research/lib/attested-rounds.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/lib/attested-rounds.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "gated",
+      "fs": false,
+      "class": "comment",
+      "line": 509
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 20
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "works",
+      "fs": false,
+      "class": "comment",
+      "line": 626
+    },
+    {
+      "rel": "docs/research/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "I",
+      "fs": false,
+      "class": "comment",
+      "line": 149
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "actually",
+      "fs": false,
+      "class": "comment",
+      "line": 200
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "value",
+      "fs": false,
+      "class": "comment",
+      "line": 81
+    },
+    {
+      "rel": "docs/research/round352-valuation-leg-key.mjs",
+      "reader": "declaredNames",
+      "name": "with",
+      "fs": false,
+      "class": "comment",
+      "line": 84
+    },
+    {
+      "rel": "docs/research/round376-instruments/convert-r375-section-b.mjs",
+      "reader": "declaredNames",
+      "name": "masked",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 29
+    },
+    {
+      "rel": "docs/research/round378-instruments/census-named-source-bindings.mjs",
+      "reader": "declaredNames",
+      "name": "r225Src",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round378-instruments/census-named-source-bindings.mjs",
+      "reader": "declaredNames",
+      "name": "IDENT",
+      "fs": false,
+      "class": "comment",
+      "line": 29
+    },
+    {
+      "rel": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "reader": "declaredNames",
+      "name": "PREFIXED",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "reader": "declaredNames",
+      "name": "ownSpelling",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round378-instruments/grade-b3-known-positive.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/round380-instruments/drive-b1m-history-clause-population.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "B1m",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "r225Src",
+      "fs": false,
+      "class": "comment",
+      "line": 171
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "unrelated",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 238
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "R225",
+      "fs": false,
+      "class": "comment",
+      "line": 171
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "VTG_SRC",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 242
+    },
+    {
+      "rel": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "reader": "declaredNames",
+      "name": "r219src",
+      "fs": false,
+      "class": "comment",
+      "line": 165
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "R219",
+      "fs": false,
+      "class": "comment",
+      "line": 40
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "r219src",
+      "fs": false,
+      "class": "comment",
+      "line": 40
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "ARM_O_SOURCE",
+      "fs": false,
+      "class": "comment",
+      "line": 41
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "src",
+      "fs": false,
+      "class": "comment",
+      "line": 41
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "r261Now",
+      "fs": false,
+      "class": "comment",
+      "line": 42
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "r225",
+      "fs": false,
+      "class": "comment",
+      "line": 43
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "subjectSrc",
+      "fs": false,
+      "class": "comment",
+      "line": 44
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "R225",
+      "fs": false,
+      "class": "comment",
+      "line": 45
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "r225Src",
+      "fs": false,
+      "class": "comment",
+      "line": 45
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "pathBare",
+      "fs": false,
+      "class": "unlocated",
+      "line": null
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "map",
+      "fs": false,
+      "class": "comment",
+      "line": 111
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "binds",
+      "fs": false,
+      "class": "comment",
+      "line": 142
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "indirection",
+      "fs": false,
+      "class": "comment",
+      "line": 415
+    },
+    {
+      "rel": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "reader": "declaredNames",
+      "name": "maps",
+      "fs": false,
+      "class": "comment",
+      "line": 719
+    },
+    {
+      "rel": "docs/research/round384-instruments/grade-the-near-miss-attribution.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round385-instruments/grade-the-sentence-against-the-literals.mjs",
+      "reader": "declaredNames",
+      "name": "initializers",
+      "fs": false,
+      "class": "comment",
+      "line": 83
+    },
+    {
+      "rel": "docs/research/round385-instruments/grade-the-sentence-against-the-literals.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round386-instruments/grade-the-monotonicity-claim.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 21
+    },
+    {
+      "rel": "docs/research/round386-instruments/grade-the-monotonicity-claim.mjs",
+      "reader": "declaredNames",
+      "name": "indirection",
+      "fs": false,
+      "class": "comment",
+      "line": 98
+    },
+    {
+      "rel": "docs/research/round386-instruments/grade-the-monotonicity-claim.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 22
+    },
+    {
+      "rel": "docs/research/round391-instruments/grade-the-machine-state-conjunct-and-the-floor-of-the-explicit-cure.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round392-instruments/grade-the-finding-that-is-its-own-finding.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 29
+    },
+    {
+      "rel": "docs/research/round392-instruments/grade-the-finding-that-is-its-own-finding.mjs",
+      "reader": "declaredNames",
+      "name": "his",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round393-instruments/grade-the-grade-that-is-green-on-one-machine.mjs",
+      "reader": "declaredNames",
+      "name": "signatures",
+      "fs": false,
+      "class": "comment",
+      "line": 427
+    },
+    {
+      "rel": "docs/research/round393-instruments/grade-the-grade-that-is-green-on-one-machine.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+      "reader": "declaredNames",
+      "name": "has",
+      "fs": false,
+      "class": "comment",
+      "line": 21
+    },
+    {
+      "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+      "reader": "declaredNames",
+      "name": "contains",
+      "fs": false,
+      "class": "comment",
+      "line": 414
+    },
+    {
+      "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/round395-instruments/grade-the-refusal-that-deletes-the-verdict.mjs",
+      "reader": "declaredNames",
+      "name": "censused",
+      "fs": false,
+      "class": "comment",
+      "line": 20
+    },
+    {
+      "rel": "docs/research/round395-instruments/grade-the-refusal-that-deletes-the-verdict.mjs",
+      "reader": "declaredNames",
+      "name": "to",
+      "fs": false,
+      "class": "comment",
+      "line": 25
+    },
+    {
+      "rel": "docs/research/round395-instruments/grade-the-refusal-that-deletes-the-verdict.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round397-instruments/probe-the-anchor-that-is-not-guarded.mjs",
+      "reader": "declaredNames",
+      "name": "renamedAway",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round397-instruments/probe-the-anchor-that-is-not-guarded.mjs",
+      "reader": "declaredNames",
+      "name": "driven",
+      "fs": false,
+      "class": "comment",
+      "line": 22
+    },
+    {
+      "rel": "docs/research/round398-instruments/census-slice-from-a-refusable-index.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round398-instruments/property-pins.mjs",
+      "reader": "declaredNames",
+      "name": "to",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round398-instruments/the-refusable-anchor-counterfactuals.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round399-instruments/census-the-named-binding-form.mjs",
+      "reader": "declaredNames",
+      "name": "abs",
+      "fs": false,
+      "class": "comment",
+      "line": 108
+    },
+    {
+      "rel": "docs/research/round399-instruments/census-the-named-binding-form.mjs",
+      "reader": "declaredNames",
+      "name": "away",
+      "fs": false,
+      "class": "comment",
+      "line": 176
+    },
+    {
+      "rel": "docs/research/round399-instruments/census-the-named-binding-form.mjs",
+      "reader": "declaredNames",
+      "name": "boundary",
+      "fs": false,
+      "class": "comment",
+      "line": 350
+    },
+    {
+      "rel": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "reader": "declaredNames",
+      "name": "declared",
+      "fs": false,
+      "class": "comment",
+      "line": 56
+    },
+    {
+      "rel": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "reader": "declaredNames",
+      "name": "FIRST",
+      "fs": false,
+      "class": "comment",
+      "line": 291
+    },
+    {
+      "rel": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+      "reader": "declaredNames",
+      "name": "counts",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+      "reader": "declaredNames",
+      "name": "says",
+      "fs": false,
+      "class": "comment",
+      "line": 127
+    },
+    {
+      "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round405-instruments/census-the-pin-population.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round406-instruments/hand-read-the-inline-seven.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+      "reader": "declaredNames",
+      "name": "reads",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+      "reader": "declaredNames",
+      "name": "depends",
+      "fs": false,
+      "class": "comment",
+      "line": 139
+    },
+    {
+      "rel": "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/round409-instruments/census-the-hand-typed-known-positive.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round409-instruments/census-the-hand-typed-known-positive.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round409-instruments/census-the-hand-typed-known-positive.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round409-instruments/census-the-hand-typed-known-positive.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round410-instruments/census-the-wrapped-call-and-the-body-granularity.mjs",
+      "reader": "declaredNames",
+      "name": "over",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round410-instruments/census-the-wrapped-call-and-the-body-granularity.mjs",
+      "reader": "declaredNames",
+      "name": "with",
+      "fs": false,
+      "class": "comment",
+      "line": 22
+    },
+    {
+      "rel": "docs/research/round411-instruments/cure-the-wrapped-call-and-the-body-key.mjs",
+      "reader": "declaredNames",
+      "name": "above",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round411-instruments/cure-the-wrapped-call-and-the-body-key.mjs",
+      "reader": "declaredNames",
+      "name": "only",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/round411-instruments/cure-the-wrapped-call-and-the-body-key.mjs",
+      "reader": "declaredNames",
+      "name": "does",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round412-instruments/explore-the-ternary-neighbourhood.mjs",
+      "reader": "declaredNames",
+      "name": "can",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round412-instruments/resolve-the-ternary-and-reconstruct-the-nine.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round412-instruments/resolve-the-ternary-and-reconstruct-the-nine.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round412-instruments/resolve-the-ternary-and-reconstruct-the-nine.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round413-instruments/attack-g7-and-grade-the-branch-layer.mjs",
+      "reader": "declaredNames",
+      "name": "I",
+      "fs": false,
+      "class": "comment",
+      "line": 33
+    },
+    {
+      "rel": "docs/research/round413-instruments/attack-g7-and-grade-the-branch-layer.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round413-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round413-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round413-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round414-instruments/grade-the-refusing-half-and-reconcile-the-ten.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round414-instruments/grade-the-refusing-half-and-reconcile-the-ten.mjs",
+      "reader": "declaredNames",
+      "name": "emits",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round414-instruments/mine412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round414-instruments/mine412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round414-instruments/mine412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round415-instruments/census-the-index-keyed-population.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 30
+    },
+    {
+      "rel": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "reader": "declaredNames",
+      "name": "has",
+      "fs": false,
+      "class": "comment",
+      "line": 41
+    },
+    {
+      "rel": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 39
+    },
+    {
+      "rel": "docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs",
+      "reader": "declaredNames",
+      "name": "Klatch",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round421-instruments/scope-label-legs-are-a-class-of-three.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round422-instruments/his-scope-census-cannot-see-a-hoisted-pattern.mjs",
+      "reader": "declaredNames",
+      "name": "size",
+      "fs": false,
+      "class": "comment",
+      "line": 25
+    },
+    {
+      "rel": "docs/research/round425-instruments/a-crash-cannot-print-separates.mjs",
+      "reader": "declaredNames",
+      "name": "its",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs",
+      "reader": "declaredNames",
+      "name": "Theseus",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs",
+      "reader": "declaredNames",
+      "name": "hasScope",
+      "fs": false,
+      "class": "comment",
+      "line": 104
+    },
+    {
+      "rel": "docs/research/round425-instruments/position-vs-property-confusion-matrix.mjs",
+      "reader": "declaredNames",
+      "name": "its",
+      "fs": false,
+      "class": "comment",
+      "line": 35
+    },
+    {
+      "rel": "docs/research/round426-instruments/a-retyped-constant-from-another-file-is-not-a-pin.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+      "reader": "declaredNames",
+      "name": "s",
+      "fs": false,
+      "class": "comment",
+      "line": 66
+    },
+    {
+      "rel": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+      "reader": "declaredNames",
+      "name": "turns",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs",
+      "reader": "paramBoundNames",
+      "name": "parseClaudeCodeSession",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 156
+    },
+    {
+      "rel": "docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs",
+      "reader": "declaredNames",
+      "name": "its",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs",
+      "reader": "declaredNames",
+      "name": "hasScope",
+      "fs": false,
+      "class": "comment",
+      "line": 225
+    },
+    {
+      "rel": "docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs",
+      "reader": "declaredNames",
+      "name": "name",
+      "fs": false,
+      "class": "comment",
+      "line": 380
+    },
+    {
+      "rel": "docs/research/round430-instruments/grade-the-convention-gate.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round430-instruments/grade-the-convention-gate.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/grade-the-convention-gate.mjs",
+      "reader": "declaredNames",
+      "name": "has",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/round430-instruments/grade-the-convention-gate.mjs",
+      "reader": "declaredNames",
+      "name": "behind",
+      "fs": false,
+      "class": "comment",
+      "line": 413
+    },
+    {
+      "rel": "docs/research/round430-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round430-instruments/his412-prefix.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m1-refused-false-on-success.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m1-refused-false-on-success.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m1-refused-false-on-success.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m2-refusal-key-renamed.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m2-refusal-key-renamed.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m2-refusal-key-renamed.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m3-control-message-reworded.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m3-control-message-reworded.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round430-instruments/mutant-m3-control-message-reworded.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "with",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "or",
+      "fs": false,
+      "class": "comment",
+      "line": 62
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "EXPRESSION",
+      "fs": false,
+      "class": "comment",
+      "line": 296
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "body",
+      "fs": false,
+      "class": "comment",
+      "line": 280
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "form",
+      "fs": false,
+      "class": "comment",
+      "line": 61
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 34
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 52
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round430-instruments/refusal-convention.mjs",
+      "reader": "declaredNames",
+      "name": "implements",
+      "fs": false,
+      "class": "comment",
+      "line": 468
+    },
+    {
+      "rel": "docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs",
+      "reader": "declaredNames",
+      "name": "reader",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round432-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round432-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round432-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "implements",
+      "fs": false,
+      "class": "comment",
+      "line": 132
+    },
+    {
+      "rel": "docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs",
+      "reader": "declaredNames",
+      "name": "takes",
+      "fs": false,
+      "class": "comment",
+      "line": 281
+    },
+    {
+      "rel": "docs/research/round434-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round434-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round434-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "implements",
+      "fs": false,
+      "class": "comment",
+      "line": 239
+    },
+    {
+      "rel": "docs/research/round436-instruments/grade-the-cures-against-a-runtime-oracle.mjs",
+      "reader": "declaredNames",
+      "name": "value",
+      "fs": false,
+      "class": "comment",
+      "line": 43
+    },
+    {
+      "rel": "docs/research/round436-instruments/grade-the-cures-against-a-runtime-oracle.mjs",
+      "reader": "declaredNames",
+      "name": "CONST",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 111
+    },
+    {
+      "rel": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "with",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 52
+    },
+    {
+      "rel": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "implements",
+      "fs": false,
+      "class": "comment",
+      "line": 315
+    },
+    {
+      "rel": "docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs",
+      "reader": "declaredNames",
+      "name": "or",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs",
+      "reader": "declaredNames",
+      "name": "EXPRESSION",
+      "fs": false,
+      "class": "comment",
+      "line": 20
+    },
+    {
+      "rel": "docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs",
+      "reader": "declaredNames",
+      "name": "has",
+      "fs": false,
+      "class": "comment",
+      "line": 42
+    },
+    {
+      "rel": "docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs",
+      "reader": "declaredNames",
+      "name": "I",
+      "fs": false,
+      "class": "comment",
+      "line": 45
+    },
+    {
+      "rel": "docs/research/round438-instruments/cripple-and-regrade.mjs",
+      "reader": "declaredNames",
+      "name": "FIELD",
+      "fs": false,
+      "class": "comment",
+      "line": 61
+    },
+    {
+      "rel": "docs/research/round438-instruments/grade-the-binding-position-cures.mjs",
+      "reader": "declaredNames",
+      "name": "source",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round438-instruments/grade-the-binding-position-cures.mjs",
+      "reader": "declaredNames",
+      "name": "CONST",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 82
+    },
+    {
+      "rel": "docs/research/round438-instruments/grade-the-binding-position-cures.mjs",
+      "reader": "declaredNames",
+      "name": "FIELD",
+      "fs": false,
+      "class": "comment",
+      "line": 246
+    },
+    {
+      "rel": "docs/research/round438-instruments/hand-probe.mjs",
+      "reader": "declaredNames",
+      "name": "source",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round438-instruments/hand-probe.mjs",
+      "reader": "declaredNames",
+      "name": "CONST",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "with",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "form",
+      "fs": false,
+      "class": "comment",
+      "line": 61
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 52
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "reader": "declaredNames",
+      "name": "implements",
+      "fs": false,
+      "class": "comment",
+      "line": 407
+    },
+    {
+      "rel": "docs/research/round440-instruments/census-the-gate-line-grammar-his-cure-must-cover.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+      "reader": "declaredNames",
+      "name": "enumerated",
+      "fs": false,
+      "class": "comment",
+      "line": 20
+    },
+    {
+      "rel": "docs/research/round441-instruments/key-the-silent-class-from-source.mjs",
+      "reader": "declaredNames",
+      "name": "derives",
+      "fs": false,
+      "class": "comment",
+      "line": 47
+    },
+    {
+      "rel": "docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs",
+      "reader": "declaredNames",
+      "name": "was",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+      "reader": "declaredNames",
+      "name": "landed",
+      "fs": false,
+      "class": "comment",
+      "line": 39
+    },
+    {
+      "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+      "reader": "declaredNames",
+      "name": "detail",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 353
+    },
+    {
+      "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+      "reader": "declaredNames",
+      "name": "Theseus",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round446-instruments/grade-my-own-oracle-predicate.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/round448-instruments/grade-the-four-list-scorer.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round448-instruments/record-cripples.mjs",
+      "reader": "declaredNames",
+      "name": "silently",
+      "fs": false,
+      "class": "comment",
+      "line": 45
+    },
+    {
+      "rel": "docs/research/round448-instruments/record-cripples.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round449-instruments/postcommit-rediff.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round449-instruments/record-drives.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+      "reader": "declaredNames",
+      "name": "answering",
+      "fs": false,
+      "class": "comment",
+      "line": 228
+    },
+    {
+      "rel": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+      "reader": "declaredNames",
+      "name": "made",
+      "fs": false,
+      "class": "comment",
+      "line": 216
+    },
+    {
+      "rel": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/round450-instruments/grade-the-row-guards.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round451-instruments/settle-the-subset-question-on-real-exemplars.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 20
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "would",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "separates",
+      "fs": false,
+      "class": "comment",
+      "line": 190
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "simultaneously",
+      "fs": false,
+      "class": "comment",
+      "line": 193
+    },
+    {
+      "rel": "docs/research/round452-instruments/no-id-class-separates-and-the-liveness-reader-is-cured.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round453-instruments/pin450/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/round453-instruments/pin450/lib/verdict.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+      "reader": "declaredNames",
+      "name": "elsewhere",
+      "fs": false,
+      "class": "comment",
+      "line": 126
+    },
+    {
+      "rel": "docs/research/round454-instruments/probe1-grade-the-b2a-counterfactual.mjs",
+      "reader": "declaredNames",
+      "name": "row",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs",
+      "reader": "declaredNames",
+      "name": "live",
+      "fs": false,
+      "class": "comment",
+      "line": 29
+    },
+    {
+      "rel": "docs/research/round458-instruments/grade-the-conjunct-cure.mjs",
+      "reader": "declaredNames",
+      "name": "Theseus",
+      "fs": false,
+      "class": "comment",
+      "line": 41
+    },
+    {
+      "rel": "docs/research/round458-instruments/grade-the-conjunct-cure.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round458-instruments/grade-the-conjunct-cure.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "he",
+      "fs": false,
+      "class": "comment",
+      "line": 38
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "me",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "reader": "declaredNames",
+      "name": "A1",
+      "fs": false,
+      "class": "comment",
+      "line": 28
+    },
+    {
+      "rel": "docs/research/round460-instruments/grade-the-pred-gate-landing.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/round462-instruments/grade-the-pred-half-refusal.mjs",
+      "reader": "declaredNames",
+      "name": "off",
+      "fs": false,
+      "class": "comment",
+      "line": 63
+    },
+    {
+      "rel": "docs/research/round463-instruments/grade-the-57-of-461-class.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/round463-instruments/grade-the-57-of-461-class.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 31
+    },
+    {
+      "rel": "docs/research/round463-instruments/grade-the-57-of-461-class.mjs",
+      "reader": "declaredNames",
+      "name": "$",
+      "fs": false,
+      "class": "unlocated",
+      "line": null
+    },
+    {
+      "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+      "reader": "declaredNames",
+      "name": "HERE",
+      "fs": false,
+      "class": "comment",
+      "line": 181
+    },
+    {
+      "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+      "reader": "declaredNames",
+      "name": "any",
+      "fs": false,
+      "class": "comment",
+      "line": 199
+    },
+    {
+      "rel": "docs/research/unit-307c4-blast-radius-2026-10-27/cell-attribution.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-464absorb-2026-10-31/attribute.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-464absorb-2026-10-31/make-scratch.mjs",
+      "reader": "declaredNames",
+      "name": "v",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 83
+    },
+    {
+      "rel": "docs/research/unit-464absorb-2026-10-31/make-scratch.mjs",
+      "reader": "declaredNames",
+      "name": "t",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 83
+    },
+    {
+      "rel": "docs/research/unit-464absorb-2026-10-31/make-scratch.mjs",
+      "reader": "paramBoundNames",
+      "name": "__absorbWrite",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 135
+    },
+    {
+      "rel": "docs/research/unit-464acons-2026-11-04/probe-his-aset.mjs",
+      "reader": "declaredNames",
+      "name": "did",
+      "fs": false,
+      "class": "comment",
+      "line": 94
+    },
+    {
+      "rel": "docs/research/unit-464acons-2026-11-04/read-consumers.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 34
+    },
+    {
+      "rel": "docs/research/unit-464acons-2026-11-04/read-consumers.mjs",
+      "reader": "declaredNames",
+      "name": "level",
+      "fs": false,
+      "class": "comment",
+      "line": 160
+    },
+    {
+      "rel": "docs/research/unit-464bucket-2026-11-01/regrade-saturation.mjs",
+      "reader": "declaredNames",
+      "name": "upstreamMoved",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-464bucket-2026-11-01/regrade-saturation.mjs",
+      "reader": "declaredNames",
+      "name": "saturated",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-464class-2026-11-02/enumerate-legs.mjs",
+      "reader": "declaredNames",
+      "name": "for",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/grade-conj.mjs",
+      "reader": "declaredNames",
+      "name": "does",
+      "fs": false,
+      "class": "comment",
+      "line": 209
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "g",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 172
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "MODE",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 173
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "atPin",
+      "fs": false,
+      "class": "comment",
+      "line": 27
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "atRecency",
+      "fs": false,
+      "class": "comment",
+      "line": 27
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "atFixed",
+      "fs": false,
+      "class": "comment",
+      "line": 28
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "ok",
+      "fs": false,
+      "class": "comment",
+      "line": 56
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "c1",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 178
+    },
+    {
+      "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "reader": "declaredNames",
+      "name": "c2",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 179
+    },
+    {
+      "rel": "docs/research/unit-464grep-2026-11-01/grep-census.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-464grep-2026-11-01/grep-census.mjs",
+      "reader": "declaredNames",
+      "name": "map",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-464grep-2026-11-01/lifted-reader.mjs",
+      "reader": "declaredNames",
+      "name": "MY_387_COMMIT",
+      "fs": false,
+      "class": "comment",
+      "line": 147
+    },
+    {
+      "rel": "docs/research/unit-464immov-2026-11-03/grade-immov.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs",
+      "reader": "declaredNames",
+      "name": "lifted",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs",
+      "reader": "declaredNames",
+      "name": "n",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 112
+    },
+    {
+      "rel": "docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs",
+      "reader": "declaredNames",
+      "name": "problems",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 119
+    },
+    {
+      "rel": "docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs",
+      "reader": "declaredNames",
+      "name": "body",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 123
+    },
+    {
+      "rel": "docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs",
+      "reader": "declaredNames",
+      "name": "K",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 127
+    },
+    {
+      "rel": "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+      "reader": "declaredNames",
+      "name": "problems",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 157
+    },
+    {
+      "rel": "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+      "reader": "declaredNames",
+      "name": "SELECTOR_KINDS",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 176
+    },
+    {
+      "rel": "docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs",
+      "reader": "declaredNames",
+      "name": "MOVABLE_KINDS",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 177
+    },
+    {
+      "rel": "docs/research/unit-464outside-2026-11-03/census-outside.mjs",
+      "reader": "declaredNames",
+      "name": "problems",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 101
+    },
+    {
+      "rel": "docs/research/unit-464outside-2026-11-03/census-outside.mjs",
+      "reader": "declaredNames",
+      "name": "key",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/unit-464pins-2026-11-01/drive-my-three-harnesses.mjs",
+      "reader": "declaredNames",
+      "name": "column",
+      "fs": false,
+      "class": "comment",
+      "line": 30
+    },
+    {
+      "rel": "docs/research/unit-464prec-2026-11-03/grade-prec.mjs",
+      "reader": "declaredNames",
+      "name": "OR",
+      "fs": false,
+      "class": "comment",
+      "line": 28
+    },
+    {
+      "rel": "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+      "reader": "declaredNames",
+      "name": "key",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+      "reader": "declaredNames",
+      "name": "problems",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 105
+    },
+    {
+      "rel": "docs/research/unit-464reach-2026-10-31/mapside-reach.mjs",
+      "reader": "declaredNames",
+      "name": "t",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 35
+    },
+    {
+      "rel": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+      "reader": "declaredNames",
+      "name": "TEXT",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-464reach-2026-11-02/grade-reach.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-464rec-2026-10-31/rec-census.mjs",
+      "reader": "declaredNames",
+      "name": "cannot",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-464rec-2026-10-31/rec-census.mjs",
+      "reader": "declaredNames",
+      "name": "MY_387_COMMIT",
+      "fs": false,
+      "class": "comment",
+      "line": 186
+    },
+    {
+      "rel": "docs/research/unit-464sat-2026-10-31/argv-census.mjs",
+      "reader": "declaredNames",
+      "name": "me",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-464sat-2026-10-31/sat-census.mjs",
+      "reader": "declaredNames",
+      "name": "substituted",
+      "fs": false,
+      "class": "comment",
+      "line": 161
+    },
+    {
+      "rel": "docs/research/unit-464sat-2026-10-31/sat-census.mjs",
+      "reader": "declaredNames",
+      "name": "hides",
+      "fs": false,
+      "class": "comment",
+      "line": 326
+    },
+    {
+      "rel": "docs/research/unit-464t2-denial-2026-10-28/grade-the-denial-model.mjs",
+      "reader": "declaredNames",
+      "name": "DENIAL_RE",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-464t2-denial-2026-10-28/recon-denial-shapes.mjs",
+      "reader": "declaredNames",
+      "name": "DENIAL_RE",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-464t2-denial-2026-10-28/recon-denial-shapes.mjs",
+      "reader": "declaredNames",
+      "name": "child",
+      "fs": false,
+      "class": "comment",
+      "line": 25
+    },
+    {
+      "rel": "docs/research/unit-464t2-population-2026-10-28/grade-the-round-population.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 22
+    },
+    {
+      "rel": "docs/research/unit-464t2-surface-2026-10-28/grade-the-exit-code.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-464vac-2026-10-31/grade-cure.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 66
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.1.control.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.1.control.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.2.E-both-removed.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.2.E-both-removed.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.3.R1-boundaryFree-removed.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.3.R1-boundaryFree-removed.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.4.R2-separatorTolerant-removed.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465byteslabel-2026-11-13/scratch/a/attested-rounds.4.R2-separatorTolerant-removed.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465census-v2-2026-11-10/census-anchors-v2.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-465census-v2-2026-11-10/census-anchors-v2.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 101
+    },
+    {
+      "rel": "docs/research/unit-465census-v2-2026-11-10/census-anchors-v2.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/arm-chainfloor-a.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOILS",
+      "fs": false,
+      "class": "comment",
+      "line": 89
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/arm-chainfloor-a.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOIL_CHAIN",
+      "fs": false,
+      "class": "comment",
+      "line": 90
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/arm-chainfloor-bc.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOILS",
+      "fs": false,
+      "class": "comment",
+      "line": 80
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/arm-chainfloor-bc.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOIL_CHAIN",
+      "fs": false,
+      "class": "comment",
+      "line": 81
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/lib/attested-rounds.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d1.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d2.nowitness-separatorTolerant.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d3.nowitness-boundaryFree.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d4.nowitness-all.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d5.misordered.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/ctl/unit/scratch/d/d6.uncovered-foil.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/lib/attested-rounds.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/unit/scratch/d/d1.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/a/unit/scratch/d/d2.uncovered-foil.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc1.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc1.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc2.emptied.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc2.emptied.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc3.emptied-prior.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc4.third-foil.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc4.third-foil.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc5.substituted.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc5.substituted.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc6.crossing-prior.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc7.crossing-cured.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc7.crossing-cured.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc8.crossing-swapped.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc8.crossing-swapped.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc9.crossing-for-armd.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465chainfloor-2026-11-13/scratch/bc/bc9.crossing-for-armd.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.1.sepR-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.1.sepR-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.10.substitution.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.10.substitution.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.2.sepR-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.2.sepR-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.3.sepR-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.3.sepR-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.4.sepN-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.4.sepN-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.5.sepN-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.5.sepN-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.6.sepN-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.6.sepN-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.7.sepA-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.7.sepA-bndR.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.8.sepA-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.8.sepA-bndN.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.9.sepA-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465floorstates-2026-11-14/scratch/b/attested-rounds.9.sepA-bndA.mjs",
+      "reader": "declaredNames",
+      "name": "returned",
+      "fs": false,
+      "class": "comment",
+      "line": 249
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/arm-foilchain-a.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOILS",
+      "fs": false,
+      "class": "comment",
+      "line": 75
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/arm-foilchain-a.mjs",
+      "reader": "declaredNames",
+      "name": "S6_FOIL_CHAIN",
+      "fs": false,
+      "class": "comment",
+      "line": 76
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a1.baseline.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a10.no-foils.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a2.nowitness-sep.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a3.nowitness-bf.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a4.reversed-2.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a5.nested3-ordered.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a6.nested3-misordered.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a7.crossing-ab.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a8.crossing-ba.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465foilchain-2026-11-13/scratch/a/a9.one-foil.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465guard-2026-11-08/census-registry-bangs.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-465guard374-2026-11-08/cure.mjs",
+      "reader": "declaredNames",
+      "name": "r225Entry",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 65
+    },
+    {
+      "rel": "docs/research/unit-465guard374-2026-11-08/cure.mjs",
+      "reader": "declaredNames",
+      "name": "declaringMembers",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 66
+    },
+    {
+      "rel": "docs/research/unit-465guard374-2026-11-08/cure.mjs",
+      "reader": "declaredNames",
+      "name": "r225",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 88
+    },
+    {
+      "rel": "docs/research/unit-465headpop-2026-11-14/arm-headpop-c.mjs",
+      "reader": "declaredNames",
+      "name": "parameter",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-465headpop-2026-11-14/arm-headpop-c.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-465headpop-2026-11-14/arm-headpop-c.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/unit-465maildurable-2026-11-13/arm-maildurable.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs",
+      "reader": "declaredNames",
+      "name": "boundary",
+      "fs": false,
+      "class": "comment",
+      "line": 24
+    },
+    {
+      "rel": "docs/research/unit-465plant-2026-11-10/posthoc-v2-repaired-population.mjs",
+      "reader": "declaredNames",
+      "name": "through",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/unit-465readerset-2026-11-14/arm-readerset-a.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-465readerset-2026-11-14/arm-readerset-b.mjs",
+      "reader": "declaredNames",
+      "name": "for",
+      "fs": false,
+      "class": "comment",
+      "line": 140
+    },
+    {
+      "rel": "docs/research/unit-465readerset-2026-11-14/arm-readerset-c.mjs",
+      "reader": "declaredNames",
+      "name": "by",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-465refusalfate-2026-11-14/arm-refusalfate-a.mjs",
+      "reader": "declaredNames",
+      "name": "from",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "arm",
+      "fs": false,
+      "class": "comment",
+      "line": 44
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "signatures",
+      "fs": false,
+      "class": "comment",
+      "line": 834
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "Theseus",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "now",
+      "fs": false,
+      "class": "comment",
+      "line": 70
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 106
+    },
+    {
+      "rel": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/arm-routecure-c.mjs",
+      "reader": "declaredNames",
+      "name": "reproduceFloorReading",
+      "fs": false,
+      "class": "comment",
+      "line": 106
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/arm-routecure.mjs",
+      "reader": "declaredNames",
+      "name": "into",
+      "fs": false,
+      "class": "comment",
+      "line": 62
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.banana.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.nofoil-boundaryFree.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.nofoil-separatorTolerant.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.readonly.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/c/attested-rounds.wrongrev.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d1.uncrippled.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d2.nowitness-separatorTolerant.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d3.nowitness-boundaryFree.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d4.nowitness-all.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d5.misordered.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465routecure-2026-11-13/scratch/d/d6.uncovered-foil.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-465rowdelta-2026-11-06/drive-arms.mjs",
+      "reader": "declaredNames",
+      "name": "had",
+      "fs": false,
+      "class": "comment",
+      "line": 65
+    },
+    {
+      "rel": "docs/research/unit-465rowdelta-2026-11-06/drive-arms.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-465schemacollide-2026-11-14/arm-schemacollide-c.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-465widen-2026-11-10/scratch/composed-slices-posthoc.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 48
+    },
+    {
+      "rel": "docs/research/unit-465widen-2026-11-10/scratch/composed-slices.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 48
+    },
+    {
+      "rel": "docs/research/unit-465widen-2026-11-10/widen-key.mjs",
+      "reader": "declaredNames",
+      "name": "parameter",
+      "fs": false,
+      "class": "comment",
+      "line": 93
+    },
+    {
+      "rel": "docs/research/unit-466limitreach-2026-11-15/arm-limitreach-a.mjs",
+      "reader": "declaredNames",
+      "name": "percentage",
+      "fs": false,
+      "class": "comment",
+      "line": 37
+    },
+    {
+      "rel": "docs/research/unit-466limitreach-2026-11-15/arm-limitreach-a.mjs",
+      "reader": "declaredNames",
+      "name": "one",
+      "fs": false,
+      "class": "comment",
+      "line": 69
+    },
+    {
+      "rel": "docs/research/unit-466rhscap-2026-11-14/arm-rhscap-a.mjs",
+      "reader": "declaredNames",
+      "name": "before",
+      "fs": false,
+      "class": "comment",
+      "line": 31
+    },
+    {
+      "rel": "docs/research/unit-466striplift-2026-11-15/arm-striplift-a.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-467rawjson-2026-11-16/arm-rawjson-c.mjs",
+      "reader": "declaredNames",
+      "name": "must",
+      "fs": false,
+      "class": "comment",
+      "line": 66
+    },
+    {
+      "rel": "docs/research/unit-468createlit-2026-11-17/arm-createlit-a.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-468createlit-2026-11-17/arm-createlit-a.mjs",
+      "reader": "declaredNames",
+      "name": "bodies",
+      "fs": false,
+      "class": "comment",
+      "line": 35
+    },
+    {
+      "rel": "docs/research/unit-469braceslice-2026-11-17/arm-braceslice-a.mjs",
+      "reader": "declaredNames",
+      "name": "head",
+      "fs": false,
+      "class": "comment",
+      "line": 111
+    },
+    {
+      "rel": "docs/research/unit-469braceslice-2026-11-17/arm-braceslice-a.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-471sharedreader-2026-11-17/census.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-472publishedfigure-2026-11-17/handread-readerset-a.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-475arrowrefusal-2026-11-18/arm-arrowrefusal-a.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-475arrowrefusal-2026-11-18/drive2-diagnose.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-475arrowrefusal-2026-11-18/drive2-diagnose.mjs",
+      "reader": "declaredNames",
+      "name": "type",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-475arrowrefusal-2026-11-18/region-key.mjs",
+      "reader": "declaredNames",
+      "name": "at",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-476phantomdenom-2026-11-18/arm-phantomdenom-a.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-476phantomdenom-2026-11-18/arm-phantomdenom-a.mjs",
+      "reader": "declaredNames",
+      "name": "CAN",
+      "fs": false,
+      "class": "comment",
+      "line": 175
+    },
+    {
+      "rel": "docs/research/unit-476phantomdenom-2026-11-18/precure/decl-body.precure.mjs",
+      "reader": "declaredNames",
+      "name": "methods",
+      "fs": false,
+      "class": "comment",
+      "line": 51
+    },
+    {
+      "rel": "docs/research/unit-476phantomdenom-2026-11-18/precure/decl-body.precure.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs",
+      "reader": "declaredNames",
+      "name": "methods",
+      "fs": false,
+      "class": "comment",
+      "line": 51
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.cur.mjs",
+      "reader": "declaredNames",
+      "name": "methods",
+      "fs": false,
+      "class": "comment",
+      "line": 51
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.cur.mjs",
+      "reader": "declaredNames",
+      "name": "type",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.cur.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.pre.mjs",
+      "reader": "declaredNames",
+      "name": "methods",
+      "fs": false,
+      "class": "comment",
+      "line": 51
+    },
+    {
+      "rel": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.pre.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-480guardorder-2026-11-18/arm.mjs",
+      "reader": "declaredNames",
+      "name": "i",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 149
+    },
+    {
+      "rel": "docs/research/unit-480guardorder-2026-11-18/scratch/decl-body.swapped.mjs",
+      "reader": "declaredNames",
+      "name": "methods",
+      "fs": false,
+      "class": "comment",
+      "line": 51
+    },
+    {
+      "rel": "docs/research/unit-480guardorder-2026-11-18/scratch/decl-body.swapped.mjs",
+      "reader": "declaredNames",
+      "name": "type",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-480guardorder-2026-11-18/scratch/decl-body.swapped.mjs",
+      "reader": "declaredNames",
+      "name": "expression",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs",
+      "reader": "declaredNames",
+      "name": "Daedalus",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs",
+      "reader": "declaredNames",
+      "name": "const",
+      "fs": false,
+      "class": "comment",
+      "line": 46
+    },
+    {
+      "rel": "docs/research/unit-482floorceiling-2026-11-19/posthoc-quoted-fixtures.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-482floorceiling-2026-11-19/posthoc-string-bodies.mjs",
+      "reader": "declaredNames",
+      "name": "code",
+      "fs": false,
+      "class": "comment",
+      "line": 60
+    },
+    {
+      "rel": "docs/research/unit-483columnnarrow-2026-11-19/arm-columnnarrow.mjs",
+      "reader": "declaredNames",
+      "name": "per",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-483columnnarrow-2026-11-19/arm-columnnarrow.mjs",
+      "reader": "declaredNames",
+      "name": "AND",
+      "fs": false,
+      "class": "comment",
+      "line": 123
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/cripple-span-extension.mjs",
+      "reader": "declaredNames",
+      "name": "j",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 37
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/posthoc-drift-cured.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+      "reader": "declaredNames",
+      "name": "a",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+      "reader": "declaredNames",
+      "name": "exists",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+      "reader": "declaredNames",
+      "name": "a",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-487markerreport-2026-11-19/posthoc-declared-vs-quoted.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+      "reader": "declaredNames",
+      "name": "still",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+      "reader": "declaredNames",
+      "name": "at",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-489markedrekey-2026-11-20/cripple-marked-rekey.mjs",
+      "reader": "declaredNames",
+      "name": "prints",
+      "fs": false,
+      "class": "comment",
+      "line": 135
+    },
+    {
+      "rel": "docs/research/unit-489markedrekey-2026-11-20/cripple-marked-rekey.mjs",
+      "reader": "declaredNames",
+      "name": "at",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "reader": "declaredNames",
+      "name": "prints",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "reader": "declaredNames",
+      "name": "keyed",
+      "fs": false,
+      "class": "comment",
+      "line": 31
+    },
+    {
+      "rel": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "reader": "declaredNames",
+      "name": "at",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "reader": "declaredNames",
+      "name": "refused",
+      "fs": false,
+      "class": "comment",
+      "line": 236
+    },
+    {
+      "rel": "docs/research/unit-491partitionbuild-2026-11-20/cripple-partitionbuild.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-491partitionbuild-2026-11-20/cripple-partitionbuild.mjs",
+      "reader": "declaredNames",
+      "name": "PRINT",
+      "fs": false,
+      "class": "comment",
+      "line": 23
+    },
+    {
+      "rel": "docs/research/unit-491partitionbuild-2026-11-20/drive.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-492frozenredrive-2026-11-20/posthoc-redrive-coedit.mjs",
+      "reader": "declaredNames",
+      "name": "the",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-494lineendingreach-2026-11-20/probe-emitter-census.mjs",
+      "reader": "declaredNames",
+      "name": "rather",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs",
+      "reader": "importedNames",
+      "name": "format",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs",
+      "reader": "declaredNames",
+      "name": "emit",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 78
+    },
+    {
+      "rel": "docs/research/unit-497paddedlabelclosure-2026-11-21/arm-padded-closure.mjs",
+      "reader": "declaredNames",
+      "name": "LABELS",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 91
+    },
+    {
+      "rel": "docs/research/unit-497paddedlabelclosure-2026-11-21/arm-padded-closure.mjs",
+      "reader": "declaredNames",
+      "name": "refuse",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 92
+    },
+    {
+      "rel": "docs/research/unit-497paddedlabelclosure-2026-11-21/arm-padded-closure.mjs",
+      "reader": "declaredNames",
+      "name": "publish",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 96
+    },
+    {
+      "rel": "docs/research/unit-497paddedlabelclosure-2026-11-21/arm-padded-closure.mjs",
+      "reader": "declaredNames",
+      "name": "emit",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 97
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/arm-closure-at-the-gate.mjs",
+      "reader": "declaredNames",
+      "name": "LABELS",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 129
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/arm-closure-at-the-gate.mjs",
+      "reader": "declaredNames",
+      "name": "refuse",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 130
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/arm-closure-at-the-gate.mjs",
+      "reader": "declaredNames",
+      "name": "publish",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 134
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/arm-closure-at-the-gate.mjs",
+      "reader": "declaredNames",
+      "name": "emit",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 135
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/cripple-closure-leg-positive-control.mjs",
+      "reader": "declaredNames",
+      "name": "plantOf",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 86
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/cripple-closure-leg-positive-control.mjs",
+      "reader": "declaredNames",
+      "name": "bothTrue",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 87
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/cripple-closure-leg-positive-control.mjs",
+      "reader": "declaredNames",
+      "name": "bothFalseControls",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 88
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+      "reader": "declaredNames",
+      "name": "realLog",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 63
+    },
+    {
+      "rel": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+      "reader": "declaredNames",
+      "name": "realErr",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 64
+    },
+    {
+      "rel": "docs/research/unit-499livekeypositivecontrol-2026-11-21/arm-live-key-control.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/unit-499livekeypositivecontrol-2026-11-21/posthoc-denominators.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-502streampin-2026-11-22/posthoc-why-both-figures-moved.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-503stalelabelwidth-2026-11-22/derive-stale-entry-cost.mjs",
+      "reader": "declaredNames",
+      "name": "his",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/unit-503stalelabelwidth-2026-11-22/posthoc-p7-own-landing.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-reachable-labels-anchored.mjs",
+      "reader": "declaredNames",
+      "name": "excluded",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "reader": "declaredNames",
+      "name": "this",
+      "fs": false,
+      "class": "comment",
+      "line": 253
+    },
+    {
+      "rel": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+      "reader": "declaredNames",
+      "name": "fuses",
+      "fs": false,
+      "class": "comment",
+      "line": 28
+    },
+    {
+      "rel": "docs/research/unit-511readcountname-2026-11-24/posthoc-anchor-census.mjs",
+      "reader": "declaredNames",
+      "name": "my",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs",
+      "reader": "declaredNames",
+      "name": "bindings",
+      "fs": false,
+      "class": "comment",
+      "line": 83
+    },
+    {
+      "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-helper-resolution.mjs",
+      "reader": "declaredNames",
+      "name": "one",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-helper-resolution.mjs",
+      "reader": "declaredNames",
+      "name": "figures",
+      "fs": false,
+      "class": "comment",
+      "line": 3
+    },
+    {
+      "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+      "reader": "declaredNames",
+      "name": "corpus",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-shape-classes.mjs",
+      "reader": "declaredNames",
+      "name": "figures",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/unit-514equalityconsumer-2026-11-24/arm-equalityconsumer.mjs",
+      "reader": "declaredNames",
+      "name": "Daedalus",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-prefix-and-binding.mjs",
+      "reader": "declaredNames",
+      "name": "in",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-prefix-and-binding.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 152
+    },
+    {
+      "rel": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-which-conjunct-fires.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 4
+    },
+    {
+      "rel": "docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs",
+      "reader": "declaredNames",
+      "name": "name",
+      "fs": false,
+      "class": "comment",
+      "line": 66
+    },
+    {
+      "rel": "docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs",
+      "reader": "declaredNames",
+      "name": "comes",
+      "fs": false,
+      "class": "comment",
+      "line": 230
+    },
+    {
+      "rel": "docs/research/unit-516secondargfixture-2026-11-25/arm-secondargfixture.mjs",
+      "reader": "declaredNames",
+      "name": "literals",
+      "fs": false,
+      "class": "comment",
+      "line": 82
+    },
+    {
+      "rel": "docs/research/unit-516secondargfixture-2026-11-25/arm-secondargfixture.mjs",
+      "reader": "declaredNames",
+      "name": "keyed",
+      "fs": false,
+      "class": "comment",
+      "line": 169
+    },
+    {
+      "rel": "docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs",
+      "reader": "declaredNames",
+      "name": "holds",
+      "fs": false,
+      "class": "comment",
+      "line": 220
+    },
+    {
+      "rel": "docs/research/unit-520builtlabelreach-2026-11-25/posthoc-whose-plants.mjs",
+      "reader": "declaredNames",
+      "name": "key",
+      "fs": false,
+      "class": "comment",
+      "line": 47
+    },
+    {
+      "rel": "docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs",
+      "reader": "declaredNames",
+      "name": "name",
+      "fs": false,
+      "class": "comment",
+      "line": 30
+    },
+    {
+      "rel": "docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpArr",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 347
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpSet",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 348
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpMap",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 349
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpGuarded",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 350
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpObj",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 351
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpRows",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 352
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpFn",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 353
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpOut",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 354
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpN",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 355
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpAcc",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 356
+    },
+    {
+      "rel": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "reader": "declaredNames",
+      "name": "kpStr",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 365
+    },
+    {
+      "rel": "docs/research/unit-526fiftyeight-2026-11-26/arm-fiftyeight.mjs",
+      "reader": "declaredNames",
+      "name": "text",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs",
+      "reader": "declaredNames",
+      "name": "i",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 97
+    },
+    {
+      "rel": "docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs",
+      "reader": "declaredNames",
+      "name": "_m",
+      "fs": false,
+      "class": "multiline-string",
+      "line": 101
+    },
+    {
+      "rel": "docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs",
+      "reader": "declaredNames",
+      "name": "text",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "declaredNames",
+      "name": "admits",
+      "fs": false,
+      "class": "comment",
+      "line": 34
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 6
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "declaredNames",
+      "name": "_pre",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 127
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "declaredNames",
+      "name": "_pm",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 128
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "declaredNames",
+      "name": "_pl",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 130
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/posthoc-key-collision.mjs",
+      "reader": "declaredNames",
+      "name": "_pre",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 56
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/posthoc-key-collision.mjs",
+      "reader": "declaredNames",
+      "name": "_pm",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 57
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/posthoc-key-collision.mjs",
+      "reader": "declaredNames",
+      "name": "_pl",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 59
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/posthoc-key-collision.mjs",
+      "reader": "declaredNames",
+      "name": "that",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-530compose-2026-11-27/arm-compose.mjs",
+      "reader": "declaredNames",
+      "name": "differs",
+      "fs": false,
+      "class": "comment",
+      "line": 184
+    },
+    {
+      "rel": "docs/research/unit-530compose-2026-11-27/arm-compose.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 12
+    },
+    {
+      "rel": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+      "reader": "declaredNames",
+      "name": "at",
+      "fs": false,
+      "class": "comment",
+      "line": 222
+    },
+    {
+      "rel": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+      "reader": "declaredNames",
+      "name": "table",
+      "fs": false,
+      "class": "comment",
+      "line": 277
+    },
+    {
+      "rel": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+      "reader": "declaredNames",
+      "name": "from",
+      "fs": false,
+      "class": "comment",
+      "line": 25
+    },
+    {
+      "rel": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 19
+    },
+    {
+      "rel": "docs/research/unit-532orphan-2026-11-27/arm-orphan.mjs",
+      "reader": "declaredNames",
+      "name": "_pre",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 98
+    },
+    {
+      "rel": "docs/research/unit-532orphan-2026-11-27/arm-orphan.mjs",
+      "reader": "declaredNames",
+      "name": "_pm",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 99
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_dre",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 123
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_nw",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 124
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_dm",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 125
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_line",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 127
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_k",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 134
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_rhs",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 135
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_isLit",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 136
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_els",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 138
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_inner",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 147
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_r0",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 150
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_line0",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 148
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_hopOf",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 161
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "reader": "declaredNames",
+      "name": "_names",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 134
+    },
+    {
+      "rel": "docs/research/unit-536destructure-2026-11-28/probe-destructure-baseline.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs",
+      "reader": "declaredNames",
+      "name": "is",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/unit-543marginofone-2026-11-29/marginofone.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+      "reader": "declaredNames",
+      "name": "reached",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+      "reader": "declaredNames",
+      "name": "can",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-544forinit-2026-11-29/posthoc-which-grouping-can-hold-a-guard.mjs",
+      "reader": "declaredNames",
+      "name": "on",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-545curedkey-2026-11-30/posthoc-what-the-cure-costs.mjs",
+      "reader": "declaredNames",
+      "name": "under",
+      "fs": false,
+      "class": "comment",
+      "line": 215
+    },
+    {
+      "rel": "docs/research/unit-550anchorshadow-2026-11-30/anchorshadow.mjs",
+      "reader": "declaredNames",
+      "name": "has",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/unit-551shadowwiden-2026-12-01/shadowwiden.mjs",
+      "reader": "declaredNames",
+      "name": "reproduces",
+      "fs": false,
+      "class": "comment",
+      "line": 237
+    },
+    {
+      "rel": "docs/research/unit-554overcapture-2026-12-01/posthoc-522-provenance.mjs",
+      "reader": "declaredNames",
+      "name": "size",
+      "fs": false,
+      "class": "comment",
+      "line": 16
+    },
+    {
+      "rel": "docs/research/unit-556rawjsonseam-2026-12-01/posthoc-b4-the-key-was-broken.mjs",
+      "reader": "declaredNames",
+      "name": "a",
+      "fs": false,
+      "class": "comment",
+      "line": 5
+    },
+    {
+      "rel": "docs/research/unit-559cure-2026-12-02/cripple-drive.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs",
+      "reader": "declaredNames",
+      "name": "streamClaudeCore",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 29
+    },
+    {
+      "rel": "docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs",
+      "reader": "declaredNames",
+      "name": "streamClaude",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs",
+      "reader": "declaredNames",
+      "name": "out",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "reader": "declaredNames",
+      "name": "was",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "reader": "declaredNames",
+      "name": "and",
+      "fs": false,
+      "class": "comment",
+      "line": 8
+    },
+    {
+      "rel": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "reader": "declaredNames",
+      "name": "emitter",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 56
+    },
+    {
+      "rel": "docs/research/unit-565chanstop-2026-12-04/drive.mjs",
+      "reader": "declaredNames",
+      "name": "stayed",
+      "fs": false,
+      "class": "comment",
+      "line": 147
+    },
+    {
+      "rel": "docs/research/unit-575reopened-2026-12-05/rerun-559cure-his-driver.mjs",
+      "reader": "declaredNames",
+      "name": "whose",
+      "fs": false,
+      "class": "comment",
+      "line": 17
+    },
+    {
+      "rel": "docs/research/unit-576samesentence-2026-12-05/posthoc-separable.mjs",
+      "reader": "declaredNames",
+      "name": "from",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-578capacity-2026-12-06/capacity.mjs",
+      "reader": "declaredNames",
+      "name": "as",
+      "fs": false,
+      "class": "comment",
+      "line": 10
+    },
+    {
+      "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+      "reader": "declaredNames",
+      "name": "parameter",
+      "fs": false,
+      "class": "comment",
+      "line": 15
+    },
+    {
+      "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+      "reader": "declaredNames",
+      "name": "binding",
+      "fs": false,
+      "class": "comment",
+      "line": 122
+    },
+    {
+      "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+      "reader": "declaredNames",
+      "name": "X",
+      "fs": false,
+      "class": "comment",
+      "line": 133
+    },
+    {
+      "rel": "docs/research/unit-580mechanism-2026-12-06/mechanism.mjs",
+      "reader": "declaredNames",
+      "name": "unchanged",
+      "fs": false,
+      "class": "comment",
+      "line": 396
+    },
+    {
+      "rel": "docs/research/unit-581suffix-2026-12-06/suffix-reach.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 11
+    },
+    {
+      "rel": "docs/research/unit-581suffix-2026-12-06/suffix-reach.mjs",
+      "reader": "declaredNames",
+      "name": "applied",
+      "fs": false,
+      "class": "comment",
+      "line": 25
+    },
+    {
+      "rel": "docs/research/unit-583lockfilelicense-2026-12-06/lockfile-license.mjs",
+      "reader": "declaredNames",
+      "name": "of",
+      "fs": false,
+      "class": "comment",
+      "line": 13
+    },
+    {
+      "rel": "docs/research/unit-585guardreach-2026-12-07/posthoc-mutation-target.mjs",
+      "reader": "declaredNames",
+      "name": "call",
+      "fs": false,
+      "class": "comment",
+      "line": 14
+    },
+    {
+      "rel": "docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs",
+      "reader": "declaredNames",
+      "name": "a",
+      "fs": false,
+      "class": "comment",
+      "line": 7
+    },
+    {
+      "rel": "docs/research/unit-586round455restore-2026-12-07/grade-the-restore-arm.mjs",
+      "reader": "declaredNames",
+      "name": "it",
+      "fs": false,
+      "class": "comment",
+      "line": 2
+    },
+    {
+      "rel": "docs/research/unit-586round455restore-2026-12-07/grade-the-restore-arm.mjs",
+      "reader": "declaredNames",
+      "name": "body",
+      "fs": false,
+      "class": "comment",
+      "line": 31
+    },
+    {
+      "rel": "docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs",
+      "reader": "declaredNames",
+      "name": "body",
+      "fs": false,
+      "class": "comment",
+      "line": 9
+    },
+    {
+      "rel": "docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs",
+      "reader": "declaredNames",
+      "name": "tracked",
+      "fs": false,
+      "class": "comment",
+      "line": 73
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/addendum-drive.mjs",
+      "reader": "declaredNames",
+      "name": "blankAll",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 108
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/addendum-drive.mjs",
+      "reader": "declaredNames",
+      "name": "published",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 109
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/addendum-drive.mjs",
+      "reader": "declaredNames",
+      "name": "cured",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 113
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs",
+      "reader": "declaredNames",
+      "name": "blankAll",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 146
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs",
+      "reader": "declaredNames",
+      "name": "published",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs",
+      "reader": "declaredNames",
+      "name": "cured",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs",
+      "reader": "declaredNames",
+      "name": "WT",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 149
+    },
+    {
+      "rel": "docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs",
+      "reader": "declaredNames",
+      "name": "SYN",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 176
+    },
+    {
+      "rel": "docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs",
+      "reader": "declaredNames",
+      "name": "WT",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 181
+    },
+    {
+      "rel": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+      "reader": "declaredNames",
+      "name": "for",
+      "fs": false,
+      "class": "comment",
+      "line": 18
+    },
+    {
+      "rel": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+      "reader": "declaredNames",
+      "name": "blankAll",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 150
+    },
+    {
+      "rel": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+      "reader": "declaredNames",
+      "name": "published",
+      "fs": false,
+      "class": "single-line-string",
+      "line": 151
+    },
+    {
+      "rel": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+      "reader": "declaredNames",
+      "name": "apart",
+      "fs": false,
+      "class": "comment",
+      "line": 166
+    }
+  ],
+  "addRows": [
+    {
+      "rel": "docs/research/unit-480guardorder-2026-11-18/arm-b.mjs",
+      "reader": "declaredNames",
+      "name": "c",
+      "fs": false,
+      "survivesVerbatim": true,
+      "class": "code",
+      "line": 178
+    },
+    {
+      "rel": "docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs",
+      "reader": "declaredNames",
+      "name": "depthOnlyV2",
+      "fs": false,
+      "survivesVerbatim": false,
+      "class": "unlocated",
+      "line": null
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "paramBoundNames",
+      "name": "from",
+      "fs": false,
+      "survivesVerbatim": true,
+      "class": "code",
+      "line": 552
+    },
+    {
+      "rel": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "reader": "paramBoundNames",
+      "name": "to",
+      "fs": false,
+      "survivesVerbatim": true,
+      "class": "code",
+      "line": 552
+    }
+  ],
+  "renderedTail": "LEG C1 ok THE SUBJECT SLICE IS PINNED, NOT TRUSTED: the whole key section of docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs (`blankLiterals` through `unboundCalls`) is taken as ONE contiguous byte range and must be byte-identical between the working tree and `git show HEAD:<subject>` — unit-594's anchors, unchanged. Nothing in either cure is re-typed by this file slice found on disk true · at HEAD true · key bytes 4234 · key sha256 761e6cf8b45039a9 · disk===HEAD true\nLEG C2 ok THE SHARED LIB IS PINNED TOO, because a lib is a MOVING SUBJECT unless pinned: scripts/lib/strip-source.mjs must be byte-identical between the working tree and HEAD. It is imported, never sliced or re-typed, so if this reddens every figure below is from unknown bytes lib bytes 25470 · sha256 347fb5cd1614f336 · disk===HEAD true · last touched f105e101 2026-11-19\nLEG C3 ok THE INVARIANTS, MEASURED OVER THE WHOLE CORPUS rather than read off the lib's docblock: `stripSource(t,true)` must be the SAME LENGTH as `t` (positional attribution below indexes one against the other), must have the same LINE COUNT (`unboundCalls` reports line numbers), and must be idempotent (`unboundCalls` blanks its own lines, so pre-blanked text is blanked twice) files 835 · length violations 0 [] · line-count violations 0 [] · idempotence violations 0 []\nLEG KP1 ok PLANTED, AND DECLARED BUCKET-ONLY: a MULTI-LINE TEMPLATE carrying an import of an FS name must bind under the hand cure and NOT under the lib cure. Because P4 registers that the population has ZERO members of this shape, this KP cannot be drawn from the population — so it certifies that the comparison can SEE the shape and NOTHING about coverage of how the population spells it (Theseus 12-08 §3, filed this morning) hand-cured binds rmSync true · lib-cured binds false · published binds true\nLEG KP2 ok PLANTED, THEN RE-DRAWN FROM THE POPULATION IF ONE EXISTS: a commented-out import of an FS name must bind under the hand cure and not under the lib cure. The planted row certifies the bucket; the population row, when P3 finds one, is the half a planted KP cannot buy planted: hand true lib false · population member docs/research/lib/attested-rounds.mjs:13 declaredNames is\nLEG KP3 ok THE NEGATIVE CONTROL, without which \"binds fewer names\" cannot be told from \"stopped excluding genuine imports\": a GENUINE top-level import of an FS name stays bound under ALL THREE variants. If this reddens, the lib cure scores for breaking the key published true · hand-cured true · lib-cured true\nLEG C4a-i ok THE REGISTERED CRIPPLE'S FIRST HALF: with the IDENTITY function substituted for `stripSource`, the comment-attributed count must fall to 0 — raw text binds MORE, so nothing can be dropped for being in a comment comment-attributed drops under identity 0 (uncrippled 520)\nLEG C4a-ii RED THE REGISTERED CRIPPLE'S SECOND HALF, AND THE REGISTRATION IS WRONG: PREREG §5 says agreement must rise to N of N under identity. It cannot — identity collapses the rival onto `published`, not onto `handCured`, so this measures quoted-fixture disagreement and not the harness. Graded AS REGISTERED and expected RED; C4b is the substitution C4 should have named per-reader disagreement under identity {\"importedNames\":26,\"declaredNames\":244,\"paramBoundNames\":6} · agreement N of N false\nLEG C4b ok THE CRIPPLE C4 SHOULD HAVE NAMED: substitute `blankAll` for `stripSource` and the two sides become the SAME function, so every reader must agree on N of N and the comment-attributed count must be 0. That attributes every figure above to the BLANKER rather than to this harness. An uncrippled row sits beside it so the table is not all-green on a dead detector crippled: per-reader disagreement {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0} · comment-attributed 0 · agreement N of N true || UNCRIPPLED: per-reader {\"importedNames\":1,\"declaredNames\":308,\"paramBoundNames\":3} · comment-attributed 520\nLEG C5 ok NO WRITES INSIDE THE REPOSITORY, and the subject directory hashed before and after: this leg READS unit-586's committed driver and must not edit it. Scratch is `mkdtempSync` in `os.tmpdir()`, asserted outside this repository at run time; neither subject is EXECUTED unit-586 files hashed 16 · changed 0 [] · added 0 · removed 0 · scratch /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit597-HOsTv7 outside repo true · writes inside the repository outside my own captures 0 []\nLEG C7 ok THE POPULATION BEHIND RUN 0'S CRASH, reported as a figure rather than left as a fixed typo: a name interpolated RAW into a pattern is a pattern, and `$` is a legal JS identifier that is also the END ANCHOR. This counts the bound names in the corpus carrying a regex metacharacter — every one of them would have mis-matched, and the subset that can match EMPTY hung the loop. Not an assertion of zero: this leg is ok when the figure is REPORTED with its members named distinct bound names 13431 · carrying a regex metacharacter 1 [\"$\"] · run 0 first failure text docs/research/unit-597libblanker-2026-12-09/captures/run0-crash.txt\nLEG C6 ok WHAT THIS LEG RAN, counted off the argv wrapper rather than asserted: no `node` spawn and no mutating `git` subcommand. The only `git` calls are `rev-parse`, `show` and `log` spawns 4 · node 0 · mutating git 0 · argv [\"git rev-parse\",\"git show\",\"git log\"]\nPRED P1a LANDED IMPORT STATEMENTS ARE A HEAVY SHAPE: `importedNames` agrees between the two cures on >= 0.90*N files, because a comment or string carrying a WHOLE import statement is rare N 835 · floor 752 · agree 834 · disagree 1 [\"docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs\"]\nPRED P1b LANDED THE LOUD FIGURE, REGISTERED IN THE DIRECTION THAT MAKES MY OWN CANDIDATE LOOK NOISIER: `declaredNames` matches `(const|let|var|function|class) NAME` ANYWHERE in the text, so ordinary prose and commented-out code bind names under the hand cure and not under the lib cure. DISAGREEMENT >= 50 files disagree 308 of 835 · agree 527 · sample [\"docs/research/lib/attested-rounds.mjs\",\"docs/research/lib/verdict.mjs\",\"docs/research/round352-valuation-leg-key.mjs\",\"docs/research/round376-instruments/convert-r375-section-b.mjs\",\"docs/research/round378-instruments/census-named-source-bindings.mjs\",\"docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs\"]\nPRED P1c LANDED `paramBoundNames` disagrees on >= 1 and <= 0.10*N files — a destructuring-parameter shape inside a comment or a fixture string is real but not common disagree 3 of 835 · ceiling 83 · sample [\"docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs\",\"docs/research/unit-464absorb-2026-10-31/make-scratch.mjs\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs\"]\nPRED P1d LANDED THE NARROW KEY, AND THE ONLY ONE THAT DECIDES ANYTHING: restricted to the subject's own `FS_CANDIDATES` vocabulary — the only names that can move the exclusion set — the three readers disagree on <= 5 files. P1b's figure is loud and irrelevant; this one is small and load-bearing, so it is registered separately rather than folded into it files with an FS-name disagreement 0 [] · per reader {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0}\nPRED P2 LANDED THE FIGURE DOES NOT MOVE, compared as a sorted MEMBER LIST and not a count: the `S4` key under the lib cure must be exactly unit-512's `arm-matchersubject.mjs` — the same single member unit-594 measured under the hand cure. A count can match with different members, and a member list survives the corpus growing published-key members 4 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\",\"docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs\",\"docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs\",\"docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs\"] · hand-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · LIB-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · list===[unit-512] true\nPRED P3 LANDED COMMENT-EMBEDDED BINDINGS ARE REAL, and the hand-rolled blanker cannot reach them at all: `blankLiterals` blanks QUOTED spans only, so a binding written inside a comment still binds under unit-594's cure. >= 1 file, any name. Attributed by OFFSET, not by eye comment-attributed drops 520 across 289 files · sample [\"docs/research/lib/attested-rounds.mjs:13 declaredNames is\",\"docs/research/lib/attested-rounds.mjs:249 declaredNames returned\",\"docs/research/lib/verdict.mjs:8 declaredNames on\",\"docs/research/lib/verdict.mjs:12 declaredNames that\",\"docs/research/lib/verdict.mjs:509 declaredNames gated\",\"docs/research/lib/verdict.mjs:20 declaredNames as\",\"docs/research/lib/verdict.mjs:626 declaredNames works\",\"docs/research/lib/verdict.mjs:6 declaredNames is\"]\nPRED P3b LANDED AND IT IS LATENT, NOT LIVE — the same reading unit-594 gave its own defect: restricted to `FS_CANDIDATES`, the comment-embedded count is 0 FS comment-attributed drops 0 · sample []\nPRED P4 LANDED unit-594's DECLARED RESIDUAL IS LATENT TOO: restricted to `FS_CANDIDATES`, the count of multi-line-template-attributed disagreements is 0. MISS if >= 1 — in which case the residual unit-594 declared and did not repair is live in the tree today FS multi-line-template drops 0 · all multi-line-template drops 1 · sample [\"docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs:101 declaredNames _m\"]\nPRED P5 REFUTED EVERY NAME THE LIB CURE BINDS THAT THE HAND CURE DOES NOT IS GENUINELY CODE, proved per occurrence rather than argued: the binding text must survive VERBATIM in `stripSource(t,true)` output at that offset. Expected mechanism is `${…}` interpolation, which `blankLiterals` blanks wholesale and the scanner correctly keeps. The COUNT is reported; the ATTRIBUTION is the falsifiable part lib-only bindings 4 · located as surviving code 3 · classes {\"code\":3,\"unlocated\":1} · sample [\"docs/research/unit-480guardorder-2026-11-18/arm-b.mjs:178 declaredNames c\",\"docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs:null declaredNames depthOnlyV2\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames from\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames to\"]\n\nVERDICT/1 RED legs=12 red=[C4a-ii] refused=[] preds=9 refuted=[P5] prefused=[]",
+  "stdout": "unit-597libblanker · rev 89807a94\n\n\nLEG C1 ok THE SUBJECT SLICE IS PINNED, NOT TRUSTED: the whole key section of docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs (`blankLiterals` through `unboundCalls`) is taken as ONE contiguous byte range and must be byte-identical between the working tree and `git show HEAD:<subject>` — unit-594's anchors, unchanged. Nothing in either cure is re-typed by this file slice found on disk true · at HEAD true · key bytes 4234 · key sha256 761e6cf8b45039a9 · disk===HEAD true\nLEG C2 ok THE SHARED LIB IS PINNED TOO, because a lib is a MOVING SUBJECT unless pinned: scripts/lib/strip-source.mjs must be byte-identical between the working tree and HEAD. It is imported, never sliced or re-typed, so if this reddens every figure below is from unknown bytes lib bytes 25470 · sha256 347fb5cd1614f336 · disk===HEAD true · last touched f105e101 2026-11-19\nLEG C3 ok THE INVARIANTS, MEASURED OVER THE WHOLE CORPUS rather than read off the lib's docblock: `stripSource(t,true)` must be the SAME LENGTH as `t` (positional attribution below indexes one against the other), must have the same LINE COUNT (`unboundCalls` reports line numbers), and must be idempotent (`unboundCalls` blanks its own lines, so pre-blanked text is blanked twice) files 835 · length violations 0 [] · line-count violations 0 [] · idempotence violations 0 []\nLEG KP1 ok PLANTED, AND DECLARED BUCKET-ONLY: a MULTI-LINE TEMPLATE carrying an import of an FS name must bind under the hand cure and NOT under the lib cure. Because P4 registers that the population has ZERO members of this shape, this KP cannot be drawn from the population — so it certifies that the comparison can SEE the shape and NOTHING about coverage of how the population spells it (Theseus 12-08 §3, filed this morning) hand-cured binds rmSync true · lib-cured binds false · published binds true\nLEG KP2 ok PLANTED, THEN RE-DRAWN FROM THE POPULATION IF ONE EXISTS: a commented-out import of an FS name must bind under the hand cure and not under the lib cure. The planted row certifies the bucket; the population row, when P3 finds one, is the half a planted KP cannot buy planted: hand true lib false · population member docs/research/lib/attested-rounds.mjs:13 declaredNames is\nLEG KP3 ok THE NEGATIVE CONTROL, without which \"binds fewer names\" cannot be told from \"stopped excluding genuine imports\": a GENUINE top-level import of an FS name stays bound under ALL THREE variants. If this reddens, the lib cure scores for breaking the key published true · hand-cured true · lib-cured true\nLEG C4a-i ok THE REGISTERED CRIPPLE'S FIRST HALF: with the IDENTITY function substituted for `stripSource`, the comment-attributed count must fall to 0 — raw text binds MORE, so nothing can be dropped for being in a comment comment-attributed drops under identity 0 (uncrippled 520)\nLEG C4a-ii RED THE REGISTERED CRIPPLE'S SECOND HALF, AND THE REGISTRATION IS WRONG: PREREG §5 says agreement must rise to N of N under identity. It cannot — identity collapses the rival onto `published`, not onto `handCured`, so this measures quoted-fixture disagreement and not the harness. Graded AS REGISTERED and expected RED; C4b is the substitution C4 should have named per-reader disagreement under identity {\"importedNames\":26,\"declaredNames\":244,\"paramBoundNames\":6} · agreement N of N false\nLEG C4b ok THE CRIPPLE C4 SHOULD HAVE NAMED: substitute `blankAll` for `stripSource` and the two sides become the SAME function, so every reader must agree on N of N and the comment-attributed count must be 0. That attributes every figure above to the BLANKER rather than to this harness. An uncrippled row sits beside it so the table is not all-green on a dead detector crippled: per-reader disagreement {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0} · comment-attributed 0 · agreement N of N true || UNCRIPPLED: per-reader {\"importedNames\":1,\"declaredNames\":308,\"paramBoundNames\":3} · comment-attributed 520\nLEG C5 ok NO WRITES INSIDE THE REPOSITORY, and the subject directory hashed before and after: this leg READS unit-586's committed driver and must not edit it. Scratch is `mkdtempSync` in `os.tmpdir()`, asserted outside this repository at run time; neither subject is EXECUTED unit-586 files hashed 16 · changed 0 [] · added 0 · removed 0 · scratch /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit597-HOsTv7 outside repo true · writes inside the repository outside my own captures 0 []\nLEG C7 ok THE POPULATION BEHIND RUN 0'S CRASH, reported as a figure rather than left as a fixed typo: a name interpolated RAW into a pattern is a pattern, and `$` is a legal JS identifier that is also the END ANCHOR. This counts the bound names in the corpus carrying a regex metacharacter — every one of them would have mis-matched, and the subset that can match EMPTY hung the loop. Not an assertion of zero: this leg is ok when the figure is REPORTED with its members named distinct bound names 13431 · carrying a regex metacharacter 1 [\"$\"] · run 0 first failure text docs/research/unit-597libblanker-2026-12-09/captures/run0-crash.txt\nLEG C6 ok WHAT THIS LEG RAN, counted off the argv wrapper rather than asserted: no `node` spawn and no mutating `git` subcommand. The only `git` calls are `rev-parse`, `show` and `log` spawns 4 · node 0 · mutating git 0 · argv [\"git rev-parse\",\"git show\",\"git log\"]\nPRED P1a LANDED IMPORT STATEMENTS ARE A HEAVY SHAPE: `importedNames` agrees between the two cures on >= 0.90*N files, because a comment or string carrying a WHOLE import statement is rare N 835 · floor 752 · agree 834 · disagree 1 [\"docs/research/unit-496guardkeyreach-2026-11-21/probe-guard-key-reach.mjs\"]\nPRED P1b LANDED THE LOUD FIGURE, REGISTERED IN THE DIRECTION THAT MAKES MY OWN CANDIDATE LOOK NOISIER: `declaredNames` matches `(const|let|var|function|class) NAME` ANYWHERE in the text, so ordinary prose and commented-out code bind names under the hand cure and not under the lib cure. DISAGREEMENT >= 50 files disagree 308 of 835 · agree 527 · sample [\"docs/research/lib/attested-rounds.mjs\",\"docs/research/lib/verdict.mjs\",\"docs/research/round352-valuation-leg-key.mjs\",\"docs/research/round376-instruments/convert-r375-section-b.mjs\",\"docs/research/round378-instruments/census-named-source-bindings.mjs\",\"docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs\"]\nPRED P1c LANDED `paramBoundNames` disagrees on >= 1 and <= 0.10*N files — a destructuring-parameter shape inside a comment or a fixture string is real but not common disagree 3 of 835 · ceiling 83 · sample [\"docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs\",\"docs/research/unit-464absorb-2026-10-31/make-scratch.mjs\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs\"]\nPRED P1d LANDED THE NARROW KEY, AND THE ONLY ONE THAT DECIDES ANYTHING: restricted to the subject's own `FS_CANDIDATES` vocabulary — the only names that can move the exclusion set — the three readers disagree on <= 5 files. P1b's figure is loud and irrelevant; this one is small and load-bearing, so it is registered separately rather than folded into it files with an FS-name disagreement 0 [] · per reader {\"importedNames\":0,\"declaredNames\":0,\"paramBoundNames\":0}\nPRED P2 LANDED THE FIGURE DOES NOT MOVE, compared as a sorted MEMBER LIST and not a count: the `S4` key under the lib cure must be exactly unit-512's `arm-matchersubject.mjs` — the same single member unit-594 measured under the hand cure. A count can match with different members, and a member list survives the corpus growing published-key members 4 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\",\"docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs\",\"docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs\",\"docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs\"] · hand-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · LIB-cured 1 [\"docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs\"] · list===[unit-512] true\nPRED P3 LANDED COMMENT-EMBEDDED BINDINGS ARE REAL, and the hand-rolled blanker cannot reach them at all: `blankLiterals` blanks QUOTED spans only, so a binding written inside a comment still binds under unit-594's cure. >= 1 file, any name. Attributed by OFFSET, not by eye comment-attributed drops 520 across 289 files · sample [\"docs/research/lib/attested-rounds.mjs:13 declaredNames is\",\"docs/research/lib/attested-rounds.mjs:249 declaredNames returned\",\"docs/research/lib/verdict.mjs:8 declaredNames on\",\"docs/research/lib/verdict.mjs:12 declaredNames that\",\"docs/research/lib/verdict.mjs:509 declaredNames gated\",\"docs/research/lib/verdict.mjs:20 declaredNames as\",\"docs/research/lib/verdict.mjs:626 declaredNames works\",\"docs/research/lib/verdict.mjs:6 declaredNames is\"]\nPRED P3b LANDED AND IT IS LATENT, NOT LIVE — the same reading unit-594 gave its own defect: restricted to `FS_CANDIDATES`, the comment-embedded count is 0 FS comment-attributed drops 0 · sample []\nPRED P4 LANDED unit-594's DECLARED RESIDUAL IS LATENT TOO: restricted to `FS_CANDIDATES`, the count of multi-line-template-attributed disagreements is 0. MISS if >= 1 — in which case the residual unit-594 declared and did not repair is live in the tree today FS multi-line-template drops 0 · all multi-line-template drops 1 · sample [\"docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs:101 declaredNames _m\"]\nPRED P5 REFUTED EVERY NAME THE LIB CURE BINDS THAT THE HAND CURE DOES NOT IS GENUINELY CODE, proved per occurrence rather than argued: the binding text must survive VERBATIM in `stripSource(t,true)` output at that offset. Expected mechanism is `${…}` interpolation, which `blankLiterals` blanks wholesale and the scanner correctly keeps. The COUNT is reported; the ATTRIBUTION is the falsifiable part lib-only bindings 4 · located as surviving code 3 · classes {\"code\":3,\"unlocated\":1} · sample [\"docs/research/unit-480guardorder-2026-11-18/arm-b.mjs:178 declaredNames c\",\"docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs:null declaredNames depthOnlyV2\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames from\",\"docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs:552 paramBoundNames to\"]\n\nVERDICT/1 RED legs=12 red=[C4a-ii] refused=[] preds=9 refuted=[P5] prefused=[]"
+}
