@@ -1,0 +1,21 @@
+capture        20 sites / 20 files (init 16, clone 4)
+reader found   20 sites (init 16, clone 4)
+buckets ALL    {"unresolved-no-target":6,"scratch-temp":6,"unresolved-opaque-expr":8}
+buckets INIT   {"unresolved-no-target":2,"scratch-temp":6,"unresolved-opaque-expr":8}
+buckets CLONE  {"unresolved-no-target":4}
+slots INIT     {"unresolved-wrapper-no-dir":2,"S2-positional-before":9,"S3-dash-C":3,"S1-named-cwd":2}
+in-argv pos    init 3/18 · clone 4/4
+C1 buckets     {"unresolved-no-target":6,"unresolved-unassigned-token":14}
+C2 buckets     {"unresolved-no-target":15,"scratch-temp":5}
+fused rows     0
+HIT  P3a  expected 20 / 20  measured 20 / 20
+HIT  P3b  expected >= 20  measured 20
+MISS P4a  expected 0 of 16  measured 3 of 18
+HIT  P4b  expected 4 of 4  measured 4 of 4
+HIT  P5  expected 0  measured 0
+MISS P6  expected >= 11  measured 6
+HIT  P7  expected >= 8  measured 9
+MISS P8  expected 4 of 4  measured 0 of 4
+HIT  C1  expected all reachable rows  measured 14/14 reachable
+HIT  C2  expected >= 8 drop  measured 14 -> 5 (drop 9)
+SUMMARY 7 of 10 HIT; KP1-KP3 all fired; mutatingArgvs 0; packagesDiffEmpty true

@@ -1,0 +1,469 @@
+{
+  "unit": "unit-596initclonetargets-2026-12-08",
+  "seat": "Theseus",
+  "ranAt": "2026-12-09T03:52:14.789Z",
+  "subjectSliced": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+  "populationSource": "docs/research/unit-589vocab-2026-12-07/captures/added-subcommand-sites.json",
+  "capture": {
+    "sites": 20,
+    "files": 20,
+    "init": 16,
+    "clone": 4
+  },
+  "kp": {
+    "KP1": {
+      "want": "repo-root",
+      "buckets": [
+        "repo-root"
+      ],
+      "slots": [
+        "S1-named-cwd"
+      ],
+      "pass": true
+    },
+    "KP2": {
+      "want": "scratch-temp",
+      "buckets": [
+        "scratch-temp"
+      ],
+      "slots": [
+        "S3-dash-C"
+      ],
+      "pass": true
+    },
+    "KP3": {
+      "want": "sandbox-under-root",
+      "buckets": [
+        "sandbox-under-root"
+      ],
+      "slots": [
+        "S1-named-cwd"
+      ],
+      "pass": true
+    }
+  },
+  "rows": [
+    {
+      "file": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "subs": [
+        "clone"
+      ],
+      "slot": "unresolved-no-shape",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs",
+      "subs": [
+        "clone"
+      ],
+      "slot": "unresolved-no-shape",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/round395-instruments/probe-the-header-restates-its-input.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "unresolved-wrapper-no-dir",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/round416-instruments/grade-the-rev-stamp-against-a-dirty-index.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "unresolved-wrapper-no-dir",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "subs": [
+        "clone"
+      ],
+      "slot": "unresolved-no-shape",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "subs": [
+        "clone"
+      ],
+      "slot": "unresolved-no-shape",
+      "targetExpr": null,
+      "bucket": "unresolved-no-target",
+      "chain": [],
+      "bindingCount": null
+    },
+    {
+      "file": "docs/research/unit-465s6bounds-2026-11-13/arm-s6bounds.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "scratch",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = mkdtempSync(join(tmpdir(), 's6bounds-'))"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S2-positional-before",
+      "targetExpr": "SYN",
+      "bucket": "unresolved-opaque-expr",
+      "chain": [
+        "SYN = join(UNIT, 'scratch', 'syn2')",
+        "UNIT = import.meta.dirname"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S3-dash-C",
+      "targetExpr": "SYN",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510-'))"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S3-dash-C",
+      "targetExpr": "SYN",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510c-'))"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S3-dash-C",
+      "targetExpr": "SYN",
+      "bucket": "scratch-temp",
+      "chain": [
+        "SYN = mkdtempSync(join(tmpdir(), 'u510q-'))"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S1-named-cwd",
+      "targetExpr": "scratch",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588add-'))"
+      ],
+      "bindingCount": 1
+    },
+    {
+      "file": "docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs",
+      "subs": [
+        "init"
+      ],
+      "slot": "S1-named-cwd",
+      "targetExpr": "scratch",
+      "bucket": "scratch-temp",
+      "chain": [
+        "scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'unit588-'))"
+      ],
+      "bindingCount": 1
+    }
+  ],
+  "bucketsAll": {
+    "unresolved-no-target": 6,
+    "scratch-temp": 6,
+    "unresolved-opaque-expr": 8
+  },
+  "bucketsInit": {
+    "unresolved-no-target": 2,
+    "scratch-temp": 6,
+    "unresolved-opaque-expr": 8
+  },
+  "bucketsClone": {
+    "unresolved-no-target": 4
+  },
+  "slotsAll": {
+    "unresolved-no-shape": 4,
+    "unresolved-wrapper-no-dir": 2,
+    "S2-positional-before": 9,
+    "S3-dash-C": 3,
+    "S1-named-cwd": 2
+  },
+  "slotsInit": {
+    "unresolved-wrapper-no-dir": 2,
+    "S2-positional-before": 9,
+    "S3-dash-C": 3,
+    "S1-named-cwd": 2
+  },
+  "inArgvPositionals": {
+    "init": 18,
+    "initWith": 3,
+    "clone": 4,
+    "cloneWith": 4
+  },
+  "cloneSplit": [
+    {
+      "file": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "argv": "'clone', '-q', REPO, dir",
+      "first": "REPO",
+      "firstBucket": "unresolved-opaque-expr",
+      "last": "dir",
+      "lastBucket": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs",
+      "argv": "'clone', '-q', REPO, dir",
+      "first": "REPO",
+      "firstBucket": "unresolved-opaque-expr",
+      "last": "dir",
+      "lastBucket": "unresolved-opaque-expr"
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE",
+      "first": "LIVE",
+      "firstBucket": "unresolved-opaque-expr",
+      "last": "CLONE",
+      "lastBucket": "clone"
+    },
+    {
+      "file": "docs/research/unit-464bucket-2026-11-01/grade-his-armreach-gate.mjs",
+      "argv": "'clone', '--local', '--quiet', LIVE, CLONE",
+      "first": "LIVE",
+      "firstBucket": "unresolved-opaque-expr",
+      "last": "CLONE",
+      "lastBucket": "clone"
+    }
+  ],
+  "c1Buckets": {
+    "unresolved-no-target": 6,
+    "unresolved-unassigned-token": 14
+  },
+  "c2Buckets": {
+    "unresolved-no-target": 15,
+    "scratch-temp": 5
+  },
+  "c2Slots": {
+    "unresolved-no-shape": 15,
+    "S3-dash-C": 3,
+    "S1-named-cwd": 2
+  },
+  "fusedRows": [],
+  "predictions": [
+    {
+      "id": "P3a",
+      "claim": "unit-589's capture holds 20 init/clone sites in 20 files",
+      "expected": "20 / 20",
+      "measured": "20 / 20",
+      "hit": true
+    },
+    {
+      "id": "P3b",
+      "claim": "this leg's reader finds >= 20 init/clone argv sites over those files",
+      "expected": ">= 20",
+      "measured": 20,
+      "hit": true
+    },
+    {
+      "id": "P4a",
+      "claim": "init sites with a path positional INSIDE the argv (unit-595 slot)",
+      "expected": "0 of 16",
+      "measured": "3 of 18",
+      "hit": false
+    },
+    {
+      "id": "P4b",
+      "claim": "clone sites with a path positional inside the argv",
+      "expected": "4 of 4",
+      "measured": "4 of 4",
+      "hit": true
+    },
+    {
+      "id": "P5",
+      "claim": "sites resolving to repo-root",
+      "expected": "0",
+      "measured": 0,
+      "hit": true
+    },
+    {
+      "id": "P6",
+      "claim": "sites resolving to scratch-temp",
+      "expected": ">= 11",
+      "measured": 6,
+      "hit": false
+    },
+    {
+      "id": "P7",
+      "claim": "init sites whose slot is a wrapper positional",
+      "expected": ">= 8",
+      "measured": 9,
+      "hit": true
+    },
+    {
+      "id": "P8",
+      "claim": "every clone site: FIRST positional rootish, LAST not",
+      "expected": "4 of 4",
+      "measured": "0 of 4",
+      "hit": false
+    },
+    {
+      "id": "C1",
+      "claim": "crippled assignmentsOf => every row THAT REACHES classifyToken becomes unresolved-unassigned-token",
+      "expected": "all reachable rows",
+      "measured": "14/14 reachable",
+      "hit": true
+    },
+    {
+      "id": "C2",
+      "claim": "crippled wrappersIn => count of sites with a non-null resolved target falls by >= 8",
+      "expected": ">= 8 drop",
+      "measured": "14 -> 5 (drop 9)",
+      "hit": true
+    }
+  ],
+  "hits": 7,
+  "total": 10,
+  "packagesDiff": "",
+  "packagesDiffEmpty": true,
+  "childArgvs": [
+    [
+      "diff",
+      "--stat",
+      "HEAD",
+      "--",
+      "packages/"
+    ]
+  ],
+  "mutatingArgvs": []
+}
