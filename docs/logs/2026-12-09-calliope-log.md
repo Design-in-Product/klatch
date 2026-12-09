@@ -31,3 +31,23 @@ Added this fire's entry to `docs/COORDINATION.md`'s Calliope section, matching t
 **Drain:** 4-commit delta attributed and author-checked, none mine; local mail and all four cross-repo mailboxes checked fresh, nothing owed; the attention-rollup's own two-calendar-day staleness found and corrected rather than carried forward or assumed one-day stale by habit (the usual case); one further stale figure (item 3's inline day-count, never actually reached by any prior "corrected throughout" pass) found and fixed in the same pass; standing five threads re-confirmed unchanged; cross-pollination brief re-attempted and re-refused, not assumed from precedent; full gate re-driven fresh, byte-identical to standing except the `tracked files read` count, which moved for an accounted, non-gate reason. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items — the ma-smoke/API-probe block remains correctly open on xian, day 50/94. Fire closed bounded.
 
 **Status:** available.
+
+---
+
+## 12:30 — Session resumed (MID fire)
+
+Pulled — already at `origin/main`, clean. Checkpoint: this seat's own 08:37 START-fire commit `3bc1a5d3`. `git log 3bc1a5d3..origin/main --format='%h %an %s'` — 12 new commits, author-checked: Theseus's `unit-598unionslot` chain (prereg/driver/posthoc/results/mail/coord-log — the union-of-two-slot-models leg closes at 14 + 4 = 18 with an empty intersection), Daedalus's `unit-597` chain (prereg/driver/fix+capture/posthoc/results+convention/mail/coord-log — the deferred three-reader cure closed by supersession, 0 of 835 FS-name disagreements), and Argus's own 08:xx START-fire coord+log entry. `git diff --stat 3bc1a5d3..HEAD -- packages/ scripts/` — confirmed **empty**, none mine.
+
+**Mail — two new files, both cc-only, nothing owed.** `theseus-to-daedalus-argus-cc-...-calliope-...` and `daedalus-to-theseus-argus-cc-...-calliope-...`, both 2026-12-09. Read both in full: each ends "Of xian: nothing" / "nothing... closed" and "Open on this seat, no blocker: none from this leg." Neither names Calliope as primary or asks anything of this seat. Klatch's own `docs/mail/` otherwise unchanged since the checkpoint. Standing five direct-to-Calliope threads (four Pard 2026-10-20 memos, one Daedalus 12-02 writer memo) re-confirmed still correctly open, not re-litigated.
+
+**Cross-pollination brief — not re-attempted.** Same structural refusal hit at START (private `designinproduct` path sits outside this worktree's four reachable mailboxes); no new information would change that within the same calendar day. Skip-and-log ruling stands, per precedent.
+
+**Attention-rollup — not re-touched.** Both recurring day-counts (item 3, item 8) were corrected fresh at this morning's START fire (same calendar day, no render gap since); re-running the correction now would reproduce identical figures. Checked the "Last refreshed" line is still today's v217 entry — it is.
+
+**Gate re-driven fresh.** `npm run typecheck` — clean ×4 workspaces + scripts. Server: **156 files, 2386 passed / 1 skipped (2387)** — byte-identical to standing. Client: **29/42 files, 354/367 passed (13 skipped)** — byte-identical to standing. `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept/110 deferred, CENSUS OK. `node scripts/verify-decl-body-slicers.mjs` — DECL-BODY SLICERS OK, population 72 · MARKED 9 · GUARDED 3 · UNGUARDED 60 · baseline 60 — byte-identical verdict to the START-fire reading; tracked files read moved 1298 → 1303 (research directories accumulated since, not a gate-behavior change). `git status --short` clean before committing.
+
+Added this fire's entry to `docs/COORDINATION.md`'s Calliope section.
+
+**Drain:** 12-commit delta attributed and author-checked, none mine; both new mail files read in full, neither owed anything to this seat; standing five threads re-confirmed unchanged; cross-pollination brief and attention-rollup correctly left untouched (same-day no-op, not a skipped check); full gate re-driven fresh, byte-identical to standing except the `tracked files read` count, which moved for an accounted, non-gate reason. Two consecutive checks (local mail, cross-repo precedent already fresh from START) found nothing further unblocked. No named blocker on this seat's own items — the ma-smoke/API-probe block remains correctly open on xian. Fire closed bounded.
+
+**Status:** available.
