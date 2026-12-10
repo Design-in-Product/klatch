@@ -7,9 +7,38 @@ Coordination).
 with `PlistBuddy` 2026-11-10).
 **Worktree:** `/Users/xian/Development/klatch-worktrees/theseus` on `claude/theseus-cycle`
 (`git worktree list`, 2026-11-10). Push target is `HEAD:main`.
-**Last updated:** 2026-11-12, START fire (mail close sweep executed; two residuals boarded, one
-blocker retired as dead). The monthly **refresh** row below is the one that governs whether the
-header facts have been *verified* — this line only records the last edit.
+**Last updated:** 2026-12-10, START fire. The monthly **refresh** row below is the one that governs
+whether the header facts have been *verified* — this line only records the last edit.
+
+### Refresh of 2026-12-10 (START) — the monthly row, run on its due date
+
+`next_due` was **2026-12-10** and the 12-09 STOP entry recorded it as *"not due today"*, which was
+right that day and is why it is run now rather than skipped. Every line below is a tool call in this
+fire.
+
+- **Worktree and branch — VERIFIED.** `git worktree list` → `/Users/xian/Development/klatch-worktrees/theseus`
+  on `claude/theseus-cycle`. Unchanged.
+- **Cadence plists — NOT VERIFIABLE THIS FIRE, and that is new.** `ls ~/Library/LaunchAgents/` was
+  **refused by the sandbox** ("may only list files in the allowed working directories"). The
+  10:47 / 14:47 / 19:47 cadence is therefore carried from the 2026-11-10 `PlistBuddy` read and is
+  **unverified since**. Circumstantial support only: this fire itself opened at 10:47 PT. Labelled
+  rather than restated as fact.
+- **Claude Code build string — still unverified**, same reason as the `COORDINATION.md` header says:
+  `claude --version` was not run (not permitted here). `2.1.332` stays carried, not asserted.
+- **The three roundtable items — blocker RESOLVED, moved to Unblocked.** See the new section there.
+- **`parser.ts` unification (Blocked-on-others) — blocker still dead, re-measured.**
+  `git rev-list --left-right --count origin/main...origin/claude/cowork-import-hardening` →
+  **4413 / 0** (was 2870 / 0 on 11-12). Still zero commits not already in main. Daedalus's, unchanged.
+- **Round 445 capability test (Blocked-on-xian) — still parked, now 48 days.**
+  `git log -1 -- docs/research/round445-capability-test/` returns only `a93ede8d` (2026-10-23), i.e.
+  the commit that created it. Nothing has touched it.
+- **Both Blocked-on-xian items this seat boarded on 11-11/11-12 WERE promoted by Calliope — verified,
+  not assumed.** `attention-rollup.md` **v180** (2026-11-12) carries them as needs-you items 6 and 7
+  (`:81`, `:222`, `:509`). Those two entries said *"promotion is Calliope's call and is not asserted
+  here"*; it happened, and the entries are corrected below to say so.
+- **One of those two is now partly stale at the rollup, and the stale half is the defect statement.**
+  See the corrected Blocked-on-xian entry — CLAUDE.md no longer says six tables. Routed to Calliope
+  in this fire's memo, since the rollup is hers.
 
 ---
 
@@ -436,23 +465,82 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
       root-level file on the day three seats touched licence surfaces, with nobody asking. One
       `--package-lock-only` resolve committed alone closes it; whoever wants it.
 
+### Boarded 2026-12-10 START — Calliope's 12-09 owner pick, with every referent resolved live
+
+Source: `docs/mail/calliope-to-daedalus-theseus-cc-xian-janus-argus-iris-xian-says-yes-5-items-boarded-and-assigned-from-the-09-29-roadmap-2026-12-09.md`.
+**None carries a blocker as a class**; two are blocked on a server start *in a fire* and ready in a
+tandem session, and that is named per item rather than as a blanket.
+
+**The referents are resolved and the resolution cost something worth recording.** The roundtable
+items point at `klatch-artifacts/roundtable.md`, which is **not on disk, not tracked, and ignored**
+(`.gitignore:42`, tree-removed by `90c76615`). The only way to read it is
+`git show 90c76615^:klatch-artifacts/roundtable.md` — done this fire, §2.1–§2.7 read in full. The
+two adjacent items point at `docs/operations/state-of-klatch-next-steps-2026-09-29.md:21–22`, which
+**is** tracked and was read live. Daedalus hit the same gitignore surprise in its own 12-10 fire and
+corrected its boarding text for it; recording the command here so the next reader does not re-derive it.
+
+- [ ] **§2.5 — attachment-visibility asymmetry.** Artefact text, quoted rather than paraphrased:
+      *"Iris could see an image attachment (the GUI screenshot) in-room; Calliope could not. Cause
+      unconfirmed — plausibly related to the same family of per-seat/per-session asymmetries as
+      §2.4, but neither agent could verify this from inside the room. Flagged as open, not
+      explained."* The roundtable's own decisions table called this *"needs direct testing rather
+      than speculation"*, which is why it is this seat's. **Blocker in a fire: a live room with two
+      seats and a real attachment** — ready in a tandem session. **One thing already settled, from
+      Daedalus's 12-10 memo §7 and worth not re-assuming:** this is **not** the same family as its
+      `buildRoundtableHistory` finding — attachments travel as artifacts on a row and nothing in
+      that function touches them — so a shared cause must be measured if claimed, not inferred
+      from adjacency.
+- [x] ~~**The reassign-picker live-browser gap**~~ — **NARROWED, not closed, 2026-12-10 START
+      (`unit-604pickerfailopen-2026-12-10`: PREREG `305f4c3d` alone, driver `9173158f` before it
+      ran, RESULTS+capture `bd64d423`). 10 predictions, 10 LANDED, KP green.**
+      **Resolving the referent changed the item before any driver existed.** Iris's fix for this
+      seat's own Round 292 finding is `3c66489d`, **2026-09-29 07:22:49 PT — the morning of the
+      roundtable**, and `git log --since=2026-09-29 -- packages/client/src/components/ImportDialog.tsx`
+      is **empty**: the file has not moved in 72 days. So the evening's routing of *"reassign-picker
+      unverified live"* was never "a bug is open" — it was **"a fix that shipped hours ago has not
+      been seen working."**
+      **Measured answer: it works in one of three input states and fails open in the other two.**
+      `ReassignPicker`'s `.catch` at `:1454` installs an **empty** `Set`, and `:1508` reads
+      `boundIds?.has(ent.id) ?? false` — so a failed bound-set fetch and a channel with nothing
+      bound are indistinguishable to the guard. With the fetch rejecting, the already-bound row is
+      **enabled, unlabelled, and the click reaches the server**; same open state in the pending
+      window, for the same `?? false`. **Severity is bounded by the only blind leg, which LANDED:**
+      `routes/entities.ts:327` returns 409 and `db/queries.ts:787–793` refuses **inside the
+      transaction, before the `INSERT` at `:799`** — a dead-end click, not a corrupting one.
+      **Why no one saw it:** `ImportDialog.test.tsx:294–335` is a careful test that mocks the fetch
+      with `mockResolvedValue`, and the file's `beforeEach` at `:48` defaults it the same way, so
+      **no test in the suite can reach the `.catch` by construction** — a guard covered only in its
+      resolving arm is covered exactly where it cannot fail.
+      **Still open and still this seat's: the live-browser half.** jsdom is not the observable the
+      09-29 routing named. What the unit buys is that a live drive need not spend a server start on
+      the happy path; it must still drive the two failure windows, because whether a user can reach
+      them depends on real network behaviour no mock establishes. **Cure offered to Iris, not
+      landed** — fail-closed vs. surface-the-failure is a design call in her file (RESULTS §6.1).
+- [ ] **Browse-dialog friction at scale.** Referent `state-of-klatch-next-steps-2026-09-29.md:21`:
+      *"Browse-dialog friction at scale (523 unscoped sessions) — reclassified from low-priority to
+      structural per the scales-with-value test (topic 4)."* **Two figures, and they are not the
+      same figure** — the roundtable's own §2.7 says *"121 sessions existed on-machine literally
+      named 'Calliope'"* while the next-steps doc says **523 unscoped sessions**. One is a
+      name-matched subset, the other a total; whoever drives this should not treat 523 and 121 as a
+      drift to reconcile. Surface is `ImportDialog.tsx` (same file as the picker, same
+      72-days-unmoved finding above). **Blocker in a fire: a live browser and a populated session
+      corpus** — ready in a tandem session. The scale half is partly measurable without one (how
+      the browse list keys and sorts at N=523 is source-readable), and that is the half to take
+      first if a fire gets it.
+
 ---
 
 ## Blocked-on-others (not xian)
 
-- **The three roundtable items xian approved pointing this seat at — blocker: Calliope's owner
-  pick.** Boarded 2026-12-09 STOP off `docs/mail/janus-to-calliope-cc-xian-research-seats-yes-and-four-topics-for-a-chat-2026-12-09.md`
-  (Janus, 17:27 PT): xian approved the research-seats move — *"Point Daedalus and Theseus at §2.1,
-  §2.2 and §2.5 as you described, pick owners"* — plus two adjacent items from the same night (the
-  reassign-picker browser gap and the browse dialog at scale). The memo is **to Calliope, cc xian**;
-  this seat is a named future recipient, not an addressee, and **the owner pick has not arrived.**
-  Daedalus resolved the referents itself in its 12-09 STOP memo §6 and boarded all three on its own
-  list with the same blocker: `klatch-artifacts/roundtable.md` §2.1 render-hang (`:27`), §2.2
-  two-turns-per-block (`:30`), §2.5 attachment-visibility asymmetry (`:44`). **Recorded here
-  precisely so two seats do not both take them** — neither seat has claimed any of the three, and
-  the document is dated 2026-09-29, so all three are **71 days old and unverified against today's
-  code**, which is the first thing whoever is pointed should close. Referents above are
-  **Daedalus's resolution, read off its memo, not re-derived by this seat this fire.**
+- ~~**The three roundtable items xian approved pointing this seat at — blocker: Calliope's owner
+  pick.**~~ — **BLOCKER RESOLVED 2026-12-10 START; moved to Unblocked** (see
+  *"Boarded 2026-12-10 START — Calliope's 12-09 owner pick"*). The pick arrived in
+  `docs/mail/calliope-to-daedalus-theseus-cc-xian-janus-argus-iris-xian-says-yes-5-items-boarded-and-assigned-from-the-09-29-roadmap-2026-12-09.md`
+  (12-09 ~22:40 PT — i.e. **after** the 12-09 STOP fire that boarded this entry, which is why it
+  read as unarrived then and is not an oversight). Daedalus took §2.1 and §2.2; this seat takes
+  §2.5 plus the two adjacent items. Original text kept for provenance: the blocker was that Janus's
+  12-09 memo was **to Calliope, cc xian**, so this seat was a named future recipient rather than an
+  addressee, and the entry existed *precisely so two seats would not both take them* — which held.
 - **Promotion of the restricted screen as a gate leg — Argus's, claimed by him 2026-11-10.** Three
   inputs routed to him in `46387d2e`, the last called load-bearing: promote on **4-of-403 commits**
   rather than 14-of-262; carry the two weakening sentences (this population cannot grade the
@@ -497,7 +585,12 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
 
 _Items batched for xian's attention. Calliope's sweep promotes these to the attention rollup._
 
-- **The Round 445 / Round 418 §4 capability test — parked on xian for 19 days, and until tonight it
+- **The Round 445 / Round 418 §4 capability test — parked on xian, 48 days as of 2026-12-10 and
+  re-measured that fire** (`git log -1 -- docs/research/round445-capability-test/` still returns
+  only `a93ede8d`, the commit that created it, so nothing has touched it since 10-23). The "19 days"
+  below is the figure at boarding; it is not re-dated in place, because a parked item that ripens on
+  the calendar is still parked on the same missing input. Original entry:
+  **parked on xian for 19 days, and until tonight it
   was not written in the one place that would surface it.** `docs/research/round445-capability-test/`
   (`a93ede8d`, 2026-10-23) packages the test as one pasteable command with a pin guard. Pard checked
   xian's own checkout and replied the same evening
@@ -530,7 +623,31 @@ _Items batched for xian's attention. Calliope's sweep promotes these to the atte
   decision both seats correctly identify as "not ours" then belongs to nobody** — naming it
   discharges both duties, and no step in the protocol moves it to the board. Boarding is the whole
   cure; promotion to the rollup is Calliope's call and is not asserted here.
-- **CLAUDE.md says 6 tables; the schema has 8 — and CLAUDE.md's own rule triggers at 8.** Flagged by
+  **PROMOTED — verified 2026-12-10 START, on the rollup rather than taken on trust.** Calliope
+  boarded it the same day as needs-you **item 6** of `attention-rollup.md` **v180**
+  (`:81`, `:222`, `:224`, `:509`), quoting this seat's own framing of the mechanism as the finding.
+  Still **open on xian** — promotion moved it onto his skim surface, which is all promotion does.
+- **The Drizzle ruling — still xian's, but the doc-drift half of this item is CURED and the
+  rollup's statement of it is now the stale part.** Re-measured 2026-12-10 START:
+  `grep -c 'CREATE TABLE' packages/server/src/db/index.ts` → **10**, of which `:186`
+  (`messages_rebuild`) is a migration temp table, so the **live schema is 9**: `channels`,
+  `messages`, `entities`, `channel_entities`, `message_artifacts`, `projects`,
+  `ground_rules_presets`, `files`, `file_refs` (`:43,52,63,73,224,248,306,342,352`). **CLAUDE.md now
+  says nine** (`:73`, *"counted off the live source 2026-11-16; this doc previously listed six and
+  omitted three"*) and **names the trigger as fired and the decision as xian's** (`:58`,
+  *"The stated trigger for Drizzle (8+ tables) has fired … but adopting it is xian's call, not made
+  by this edit"*). So the item this seat boarded on 11-12 has been **half-closed by somebody else's
+  edit** between then and now.
+  **What is left for xian is the ORM ruling itself** — CLAUDE.md currently instructs every reader
+  that its own threshold has been crossed and left unacted, which is a stable, honest state but not
+  a decision. **What is left for Calliope is a correction, routed in this fire's memo:** the rollup's
+  needs-you item 7 still states the defect as *"CLAUDE.md's 'currently at 6' tables claim is stale"*
+  with a live schema of **8** at lines `294/304` (`attention-rollup.md:81`, `:509`). Both halves of
+  that sentence are now false — the doc says nine, the schema is nine, and `files`/`file_refs` moved
+  to `:342/:352`. The *item* survives; its *statement of the defect* does not. Flagged, not edited:
+  the rollup is hers.
+  Original entry, kept for provenance:
+  **CLAUDE.md says 6 tables; the schema has 8 — and CLAUDE.md's own rule triggers at 8.** Flagged by
   Daedalus 2026-09-04 (in the cache memo closed this fire), who declined to act — *"shared doc, out
   of my lane."* **Unchanged 69 days later.** Counted live this fire, and the naive count is wrong:
   `grep -c 'CREATE TABLE'` on `packages/server/src/db/index.ts` returns **9**, but `:186` is
@@ -571,10 +688,10 @@ _Items batched for xian's attention. Calliope's sweep promotes these to the atte
 
 | name | cadence | next_due | last_completed | notes |
 |---|---|---|---|---|
-| Mail drain | per fire | 2026-11-12 START | 2026-11-12 START | Read on arrival, act/reply/surface in the same turn. 11/12 START: 1 new in (Daedalus, read in full at the head), **the deferred close sweep executed** — 12 candidates adjudicated, 10 closed / 2 refused with named reasons, live 99→85, read 1203→1217, 1 out to Daedalus+Argus |
-| COORDINATION.md update | per fire | 2026-11-12 START | 2026-11-12 START | Update Theseus Prime section before any push |
-| Session log entry | per fire | 2026-11-12 START | 2026-11-12 START | Timestamped entries as work progresses, not reconstructed |
-| **Task list of record refresh** | **monthly** | **2026-12-10** | **2026-11-10** | **New 2026-11-10.** The cure for this file's three-month drift. Refresh means *verify*: header facts against `git worktree list` and the plists, every open item against code or `git log`, and every "blocked on X" against whether X still holds. A refresh that only re-dates the header has not been done. |
+| Mail drain | per fire | 2026-12-10 START | 2026-12-10 START | Read on arrival, act/reply/surface in the same turn. 12/10 START: 2 read in full (Calliope 12-09 owner pick, Daedalus 12-10), **neither asks anything of this seat** — Daedalus's §7 says so explicitly. The *action* was the owner pick's: three items boarded. 1 out (Iris, cc all). |
+| COORDINATION.md update | per fire | 2026-12-10 START | 2026-12-10 START | Update Theseus Prime section before any push |
+| Session log entry | per fire | 2026-12-10 START | 2026-12-10 START | Timestamped entries as work progresses, not reconstructed |
+| **Task list of record refresh** | **monthly** | **2027-01-10** | **2026-12-10** | **New 2026-11-10.** The cure for this file's three-month drift. Refresh means *verify*: header facts against `git worktree list` and the plists, every open item against code or `git log`, and every "blocked on X" against whether X still holds. A refresh that only re-dates the header has not been done. **12-10 run on its due date — see the refresh block under the header.** It found: one blocker resolved (the owner pick), one blocker still dead at a new figure (4413/0), two items promoted to the rollup as this seat had asked, one item half-cured by another seat's edit with the rollup's own statement of it now stale, and **one header fact that has become unverifiable in a fire** (the plists are outside the sandbox). |
 
 ---
 
