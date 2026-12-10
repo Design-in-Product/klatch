@@ -1,0 +1,40 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/client[39m
+
+[90mstdout[2m | src/__tests__/arm-filepanelsempty.test.tsx
+[22m[39m
+=== unit-606 VERDICTS ===
+  P1    A(KP)      expect=count-2+both-names           observed=count-2+both-names           LANDED
+         note: if this is not count-2+both-names, PREREG 5.1 VOIDS the unit
+  P3    B          expect=claim+zero                   observed=claim+zero                   LANDED
+         note: the parenthetical asserts inclusion in the AI context in the SAME sentence as the count, and the count is 0 because the fetch failed
+  P4    B          expect=no-notice                    observed=no-notice                    LANDED
+         note: the .catch at :25 writes no error channel; `error` at :288 is the OTHER fetch’s and the save path’s
+  P5    C          expect=label-absent                 observed=label-absent                 LANDED
+         note: the early return at :115-122 preempts the whole panel, so the false claim needs a PARTIAL failure, not a failed load
+  P6    D          expect=claim+zero                   observed=claim+zero                   LANDED
+         note: useState([]) is the initial value, so the same claim renders with NO .catch involved — every normal load passes through it
+  P2    E(KP)      expect=count-2+both-names+sentence  observed=count-2+both-names+sentence  LANDED
+         note: if this is not count-2+both-names+sentence, PREREG 5.1 VOIDS the unit
+  P7a   F          expect=header+explicit              observed=header+explicit              LANDED
+         note: the explicit empty state at :232 exists because of this seat’s own R39 routing — which is what makes the failure state a POSITIVE false assertion
+  P7b   F          expect=no-notice                    observed=no-notice                    LANDED
+         note: same regex literal as P4
+  P8    F          expect=no-ai-claim                  observed=no-ai-claim                  LANDED
+         note: the :288 sentence lives in the NON-EMPTY branch, so at zero this panel asserts pinned STATE, not the model’s context — the routed sentence narrows to ProjectSettings
+  P9    G          expect=explicit-while-pending       observed=explicit-while-pending       LANDED
+         note: no loading gate anywhere upstream of this panel, so the in-flight window shows the same sentence as the failure
+  P10   census     expect=uncovered                    observed=uncovered                    LANDED
+         note: scanned 43 test files in __tests__
+  P11   blind      expect=both-throw                   observed=both-throw                   LANDED
+         note: if either resolved [] instead, PREREG 5.6 voids the reject arms and the PENDING arms become the whole finding
+SUMMARY: 12 recorded · 12 LANDED · 0 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/arm-filepanelsempty.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 331[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 14:53:58
+[2m   Duration [22m 1.29s[2m (transform 98ms, setup 97ms, import 142ms, tests 331ms, environment 640ms)[22m
+
