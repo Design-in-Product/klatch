@@ -254,15 +254,28 @@ leg('PH4.5  a moved row is not a bought hazard: the cure\'s hazard purchase is 0
 // ─── PH5: K8's correct expectation, derived from the subject's branch literals ──────────────────
 
 console.log('\n─── PH5  K8 registered wrong: derive, do not re-guess ───');
-const dirStart = frozenText.indexOf('function direction(');
-const dirEnd = frozenText.indexOf('\n}', dirStart);
-const dirSrc = frozenText.slice(dirStart, dirEnd + 2);
+/**
+ * Run 0 of this post-hoc crashed here: the anchor was `function direction(` and the subject
+ * declares it as a `const` arrow, so `indexOf` returned -1 and `slice(-1, …)` produced a fragment
+ * that evaluated without defining the name. First failure text is committed at
+ * `captures/posthoc-run0-crash.txt`, before this fix. Both anchors are now asserted unique, which
+ * is what a -1 from `indexOf` should always have been made to say out loud.
+ */
+const DIR_START = '// ─── direction tables';
+const DIR_END = "const NEEDLE = 'new Set(';";
+for (const a of [DIR_START, DIR_END]) {
+  const n = occ(frozenText, a);
+  if (n !== 1) throw new Error(`PH5: frozen anchor occurs ${n} times, not once: ${a}`);
+}
+const dirStart = frozenText.indexOf(DIR_START);
+const dirEnd = frozenText.indexOf(DIR_END, dirStart);
+const dirSrc = frozenText.slice(dirStart, dirEnd);
 console.log(dirSrc.split('\n').map((l) => `      ${l}`).join('\n'));
 const verdicts = [...new Set([...dirSrc.matchAll(/'([A-Z-]+)'/g)].map((m) => m[1]))];
 leg('PH5.1  the subject\'s own verdict literals, read off its branches', verdicts.length > 0,
   JSON.stringify(verdicts));
 // eslint-disable-next-line no-new-func
-const direction = new Function(`const INVARIANCE = [['===', 1], ['==', 1], ['<=', 1], ['<', 2]];\n${dirSrc}\nreturn direction;`)();
+const direction = new Function(`${dirSrc}\nreturn direction;`)();
 const k8 = direction('>', 0);
 leg('PH5.2  `.size > 0` is EMPTY under the subject\'s own function, not CHANGE',
   k8 === 'EMPTY', `direction('>', 0) === ${JSON.stringify(k8)}`);

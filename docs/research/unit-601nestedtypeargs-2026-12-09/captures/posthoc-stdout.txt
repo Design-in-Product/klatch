@@ -1,0 +1,76 @@
+  ok   PH0  the reader under test is the driver's own bytes, sliced not retyped  1030 B sliced from drive.mjs
+  BAD  PH0  corpus re-derived here matches run 1  1030 vs run1 1029
+
+─── PH1  unit-599's key over-matches: name the mechanism ───
+  site: scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:12242  (line 218)
+  220 stripped chars from the match offset, whole:
+    "new Map<string, Array<{ file: string; line: number; text: string }>>();\n  for (const f of files) {\n    const masked = maskComments(fs.readFileSync(f, '    '));\n    masked.split('  ').forEach((line, i) => {\n      for (con"
+  typeArgSpan at that offset: {"ok":false,"why":"semicolon at depth"}
+  unit-599's key matched, whole: "new Map<string, Array<"
+  BAD  PH1.1  the key's own matched text crosses the construction's closing `>`  22 chars, contains '>' false
+  ok   PH1.2  the balanced scanner puts that offset OUTSIDE the class  mechanism here = ABORTED:semicolon at depth
+  ok   PH1.3  so the published 10 is an UPPER BOUND and the class is 9  unit-599 key 10 · balanced NESTED 9 · over-count 1
+
+─── PH2  the five aborted spans ───
+  scripts/probe-accepted-multipart-allocation.mts:340  why=semicolon at depth
+      "new Map<string, { deltaBytes: number; ms: number; multiple: number }>();\nfor (const [stage"
+  scripts/probe-round170-floor-frequency.mts:370  why=semicolon at depth
+      "new Map<string, { total: number; floored: number }>();\nfor (const r of rows) {\n  const key"
+  scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:218  why=semicolon at depth
+      "new Map<string, Array<{ file: string; line: number; text: string }>>();\n  for (const f of "
+  scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:251  why=semicolon at depth
+      "new Map<string, { n: number; gate: number }>();\n  for (const f of logFiles) {\n    const k "
+  scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:267  why=semicolon at depth
+      "new Map<string, { n: number; gate: number }>();\n  for (const f of since) {\n    const k = s"
+  ok   PH2.1  the aborted count reproduces run 1  5 vs run1 5
+  by reason: {"semicolon at depth":5}
+  OPENS A LIST: scripts/probe-accepted-multipart-allocation.mts:340  "new Map<string, { deltaBytes: number; ms: number; multiple: number }>();\nfor (const [stage"
+  OPENS A LIST: scripts/probe-round170-floor-frequency.mts:370  "new Map<string, { total: number; floored: number }>();\nfor (const r of rows) {\n  const key"
+  OPENS A LIST: scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:218  "new Map<string, Array<{ file: string; line: number; text: string }>>();\n  for (const f of "
+  OPENS A LIST: scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:251  "new Map<string, { n: number; gate: number }>();\n  for (const f of logFiles) {\n    const k "
+  OPENS A LIST: scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:267  "new Map<string, { n: number; gate: number }>();\n  for (const f of since) {\n    const k = s"
+  BAD  PH2.2  no aborted span opens a type-argument list, so none can hide a class member  5 of 5 aborted spans open a '<'
+
+─── PH3  C3b: the 133 is an artefact of an index-aligned walk ───
+  G population 141 · exclusions 85
+  C3B population 226 · exclusions 0
+  ok   PH3.1  the cripple RESTORES the excluded direct tails, which is why the population grows  141 + 85 = 226, cripple exclusions 0
+  ok   PH3.2  so run 1's index-aligned 133 compared non-corresponding sites  run1 reported 133 movers between arrays of 141 and 226
+  identity-keyed: 59 of G's 141 sites move · 85 sites exist only under the cripple
+  moved out of: {"SET-BOUND":46,"MAP-BOUND":13}
+  ok   PH3.3  the DESTRUCTION direction is confirmed: every keyed member of G moves out under the cripple  G keyed 59 · of those moved 59
+  ok   PH3.4  and the cripple ALSO changes the population, which no registered control predicted  85 direct-tail sites re-admitted, equal to G's 85 exclusions
+
+─── PH4  the one member the nested cure buys ───
+  declaration  scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:535
+      "const importTargets = new Map<string, Set<string>>();"
+  comparison   scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:570
+      "  importTargets.size >= 3 &&"
+  movement     OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N
+  ok   PH4.1  declaration and comparison are in the same file  scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts
+  ok   PH4.2  the declaration is a NESTED type argument  ta="string, Set<string>"
+  ok   PH4.3  the moved row lands MAP-BOUND  MAP-BOUND/OTHER-N
+  ok   PH4.4  and its DIRECTION is not INVARIANCE, so unit-521's false-green hazard column stays empty  direction OTHER-N — the hazard is (MAP-BOUND and INVARIANCE)
+  ok   PH4.5  a moved row is not a bought hazard: the cure's hazard purchase is 0  0 of 1 movers enter the hazard column
+
+─── PH5  K8 registered wrong: derive, do not re-guess ───
+      // ─── direction tables, verbatim from unit-521 so the two units' cells are comparable ────────────
+      
+      const INVARIANCE = [['===', 1], ['==', 1], ['<=', 1], ['<', 2]];
+      const CHANGE = [['>', 1], ['>=', 2], ['!==', 1], ['!=', 1]];
+      const EMPTY = [['===', 0], ['==', 0], ['!==', 0], ['!=', 0], ['>', 0], ['>=', 1]];
+      const inTab = (t, op, n) => t.some(([o, k]) => o === op && k === n);
+      const direction = (op, n) => {
+        if (inTab(INVARIANCE, op, n)) return 'INVARIANCE';
+        if (inTab(CHANGE, op, n)) return 'CHANGE';
+        if (inTab(EMPTY, op, n)) return 'EMPTY';
+        return 'OTHER-N';
+      };
+      
+      
+  ok   PH5.1  the subject's own verdict literals, read off its branches  ["INVARIANCE","CHANGE","EMPTY","OTHER-N"]
+  ok   PH5.2  `.size > 0` is EMPTY under the subject's own function, not CHANGE  direction('>', 0) === "EMPTY"
+  ok   PH5.3  so K8 still establishes what it was for — the cure does not touch direction  PUB OTHER-BOUND/EMPTY · N MAP-BOUND/EMPTY
+
+sha ccea3d8114e1  clock 2026-12-09 17:32:13 PST
+POSTHOC 16/19 legs ok

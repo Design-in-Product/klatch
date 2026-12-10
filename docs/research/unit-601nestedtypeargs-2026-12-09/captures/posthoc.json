@@ -1,0 +1,195 @@
+{
+  "sha": "ccea3d8114e1",
+  "clock": "2026-12-09 17:32:13 PST",
+  "legs": [
+    {
+      "id": "PH0  the reader under test is the driver's own bytes, sliced not retyped",
+      "ok": true,
+      "detail": "1030 B sliced from drive.mjs"
+    },
+    {
+      "id": "PH0  corpus re-derived here matches run 1",
+      "ok": false,
+      "detail": "1030 vs run1 1029"
+    },
+    {
+      "id": "PH1.1  the key's own matched text crosses the construction's closing `>`",
+      "ok": false,
+      "detail": "22 chars, contains '>' false"
+    },
+    {
+      "id": "PH1.2  the balanced scanner puts that offset OUTSIDE the class",
+      "ok": true,
+      "detail": "mechanism here = ABORTED:semicolon at depth"
+    },
+    {
+      "id": "PH1.3  so the published 10 is an UPPER BOUND and the class is 9",
+      "ok": true,
+      "detail": "unit-599 key 10 · balanced NESTED 9 · over-count 1"
+    },
+    {
+      "id": "PH2.1  the aborted count reproduces run 1",
+      "ok": true,
+      "detail": "5 vs run1 5"
+    },
+    {
+      "id": "PH2.2  no aborted span opens a type-argument list, so none can hide a class member",
+      "ok": false,
+      "detail": "5 of 5 aborted spans open a '<'"
+    },
+    {
+      "id": "PH3.1  the cripple RESTORES the excluded direct tails, which is why the population grows",
+      "ok": true,
+      "detail": "141 + 85 = 226, cripple exclusions 0"
+    },
+    {
+      "id": "PH3.2  so run 1's index-aligned 133 compared non-corresponding sites",
+      "ok": true,
+      "detail": "run1 reported 133 movers between arrays of 141 and 226"
+    },
+    {
+      "id": "PH3.3  the DESTRUCTION direction is confirmed: every keyed member of G moves out under the cripple",
+      "ok": true,
+      "detail": "G keyed 59 · of those moved 59"
+    },
+    {
+      "id": "PH3.4  and the cripple ALSO changes the population, which no registered control predicted",
+      "ok": true,
+      "detail": "85 direct-tail sites re-admitted, equal to G's 85 exclusions"
+    },
+    {
+      "id": "PH4.1  declaration and comparison are in the same file",
+      "ok": true,
+      "detail": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts"
+    },
+    {
+      "id": "PH4.2  the declaration is a NESTED type argument",
+      "ok": true,
+      "detail": "ta=\"string, Set<string>\""
+    },
+    {
+      "id": "PH4.3  the moved row lands MAP-BOUND",
+      "ok": true,
+      "detail": "MAP-BOUND/OTHER-N"
+    },
+    {
+      "id": "PH4.4  and its DIRECTION is not INVARIANCE, so unit-521's false-green hazard column stays empty",
+      "ok": true,
+      "detail": "direction OTHER-N — the hazard is (MAP-BOUND and INVARIANCE)"
+    },
+    {
+      "id": "PH4.5  a moved row is not a bought hazard: the cure's hazard purchase is 0",
+      "ok": true,
+      "detail": "0 of 1 movers enter the hazard column"
+    },
+    {
+      "id": "PH5.1  the subject's own verdict literals, read off its branches",
+      "ok": true,
+      "detail": "[\"INVARIANCE\",\"CHANGE\",\"EMPTY\",\"OTHER-N\"]"
+    },
+    {
+      "id": "PH5.2  `.size > 0` is EMPTY under the subject's own function, not CHANGE",
+      "ok": true,
+      "detail": "direction('>', 0) === \"EMPTY\""
+    },
+    {
+      "id": "PH5.3  so K8 still establishes what it was for — the cure does not touch direction",
+      "ok": true,
+      "detail": "PUB OTHER-BOUND/EMPTY · N MAP-BOUND/EMPTY"
+    }
+  ],
+  "spurious": {
+    "key": "scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:12242",
+    "window": "new Map<string, Array<{ file: string; line: number; text: string }>>();\n  for (const f of files) {\n    const masked = maskComments(fs.readFileSync(f, '    '));\n    masked.split('  ').forEach((line, i) => {\n      for (con",
+    "span": {
+      "ok": false,
+      "why": "semicolon at depth"
+    }
+  },
+  "aborted": [
+    {
+      "path": "scripts/probe-accepted-multipart-allocation.mts",
+      "line": 340,
+      "off": 16896,
+      "why": "semicolon at depth",
+      "text": "new Map<string, { deltaBytes: number; ms: number; multiple: number }>();\nfor (const [stage"
+    },
+    {
+      "path": "scripts/probe-round170-floor-frequency.mts",
+      "line": 370,
+      "off": 17865,
+      "why": "semicolon at depth",
+      "text": "new Map<string, { total: number; floored: number }>();\nfor (const r of rows) {\n  const key"
+    },
+    {
+      "path": "scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts",
+      "line": 218,
+      "off": 12242,
+      "why": "semicolon at depth",
+      "text": "new Map<string, Array<{ file: string; line: number; text: string }>>();\n  for (const f of "
+    },
+    {
+      "path": "scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts",
+      "line": 251,
+      "off": 16431,
+      "why": "semicolon at depth",
+      "text": "new Map<string, { n: number; gate: number }>();\n  for (const f of logFiles) {\n    const k "
+    },
+    {
+      "path": "scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts",
+      "line": 267,
+      "off": 17294,
+      "why": "semicolon at depth",
+      "text": "new Map<string, { n: number; gate: number }>();\n  for (const f of since) {\n    const k = s"
+    }
+  ],
+  "abortedKinds": {
+    "semicolon at depth": 5
+  },
+  "cripple": {
+    "gPopulation": 141,
+    "gExclusions": 85,
+    "cripplePopulation": 226,
+    "crippleExclusions": 0,
+    "indexAlignedReported": 133,
+    "identityKeyedMovers": 59,
+    "onlyInCripple": 85,
+    "movedFrom": {
+      "SET-BOUND": 46,
+      "MAP-BOUND": 13
+    }
+  },
+  "member": {
+    "decl": {
+      "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "off": 30305,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<string>",
+      "name": "importTargets",
+      "sizeReads": 2,
+      "litCmps": [
+        ">= 3"
+      ],
+      "line": 535
+    },
+    "mover": {
+      "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "line": 570,
+      "off": 31984,
+      "from": "OTHER-BOUND/OTHER-N",
+      "to": "MAP-BOUND/OTHER-N",
+      "receiver": "importTargets"
+    },
+    "directionOfMover": "OTHER-N"
+  },
+  "k8": {
+    "verdicts": [
+      "INVARIANCE",
+      "CHANGE",
+      "EMPTY",
+      "OTHER-N"
+    ],
+    "derived": "EMPTY"
+  }
+}
