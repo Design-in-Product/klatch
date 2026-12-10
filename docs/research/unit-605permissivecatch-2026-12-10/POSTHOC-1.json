@@ -1,0 +1,1365 @@
+{
+  "unit": "unit-605permissivecatch-2026-12-10",
+  "posthoc": 1,
+  "reads": "run 1 capture 62d81197, not reopened",
+  "fixtures": [
+    {
+      "name": "closing tag alone — survives, because a regex cannot cross a newline",
+      "catchSurvives": true,
+      "stripped": "const a = <p>hi</p>;\nfoo().catch(() => setX([]));\n"
+    },
+    {
+      "name": "closing tag + a later slash on the SAME line — the defect",
+      "catchSurvives": true,
+      "stripped": "const a = <p>{x.split(' ').pop()}</p>;\nfoo().catch(() => setX([]));\nconst keep = 1;\n"
+    },
+    {
+      "name": "apostrophe in JSX prose — the same ending by a different route",
+      "catchSurvives": false,
+      "stripped": "const a = <p>don'      \n                            \n"
+    }
+  ],
+  "corpus": {
+    "files": 20,
+    "totalLines": 7371,
+    "blankedLines": 896
+  },
+  "lost": {
+    "method_in_live_code": 2,
+    "block_in_live_code": 0,
+    "method_in_comments": 0,
+    "block_in_comments": 0
+  },
+  "run1_population": {
+    "kMethod": 30,
+    "kBlock": 38,
+    "handlers": 68
+  },
+  "rows": [
+    {
+      "file": "App.tsx",
+      "lines": 739,
+      "blankedLines": 56,
+      "rawMethod": 18,
+      "strippedMethod": 18,
+      "lostMethod": [],
+      "rawBlock": 15,
+      "strippedBlock": 15,
+      "lostBlock": []
+    },
+    {
+      "file": "api/client.ts",
+      "lines": 823,
+      "blankedLines": 122,
+      "rawMethod": 1,
+      "strippedMethod": 1,
+      "lostMethod": [],
+      "rawBlock": 9,
+      "strippedBlock": 9,
+      "lostBlock": []
+    },
+    {
+      "file": "components/ChannelSettings.tsx",
+      "lines": 612,
+      "blankedLines": 168,
+      "rawMethod": 6,
+      "strippedMethod": 4,
+      "lostMethod": [
+        261,
+        275
+      ],
+      "rawBlock": 2,
+      "strippedBlock": 2,
+      "lostBlock": []
+    },
+    {
+      "file": "components/ChannelSidebar.tsx",
+      "lines": 1015,
+      "blankedLines": 228,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 1,
+      "strippedBlock": 1,
+      "lostBlock": []
+    },
+    {
+      "file": "components/CrossRefStrip.tsx",
+      "lines": 31,
+      "blankedLines": 4,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/EntityManager.tsx",
+      "lines": 393,
+      "blankedLines": 32,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/ExportReviewPanel.tsx",
+      "lines": 417,
+      "blankedLines": 9,
+      "rawMethod": 1,
+      "strippedMethod": 1,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "lines": 1531,
+      "blankedLines": 140,
+      "rawMethod": 3,
+      "strippedMethod": 3,
+      "lostMethod": [],
+      "rawBlock": 7,
+      "strippedBlock": 7,
+      "lostBlock": []
+    },
+    {
+      "file": "components/MarkdownContent.tsx",
+      "lines": 206,
+      "blankedLines": 5,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/MessageInput.tsx",
+      "lines": 319,
+      "blankedLines": 28,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/MessageList.tsx",
+      "lines": 512,
+      "blankedLines": 24,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "components/ProjectSettings.tsx",
+      "lines": 294,
+      "blankedLines": 3,
+      "rawMethod": 2,
+      "strippedMethod": 2,
+      "lostMethod": [],
+      "rawBlock": 4,
+      "strippedBlock": 4,
+      "lostBlock": []
+    },
+    {
+      "file": "hooks/useModels.ts",
+      "lines": 72,
+      "blankedLines": 20,
+      "rawMethod": 1,
+      "strippedMethod": 1,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "hooks/useStreams.ts",
+      "lines": 133,
+      "blankedLines": 9,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "utils/extractFilename.ts",
+      "lines": 64,
+      "blankedLines": 18,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    },
+    {
+      "file": "utils/jitSeat.ts",
+      "lines": 52,
+      "blankedLines": 30,
+      "rawMethod": 0,
+      "strippedMethod": 0,
+      "lostMethod": [],
+      "rawBlock": 0,
+      "strippedBlock": 0,
+      "lostBlock": []
+    }
+  ],
+  "stripSourceReaders": [
+    {
+      "file": ".round369/origin-sweep.d.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round369/origin-sweep.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round377/drive-precure.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round377/labels.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round379/copies/control.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round379/copies/no-difference.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round379/copies/not-nested.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round379/rederive-378-s3-table.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round381/feasibility.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round381/head-subject.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round383/grade-the-class.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round385/probe.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round385/trace.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": ".round391/census.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round352-valuation-leg-key.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round370-instruments/characterisation-sweep-lib.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round376-instruments/convert-r375-section-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round378-instruments/census-named-source-bindings.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round378-instruments/grade-b3-known-positive.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round380-instruments/grade-b1-under-rekeys.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round381-instruments/grade-the-history-clause-and-the-nesting-conjunct.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round383-instruments/grade-the-binding-class.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round384-instruments/grade-the-near-miss-attribution.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round385-instruments/grade-the-sentence-against-the-literals.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round386-instruments/grade-the-monotonicity-claim.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round389-instruments/grade-the-census-key-and-the-asymmetric-pins.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/round391-instruments/grade-the-machine-state-conjunct-and-the-floor-of-the-explicit-cure.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/round399-instruments/census-the-named-binding-form.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round400-instruments/regrade-the-file-scoped-guard.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round401-instruments/census-the-branch-polarity-axis.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round402-instruments/hand-read-the-unguarded.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round402-instruments/key-from-round400.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round405-instruments/census-the-pin-population.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round406-instruments/hand-read-the-inline-seven.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round407-instruments/census-the-fixture-as-string-class.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round408-instruments/stratify-the-live-interval.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round409-instruments/census-the-hand-typed-known-positive.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round410-instruments/census-the-wrapped-call-and-the-body-granularity.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round411-instruments/cure-the-wrapped-call-and-the-body-key.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round411-instruments/list-the-declarations-under-the-409-key.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round412-instruments/resolve-the-ternary-and-reconstruct-the-nine.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round413-instruments/attack-g7-and-grade-the-branch-layer.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round413-instruments/his412-prefix.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round414-instruments/grade-the-refusing-half-and-reconcile-the-ten.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round414-instruments/mine412-prefix.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round415-instruments/census-the-index-keyed-population.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/grade-the-convention-gate.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/his412-prefix.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/mutant-m1-refused-false-on-success.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/mutant-m2-refusal-key-renamed.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/mutant-m3-control-message-reworded.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round430-instruments/refusal-convention.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round432-instruments/grade-the-two-cures.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round432-instruments/precure-refusal-convention.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round434-instruments/precure-refusal-convention.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round436-instruments/cripple-and-regrade.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round436-instruments/precure-refusal-convention.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round438-instruments/precure-refusal-convention.sliced.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round449-instruments/probe-the-argument-shapes.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round449-instruments/resolve-the-variable-write-targets.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round454-instruments/probe1-grade-the-b2a-counterfactual.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-307c4-blast-radius-2026-10-27/cell-mechanism.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-307c4-blast-radius-2026-10-27/recon.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464cell-2026-11-02/grade-cell.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464conj-2026-11-03/grade-conj.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/grade-the-steal-cures.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464cure3-2026-11-01/subject.pre.drive-the-steal.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464dir-2026-11-02/across-one-operator-v2.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464dir-2026-11-02/across-one-operator.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464dir-2026-11-02/slice-closure.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464dir-2026-11-02/slice-spans.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464immov-2026-11-03/grade-immov.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464order-2026-11-02/grade-order.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464steal-2026-11-01/drive-the-steal.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-464t2-keychoice-2026-10-28/grade-the-surface-predicate.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465declprose-2026-11-08/measure-declpop.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465expect-2026-11-08/census-arm-positions.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465expect-2026-11-08/census-cross-file-expect-pins.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465guard-2026-11-08/census-registry-bangs.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465guard-2026-11-08/drive-guard.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465guard374-2026-11-08/census-guard374.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465guard374-2026-11-08/drive-cells.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465guard375-2026-11-09/grade.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465p12site-2026-11-14/arm-p12site-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465rekey374-2026-11-09/grade.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465rekey377-2026-11-09/grade-the-headline-rekey.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465route375-2026-11-09/scratch/cur-child-mutantpath.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465route375-2026-11-09/scratch/pre-child-mutantpath.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-465route375-2026-11-09/scratch/sweep-mutant-pre.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-466reasontok-2026-11-15/arm-reasontok-c.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-466rhscap-2026-11-14/arm-rhscap-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-466rhscap-2026-11-14/arm-rhscap-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-467importprice-2026-11-16/arm-importprice-a.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-467importroute-2026-11-16/arm-importroute-a.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-467importroute-2026-11-16/arm-importroute-b.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-467rawjson-2026-11-16/arm-rawjson-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-467rawjson-2026-11-16/arm-rawjson-c.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-470bodyslice-2026-11-17/arm-bodyslice-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-474sweptmagnitude-2026-11-17/arm-sweptmag-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-475arrowrefusal-2026-11-18/arm-arrowrefusal-a.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-475arrowrefusal-2026-11-18/drive2-diagnose.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-476phantomdenom-2026-11-18/arm-phantomdenom-a.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-476phantomdenom-2026-11-18/precure/decl-body.precure.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.cur.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-477ddlcolumns-2026-11-18/.tmp-precure-decl-body.mjs.pre.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-477ddlcolumns-2026-11-18/arm-c-pinfigures.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-479braceslicekeys-2026-11-18/arm-braceslicekeys-a.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-479braceslicekeys-2026-11-18/arm-braceslicekeys-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-479braceslicekeys-2026-11-18/locality-probe.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-480guardorder-2026-11-18/arm-b.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-480guardorder-2026-11-18/arm.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-480guardorder-2026-11-18/scratch/decl-body.swapped.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-481disjunctiononly-2026-11-18/arm-disjunctiononly.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-481disjunctiononly-2026-11-18/probe-round401-sites.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-482floorceiling-2026-11-19/arm.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-482floorceiling-2026-11-19/posthoc-name-the-sites.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-482floorceiling-2026-11-19/posthoc-quoted-fixtures.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-482floorceiling-2026-11-19/posthoc-string-bodies.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-483columnnarrow-2026-11-19/arm-columnnarrow.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-483columnnarrow-2026-11-19/posthoc-name-the-survivors.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/arm.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/cripple-span-extension.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-drift-cured.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/posthoc-readings-unmoved.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.CRIPPLED.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-484popnarrow-2026-11-19/scratch/strip-source.OLD.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-486markerstale-2026-11-19/arm-markerstale.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-486markerstale-2026-11-19/posthoc-whose-seven.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-487markerreport-2026-11-19/cripple-dead-marker-key.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-487markerreport-2026-11-19/drive0.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-487markerreport-2026-11-19/posthoc-declared-vs-quoted.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-489markedrekey-2026-11-20/cripple-marked-rekey.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-491partitionbuild-2026-11-20/cripple-partitionbuild.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-500trackedcomplement-2026-11-22/arm-tracked-complement.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-511readcountname-2026-11-24/confirm-landed.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-512matchersubject-2026-11-24/posthoc-rename-kp.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-517branchorder-2026-11-25/posthoc-hazard.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-519positionblindkey-2026-11-25/diag-prefilter.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-519positionblindkey-2026-11-25/posthoc-overadmission.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-521setsizefalsegreen-2026-11-26/arm-setsizefalsegreen.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-521setsizefalsegreen-2026-11-26/posthoc-two-mechanisms.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-522lengthasbytes-2026-11-26/arm-lengthasbytes.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-522lengthasbytes-2026-11-26/posthoc-which-133.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-523indirectsize-2026-11-26/posthoc-unkeyed-and-ceiling.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-524sixtyvsfiftyfour-2026-11-26/arm-sixtyvsfiftyfour.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-526fiftyeight-2026-11-26/arm-fiftyeight.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-528prefixform-2026-11-27/posthoc-four-mechanisms.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-529defaultparam-2026-11-27/posthoc-key-collision.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-530compose-2026-11-27/arm-compose.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-530compose-2026-11-27/posthoc-serieskey.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-531conserve-2026-11-27/posthoc-drift-attribution.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-532orphan-2026-11-27/arm-orphan.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-532orphan-2026-11-27/posthoc-orphan-interaction.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-534unsound-2026-11-28/probe-N-choice.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-535sound-2026-11-28/arm-sound.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-535sound-2026-11-28/posthoc-attribute-drift.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-536destructure-2026-11-28/arm-destructure.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-536destructure-2026-11-28/posthoc-k3-retoken.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-536destructure-2026-11-28/probe-destructure-baseline.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-538arrival-2026-11-28/attribute-excluded-tails.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-539regime-2026-11-29/posthoc-three-mechanisms.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-539regime-2026-11-29/regime.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-540regrade-2026-11-29/posthoc-direction-axis.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-540regrade-2026-11-29/regrade-68.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-541sixthrow-2026-11-29/posthoc-immediate-consumer.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-541sixthrow-2026-11-29/sixthrow.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-542consumerlabel-2026-11-29/posthoc-the-eighth.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-543marginofone-2026-11-29/marginofone.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-544forinit-2026-11-29/forinit.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-544forinit-2026-11-29/posthoc-which-grouping-can-hold-a-guard.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-545curedkey-2026-11-30/curedkey.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-545curedkey-2026-11-30/posthoc-what-the-cure-costs.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-546bracelessbody-2026-11-30/bracelessbody.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-546bracelessbody-2026-11-30/posthoc-stmt-path-cannot-be-right.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-547stmtpath-2026-11-30/posthoc-whose-fixture-gives-the-identity-teeth.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-547stmtpath-2026-11-30/stmtpath.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-548viafield-2026-11-30/viafield.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-549viacure-2026-11-30/viacure.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-550anchorshadow-2026-11-30/anchorshadow.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-551shadowwiden-2026-12-01/shadowwiden.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-552regimeword-2026-12-01/regimeword.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-556rawjsonseam-2026-12-01/seam.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-557seamreach-2026-12-02/posthoc-2-derived-not-typed.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-557seamreach-2026-12-02/posthoc-3-method-not-path.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-558stripexport-2026-12-02/posthoc-1-kp-for-the-difference.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-558stripexport-2026-12-02/posthoc-2-bound-under-the-stripper.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-558stripexport-2026-12-02/stripexport.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-589vocab-2026-12-07/addendum-position-preserving-slot.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-589vocab-2026-12-07/captures/sliced-reader.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-589vocab-2026-12-07/vocab.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-592cwdshorthand-2026-12-08/addendum-pinned-equivalence.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-592cwdshorthand-2026-12-08/captures/sliced-reader.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-592cwdshorthand-2026-12-08/cwdshorthand.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-598unionslot-2026-12-09/unionslot.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-599mapgeneric-2026-12-09/drive.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-599mapgeneric-2026-12-09/posthoc-why-k7-failed-and-what-the-cure-can-never-reach.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-601nestedtypeargs-2026-12-09/posthoc2-my-scanner-undercounts-and-the-published-ten-is-exact.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "docs/research/unit-605permissivecatch-2026-12-10/arm-permissivecatch.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "docs/research/unit-605permissivecatch-2026-12-10/posthoc-stripsource-blanks-tsx.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "packages/server/src/__tests__/round259-the-shared-source-reader.test.ts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/characterisation-markers.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/decl-body.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/probe-source-constants.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/skipped-shape-census.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/strip-source.d.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/strip-source.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/lib/tree-fingerprint.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-import-sites.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round224-a-skip-must-not-summarise-as-a-pass.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round245-the-shared-lib-coverage-floor.mts",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round255-the-comment-shadow-mutations.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round257-the-scanner-had-no-model-of-interpolation.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round283-the-classification-theseus-asked-for-exists-and-it-has-been-red-since-yesterday.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round285-the-promotion-path-and-the-two-detectors-that-were-returning-a-smaller-number.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round289-the-deferred-breakdown-is-derived-and-the-sidecar-signature-is-not-evidence-of-no-write.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round296-the-net-split-is-priced-at-zero-and-literal-only-cannot-tell-a-corpus-from-an-argv.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round305-a-refusal-the-reader-could-not-check-can-now-print-its-own-site.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round307-the-return-half-is-gradeable-the-parameter-half-is-any-and-the-arity-check-covers-fourteen-of-eighteen.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/probe-round310-the-eighteen-file-backlog-is-three-harness-shapes-and-two-are-near-mechanical.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round311-the-nearer-of-argus-two-candidates-is-the-one-that-drops-a-failure-and-a-kind-field-is-what-breaks-it.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round322-the-deferred-magnitude-audit-is-clean-and-eight-censused-probes-freeze-the-one-figure-they-cannot-report.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round324-the-skips-figure-has-four-states-and-the-two-no-arm-claims-are-where-a-lowercase-channel-lands.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round325-the-fourth-exit-shape-returns-zero-and-restaging-an-inflated-pin-promotes-measurements-to-hard-checks.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round372-the-rows-are-keyed-on-the-limb-and-the-contradiction-is-latent.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round373-the-red-hint-legs-ran-backwards-from-their-witnesses.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/promote-probes.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/sweep-probes.d.mts",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/sweep-probes.mjs",
+      "mentionsTsx": false
+    },
+    {
+      "file": "scripts/verify-decl-body-slicers.mjs",
+      "mentionsTsx": true
+    },
+    {
+      "file": "scripts/verify-tsx-guard.mjs",
+      "mentionsTsx": true
+    }
+  ]
+}

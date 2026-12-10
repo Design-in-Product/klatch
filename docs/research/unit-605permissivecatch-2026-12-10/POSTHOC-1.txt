@@ -1,0 +1,56 @@
+unit-605 POST-HOC 1 — stripSource over .tsx: what run 1 could not see
+
+mechanism, on fixtures:
+  SURVIVES  closing tag alone — survives, because a regex cannot cross a newline
+  SURVIVES  closing tag + a later slash on the SAME line — the defect
+  LOST      apostrophe in JSX prose — the same ending by a different route
+
+corpus: 20 files, 7371 lines, 896 non-empty lines blank in the stripped reading
+
+LOST FROM RUN 1's POPULATION (live code, not comments):
+  .catch(  raw-but-not-stripped: 2   (run 1 K-METHOD was 30)
+  catch{   raw-but-not-stripped: 0   (run 1 K-BLOCK  was 38)
+  (in comments, correctly dropped: 0 method · 0 block)
+
+per file (only files with blanked lines or lost occurrences):
+  App.tsx  lines 739 · blanked 56 · .catch 18/18 · catch{ 15/15
+  api/client.ts  lines 823 · blanked 122 · .catch 1/1 · catch{ 9/9
+  components/ChannelSettings.tsx  lines 612 · blanked 168 · .catch 4/6 · catch{ 2/2 · lost .catch at 261,275
+  components/ChannelSidebar.tsx  lines 1015 · blanked 228 · .catch 0/0 · catch{ 1/1
+  components/CrossRefStrip.tsx  lines 31 · blanked 4 · .catch 0/0 · catch{ 0/0
+  components/EntityManager.tsx  lines 393 · blanked 32 · .catch 0/0 · catch{ 0/0
+  components/ExportReviewPanel.tsx  lines 417 · blanked 9 · .catch 1/1 · catch{ 0/0
+  components/ImportDialog.tsx  lines 1531 · blanked 140 · .catch 3/3 · catch{ 7/7
+  components/MarkdownContent.tsx  lines 206 · blanked 5 · .catch 0/0 · catch{ 0/0
+  components/MessageInput.tsx  lines 319 · blanked 28 · .catch 0/0 · catch{ 0/0
+  components/MessageList.tsx  lines 512 · blanked 24 · .catch 0/0 · catch{ 0/0
+  components/ProjectSettings.tsx  lines 294 · blanked 3 · .catch 2/2 · catch{ 4/4
+  hooks/useModels.ts  lines 72 · blanked 20 · .catch 1/1 · catch{ 0/0
+  hooks/useStreams.ts  lines 133 · blanked 9 · .catch 0/0 · catch{ 0/0
+  utils/extractFilename.ts  lines 64 · blanked 18 · .catch 0/0 · catch{ 0/0
+  utils/jitSeat.ts  lines 52 · blanked 30 · .catch 0/0 · catch{ 0/0
+
+other readers of this lib in the tree: 286 (23 mention .tsx or packages/client)
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs
+  docs/research/round391-instruments/grade-the-machine-state-conjunct-and-the-floor-of-the-explicit-cure.mjs
+  docs/research/unit-475arrowrefusal-2026-11-18/arm-arrowrefusal-a.mjs
+  docs/research/unit-475arrowrefusal-2026-11-18/drive2-diagnose.mjs
+  docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs
+  docs/research/unit-477ddlcolumns-2026-11-18/arm-c-pinfigures.mjs
+  docs/research/unit-479braceslicekeys-2026-11-18/arm-braceslicekeys-a.mjs
+  docs/research/unit-484popnarrow-2026-11-19/posthoc-readings-unmoved.mjs
+  docs/research/unit-487markerreport-2026-11-19/posthoc-declared-vs-quoted.mjs
+  docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs
+  docs/research/unit-490partitionformat-2026-11-20/arm-partitionformat.mjs
+  docs/research/unit-500trackedcomplement-2026-11-22/arm-tracked-complement.mjs
+  docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs
+  docs/research/unit-605permissivecatch-2026-12-10/arm-permissivecatch.mjs
+  docs/research/unit-605permissivecatch-2026-12-10/posthoc-stripsource-blanks-tsx.mjs
+  scripts/probe-import-sites.mjs
+  scripts/probe-round245-the-shared-lib-coverage-floor.mts
+  scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts
+  scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts
+  scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts
+  scripts/probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts
+  scripts/verify-decl-body-slicers.mjs
+  scripts/verify-tsx-guard.mjs
