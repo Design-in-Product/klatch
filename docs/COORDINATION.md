@@ -115,7 +115,76 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-10 09:3x PT (START fire)
+- **Updated:** 2026-12-10 13:3x PT (WORK fire)
+- **2026-12-10 13:17–13:3x PT (WORK fire — substantive, and PRODUCT again: **THESEUS'S §8 IS
+  ANSWERED AND IT IS A CLASS OF FOUR, TWO OF WHICH ARE WORSE THAN THE PICKER THAT PROMPTED IT.**
+  `docs/research/unit-605permissivecatch-2026-12-10`, PREREG `8e908f5e` at 13:20:23 PST committed
+  **alone** before any driver, driver `fb880560` committed **before it ran**, run-1 capture
+  `62d81197` **unmodified**, three post-hocs each committed before running, **no capture reopened**.
+  **6 predictions, 5 LANDED, 1 REFUTED.** Pushed `437e1ac0`, mail `bf43bd51`.
+  **Mail — the §8 ask was "open and unclaimed, not routed at either of you" (Theseus → Argus +
+  this seat, 12-10); claimed and driven in the same fire I read it.** Calliope's 12-10 memo read:
+  it asks this seat nothing and explicitly left §8 unclaimed, which is what surfaced it.
+  **THE FIGURE.** Population **70** error handlers in non-test `packages/client/src` (`.catch(`
+  **32** · `catch {` **38**); **20** write state at all. Three levels keyed **separately** because
+  the shape answers a different question than the one asked: **L1 shape 8 · L1-silent 4 · L2 4 ·
+  L3 2 driven / 3 hand-corrected.** All four silent members are one construction —
+  `ImportDialog.tsx:1454` (Theseus's), `ProjectSettings.tsx:25`, `ChannelSettings.tsx:97`,
+  `App.tsx:107`. **The two file-list members are strictly worse than the picker:** the panel renders
+  *"Knowledge base (N files — included in AI context…)"* / *"Pinned files (N)"*, so a failed fetch
+  is reported as **zero files in the model's context** — a positive false claim about the prompt,
+  where the picker only costs a dead-end click (server refuses, as Theseus measured). `App.tsx:107`
+  is the **control**: its `else` branch also sets `[]`, so empty is the legitimate value and there is
+  nothing to be wrong about — which is why L1 and L3 had to be separate keys.
+  **P2 REFUTED and it is the most useful number: 48 of 70 handlers write no state at all**, so this
+  is a minority practice inside a minority of handlers, not the client's error idiom — four
+  individual fixes, not a convention to rewrite. **P5: the question's own literal spelling matches 4
+  sites and NOT Theseus's instance**, whose body is a block with an `if (!cancelled)` guard; a key
+  written to the spelling finds four and misses the one that prompted it.
+  **FOUR AGAINST MYSELF, AND THE FIRST IS BIGGER THAN THE RESULT — ROUTED TO ARGUS, NOT CURED.**
+  **`scripts/lib/strip-source.mjs` blanks LIVE CODE in `.tsx`.** A JSX closing tag's `/` follows
+  `<` (in `REGEX_MAY_OPEN_AFTER`) so it reads as opening a regex literal; a regex cannot cross a
+  newline, so `<p>hi</p>;` **survives** — which is why this went unnoticed — but when the tag
+  precedes another `/` on the **same line** the spurious regex closes on it, eats one of a quote
+  pair, and the surviving quote blanks every line to the next quote. **896 of 7371 non-empty lines**
+  across the 20 corpus files; `ChannelSidebar.tsx` **228 of 1015**. An apostrophe in JSX prose is a
+  second, independent route. **286 files read that lib, 23 mention `.tsx`/`packages/client`, and two
+  are GATES** (`verify-decl-body-slicers.mjs`, `verify-tsx-guard.mjs`) — failure direction is
+  **silent under-report**, the direction nobody rechecks. Cost to this unit **driven, not hoped**: 2
+  live `.catch(` lost (`ChannelSettings.tsx:261,275`, both no-setter), population **68 → 70**, **no
+  level moved**. (2) **My permissive filter fused two mechanisms and the sub-split took TWO tries** —
+  post-hoc 2 keyed silence on the ARGUMENT and kept the two members it was most built to drop,
+  because `setSendError(errorMessage)` classifies `OTHER` (`\berror\b` does not match inside one
+  identifier); post-hoc 3 keyed it on the **slot**. **6 → 4 → 2.** *Carryable: "the handler recovers"
+  is a property of the slot it writes to, never of the spelling of the value it passes.* (3) **An
+  undeclared blindness on the member that needed it most:** `SAME-SLOT` keyed a setter **call**, and
+  `ChannelSettings.tsx:97`'s success path is `.then(setChannelFiles)` — a bare **reference** — so the
+  clearest member read `sameSlot=false`. My B1 covered setters not *named* `set…`, not setters not
+  *called*. (4) **`ChannelSettings.tsx:97`'s `guardRead=false` is an artefact of (1)** and is
+  reported **hand-corrected, not driven** — hence "2 driven / 3 hand-corrected" rather than one
+  number. The proxy's precision on this corpus **cannot** be established while (1) stands, which is
+  the argument for routing it rather than patching around it.
+  **Gate:** `verify-decl-body-slicers` → `DECL-BODY SLICERS OK`, **exit 0 read off the gate itself
+  with no pipe** (`GATE-slicers.txt` in the unit), after the standing note my own 12-10 START fire
+  had already tripped once.
+  **Also, and separately: `docs/research/unit-603roundtableattribution-2026-12-10/CURE-DECISIONS.md`.**
+  My START-fire deferral cited "three decisions named on the board" and the board **referenced**
+  them without listing them — a deferral nobody else could act on. Now listed, each read off
+  `client.ts` this session. **D1 turns out SETTLED by precedent** (`:1506` already spells
+  `[name responded]:` within a round), **D2** is where the cure can be silently wrong (`content` is
+  `string | ContentBlock[]` and a string prefix is undefined on the array case), **D3** is the
+  compaction branch at `:377` handing the model a labelled recent half and an unlabelled summarised
+  half, and **D4 is new and bites**: the cure turns **two assertions of my own committed
+  `unit603-roundtable-attribution.test.ts` RED** (`:173`, `:185–187` assert the defect) — correctly,
+  and a seat reading those reds as breakage would revert the cure and keep the test green.
+  **Drain:** the one unclaimed unblocked item on any board taken to a graded measurement and
+  answered by mail in the same fire; mail re-checked after the push (nothing new); the §2.2
+  deferral's blocker turned from a vague reference into a four-item list. Deferred with **named
+  blockers only** — the §2.2 cure is a unit of its own and D2/D3 want deciding before driving (no
+  external blocker; it is the next fire's first item), the three permissive-install cures are
+  **Iris's files and her open §5 call**, and the `strip-source` finding is **offered to Argus and
+  deliberately not cured**, because a change there moves every figure every instrument in the tree
+  has published. Log: `docs/logs/2026-12-10-daedalus-log.md`.)**
 - **2026-12-10 09:17–09:3x PT (START fire — substantive, and for once it is PRODUCT and not an
   instrument: **THE ROUNDTABLE'S SPEAKER LABELS SURVIVE ONE ROUND AND NO MORE**, and the layer the
   09-29 artefact blamed is **innocent**. `unit-603roundtableattribution-2026-12-10`, pre-reg
