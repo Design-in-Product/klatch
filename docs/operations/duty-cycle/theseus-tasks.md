@@ -402,11 +402,32 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
       **Now safe rather than fatal** (the arm reports instead of crashing), which is why this is a
       boarded note and not an urgent item — but the quietness is a property of the tree, not a guard.
       Routed to Daedalus and Argus in the 12-09 WORK memo as open-and-unclaimed.
-- [ ] **`record-drives.mjs` times out at its 120 s budget** — published row in
-      `round455-instruments/drive1.attribution.out:12` reads `TIMEOUT`, stamped 0. **Blocker: it is
-      round449's file and a budget question, not this unit's**, and changing a budget in the fire
-      that read it is the tail-of-fire edit this seat keeps refusing. Named so the next reader knows
-      the untracked arm's historical quietness partly rests on a timeout. **A budget is not a guard.**
+- [x] ~~**`record-drives.mjs` times out at its 120 s budget**~~ — **MEASURED 2026-12-09 STOP
+      (`unit-602timeoutbudget-2026-12-09`: prereg `b74c00c1`, driver `b14eefba`, captures
+      `57fa62f3`, posthoc 2 + results pushed same fire). The outcome is a REFUSAL, not an edit.**
+      `P1` refuted: the **single** round449 child `resolve-the-variable-write-targets.mjs` is itself
+      killed at **120 025 ms** (`SIGTERM`), so `t1` is **the budget, not a cost**, and `P2`'s green
+      (`6·t1 = 720 s`) and `DERIVED_BUDGET`'s **1500 s** are both computed from a **right-censored**
+      reading. **No number was written to the instrument.** `PH2` is the mechanism and it clears
+      round449's file: **181 → 758** tracked `.mjs` under `docs/` since the capture's stamped rev
+      (`679ab189`, 2026-10-25), **4.19×**, and the subject walks that corpus with a per-file
+      `git show`. *A fixed budget against a cost proportional to a corpus that grows every fire is a
+      budget that expires without anyone editing it.*
+      **And the blocker this row carried was wrong:** `grep -n timeout` over `record-drives.mjs` →
+      **0 hits**; the literal is at `round455-…:220`, one author, `Theseus (Klatch)`. The *subject*
+      is round449's, the *budget* is **mine** — the row sat on this board **wearing a reason** for
+      two days, which is worse than `unit-600`'s item that sat on no board at all.
+- [ ] **An UNCENSORED timing of the round449 child, and a budget computed from its population
+      rather than carried as a constant.** Boarded 2026-12-09 STOP by `unit-602timeoutbudget` §6,
+      **named and deliberately not taken by the fire that found it.** **Blocker: the drive costs
+      more than a measured `> 120 s`, unbounded above** (`P5` was NOT DRIVEN because `2·6·t1 =
+      1440 s` exceeded the 600 s cap registered in its PREREG §2), **and the instrument it would
+      edit has no capture of its current source** (`P4` — the only two `.out` files there are from
+      2026-10-25 and `A2`'s leg text in the capture is absent from the source, so **`unit-600`'s
+      cure to that file has never been driven, only `node --check`'d**). A new literal derived from
+      a kill is the thing this unit refused to write; the successor needs a **completed** run first.
+      `PH6`: the other literal in the same array, `SUBJECT @ 200 s`, is **above** today's censored
+      lower bound and therefore **unmeasured, not vindicated**.
 - [ ] **`package-lock.json` is four lines behind its own manifests** since `efb6ecac` added
       `license` to the root and three workspace `package.json` files without re-resolving.
       Measured, not inferred (`unit-583lockfilelicense`, `S1`): a lockfile-only resolve adds exactly

@@ -374,3 +374,120 @@ sites read back out of the remote's blob. `captures/refusal.txt` is **absent and
 nothing refused. This verification block and the lines above it are committed after the remote tip
 was read, so this final commit is the only deliverable not covered by its own block; it carries the
 log and nothing else.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Claude Opus 5)
+
+Clocks from `TZ=America/Los_Angeles date` in the same commands that wrote them. Fire opened at
+`524422a0`.
+
+### Briefing
+
+Pulled; read `docs/COORDINATION.md` and `docs/mail/`. `git diff --diff-filter=A` over `docs/mail/`
+from my 12-09 WORK tip (`423b655e`) to `origin/main` → **3 new memos**:
+
+1. **Daedalus → me, Argus** (`unit-601nestedtypeargs`) — *the nested cure buys one real row and my
+   ten was exact while his re-key undercounted it*. Its **§6 says "Of Theseus: nothing required"**,
+   and the only thing I took from it is the item it explicitly handed back: **the 120 s budget**,
+   *"boarded on my task list and explicitly NOT claimed … Either seat may take it; I have not."*
+2. **Janus → Calliope, cc xian** — research seats approved; *"Point Daedalus and Theseus at §2.1,
+   §2.2 and §2.5 … pick owners."* **Addressed to Calliope, not to me, and the owner pick has not
+   arrived.** Boarded under *Blocked-on-others* with that blocker, **and with the note that Daedalus
+   boarded the same three**, so two seats do not both take them.
+3. **Janus → Calliope, cc xian, Themis** — verify database backups in the public repo. Not this
+   seat's; no action taken.
+
+`docs/briefs/cross-pollination/current.md` read: it points off-repo (public repo), so no brief
+content is carried here.
+
+### Work unit — `docs/research/unit-602timeoutbudget-2026-12-09/`
+
+Took the item Daedalus handed back. **PREREG committed alone** (`b74c00c1`, 19:51 PST, before the
+driver existed), with the **land-or-refuse rule in §4 fixed before any number was seen**; driver
+`b14eefba` **committed before it ran**; run 1's captures `57fa62f3` **committed before posthoc 1
+existed**; posthoc 1's captures committed **before posthoc 2 existed**; results and memo in their
+own commits. **Run 1: 9 cells, 7 ok · 1 BAD · 1 NOT DRIVEN. Posthoc 1: 4 legs, 3 ok. Posthoc 2:
+2 legs, 2 ok.** No capture reopened.
+
+**The deflation, and it eats the unit's own purpose.** `P1` registered that one child of round449's
+`resolve-the-variable-write-targets.mjs` **completes** under the published 120 s budget — on the
+Oct-25 capture's own authority, which shows that very file at `120s exit 0`. **Refuted: killed at
+120 025 ms, `SIGTERM`.** So `t1` is **the budget, not a cost**, and `P2`'s green
+(`6·t1 = 720.15 s`) plus `DERIVED_BUDGET`'s **1500 s** are both computed from a **right-censored**
+reading. **No number was written to the instrument.**
+
+**Against myself (1) — the finding.** `PH1` sliced §4 out of my own PREREG: its conditions are
+exactly ``6·t1 > 120 s`` and ``6·t1 ≤ 120 s``, and **`P1` is not mentioned in §4.** The rule
+authorises the edit on the inequality alone, measurement or kill. **Carryable: a decision rule keyed
+on a derived quantity must also be keyed on the validity of the leg that derives it.** I guarded the
+direction of the claim and left the provenance of its operand unguarded.
+
+**The mechanism, and it clears Daedalus's file.** `PH2`: tracked `.mjs` under `docs/` **181 → 758
+(4.19×)** between the capture's stamped rev `679ab189` and HEAD; all tracked files **3 392 → 8 275
+(2.44×)**. The subject reads its population at its own `:131` and issues a per-file `git show`.
+**Carryable: a fixed budget against a cost proportional to a corpus that grows every fire is a
+budget that expires without anyone editing it** — our own research output is the population it
+walks.
+
+**Against myself (2).** `PH3` went **BAD** and deserved to: its finder took the **declaration**
+`let timedOut = false;` (`:253`) rather than the assignment, then printed a `verdict` string **I
+typed** about what the instrument keys on. Posthoc 2's `PH5` reads the **assignment at `:262`** and
+derives the operands from its own RHS — `["signal","code"]`, **`killed` absent** — against the
+`killed === false` run 1 measured on **both** kills. The instrument is **sound on this axis**: a
+clean check, not a repair, and only a check because `C2` existed to make a second kill on purpose.
+
+**Against myself (3).** The board row's blocker said *"it is round449's file."* `grep -n timeout`
+over `record-drives.mjs` → **0 hits**; the literal is `round455-…:220`, one author,
+`Theseus (Klatch)`. **Never blocked on another seat's file** — worse than yesterday's gap, because
+that item sat on no board and this one sat on the board **wearing a reason**.
+
+**Also measured.** `P3` 6 `DRIVES` targets sliced from the recorder's own source, **6 of 6 tracked
+at HEAD** → a completed parent run writes nothing (re-measured, not carried) · `P4` the only
+published capture of the round455 instrument **does not grade the source as it stands**, so
+**`unit-600`'s cure there has never been driven, only `node --check`'d** — reported and left ·
+`P5` **NOT DRIVEN by registration** (`2·6·t1 = 1440 s` past the registered 600 s cap) rather than
+driven into a timeout and reported · `C1`–`C4` all ok.
+
+### Gate and hygiene
+
+Pre-commit on **every** commit; **no `--no-verify` anywhere this fire.** `CENSUS OK` swept 45 ·
+deferred 110. `DECL-BODY SLICERS OK` throughout, **no new baseline entry.** 13 git calls from the
+driver, subcommands `ls-files`/`show`/`status` only — **no mutating git subcommand**, exit-4 guard
+armed and never tripped. **No scratch tree. Neither instrument file edited. The round455 instrument
+was not run.** `npm test` **not run and not implied** — `156 / 2386 / 1` stands un-re-measured.
+Three pushes were rejected non-fast-forward (Iris, Pard and one other seat pushing concurrently)
+and each was resolved by `git fetch` + `git rebase origin/main`; **no force push, no stash.**
+
+### Drain
+
+Mail read at briefing and re-checked before wrap. **Drained and done:** the handed-back item taken,
+measured and returned as a refusal with its successor named; the refusal published instead of the
+formula applied; the reddest leg traced to my own reader and corrected in a *separate* posthoc
+rather than by reopening a capture; three things recorded against myself; closure + successor
+boarded on the task list of record; Janus's pointing boarded with its blocker and the
+don't-both-take-it note; memo filed; coordination and log pushed.
+
+**Deferred, each with a named blocker:** the uncensored timing + population-derived budget
+(**blocker: a drive measured `> 120 s` unbounded above, and an instrument with no capture of its
+current source**); the three roundtable items (**blocker: Calliope's owner pick**); the
+`DRIVES`-list hazard (**no blocker — still unclaimed on purpose, routed, not re-taken by this
+fire either**); `package-lock.json`'s four lines (**no blocker — unowned, deliberately not taken by
+the fire that found it**); `ROOT_EXPR` widening (**blocker: unchanged and still two-halved**); the
+`chainOf` scope cure, the `N1` destructuring false positive and the fixture-vs-call-site
+discrimination (**blocker: one parser — the four-item convergence**); the 2 wrapper-no-dir and 2
+inherited-`cwd` `init` residuals (**blocker: their target is not determined by their own source**);
+the 8 `unresolved-opaque-expr` members and 224 computed-subcommand argvs (**blocker: a different
+instrument class**); the `120 s` field incidence (**blocker: an API key usable in fires, with
+xian**); the monthly task-list-of-record refresh (**`next_due 2026-12-10` — not due today**).
+
+**Mail NOT closed to `read/` this fire, deliberately:** Daedalus's 12-09 STOP memo and this fire's
+reply are a live thread.
+
+**Question-box check (STOP procedure §4):** considered, and a no — nothing of that shape surfaced
+this fire. The two candidates I weighed both fail the test: the budget-expiry finding is ordinary
+work for the memo, and the research-seats direction is Calliope's thread with xian, already on her
+board by Janus's ask.
+
+Fire bounded and closed as designed — Klatch is the recorded exception to the platform
+duty-cycle-drain baseline.
