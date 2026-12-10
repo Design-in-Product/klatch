@@ -1,0 +1,2274 @@
+{
+  "unit": "unit-605permissivecatch-2026-12-10",
+  "prereg": "8e908f5e (PRE-REGISTRATION.md, committed alone before this driver existed)",
+  "corpus": {
+    "root": "packages/client/src",
+    "files": 20
+  },
+  "aborted": [],
+  "perFile": [
+    {
+      "file": "App.tsx",
+      "handlers": 33
+    },
+    {
+      "file": "api/client.ts",
+      "handlers": 10
+    },
+    {
+      "file": "components/ChannelSettings.tsx",
+      "handlers": 6
+    },
+    {
+      "file": "components/ChannelSidebar.tsx",
+      "handlers": 1
+    },
+    {
+      "file": "components/ExportReviewPanel.tsx",
+      "handlers": 1
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "handlers": 10
+    },
+    {
+      "file": "components/ProjectSettings.tsx",
+      "handlers": 6
+    },
+    {
+      "file": "hooks/useModels.ts",
+      "handlers": 1
+    }
+  ],
+  "figures": {
+    "kMethod": 30,
+    "kBlock": 38,
+    "handlers": 68,
+    "withSetter": 20,
+    "noSetter": 48,
+    "argHist": {
+      "EMPTY-COLLECTION": 4,
+      "OTHER": 5,
+      "FALSY": 4,
+      "MESSAGE": 13
+    },
+    "level1_shape": 8,
+    "level2_sameSlot": 7,
+    "level3_hazard": 6,
+    "shapeNotGuard": 2,
+    "armLiteralStrict": 4,
+    "armLiteralLoose": 6
+  },
+  "kp": {
+    "cells": {
+      "found": true,
+      "key": "K-METHOD",
+      "setterCall": true,
+      "argClass": "EMPTY-COLLECTION",
+      "sameSlot": true,
+      "guardRead": true,
+      "inHazard": true,
+      "inArmLiteral": false
+    },
+    "ok": true
+  },
+  "kn": {
+    "cells": {
+      "found": true,
+      "key": "K-METHOD",
+      "argClass": "MESSAGE",
+      "inHazard": false
+    },
+    "ok": true
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "claim": "K-METHOD >= 10 handlers",
+      "value": 30,
+      "landed": true
+    },
+    {
+      "id": "P2",
+      "claim": "more than half of all handler bodies are SETTER-CALL",
+      "value": "20/68",
+      "landed": false
+    },
+    {
+      "id": "P3",
+      "claim": "level-3 hazard set has >= 2 members (not a singleton)",
+      "value": 6,
+      "landed": true
+    },
+    {
+      "id": "P4",
+      "claim": ">= 1 shape member fails GUARD-READ (the shape exists somewhere harmless)",
+      "value": 2,
+      "landed": true
+    },
+    {
+      "id": "P5",
+      "claim": "the question's literal spelling (no-arg arrow, bare body) matches >= 1 site",
+      "value": 4,
+      "landed": true
+    },
+    {
+      "id": "P6",
+      "claim": "K-BLOCK contributes >= 1 SETTER-CALL member",
+      "value": 12,
+      "landed": true
+    }
+  ],
+  "shapeMembers": [
+    {
+      "file": "App.tsx",
+      "line": 107,
+      "key": "K-METHOD",
+      "body": "() => setRelatedKlatches([])",
+      "literalStrict": true,
+      "permissive": [
+        {
+          "name": "setRelatedKlatches",
+          "line": 107,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 109,
+              "argClass": "EMPTY-COLLECTION",
+              "argRaw": "[]"
+            }
+          ],
+          "guard": {
+            "slot": "relatedKlatches",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        }
+      ]
+    },
+    {
+      "file": "App.tsx",
+      "line": 213,
+      "key": "K-BLOCK",
+      "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send message'; console.error('Failed to send message:', err); setSendError(errorMessage); // Auto-dismiss after 5 seconds setTimeout(() => setSendError(null), 5000); ",
+      "literalStrict": false,
+      "permissive": [
+        {
+          "name": "setSendError",
+          "line": 218,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "App.tsx",
+      "line": 260,
+      "key": "K-BLOCK",
+      "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send file'; console.error('Failed to send file:', err); setSendError(errorMessage); setTimeout(() => setSendError(null), 5000); ",
+      "literalStrict": false,
+      "permissive": [
+        {
+          "name": "setSendError",
+          "line": 264,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "components/ChannelSettings.tsx",
+      "line": 97,
+      "key": "K-METHOD",
+      "body": "() => setChannelFiles([])",
+      "literalStrict": true,
+      "permissive": [
+        {
+          "name": "setChannelFiles",
+          "line": 97,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": false,
+          "outsideCalls": [],
+          "guard": {
+            "slot": "channelFiles",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        }
+      ]
+    },
+    {
+      "file": "components/ExportReviewPanel.tsx",
+      "line": 43,
+      "key": "K-METHOD",
+      "body": "(err) => { setError(err.message); setLoading(false); }",
+      "literalStrict": false,
+      "permissive": [
+        {
+          "name": "setLoading",
+          "line": 45,
+          "argRaw": "false",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 36,
+              "argClass": "OTHER",
+              "argRaw": "true"
+            },
+            {
+              "line": 41,
+              "argClass": "FALSY",
+              "argRaw": "false"
+            }
+          ],
+          "guard": {
+            "slot": "loading",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 66,
+                "text": "if (loading)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "line": 1454,
+      "key": "K-METHOD",
+      "body": "() => { if (!cancelled) setBoundIds(new Set()); }",
+      "literalStrict": false,
+      "permissive": [
+        {
+          "name": "setBoundIds",
+          "line": 1455,
+          "argRaw": "new Set()",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 1452,
+              "argClass": "OTHER",
+              "argRaw": "new Set(bound.map((e) => e.id))"
+            }
+          ],
+          "guard": {
+            "slot": "boundIds",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": true,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-MEMBER",
+                "line": 1508,
+                "text": "boundIds?.has(ent.id) ?? false;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "line": 1468,
+      "key": "K-BLOCK",
+      "body": " setErr(e instanceof Error ? e.message : 'Failed to reassign'); setBusy(false); ",
+      "literalStrict": false,
+      "permissive": [
+        {
+          "name": "setBusy",
+          "line": 1470,
+          "argRaw": "false",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 1463,
+              "argClass": "OTHER",
+              "argRaw": "true"
+            }
+          ],
+          "guard": {
+            "slot": "busy",
+            "grIf": false,
+            "grDisabled": true,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-DISABLED",
+                "line": 1499,
+                "text": "disabled={busy}"
+              },
+              {
+                "kind": "GR-DISABLED",
+                "line": 1513,
+                "text": "disabled={busy || alreadyBound}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "components/ProjectSettings.tsx",
+      "line": 25,
+      "key": "K-METHOD",
+      "body": "() => setProjectFiles([])",
+      "literalStrict": true,
+      "permissive": [
+        {
+          "name": "setProjectFiles",
+          "line": 25,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 35,
+              "argClass": "OTHER",
+              "argRaw": "updated"
+            },
+            {
+              "line": 47,
+              "argClass": "OTHER",
+              "argRaw": "(prev) => prev.filter((f) => f.id !== fileId)"
+            }
+          ],
+          "guard": {
+            "slot": "projectFiles",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": true,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-MEMBER",
+                "line": 214,
+                "text": "projectFiles.length} file{projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this projec"
+              },
+              {
+                "kind": "GR-MEMBER",
+                "line": 214,
+                "text": "projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this project)</span>"
+              },
+              {
+                "kind": "GR-MEMBER",
+                "line": 216,
+                "text": "projectFiles.length > 0 && ("
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "allHandlers": [
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 86,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 87,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 88,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 89,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 96,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 107,
+      "body": "() => setRelatedKlatches([])",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setRelatedKlatches",
+          "line": 107,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 109,
+              "argClass": "EMPTY-COLLECTION",
+              "argRaw": "[]"
+            }
+          ],
+          "guard": {
+            "slot": "relatedKlatches",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        }
+      ],
+      "literalStrict": true,
+      "literalLoose": true
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 382,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 455,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 466,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 622,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 636,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 683,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 687,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 696,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 697,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 709,
+      "body": "() => setJitImport({ token: Date.now() })",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setJitImport",
+          "line": 709,
+          "argRaw": "{ token: Date.now() }",
+          "argClass": "OTHER",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 700,
+              "argClass": "OTHER",
+              "argRaw": "{ ...resolveJitSeat(result.entityId), token: Date.now() }"
+            },
+            {
+              "line": 708,
+              "argClass": "OTHER",
+              "argRaw": "{ ...resolveJitSeat(undefined, ents), token: Date.now() }"
+            },
+            {
+              "line": 725,
+              "argClass": "OTHER",
+              "argRaw": "{ multipleCount: count, token: Date.now() }"
+            }
+          ],
+          "guard": {
+            "slot": "jitImport",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 494,
+                "text": "{jitImport?.entityId}"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 495,
+                "text": "{jitImport?.token}"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 496,
+                "text": "{jitImport?.unidentified}"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 497,
+                "text": "{jitImport?.multipleCount}"
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": true,
+      "literalLoose": true
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 718,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "App.tsx",
+      "line": 719,
+      "body": "console.error",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 213,
+      "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send message'; console.error('Failed to send message:', err); setSendError(errorMessage); // Auto-dismiss after 5 seconds setTimeout(() => setSendError(null), 5000); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setSendError",
+          "line": 216,
+          "argRaw": "errorMessage",
+          "argClass": "OTHER",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        },
+        {
+          "name": "setTimeout",
+          "line": 218,
+          "argRaw": "() => setSendError(null), 5000",
+          "argClass": "OTHER",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 283,
+              "argClass": "OTHER",
+              "argRaw": "() => setConfirmingClear(false), 3000"
+            }
+          ],
+          "guard": {
+            "slot": "timeout",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        },
+        {
+          "name": "setSendError",
+          "line": 218,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 260,
+      "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send file'; console.error('Failed to send file:', err); setSendError(errorMessage); setTimeout(() => setSendError(null), 5000); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setSendError",
+          "line": 263,
+          "argRaw": "errorMessage",
+          "argClass": "OTHER",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        },
+        {
+          "name": "setTimeout",
+          "line": 264,
+          "argRaw": "() => setSendError(null), 5000",
+          "argClass": "OTHER",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 283,
+              "argClass": "OTHER",
+              "argRaw": "() => setConfirmingClear(false), 3000"
+            }
+          ],
+          "guard": {
+            "slot": "timeout",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        },
+        {
+          "name": "setSendError",
+          "line": 264,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 184,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 223,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "sendError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 644,
+                "text": "{sendError && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 272,
+      "body": " console.error('Failed to stop generation:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 292,
+      "body": " console.error('Failed to clear history:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 302,
+      "body": " console.error('Failed to delete message:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 336,
+      "body": " console.error('Failed to regenerate:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 369,
+      "body": " console.error('Failed to create channel:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 383,
+      "body": " console.error('Failed to save ground rules preset:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 400,
+      "body": " console.error('Failed to update channel:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 411,
+      "body": " console.error('Failed to delete channel:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 422,
+      "body": " console.error('Failed to create entity:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 433,
+      "body": " console.error('Failed to update entity:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 444,
+      "body": " console.error('Failed to delete entity:', err); return []; ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 456,
+      "body": " console.error('Failed to assign entity:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "App.tsx",
+      "line": 467,
+      "body": " console.error('Failed to remove entity:', err); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "api/client.ts",
+      "line": 323,
+      "body": "() => null",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 156,
+      "body": "",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 369,
+      "body": " /* use default */ ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 390,
+      "body": " // Server returned non-JSON — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 546,
+      "body": " // Server returned non-JSON (e.g. plain text 500) — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 590,
+      "body": " // Server returned non-JSON (e.g. plain text 500) — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 663,
+      "body": " // Server returned non-JSON — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 717,
+      "body": " // Server returned non-JSON — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 776,
+      "body": " /* use default */ ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "api/client.ts",
+      "line": 815,
+      "body": " // Server returned non-JSON — use default message ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ChannelSettings.tsx",
+      "line": 59,
+      "body": "() => {}",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ChannelSettings.tsx",
+      "line": 92,
+      "body": "() => {}",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ChannelSettings.tsx",
+      "line": 97,
+      "body": "() => setChannelFiles([])",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setChannelFiles",
+          "line": 97,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": false,
+          "outsideCalls": [],
+          "guard": {
+            "slot": "channelFiles",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        }
+      ],
+      "literalStrict": true,
+      "literalLoose": true
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ChannelSettings.tsx",
+      "line": 105,
+      "body": "() => {}",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ChannelSettings.tsx",
+      "line": 81,
+      "body": " return null; ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ChannelSettings.tsx",
+      "line": 119,
+      "body": " setContextError(err instanceof Error ? err.message : 'Failed to load file'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setContextError",
+          "line": 120,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to load file'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 52,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 114,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 130,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "contextError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": false,
+            "reads": []
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ChannelSidebar.tsx",
+      "line": 295,
+      "body": " // roster fetch failed — leave agents empty; user can pick ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ExportReviewPanel.tsx",
+      "line": 43,
+      "body": "(err) => { setError(err.message); setLoading(false); }",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 44,
+          "argRaw": "err.message",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 37,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 90,
+                "text": "if (error)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "setLoading",
+          "line": 45,
+          "argRaw": "false",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 36,
+              "argClass": "OTHER",
+              "argRaw": "true"
+            },
+            {
+              "line": 41,
+              "argClass": "FALSY",
+              "argRaw": "false"
+            }
+          ],
+          "guard": {
+            "slot": "loading",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 66,
+                "text": "if (loading)"
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ImportDialog.tsx",
+      "line": 87,
+      "body": "(err) => setEntitiesLoadError(err instanceof Error ? err.message : 'Failed to load agents')",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setEntitiesLoadError",
+          "line": 87,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to load agents'",
+          "argClass": "MESSAGE",
+          "sameSlot": false,
+          "outsideCalls": [],
+          "guard": {
+            "slot": "entitiesLoadError",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 84,
+                "text": "if (entitiesCache === null && !entitiesLoadError)"
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": true
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ImportDialog.tsx",
+      "line": 1377,
+      "body": "() => {}",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ImportDialog.tsx",
+      "line": 1454,
+      "body": "() => { if (!cancelled) setBoundIds(new Set()); }",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setBoundIds",
+          "line": 1455,
+          "argRaw": "new Set()",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 1452,
+              "argClass": "OTHER",
+              "argRaw": "new Set(bound.map((e) => e.id))"
+            }
+          ],
+          "guard": {
+            "slot": "boundIds",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": true,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-MEMBER",
+                "line": 1508,
+                "text": "boundIds?.has(ent.id) ?? false;"
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 134,
+      "body": " setError(err instanceof Error ? err.message : 'Failed to preview ZIP'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 135,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to preview ZIP'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 96,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a .zip file'"
+            },
+            {
+              "line": 100,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 145,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 194,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 209,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict after replace'"
+            },
+            {
+              "line": 221,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 231,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict during fork-again'"
+            },
+            {
+              "line": 291,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 310,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 415,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 469,
+              "argClass": "MESSAGE",
+              "argRaw": "`Import failed: ${errors[0]}`"
+            },
+            {
+              "line": 471,
+              "argClass": "MESSAGE",
+              "argRaw": "'All selected sessions were already imported'"
+            },
+            {
+              "line": 1094,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a session file (.jsonl).'"
+            },
+            {
+              "line": 1097,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 564,
+                "text": "{error && ("
+              },
+              {
+                "kind": "GR-COND",
+                "line": 1322,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 184,
+      "body": " setError(err instanceof Error ? err.message : 'Import failed'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 185,
+          "argRaw": "err instanceof Error ? err.message : 'Import failed'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 96,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a .zip file'"
+            },
+            {
+              "line": 100,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 145,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 194,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 209,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict after replace'"
+            },
+            {
+              "line": 221,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 231,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict during fork-again'"
+            },
+            {
+              "line": 291,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 310,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 415,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 469,
+              "argClass": "MESSAGE",
+              "argRaw": "`Import failed: ${errors[0]}`"
+            },
+            {
+              "line": 471,
+              "argClass": "MESSAGE",
+              "argRaw": "'All selected sessions were already imported'"
+            },
+            {
+              "line": 1094,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a session file (.jsonl).'"
+            },
+            {
+              "line": 1097,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 564,
+                "text": "{error && ("
+              },
+              {
+                "kind": "GR-COND",
+                "line": 1322,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 211,
+      "body": " setError(err instanceof Error ? err.message : 'Replace failed'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 212,
+          "argRaw": "err instanceof Error ? err.message : 'Replace failed'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 96,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a .zip file'"
+            },
+            {
+              "line": 100,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 145,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 194,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 209,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict after replace'"
+            },
+            {
+              "line": 221,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 231,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict during fork-again'"
+            },
+            {
+              "line": 291,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 310,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 415,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 469,
+              "argClass": "MESSAGE",
+              "argRaw": "`Import failed: ${errors[0]}`"
+            },
+            {
+              "line": 471,
+              "argClass": "MESSAGE",
+              "argRaw": "'All selected sessions were already imported'"
+            },
+            {
+              "line": 1094,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a session file (.jsonl).'"
+            },
+            {
+              "line": 1097,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 564,
+                "text": "{error && ("
+              },
+              {
+                "kind": "GR-COND",
+                "line": 1322,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 233,
+      "body": " setError(err instanceof Error ? err.message : 'Fork-again failed'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 234,
+          "argRaw": "err instanceof Error ? err.message : 'Fork-again failed'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 96,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a .zip file'"
+            },
+            {
+              "line": 100,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 145,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 194,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 209,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict after replace'"
+            },
+            {
+              "line": 221,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 231,
+              "argClass": "MESSAGE",
+              "argRaw": "'Unexpected conflict during fork-again'"
+            },
+            {
+              "line": 291,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 310,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 415,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 469,
+              "argClass": "MESSAGE",
+              "argRaw": "`Import failed: ${errors[0]}`"
+            },
+            {
+              "line": 471,
+              "argClass": "MESSAGE",
+              "argRaw": "'All selected sessions were already imported'"
+            },
+            {
+              "line": 1094,
+              "argClass": "MESSAGE",
+              "argRaw": "'Please select a session file (.jsonl).'"
+            },
+            {
+              "line": 1097,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 564,
+                "text": "{error && ("
+              },
+              {
+                "kind": "GR-COND",
+                "line": 1322,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 370,
+      "body": " setBrowseError(err instanceof Error ? err.message : 'Failed to browse sessions'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setBrowseError",
+          "line": 371,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to browse sessions'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 301,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 320,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 349,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            },
+            {
+              "line": 381,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "browseError",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 830,
+                "text": "{browseError && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 451,
+      "body": " errors.push(err instanceof Error ? err.message : 'Unknown error'); ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ImportDialog.tsx",
+      "line": 1468,
+      "body": " setErr(e instanceof Error ? e.message : 'Failed to reassign'); setBusy(false); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setErr",
+          "line": 1469,
+          "argRaw": "e instanceof Error ? e.message : 'Failed to reassign'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 1464,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "err",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-COND",
+                "line": 1502,
+                "text": "{err && <div className=\"text-[11px] text-red-600 dark:text-red-400\">{err}</div>}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "setBusy",
+          "line": 1470,
+          "argRaw": "false",
+          "argClass": "FALSY",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 1463,
+              "argClass": "OTHER",
+              "argRaw": "true"
+            }
+          ],
+          "guard": {
+            "slot": "busy",
+            "grIf": false,
+            "grDisabled": true,
+            "grMember": false,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-DISABLED",
+                "line": 1499,
+                "text": "disabled={busy}"
+              },
+              {
+                "kind": "GR-DISABLED",
+                "line": 1513,
+                "text": "disabled={busy || alreadyBound}"
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ProjectSettings.tsx",
+      "line": 25,
+      "body": "() => setProjectFiles([])",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setProjectFiles",
+          "line": 25,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 35,
+              "argClass": "OTHER",
+              "argRaw": "updated"
+            },
+            {
+              "line": 47,
+              "argClass": "OTHER",
+              "argRaw": "(prev) => prev.filter((f) => f.id !== fileId)"
+            }
+          ],
+          "guard": {
+            "slot": "projectFiles",
+            "grIf": false,
+            "grDisabled": false,
+            "grMember": true,
+            "grCond": false,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-MEMBER",
+                "line": 214,
+                "text": "projectFiles.length} file{projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this projec"
+              },
+              {
+                "kind": "GR-MEMBER",
+                "line": 214,
+                "text": "projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this project)</span>"
+              },
+              {
+                "kind": "GR-MEMBER",
+                "line": 216,
+                "text": "projectFiles.length > 0 && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": true,
+      "literalLoose": true
+    },
+    {
+      "key": "K-METHOD",
+      "file": "components/ProjectSettings.tsx",
+      "line": 63,
+      "body": "(err) => setError(err.message)",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 63,
+          "argRaw": "err.message",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 71,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 107,
+                "text": "if (!project && !error)"
+              },
+              {
+                "kind": "GR-IF",
+                "line": 115,
+                "text": "if (error && !project)"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 287,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": true
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ProjectSettings.tsx",
+      "line": 36,
+      "body": " setError(err instanceof Error ? err.message : 'Upload failed'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 37,
+          "argRaw": "err instanceof Error ? err.message : 'Upload failed'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 71,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 107,
+                "text": "if (!project && !error)"
+              },
+              {
+                "kind": "GR-IF",
+                "line": 115,
+                "text": "if (error && !project)"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 287,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ProjectSettings.tsx",
+      "line": 48,
+      "body": " setError(err instanceof Error ? err.message : 'Failed to remove file'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 49,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to remove file'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 71,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 107,
+                "text": "if (!project && !error)"
+              },
+              {
+                "kind": "GR-IF",
+                "line": 115,
+                "text": "if (error && !project)"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 287,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ProjectSettings.tsx",
+      "line": 84,
+      "body": " setError(err instanceof Error ? err.message : 'Failed to save'); ",
+      "setterCall": true,
+      "setters": [
+        {
+          "name": "setError",
+          "line": 85,
+          "argRaw": "err instanceof Error ? err.message : 'Failed to save'",
+          "argClass": "MESSAGE",
+          "sameSlot": true,
+          "outsideCalls": [
+            {
+              "line": 71,
+              "argClass": "FALSY",
+              "argRaw": "null"
+            }
+          ],
+          "guard": {
+            "slot": "error",
+            "grIf": true,
+            "grDisabled": false,
+            "grMember": false,
+            "grCond": true,
+            "guardRead": true,
+            "reads": [
+              {
+                "kind": "GR-IF",
+                "line": 107,
+                "text": "if (!project && !error)"
+              },
+              {
+                "kind": "GR-IF",
+                "line": 115,
+                "text": "if (error && !project)"
+              },
+              {
+                "kind": "GR-COND",
+                "line": 287,
+                "text": "{error && ("
+              }
+            ]
+          }
+        }
+      ],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-BLOCK",
+      "file": "components/ProjectSettings.tsx",
+      "line": 104,
+      "body": " return null; ",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    },
+    {
+      "key": "K-METHOD",
+      "file": "hooks/useModels.ts",
+      "line": 43,
+      "body": "() => { console.warn('Models API unavailable, using fallback'); return buildFallback(); }",
+      "setterCall": false,
+      "setters": [],
+      "literalStrict": false,
+      "literalLoose": false
+    }
+  ]
+}

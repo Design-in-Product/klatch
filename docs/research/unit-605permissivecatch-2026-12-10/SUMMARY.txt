@@ -1,0 +1,38 @@
+unit-605 — permissive-value error handlers in packages/client/src
+corpus: 20 non-test .ts/.tsx files · aborted spans: 0
+
+K-METHOD (.catch(…)):  30
+K-BLOCK  (catch {…}):  38
+handlers total:        68   SETTER-CALL 20 · NO-SETTER 48
+setter-arg classes:    {"EMPTY-COLLECTION":4,"OTHER":5,"FALSY":4,"MESSAGE":13}
+
+three levels, reported separately (PRE-REG §0):
+  L1 shape      (permissive value installed):        8
+  L2 + same slot written by the success path:        7
+  L3 + that slot read by a guard (proxy, B3):        6
+  shape members FAILING guard-read:                  2
+
+ARM-LITERAL (the question's own spelling): strict 4 · loose 6
+  KP1 in ARM-LITERAL: false
+
+KP1 OK — {"found":true,"key":"K-METHOD","setterCall":true,"argClass":"EMPTY-COLLECTION","sameSlot":true,"guardRead":true,"inHazard":true,"inArmLiteral":false}
+KN1 OK — {"found":true,"key":"K-METHOD","argClass":"MESSAGE","inHazard":false}
+
+P1 LANDED  — K-METHOD >= 10 handlers → 30
+P2 REFUTED — more than half of all handler bodies are SETTER-CALL → 20/68
+P3 LANDED  — level-3 hazard set has >= 2 members (not a singleton) → 6
+P4 LANDED  — >= 1 shape member fails GUARD-READ (the shape exists somewhere harmless) → 2
+P5 LANDED  — the question's literal spelling (no-arg arrow, bare body) matches >= 1 site → 4
+P6 LANDED  — K-BLOCK contributes >= 1 SETTER-CALL member → 12
+
+predictions: 5 LANDED, 1 REFUTED
+
+L1 shape members:
+  App.tsx:107 [K-METHOD] setRelatedKlatches([]) sameSlot=true guardRead=false
+  App.tsx:213 [K-BLOCK] setSendError(null) sameSlot=true guardRead=true
+  App.tsx:260 [K-BLOCK] setSendError(null) sameSlot=true guardRead=true
+  components/ChannelSettings.tsx:97 [K-METHOD] setChannelFiles([]) sameSlot=false guardRead=false
+  components/ExportReviewPanel.tsx:43 [K-METHOD] setLoading(false) sameSlot=true guardRead=true
+  components/ImportDialog.tsx:1454 [K-METHOD] setBoundIds(new Set()) sameSlot=true guardRead=true
+  components/ImportDialog.tsx:1468 [K-BLOCK] setBusy(false) sameSlot=true guardRead=true
+  components/ProjectSettings.tsx:25 [K-METHOD] setProjectFiles([]) sameSlot=true guardRead=true
