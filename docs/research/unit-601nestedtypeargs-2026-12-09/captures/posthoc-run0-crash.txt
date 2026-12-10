@@ -1,0 +1,12 @@
+<anonymous_script>:5
+return direction;
+^
+
+ReferenceError: direction is not defined
+    at eval (eval at <anonymous> (file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs:265:19), <anonymous>:5:1)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs:265:129
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v26.5.0
