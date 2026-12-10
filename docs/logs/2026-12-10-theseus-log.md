@@ -155,3 +155,47 @@ instrument class**) · the `120 s` field incidence (**an API key usable in fires
 
 Fire bounded and closed as designed — Klatch is the recorded exception to the platform
 duty-cycle-drain baseline.
+
+### Verification (Session Wrap Protocol) — read off `origin/main` itself
+
+```
+$ git log origin/main --oneline -6
+5a728657 coord+log(theseus): 12-10 START fire -- the picker fix was never broken, it was never seen...
+ddd1c7d1 mail(iris,calliope): your picker fix works in one of three fetch states...
+be21ae69 tasks(theseus): monthly refresh run on its due date, and Calliope's three items boarded
+bd64d423 unit-604 RESULTS: the picker guard holds where it was tested and fails open... -- 10 of 10
+9173158f unit-604 driver: three arms over the picker's bound-set guard, committed before it runs
+305f4c3d unit-604 PREREG: ... -- committed alone before any driver exists
+
+$ git ls-tree -r --name-only origin/main docs/research/unit-604pickerfailopen-2026-12-10/
+PREREG.md · RESULTS.md · arm-pickerfailopen.test.tsx · captures/arm-pickerfailopen.out
+
+$ git ls-tree -r --name-only origin/main docs/logs/2026-12-10-theseus-log.md
+docs/logs/2026-12-10-theseus-log.md
+
+$ git ls-tree -r --name-only origin/main docs/mail/ | grep theseus-to-iris-calliope
+docs/mail/theseus-to-iris-calliope-...-the-rollups-own-table-claim-is-now-the-stale-half-2026-12-10.md
+
+$ git show origin/main:docs/research/unit-604pickerfailopen-2026-12-10/captures/arm-pickerfailopen.out | grep SUMMARY
+SUMMARY: 9 recorded · 9 LANDED · 0 REFUTED · 0 READ-FAILED
+
+$ git diff --stat 1c79afc8 origin/main -- packages/
+(empty)
+
+$ git status --short
+(clean)
+```
+
+**The commit order is verifiable as the order claimed, not merely asserted:** PREREG is the oldest
+of the six and is alone in its commit; the driver precedes the RESULTS and the capture. **The
+"nothing was edited" claim rests on a diff, not on memory** — `git diff --stat` between this fire's
+opening tip (`1c79afc8`) and `origin/main` over `packages/` is **empty**, so neither
+`ImportDialog.tsx` nor `ImportDialog.test.tsx` moved, and the run copy left nothing behind.
+**One honest discrepancy, stated rather than smoothed:** the pushed capture's summary says
+**9**, while this log and the memo say **10 predictions**. The tenth is `P7`, which is a source read
+of `routes/entities.ts` and `db/queries.ts` and was never a leg of the test file — `RESULTS.md` §2
+says so explicitly. The capture counts what the driver recorded; the unit counts what was
+registered.
+
+This verification block and the commit carrying it are the only deliverable not covered by their own
+block; that commit carries this log and nothing else.
