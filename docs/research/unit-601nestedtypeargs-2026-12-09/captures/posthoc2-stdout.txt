@@ -1,0 +1,46 @@
+  ok   PH6.0  the cured scanner still passes the published fixtures  5 of 5
+
+─── PH6  the class, re-derived with the cured scanner ───
+  corpus 1031 files
+  Map:  NESTED 10 · FNTYPE 0 · OTHER 0   (REACHED-BY-G 91 · NO-TYPE-ARGS 490)
+  Set:  NESTED 0 · FNTYPE 0 · OTHER 0   (REACHED-BY-G 73 · NO-TYPE-ARGS 1540)
+  aborted spans: 0
+  unit-599's key 10 · balanced\regex 0 · regex\balanced 0
+  ok   PH6.1  the cure removes every aborted span  0 aborted (was 5)
+  ok   PH6.2  the Map class is 10, not the 9 post-hoc 1 reported  10 (run 1 reported 9 nested)
+  ok   PH6.3  unit-599's published 10 is EXACT, and PH1.3 was wrong  key 10 · regex\balanced 0 · balanced\regex 0
+  ok   PH6.4  the Set class is still empty  0
+
+─── PH7  the newly admitted member, and whether it is `.size`-compared ───
+  NEW  scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:218  name=byHost  sizeReads=0  litCmps=[]
+       ta="string, Array<{ file: string; line: number; text: string }>"
+  ok   PH7.1  exactly one member was admitted by the cure  1
+  ok   PH7.2  the admitted member is NOT `.size`-compared, so the reachable count is unchanged  byHost sizeReads=0
+  ok   PH7.3  reachable members over the cured class: still exactly 1  1 with any `.size` read · 1 compared against a literal
+  ok   PH7.4  and it is the same member run 1 drove  importTargets scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:535
+
+─── PH8  each previously-aborted span, labelled ───
+  scripts/probe-accepted-multipart-allocation.mts:340  ->  REACHED-BY-G
+       ta="string, { deltaBytes: number; ms: number; multiple: number }"
+  scripts/probe-round170-floor-frequency.mts:370  ->  REACHED-BY-G
+       ta="string, { total: number; floored: number }"
+  scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:218  ->  NESTED
+       ta="string, Array<{ file: string; line: number; text: string }>"
+  scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:251  ->  REACHED-BY-G
+       ta="string, { n: number; gate: number }"
+  scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts:267  ->  REACHED-BY-G
+       ta="string, { n: number; gate: number }"
+  ok   PH8.1  of the five aborted spans, exactly one is a class member  NESTED 1 · REACHED-BY-G 4 · still aborted 0
+  ok   PH8.2  the other four have no angle in their type arguments at all, so `[^<>]*` reaches them  probe-accepted-multipart-allocation.mts · probe-round170-floor-frequency.mts · probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts · probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts
+
+─── PH9  the self-reference post-hoc 1 caught ───
+  this unit's own files inside the corpus: 3
+      docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+      docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs
+      docs/research/unit-601nestedtypeargs-2026-12-09/posthoc2-my-scanner-undercounts-and-the-published-ten-is-exact.mjs
+  ok   PH9.1  the corpus delta between run 1 and post-hoc 1 is this unit's own post-hoc file  run 1 walked 1029, post-hoc 1 walked 1030, delta 1
+  ok   PH9.2  and this unit's own files contribute 0 sites to the population, so no figure moved  0 `.size` comparison sites across this unit's files
+  ok   PH9.3  and 0 class members, so the class figure is not self-measuring either  0
+
+sha 39a96a898043  clock 2026-12-09 17:34:28 PST
+POSTHOC2 14/14 legs ok

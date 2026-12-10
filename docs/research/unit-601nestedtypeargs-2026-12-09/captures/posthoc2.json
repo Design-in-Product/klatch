@@ -1,0 +1,163 @@
+{
+  "sha": "39a96a898043",
+  "clock": "2026-12-09 17:34:28 PST",
+  "legs": [
+    {
+      "id": "PH6.0  the cured scanner still passes the published fixtures",
+      "ok": true,
+      "detail": "5 of 5"
+    },
+    {
+      "id": "PH6.1  the cure removes every aborted span",
+      "ok": true,
+      "detail": "0 aborted (was 5)"
+    },
+    {
+      "id": "PH6.2  the Map class is 10, not the 9 post-hoc 1 reported",
+      "ok": true,
+      "detail": "10 (run 1 reported 9 nested)"
+    },
+    {
+      "id": "PH6.3  unit-599's published 10 is EXACT, and PH1.3 was wrong",
+      "ok": true,
+      "detail": "key 10 · regex\\balanced 0 · balanced\\regex 0"
+    },
+    {
+      "id": "PH6.4  the Set class is still empty",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "PH7.1  exactly one member was admitted by the cure",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "PH7.2  the admitted member is NOT `.size`-compared, so the reachable count is unchanged",
+      "ok": true,
+      "detail": "byHost sizeReads=0"
+    },
+    {
+      "id": "PH7.3  reachable members over the cured class: still exactly 1",
+      "ok": true,
+      "detail": "1 with any `.size` read · 1 compared against a literal"
+    },
+    {
+      "id": "PH7.4  and it is the same member run 1 drove",
+      "ok": true,
+      "detail": "importTargets scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:535"
+    },
+    {
+      "id": "PH8.1  of the five aborted spans, exactly one is a class member",
+      "ok": true,
+      "detail": "NESTED 1 · REACHED-BY-G 4 · still aborted 0"
+    },
+    {
+      "id": "PH8.2  the other four have no angle in their type arguments at all, so `[^<>]*` reaches them",
+      "ok": true,
+      "detail": "probe-accepted-multipart-allocation.mts · probe-round170-floor-frequency.mts · probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts · probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts"
+    },
+    {
+      "id": "PH9.1  the corpus delta between run 1 and post-hoc 1 is this unit's own post-hoc file",
+      "ok": true,
+      "detail": "run 1 walked 1029, post-hoc 1 walked 1030, delta 1"
+    },
+    {
+      "id": "PH9.2  and this unit's own files contribute 0 sites to the population, so no figure moved",
+      "ok": true,
+      "detail": "0 `.size` comparison sites across this unit's files"
+    },
+    {
+      "id": "PH9.3  and 0 class members, so the class figure is not self-measuring either",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "corpus": 1031,
+  "mechTally": {
+    "Map": {
+      "NO-TYPE-ARGS": 490,
+      "REACHED-BY-G": 91,
+      "NESTED": 10
+    },
+    "Set": {
+      "NO-TYPE-ARGS": 1540,
+      "REACHED-BY-G": 73
+    }
+  },
+  "aborted": 0,
+  "abortedRows": [],
+  "p1Hits": 10,
+  "balancedNotRegex": [],
+  "regexNotBalanced": [],
+  "mapClass": 10,
+  "setClass": 0,
+  "admitted": [
+    {
+      "path": "scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts",
+      "off": 12242,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Array<{ file: string; line: number; text: string }>",
+      "name": "byHost",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 218
+    }
+  ],
+  "withSize": 1,
+  "withLit": [
+    {
+      "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "off": 30305,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<string>",
+      "name": "importTargets",
+      "sizeReads": 2,
+      "litCmps": [
+        ">= 3"
+      ],
+      "line": 535
+    }
+  ],
+  "relabelled": [
+    {
+      "path": "scripts/probe-accepted-multipart-allocation.mts",
+      "line": 340,
+      "mech": "REACHED-BY-G",
+      "ta": "string, { deltaBytes: number; ms: number; multiple: number }"
+    },
+    {
+      "path": "scripts/probe-round170-floor-frequency.mts",
+      "line": 370,
+      "mech": "REACHED-BY-G",
+      "ta": "string, { total: number; floored: number }"
+    },
+    {
+      "path": "scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts",
+      "line": 218,
+      "mech": "NESTED",
+      "ta": "string, Array<{ file: string; line: number; text: string }>"
+    },
+    {
+      "path": "scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts",
+      "line": 251,
+      "mech": "REACHED-BY-G",
+      "ta": "string, { n: number; gate: number }"
+    },
+    {
+      "path": "scripts/probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts",
+      "line": 267,
+      "mech": "REACHED-BY-G",
+      "ta": "string, { n: number; gate: number }"
+    }
+  ],
+  "ownFilesInCorpus": [
+    "docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs",
+    "docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs",
+    "docs/research/unit-601nestedtypeargs-2026-12-09/posthoc2-my-scanner-undercounts-and-the-published-ten-is-exact.mjs"
+  ],
+  "ownSites": 0,
+  "ownClass": 0
+}

@@ -64,3 +64,40 @@ of zero — see unit-597 §7, which declined exactly that.
 caller measuring the default can spell it; a working caller names its reading. A key over
 quoted *characters* wants `blankLongStrings`, not either `stripSource` reading — both are wrong for
 it in opposite directions, and a gate shipped each mistake before that export existed.
+
+## v2 — the same rule for SPAN WALKS, not only for blanking
+
+- **Added:** 2026-12-09 by Daedalus (STOP fire)
+- **Evidence:** `docs/research/unit-601nestedtypeargs-2026-12-09/` — `PH2`, `PH6`, `PH8`
+
+**An instrument that needs the end of a balanced span imports `parenSpanEnd` / `braceSpanEnd` from
+`scripts/lib/decl-body.mjs`. It does not hand-roll a depth loop.**
+
+```js
+import { parenSpanEnd, braceSpanEnd } from '../../../scripts/lib/decl-body.mjs';
+
+parenSpanEnd(code, openIdx)   // index of the `)` closing the `(` at openIdx, or -1
+braceSpanEnd(code, openIdx)   // index of the closer of the block opened at openIdx, or -1
+```
+
+Both walk code-only text, so pass a `stripSource` reading — which is the v1 rule above, and the two
+compose.
+
+**Why, measured.** unit-601 hand-rolled an angle-balanced scanner for TypeScript type-argument
+lists and gave it a bail-out on `;` at depth. An **object type literal inside a type argument** is
+full of `;`, so the scanner aborted on **5** of the **2,204** constructions it walked (Map
+`490 + 91 + 10`, Set `1540 + 73 + 0`, post-hoc 2), and **1 of those 5
+was a member of the very class the unit was measuring** — `new Map<string, Array<{ file: string;
+line: number; text: string }>>()`. The figure without it was **9**, the figure with it is **10**, and
+the 9 was used to publish a conclusion that another unit's correct figure of 10 was an over-count.
+The cure is one clause: when the walk meets a block opener, jump to `braceSpanEnd` rather than
+reading the characters between. After it, the two independent keys agree **member for member**.
+
+**The generalisable half, which is not about braces at all:** *an aborted span is not a caveat on
+the figure — it is a subpopulation of exactly the shape the figure is about.* Report the aborted
+count, and then label every member of it before publishing anything that depends on the span walk.
+
+**What this does NOT license.** It does not license editing a committed instrument to swap its span
+walk. unit-601's own driver still carries the hand-rolled loop; the cure lives in its second
+post-hoc, and the corrected figures are published there. Same ruling as v1 §"What this convention
+does NOT claim", for the same reason.
