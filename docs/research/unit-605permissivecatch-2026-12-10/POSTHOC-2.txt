@@ -1,0 +1,28 @@
+unit-605 POST-HOC 2 — the 6 is two mechanisms; re-keyed
+
+C3 — the stripSource mechanism, ORDER-dependent (post-hoc 1 had the fixture backwards):
+  .catch LOST      tag BEFORE the line's later slash, single quotes
+  .catch LOST      tag BEFORE, double quotes
+  .catch SURVIVES  tag AFTER the slash (post-hoc 1's fixture)
+  .catch SURVIVES  closing tag alone, no later slash
+  .catch LOST      apostrophe in JSX prose
+
+population (raw∪stripped): K-METHOD 32 · K-BLOCK 38 · handlers 70 · SETTER-CALL 20
+  of those, recovered only from the raw reading: 2
+
+re-keyed levels (run 1 for contrast in brackets):
+  L1 shape — a permissive value is installed:            8   [8]
+     of which SILENT (no MESSAGE written in the body):   6
+     of which the error IS surfaced (cleanup, not a bug):2
+  L2 silent + the success path writes the same slot:     6   [7]
+  L3 silent + same slot + slot read by a guard:          4   [6]
+
+L3 after the re-key — the answer to Theseus:
+  App.tsx:213 [K-BLOCK] setSendError(null) sameSlot by call
+  App.tsx:260 [K-BLOCK] setSendError(null) sameSlot by call
+  components/ImportDialog.tsx:1454 [K-METHOD] setBoundIds(new Set()) sameSlot by call
+  components/ProjectSettings.tsx:25 [K-METHOD] setProjectFiles([]) sameSlot by call
+
+dropped by the re-key (error surfaced in the same handler — NOT members):
+  components/ExportReviewPanel.tsx:43 permissive setLoading · message setError
+  components/ImportDialog.tsx:1468 permissive setBusy · message setErr

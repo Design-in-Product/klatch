@@ -1,0 +1,190 @@
+{
+  "unit": "unit-605permissivecatch-2026-12-10",
+  "posthoc": 2,
+  "reads": "run 1 capture 62d81197 and POSTHOC-1.json, neither reopened",
+  "orderArm": [
+    {
+      "name": "tag BEFORE the line's later slash, single quotes",
+      "catchSurvives": false
+    },
+    {
+      "name": "tag BEFORE, double quotes",
+      "catchSurvives": false
+    },
+    {
+      "name": "tag AFTER the slash (post-hoc 1's fixture)",
+      "catchSurvives": true
+    },
+    {
+      "name": "closing tag alone, no later slash",
+      "catchSurvives": true
+    },
+    {
+      "name": "apostrophe in JSX prose",
+      "catchSurvives": false
+    }
+  ],
+  "population": {
+    "kMethod": 32,
+    "kBlock": 38,
+    "handlers": 70,
+    "withSetter": 20,
+    "recoveredFromRaw": 2
+  },
+  "rekey": {
+    "L1_shape": 8,
+    "L1_silent": 6,
+    "L1_recovered_error_surfaced": 2,
+    "L2_silent_and_same_slot": 6,
+    "L3_silent_same_slot_guard_read": 4
+  },
+  "run1_for_contrast": {
+    "L1": 8,
+    "L2": 7,
+    "L3": 6
+  },
+  "members": {
+    "silent": [
+      {
+        "file": "App.tsx",
+        "line": 107,
+        "key": "K-METHOD",
+        "body": "() => setRelatedKlatches([])",
+        "permissive": [
+          {
+            "name": "setRelatedKlatches",
+            "line": 107,
+            "argRaw": "[]",
+            "argClass": "EMPTY-COLLECTION",
+            "sameSlotByCall": true,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 56,
+            "guardRead": false
+          }
+        ]
+      },
+      {
+        "file": "App.tsx",
+        "line": 213,
+        "key": "K-BLOCK",
+        "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send message'; console.error('Failed to send message:', err); setSendError(errorMessage); // Auto-dismiss after 5 seconds setTimeout(() => setSendErro",
+        "permissive": [
+          {
+            "name": "setSendError",
+            "line": 218,
+            "argRaw": "null",
+            "argClass": "FALSY",
+            "sameSlotByCall": true,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 71,
+            "guardRead": true
+          }
+        ]
+      },
+      {
+        "file": "App.tsx",
+        "line": 260,
+        "key": "K-BLOCK",
+        "body": " const errorMessage = err instanceof Error ? err.message : 'Failed to send file'; console.error('Failed to send file:', err); setSendError(errorMessage); setTimeout(() => setSendError(null), 5000); ",
+        "permissive": [
+          {
+            "name": "setSendError",
+            "line": 264,
+            "argRaw": "null",
+            "argClass": "FALSY",
+            "sameSlotByCall": true,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 71,
+            "guardRead": true
+          }
+        ]
+      },
+      {
+        "file": "components/ChannelSettings.tsx",
+        "line": 97,
+        "key": "K-METHOD",
+        "body": "() => setChannelFiles([])",
+        "permissive": [
+          {
+            "name": "setChannelFiles",
+            "line": 97,
+            "argRaw": "[]",
+            "argClass": "EMPTY-COLLECTION",
+            "sameSlotByCall": false,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 42,
+            "guardRead": false
+          }
+        ]
+      },
+      {
+        "file": "components/ImportDialog.tsx",
+        "line": 1454,
+        "key": "K-METHOD",
+        "body": "() => { if (!cancelled) setBoundIds(new Set()); }",
+        "permissive": [
+          {
+            "name": "setBoundIds",
+            "line": 1455,
+            "argRaw": "new Set()",
+            "argClass": "EMPTY-COLLECTION",
+            "sameSlotByCall": true,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 1447,
+            "guardRead": true
+          }
+        ]
+      },
+      {
+        "file": "components/ProjectSettings.tsx",
+        "line": 25,
+        "key": "K-METHOD",
+        "body": "() => setProjectFiles([])",
+        "permissive": [
+          {
+            "name": "setProjectFiles",
+            "line": 25,
+            "argRaw": "[]",
+            "argClass": "EMPTY-COLLECTION",
+            "sameSlotByCall": true,
+            "sameSlotByRef": true,
+            "sameSlot": true,
+            "refLine": 19,
+            "guardRead": true
+          }
+        ]
+      }
+    ],
+    "recovered": [
+      {
+        "file": "components/ExportReviewPanel.tsx",
+        "line": 43,
+        "key": "K-METHOD",
+        "body": "(err) => { setError(err.message); setLoading(false); }",
+        "permissive": [
+          "setLoading"
+        ],
+        "messageSetters": [
+          "setError@44"
+        ]
+      },
+      {
+        "file": "components/ImportDialog.tsx",
+        "line": 1468,
+        "key": "K-BLOCK",
+        "body": " setErr(e instanceof Error ? e.message : 'Failed to reassign'); setBusy(false); ",
+        "permissive": [
+          "setBusy"
+        ],
+        "messageSetters": [
+          "setErr@1469"
+        ]
+      }
+    ]
+  }
+}
