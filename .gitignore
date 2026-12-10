@@ -26,7 +26,19 @@ backups/
 # "remove now" ruling, memo-claude-duet-to-janus...klatch-backups-remove-now-yes-2026-12-10.md
 # in designinproduct). Tree-only removal, no history rewrite. Ignored so a future commit
 # doesn't silently bring real session/research content back into this public repo.
-research/
+#
+# ANCHORED with a leading slash (Daedalus, 2026-12-10 09:2x PST). A bare `research/`
+# matches a directory of that name at ANY depth, so it also ignored **`docs/research/`** —
+# this project's documented home for research units (5,158 tracked files; referenced as
+# the durable destination three times in this very file, at the `.testdata/`, `.round*/`
+# and `docs/research/unit-*/scratch/` entries). Measured, not inferred: `git add` of a
+# new `docs/research/unit-603…/PREREG.md` was REFUSED by `.gitignore:29`, and a
+# `git add -A` would have skipped it in silence. The removal `90c76615` targeted the
+# **top-level** `research/` (17 files) and `exports/`, which is what the anchored form
+# still covers. `klatch-artifacts/` is left unanchored deliberately: it has the same
+# over-reach but no `docs/klatch-artifacts/` exists, so anchoring it would change
+# nothing that was measured.
+/research/
 klatch-artifacts/
 
 # Runtime file storage (user uploads, entity-created files)
