@@ -22,6 +22,13 @@ backups/
 .claude/worktrees/
 .claude/projects/
 
+# Research data and artifact folders removed from current files 2026-12-10 (xian's
+# "remove now" ruling, memo-claude-duet-to-janus...klatch-backups-remove-now-yes-2026-12-10.md
+# in designinproduct). Tree-only removal, no history rewrite. Ignored so a future commit
+# doesn't silently bring real session/research content back into this public repo.
+research/
+klatch-artifacts/
+
 # Runtime file storage (user uploads, entity-created files)
 klatch-files/
 
