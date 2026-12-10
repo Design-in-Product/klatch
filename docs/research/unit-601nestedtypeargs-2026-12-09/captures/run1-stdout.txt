@@ -1,0 +1,172 @@
+═══ unit-601nestedtypeargs — run ═══
+sha 4765105c899a  clock 2026-12-09 17:27:09 PST
+corpus 1029 files · 16268060 stripped chars · population 141 sites
+locators — G Set new\s+Set\s*(?:<[^<>]*>)?\s*\(
+           G Map new\s+Map\s*(?:<[^<>]*>)?\s*\(
+           N Set new\s+Set\s*(?:<(?:[^<>]|<[^<>]*>)*>)?\s*\(
+           N Map new\s+Map\s*(?:<(?:[^<>]|<[^<>]*>)*>)?\s*\(
+
+─── KP/KN cells ───
+  PASS  K1  plain bound Map
+          PUB  want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+          G    want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+          N    want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+  PASS  K2  depth-0 generic bound Map (unit-599 cure regression)
+          PUB  want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          G    want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+          N    want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+  PASS  K3  THE CURE'S KP: nested generic bound Map
+          PUB  want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          G    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          N    want MAP-BOUND/INVARIANCE       got MAP-BOUND/INVARIANCE
+  PASS  K4  the KP for the Set kind: nested generic bound Set
+          PUB  want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          G    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          N    want SET-BOUND/INVARIANCE       got SET-BOUND/INVARIANCE
+  PASS  K5  KN, declared residual: function-type argument
+          PUB  want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          G    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          N    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+  PASS  K6  KN, declared residual: depth-2 nesting
+          PUB  want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          G    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+          N    want OTHER-BOUND/INVARIANCE     got OTHER-BOUND/INVARIANCE
+  PASS  K7  nested generic Map EXPRESSION receiver, parenthesised
+          PUB  want CALL/INVARIANCE            got CALL/INVARIANCE
+          G    want CALL/INVARIANCE            got CALL/INVARIANCE
+          N    want MAP-EXPR/INVARIANCE        got MAP-EXPR/INVARIANCE
+  FAIL  K8  direction untouched: nested generic bound Map compared for CHANGE
+          PUB  want OTHER-BOUND/CHANGE         got OTHER-BOUND/EMPTY
+          G    want OTHER-BOUND/CHANGE         got OTHER-BOUND/EMPTY
+          N    want MAP-BOUND/CHANGE           got MAP-BOUND/EMPTY
+
+─── controls ───
+  PASS  C8.0  ta   "new Map();"                                        want=null got=null
+  PASS  C8.0  mech "new Map();"                                        want=NO-TYPE-ARGS got=NO-TYPE-ARGS
+  PASS  C8.1  ta   "new Map<string, number>();"                        want="string, number" got="string, number"
+  PASS  C8.1  mech "new Map<string, number>();"                        want=REACHED-BY-G got=REACHED-BY-G
+  PASS  C8.2  ta   "new Set<number>();"                                want="number" got="number"
+  PASS  C8.2  mech "new Set<number>();"                                want=REACHED-BY-G got=REACHED-BY-G
+  PASS  C8.3  ta   "new Map<string, number[]>();"                      want="string, number[]" got="string, number[]"
+  PASS  C8.3  mech "new Map<string, number[]>();"                      want=REACHED-BY-G got=REACHED-BY-G
+  PASS  C8.4  ta   "new Map<string, Set<number>>();"                   want="string, Set<number>" got="string, Set<number>"
+  PASS  C8.4  mech "new Map<string, Set<number>>();"                   want=NESTED got=NESTED
+  PASS  C8.5  ta   "new Set<Map<string, number>>();"                   want="Map<string, number>" got="Map<string, number>"
+  PASS  C8.5  mech "new Set<Map<string, number>>();"                   want=NESTED got=NESTED
+  PASS  C8.6  ta   "new Map<string, Map<string, Set<number"            want="string, Map<string, Set<number>>" got="string, Map<string, Set<number>>"
+  PASS  C8.6  mech "new Map<string, Map<string, Set<number"            want=NESTED got=NESTED
+  PASS  C8.7  ta   "new Map<string, () => void>();"                    want="string, () => void" got="string, () => void"
+  PASS  C8.7  mech "new Map<string, () => void>();"                    want=FNTYPE got=FNTYPE
+  PASS  C8.8  ta   "new Map<string, (x: number) => void>()"            want="string, (x: number) => void" got="string, (x: number) => void"
+  PASS  C8.8  mech "new Map<string, (x: number) => void>()"            want=FNTYPE got=FNTYPE
+  PASS  C8.9  ta   "new Map  <  string , number  >  ();"               want="  string , number  " got="  string , number  "
+  PASS  C8.9  mech "new Map  <  string , number  >  ();"               want=REACHED-BY-G got=REACHED-BY-G
+  PASS  C8.10  ta   "new Map<string, Set<number>>(b);"                 want="string, Set<number>" got="string, Set<number>"
+  PASS  C8.10  mech "new Map<string, Set<number>>(b);"                 want=NESTED got=NESTED
+  PASS  C1.0  frozen arm drove without error                           rc 0
+  PASS  C1.1  population equal                                         frozen=141 slice=141
+  PASS  C1.2  excludedDirectTails equal                                frozen=85 slice=85
+  PASS  C1.3 SET-BOUND                                                 frozen=40 slice=40
+  PASS  C1.3 SET-EXPR                                                  frozen=0 slice=0
+  PASS  C1.3 MAP-BOUND                                                 frozen=11 slice=11
+  PASS  C1.3 MAP-EXPR                                                  frozen=0 slice=0
+  PASS  C1.3 OTHER-BOUND                                               frozen=36 slice=36
+  PASS  C1.3 UNRESOLVED                                                frozen=8 slice=8
+  PASS  C1.3 PROPERTY                                                  frozen=16 slice=16
+  PASS  C1.3 CALL                                                      frozen=23 slice=23
+  PASS  C1.3 RECEIVER-UNKEYED                                          frozen=7 slice=7
+  PASS  C1.3 SET-TAIL-DIRECT                                           frozen=0 slice=0
+  PASS  C2.1  I1 neutral on population                                 141 vs 141
+  PASS  C2.2  I1 neutral on exclusions                                 85 vs 85
+  PASS  C2.3  I1 neutral on class tally                                tallies compared as JSON
+  FAIL  C7  positional alignment across all five instantiations        N_C3B length 226 vs 141
+  PASS  C3   NO-OP cripple: N locator := G locator, collapses onto G with 0 movers 0 movers
+  PASS  C3b  DESTRUCTION cripple: movers > 0                           133 movers
+  FAIL  C3b  DESTRUCTION cripple: moved set === G's four keyed classes G keyed=59 moved=133
+  PASS  C5  three prior units unwritten                                changed 0 · added 0 · removed 0
+  PASS  C4  pin clean docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs 27131 B 35e449901131
+  PASS  C4  pin clean docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs 24672 B dbebb76f4491
+  PASS  C4  pin clean docs/research/unit-599mapgeneric-2026-12-09/drive.mjs 34868 B b1174d0ad658
+  PASS  C4  pin clean scripts/lib/strip-source.mjs                     25470 B 347fb5cd1614
+  PASS  C4  pin clean scripts/lib/decl-body.mjs                        17928 B c5e8b2a8d618
+  PASS  C9  SET locator extracted from unit-527 own bytes              new\s+Set\s*(?:<[^<>]*>)?\s*\(
+  PASS  C9  MAP locator extracted from unit-599 own bytes              new\s+Map\s*(?:<[^<>]*>)?\s*\(
+
+─── class tallies by arm ───
+  class               PUB     G       N       
+  SET-BOUND           40      46      46      
+  SET-EXPR            0       0       0       
+  MAP-BOUND           11      13      14      
+  MAP-EXPR            0       0       0       
+  OTHER-BOUND         36      28      27      
+  UNRESOLVED          8       8       8       
+  PROPERTY            16      16      16      
+  CALL                23      23      23      
+  RECEIVER-UNKEYED    7       7       7       
+  SET-TAIL-DIRECT     0       0       0       
+
+─── the class, by kind and mechanism ───
+  Map:  NESTED 9 · FNTYPE 0 · OTHER 0   (REACHED-BY-G 87 · NO-TYPE-ARGS 489)
+  Set:  NESTED 0 · FNTYPE 0 · OTHER 0   (REACHED-BY-G 73 · NO-TYPE-ARGS 1535)
+  unbalanced / aborted spans: 5
+  class members whose name could not be read off the construction's own line: 0 of 9
+  class members that are a decl RHS with any `.size` read in-file: 1
+  of those, compared against a numeric literal (can enter the population): 1
+  unit-599's own key: 10 matches · balanced\regex 0 · regex\balanced 1
+
+─── every class member, whole ───
+  Map NESTED  scripts/probe-import-large-session.mts:158  name=byParent  sizeReads=0  litCmps=[]
+      ta="number, Array<[number, number]>"
+  Map NESTED  scripts/probe-once-anchor-duplication.mts:411  name=liveFlagsByFile  sizeReads=0  litCmps=[]
+      ta="string, ReturnType<typeof flagsIn>"
+  Map NESTED  scripts/probe-round245-the-shared-lib-coverage-floor.mts:163  name=importers  sizeReads=0  litCmps=[]
+      ta="string, Set<string>"
+  Map NESTED  scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:277  name=own  sizeReads=0  litCmps=[]
+      ta="string, Set<Hazard>"
+  Map NESTED  scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:360  name=mOwn  sizeReads=0  litCmps=[]
+      ta="string, Set<Hazard>"
+  Map NESTED  scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts:195  name=own  sizeReads=0  litCmps=[]
+      ta="string, Set<Hazard>"
+  Map NESTED  scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts:218  name=own  sizeReads=0  litCmps=[]
+      ta="string, Set<Hazard>"
+  Map NESTED  scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:390  name=own  sizeReads=0  litCmps=[]
+      ta="string, Set<Hazard>"
+  Map NESTED  scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:535  name=importTargets  sizeReads=2  litCmps=[">= 3"]
+      ta="string, Set<string>"
+
+  balanced \ regex (members unit-599's key cannot see):
+  regex \ balanced (matches with no balanced-class member at that offset):
+      scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:12242
+
+─── movement ───
+  PUB -> G : 8 movers
+      docs/research/unit-465bareline-2026-11-12/arm-bareline.mts:187  OTHER-BOUND/OTHER-N -> SET-BOUND/OTHER-N  receiver="baselineKeys"
+      docs/research/unit-558stripexport-2026-12-02/posthoc-1-kp-for-the-difference.mts:111  OTHER-BOUND/OTHER-N -> SET-BOUND/OTHER-N  receiver="mechSeen"
+      docs/research/unit-558stripexport-2026-12-02/stripexport.mts:243  OTHER-BOUND/CHANGE -> SET-BOUND/CHANGE  receiver="mechanisms"
+      scripts/probe-round207-the-import-confirms-a-name-and-the-name-is-not-unique.mts:410  OTHER-BOUND/INVARIANCE -> SET-BOUND/INVARIANCE  receiver="picks"
+      scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:905  OTHER-BOUND/EMPTY -> SET-BOUND/EMPTY  receiver="providers"
+      scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:319  OTHER-BOUND/EMPTY -> SET-BOUND/EMPTY  receiver="providers"
+      scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts:176  OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N  receiver="bySeat"
+      scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts:177  OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N  receiver="bySeat"
+  G -> N   : 1 movers
+      scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:570  OTHER-BOUND/OTHER-N -> MAP-BOUND/OTHER-N  receiver="importTargets"
+  G -> C3  : 0 movers (no-op cripple)
+  G -> C3b : 133 movers (destruction cripple)
+
+─── predictions ───
+  LANDED   P1    unit-599's own nested key reproduces >= 10 (expected exactly 10)               10 matches (count-granular by necessity: unit-599 published a scalar)
+  LANDED   P2    balanced class, Map side, in [8, 30]                                           9
+  REFUTED  P3    the two keys are not the same selector: balanced\regex >= 1                    balanced\regex=0 regex\balanced=1
+  LANDED   P4    mechanism partition sums to P2 and NESTED >= 8                                 NESTED 9 · FNTYPE 0 · OTHER 0 · sum 9 vs class 9
+  LANDED   P5    balanced class, Set side, in [0, 25]                                           0
+  LANDED   P6    class members that are a declaration RHS with a `.size` read in the same file, in [0, 4] 1
+  REFUTED  P7    of those, compared against a numeric literal: exactly 0                        1
+  REFUTED  P8    driven price G -> N: exactly 0, and equal to P7                                G->N movers 1 · P7 1
+  LANDED   P9    N superset of G: no row leaves a keyed class going G -> N                      none
+  LANDED   P10   arm G reproduces unit-599's SM at identity-of-substitution: MAP-BOUND >= 13 and SET-BOUND >= 13 MAP-BOUND 13 · SET-BOUND 46
+  LANDED   P11   corpus >= 1024 files                                                           1029
+
+─── what ran ───
+  spawns 15 · node children 1 · mutating git 0
+
+CELLS 7/8 · CONTROLS 48/50 · PREDICTIONS 8/11

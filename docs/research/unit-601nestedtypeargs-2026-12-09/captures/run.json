@@ -1,0 +1,755 @@
+{
+  "sha": "4765105c899a",
+  "clock": "2026-12-09 17:27:09 PST",
+  "corpus": 1029,
+  "population": 141,
+  "locators": {
+    "G": {
+      "set": "new\\s+Set\\s*(?:<[^<>]*>)?\\s*\\(",
+      "map": "new\\s+Map\\s*(?:<[^<>]*>)?\\s*\\("
+    },
+    "N": {
+      "set": "new\\s+Set\\s*(?:<(?:[^<>]|<[^<>]*>)*>)?\\s*\\(",
+      "map": "new\\s+Map\\s*(?:<(?:[^<>]|<[^<>]*>)*>)?\\s*\\("
+    }
+  },
+  "cells": [
+    {
+      "name": "K1  plain bound Map",
+      "want": {
+        "PUB": "MAP-BOUND/INVARIANCE",
+        "G": "MAP-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "MAP-BOUND/INVARIANCE",
+        "G": "MAP-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K2  depth-0 generic bound Map (unit-599 cure regression)",
+      "want": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "MAP-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "MAP-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K3  THE CURE'S KP: nested generic bound Map",
+      "want": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "MAP-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K4  the KP for the Set kind: nested generic bound Set",
+      "want": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "SET-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "SET-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K5  KN, declared residual: function-type argument",
+      "want": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "OTHER-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "OTHER-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K6  KN, declared residual: depth-2 nesting",
+      "want": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "OTHER-BOUND/INVARIANCE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/INVARIANCE",
+        "G": "OTHER-BOUND/INVARIANCE",
+        "N": "OTHER-BOUND/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K7  nested generic Map EXPRESSION receiver, parenthesised",
+      "want": {
+        "PUB": "CALL/INVARIANCE",
+        "G": "CALL/INVARIANCE",
+        "N": "MAP-EXPR/INVARIANCE"
+      },
+      "got": {
+        "PUB": "CALL/INVARIANCE",
+        "G": "CALL/INVARIANCE",
+        "N": "MAP-EXPR/INVARIANCE"
+      },
+      "ok": true
+    },
+    {
+      "name": "K8  direction untouched: nested generic bound Map compared for CHANGE",
+      "want": {
+        "PUB": "OTHER-BOUND/CHANGE",
+        "G": "OTHER-BOUND/CHANGE",
+        "N": "MAP-BOUND/CHANGE"
+      },
+      "got": {
+        "PUB": "OTHER-BOUND/EMPTY",
+        "G": "OTHER-BOUND/EMPTY",
+        "N": "MAP-BOUND/EMPTY"
+      },
+      "ok": false
+    }
+  ],
+  "controls": [
+    {
+      "name": "C8.0  ta   \"new Map();\"",
+      "ok": true,
+      "got": "want=null got=null"
+    },
+    {
+      "name": "C8.0  mech \"new Map();\"",
+      "ok": true,
+      "got": "want=NO-TYPE-ARGS got=NO-TYPE-ARGS"
+    },
+    {
+      "name": "C8.1  ta   \"new Map<string, number>();\"",
+      "ok": true,
+      "got": "want=\"string, number\" got=\"string, number\""
+    },
+    {
+      "name": "C8.1  mech \"new Map<string, number>();\"",
+      "ok": true,
+      "got": "want=REACHED-BY-G got=REACHED-BY-G"
+    },
+    {
+      "name": "C8.2  ta   \"new Set<number>();\"",
+      "ok": true,
+      "got": "want=\"number\" got=\"number\""
+    },
+    {
+      "name": "C8.2  mech \"new Set<number>();\"",
+      "ok": true,
+      "got": "want=REACHED-BY-G got=REACHED-BY-G"
+    },
+    {
+      "name": "C8.3  ta   \"new Map<string, number[]>();\"",
+      "ok": true,
+      "got": "want=\"string, number[]\" got=\"string, number[]\""
+    },
+    {
+      "name": "C8.3  mech \"new Map<string, number[]>();\"",
+      "ok": true,
+      "got": "want=REACHED-BY-G got=REACHED-BY-G"
+    },
+    {
+      "name": "C8.4  ta   \"new Map<string, Set<number>>();\"",
+      "ok": true,
+      "got": "want=\"string, Set<number>\" got=\"string, Set<number>\""
+    },
+    {
+      "name": "C8.4  mech \"new Map<string, Set<number>>();\"",
+      "ok": true,
+      "got": "want=NESTED got=NESTED"
+    },
+    {
+      "name": "C8.5  ta   \"new Set<Map<string, number>>();\"",
+      "ok": true,
+      "got": "want=\"Map<string, number>\" got=\"Map<string, number>\""
+    },
+    {
+      "name": "C8.5  mech \"new Set<Map<string, number>>();\"",
+      "ok": true,
+      "got": "want=NESTED got=NESTED"
+    },
+    {
+      "name": "C8.6  ta   \"new Map<string, Map<string, Set<number\"",
+      "ok": true,
+      "got": "want=\"string, Map<string, Set<number>>\" got=\"string, Map<string, Set<number>>\""
+    },
+    {
+      "name": "C8.6  mech \"new Map<string, Map<string, Set<number\"",
+      "ok": true,
+      "got": "want=NESTED got=NESTED"
+    },
+    {
+      "name": "C8.7  ta   \"new Map<string, () => void>();\"",
+      "ok": true,
+      "got": "want=\"string, () => void\" got=\"string, () => void\""
+    },
+    {
+      "name": "C8.7  mech \"new Map<string, () => void>();\"",
+      "ok": true,
+      "got": "want=FNTYPE got=FNTYPE"
+    },
+    {
+      "name": "C8.8  ta   \"new Map<string, (x: number) => void>()\"",
+      "ok": true,
+      "got": "want=\"string, (x: number) => void\" got=\"string, (x: number) => void\""
+    },
+    {
+      "name": "C8.8  mech \"new Map<string, (x: number) => void>()\"",
+      "ok": true,
+      "got": "want=FNTYPE got=FNTYPE"
+    },
+    {
+      "name": "C8.9  ta   \"new Map  <  string , number  >  ();\"",
+      "ok": true,
+      "got": "want=\"  string , number  \" got=\"  string , number  \""
+    },
+    {
+      "name": "C8.9  mech \"new Map  <  string , number  >  ();\"",
+      "ok": true,
+      "got": "want=REACHED-BY-G got=REACHED-BY-G"
+    },
+    {
+      "name": "C8.10  ta   \"new Map<string, Set<number>>(b);\"",
+      "ok": true,
+      "got": "want=\"string, Set<number>\" got=\"string, Set<number>\""
+    },
+    {
+      "name": "C8.10  mech \"new Map<string, Set<number>>(b);\"",
+      "ok": true,
+      "got": "want=NESTED got=NESTED"
+    },
+    {
+      "name": "C1.0  frozen arm drove without error",
+      "ok": true,
+      "got": "rc 0"
+    },
+    {
+      "name": "C1.1  population equal",
+      "ok": true,
+      "got": "frozen=141 slice=141"
+    },
+    {
+      "name": "C1.2  excludedDirectTails equal",
+      "ok": true,
+      "got": "frozen=85 slice=85"
+    },
+    {
+      "name": "C1.3 SET-BOUND",
+      "ok": true,
+      "got": "frozen=40 slice=40"
+    },
+    {
+      "name": "C1.3 SET-EXPR",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C1.3 MAP-BOUND",
+      "ok": true,
+      "got": "frozen=11 slice=11"
+    },
+    {
+      "name": "C1.3 MAP-EXPR",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C1.3 OTHER-BOUND",
+      "ok": true,
+      "got": "frozen=36 slice=36"
+    },
+    {
+      "name": "C1.3 UNRESOLVED",
+      "ok": true,
+      "got": "frozen=8 slice=8"
+    },
+    {
+      "name": "C1.3 PROPERTY",
+      "ok": true,
+      "got": "frozen=16 slice=16"
+    },
+    {
+      "name": "C1.3 CALL",
+      "ok": true,
+      "got": "frozen=23 slice=23"
+    },
+    {
+      "name": "C1.3 RECEIVER-UNKEYED",
+      "ok": true,
+      "got": "frozen=7 slice=7"
+    },
+    {
+      "name": "C1.3 SET-TAIL-DIRECT",
+      "ok": true,
+      "got": "frozen=0 slice=0"
+    },
+    {
+      "name": "C2.1  I1 neutral on population",
+      "ok": true,
+      "got": "141 vs 141"
+    },
+    {
+      "name": "C2.2  I1 neutral on exclusions",
+      "ok": true,
+      "got": "85 vs 85"
+    },
+    {
+      "name": "C2.3  I1 neutral on class tally",
+      "ok": true,
+      "got": "tallies compared as JSON"
+    },
+    {
+      "name": "C7  positional alignment across all five instantiations",
+      "ok": false,
+      "got": "N_C3B length 226 vs 141"
+    },
+    {
+      "name": "C3   NO-OP cripple: N locator := G locator, collapses onto G with 0 movers",
+      "ok": true,
+      "got": "0 movers"
+    },
+    {
+      "name": "C3b  DESTRUCTION cripple: movers > 0",
+      "ok": true,
+      "got": "133 movers"
+    },
+    {
+      "name": "C3b  DESTRUCTION cripple: moved set === G's four keyed classes",
+      "ok": false,
+      "got": "G keyed=59 moved=133"
+    },
+    {
+      "name": "C5  three prior units unwritten",
+      "ok": true,
+      "got": "changed 0 · added 0 · removed 0"
+    },
+    {
+      "name": "C4  pin clean docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "ok": true,
+      "got": "27131 B 35e449901131"
+    },
+    {
+      "name": "C4  pin clean docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs",
+      "ok": true,
+      "got": "24672 B dbebb76f4491"
+    },
+    {
+      "name": "C4  pin clean docs/research/unit-599mapgeneric-2026-12-09/drive.mjs",
+      "ok": true,
+      "got": "34868 B b1174d0ad658"
+    },
+    {
+      "name": "C4  pin clean scripts/lib/strip-source.mjs",
+      "ok": true,
+      "got": "25470 B 347fb5cd1614"
+    },
+    {
+      "name": "C4  pin clean scripts/lib/decl-body.mjs",
+      "ok": true,
+      "got": "17928 B c5e8b2a8d618"
+    },
+    {
+      "name": "C9  SET locator extracted from unit-527 own bytes",
+      "ok": true,
+      "got": "new\\s+Set\\s*(?:<[^<>]*>)?\\s*\\("
+    },
+    {
+      "name": "C9  MAP locator extracted from unit-599 own bytes",
+      "ok": true,
+      "got": "new\\s+Map\\s*(?:<[^<>]*>)?\\s*\\("
+    }
+  ],
+  "predictions": [
+    {
+      "id": "P1",
+      "claim": "unit-599's own nested key reproduces >= 10 (expected exactly 10)",
+      "ok": true,
+      "got": "10 matches (count-granular by necessity: unit-599 published a scalar)"
+    },
+    {
+      "id": "P2",
+      "claim": "balanced class, Map side, in [8, 30]",
+      "ok": true,
+      "got": "9"
+    },
+    {
+      "id": "P3",
+      "claim": "the two keys are not the same selector: balanced\\regex >= 1",
+      "ok": false,
+      "got": "balanced\\regex=0 regex\\balanced=1"
+    },
+    {
+      "id": "P4",
+      "claim": "mechanism partition sums to P2 and NESTED >= 8",
+      "ok": true,
+      "got": "NESTED 9 · FNTYPE 0 · OTHER 0 · sum 9 vs class 9"
+    },
+    {
+      "id": "P5",
+      "claim": "balanced class, Set side, in [0, 25]",
+      "ok": true,
+      "got": "0"
+    },
+    {
+      "id": "P6",
+      "claim": "class members that are a declaration RHS with a `.size` read in the same file, in [0, 4]",
+      "ok": true,
+      "got": "1"
+    },
+    {
+      "id": "P7",
+      "claim": "of those, compared against a numeric literal: exactly 0",
+      "ok": false,
+      "got": "1"
+    },
+    {
+      "id": "P8",
+      "claim": "driven price G -> N: exactly 0, and equal to P7",
+      "ok": false,
+      "got": "G->N movers 1 · P7 1"
+    },
+    {
+      "id": "P9",
+      "claim": "N superset of G: no row leaves a keyed class going G -> N",
+      "ok": true,
+      "got": "none"
+    },
+    {
+      "id": "P10",
+      "claim": "arm G reproduces unit-599's SM at identity-of-substitution: MAP-BOUND >= 13 and SET-BOUND >= 13",
+      "ok": true,
+      "got": "MAP-BOUND 13 · SET-BOUND 46"
+    },
+    {
+      "id": "P11",
+      "claim": "corpus >= 1024 files",
+      "ok": true,
+      "got": "1029"
+    }
+  ],
+  "classTallies": {
+    "PUB": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 36,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 23,
+      "UNRESOLVED": 8
+    },
+    "G": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 28,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 13,
+      "CALL": 23,
+      "UNRESOLVED": 8
+    },
+    "N": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 27,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 14,
+      "CALL": 23,
+      "UNRESOLVED": 8
+    },
+    "PUB_NO_I1": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 36,
+      "SET-BOUND": 40,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 11,
+      "CALL": 23,
+      "UNRESOLVED": 8
+    },
+    "N_C3": {
+      "PROPERTY": 16,
+      "OTHER-BOUND": 28,
+      "SET-BOUND": 46,
+      "RECEIVER-UNKEYED": 7,
+      "MAP-BOUND": 13,
+      "CALL": 23,
+      "UNRESOLVED": 8
+    },
+    "N_C3B": {
+      "PROPERTY": 16,
+      "CALL": 108,
+      "OTHER-BOUND": 87,
+      "RECEIVER-UNKEYED": 7,
+      "UNRESOLVED": 8
+    }
+  },
+  "mechTally": {
+    "Map": {
+      "NO-TYPE-ARGS": 489,
+      "REACHED-BY-G": 87,
+      "NESTED": 9
+    },
+    "Set": {
+      "NO-TYPE-ARGS": 1535,
+      "REACHED-BY-G": 73
+    }
+  },
+  "unbalanced": 5,
+  "p1Hits": 10,
+  "balancedNotRegex": [],
+  "regexNotBalanced": [
+    "scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:12242"
+  ],
+  "classMembers": [
+    {
+      "path": "scripts/probe-import-large-session.mts",
+      "off": 7339,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "number, Array<[number, number]>",
+      "name": "byParent",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 158
+    },
+    {
+      "path": "scripts/probe-once-anchor-duplication.mts",
+      "off": 22540,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, ReturnType<typeof flagsIn>",
+      "name": "liveFlagsByFile",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 411
+    },
+    {
+      "path": "scripts/probe-round245-the-shared-lib-coverage-floor.mts",
+      "off": 8153,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<string>",
+      "name": "importers",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 163
+    },
+    {
+      "path": "scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts",
+      "off": 14362,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<Hazard>",
+      "name": "own",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 277
+    },
+    {
+      "path": "scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts",
+      "off": 18973,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<Hazard>",
+      "name": "mOwn",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 360
+    },
+    {
+      "path": "scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts",
+      "off": 9264,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<Hazard>",
+      "name": "own",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 195
+    },
+    {
+      "path": "scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts",
+      "off": 11039,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<Hazard>",
+      "name": "own",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 218
+    },
+    {
+      "path": "scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts",
+      "off": 20603,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<Hazard>",
+      "name": "own",
+      "sizeReads": 0,
+      "litCmps": [],
+      "line": 390
+    },
+    {
+      "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "off": 30305,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<string>",
+      "name": "importTargets",
+      "sizeReads": 2,
+      "litCmps": [
+        ">= 3"
+      ],
+      "line": 535
+    }
+  ],
+  "nameNull": 0,
+  "boundWithSizeRead": 1,
+  "boundWithLiteralCmp": [
+    {
+      "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+      "off": 30305,
+      "kind": "Map",
+      "mech": "NESTED",
+      "ta": "string, Set<string>",
+      "name": "importTargets",
+      "sizeReads": 2,
+      "litCmps": [
+        ">= 3"
+      ],
+      "line": 535
+    }
+  ],
+  "movers": {
+    "PUB_TO_G": [
+      {
+        "path": "docs/research/unit-465bareline-2026-11-12/arm-bareline.mts",
+        "line": 187,
+        "off": 11817,
+        "from": "OTHER-BOUND/OTHER-N",
+        "to": "SET-BOUND/OTHER-N",
+        "receiver": "baselineKeys"
+      },
+      {
+        "path": "docs/research/unit-558stripexport-2026-12-02/posthoc-1-kp-for-the-difference.mts",
+        "line": 111,
+        "off": 5993,
+        "from": "OTHER-BOUND/OTHER-N",
+        "to": "SET-BOUND/OTHER-N",
+        "receiver": "mechSeen"
+      },
+      {
+        "path": "docs/research/unit-558stripexport-2026-12-02/stripexport.mts",
+        "line": 243,
+        "off": 16035,
+        "from": "OTHER-BOUND/CHANGE",
+        "to": "SET-BOUND/CHANGE",
+        "receiver": "mechanisms"
+      },
+      {
+        "path": "scripts/probe-round207-the-import-confirms-a-name-and-the-name-is-not-unique.mts",
+        "line": 410,
+        "off": 18463,
+        "from": "OTHER-BOUND/INVARIANCE",
+        "to": "SET-BOUND/INVARIANCE",
+        "receiver": "picks"
+      },
+      {
+        "path": "scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts",
+        "line": 905,
+        "off": 50164,
+        "from": "OTHER-BOUND/EMPTY",
+        "to": "SET-BOUND/EMPTY",
+        "receiver": "providers"
+      },
+      {
+        "path": "scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts",
+        "line": 319,
+        "off": 17059,
+        "from": "OTHER-BOUND/EMPTY",
+        "to": "SET-BOUND/EMPTY",
+        "receiver": "providers"
+      },
+      {
+        "path": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts",
+        "line": 176,
+        "off": 9680,
+        "from": "OTHER-BOUND/OTHER-N",
+        "to": "MAP-BOUND/OTHER-N",
+        "receiver": "bySeat"
+      },
+      {
+        "path": "scripts/probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts",
+        "line": 177,
+        "off": 9745,
+        "from": "OTHER-BOUND/OTHER-N",
+        "to": "MAP-BOUND/OTHER-N",
+        "receiver": "bySeat"
+      }
+    ],
+    "G_TO_N": [
+      {
+        "path": "scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts",
+        "line": 570,
+        "off": 31984,
+        "from": "OTHER-BOUND/OTHER-N",
+        "to": "MAP-BOUND/OTHER-N",
+        "receiver": "importTargets"
+      }
+    ],
+    "G_TO_C3": 0,
+    "G_TO_C3B": 133
+  },
+  "pins": [
+    {
+      "path": "docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs",
+      "bytes": 27131,
+      "sha": "35e449901131",
+      "clean": true
+    },
+    {
+      "path": "docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs",
+      "bytes": 24672,
+      "sha": "dbebb76f4491",
+      "clean": true
+    },
+    {
+      "path": "docs/research/unit-599mapgeneric-2026-12-09/drive.mjs",
+      "bytes": 34868,
+      "sha": "b1174d0ad658",
+      "clean": true
+    },
+    {
+      "path": "scripts/lib/strip-source.mjs",
+      "bytes": 25470,
+      "sha": "347fb5cd1614",
+      "clean": true
+    },
+    {
+      "path": "scripts/lib/decl-body.mjs",
+      "bytes": 17928,
+      "sha": "c5e8b2a8d618",
+      "clean": true
+    }
+  ],
+  "spawns": 15,
+  "nodeSpawns": 1
+}
