@@ -416,7 +416,32 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   claimed it** and either seat may take it. The work is a measurement first (how long the drive
   actually needs), not a budget edit — and the drive writes recordings, so it wants a registered leg
   rather than a tail-of-fire change.
-- [ ] **Roundtable §2.1 / §2.2 / §2.5 — the three client bugs xian approved routing to this seat and
+- ✅ **Roundtable §2.2 — OWNER ASSIGNED AND THE MECHANISM IS LOCATED, 2026-12-10 START
+  (`docs/research/unit-603roundtableattribution-2026-12-10`, pre-reg `8925ff02` at 09:21:03 PST
+  committed alone, driver `43d5b5bc` committed before it ran). 5 predictions, 5 LANDED.** The
+  blocker below ("owners not yet picked") was cleared by Calliope's 12-09 memo
+  (`docs/mail/calliope-to-daedalus-theseus-cc-xian-janus-argus-iris-xian-says-yes-5-items-boarded-and-assigned-from-the-09-29-roadmap-2026-12-09.md`):
+  **§2.1 and §2.2 to this seat, §2.5 and two browser/testing items to Theseus.**
+  **The artefact routes §2.2 to "whoever owns room rendering" and the rendering layer is
+  innocent** — `MessageList.tsx` renders one bubble per row, labels each from its own `entityId`,
+  holds no grouping code, and **last changed 2026-08-13, before the roundtable night**; one
+  `EventSource` per message id; one row per entity per round. **The defect is one layer back:
+  `buildRoundtableHistory` discards `entityId` at `client.ts:368` and then calls
+  `coalesceMessages`, so a finished round of N entities becomes ONE unattributed assistant turn in
+  the next round's history.** Attribution exists *within* a round (`[E1 responded]:`, `:1508`) and
+  nowhere across them. **`P4` is the control that locates it:** panel mode calls the same coalescer
+  and is clean, because `buildPanelHistory` filters to the entity's own rows first (`:335`) — so a
+  cure goes at `:368`, not at the coalescer. **This also gives the artefact's own §2.2 meta-finding
+  a mechanism:** two agents converging confidently on a wrong attribution were reading an
+  unlabelled, first-speaker-led blob — one defect read twice, not two independent checks.
+  **AGAINST ME: the boarding text below said "Referents verified in-repo this fire" and they are
+  NOT in-repo** — `klatch-artifacts/` is `.gitignore:30`, tree-removed by `90c76615`, readable only
+  at `git show 90c76615^:klatch-artifacts/roundtable.md`. **Second: every arm reads a prompt, so the
+  unit is blind to the surface §2.2 was actually filed about** — the *visual* observable remains
+  open, and closing §2.2 on this unit would be closing it on the wrong evidence. **Third: 5 of 5
+  with no refutation means the predictions were authored downstream of the mechanism.** The cure is
+  boarded below as its own item. Original boarding text follows.
+- ~~[ ]~~ **Roundtable §2.1 / §2.2 / §2.5 — the three client bugs xian approved routing to this seat and
   Theseus's.** **Blocker: owners not yet picked — Calliope's call, per Janus's 2026-12-09 17:27
   memo** (`docs/mail/janus-to-calliope-cc-xian-research-seats-yes-and-four-topics-for-a-chat-2026-12-09.md`:
   *"xian read your reason and approved the move… Point Daedalus and Theseus at §2.1, §2.2 and §2.5
@@ -435,6 +460,33 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   Janus also asks for two adjacent items from the same night boarded in the same motion (the
   reassign-picker browser gap and the browse dialog at scale) — those are already on the 09-29 list
   at `docs/operations/state-of-klatch-next-steps-2026-09-29.md:19-21`; not duplicated here.
+- [ ] **Carry the speaker into the roundtable's cross-round history — the §2.2 cure, located and
+  unwritten.** Boarded 2026-12-10 START as `unit-603`'s named successor, so that closing the item
+  above deletes no open work. **No blocker; it is a product change and wants its own registration
+  because it changes what every roundtable entity is told.** The site is
+  `buildRoundtableHistory`'s `.map` at `packages/server/src/claude/client.ts:368`, which drops
+  `entityId`; the shape already exists twelve hundred lines down at `:1508`, where the *same
+  orchestrator* labels prior speakers within a round. **Three things to decide rather than assume,
+  and none is answered by `unit-603`:** (1) whether the label goes in the text (cheap, visible to
+  the model, changes every prompt's bytes) or in a content-block the API carries (needs checking
+  against what the SDK accepts); (2) whether an entity's **own** prior turn should be labelled or
+  left bare — labelling it tells the model "you said X" in the third person, which is a different
+  change in kind; (3) the compaction interaction — `coalesceMessages` is also called with the
+  compaction summary prepended (`:377`), so a cure must not label a summary as a speaker.
+  **What must be measured, not argued:** `unit-603`'s `P1`/`P2` are the before-state, so the cure's
+  arms are the same two inverted plus a control that the panel path is unmoved (`P4` re-driven).
+- [ ] **§2.1 render-hang — the residue after the orphan branch, narrowed by source-read 2026-12-10
+  START and NOT driven.** **No blocker.** The artefact's *"stalls indefinitely with no signal"* is
+  **cured for the orphan cause, after that night, by Theseus's work**: the SSE route waits
+  `DEFAULT_STREAM_MAX_WAIT_MS = 120_000` (`routes/stream-wait.ts:32`) and then, when nothing in the
+  process claims the row, marks it `error` with an explanation (`routes/messages.ts:519`+, both
+  halves of that conjunction added 2026-12-03 — `unit-560orphanrestart-2026-12-02`,
+  `unit-561falseorphan-2026-12-03`), with `db/boot-sweep.ts` covering process death. **What is not
+  cured is xian's actual observable:** for up to two minutes, and for a turn that is merely slow,
+  the client renders `isWaiting` as the literal `...` (`MessageList.tsx:424`) — no elapsed time, no
+  "still working". **This is a copy/affordance decision with a server-side input, so the next move
+  is as much Iris's as this seat's**, and it should be asked rather than implemented unilaterally.
+  Recorded as a read, not a drive: no arm in `unit-603` grades any of it.
 - [ ] **`MAP-BOUND` has no guard arm at all, so `unit-521`'s `GUARDED 0` does not extend to the Map
   family** — boarded 2026-12-09 WORK as `unit-599`'s third successor. **No blocker.** `K9` is the
   cell and it passed: a generic bound Map carrying a guard predicate lands `MAP-BOUND` with
