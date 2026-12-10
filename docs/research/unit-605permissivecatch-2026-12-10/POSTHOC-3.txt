@@ -1,0 +1,19 @@
+unit-605 POST-HOC 3 — silence read off the SLOT, not the argument
+
+L1 shape members: 8   SILENT 4 · RECOVERED 4
+moved by this leg vs post-hoc 2: 2
+  App.tsx:213  SILENT -> RECOVERED  (error channel: setSendError)
+  App.tsx:260  SILENT -> RECOVERED  (error channel: setSendError)
+
+L2 silent + same slot: 4
+L3 silent + same slot + guard-read: 2
+
+every L1 member, with the slots it writes:
+  SILENT    App.tsx:107 [K-METHOD] writes relatedKlatches
+  RECOVERED App.tsx:213 [K-BLOCK] writes sendError
+  RECOVERED App.tsx:260 [K-BLOCK] writes sendError
+  SILENT    components/ChannelSettings.tsx:97 [K-METHOD] writes channelFiles
+  SILENT    components/ImportDialog.tsx:1454 [K-METHOD] writes boundIds
+  SILENT    components/ProjectSettings.tsx:25 [K-METHOD] writes projectFiles
+  RECOVERED components/ExportReviewPanel.tsx:43 [K-METHOD] writes loading,error
+  RECOVERED components/ImportDialog.tsx:1468 [K-BLOCK] writes busy,err

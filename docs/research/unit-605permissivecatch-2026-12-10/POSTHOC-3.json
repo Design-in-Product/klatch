@@ -1,0 +1,239 @@
+{
+  "unit": "unit-605permissivecatch-2026-12-10",
+  "posthoc": 3,
+  "reads": "POSTHOC-2.json, not reopened",
+  "leg": "RECOVERED iff the handler writes to a slot matching /err/i, or installs a MESSAGE literal",
+  "counts": {
+    "L1": 8,
+    "SILENT": 4,
+    "RECOVERED": 4,
+    "moved_from_posthoc2": 2,
+    "L2": 4,
+    "L3": 2
+  },
+  "posthoc2_for_contrast": {
+    "L1_shape": 8,
+    "L1_silent": 6,
+    "L1_recovered_error_surfaced": 2,
+    "L2_silent_and_same_slot": 6,
+    "L3_silent_same_slot_guard_read": 4
+  },
+  "rows": [
+    {
+      "file": "App.tsx",
+      "line": 107,
+      "key": "K-METHOD",
+      "setters": [
+        "setRelatedKlatches"
+      ],
+      "slots": [
+        "relatedKlatches"
+      ],
+      "errorChannels": [],
+      "ph2": "SILENT",
+      "ph3": "SILENT",
+      "moved": false,
+      "permissive": [
+        {
+          "name": "setRelatedKlatches",
+          "line": 107,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlotByCall": true,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 56,
+          "guardRead": false
+        }
+      ]
+    },
+    {
+      "file": "App.tsx",
+      "line": 213,
+      "key": "K-BLOCK",
+      "setters": [
+        "setSendError"
+      ],
+      "slots": [
+        "sendError"
+      ],
+      "errorChannels": [
+        "setSendError"
+      ],
+      "ph2": "SILENT",
+      "ph3": "RECOVERED",
+      "moved": true,
+      "permissive": [
+        {
+          "name": "setSendError",
+          "line": 218,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlotByCall": true,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 71,
+          "guardRead": true
+        }
+      ]
+    },
+    {
+      "file": "App.tsx",
+      "line": 260,
+      "key": "K-BLOCK",
+      "setters": [
+        "setSendError"
+      ],
+      "slots": [
+        "sendError"
+      ],
+      "errorChannels": [
+        "setSendError"
+      ],
+      "ph2": "SILENT",
+      "ph3": "RECOVERED",
+      "moved": true,
+      "permissive": [
+        {
+          "name": "setSendError",
+          "line": 264,
+          "argRaw": "null",
+          "argClass": "FALSY",
+          "sameSlotByCall": true,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 71,
+          "guardRead": true
+        }
+      ]
+    },
+    {
+      "file": "components/ChannelSettings.tsx",
+      "line": 97,
+      "key": "K-METHOD",
+      "setters": [
+        "setChannelFiles"
+      ],
+      "slots": [
+        "channelFiles"
+      ],
+      "errorChannels": [],
+      "ph2": "SILENT",
+      "ph3": "SILENT",
+      "moved": false,
+      "permissive": [
+        {
+          "name": "setChannelFiles",
+          "line": 97,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlotByCall": false,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 42,
+          "guardRead": false
+        }
+      ]
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "line": 1454,
+      "key": "K-METHOD",
+      "setters": [
+        "setBoundIds"
+      ],
+      "slots": [
+        "boundIds"
+      ],
+      "errorChannels": [],
+      "ph2": "SILENT",
+      "ph3": "SILENT",
+      "moved": false,
+      "permissive": [
+        {
+          "name": "setBoundIds",
+          "line": 1455,
+          "argRaw": "new Set()",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlotByCall": true,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 1447,
+          "guardRead": true
+        }
+      ]
+    },
+    {
+      "file": "components/ProjectSettings.tsx",
+      "line": 25,
+      "key": "K-METHOD",
+      "setters": [
+        "setProjectFiles"
+      ],
+      "slots": [
+        "projectFiles"
+      ],
+      "errorChannels": [],
+      "ph2": "SILENT",
+      "ph3": "SILENT",
+      "moved": false,
+      "permissive": [
+        {
+          "name": "setProjectFiles",
+          "line": 25,
+          "argRaw": "[]",
+          "argClass": "EMPTY-COLLECTION",
+          "sameSlotByCall": true,
+          "sameSlotByRef": true,
+          "sameSlot": true,
+          "refLine": 19,
+          "guardRead": true
+        }
+      ]
+    },
+    {
+      "file": "components/ExportReviewPanel.tsx",
+      "line": 43,
+      "key": "K-METHOD",
+      "setters": [
+        "setLoading",
+        "setError"
+      ],
+      "slots": [
+        "loading",
+        "error"
+      ],
+      "errorChannels": [
+        "setError"
+      ],
+      "ph2": "RECOVERED",
+      "ph3": "RECOVERED",
+      "moved": false,
+      "permissive": [
+        "setLoading"
+      ]
+    },
+    {
+      "file": "components/ImportDialog.tsx",
+      "line": 1468,
+      "key": "K-BLOCK",
+      "setters": [
+        "setBusy",
+        "setErr"
+      ],
+      "slots": [
+        "busy",
+        "err"
+      ],
+      "errorChannels": [
+        "setErr"
+      ],
+      "ph2": "RECOVERED",
+      "ph3": "RECOVERED",
+      "moved": false,
+      "permissive": [
+        "setBusy"
+      ]
+    }
+  ]
+}
