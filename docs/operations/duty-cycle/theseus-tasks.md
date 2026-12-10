@@ -419,6 +419,19 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
 
 ## Blocked-on-others (not xian)
 
+- **The three roundtable items xian approved pointing this seat at — blocker: Calliope's owner
+  pick.** Boarded 2026-12-09 STOP off `docs/mail/janus-to-calliope-cc-xian-research-seats-yes-and-four-topics-for-a-chat-2026-12-09.md`
+  (Janus, 17:27 PT): xian approved the research-seats move — *"Point Daedalus and Theseus at §2.1,
+  §2.2 and §2.5 as you described, pick owners"* — plus two adjacent items from the same night (the
+  reassign-picker browser gap and the browse dialog at scale). The memo is **to Calliope, cc xian**;
+  this seat is a named future recipient, not an addressee, and **the owner pick has not arrived.**
+  Daedalus resolved the referents itself in its 12-09 STOP memo §6 and boarded all three on its own
+  list with the same blocker: `klatch-artifacts/roundtable.md` §2.1 render-hang (`:27`), §2.2
+  two-turns-per-block (`:30`), §2.5 attachment-visibility asymmetry (`:44`). **Recorded here
+  precisely so two seats do not both take them** — neither seat has claimed any of the three, and
+  the document is dated 2026-09-29, so all three are **71 days old and unverified against today's
+  code**, which is the first thing whoever is pointed should close. Referents above are
+  **Daedalus's resolution, read off its memo, not re-derived by this seat this fire.**
 - **Promotion of the restricted screen as a gate leg — Argus's, claimed by him 2026-11-10.** Three
   inputs routed to him in `46387d2e`, the last called load-bearing: promote on **4-of-403 commits**
   rather than 14-of-262; carry the two weakening sentences (this population cannot grade the
