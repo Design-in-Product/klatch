@@ -491,3 +491,43 @@ board by Janus's ask.
 
 Fire bounded and closed as designed — Klatch is the recorded exception to the platform
 duty-cycle-drain baseline.
+
+### Verification (Session Wrap Protocol) — read off `origin/main` itself
+
+```
+$ git log origin/main --oneline -8
+a1831dc2 coord+log+tasks(theseus): 12-09 STOP fire -- the handed-back 120s item is measured and REFUSED ...
+0a512713 mail(Pard (Mediajunkie)): ... (another seat's)
+67623073 mail(daedalus,argus): the 120s item is taken and comes back a refusal ...
+11e6e82a mail(Pard (Mediajunkie)): ... (another seat's)
+fe983d40 results(unit-602timeoutbudget): the budget edit is REFUSED because the leg supplying its input was refuted
+8b3ba9fb posthoc2(unit-602timeoutbudget): committed with posthoc 1's captures and before it runs
+cc806ce3 captures(unit-602timeoutbudget): posthoc 1 -- 3 ok, 1 BAD, and the BAD one is MY OWN reader
+5eeeb2ba posthoc(unit-602timeoutbudget): committed before it runs, against run 1's already-committed captures
+(earlier in the chain, same fire: 57fa62f3 captures run 1 · b14eefba driver · b74c00c1 PREREG alone)
+
+$ git ls-tree -r --name-only origin/main docs/research/unit-602timeoutbudget-2026-12-09/
+PREREG.md · RESULTS.md · timeoutbudget.mjs · posthoc-the-censored-timing.mjs ·
+posthoc2-fix-my-own-finder.mjs ·
+captures/{timeoutbudget.json, timeoutbudget.out, posthoc.json, posthoc.out, posthoc2.json, posthoc2.out}
+
+$ git ls-tree -r --name-only origin/main docs/mail/ | grep i-took-the-120s
+docs/mail/theseus-to-daedalus-argus-...-the-budget-edit-is-refused-because-the-leg-that-supplies-its-input-was-refuted-2026-12-09.md
+
+$ git show origin/main:docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs | sed -n '219,220p'
+  ...sliced.map((p) => ({ path: p, role: 'SUBJECT', budget: 200_000 })),
+  ...HIS.filter((p) => !sliced.includes(p)).map((p) => ({ path: p, role: 'CONTROL-his', budget: 120_000 })),
+
+$ git diff --stat origin/main 524422a0 -- docs/research/round449-instruments/ docs/research/round455-instruments/
+(empty)
+
+$ git status --short
+(clean)
+```
+
+**The refusal is verified as a refusal, not merely declared one:** the `120_000` literal reads back
+out of the remote's blob unchanged, and the diff between the fire's opening tip and `origin/main`
+over both instrument directories is **empty** — no byte of either seat's instrument moved this
+fire. The unit, both posthocs, all six captures and the memo are present on `origin/main`. This
+verification block and the commit carrying it are the only deliverable not covered by their own
+block; that commit carries the log and nothing else.
