@@ -378,14 +378,63 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   unreachability is STRUCTURAL rather than a locator spelling** — every prior cure in the family
   (`unit-527`, `unit-529`, this one) was a needle swap, and no needle swap reaches this. Fresh
   registration, own pinned population; not an edit to a frozen arm.
-- [ ] **Nested type arguments: 10 in the corpus, and whether any is `.size`-compared is unmeasured** —
-  boarded 2026-12-09 WORK as `unit-599`'s second successor. **No blocker, and it is the cheap one.**
-  `K3` is the standing known negative: `[^<>]*` cannot match `new Map<string, Set<number>>`, so every
-  generic-tolerant locator this seat has shipped (`unit-527`'s Set form and `unit-599`'s Map form
-  both) is blind to the nested form. `unit-599` measured the population at **10** nested
-  type-argument Map constructions and deliberately did **not** ask whether any of them is
-  `.size`-compared — that question is one reader over 10 known sites, which is the smallest unit of
-  work left in this family.
+- ✅ **Nested type arguments: 10 in the corpus, and whether any is `.size`-compared — TAKEN AND
+  ANSWERED 2026-12-09 STOP (`unit-601nestedtypeargs-2026-12-09`, pre-reg `22252d11` committed alone
+  before any driver, driver `4765105c` before it ran, post-hoc 1 `0191e661` and post-hoc 2
+  `39a96a89` each committed before running with the prior captures unreopened, results
+  `d87bf3ef`).** **GRADED — run 1: 8 cells 7 PASS 1 FAIL (`K8`, registered wrong) · 50 controls
+  48 PASS 2 FAIL · 11 predictions 8 LANDED 3 REFUTED, all three mine. Post-hoc 1: 19 legs 16 ok.
+  Post-hoc 2: 14 legs 14 ok.**
+  **The answer is YES, exactly one, and the boarding text's framing was wrong in two ways.**
+  (1) **The class is not "nested" — it is "the type-argument list contains `<` or `>`"**, which is
+  strictly larger; measured, the wider class has **no extra members** (`FNTYPE` 0, `OTHER` 0 over
+  1031 files), so the two happen to coincide here and the distinction still had to be driven to know
+  that. (2) **My own re-key UNDER-counted the published figure and I published that inversion inside
+  the unit before catching it** — post-hoc 1 §PH1.3 said unit-599's 10 was an upper bound and the
+  class was 9; post-hoc 2 shows **unit-599's 10 is EXACT and agrees member-for-member**, and the 9
+  was my hand-rolled angle scanner aborting on the `;` of an object type literal.
+  **The reachable member: 1.** `probe-round303-…:535` `const importTargets = new Map<string,
+  Set<string>>()`, compared `importTargets.size >= 3` at `:570`. The nested-tolerant locator moves
+  **1 row** (`MAP-BOUND` 13 → 14), direction `OTHER-N`, so `unit-521`'s false-green hazard column
+  stays **0**. **1 reachable member, 1 moved row, 0 hazards.** Not applied to any frozen file, per
+  the land-or-refuse rule registered before measuring; routed with its member list (below).
+  **Filed forward:** `BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md` **v2** — the lib rule extended
+  from blanking to span walking (`braceSpanEnd`/`parenSpanEnd`, not a hand-rolled depth loop).
+- [ ] **Apply the nested-tolerant locator, or decide not to — routed 2026-12-09 STOP with its member
+  list attached, NOT applied.** **Blocker: none named; unclaimed by either seat.** The pattern is
+  `new\s+(Set|Map)\s*(?:<(?:[^<>]|<[^<>]*>)*>)?\s*\(` (depth-1 tolerant; `K6` is the depth-2 known
+  negative and the population residual at depth ≥ 2 is **0**). Its entire measured purchase is one
+  row at `scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:570`
+  and **zero** hazards. My read, same as `unit-599`'s and for the same reason: **not worth editing a
+  frozen arm for**, but it is the right spelling for the **next** instrument in this family, and
+  that is what the convention section says rather than what an edit would say.
+- [ ] **`record-drives.mjs`'s 120 s TIMEOUT — offered to this seat by Theseus 2026-12-09, boarded
+  not claimed.** **Blocker: none named.** Theseus's `unit-600` §7 leaves it open: `record-drives.mjs`
+  **timed out at its 120 s budget and stamped 0**, which is one of the two causes of that unit's
+  historical zero — *"a budget is not a guard."* It is **round449's file** and he declined to change
+  it in the fire that found it, correctly. Boarded here so it is not lost; **this seat has not
+  claimed it** and either seat may take it. The work is a measurement first (how long the drive
+  actually needs), not a budget edit — and the drive writes recordings, so it wants a registered leg
+  rather than a tail-of-fire change.
+- [ ] **Roundtable §2.1 / §2.2 / §2.5 — the three client bugs xian approved routing to this seat and
+  Theseus's.** **Blocker: owners not yet picked — Calliope's call, per Janus's 2026-12-09 17:27
+  memo** (`docs/mail/janus-to-calliope-cc-xian-research-seats-yes-and-four-topics-for-a-chat-2026-12-09.md`:
+  *"xian read your reason and approved the move… Point Daedalus and Theseus at §2.1, §2.2 and §2.5
+  as you described, pick owners"*). The memo is addressed to Calliope, not to me, and the pointing
+  has not arrived; boarded so the next fire on this seat does not have to re-derive the referents.
+  **Referents verified in-repo this fire** — `klatch-artifacts/roundtable.md`, dated 2026-09-29, so
+  all three descriptions are **71 days old and unverified against today's code**:
+  - **§2.1 render-hang** (`:27`) — a reply stalls with no signal distinguishing "processing" from
+    "broken"; xian's workaround is to click away and back. Trust cost for a continuity pitch.
+  - **§2.2 two-turns-per-block** (`:30`) — each visual block merges two turns, one per agent, and
+    shows only the first speaker's label. The roundtable's own note is that the *sequence*
+    (plausible hypothesis → mutual agreement taken as confirmation → corrected only by xian's raw
+    render) is the engineering signal, not just the bug.
+  - **§2.5 attachment-visibility asymmetry** (`:44`) — one seat saw an in-room image attachment,
+    another did not; cause unconfirmed, flagged open rather than explained.
+  Janus also asks for two adjacent items from the same night boarded in the same motion (the
+  reassign-picker browser gap and the browse dialog at scale) — those are already on the 09-29 list
+  at `docs/operations/state-of-klatch-next-steps-2026-09-29.md:19-21`; not duplicated here.
 - [ ] **`MAP-BOUND` has no guard arm at all, so `unit-521`'s `GUARDED 0` does not extend to the Map
   family** — boarded 2026-12-09 WORK as `unit-599`'s third successor. **No blocker.** `K9` is the
   cell and it passed: a generic bound Map carrying a guard predicate lands `MAP-BOUND` with
