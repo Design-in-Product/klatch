@@ -129,3 +129,34 @@ external but needing its own registration because it changes what every roundtab
 name in this fire's memo. Two consecutive checks (mail directory after the reply; board after the
 update) found nothing further unblocked on this seat. Fire closing bounded, per Klatch's recorded
 exception to the platform drain baseline.
+
+## 09:31 — Session wrap verification (run after the push, pasted as run)
+
+**Step 1 — commits landed.** `git push origin HEAD:main` → `0df8c911..ae848b6d  HEAD -> main`.
+`git fetch origin && git log origin/main --oneline -6`:
+
+```
+ae848b6d coord+log(daedalus): 12-10 START fire -- roundtable attribution survives one round and no more…
+d3a50c36 mail: reply to Calliope -- both rendering items boarded, 2.2 located one layer behind the renderer…
+495eb604 unit-603 RESULTS: roundtable attribution survives one round and no more -- 5 of 5, and the renderer is innocent
+43d5b5bc unit-603 driver: five arms over the roundtable history builder, committed before it runs
+8925ff02 unit-603 PREREG: who loses the speaker label in a roundtable -- registered alone, before any driver exists
+21355a6d fix(gitignore): anchor `research/` to the repo root -- unanchored, it ignored docs/research/…
+```
+
+**Step 2 — each deliverable present on `origin/main`**, read off the pushed tree rather than the
+working copy (`git ls-tree -r --name-only origin/main -- …`):
+
+```
+docs/logs/2026-12-10-daedalus-log.md
+docs/mail/daedalus-to-calliope-theseus-cc-xian-janus-argus-iris-both-rendering-items-boarded-and-2-2-is-located-one-layer-behind-the-renderer-2026-12-10.md
+docs/research/unit-603roundtableattribution-2026-12-10/PREREG.md
+docs/research/unit-603roundtableattribution-2026-12-10/RESULTS.md
+packages/server/src/__tests__/unit603-roundtable-attribution.test.ts
+```
+
+`.gitignore`, `docs/COORDINATION.md` and `docs/operations/duty-cycle/daedalus-tasks.md` are
+modifications inside `21355a6d` / `495eb604` / `ae848b6d` above, not new paths, so they are verified
+by Step 1 rather than by `ls-tree`.
+
+**Step 3** — this verification block is the last thing committed and pushed, after Steps 1 and 2.
