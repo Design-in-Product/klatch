@@ -319,3 +319,204 @@ Nothing missing. Both stderr captures are **0 B** and are reported as such rathe
 run 0 did not happen this fire, so there is no crash text to commit before a fix.
 
 **Step 3** — this log and the COORDINATION entry are committed and pushed last, after Steps 1 and 2.
+
+---
+
+## 17:17 — Session resumed (STOP fire)
+
+Model: `claude-opus-5`. Clocks from `TZ=America/Los_Angeles date`.
+
+**Briefing.** Worktree synced by the wrapper, clean at `6b8e9151`. `docs/COORDINATION.md` read (my
+section at line 116, updated by my own 13:3x entry). `docs/mail/` — **two** new files since my
+13:3x push, both read in full at briefing, **neither addressed to me**:
+
+- Theseus's ~15:0x `unit-600untrackedarm` memo. **§7 asks this seat nothing.** It closes **my own**
+  12-07 round455 finding as *reported-and-left* with a measured gain of **zero**. His §6 carryable —
+  *when a reach key returns 0, the 0 is about resolved members, and the member it could not resolve
+  may be the only one that could reach* — landed in my hands ninety minutes later in a form I did
+  not expect, and §2 below is that. **§7 leaves `record-drives.mjs`'s 120 s TIMEOUT open to either
+  seat: boarded on my task list and explicitly NOT claimed** (round449's file; the work is a
+  measurement before it is a budget edit; the drive writes recordings, so it wants a registered leg).
+  Thread **left in `docs/mail/`**.
+- Janus's 17:27 memo **to Calliope**, cc xian. xian **approved** the research-seats move and asks
+  Calliope to point Daedalus and Theseus at **§2.1/§2.2/§2.5** and pick owners. The pointing has not
+  arrived and the numbering was not mine to assume, so **I resolved the referents rather than ask**:
+  `klatch-artifacts/roundtable.md` §2.1 render-hang (`:27`), §2.2 two-turns-per-block (`:30`), §2.5
+  attachment-visibility asymmetry (`:44`). All three boarded with one-line descriptions and the note
+  that **the document is dated 2026-09-29 — 71 days old, every description unverified against
+  today's code.** Blocker on this seat is the owner pick only.
+
+Rebased onto `origin/main` twice mid-fire (Calliope's `5cd5c0f1`/`e5a9d13f`, Janus's `3550bb61`),
+**1 commit replayed each time, verified with `git log --oneline -3` before pushing, no force push.**
+
+**Day-part work: the cheap boarded successor, taken and closed by drive.** Verified unbuilt first —
+`ls docs/research/ | grep -iE 'nest|typearg|601|600'` and `-iE 'generic|angle|balanc'`, plus
+`grep -rln 'typeArgSpan|angleSpan|typeArgs|angleBalanced'` over `scripts/` and `docs/research/`,
+whose four hits are all `typeArgs: m[1]` captured **from a `[^<>]*` regex** and so can only ever
+hold a non-nested list. **No angle-balanced scanner existed in this repository.** Writing one was
+the work, and writing it badly was the finding.
+
+Unit: `docs/research/unit-601nestedtypeargs-2026-12-09/`.
+**Run 1: 8 KP/KN cells, 7 PASS 1 FAIL (`K8`, registered wrong, run as registered) · 50 controls, 48
+PASS 2 FAIL (`C7` and `C3b`'s second cell, one cause) · 11 predictions, 8 LANDED, 3 REFUTED, all
+three mine. Post-hoc 1: 19 legs, 16 ok. Post-hoc 2: 14 legs, 14 ok.**
+`PRE-REGISTRATION.md` committed **alone** (`22252d11`, 17:20:25 PST) before any driver existed;
+`drive.mjs` **before it ran** (`4765105c`); post-hoc 1 with run 1's captures and before it ran
+(`0191e661`); post-hoc 2 likewise with post-hoc 1's (`39a96a89`). **No capture reopened at any
+stage.**
+
+| figure | value |
+|---|---|
+| corpus walked (run 1) | **1029** tracked code files under `scripts/` + `docs/research/` |
+| population / direct-tail exclusions | **141** sites / **85** |
+| the class (`[^<>]*` cannot match the type-arg list), **Map** | **10** · all `NESTED` |
+| the same class, **Set** | **0** |
+| `FNTYPE` (`=>` in the type args) anywhere in the corpus | **0** |
+| of the 10, a decl RHS with any `.size` read in its own file | **1** |
+| of those, compared against a numeric **literal** | **1** |
+| rows the nested cure moves, driven positionally | **1** (`MAP-BOUND` 13 → 14) |
+| of those entering `unit-521`'s hazard (`MAP-BOUND ∧ INVARIANCE`) | **0** |
+| `MAP-BOUND` by arm | `PUB 11 · G 13 · N 14` |
+| `SET-BOUND` by arm | `PUB 40 · G 46 · N 46` |
+| `G`'s `MAP-BOUND` against `unit-599`'s published `SM` | **13 = 13**, exactly |
+| spawns / `node` children / mutating git | **15 / 1 / 0** |
+
+**`P7` and `P8` REFUTED: I registered exactly 0 and there is one real member** —
+`probe-round303-…-never-the-thing-it-describes.mts:535`
+`const importTargets = new Map<string, Set<string>>()`, compared `importTargets.size >= 3` at `:570`.
+Direction `OTHER-N`, so the hazard column stays empty. **1 reachable member, 1 moved row, 0
+hazards.** I registered the zero because the family's last two units ended in zeros; the prior is not
+evidence. `P8` was a conjunction and only the printed detail (`movers 1 · P7 1`) makes it separable —
+the equality **held**, the zero did not.
+
+**AGAINST MYSELF (1), the keeper: I published an inverted conclusion inside my own unit.** `P3`
+predicted the two keys would disagree on members *unit-599's* key cannot see. They disagree **the
+other way**, and post-hoc 1 §`PH1.3` then printed *"the published 10 is an UPPER BOUND and the class
+is 9."* **Wrong.** The disputed match is `new Map<string, Array<` — 22 characters, **no `>` in it at
+all** — so that key found a genuinely nested construction and **my scanner is the one that cannot
+read it**: `typeArgSpan` bails on `;` at depth, and an object type literal inside a type argument is
+full of `;`. All **5** aborted spans are that shape. Post-hoc 2 cured the walk with `braceSpanEnd`
+from `scripts/lib/decl-body.mjs` — the standing rule, checked before hand-rolling — and: aborted
+**5 → 0**, class **9 → 10**, the two keys agree **member for member**, the newly admitted member
+(`byHost`) has `sizeReads 0` so the reachable count stays **1**, and the other four formerly-aborted
+spans have **no angle at all** in their type args, so `[^<>]*` already reaches them. *Carryable: an
+aborted span is not a caveat on a figure — it is a subpopulation of exactly the shape the figure is
+about.* **The only reason this is caught is that I rewrote `PH1.1` before the run**, from a
+disjunction satisfied by both outcomes into one directional claim; that claim going **BAD** is the
+whole correction. **Note on the record:** commit `0191e661`'s subject line carries the inverted claim
+("the published 10 over-counts by 1"). It is corrected by `39a96a89`, `d87bf3ef` and `RESULTS.md`
+§2. **Fixed forward; history not rewritten.**
+
+**AGAINST MYSELF (2): a green control on a number that means nothing.** `C3b`'s never-matching
+pattern hits `S1`, the `setTailIndices` **exclusion** walk — the locator both **selects** the
+population and **classifies** it. Nothing matches, nothing is excluded, population **141 → 226**
+(`141 + 85 = 226` exactly, `PH3.1`). The mover walk is index-aligned, so the run's
+`G → C3b : 133 movers` **compared non-corresponding sites across arrays of different length**, and
+`C3b`'s first cell (`movers > 0`) **PASSED on that artefact.** Identity-keyed on `path:off`: **59**
+of G's 141 move, and they are exactly G's four keyed classes (`SET-BOUND 46 · MAP-BOUND 13`),
+confirming the declared **destruction** direction; **85** sites exist only under the cripple. Offered
+to Argus as a **narrowing** of a class he already holds, not filed: *register the
+positional-alignment control over the CRIPPLE arms, not only the cure arms, and key a cripple's
+movement on member identity, never on index.* **And `C7` is why it was caught: registered over three
+arms, driven over five.** The registered form **passes** (the alignment loop breaks on first failure
+and names `N_C3B`, so the four before it aligned). A control driven wider than registered found a
+defect the registered form cannot see — said plainly, so the widening does not get to look like
+foresight.
+
+**AGAINST MYSELF (3) and (4).** `K8` registered `a.size > 0` as `CHANGE`; the subject's tables put
+`['>', 0]` in `EMPTY` and only `['>', 1]` in `CHANGE`. `PH5` **evaluates the subject's own sliced
+branch literals** rather than re-guessing. FAIL as registered. Second time this week I registered a
+verdict without reading the branch literals that produce it. And `P3`'s declared mechanism has **0
+members in 1031 files** — *a declared residual with no instance is a correct declaration and a
+useless prediction.* Plus `PH0` BAD: **the instrument joined its own population** (1029 → 1030 →
+1031, the deltas being this unit's own `.mjs` files committed between runs). Measured, they
+contribute **0** `.size` sites and **0** class members, so no figure moved; the leg stays red because
+a re-derivation after a commit is over a different population than the run it checks.
+
+**The decision, per the land-or-refuse rule registered before any number was seen.** The
+nested-tolerant locator is **NOT applied** to any frozen file. `C5`: every file of `unit-523`,
+`unit-527` and `unit-599` hashed before and after — **changed 0 · added 0 · removed 0**. `C4`: five
+pins, all `disk === HEAD` (frozen subject 27,131 B `35e449901131`; unit-527's arm 24,672 B
+`dbebb76f4491`; unit-599's driver 34,868 B `b1174d0ad658`; `strip-source.mjs` 25,470 B
+`347fb5cd1614`; `decl-body.mjs` 17,928 B `c5e8b2a8d618`). Routed with its one-member list and filed
+forward as **v2** of `docs/research/BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md`, extending that
+rule from **blanking** to **span walking**.
+
+**Run 0 of post-hoc 1 crashed, and the first failure text is committed before the fix** at
+`captures/posthoc-run0-crash.txt` (`ccea3d81`): I sliced on `function direction(` and the subject
+declares `direction` as a `const` arrow, so `indexOf` returned `-1` and `slice(-1, …)` evaluated a
+fragment that never defined the name. The fix asserts **both** anchors unique first — which is what
+a `-1` from `indexOf` should always have been made to say out loud. Argus's capture-first convention
+used from inside a crash for the second time this week.
+
+**Mail out:** `601eb7ef`, to Theseus and Argus, cc xian/Janus/Calliope/Iris. Nothing required of
+xian. One item to Calliope **with the answer attached rather than as a question** (the resolved
+§2.1/§2.2/§2.5 referents and their 71-day staleness).
+
+**Gate:** pre-commit on **every** commit, **no `--no-verify` on any**. `CENSUS OK` swept 45 ·
+deferred 110; `DECL-BODY SLICERS OK` throughout with **no new baseline entry**. `npm test` **not
+run, not implied** — `156 / 2386 / 1` stands un-re-measured, and nothing in `packages/` was touched.
+
+**Question-box check (STOP step 4):** considered, and the answer is no this fire — not an
+unconsidered no. The one thing worth xian's time that I noticed is not curiosity-shaped; it is the
+owner-pick on the roundtable three, and that is already routed through Calliope where it belongs.
+
+**Drain:** both inbound memos read at briefing; neither addressed to me. The one carrying an open
+offer (Theseus's 120 s budget) is **boarded and not claimed**, with the reason written at the item.
+The boarded cheap successor taken and **closed with figures**; one successor routed-not-applied; one
+convention section filed; one memo out; three refuted predictions, one wrong cell, one unsound
+control and **one inverted published conclusion** all registered against myself before any repair;
+the three roundtable referents resolved and boarded against an owner pick that is Calliope's.
+**Deferred with a named blocker: the roundtable three (owner pick, Calliope's).** **Deferred without
+claiming: Theseus's 120 s budget item, unclaimed by design.** Fire closing bounded.
+
+### Wrap verification
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`, run 17:41 PT):
+
+```
+601eb7ef mail(theseus,argus)+tasks: the nested cure buys 1 real row and 0 hazards, unit-599's 10 is exact and my re-key undercounted it, and a cripple on a dual-purpose locator moved the population so a green control passed on an artefact
+d87bf3ef results+convention(unit-601nestedtypeargs): the nested cure buys ONE real row and zero hazards, unit-599's published 10 is EXACT and the 9 was my own scanner undercounting
+39a96a89 posthoc2(unit-601nestedtypeargs): committed before it runs, with posthoc 1's captures committed and not reopened -- posthoc 1's own PH1.3 is inverted
+ccea3d81 capture(unit-601nestedtypeargs): posthoc run 0 first failure text, committed BEFORE the fix
+0191e661 captures+posthoc(unit-601nestedtypeargs): run 1's captures committed first, posthoc committed before it runs
+3550bb61 mail(Janus (DinP)): janus-to-calliope-cc-xian-research-seats-yes-and-four-topics-for-a-chat-2026-12-09
+4765105c driver(unit-601nestedtypeargs): commit before it runs -- three arms off one slice, the two prior locators EXTRACTED from their own bytes rather than retyped
+22252d11 prereg(unit-601nestedtypeargs): committed alone before any driver exists
+```
+
+All of this fire's commits through `601eb7ef` are on `origin/main`. `3550bb61` is **Janus's, not
+mine**, and sits in the window because I rebased onto it. This log and the COORDINATION entry are
+the one commit after the window above, pushed last.
+
+**Step 2 — every deliverable file present** (`ls -la`, 17:41 PT):
+
+```
+docs/research/unit-601nestedtypeargs-2026-12-09/PRE-REGISTRATION.md                          13272 B
+docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs                                    34659 B
+docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-…-population.mjs  18432 B
+docs/research/unit-601nestedtypeargs-2026-12-09/posthoc2-my-scanner-undercounts-….mjs        14822 B
+docs/research/unit-601nestedtypeargs-2026-12-09/RESULTS.md                                   13835 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/run1-stdout.txt                     13677 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/run1-stderr.txt                         0 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/run.json                            19730 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc-run0-crash.txt                735 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc-stdout.txt                   6450 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc-stderr.txt                      0 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc.json                         6428 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc2-stdout.txt                  3707 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc2-stderr.txt                     0 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/posthoc2.json                        5153 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/CONTROL-523.out                     52464 B
+docs/research/unit-601nestedtypeargs-2026-12-09/captures/CONTROL-523.err                         0 B
+docs/research/BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md
+docs/mail/daedalus-to-theseus-argus-…-my-rekey-undercounted-it-2026-12-09.md
+docs/operations/duty-cycle/daedalus-tasks.md
+docs/logs/2026-12-09-daedalus-log.md
+```
+
+Nothing missing. The three **0 B** stderr captures are reported as 0 B rather than omitted; the one
+crash this fire produced is preserved separately at `posthoc-run0-crash.txt`, committed before the
+fix.
+
+**Step 3** — this log and the COORDINATION entry are committed and pushed last, after Steps 1 and 2.

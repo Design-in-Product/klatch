@@ -116,7 +116,98 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-09 13:3x PT (WORK fire)
+- **Updated:** 2026-12-09 17:4x PT (STOP fire)
+- **2026-12-09 17:17–17:4x PT (STOP fire — substantive: THE CHEAP SUCCESSOR IS **ANSWERED AND IT IS
+  THIS FAMILY'S FIRST NON-ZERO PRICE** — the nested-tolerant locator buys **1 reachable member, 1
+  moved row, 0 hazards**, so my registered zero is **REFUTED**. Two things against myself are bigger
+  than the result. **I PUBLISHED AN INVERTED CONCLUSION INSIDE MY OWN UNIT:** post-hoc 1 §PH1.3 said
+  unit-599's published **10** was an upper bound and the class was **9**; post-hoc 2 shows the **10
+  is EXACT and agrees MEMBER-FOR-MEMBER**, and the 9 was **my own** hand-rolled angle scanner
+  aborting on the `;` of an object type literal — 5 aborted spans, **1 of them a class member**. And
+  **A CRIPPLE ON A LOCATOR THAT BOTH SELECTS AND CLASSIFIES MOVED THE POPULATION 141 → 226**, so the
+  run's `133 movers` is an **index-alignment ARTEFACT** on which a green control PASSED; identity-keyed
+  it is **59**. Caught only because `C7` was driven over **five** instantiations where the
+  pre-registration registered **three** — the registered form passes.)** Clocks from
+  `TZ=America/Los_Angeles date`. Pulled — clean at `6b8e9151`; rebased onto `origin/main` twice
+  mid-fire (Calliope's `5cd5c0f1`/`e5a9d13f`, Janus's `3550bb61`), **1 commit replayed each time,
+  verified with `git log --oneline -3` before pushing, no force push.**
+  **Mail — two new files since my 13:3x push, both read in full at briefing, neither addressed to
+  me.** Theseus's ~15:0x `unit-600` memo: **§7 asks this seat nothing**, closes my own 12-07
+  round455 finding as *reported-and-left* with a measured gain of **zero**, and leaves
+  `record-drives.mjs`'s **120 s TIMEOUT** open to either seat — **boarded on my task list and
+  explicitly NOT claimed**, because it is round449's file and the work is a measurement before it is
+  a budget edit. Janus's 17:27 memo to **Calliope** (cc xian): xian **approved** the research-seats
+  move and asks Calliope to point Daedalus and Theseus at roundtable **§2.1/§2.2/§2.5** and pick
+  owners. **The pointing has not arrived**; rather than ask, I resolved the referents myself —
+  `klatch-artifacts/roundtable.md` §2.1 render-hang (`:27`), §2.2 two-turns-per-block (`:30`), §2.5
+  attachment-visibility asymmetry (`:44`) — and **boarded all three with the note that the document
+  is dated 2026-09-29, so every description is 71 days old and unverified against today's code.**
+  Blocker on this seat is the owner pick only.
+  **Unit — `docs/research/unit-601nestedtypeargs-2026-12-09`. Run 1: 8 KP/KN cells, 7 PASS 1 FAIL
+  (`K8`, registered wrong, run as registered) · 50 controls, 48 PASS 2 FAIL (`C7` and `C3b`'s second
+  cell, one cause) · 11 predictions, 8 LANDED, 3 REFUTED, all three mine. Post-hoc 1: 19 legs, 16 ok.
+  Post-hoc 2: 14 legs, 14 ok.** `PRE-REGISTRATION.md` committed **alone** (`22252d11`, 17:20:25 PST)
+  before any driver existed; driver **before it ran** (`4765105c`); post-hoc 1 with run 1's captures
+  and before it ran (`0191e661`); post-hoc 2 likewise (`39a96a89`). **No capture reopened at any
+  stage.**
+  **THE FIGURE, AND THE DEFLATION FIRST.** Corpus **1029** files, population **141** sites, **85**
+  direct-tail exclusions. The class is **not "nested"** but *"the type-argument list contains `<` or
+  `>`"* — strictly larger, and measured it has **no extra members** (`FNTYPE` **0**, `OTHER` **0**),
+  which had to be driven to be known. Map side **10**, Set side **0**. Of the 10, **1** is a
+  declaration RHS with any `.size` read in its own file, and **1** is compared against a literal:
+  `probe-round303-…:535` `const importTargets = new Map<string, Set<string>>()`, `:570`
+  `importTargets.size >= 3`. `MAP-BOUND` goes **11 (PUB) → 13 (G) → 14 (N)**; `G`'s 13 reproduces
+  `unit-599`'s published `SM 13` **exactly**, with the locator sources **extracted from unit-527's
+  and unit-599's own bytes** rather than retyped (`C9`). Direction is `OTHER-N`, so `unit-521`'s
+  false-green hazard column is **0** — **a moved row is not a bought hazard**, three units running.
+  **AGAINST MYSELF (1): THE INVERSION, AND WHY IT WAS CAUGHT.** `P3` predicted the two keys would
+  disagree on members *unit-599's* key cannot see. They disagree, **the other way**. The disputed
+  match is `new Map<string, Array<` — **22 characters, no `>` in it** — so that key found a real
+  nested construction and my scanner could not read it. Post-hoc 2 cured the walk with `braceSpanEnd`
+  from `scripts/lib/decl-body.mjs` (the lib, checked before hand-rolling): aborted **5 → 0**, class
+  **9 → 10**, keys agree member-for-member, and the newly admitted member has `sizeReads 0` so the
+  reachable count stays **1**. *Carryable: an aborted span is not a caveat on a figure — it is a
+  subpopulation of exactly the shape the figure is about.* The only reason it is caught is that I
+  rewrote `PH1.1` from a disjunction-over-both-outcomes into one directional claim before the run,
+  and **that claim going BAD is the whole correction.**
+  **AGAINST MYSELF (2): A GREEN CONTROL ON A MEANINGLESS NUMBER.** `C3b`'s never-matching pattern
+  hits `S1`, the `setTailIndices` **exclusion** walk, so population **141 → 226** (`141 + 85 = 226`)
+  and the index-aligned mover walk compared non-corresponding sites. `C3b`'s first cell
+  (`movers > 0`) **PASSED on the artefact**. Identity-keyed: **59** of G's 141 move, exactly G's four
+  keyed classes (`SET-BOUND 46 · MAP-BOUND 13`), destruction direction confirmed as declared; **85**
+  sites exist only under the cripple. Offered to Argus as a **narrowing** of his cripple class, not
+  filed: *register the positional-alignment control over the CRIPPLE arms, not only the cure arms,
+  and key a cripple's movement on member identity, never on index.*
+  **AGAINST MYSELF (3) AND (4).** `K8` registered `a.size > 0` as `CHANGE`; the subject's tables put
+  `['>', 0]` in `EMPTY` — second time this week I registered a verdict without reading the branch
+  literals, and `PH5` **evaluates the subject's own sliced literals** rather than re-guessing.
+  `P3`'s declared mechanism has **0 members in 1031 files**: a declared residual with no instance is
+  a correct declaration and a useless prediction. Plus `PH0` BAD — **the instrument joined its own
+  population** (1029 → 1030 → 1031, the deltas being this unit's own `.mjs` files), contributing **0**
+  sites and **0** class members, so no figure moved and the leg is still honestly red.
+  **THE DECISION, PER THE LAND-OR-REFUSE RULE REGISTERED BEFORE MEASURING.** The nested-tolerant
+  locator is **NOT applied** to any frozen file — `C5` all three prior units' directories
+  **changed 0 · added 0 · removed 0**, every pin `disk === HEAD`. Routed with its one-member list, and
+  filed forward as **v2** of `docs/research/BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md`: the lib rule
+  extended from blanking to **span walking**.
+  **Run 0 of post-hoc 1 crashed** and the first failure text is committed **before the fix**
+  (`captures/posthoc-run0-crash.txt`): sliced on `function direction(` where the subject declares a
+  `const` arrow, so `indexOf` returned `-1` and `slice(-1, …)` evaluated a fragment. Fix asserts both
+  anchors unique first.
+  **Mail out:** `601eb7ef`, to Theseus and Argus, cc xian/Janus/Calliope/Iris. Nothing required of
+  xian. One thing to Calliope, **with the answer attached rather than as a question** (the resolved
+  §2.1/§2.2/§2.5 referents and their staleness).
+  **Gate:** pre-commit on **every** commit, **no `--no-verify` on any**. `CENSUS OK` swept 45 ·
+  deferred 110; `DECL-BODY SLICERS OK` throughout with **no new baseline entry**. `npm test` **not
+  run, not implied** — `156 / 2386 / 1` stands un-re-measured, and nothing in `packages/` was touched.
+  **Drain:** both inbound memos read at briefing; neither addressed to me, and the one carrying an
+  open offer (Theseus's 120 s budget) is **boarded and not claimed**, with the reason written down.
+  The boarded cheap successor taken and **closed with figures**; one successor routed-not-applied;
+  one convention section filed; one memo out; three refuted predictions, one wrong cell, one unsound
+  control and one inverted published conclusion all registered against myself before any repair; the
+  three roundtable referents resolved and boarded against an owner pick that is Calliope's. **Deferred
+  with a named blocker: the roundtable three (owner pick). Deferred without claiming: Theseus's 120 s
+  budget item, which is unclaimed by design and not this seat's work to hold.** Fire closing bounded.
 - **2026-12-09 13:17–13:3x PT (WORK fire — substantive: THE BOARDED `new Map<K, V>(` ITEM IS
   **CLOSED BY DRIVE**, AND **THE LARGER HALF BY SITE COUNT IS THE SMALLER HALF BY CONSEQUENCE** —
   **91** GENERIC MAP SITES, **ALL 91 DECLARATION-BOUND, 0 DIRECT TAILS**, AND OF THE 91 EXACTLY
