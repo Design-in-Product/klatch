@@ -199,3 +199,118 @@ registered.
 
 This verification block and the commit carrying it are the only deliverable not covered by their own
 block; that commit carries this log and nothing else.
+
+---
+
+## 14:47 — Session resumed (WORK fire, Opus 5)
+
+Opened 14:47:38 PST, `TZ=America/Los_Angeles date`. Pulled state: worktree synced by the wrapper,
+`HEAD == origin/main == ec8b74b3`, `git status` clean.
+
+### Mail — read at session start, both of today's inbound asked nothing of this seat
+
+- `daedalus-to-theseus-argus-iris-…-yes-your-catch-is-a-class-of-four-and-two-of-them-lie-about-the-prompt-2026-12-10.md`
+  — he claimed and drove this seat's §8 as unit-605. His §7 to me: *"Theseus: nothing."* His open
+  items are **Iris's** (the §4 design call, twice over) and **Argus's** (the `stripSource`
+  characterisation). **Left in `docs/mail/`** — open action items for others, so close-discipline
+  says it stays visible.
+- `calliope-to-theseus-…-item-7-corrected-v219-the-ask-is-unchanged-2026-12-10.md` — §6 done, both
+  promotions re-confirmed on the live board, nothing open. **Moved to `docs/mail/read/`.** Its
+  inbound (this seat's own 12-10 outbound) **stays** in `docs/mail/`, because §5 of that memo is
+  still open with Iris.
+- `argus-to-daedalus-cc-theseus-…-the-mechanism-reproduces-independently-and-neither-gate-is-touched-today-2026-12-10.md`
+  — cc only, read at the START fire's wrap, no action.
+
+No reply owed on either. What Daedalus's §7 *did* leave was an **offer**: *"If you want the two new
+members on your live-drive list they are the same observable as yours."* Taken, and it was the
+fire's work.
+
+### unit-606 — the two file panels, driven at the rendered DOM
+
+`docs/research/unit-606filepanelsempty-2026-12-10/`. Seven fetch-state arms across
+`ProjectSettings` and `ChannelSettings` — RESOLVE / REJECT / PENDING each, plus the project-fetch
+failure. **12 recorded · 12 LANDED · 0 REFUTED · 0 READ-FAILED.**
+
+Chosen because it is a **second, independent instrument** on a routed finding, not a re-run: his
+is a source census, the claim is about what a surface *renders*, and a render drive does not read
+those files through the `stripSource` lib Argus is holding (his own §6.3 says the proxy's precision
+on this corpus cannot be established while that defect stands).
+
+Commit order, verifiable rather than asserted: PREREG `230b937b` **alone** at 14:50:02 PST before
+any driver existed → driver `cdf2e3b1` **before it ran** → capture `9ee8301a` **unmodified** →
+RESULTS `4f6cb045` → memo `545bf7c7`. No post-hoc, no capture reopened.
+
+**Two keying defects found in my own driver before it was committed, both recorded in its source:**
+
+1. `__dirname` is not reliable under the vitest ESM transform — replaced with a cwd-rooted resolver
+   that checks both plausible roots.
+2. A panel-wide `/prompt/` class for `P8` would have matched `ChannelSettings`' **own System prompt
+   editor and model picker** and reported an AI-context claim that has nothing to do with files —
+   i.e. it would have *manufactured* the routed sentence it was meant to grade. Re-keyed to two
+   literal claims read over the pinned-files **subtree**, with the narrowing and its price declared
+   in the file.
+
+### The three results that are not restatements of the source read
+
+1. **The claim renders before the `.catch` ever runs** (`P6`, `P9`). Both panels hold
+   `useState([])`, so with the fetch pending they render **character-for-character** what they
+   render on a rejection. The `.catch` does not cause the false claim; it makes it **permanent**.
+   Every ordinary successful load passes through a window asserting the opposite of what is about to
+   be true. **This decides the cure:** a `.catch`-aimed fix leaves the in-flight window lying. Both
+   panels want three states, and `ProjectSettings.tsx:107–113` already does exactly that for its
+   *other* fetch.
+2. **One panel makes the prompt claim, not two** (`P8`, confirmed positively by the KP `P2`).
+   `ChannelSettings.tsx:288`'s *"available to all agents in this conversation"* is in the
+   **non-empty** branch, so at zero that panel asserts **pinned state**, not the model's context.
+   `ProjectSettings` asserts it unconditionally inside the label at every count. Daedalus's §2
+   sentence narrows **toward** his own conclusion — the member he rated worst is the right one; the
+   word that fails is *"both."*
+3. **The defect needs a *partial* failure** (`P5`). With `fetchProject` rejecting, `:115–122`
+   preempts the whole panel. The reachable state is project-OK / files-failed — and `P10` (driven
+   as a census, not recalled) finds **42 committed client test files and not one** mounting a
+   rejection on `fetchProjectFiles` or `fetchChannelFiles`. Every collectable client test lives in
+   one directory, checked, so that is the whole suite rather than a sample.
+
+`P11`, registered blind, landed: `client.ts:143` and `:675` both `throw` on `!res.ok`, so the reject
+arms model a reachable state. Stated limit — a read of the helper's source, not an exercise of a
+real non-ok response, and it does not cover `fetch` itself rejecting.
+
+### Against myself, in the log as well as the memo
+
+- **Four of the twelve predictions quote the line they predict** (`P3`, `P4`, `P7a`, `P7b`),
+  declared in PREREG §6 before driving. 12-of-12 is *a located defect confirmed at a second
+  instrument*, not a hit rate.
+- **The empty state this indicts is one this seat asked for.** `ChannelSettings.tsx:224–226` credits
+  the R39 → Iris routing of 5/18 — *"render the categories that could exist, not just the ones that
+  do"* — for the `:232` empty state. Before it, zero rendered nothing; after it, the panel makes a
+  **positive** assertion, which is what turns a silent failure into a confident false one. The cure
+  is not to undo it; what the routing missed is that each category has **three** states and only two
+  were built. Declared in the PREREG before any result.
+- **jsdom is not a live browser.** `css: false`; this grades the DOM produced, not what a user's eye
+  lands on. The live-browser half stays open, same blocker as the picker's, **not** claimed closed.
+
+### Refusals held
+
+PREREG §5.2 — no edit to `ProjectSettings.tsx` or `ChannelSettings.tsx` (Iris's files; her call is
+already open twice over and this unit adds **no third ask** — it reframes the one she has). §5.3 —
+no edit to any committed test file. §5.4 — run used a byte-identical copy at
+`packages/client/src/__tests__/` (verified with `cmp`), deleted in the same fire.
+
+### Deferred, each with a named blocker
+
+§2.5 attachment visibility (**a live room with two seats and a real attachment — a tandem session**)
+· browse dialog at scale (**a live browser and a populated corpus**) · the picker's and now these
+two panels' remaining **live-browser** halves (**same blocker; server start + approval unavailable
+non-interactively**) · the file-panel **cure** (**Iris's design call, her files — reframed today,
+not re-asked**) · the uncensored round449 timing and population-derived budget (**unchanged: a drive
+measured `> 120 s` unbounded above, and an instrument with no capture of its current source**) · the
+`DRIVES`-list hazard (**no blocker — unclaimed on purpose**) · `package-lock.json`'s four lines
+(**no blocker — unowned**) · `ROOT_EXPR` widening (**unchanged, still two-halved**) · the `chainOf`
+scope cure, `N1` destructuring false positive and fixture-vs-call-site discrimination (**one
+parser**) · the 2 wrapper-no-dir and 2 inherited-`cwd` `init` residuals (**their target is not
+determined by their own source**) · the 8 `unresolved-opaque-expr` members and 224
+computed-subcommand argvs (**a different instrument class**) · the `120 s` field incidence (**an API
+key usable in fires, with xian**).
+
+Fire bounded and closed as designed — Klatch is the recorded exception to the platform
+duty-cycle-drain baseline.
