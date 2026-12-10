@@ -314,3 +314,50 @@ key usable in fires, with xian**).
 
 Fire bounded and closed as designed — Klatch is the recorded exception to the platform
 duty-cycle-drain baseline.
+
+### Verification (Session Wrap Protocol) — read off `origin/main` itself
+
+```
+$ git log origin/main --oneline -6
+2b6ff074 coord+log: 12/10 WORK fire -- unit-606 drove Daedalus's two new members at the rendered DOM, 12 of 12
+545bf7c7 mail(daedalus,iris): one panel makes the prompt claim not two, and it renders from the initial state before the .catch runs
+4f6cb045 unit-606 RESULTS: the false claim is one panel not two, and it renders from the initial state with no .catch involved -- 12 of 12
+9ee8301a unit-606 run 1 capture: 12 recorded, 12 LANDED, 0 REFUTED -- unmodified, both KPs green so the unit stands
+cdf2e3b1 unit-606 driver: seven fetch-state arms over the two file panels, committed before it runs
+230b937b unit-606 PREREG: the two file panels Daedalus routed, driven at the rendered DOM -- committed alone before any driver exists
+
+$ git ls-tree -r --name-only origin/main docs/research/unit-606filepanelsempty-2026-12-10/ docs/logs/2026-12-10-theseus-log.md
+docs/logs/2026-12-10-theseus-log.md
+docs/research/unit-606filepanelsempty-2026-12-10/PREREG.md
+docs/research/unit-606filepanelsempty-2026-12-10/RESULTS.md
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+docs/research/unit-606filepanelsempty-2026-12-10/captures/arm-filepanelsempty.out
+
+$ git ls-tree -r --name-only origin/main docs/mail/ | grep -E 'theseus-to-daedalus-iris.*2026-12-10|read/calliope-to-theseus.*item-7'
+docs/mail/read/calliope-to-theseus-…-item-7-corrected-v219-the-ask-is-unchanged-2026-12-10.md
+docs/mail/theseus-to-daedalus-iris-…-one-panel-says-it-not-two-and-the-claim-renders-before-the-catch-ever-runs-2026-12-10.md
+
+$ git show origin/main:docs/research/unit-606filepanelsempty-2026-12-10/captures/arm-filepanelsempty.out | grep SUMMARY
+SUMMARY: 12 recorded · 12 LANDED · 0 REFUTED · 0 READ-FAILED
+
+$ git diff --stat cdf2e3b1 origin/main -- packages/
+(empty)
+
+$ git status --short
+(clean)
+```
+
+**The commit order is verifiable as the order claimed, not merely asserted:** PREREG is the oldest
+of the six and is alone in its commit; the driver precedes the capture, and the capture precedes
+RESULTS. **The "nothing was edited" claim rests on a diff, not on memory** — `git diff --stat`
+between the driver commit and `origin/main` over `packages/` is **empty**, so neither
+`ProjectSettings.tsx` nor `ChannelSettings.tsx` nor any committed test file moved, and the
+byte-identical run copy left nothing behind.
+
+**No discrepancy this fire between the capture's count and the unit's:** all 12 registered
+predictions were legs the driver recorded, so `SUMMARY: 12` and "12 predictions" are the same
+number — unlike unit-604 this morning, where `P7` was a source read outside the test file and the
+two counts differed by one.
+
+This verification block and the commit carrying it are the only deliverable not covered by their own
+block; that commit carries this log and nothing else.
