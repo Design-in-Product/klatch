@@ -1,0 +1,115 @@
+{
+  "C1": {
+    "ms": 2238.324125,
+    "exit": 0,
+    "timedOut": false,
+    "signal": null,
+    "killed": false,
+    "bytes": 0,
+    "s": 2.24,
+    "ok": true
+  },
+  "C2": {
+    "ms": 1039.192,
+    "exit": null,
+    "timedOut": true,
+    "signal": "SIGTERM",
+    "killed": false,
+    "bytes": 0,
+    "s": 1.04,
+    "ok": true
+  },
+  "C3": {
+    "kpPath": "docs/research/round449-instruments/record-drives.mjs",
+    "kp": true,
+    "knPath": "docs/research/round449-instruments/this-path-is-not-in-the-index-1796874840535.out",
+    "kn": false,
+    "ok": true
+  },
+  "P3": {
+    "sliceAnchorsFound": true,
+    "sliceBytes": 460,
+    "members": 6,
+    "tracked": 6,
+    "rows": [
+      {
+        "file": "drive15.final-clean.out",
+        "tracked": true
+      },
+      {
+        "file": "drive16.final-clean-again.out",
+        "tracked": true
+      },
+      {
+        "file": "drive17.final-fallthrough-crippled.out",
+        "tracked": true
+      },
+      {
+        "file": "drive18.final-novar-crippled.out",
+        "tracked": true
+      },
+      {
+        "file": "drive19.final-tokenonly-crippled.out",
+        "tracked": true
+      },
+      {
+        "file": "drive20.final-inert-name.out",
+        "tracked": true
+      }
+    ],
+    "timeoutTokensInRecorder": 0,
+    "ok": true
+  },
+  "P4": {
+    "capA2Found": true,
+    "instA2Found": true,
+    "capA2Text": "THE 449 ROW NAMES `grade-the-cripples.mjs`, AND NEITHER OF HIS TWO CANDIDATES NOR THE FILE HE DROVE IS THE RE-STAMPER. H",
+    "instA2Head": "A2 THE 449 ROW NAMES `grade-the-cripples.mjs`, AND NEITHER OF HIS TWO CANDIDATES NOR THE FILE HE DROVE IS THE RE-STAMPER. His 454 §1 offered `record-drives.mjs`",
+    "instContainsCapA2": false,
+    "capContainsInstA2Head": false,
+    "capturesPresent": [
+      "drive1.attribution.out",
+      "drive2.w10-disposition.out"
+    ],
+    "ok": true
+  },
+  "P1": {
+    "ms": 120025.1535,
+    "exit": null,
+    "timedOut": true,
+    "signal": "SIGTERM",
+    "killed": false,
+    "bytes": 0,
+    "s": 120.03,
+    "ok": false
+  },
+  "P2": {
+    "t1s": 120.03,
+    "children": 6,
+    "floorS": 720.15,
+    "publishedBudgetS": 120,
+    "ok": true
+  },
+  "P5": {
+    "driven": false,
+    "reason": "2·6·t1 = 1440 s > 600 s cap registered in PREREG §2",
+    "ok": null
+  },
+  "C4": {
+    "dirtyBefore": [],
+    "dirtyAfter": [],
+    "ok": true
+  },
+  "DERIVED_BUDGET": {
+    "rule": "ceil(2·6·t1 / 60) · 60, floored at 180",
+    "seconds": 1500
+  },
+  "GIT_ARGVS": {
+    "count": 13,
+    "subcommands": [
+      "ls-files",
+      "show",
+      "status"
+    ]
+  }
+}
