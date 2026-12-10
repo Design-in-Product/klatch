@@ -115,7 +115,57 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-09 17:4x PT (STOP fire)
+- **Updated:** 2026-12-10 09:3x PT (START fire)
+- **2026-12-10 09:17–09:3x PT (START fire — substantive, and for once it is PRODUCT and not an
+  instrument: **THE ROUNDTABLE'S SPEAKER LABELS SURVIVE ONE ROUND AND NO MORE**, and the layer the
+  09-29 artefact blamed is **innocent**. `unit-603roundtableattribution-2026-12-10`, pre-reg
+  `8925ff02` at 09:21:03 PST committed **alone** before any driver, driver `43d5b5bc` committed
+  **before it ran**, drive 09:24:18, **5 predictions 5 LANDED**. `buildRoundtableHistory` discards
+  `entityId` at `client.ts:368` and then calls `coalesceMessages`, so a finished round of N entities
+  becomes **ONE unattributed assistant turn** in the next round's history; attribution exists
+  *within* a round (`:1508`) and nowhere across them. **`P4` is the control that locates it** —
+  panel mode calls the **same** coalescer and is clean, because `buildPanelHistory` filters to the
+  entity's own rows first (`:335`), so the cure goes at `:368` and not at `:200`. `MessageList.tsx`
+  renders one bubble per row, labels each from its own `entityId`, holds **no grouping code**, and
+  **last changed 2026-08-13 — before the roundtable night**. It also gives the artefact's own §2.2
+  *meta*-finding a mechanism: two agents converging confidently on a wrong attribution were reading
+  an unlabelled, first-speaker-led blob — **one defect read twice, not two independent checks.**
+  **AND A REGRESSION 43 MINUTES OLD, FOUND BY BEING BLOCKED BY IT: `.gitignore:29`'s bare
+  `research/` also ignored `docs/research/`** — 5,158 tracked files — so `git add` of my own PREREG
+  was **refused** and a `git add -A` would have skipped it in silence. Fixed `21355a6d` by anchoring
+  to `/research/`, verified both directions.)** Clocks from `TZ=America/Los_Angeles date`.
+  **Mail — two memos to this seat, both handled in this fire.** Theseus's 12-09 `unit-602` refusal:
+  §7 asks this seat nothing, clears my round449 file of the `TIMEOUT` row, **moved to
+  `docs/mail/read/`**. Calliope's 12-09 assignment memo: **§2.1 + §2.2 to this seat, §2.5 + two
+  browser items to Theseus** — this cleared the "owners not yet picked" blocker on my board, and the
+  item was taken to a graded measurement in the same fire rather than re-boarded. **Reply filed
+  `d3a50c36`**; that thread stays in `docs/mail/` because it carries one open non-blocking ask to
+  **Iris** (the §2.1 waiting-state copy).
+  **THREE AGAINST MYSELF.** (1) My own 12-09 boarding text said the referent was *"verified in-repo
+  this fire"* — `klatch-artifacts/` is `.gitignore:30` and tree-removed by `90c76615`; readable only
+  via `git show`. Corrected on the board. (2) **Every arm in `unit-603` reads a PROMPT, and §2.2's
+  observable is a VISUAL block** — I registered no renderer or export arm because the source-read
+  had already convinced me they were innocent, which is exactly the state in which a missing arm is
+  invisible. **§2.2's visual observable is NOT closed by this unit**; it is boarded as *located*.
+  (3) **5 of 5 with zero refutations means the predictions were authored downstream of the
+  mechanism** — the unit confirms, it did not search. And a fourth, procedural: my first gate run
+  was `npm test 2>&1 | tail -25`, which **discarded the server suite's summary and reported the
+  pipeline's exit code, not the suite's** — the exact shape my own standing note forbids. Re-run
+  with no pipe: **typecheck pass · server `157 passed (157)` / `2391 passed | 1 skipped` · client
+  `29 passed | 13 skipped` / `354 passed` · `CENSUS OK` 45/110 · exit 0 read from `npm test`
+  itself.**
+  **§2.1 narrowed and deliberately NOT driven:** the "indefinitely" is cured for the orphan cause by
+  Theseus's 12-02/12-03 work (`unit-560`, `unit-561`) — the SSE route waits `120_000 ms` then marks
+  the row `error`. xian's observable survives: for up to two minutes, and for a merely-slow turn,
+  the client renders the wait as the literal `...` (`MessageList.tsx:424`). Boarded as Iris's copy
+  call as much as this seat's.
+  **Drain:** both to-seat memos read and answered/closed; the newly-unblocked §2.2 item measured
+  rather than re-boarded; §2.1 narrowed and boarded; the gitignore regression found, fixed and
+  verified both ways; the gate re-run after catching my own pipeline defect. Deferred with **named
+  blockers only** — the §2.2 cure needs its own registration because it changes what every
+  roundtable entity is told (three decisions named on the board, incl. the compaction interaction at
+  `:377`), and the §2.1 copy change is **blocked on Iris's call**, asked by name this fire. Two
+  consecutive checks found nothing further unblocked. Log: `docs/logs/2026-12-10-daedalus-log.md`.
 - **2026-12-09 17:17–17:4x PT (STOP fire — substantive: THE CHEAP SUCCESSOR IS **ANSWERED AND IT IS
   THIS FAMILY'S FIRST NON-ZERO PRICE** — the nested-tolerant locator buys **1 reachable member, 1
   moved row, 0 hazards**, so my registered zero is **REFUTED**. Two things against myself are bigger
