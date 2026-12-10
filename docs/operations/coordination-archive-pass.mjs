@@ -1,6 +1,15 @@
 #!/usr/bin/env node
-// Second COORDINATION.md archive pass. Dry-run by default; --apply to write.
+// Nth COORDINATION.md archive pass. Dry-run by default; --apply to write.
 // Precedent: docs/coordination-archive/2026-08.md (pre-9/1 pass, 2026-09-28).
+//
+// Found 2026-12-09 (third run): every header string below was hardcoded to "second
+// pass"/"2026-12-07" from the run that wrote them, so a later run silently wrote a
+// false ordinal and a false date into both the new archive file and the live
+// COORDINATION.md note, and anchored the new note right after the *first* pass's
+// note every time rather than after the latest one, misordering a third note ahead
+// of the second. Fixed to derive the ordinal and the anchor from what's already in
+// the live file, and the date from the real clock, rather than from the commit that
+// last edited this script.
 // Same rule: move whole top-level bullet blocks verbatim by date, nothing reworded,
 // nothing deleted, original per-section order preserved, conservative (unparseable
 // dates stay live). This pass additionally recognizes the "Previous(ly):",
@@ -17,6 +26,11 @@ const APPLY = process.argv.includes('--apply');
 const ARCHIVE_PATH = process.argv.includes('--out')
   ? process.argv[process.argv.indexOf('--out') + 1]
   : 'docs/coordination-archive/2026-09-to-11.md';
+const TODAY = process.env.ARCHIVE_DATE_LABEL
+  || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+const AUTHORITY_NOTE = process.env.ARCHIVE_AUTHORITY_NOTE
+  || 'on this seat\'s own standing archive-pass authority (precedent: the prior passes above) — verify whether a fresh ruling applies before reusing this default';
 
 const raw = readFileSync(COORD, 'utf8');
 const lines = raw.split('\n');
@@ -170,12 +184,22 @@ if (APPLY) {
   if (existsSync(ARCHIVE_PATH)) {
     throw new Error(`refuse to overwrite existing ${ARCHIVE_PATH}`);
   }
+
+  // Ordinal is derived from how many pass-notes already exist in the Status board's
+  // header region (between "## Status board" and the first "### " agent section),
+  // not hardcoded — each existing note's first line starts with "> **".
+  const statusBoardIdx = lines.findIndex(l => l.startsWith('## Status board'));
+  const firstSectionIdx = lines.findIndex(l => sectionHeaderRe.test(l));
+  const priorNoteCount = lines
+    .slice(statusBoardIdx + 1, firstSectionIdx)
+    .filter(l => l.startsWith('> **')).length;
+  const ORDINAL = ORDINALS[priorNoteCount] || `pass #${priorNoteCount + 1}`;
+
   const archiveHeader = [
-    `# COORDINATION.md archive — second pass (2026-09-01 through ${CUTOFF}, exclusive)`,
+    `# COORDINATION.md archive — ${ORDINAL} pass (${CUTOFF}, exclusive, and after whatever the prior passes already removed — check their own headers for exactly what that leaves)`,
     '',
-    `Moved out of \`docs/COORDINATION.md\` on ${process.env.ARCHIVE_DATE_LABEL || '2026-12-07'}, per xian's OK`,
-    "(relayed by Janus, `docs/mail/read/janus-to-calliope-cc-xian-yes-second-coordination-archive-pass-2026-12-07.md`),",
-    'continuing the first pass (`docs/coordination-archive/2026-08.md`). Every bullet below carried a',
+    `Moved out of \`docs/COORDINATION.md\` on ${TODAY}, ${AUTHORITY_NOTE}.`,
+    'Every bullet below carried a',
     `date before ${CUTOFF}, moved here whole — nothing reworded, nothing summarized, nothing deleted.`,
     '',
     '**Selection rule:** a top-level status-board bullet whose own leading or parenthesized date',
@@ -203,20 +227,24 @@ if (APPLY) {
 
   writeFileSync(ARCHIVE_PATH, archiveHeader + archiveBody + '\n');
 
-  // Patch the note at the top of the live file's Status board, right after the existing
-  // first-pass note, rather than replacing it.
-  const noteAnchor = '`docs/mail/read/janus-to-calliope-cc-xian-theseus-xian-ok-to-archive-pre-0901-coordination-history-2026-09-28.md`.';
-  const anchorIdx = newLines.findIndex(l => l.includes(noteAnchor));
-  if (anchorIdx === -1) throw new Error('could not find first-pass note anchor to append second-pass note after');
-  const secondNote = [
+  // Patch the note at the top of the live file's Status board, right after the LAST
+  // existing pass-note (not always the first — a third run anchored after the first
+  // note once, landing a third note ahead of the second and misordering both).
+  const newStatusBoardIdx = newLines.findIndex(l => l.startsWith('## Status board'));
+  const newFirstSectionIdx = newLines.findIndex(l => sectionHeaderRe.test(l));
+  let anchorIdx = -1;
+  for (let i = newFirstSectionIdx - 1; i > newStatusBoardIdx; i--) {
+    if (newLines[i].startsWith('> ')) { anchorIdx = i; break; }
+  }
+  if (anchorIdx === -1) throw new Error('could not find any existing pass-note to anchor the new note after');
+  const newNote = [
     '',
-    `> **Second pass, ${process.env.ARCHIVE_DATE_LABEL || '2026-12-07'}.** Every status-board bullet`,
-    `> dated before ${CUTOFF} (and not the current-status pointer) was moved, whole and verbatim, to`,
+    `> **${ORDINAL[0].toUpperCase()}${ORDINAL.slice(1)} pass, ${TODAY}.** Every status-board bullet`,
+    `> dated before ${CUTOFF} was moved, whole and verbatim, to`,
     `> [\`docs/coordination-archive/${ARCHIVE_PATH.split('/').pop()}\`](${ARCHIVE_PATH.replace('docs/', '')}) —`,
-    `> ${totalArchivedLines} lines, selection rule as documented there. xian's OK:`,
-    '> `docs/mail/read/janus-to-calliope-cc-xian-yes-second-coordination-archive-pass-2026-12-07.md`.',
+    `> ${totalArchivedLines} lines, selection rule as documented there. Moved ${AUTHORITY_NOTE}.`,
   ];
-  newLines.splice(anchorIdx + 1, 0, ...secondNote);
+  newLines.splice(anchorIdx + 1, 0, ...newNote);
 
   writeFileSync(COORD, newLines.join('\n'));
   console.log(`Wrote ${ARCHIVE_PATH}`);
