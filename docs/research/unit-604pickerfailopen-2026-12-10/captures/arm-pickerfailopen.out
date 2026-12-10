@@ -1,0 +1,32 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/client[39m
+
+[90mstdout[2m | src/__tests__/unit604-arm-pickerfailopen.test.tsx
+[22m[39m
+=== unit-604 VERDICTS ===
+  P1   REJECT       expect=not-disabled   observed=not-disabled   LANDED
+         note: guard fails OPEN: .catch sets an EMPTY Set, so alreadyBound is false for every candidate
+  P2   REJECT       expect=absent         observed=absent         LANDED
+  P4   REJECT       expect=no-notice      observed=no-notice      LANDED
+         note: the loadError surface at :1487 belongs to the ENTITIES list, not to this fetch
+  P3   REJECT       expect=called         observed=called         LANDED
+         note: the dead-end click Round 292 found and 3c66489d removed is reachable again
+  P5a  RESOLVE(KP)  expect=disabled       observed=disabled       LANDED
+         note: if this is not `disabled`, PREREG 4.1 VOIDS the unit
+  P5b  RESOLVE(KP)  expect=present        observed=present        LANDED
+  P5c  RESOLVE(KP)  expect=not-called     observed=not-called     LANDED
+  P6a  PENDING      expect=not-disabled   observed=not-disabled   LANDED
+         note: boundIds is null for the whole load window; `?? false` opens the gate
+  P6b  PENDING      expect=no-affordance  observed=no-affordance  LANDED
+         note: the entities list has `Loading agents…` at :1490; the bound set has no counterpart
+SUMMARY: 9 recorded · 9 LANDED · 0 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/unit604-arm-pickerfailopen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 800[2mms[22m[39m
+     [33m[2m✓[22m[39m ARM REJECT — fetchChannelEntities rejects [33m 356[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:54:01
+[2m   Duration [22m 1.31s[2m (transform 94ms, setup 42ms, import 129ms, tests 800ms, environment 274ms)[22m
+
