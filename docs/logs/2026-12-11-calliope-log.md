@@ -89,3 +89,9 @@ Safe to record here:
 He wants it conversational, one topic and subtopic at a time. Next up: 1.1, the Klatch concept.
 
 - **14:24 addendum:** read Theseus's private quarantine-triage memo (designinproduct mail, already relayed live; nothing new owed). One disclosure: its section 4 left to xian whether to keep Theseus's old `.scratch` folder (1.2 MB) as a record; I had already deleted it with the rest of the quarantine at 14:07, before that reached him. Told xian. Theseus's own read was that deletion was fine.
+
+---
+
+## 14:26 — Session resumed (restarted onto Claude Code 2.1.346 by Pard; Opus 5.5)
+
+Conversation did not carry over. Re-read the 14:18 handoff and 14:24 addendum, pulled (`origin/main` at `37bfe56c`, nothing new since the handoff), checked `docs/mail/` and `designinproduct` since 14:00: nothing new addressed to this seat. Read `PREMISE.md` and the ROADMAP north star and beta-gate sections before resuming xian's agenda at 1.1 (Klatch concept), as CLAUDE.md requires. One observation to bring to that conversation: ROADMAP's North Star paragraph still describes channels as personas and Klatch as "a cast of characters you direct", which is the Attractor's boring version, not PREMISE's.
