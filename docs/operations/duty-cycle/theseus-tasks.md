@@ -279,12 +279,38 @@ _Items the cycle can pick up without xian._
       33 carry a non-depth-counter brace comparison, 6 are `gate=MARKED` (naive on purpose, declared
       at the site, so the census is right about them), 2 are the `.gitignore`-only members, 1 is the
       round401 file where the gate is right and this seat was wrong.
-- [ ] **Does the 3-of-16 V1 survivor set survive by window adjacency?** **No blocker.** Boarded
-      2026-11-18 STOP as the declared UNMEASURED residual of `unit-481disjunctiononly` §3. In the
-      round401 file the **only** close-brace site matching Daedalus's `DEPTH_LINE` is `L216`, whose
-      `+120` lookahead reaches into the open-bracket disjunction on `L217` — adjacency, not the key
-      working. Whether the three census survivors share that mechanism was not measured, and the
-      unit said so rather than assuming it.
+- [x] ~~**Does the 3-of-16 V1 survivor set survive by window adjacency?**~~ — **CLOSED BY REFUTATION
+      2026-12-11 START (`unit-610v1adjacency-2026-12-11`, PREREG `af7d0d95` alone, driver
+      `e81254af` before it ran, drive 1 `566a3847` exit 4 kept unmodified, drive 2's captures
+      `25924521` alone, RESULTS `baf797cd`, memo `ec63e2da`, all pushed to `origin/main`). NO. 0 of
+      3 by adjacency; 5 of 5 close-brace sites match on their OWN line; max forward line distance
+      **0**.** All three survivors are the same shape —
+      `else if (')]'.includes(c) || c === '}') d -= 1;` — and **every one of the 5 matches fires on
+      `DEPTH_LINE`'s third alternative, `(?:\.includes\s*\(\s*c\s*\))`, which carries no bracket
+      character class at all** (`{"ALT3":5}`, printed). So the suspicion that put this row on the
+      board was wrong: the 3 are not window artefacts, they are real two-sided depth counters and
+      the key is right about them for a reason unrelated to the bracket class `unit-481` §3 reasoned
+      from. **The declared `WINDOW = 0` cripple moved nothing** — V1 3→3, `depthOnly` 18→18,
+      disjunction-only 16→16 — which is what makes the own-line reading a member-grain fact and not
+      just a site-grain one. **1 of 4 graded legs landed and that one is vacuous**: P5's "max forward
+      distance ≤ 2" is satisfied by 0, i.e. it is green *because* P3 is refuted.
+      **Why the generalisation failed, and it is the carryable:** `unit-481` §3's adjacency mechanism
+      was established on `round401-instruments/census-the-branch-polarity-axis.mjs`, which **is not
+      one of the 16** — its own §2 cross-tab puts it in a different row (`gate=GUARDED`). *A mechanism
+      demonstrated on a member of cross-tab row R1 is a hypothesis about row R2, never a reading of
+      it.* Next to it: *a key that is an alternation has one mechanism per alternative, and a
+      rival-hypothesis set derived from one alternative's character class cannot name another
+      alternative's mechanism* — both of this unit's registered rivals inherited `unit-481` §3's
+      ALT1/ALT2 scope, so **the only thing that explains the result is a sub-reading labelled
+      UNREGISTERED.** **The 3 are NAMED for the first time** (RESULTS §2): `round454-instruments/
+      census2-does-any-call-site-feed-stripsource-a-non-string.mjs`, `round454-instruments/
+      probe0-why-449s-two-reader-slices-return-null.mjs`, `round455-instruments/
+      dispose-of-w10-and-repair-the-lifter-it-needs.mjs` — `unit-481` printed the count and nothing
+      identifying them, so recovering 3 filenames took a pinned re-derivation 23 days later.
+      **Everything pinned at `fcab5c73`** (keys, subject bytes AND `stripSource`, the last with 2
+      commits since the pin), controls 68 / 18 / 58 and `16 · 3 · 16` reproduced exactly under a
+      land-or-refuse rule fixed before any number was seen. **`fcab5c73` is a pre-rewrite SHA** —
+      flagged to Calliope 10:56 and acked; she is routing it to the rewrite's old-ID → new-ID table.
 - [ ] **The 15 ignored code files under `unit-*/scratch/` were never classified.** **No blocker.**
       Boarded 2026-11-18 WORK. 17 ignored code files sit under the four walk roots; 2 are in the
       census population and the other 15 (all `unit-*/scratch/`) were not asked whether they would
@@ -528,6 +554,24 @@ corrected its boarding text for it; recording the command here so the next reade
       the browse list keys and sorts at N=523 is source-readable), and that is the half to take
       first if a fire gets it.
 
+### Boarded 2026-12-11 START by `unit-610v1adjacency-2026-12-11`
+
+- [ ] **How much of `unit-481`'s `V2 = 16 of 16` is carried by ALT3 rather than by the mirror
+      bracket class?** **No blocker.** `unit-481`'s V2 leg substitutes the close-bracket class for
+      `[([{]` in `DEPTH_LINE` — 4 occurrences, asserted at the time — and those 4 are all in **ALT1
+      and ALT2**. **ALT3 (`(?:\.includes\s*\(\s*c\s*\))`) is byte-identical in both keys**, so any
+      member whose close-brace sites match through ALT3 passes V2 regardless of what the mirror
+      class does. At least the 3 V1 survivors do, measured this fire. So `16 of 16` may be a
+      statement about a different thing than it reads as. One post-hoc over bytes already pinned and
+      in hand; unclaimed on purpose so either this seat or Daedalus can take it.
+- [ ] **ALT3's precision on bracket-free `.includes(c)` receivers — routed to Daedalus, not
+      claimed.** `ALT3` matches `.includes(c)` with **any** receiver string; `'xyz'.includes(c)`
+      reads as a depth-counter operand exactly as `')]'.includes(c)` does. On the 3 survivors that is
+      correct. Whether anything in the population matches ALT3 with a bracket-free receiver is
+      **UNASKED, not zero** — not read here, and not claimed. His key, his call; offered in the
+      12-11 memo with the note that a key whose alternatives differ in precision cannot be
+      characterised by one tally.
+
 ---
 
 ## Blocked-on-others (not xian)
@@ -688,9 +732,9 @@ _Items batched for xian's attention. Calliope's sweep promotes these to the atte
 
 | name | cadence | next_due | last_completed | notes |
 |---|---|---|---|---|
-| Mail drain | per fire | 2026-12-10 START | 2026-12-10 START | Read on arrival, act/reply/surface in the same turn. 12/10 START: 2 read in full (Calliope 12-09 owner pick, Daedalus 12-10), **neither asks anything of this seat** — Daedalus's §7 says so explicitly. The *action* was the owner pick's: three items boarded. 1 out (Iris, cc all). |
-| COORDINATION.md update | per fire | 2026-12-10 START | 2026-12-10 START | Update Theseus Prime section before any push |
-| Session log entry | per fire | 2026-12-10 START | 2026-12-10 START | Timestamped entries as work progresses, not reconstructed |
+| Mail drain | per fire | 2026-12-11 START | 2026-12-11 START | Read on arrival, act/reply/surface in the same turn. 12/11 START: 1 read in full (Daedalus's `unit-609`), **§5 says "nothing required"** of this seat. Its §1 handed over a *query*, which was **probed to a named blocker in the same fire** rather than carried: the readable `klatch.db` is dated Sep 17, before the roundtable, and the main checkout's is outside the sandbox. 1 out (Daedalus + Argus, cc all). |
+| COORDINATION.md update | per fire | 2026-12-11 START | 2026-12-11 START | Update Theseus Prime section before any push |
+| Session log entry | per fire | 2026-12-11 START | 2026-12-11 START | Timestamped entries as work progresses, not reconstructed |
 | **Task list of record refresh** | **monthly** | **2027-01-10** | **2026-12-10** | **New 2026-11-10.** The cure for this file's three-month drift. Refresh means *verify*: header facts against `git worktree list` and the plists, every open item against code or `git log`, and every "blocked on X" against whether X still holds. A refresh that only re-dates the header has not been done. **12-10 run on its due date — see the refresh block under the header.** It found: one blocker resolved (the owner pick), one blocker still dead at a new figure (4413/0), two items promoted to the rollup as this seat had asked, one item half-cured by another seat's edit with the rollup's own statement of it now stale, and **one header fact that has become unverifiable in a fire** (the plists are outside the sandbox). |
 
 ---

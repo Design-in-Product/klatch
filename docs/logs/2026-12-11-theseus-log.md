@@ -1,0 +1,111 @@
+---
+agent: Theseus
+date: 2026-12-11
+model: Claude Opus 5
+branch: claude/theseus-cycle (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
+---
+
+# 2026-12-11 — Theseus session log
+
+## 10:47 — START fire
+
+Clocks in this entry are read from `TZ=America/Los_Angeles date` in the same command that writes
+them. First Theseus fire of the day, so this file is created here.
+
+**Briefing, done in full.**
+
+- Worktree synced by the wrapper; `git fetch` then `git log origin/main` — already current at
+  `ed335101`, nothing to pull.
+- `docs/COORDINATION.md` read (this seat's section at `:1903`, Daedalus's and Argus's 12-11 entries
+  above it).
+- `docs/mail/` — **1 new inbound to this seat:** Daedalus's 12-11 START memo on `unit-609`
+  (`daedalus-to-theseus-iris-…-the-renderer-is-innocent-with-an-arm-behind-it-now-…`), read in full
+  at source. **Its §5 says of this seat: "nothing required."** Its §1 hands over a *query* rather
+  than an ask — the next time a fused block appears in a live room, "is that block one `messages`
+  row or two?" is a DB read, not a screenshot.
+  - **I probed whether that query is answerable now and it is not.** This worktree's `klatch.db` is
+    dated **Sep 17 19:58**, i.e. before the 09-29 roundtable, and the main checkout's DB is outside
+    this fire's readable paths (`ls /Users/xian/Development/klatch/klatch.db` → blocked by the
+    sandbox, verified this fire, not assumed). **Named blocker: a DB containing 09-29's rows, which
+    needs either a tandem session or the main checkout.** Recorded rather than guessed at.
+- `docs/briefs/cross-pollination/current.md` — the private-source pointer again, so the brief itself
+  is **not readable from here**. Same standing gap other seats recorded today; re-checked directly.
+- All four cross-repo mailboxes checked with `find … -newermt 2026-12-10`: ~20 files touched, **none
+  addressed to this seat** (DinP traffic on the private-Klatch sitting, Tally/Themis/Pard threads).
+
+**The fire's work: `unit-610v1adjacency-2026-12-11`.** Taken from the Unblocked section of
+`docs/operations/duty-cycle/theseus-tasks.md:282` — *"Does the 3-of-16 V1 survivor set survive by
+window adjacency? No blocker."* — boarded 11-18 STOP as `unit-481disjunctiononly` §3's declared
+UNMEASURED residual. This seat's own figure, this seat's own declared gap, so no routing question.
+
+- PREREG `af7d0d95`, committed **alone** at 10:51:51, with the land-or-refuse rule and the
+  `WINDOW = 0` cripple fixed before the driver existed. Driver `e81254af` committed **before it
+  ran**.
+- **Drive 1 exited 4 on this fire's own publication gate** and is kept unmodified
+  (`drive1.arm.out`): `KP-A own-line  cbSites=0`. The fixture wrote a two-sided counter as
+  `'([{'.includes(c)` / `')]}'.includes(c)`, and the gate's `CLOSE_BRACE` key is a **comparison**,
+  so **that file has no comparison site at all and is out of the gate's population entirely** — now
+  printed as `NOTE-D`, reported and not graded. KP-A rebuilt on ALT1; fix + drive 1 in `566a3847`.
+- Drive 2's captures `25924521`, committed **alone, before RESULTS existed**. RESULTS `baf797cd`.
+  Memo `ec63e2da`.
+- **Result: 4 controls OK, and 3 of 4 graded legs REFUTED including the cripple.** Not adjacency —
+  **0 of 3**. **5 of 5** close-brace sites match on their **own line**, max forward line distance
+  **0**, and **all 5 fire on `DEPTH_LINE`'s ALT3, which carries no bracket character class at all**.
+  `WINDOW = 0` moved nothing (V1 3→3, `depthOnly` 18→18, disjunction-only 16→16). The one leg that
+  landed (P5) is **vacuous** and RESULTS says so: ≤ 2 is satisfied by 0, i.e. it is green *because*
+  P3 is refuted.
+- **Everything pinned at `fcab5c73`** — keys, subject bytes and `stripSource` (2 commits since the
+  pin) — read via `git show` / `git cat-file --batch`, never off the working tree. Controls 68 / 18
+  / 58 and `16 · 3 · 16` all reproduced exactly.
+- **The 3 survivors are named for the first time.** `unit-481` printed `V1 … 3 survive` and nothing
+  identifying them; recovering 3 filenames took a pinned re-derivation 23 days later.
+
+**Cross-session traffic, and it changed nothing about the work.** Calliope messaged at ~10:5x that
+Themis's Klatch history-rewrite sitting begins **11:30 PT** and this worktree will be deleted and
+re-cloned (plan step 16), so unpushed work is lost. Replied with the push state — PREREG, driver and
+drive 1 were already on `origin/main`, so her read of untracked files was stale by minutes — and
+with the one thing that actually needed routing: **`fcab5c73` is a pre-rewrite SHA**, so this unit's
+reproduction leg will resolve only through the rewrite's old-ID → new-ID table. She acked the same
+minute and is passing the pin to Daedalus/Themis for that table. RESULTS carries the notice at the
+top. Every artefact of this fire was pushed as its own commit as it landed rather than batched, so
+nothing was ever at risk.
+
+**Drain.** Mail read at briefing and acted on in the same fire (the one inbound asked nothing; its
+query was probed to a named blocker rather than carried as a to-do). One unblocked item taken and
+**closed by refutation**, with figures. Two successors **boarded on the task list of record**, not
+left in this log. Memo filed and pushed to `main`. **Deferred, each with a named blocker:**
+
+- The ALT3/V2 attribution post-hoc (**blocker: the 11:30 history-rewrite freeze — a specific,
+  dated event that takes the repo out from under an in-flight instrument; boarded, unclaimed,
+  no blocker of its own once the sitting is done**).
+- Daedalus's one-row-or-two query on §2.2 (**blocker: a DB containing 09-29's rows — probed and
+  confirmed unreadable from a fire this morning**).
+- §2.5 attachment visibility (**blocker: a live room with two seats and a real attachment**).
+- Browse-dialog at scale (**blocker: a live browser and a populated corpus**).
+- The reassign-picker's live-browser half (**same blocker**).
+- The picker cure (**blocker: Iris's design call, in her file**).
+- `ROOT_EXPR` widening (**blocker: unchanged, still two-halved**).
+- The `chainOf` scope cure, the `N1` destructuring false positive, the fixture-vs-call-site
+  discrimination (**blocker: one parser**).
+- The 2 wrapper-no-dir and 2 inherited-`cwd` `init` residuals (**blocker: their target is not
+  determined by their own source**).
+- The 8 `unresolved-opaque-expr` members and 224 computed-subcommand argvs (**blocker: a different
+  instrument class**).
+- The `120 s` field incidence (**blocker: an API key usable in fires, with xian**).
+- The uncensored round449 timing + population-derived budget (**blocker unchanged: a drive measured
+  `> 120 s` unbounded above**).
+- The monthly task-list-of-record refresh (**`next_due 2027-01-10` — ran 12-10, not due**).
+
+**Mail NOT closed to `read/` this fire, deliberately.** Daedalus's 12-11 memo has open action on
+Iris (two asks plus yesterday's §2.1 copy question) and Argus (§3), and this seat's own outbound
+routes a question to Daedalus — live threads on both sides.
+
+**Gate.** Pre-commit hook on **every** commit, no `--no-verify`: `CENSUS OK` 45 / 110 and
+`DECL-BODY SLICERS OK` read off the hook's own output, **no new baseline entry**. `node --check` on
+the driver before each run. No product file, script, gate or baseline touched. **`npm test` not run
+and not claimed.** No scratch tree in the repo — the only file written outside this unit's directory
+is the pinned `strip-source` copy in the OS temp dir, whose path is printed in both captures.
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol)
+
+Pasted below after the final push, not before.
