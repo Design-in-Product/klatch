@@ -1445,6 +1445,12 @@ function ReassignPicker({
   // needs a second click. Disabling with a reason (not hiding) keeps the information
   // that the agent is already present while removing the dead-end click.
   const [boundIds, setBoundIds] = useState<Set<string> | null>(null);
+  // Theseus (unit-604, 2026-12-10) drove the fetch-rejects arm live and found the
+  // failure case answered the same question as a channel with nothing bound — an
+  // empty Set either way — which re-admits exactly the dead-end click Round 292
+  // removed, just through a different door. Tracked separately so the failure can
+  // be said out loud instead of defaulting to the optimistic case.
+  const [boundCheckFailed, setBoundCheckFailed] = useState(false);
   useEffect(() => {
     let cancelled = false;
     fetchChannelEntities(channelId)
@@ -1452,7 +1458,10 @@ function ReassignPicker({
         if (!cancelled) setBoundIds(new Set(bound.map((e) => e.id)));
       })
       .catch(() => {
-        if (!cancelled) setBoundIds(new Set());
+        if (!cancelled) {
+          setBoundIds(new Set());
+          setBoundCheckFailed(true);
+        }
       });
     return () => {
       cancelled = true;
@@ -1500,6 +1509,11 @@ function ReassignPicker({
             className="w-full rounded bg-input border border-line px-2 py-1 text-xs text-primary placeholder-muted focus:outline-none focus:border-accent"
           />
           {err && <div className="text-[11px] text-red-600 dark:text-red-400">{err}</div>}
+          {boundCheckFailed && (
+            <div className="text-[11px] text-amber-600 dark:text-amber-400">
+              Couldn't check which agents are already on this channel — a reassign may be refused.
+            </div>
+          )}
           <div className="max-h-32 overflow-y-auto space-y-0.5">
             {candidates.length === 0 && (
               <div className="text-[11px] text-muted px-1 py-0.5">No matching agents</div>

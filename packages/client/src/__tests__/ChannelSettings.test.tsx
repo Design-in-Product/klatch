@@ -7,11 +7,11 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import './setup';
 import { ChannelSettings } from '../components/ChannelSettings';
-import type { Channel, Entity } from '@klatch/shared';
+import type { Channel, Entity, FileWithRef } from '@klatch/shared';
 
 vi.mock('../api/client.js', () => ({
   fetchContextFile: vi.fn().mockRejectedValue(new Error('not used')),
@@ -20,6 +20,8 @@ vi.mock('../api/client.js', () => ({
   unpinFileFromChannel: vi.fn(),
   promoteFile: vi.fn(),
 }));
+
+import { fetchChannelFiles } from '../api/client.js';
 
 const klatch: Channel = {
   id: 'klatch1',
@@ -135,5 +137,40 @@ describe('ChannelSettings — last-entity removal', () => {
     expect(screen.queryByText(/last agent in this klatch/)).not.toBeInTheDocument();
     expect(onRemoveEntity).not.toHaveBeenCalled();
     expect(onDeleteChannel).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * Theseus/Daedalus (unit-606filepanelsempty / unit-605permissivecatch,
+ * 2026-12-10): a failed pinned-files fetch rendered the same "No files pinned
+ * to this channel" claim as a channel with genuinely zero pins. Pins the
+ * three-state (loading / loaded / failed) cure in ChannelSettings.tsx.
+ */
+describe('ChannelSettings — pinned-files fetch status', () => {
+  it('says "loading" rather than asserting no files are pinned while the fetch is in flight', async () => {
+    let resolveFiles: (files: FileWithRef[]) => void = () => {};
+    vi.mocked(fetchChannelFiles).mockReturnValueOnce(new Promise((resolve) => { resolveFiles = resolve; }));
+
+    render(<ChannelSettings {...baseProps} channelEntities={[]} onRemoveEntity={vi.fn()} onDeleteChannel={vi.fn()} />);
+
+    expect(await screen.findByText('(loading…)')).toBeInTheDocument();
+    expect(screen.queryByText(/No files pinned to this channel/)).not.toBeInTheDocument();
+
+    resolveFiles([]);
+    await waitFor(() => {
+      expect(screen.getByText('No files pinned to this channel.')).toBeInTheDocument();
+    });
+  });
+
+  it('says the pinned-files list failed to load instead of claiming none are pinned', async () => {
+    vi.mocked(fetchChannelFiles).mockRejectedValueOnce(new Error('network error'));
+
+    render(<ChannelSettings {...baseProps} channelEntities={[]} onRemoveEntity={vi.fn()} onDeleteChannel={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Couldn't load pinned files/)).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/No files pinned to this channel/)).not.toBeInTheDocument();
+    expect(screen.getByText("(couldn't load)")).toBeInTheDocument();
   });
 });

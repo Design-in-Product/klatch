@@ -40,6 +40,10 @@ export function ChannelSettings({
   const [projects, setProjects] = useState<Project[]>([]);
   const [promptLayers, setPromptLayers] = useState<Record<string, string> | null>(null);
   const [channelFiles, setChannelFiles] = useState<FileWithRef[]>([]);
+  // Theseus/Daedalus (unit-606/unit-605, 2026-12-10): an empty pinned-files list and
+  // a failed fetch rendered the same "No files pinned to this channel" claim.
+  // Tracked separately so loading and failure can say what they are.
+  const [channelFilesStatus, setChannelFilesStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
 
   // Reset form when channel changes
   useEffect(() => {
@@ -94,7 +98,16 @@ export function ChannelSettings({
 
   // Fetch channel files (pinned files)
   useEffect(() => {
-    fetchChannelFiles(channel.id).then(setChannelFiles).catch(() => setChannelFiles([]));
+    setChannelFilesStatus('loading');
+    fetchChannelFiles(channel.id)
+      .then((files) => {
+        setChannelFiles(files);
+        setChannelFilesStatus('loaded');
+      })
+      .catch(() => {
+        setChannelFiles([]);
+        setChannelFilesStatus('failed');
+      });
   }, [channel.id]);
 
   // Fetch prompt layer debug info
@@ -226,9 +239,24 @@ export function ChannelSettings({
             could exist, not just the ones that do"). */}
         <div>
           <label className="block text-xs text-secondary mb-2">
-            Pinned files <span className="text-muted font-normal">({channelFiles.length})</span>
+            Pinned files{' '}
+            {channelFilesStatus === 'loading' ? (
+              <span className="text-muted font-normal">(loading…)</span>
+            ) : channelFilesStatus === 'failed' ? (
+              <span className="text-danger font-normal">(couldn't load)</span>
+            ) : (
+              <span className="text-muted font-normal">({channelFiles.length})</span>
+            )}
           </label>
-          {channelFiles.length === 0 ? (
+          {channelFilesStatus === 'loading' ? (
+            <p className="text-xs text-muted italic">
+              Loading pinned files…
+            </p>
+          ) : channelFilesStatus === 'failed' ? (
+            <p className="text-xs text-danger italic">
+              Couldn't load pinned files — list may be incomplete.
+            </p>
+          ) : channelFiles.length === 0 ? (
             <p className="text-xs text-faint italic">
               No files pinned to this channel.
             </p>

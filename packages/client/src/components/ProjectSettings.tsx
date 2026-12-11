@@ -17,12 +17,27 @@ export function ProjectSettings({ projectId, onClose, onUpdated }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [projectFiles, setProjectFiles] = useState<FileWithRef[]>([]);
+  // Theseus/Daedalus (unit-606/unit-605, 2026-12-10): an empty knowledge-base list
+  // and a failed fetch rendered the same confident claim — "0 files — included in
+  // AI context" — and the claim was already live, from this same default, in the
+  // window before the fetch settles on every normal load. Tracked separately so
+  // loading and failure can say what they are instead of asserting an empty list.
+  const [projectFilesStatus, setProjectFilesStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Load project files
   useEffect(() => {
-    fetchProjectFiles(projectId).then(setProjectFiles).catch(() => setProjectFiles([]));
+    setProjectFilesStatus('loading');
+    fetchProjectFiles(projectId)
+      .then((files) => {
+        setProjectFiles(files);
+        setProjectFilesStatus('loaded');
+      })
+      .catch(() => {
+        setProjectFiles([]);
+        setProjectFilesStatus('failed');
+      });
   }, [projectId]);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -211,8 +226,18 @@ export function ProjectSettings({ projectId, onClose, onUpdated }: Props) {
         {/* Knowledge base files */}
         <div>
           <label className="block text-xs text-secondary mb-2">
-            Knowledge base <span className="text-muted font-normal">({projectFiles.length} file{projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this project)</span>
+            Knowledge base{' '}
+            {projectFilesStatus === 'loading' ? (
+              <span className="text-muted font-normal">(loading…)</span>
+            ) : projectFilesStatus === 'failed' ? (
+              <span className="text-danger font-normal">(couldn't load file list)</span>
+            ) : (
+              <span className="text-muted font-normal">({projectFiles.length} file{projectFiles.length !== 1 ? 's' : ''} — included in AI context for all channels in this project)</span>
+            )}
           </label>
+          {projectFilesStatus === 'failed' && (
+            <p className="text-xs text-danger mb-2">Couldn't load the knowledge base — file list may be incomplete.</p>
+          )}
           {projectFiles.length > 0 && (
             <div className="space-y-1.5 mb-3">
               {projectFiles.map((f) => {

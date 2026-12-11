@@ -334,6 +334,49 @@ describe('ImportDialog', () => {
     expect(reassignChannelEntity).not.toHaveBeenCalled();
   });
 
+  it('surfaces the already-on-channel check failing instead of silently treating it as nothing bound (unit-604, Theseus/Iris 2026-12-10)', async () => {
+    const user = userEvent.setup();
+    vi.mocked(importClaudeCodeSession).mockResolvedValue({
+      status: 'success',
+      data: {
+        channelId: 'ch1',
+        channelName: 'test-session',
+        messageCount: 10,
+        artifactCount: 0,
+        source: 'claude-code',
+        duplicate: false,
+        entityDisposition: 'matched-by-name',
+        entityName: 'Daedalus',
+        entityId: 'ent-1',
+        sameNameEntityIds: ['ent-1', 'ent-2'],
+      },
+    });
+    vi.mocked(fetchEntities).mockResolvedValue([
+      { id: 'ent-1', name: 'Daedalus', model: 'claude-opus-4-6', color: '#8B5CF6', systemPrompt: '', createdAt: '' } as any,
+      { id: 'ent-3', name: 'Argus', model: 'claude-sonnet-4-6', color: '#10B981', systemPrompt: '', createdAt: '' } as any,
+    ]);
+    // The already-bound-set fetch rejects — the row stays enabled either way the
+    // guard answers, but the picker must say the check didn't run.
+    vi.mocked(fetchChannelEntities).mockRejectedValue(new Error('network error'));
+
+    render(<ImportDialog {...defaultProps} />);
+    await user.type(screen.getByPlaceholderText(/\.jsonl/), '/path/to/session.jsonl');
+    await user.click(screen.getByRole('button', { name: 'Import' }));
+    await user.click(await screen.findByRole('button', { name: /Not right\?/ }));
+    await user.click(await screen.findByPlaceholderText(/Search agents/));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Couldn't check which agents are already on this channel/)).toBeInTheDocument();
+    });
+    const argusRow = await screen.findByRole('button', { name: /Argus/ });
+    expect(argusRow).not.toBeDisabled();
+
+    await user.click(argusRow);
+    // Enabled row reaches the server — the server-side refusal is what actually
+    // bounds the dead-end click (routes/entities.ts:327, db/queries.ts:787-793).
+    expect(reassignChannelEntity).toHaveBeenCalled();
+  });
+
   it('shows no ambiguity note in the single-import success panel when the name is unique', async () => {
     const user = userEvent.setup();
     vi.mocked(importClaudeCodeSession).mockResolvedValue({
