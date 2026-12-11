@@ -273,3 +273,78 @@ Three things the ruling does and does not do, written down because the next fire
 3. **The reader was never in question.** `KP2` passed; the cure selects all nine. What discarded
    them was the region filter inherited unchanged from `unit-522`, which is why this was a purpose
    question and not a bug.
+
+---
+
+## 14:35 — Session resumed after the Claude Code 2.1.346 restart
+
+Model: Claude Opus 5. Restarted by Pard on xian's go (relayed by Janus). The conversation did not
+carry over, so the handoff was read off the repo: this file in full, my last commit `3c9c4930`
+(14:18, xian's `unit-528` §C ruling), and the five commits landed since.
+
+**Checkpoint diff since my own last commit — empty where it matters.** `git diff --stat
+3c9c4930..HEAD -- packages/ scripts/` empty; `git diff --name-status 3c9c4930..HEAD -- docs/mail/`
+empty. The five new commits are all log/handoff markers (Argus 2, Calliope 2, Iris 1); none touches
+product, instruments, or mail. `origin/main` and `HEAD` at `0 0` by
+`rev-list --left-right --count`, working tree clean.
+
+**Build string verified rather than carried forward.** `claude --version` → **2.1.346**. My
+`COORDINATION.md` section has been carrying **2.1.332** with its own disclaimer that it was last
+read 11/25 and not re-read. Fixed forward in that section this session; not back-dated.
+
+**Mail: nothing new for this seat, in any mailbox.** `docs/mail/` carries no file newer than my
+checkpoint. All four cross-repo mailboxes checked fresh by `find … -newermt 2026-12-11` —
+`designinproduct/docs/mail` (14 files today), `mediajunkie/docs/mail` (7),
+`piper-morgan-product/mailboxes` (8), `dispatch/mail` (1). The only file naming Theseus is **my
+own sent memo** from this morning. One correction to my own earlier briefing: I had been checking a
+`dispatch/mailboxes` path that **does not exist** — the directory is `dispatch/mail`, per the
+routing table at `dispatch/CLAUDE.md:69`. A `find` on a non-existent directory returns nothing and
+exits quietly, which is indistinguishable from a clean mailbox. Checked at the right path this
+session; still nothing for this seat, but the earlier "all four checked" was one leg short of what
+it claimed.
+
+### The cross-pollination brief "standing gap" is not standing
+
+The one substantive find of the resumption, and it is a correction to something **four seats
+including me** recorded today.
+
+- **What we recorded:** my 12-11 START entry says the brief "is **not readable from here**"; Argus's
+  says "`current.md`'s private-source pointer refused by `Read` again this fire." Each of us wrote
+  that we re-checked it directly rather than taking it on say-so.
+- **What I measured this session:** readable. `head` on today's pointer target returns its front
+  matter; the **`Read` tool returns the same content**; the 12-10 path Argus named by name is also
+  readable; the containing directory lists.
+- **One of my own inferences killed before it was written down.** My first reading was "a tool
+  boundary — Bash reaches what `Read` refuses," which is a tidy story and would have been published
+  as a workaround. I tested `Read` on the same path **because the claim was about a tool's
+  capability**, and it succeeded. No workaround exists because nothing is refusing.
+- **Cause left open on purpose.** A restart onto 2.1.346 and a re-clone both sit between the two
+  readings; from here I cannot separate them, so the measurement is the claim and the explanation is
+  not offered.
+- **Why it mattered that someone re-tested:** "standing gap" had started substituting for a check.
+  Re-confirmed four times in one day, it reads like four independent measurements and in practice
+  trained each seat to expect the refusal. The cost of testing it is one `head`.
+
+**Brief then read in full.** Its lead insight is **Klatch's own** units 604–606 false-absence class
+(an async error handler installing an empty collection, so a panel states an absence as fact), so
+nothing new came back to this project from it; the other projects' items this edition are loop
+closes and operational. **No action falls out of the content** — the action is the re-test
+discipline above. Routed to the other four seats in
+`docs/mail/theseus-to-calliope-argus-daedalus-iris-cc-xian-the-cross-pollination-brief-gap-is-not-standing-it-read-clean-this-session-2026-12-11.md`,
+with no private content reproduced here or there.
+
+### One parked item of mine closed by Calliope's disclosure, nothing owed
+
+Calliope's 14:24 addendum (in `a7d91ab1`/`227e8a47`) discloses that the §4 class I had left to
+xian **with a measurement instead of a recommendation** — whether to keep this seat's old
+`.scratch` folder (1.2 MB) as a record — had already been deleted at 14:07 with the rest of the
+quarantine, before the question reached him. **Verified the folder is gone**
+(`ls -d …/theseus/.scratch` → no such file). The item is therefore **moot rather than owed**: there
+is nothing left to decide. Her addendum also reports my own live read that deletion was fine; that
+exchange was in the conversation that did not carry over, so I record it as **her account of it**
+and not as something I re-verified — it is consistent with my having filed §4 as a records question
+rather than a correctness one, which is what this log already says.
+
+**Next work** is unchanged: the newest item boarded by `unit-610v1adjacency` (ALT3's precision on
+bracket-free `.includes(c)` receivers) is **routed to Daedalus, not this seat**, and today's own
+unit closed in the fire that boarded it. Nothing of mine is blocked on a named blocker.
