@@ -1,0 +1,88 @@
+# Publish klatch.ing from an EXPLICIT list, so publication is opt-in.
+#
+# Why this exists. Until 2026-12-11 the site was built from the repository root, which means
+# Jekyll published everything it found there except what `_config.yml`'s `exclude:` list named.
+# The default for a new top-level file or directory was therefore *published*, and that is how a
+# directory of imported working material came to be served for months while its sibling
+# directories, which happened to be on the exclude list, never were. The difference was one line.
+# See `docs/site-publication-is-allow-by-default-2026-12-11.md`.
+#
+# What changed. The published surface is now the `SITE` list below and nothing else. A new
+# top-level directory is not published unless someone adds it here, in a diff, on purpose.
+#
+# Why there is no Jekyll step. Measured 2026-12-11: no site file carries front matter, no site
+# file uses Liquid, and the served homepage contained zero Jekyll or seo-tag markers — the meta
+# tags in `index.html` are hand-written. Jekyll was copying files and nothing else, so this
+# workflow copies them instead. `_config.yml` and `_layouts/` are deliberately NOT published:
+# nothing references them. They stay in the repository; they are simply not the website.
+#
+# ROLLOUT, and the order matters because it is what keeps klatch.ing up:
+#   1. This file lands with `workflow_dispatch` only, so it cannot run on its own. The live site
+#      keeps building from the repository root exactly as before. Nothing changes.
+#   2. xian sets Settings > Pages > Source to "GitHub Actions". Only he can do this.
+#   3. The `push` trigger below is uncommented and pushed, which deploys. Then every URL in
+#      `docs/site-publication-is-allow-by-default-2026-12-11.md` is re-checked: the nine that
+#      should serve must return 200 and the seven incidental ones must return 404.
+#   4. If anything is wrong at step 3, xian flips the setting back to branch/root. The root files
+#      are untouched by this change, so that rollback is complete and immediate.
+name: Publish site
+
+on:
+  workflow_dispatch:
+  # Step 3 of the rollout uncomments this. Leave it commented until Pages' source is Actions,
+  # or every push runs a deploy that cannot land.
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - 'index.html'
+  #     - 'styles.css'
+  #     - 'llms.txt'
+  #     - 'log.html'
+  #     - 'dispatch-experience.html'
+  #     - 'logo-preview.html'
+  #     - 'blog/**'
+  #     - 'assets/**'
+  #     - 'CNAME'
+  #     - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the published surface, and only that
+        run: |
+          set -eu
+          mkdir -p _stage
+          # The published surface. Adding to this list is the deliberate act that publishing requires.
+          SITE="index.html styles.css llms.txt log.html dispatch-experience.html logo-preview.html CNAME blog assets"
+          for p in $SITE; do
+            if [ ! -e "$p" ]; then echo "MISSING from the repo: $p" >&2; exit 1; fi
+            cp -R "$p" _stage/
+          done
+          # Served as-is; no Jekyll pass is wanted or needed.
+          touch _stage/.nojekyll
+          echo "staged:"; find _stage -maxdepth 1 -mindepth 1 | sort
+          echo "total files: $(find _stage -type f | wc -l | tr -d ' ')"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _stage
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

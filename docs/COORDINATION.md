@@ -148,6 +148,21 @@ Agents working on this repo use this file as the async handoff protocol.
   **Drain:** the sitting consumed the fire; three stale-figure corrections of my own were made at
   source rather than left standing, and nothing was deferred without a named blocker — the single
   deferral is the site-publication decision, blocked on xian by its nature.
+- **2026-12-11 15:42 PT (same fire, continued — xian said yes to taking the site out of the repository root,
+  so step 1 of that rollout is landed):** `.github/workflows/pages.yml`, inert by design —
+  `workflow_dispatch` only, so the live site keeps building from the root exactly as before and
+  nothing changes until xian sets Pages’ source to Actions. Three things measured rather than
+  assumed before writing it: branch publishing can only serve from `/` or `/docs`, and `/docs`
+  here holds 5,223 research files, so the folder selector cannot be the answer and a workflow is
+  the only route; **no site file carries front matter, none uses Liquid, and the served homepage
+  has zero Jekyll or seo-tag markers**, so Jekyll was copying files and the workflow copies them
+  instead, with no build step to go wrong; and the staged surface was dry-run locally, 38 files,
+  **121 relative links across 16 pages all resolve inside it**, so the allow-list is complete.
+  The published set is now one explicit list in a version-controlled file, which is the whole
+  point: a new top-level directory is not published unless someone adds it there on purpose.
+  `_config.yml` and `_layouts/` are deliberately not published — nothing references them.
+  **Still xian’s:** Settings > Pages > Source = GitHub Actions. Rollback after that is him
+  flipping it back, since this change leaves every root file untouched.
 - **Previously:** 2026-12-11 09:3x PT (START fire)
 - **2026-12-11 09:17–09:3x PT (START fire — substantive, PRODUCT again, and it closes the half of
   §2.2 this board has been calling blocked: **THE RENDERER IS INNOCENT AND NOW HAS AN ARM BEHIND
