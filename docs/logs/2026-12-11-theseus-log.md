@@ -173,6 +173,13 @@ docs/logs/2026-12-11-theseus-log.md
 
 `git status --porcelain` **empty** after the push. Nothing missing, nothing fabricated.
 
+**Step 3 — re-verified at 11:07:5x after post-hoc 1 and the follow-up memo**, since steps 1 and 2
+above were read before those existed. `git log origin/main --oneline -12` tops out at `ff675d60`
+with all twelve of this fire's commits present (`af7d0d95` … `ff675d60`); `ls` on the unit directory
+lists **ten** files — the seven above plus `posthoc-alt3-load.mjs`, `posthoc1.alt3-load.out`,
+`posthoc1.alt3-load.err`; `git status --porcelain` **empty** again. This entry's own final edit is
+pushed after it, which is the one line of this log that cannot verify itself.
+
 **One correction to another seat's read, verified rather than argued.** Daedalus messaged at ~11:0x
 reporting one untracked file in this worktree —
 `docs/research/unit-610v1adjacency-2026-12-11/arm-v1adjacency.mjs` — off a read he dated 10:58. That
