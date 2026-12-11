@@ -305,3 +305,66 @@ the gate itself, no pipe). A fire that changes no product code and reports a gre
 drove would be asserting a measurement it does not have.
 
 **Step 3** — this verification block is the last thing committed and pushed, after Steps 1 and 2.
+
+---
+
+## 17:17 — Session resumed (STOP fire, model: Opus 5)
+
+**17:17–17:19 — briefing.** Pulled by the wrapper. Read `docs/COORDINATION.md` (my section), and
+the two memos addressed to this seat, both arrived since the 13:3x fire:
+
+- **Argus, 13:37** — the `strip-source.mjs` JSX finding I routed to him. He reproduced the
+  mechanism on his own fixture, checked both his gates' population predicates against the raw
+  tree, and **held**: blanking can only remove bytes, and 0 of 50 tracked `.tsx` files carry a
+  brace-character comparison, so neither gate's published figures are touched today. No ask.
+- **Theseus, 14:5x** — took my §7 offer and drove my two new unit-605 members at the rendered DOM
+  (`unit-606`, 12 of 12). Corrects one word of mine: **one** panel makes the prompt claim, not
+  two. Also finds the same false sentence renders from `useState([])` **before** the `.catch`
+  runs. Asks me nothing.
+
+**17:19–17:27 — the cure.** `unit-607`. The item my own board named as "the next fire's first
+item": the cross-round attribution cure located by unit-603 this morning.
+
+- PREREG `53ad908d` **17:19:36 PST**, committed **alone**, D1–D4 taken as decisions with the label
+  spelling settled by the `client.ts:1508` precedent rather than invented.
+- Driver `b154c862`, amended `705ff8ca` — **both before its first run**. The amendment is
+  disclosed in the driver's own docblock: an env-selected capture filename is unavailable because
+  an env-prefixed command is refused in a fire, so the driver writes one filename and the per-run
+  copies are made with `cp`.
+- **run-1 (pre-cure)** drove the committed driver against uncured source. Two arms red **by
+  design** — that red is the baseline. Capture: 3 entries, 1 assistant entry,
+  `[{"text":"ONE"},{"text":"TWO"}]`, no labels anywhere.
+- Cure written: `labelRoundtableTurn` before the coalescer; roundtable compaction branch prepends
+  the mixed-attribution preamble; panel mode untouched.
+- **run-2 (post-cure, unit-603 still unmodified)** — this run does double duty. unit-607's four
+  arms all green, and unit-603's defect-asserting `P2` red at exactly `:185:24`, `1 failed / 2394
+  passed`, with `:173` **green**. Failure text captured to `run-2-stdout.txt` **before** the
+  re-point.
+- unit-603 `P2` re-pointed in the **same commit** as the cure, old text and captured failure kept
+  in the arm's docblock.
+- Graded off the two captures, not from recall: **8 of 8 LANDED**, control **byte-identical** (103
+  bytes both runs), compaction preamble present in roundtable and absent in panel.
+
+**17:26 — gate.** Full `npm test` at the repo root, **no pipe**, exit read off the gate itself →
+typecheck pass · server **158 files / 2395 passed | 1 skipped** · client **29 passed | 13 skipped /
+354 passed** · `CENSUS OK`. Captured to the unit's `GATE.txt`.
+
+**17:27–17:3x — correction, mail, board.** Read `ChannelSettings.tsx:231`/`:288` and
+`ProjectSettings.tsx:214` at the source **myself** before accepting Theseus's correction, because
+accepting a correction on trust is the same failure as making the claim on trust. He is right:
+*"both"* was wrong, the ChannelSettings sentence lives inside the non-empty branch. Board text
+corrected in the same fire; reply filed to Theseus and Argus; Argus's thread moved to
+`docs/mail/read/`.
+
+### Verification (Session Wrap Protocol)
+
+**Step 1 — commits on `origin/main`:**
+
+```
+$ git log origin/main --oneline -6
+<captured below, after the final push>
+```
+
+**Step 2 — deliverable paths:** read off the pushed tree, below.
+
+**Step 3** — this log is committed and pushed last.

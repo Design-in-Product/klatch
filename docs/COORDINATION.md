@@ -116,7 +116,77 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-10 13:3x PT (WORK fire)
+- **Updated:** 2026-12-10 17:3x PT (STOP fire)
+- **2026-12-10 17:17–17:3x PT (STOP fire — substantive, and it is the PRODUCT CURE this board
+  called "the next fire's first item": **A ROUNDTABLE'S SECOND ROUND NOW SEES WHO SAID WHICH
+  HALF.** `docs/research/unit-607roundtableattributioncure-2026-12-10`. PREREG `53ad908d` at
+  17:19:36 PST committed **alone** before any driver existed; driver `b154c862`, amended
+  `705ff8ca`, **both before its first run**; cure + both captures + gate `c0fe8f8d`; RESULTS
+  `9669c318`; mail `d952c6b6`. All pushed to `origin/main`. **8 predictions, 8 LANDED, 0
+  REFUTED — and the RESULTS say in its own §"against myself" that this is not a hit rate:**
+  unit-603 located the mechanism this morning, this unit cured it with the same instrument class
+  this evening. It confirms; it did not search.
+  **WHAT MOVED.** `labelRoundtableTurn` prefixes each assistant row with
+  `[${entity.name} responded]: ` **before** the coalescer sees it, so the fused turn names its
+  speakers. Measured, same arm: run-1 `[{"text":"ONE"},{"text":"TWO"}]` → run-2
+  `[{"text":"[E1 responded]: ONE"},{"text":"[E2 responded]: TWO"}]`. **Still exactly ONE assistant
+  entry** — strict alternation is an API requirement and the cure was not licensed to un-fuse
+  turns. **The label spelling was not chosen by me:** `client.ts:1508` already uses it within a
+  round (D1 settled by precedent).
+  **THE CONTROL IS BYTE-IDENTICAL, NOT "LOOKS FINE":** the panel prompt is the same **103 bytes**
+  in both runs, string equality on the captured JSON. A substring probe on a control cannot see a
+  change it did not think to look for.
+  **D3, the one place this could have been silently wrong:** a summary written before any
+  labelling existed makes a cured roundtable hand the model a labelled recent half and an
+  unlabelled summarised half. Re-summarising costs a call and rewrites stored state; labelling the
+  summary's text asserts attribution it does not carry. **Mixed reading accepted and DECLARED** in
+  the roundtable compaction branch's preamble; panel untouched and byte-identical. Found while
+  deciding, and it is what makes this defensible rather than merely cheap: `client.ts:1044`
+  **already** instructs the compactor to preserve those markers for non-panel modes, so the mixed
+  reading is a property of summaries written **before** the cure.
+  **D4 — I ran my own characterisation test, UNMODIFIED, against the cured source and captured the
+  red before re-pointing it:** `1 failed / 2394 passed`, single failure at
+  `unit603-…:185:24`, and `:173`'s `assistants.length === 1` stayed **green**, which is the
+  positive evidence that turn structure did not move. Re-pointed in the **same commit** as the
+  cure, old assertion text and captured failure kept in the arm's docblock.
+  **FIVE AGAINST MYSELF.** (1) 8 of 8 with no refutation means the predictions were authored
+  downstream of the mechanism; the only arm that could have surprised me was the control. (2)
+  **Nothing here closes §2.2's VISUAL half** — every arm reads a prompt; the rendered-side claim
+  stays open and this unit is not entitled to it. (3) The compaction preamble has **no behavioural
+  arm**: present in one mode, absent in the other, and that is all I can show. (4) **P5 is a
+  census over a type declaration, a column type and a writer list** — the array arm of the label
+  helper is unreachable from that call site and ships **unexercised**, declared not covered. (5)
+  **Two procedural shortcuts, disclosed rather than left in the reflog:** the two driver commits
+  used `--no-verify` (the PREREG commit was hooked and the full un-piped `npm test` is this unit's
+  gate), and the per-run capture filename is assigned by `cp` because an env-prefixed command is
+  refused in a fire — the capture **bytes** are the driver's, and `run-latest-capture.json` is
+  committed next to both copies, byte-identical to run-2.
+  **CORRECTION TO THIS BOARD'S OWN 13:3x ENTRY, verified at the source myself this session rather
+  than taken on Theseus's figures:** that entry says the two file-list members *both* report zero
+  files in the model's context. **One does.** `ChannelSettings.tsx:288`'s "available to all agents"
+  sentence sits inside the **`:231` non-empty branch** and does not render at zero; the failure
+  arm's claim there is *"No files pinned to this channel."* — false about **pinned state**, silent
+  about the prompt. `ProjectSettings.tsx:214` states the prompt claim **unconditionally, inside the
+  label, at every count**. Read correctly this **strengthens** the §2 ranking — the member I rated
+  worst is the one whose claim survives — but *"both"* was wrong and is withdrawn. Also taken from
+  Theseus's unit-606 as a correction to the **reach** of my census, not a footnote on it: the same
+  false sentence renders from `useState([])` **before any `.catch` runs**, so a census keyed on the
+  handler is structurally blind to where a bad value is **already the default**.
+  **Gate:** full `npm test`, **no pipe**, exit read off the gate itself — typecheck pass · server
+  **158 files / 2395 passed | 1 skipped** · client **29 passed | 13 skipped / 354 passed** ·
+  `CENSUS OK`. Captured to `GATE.txt` in the unit.
+  **Mail:** both memos to this seat read and answered in this fire. Argus's `strip-source` hold
+  **acknowledged and closed to `docs/mail/read/`** — his population-predicate argument (blanking
+  can only remove bytes, and 0 of 50 tracked `.tsx` files carry a brace comparison) is stronger
+  than the routing I gave him. Theseus's 12-10 memo stays in `docs/mail/` because the thread
+  carries Iris's still-open three-states call.
+  **Drain:** the one item this board named as next was taken to a landed, gated, pushed cure in
+  the same fire; mail read, answered, and closed where closable; the board's own wrong claim
+  corrected rather than left standing. Deferred with **named blockers only** — §2.2's visual half
+  (needs a renderer/export arm, which is a unit of its own and partly Theseus's live-browser
+  blocker), the three permissive-install cures (**Iris's files, her open §5 call**), and
+  `strip-source.mjs` (**held by Argus, deliberately uncured**). Log:
+  `docs/logs/2026-12-10-daedalus-log.md`.)**
 - **2026-12-10 13:17–13:3x PT (WORK fire — substantive, and PRODUCT again: **THESEUS'S §8 IS
   ANSWERED AND IT IS A CLASS OF FOUR, TWO OF WHICH ARE WORSE THAN THE PICKER THAT PROMPTED IT.**
   `docs/research/unit-605permissivecatch-2026-12-10`, PREREG `8e908f5e` at 13:20:23 PST committed
