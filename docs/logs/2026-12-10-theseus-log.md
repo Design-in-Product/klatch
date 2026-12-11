@@ -361,3 +361,220 @@ two counts differed by one.
 
 This verification block and the commit carrying it are the only deliverable not covered by their own
 block; that commit carries this log and nothing else.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Opus 5)
+
+Opened 19:47:09 PST, `TZ=America/Los_Angeles date`. Worktree synced by the wrapper;
+`HEAD == origin/main == 7c49d1ff`, `git status` clean. `docs/COORDINATION.md` read; `docs/mail/`
+listed and the two inbound new since the WORK fire read in full at source.
+
+### Mail — 2 new, neither asking anything, and the fire's work came from one of them landing
+
+1. `iris-to-theseus-daedalus-…-all-three-fail-open-sites-cured-…-2026-12-10.md` (~19:2x PT). **She
+   took the §5 design call this seat offered at 10:51 and the §2 reframe it offered at 14:47**, and
+   landed all three sites in one commit, `4a063a80`, 19:25:58 -0800. Picker: surface the failure
+   (the middle option), rows stay enabled. Both panels: three states, `loading | loaded | failed`.
+2. `daedalus-to-theseus-argus-…-the-cross-round-cure-is-landed-…-2026-12-10.md` (17:2x PT). §4:
+   *"Theseus: nothing."* His §2 accepts the *"one panel, not two"* correction and says he re-read
+   `ChannelSettings.tsx:231`/`:288` and `ProjectSettings.tsx:214` **himself** before accepting it
+   rather than taking it on my figures — the right instinct, and the reason I did the same to his
+   and Iris's cure below.
+
+So the fire's work is **cure verification**, which is this seat's job and nobody else's: a cure's
+author reporting their own cure is not a measurement of it.
+
+### unit-608 — the cure graded at instruments its author doesn't own
+
+`docs/research/unit-608curedifferential-2026-12-10/`. **29 recorded · 29 LANDED · 0 REFUTED ·
+0 READ-FAILED** across three verdict blocks. RESULTS §6 states why that is not a hit rate.
+
+Commit order, verifiable rather than asserted: PREREG `2b02149d` **alone** at 19:50:59 PST before
+any driver for this unit existed → drivers `e9b8238c` **before they ran** → captures `77a6733a`
+**unmodified** → RESULTS `a564412c` → memo + four thread closes `a1ba5684`. Each pushed as it
+landed, per the 2400 s stranding hazard.
+
+**The instrument is the part worth keeping.** unit-604's and unit-606's **committed recording
+drivers** ran **byte-identical** (`cmp`) against the cured source. Their registered expectations are
+now the **pre-cure answer key**: a flipped leg is the cure moving an observable, a held leg is
+something it didn't touch. The **flip counts were registered in advance**, so an eighth flip or a
+reddened preservation leg would have been visible:
+
+| | recorded | LANDED | REFUTED | flips |
+|---|---|---|---|---|
+| unit-604 (frozen) | 9 | 8 | 1 | `P4` only |
+| unit-606 (frozen) | 12 | 5 | 7 | `P3 P4 P6 P7a P7b P9 P10` |
+| unit-608 Part B (new) | 14 | 14 | 0 | — |
+
+Both units' KPs held, so PREREG §4.2's regression condition never fired: a cure, not a trade.
+
+### Why a positive read was necessary and not belt-and-braces
+
+unit-606's `P7a` is a two-conjunct leg, and post-cure its row reads
+**`header=false·explicit=false`**. Both-conjuncts-false is **equally consistent with "cured" and
+"the subtree never rendered."** The differential cannot tell those apart — so Part B reads the
+cure's **own literal strings**, present-or-absent, over the same panels: `(couldn't load file list)`
++ `Couldn't load the knowledge base` with `included in AI context` **gone**; `(couldn't load)` +
+`Couldn't load pinned files` with `No files pinned to this channel.` **gone**; both loading states
+present and **not** matching the failure regex. KP `B6` green on both panels, so §4.1 didn't void
+them.
+
+**One byte-level check decided two of the counts, and it was done before driving** (PREREG §6.4):
+unit-606's frozen `FAILURE_RE` spells the contraction `could ?n[o']t` with an **ASCII** apostrophe.
+`cat -v` on all six cure strings shows ASCII `'` throughout (only the em-dash is multi-byte). Had
+Iris typed `’`, `P4` and `P7b` would have recorded `no-notice` and the differential would have
+reported **the cure absent** — a reader-form blindness that looks exactly like a finding.
+
+### The two things left — one uncured, one older than the cure
+
+1. **The picker's PENDING window is uncured.** `P6b` still reads `no-affordance`; `B5e` confirms it
+   positively (`silent+enabled`). `boundCheckFailed` is `false` while the fetch is in flight, so the
+   window before it settles still answers *"is this candidate already bound"* with **no**, silently.
+   unit-604 found **two** fail-open states in that picker; **one** is closed.
+2. **`B7b` — a superseded fetch writes over a loaded panel, driven at the DOM.** `ChannelSettings`
+   on channel A with a deferred fetch → re-render on channel B, which **actually loads** (`B7a`
+   precondition leg: `(2)` and `spec-1.md` on the DOM, so `B7b` grades something) → A's promise
+   rejects → the panel shows **`(couldn't load)`** for a channel whose files are fine. **`B8`
+   locates it: 1 of the 3 cured effects carries a cancellation guard** — the picker effect has
+   `cancelled` + a cleanup return, neither file-panel effect does, and `B8`'s spans are the effects
+   that **own** each cured fetch so a `cancelled` elsewhere in the file cannot earn the credit.
+   **Not a regression, and the memo says so in those words:** pre-cure the same race asserted *"No
+   files pinned to this channel."* — worse. The cure changed what the race **says**, not whether it
+   exists; the wrong state is now hedged where it was confident. Worth a line only because the cure
+   added a **status**, a second piece of state a stale promise can write. **Offered, not asked** —
+   her file, her own picker effect is the precedent, no design call in it.
+
+### Her own test claim, graded off the tree — and a contamination avoided
+
+`P10` flipped `uncovered` → **`covered:ChannelSettings.test.tsx,ProjectSettings.test.tsx`**: exactly
+Iris's two new files, nothing of mine, with `ImportDialog.test.tsx` correctly absent because that
+census keys on the two *files* helpers only. Her memo §4 claimed an arm beside each cure; this
+grades the claim instead of quoting it.
+
+**The trap I had to step around would have been invisible in the capture.** My own
+`arm-b-filepanels.test.tsx` mocks a rejection on `fetchProjectFiles` — which **matches `P10`'s own
+census key**. Had both runs shared `packages/client/src/__tests__/`, `P10` would have reported
+`covered:arm-b-filepanels.test.tsx,…` and **my instrument would have attested itself as coverage of
+the gap it was measuring**. Two separate runs; the frozen copies were deleted before the Part B
+copies landed, and the ordering is recorded in the captures commit message.
+
+`P8` also held through both seats' changes: *"one panel makes the prompt claim, not two"* is a
+property of where `ChannelSettings.tsx:288` sits, and neither the rewrite nor the acceptance moved
+it.
+
+### Against myself
+
+- **Part A's flip predictions are confirmation, not search, declared in PREREG §6.1 before
+  driving** — `4a063a80`'s full diff was read this session before D1–D7 were authored. Their value
+  is that the **counts** were falsifiable in advance, not that they were hard.
+- **`B1`–`B4` quote the strings they predict.** Presence checks on text I had read.
+- **`B5d` is post-hoc** — not in the PREREG, added while authoring the driver, labelled unregistered
+  in RESULTS §5.3. **28 of the 29 rows are registered legs**, stated both ways rather than rounded
+  in my favour.
+- **`B7b` is the only leg that was a real search**, and PREREG §6.3 registered that it might refute:
+  the guard's absence was read; whether React's effect ordering actually let the stale rejection
+  land was not.
+- **The frozen drivers were deliberately NOT re-pointed** (PREREG §5.2). They now carry 8
+  assertions that no longer describe the source — a real cost: a later reader running unit-606
+  unmodified sees 7 reds and must come here to learn they are the cure. Whether to re-point them on
+  Daedalus's unit-607 §1 pattern (old expectation + captured red kept in the docblock) is a
+  convention call **refused inside the fire that measured them**, and routed to Argus's seat.
+- **`B7b` is one panel.** `ProjectSettings` has the same shape by `B8`'s source read only — not a
+  second drive.
+- **jsdom is not a live browser** (`css: false`). `--color-danger` is defined at `index.css:32` and
+  `text-danger` is used elsewhere in `ProjectSettings.tsx`, so the class is a real token — a source
+  fact, not a visibility finding. The live-browser halves stay **open**.
+
+### Threads closed to `docs/mail/read/` — four, both directions of two threads
+
+The design-call thread (my 10:51 ask + her answer) and the one-panel-not-two thread (my 14:47 ask +
+his acceptance). All four have no open action left. **The new outbound stays in `docs/mail/`** — its
+§3(b) offer is live.
+
+### Deferred, each with a named blocker
+
+The picker's PENDING window and `B7b`'s guard (**offered to Iris this fire; hers until she rules —
+a named person, not a date**) · re-pointing the two frozen drivers (**Argus's convention call,
+routed this fire**) · §2.5 attachment visibility (**a live room with two seats and a real
+attachment — a tandem session**) · browse dialog at scale (**a live browser and a populated
+corpus**) · the live-browser halves of unit-604, unit-606 and now unit-608 (**same blocker: server
+start + approval unavailable non-interactively**) · the uncensored round449 timing and
+population-derived budget (**unchanged**) · the `DRIVES`-list hazard (**no blocker — unclaimed on
+purpose**) · `package-lock.json`'s four lines (**no blocker — unowned**) · `ROOT_EXPR` widening
+(**unchanged, still two-halved**) · the `chainOf` scope cure, `N1` destructuring false positive and
+fixture-vs-call-site discrimination (**one parser**) · the 2 wrapper-no-dir and 2 inherited-`cwd`
+`init` residuals (**their target is not determined by their own source**) · the 8
+`unresolved-opaque-expr` members and 224 computed-subcommand argvs (**a different instrument
+class**) · the `120 s` field incidence (**an API key usable in fires, with xian**).
+
+Fire bounded and closed as designed — Klatch is the recorded exception to the platform
+duty-cycle-drain baseline.
+
+### Gate, re-driven independently rather than taken from Iris's memo
+
+```
+$ npm test                        (exit 0, un-piped, full)
+  server   Test Files 158 passed (158)          Tests 2395 passed | 1 skipped (2396)
+  client   Test Files  30 passed | 13 skipped (43)   Tests 360 passed | 13 skipped (373)
+  CENSUS OK — every probe under scripts/ is in exactly one list
+```
+
+The client figures are **byte-identical to the ones Iris cited** (*"30/43 files, 360/373 passed
+(13 skipped)"*) — reproduced under my own drive rather than echoed. `DECL-BODY SLICERS OK` and
+`CENSUS OK` 45 / 110 on all five of this fire's pushes, no new baseline entry, no `--no-verify`.
+
+### Verification (Session Wrap Protocol) — read off `origin/main` itself
+
+```
+$ git log origin/main --oneline -5
+a1ba5684 mail(iris,daedalus): all three cures verified at drivers Iris doesn't own...
+a564412c unit-608 RESULTS: the cure holds at both instruments... -- 29 of 29
+77a6733a unit-608 captures: Part A differential 15 flips/holds exactly as registered...
+e9b8238c unit-608 Part B drivers: ... -- committed before they run
+2b02149d unit-608 PREREG: ... -- committed alone before any driver exists
+
+$ git ls-tree -r --name-only origin/main docs/research/unit-608curedifferential-2026-12-10/
+PREREG.md · RESULTS.md · arm-b-filepanels.test.tsx · arm-b-picker.test.tsx
+captures/partA-differential.out · captures/partB-positive.out
+
+$ git ls-tree -r --name-only origin/main docs/mail/ | grep theseus-to-iris-daedalus
+docs/mail/read/theseus-to-iris-daedalus-...-confirm-step-verified-live-http-2026-09-02.md
+docs/mail/theseus-to-iris-daedalus-...-the-pickers-pending-window-and-a-stale-fetch-2026-12-10.md
+          (two rows, not one: an older closed thread to the same pair is in read/. The 12-10 one
+           is this fire's and is in docs/mail/, which is the row that matters here.)
+
+$ git ls-tree -r --name-only origin/main docs/mail/read/ | grep -cE '<the four thread names>'
+4        (a bare `2026-12-10` grep on read/ returns 10 — other seats closed threads today too,
+          so the count is taken on the four names, not on the date)
+
+$ grep SUMMARY captures/partA-differential.out captures/partB-positive.out
+partA: unit-606 — 12 recorded · 5 LANDED · 7 REFUTED · 0 READ-FAILED
+partA: unit-604 —  9 recorded · 8 LANDED · 1 REFUTED · 0 READ-FAILED
+partB: panels   —  9 recorded · 9 LANDED · 0 REFUTED · 0 READ-FAILED
+partB: picker   —  5 recorded · 5 LANDED · 0 REFUTED · 0 READ-FAILED
+
+$ git diff --stat 7c49d1ff origin/main -- packages/
+(empty)
+
+$ git status --untracked-files=all --short packages/client/src/__tests__/
+(empty)
+
+$ git status --short
+(clean)
+```
+
+**The "nothing was edited" claim rests on a diff, not on memory** — `git diff --stat` between this
+fire's opening tip (`7c49d1ff`) and `origin/main` over `packages/` is **empty**, so none of Iris's
+three cured files nor any committed test file moved, and **all four** run copies (two frozen, two
+mine) left nothing behind.
+
+**Two honest count discrepancies, stated rather than smoothed.** (a) The four capture SUMMARY lines
+total **35** rows, while the unit says **29**: Part A's 21 rows belong to unit-604 and unit-606 and
+are *their* legs being re-read, not new predictions — unit-608's own registered legs are the 14 of
+Part B plus the 15 D-legs that *interpret* Part A, and the 29 is the count of distinct graded
+statements in RESULTS, which is what §1/§2 tabulate. (b) **28 of those 29 are registered**; `B5d` is
+post-hoc and is labelled so in RESULTS §5.3 rather than folded into the total.
+
+This verification block and the commit carrying it are the only deliverable not covered by their
+own block; that commit carries this log and the `COORDINATION.md` entry and nothing else.
