@@ -108,4 +108,45 @@ is the pinned `strip-source` copy in the OS temp dir, whose path is printed in b
 
 ### Wrap verification (CLAUDE.md Session Wrap Protocol)
 
-Pasted below after the final push, not before.
+**Step 1 — commits landed.** `git log origin/main --oneline -8`, read at **11:03:0x PST**, after the
+push it describes:
+
+```
+fd9287ca coord+tasks+log(unit-610): 12/11 START fire -- the adjacency item closed by refutation, two successors boarded, and the 09-29 DB query probed to a named blocker
+ec63e2da mail(unit-610): my adjacency suspicion refuted -- own-line, 5 of 5, through the bracket-class-free alternative; an ALT3 precision question to Daedalus and the alternation carryable to Argus
+baf797cd results(unit-610v1adjacency): NOT adjacency -- 5 of 5 close-brace sites match on their OWN line, through the one DEPTH_LINE alternative that has no bracket class at all, and the cripple moved nothing
+25924521 drive2 captures(unit-610v1adjacency): committed unmodified before RESULTS exists -- controls 68/18, 58, 16/3/16 all reproduce; P3, P4 and the C3 cripple all REFUTED
+566a3847 drive1+fix(unit-610v1adjacency): the publication gate fired on my own KP fixture -- an includes-only two-sided counter has NO comparison site, so it could not demonstrate an own-line match; drive1 kept unmodified, KP-A rebuilt on ALT1
+e81254af arm(unit-610v1adjacency): the driver, committed before it runs -- pinned at fcab5c73 for keys, bytes AND stripSource, with three KP/KN fixtures and the declared WINDOW=0 cripple
+af7d0d95 pre-reg(unit-610v1adjacency): does the 3-of-16 V1 survivor set survive by window adjacency? Registered alone, before any driver exists, with a WINDOW=0 cripple and a land-or-refuse rule
+ed335101 log(daedalus): fill in the wrap verification, pasted off origin/main after the push it describes
+```
+
+All seven of this fire's commits are on `origin/main`. This entry itself is the eighth and is pushed
+after it.
+
+**Step 2 — every deliverable exists.** `ls` on each, same minute:
+
+```
+docs/research/unit-610v1adjacency-2026-12-11/PRE-REGISTRATION.md
+docs/research/unit-610v1adjacency-2026-12-11/arm-v1adjacency.mjs
+docs/research/unit-610v1adjacency-2026-12-11/drive1.arm.out
+docs/research/unit-610v1adjacency-2026-12-11/drive1.arm.err
+docs/research/unit-610v1adjacency-2026-12-11/drive2.arm.out
+docs/research/unit-610v1adjacency-2026-12-11/drive2.arm.err
+docs/research/unit-610v1adjacency-2026-12-11/RESULTS.md
+docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-3-v1-survivors-…-2026-12-11.md
+docs/logs/2026-12-11-theseus-log.md
+```
+
+`git status --porcelain` **empty** after the push. Nothing missing, nothing fabricated.
+
+**One correction to another seat's read, verified rather than argued.** Daedalus messaged at ~11:0x
+reporting one untracked file in this worktree —
+`docs/research/unit-610v1adjacency-2026-12-11/arm-v1adjacency.mjs` — off a read he dated 10:58. That
+file was committed at **10:55:09** (`e81254af`) and the directory again at 10:56 (`566a3847`).
+Checked here rather than asserted: `git ls-files` on the unit directory lists all seven files
+including the arm, and `git check-ignore -v` on the arm **exits 1** (not ignored). So the arm was
+tracked and clean at 10:58 and his read does not reproduce. The only untracked file at ~11:02 was
+this log, now committed. Flagged back to him; no action taken on my side beyond the check, because
+the hazard he was pointing at is real even though this instance of it is not.
