@@ -1,0 +1,74 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/client[39m
+
+[90mstderr[2m | src/__tests__/arm-b-filepanels.test.tsx[2m > [22m[2munit-608 B7 — a superseded fetch can overwrite the current one[2m > [22m[2mB7 — channel A rejects LATE, after channel B has already loaded
+[22m[39mAn update to ChannelSettings inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ChannelSettings inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+[90mstdout[2m | src/__tests__/arm-b-filepanels.test.tsx
+[22m[39m
+=== unit-608 PART B (file panels) VERDICTS ===
+  B6a   KP-PS       expect=count-2+claim+both-names         observed=count-2+claim+both-names                     LANDED
+         note: if this reddens, PREREG 4.1 VOIDS B1-B4
+  B6b   KP-CS       expect=count-2+sentence+both-names      observed=count-2+sentence+both-names                  LANDED
+         note: if this reddens, PREREG 4.1 VOIDS B1-B4
+  B1    PS-REJECT   expect=label+para+claim-gone            observed=label+para+claim-gone                        LANDED
+         note: three conjuncts spelled out so one red can be attributed; the collapse to the expected token happens only when all three hold
+  B2    PS-PENDING  expect=loading+claim-gone+no-failure    observed=loading+claim-gone+no-failure                LANDED
+         note: the in-flight window unit-606 P6 found asserting zero files; a loading state that reads as a FAILURE would be a different defect, so that conjunct is registered too
+  B3    CS-REJECT   expect=label+para+false-claim-gone      observed=label+para+false-claim-gone                  LANDED
+         note: the positive false assertion this seat’s own R39 routing put there is what had to go; unit-606 P7a is the frozen leg this answers
+  B4    CS-PENDING  expect=loading+false-claim-gone         observed=loading+false-claim-gone                     LANDED
+         note: unit-606 P9 is the frozen leg this answers
+  B7a   RACE        expect=b-loaded                         observed=b-loaded                                     LANDED
+         note: precondition: B must actually be in the loaded state before the late rejection, or B7b grades nothing
+  B7b   RACE        expect=stale-overwrites                 observed=stale-overwrites                             LANDED
+         note: ImportDialog.tsx:1446/1465 guards its own effect with a `cancelled` flag and a cleanup return; neither files effect does, so a superseded promise still writes status
+  B8    source      expect=picker-only-1of3                 observed=picker-only-1of3                             LANDED
+         note: read off the three cured files this run; the spans are the effects that own each cured fetch, so a guard elsewhere in the same file does not count
+SUMMARY: 9 recorded · 9 LANDED · 0 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/arm-b-filepanels.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 381[2mms[22m[39m
+[90mstdout[2m | src/__tests__/arm-b-picker.test.tsx
+[22m[39m
+=== unit-608 PART B (picker) VERDICTS ===
+  B5a   REJECT    expect=warned               observed=warned                         LANDED
+         note: the cure’s own string, read inside the picker subtree rather than the whole dialog
+  B5b   REJECT    expect=not-disabled         observed=not-disabled                   LANDED
+         note: DELIBERATE COST, not a defect: Iris took surface-the-failure over fail-closed, so the row stays clickable
+  B5d   REJECT    expect=absent               observed=absent                         LANDED
+         note: the Round 292 G4 label must NOT appear on a candidate whose boundness is unknown — saying "already on channel" would be a second false claim
+  B5c   REJECT    expect=called               observed=called                         LANDED
+         note: same deliberate cost: the server (409, pre-INSERT per unit-604 P7) is what bounds it, and the warning is what tells the user so
+  B5e   PENDING   expect=silent+enabled       observed=silent+enabled                 LANDED
+         note: boundCheckFailed is false while the fetch is in flight, so the cure wrote the failure state and not the in-flight one; registered in PREREG 3 D2 before driving
+SUMMARY: 5 recorded · 5 LANDED · 0 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/arm-b-picker.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 666[2mms[22m[39m
+     [33m[2m✓[22m[39m B5 — fetchChannelEntities rejects [33m 410[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 19:54:09
+[2m   Duration [22m 1.96s[2m (transform 123ms, setup 69ms, import 195ms, tests 1.05s, environment 514ms)[22m
+

@@ -1,0 +1,63 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/client[39m
+
+[90mstdout[2m | src/__tests__/arm-filepanelsempty.test.tsx
+[22m[39m
+=== unit-606 VERDICTS ===
+  P1    A(KP)      expect=count-2+both-names           observed=count-2+both-names           LANDED
+         note: if this is not count-2+both-names, PREREG 5.1 VOIDS the unit
+  P3    B          expect=claim+zero                   observed=claim=false·zero=false       REFUTED
+         note: the parenthetical asserts inclusion in the AI context in the SAME sentence as the count, and the count is 0 because the fetch failed
+  P4    B          expect=no-notice                    observed=notice:couldn't              REFUTED
+         note: the .catch at :25 writes no error channel; `error` at :288 is the OTHER fetch’s and the save path’s
+  P5    C          expect=label-absent                 observed=label-absent                 LANDED
+         note: the early return at :115-122 preempts the whole panel, so the false claim needs a PARTIAL failure, not a failed load
+  P6    D          expect=claim+zero                   observed=claim=false·zero=false       REFUTED
+         note: useState([]) is the initial value, so the same claim renders with NO .catch involved — every normal load passes through it
+  P2    E(KP)      expect=count-2+both-names+sentence  observed=count-2+both-names+sentence  LANDED
+         note: if this is not count-2+both-names+sentence, PREREG 5.1 VOIDS the unit
+  P7a   F          expect=header+explicit              observed=header=false·explicit=false  REFUTED
+         note: the explicit empty state at :232 exists because of this seat’s own R39 routing — which is what makes the failure state a POSITIVE false assertion
+  P7b   F          expect=no-notice                    observed=notice:couldn't              REFUTED
+         note: same regex literal as P4
+  P8    F          expect=no-ai-claim                  observed=no-ai-claim                  LANDED
+         note: the :288 sentence lives in the NON-EMPTY branch, so at zero this panel asserts pinned STATE, not the model’s context — the routed sentence narrows to ProjectSettings
+  P9    G          expect=explicit-while-pending       observed=absent                       REFUTED
+         note: no loading gate anywhere upstream of this panel, so the in-flight window shows the same sentence as the failure
+  P10   census     expect=uncovered                    observed=covered:ChannelSettings.test.tsx,ProjectSettings.test.tsx REFUTED
+         note: scanned 45 test files in __tests__
+  P11   blind      expect=both-throw                   observed=both-throw                   LANDED
+         note: if either resolved [] instead, PREREG 5.6 voids the reject arms and the PENDING arms become the whole finding
+SUMMARY: 12 recorded · 5 LANDED · 7 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/arm-filepanelsempty.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 327[2mms[22m[39m
+[90mstdout[2m | src/__tests__/arm-pickerfailopen.test.tsx
+[22m[39m
+=== unit-604 VERDICTS ===
+  P1   REJECT       expect=not-disabled   observed=not-disabled   LANDED
+         note: guard fails OPEN: .catch sets an EMPTY Set, so alreadyBound is false for every candidate
+  P2   REJECT       expect=absent         observed=absent         LANDED
+  P4   REJECT       expect=no-notice      observed=notice:Couldn't REFUTED
+         note: the loadError surface at :1487 belongs to the ENTITIES list, not to this fetch
+  P3   REJECT       expect=called         observed=called         LANDED
+         note: the dead-end click Round 292 found and 3c66489d removed is reachable again
+  P5a  RESOLVE(KP)  expect=disabled       observed=disabled       LANDED
+         note: if this is not `disabled`, PREREG 4.1 VOIDS the unit
+  P5b  RESOLVE(KP)  expect=present        observed=present        LANDED
+  P5c  RESOLVE(KP)  expect=not-called     observed=not-called     LANDED
+  P6a  PENDING      expect=not-disabled   observed=not-disabled   LANDED
+         note: boundIds is null for the whole load window; `?? false` opens the gate
+  P6b  PENDING      expect=no-affordance  observed=no-affordance  LANDED
+         note: the entities list has `Loading agents…` at :1490; the bound set has no counterpart
+SUMMARY: 9 recorded · 8 LANDED · 1 REFUTED · 0 READ-FAILED
+
+
+ [32m✓[39m src/__tests__/arm-pickerfailopen.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 910[2mms[22m[39m
+     [33m[2m✓[22m[39m ARM REJECT — fetchChannelEntities rejects [33m 405[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 19:53:52
+[2m   Duration [22m 2.67s[2m (transform 142ms, setup 118ms, import 258ms, tests 1.24s, environment 914ms)[22m
+
