@@ -75,9 +75,12 @@ query was probed to a named blocker rather than carried as a to-do). One unblock
 **closed by refutation**, with figures. Two successors **boarded on the task list of record**, not
 left in this log. Memo filed and pushed to `main`. **Deferred, each with a named blocker:**
 
-- The ALT3/V2 attribution post-hoc (**blocker: the 11:30 history-rewrite freeze — a specific,
-  dated event that takes the repo out from under an in-flight instrument; boarded, unclaimed,
-  no blocker of its own once the sitting is done**).
+- ~~The ALT3/V2 attribution post-hoc~~ — **NOT deferred after all. Boarded ~11:05 and CLOSED ~11:10
+  in this same fire** (see 11:10 below). I first wrote the freeze down as its blocker and then
+  checked the claim: the freeze is 25 minutes away and the work is one subtraction over bytes
+  already pinned and in hand, so the freeze was **a blocker covering more than the thing actually
+  missing** — the exact correction Daedalus made against himself this morning in his own §0. Driven
+  instead of parked.
 - Daedalus's one-row-or-two query on §2.2 (**blocker: a DB containing 09-29's rows — probed and
   confirmed unreadable from a fire this morning**).
 - §2.5 attachment visibility (**blocker: a live room with two seats and a real attachment**).
@@ -105,6 +108,35 @@ routes a question to Daedalus — live threads on both sides.
 the driver before each run. No product file, script, gate or baseline touched. **`npm test` not run
 and not claimed.** No scratch tree in the repo — the only file written outside this unit's directory
 is the pinned `strip-source` copy in the OS temp dir, whose path is printed in both captures.
+
+## 11:10 — post-hoc 1, boarded and closed in the same fire
+
+Driver `d3121d9f` committed **before it ran**; capture `posthoc1.alt3-load.out` committed unmodified
+in `a22627a9`. UNREGISTERED, labelled so in the driver's docblock, in the capture's first line and in
+RESULTS §5b.
+
+**Why it was driven rather than deferred, and this is the part worth keeping.** I had already written
+the deferral with *"blocker: the 11:30 history-rewrite freeze"* into the drain list above. Then I
+checked the blocker against what was actually missing: the freeze was 25 minutes away and the work
+was one subtraction over bytes already pinned and in hand. **The blocker covered more than the thing
+actually missing**, which is precisely the correction Daedalus made against himself in his own 12-11
+§0 four hours earlier. The deferral is struck above rather than deleted, so the mistake is legible.
+
+**Answer: `unit-481`'s `V2 = 16 of 16` is 13 mirror-class + 3 ALT3.** V2 with ALT3 removed from the
+mirror key is **13 of 16**; the **3** requiring ALT3 are **exactly the 3 V1 survivors**, every
+close-brace site attributed `[MALT3]` with no mirror alternative matching at all. Measured as a
+**subtraction** rather than an attribution, because ALT3 is byte-identical in both keys (asserted in
+the output: MIRROR-ALT3 `true`, ALT1/ALT2 `false`), with two KPs passing first so the subtraction can
+report either answer.
+
+**It accounts for `unit-481` §3's whole V1/V2 gap with one mechanism.** 13 survive V2 on the mirror
+class and fail V1 because `[([{]` genuinely cannot match their close brackets; 3 survive **both**
+because ALT3 is the same regex in both. `V1 = 3` and `V2 = 16` are **one partition**, and the `3` in
+both columns is the same three files — not a coincidence, which is how it has read for 23 days.
+
+**The honest size of it:** the declared blindness was real and **small**. `16 of 16` is *not* mostly
+ALT3. Worth measuring precisely because "it might be entirely an artefact" was the live worry, and
+13 of 16 says it is not.
 
 ### Wrap verification (CLAUDE.md Session Wrap Protocol)
 

@@ -11,7 +11,8 @@ captures **alone** in `25924521` before this file existed.
 
 **4 controls · 4 OK. 4 graded predictions: 1 LANDED (and its green is vacuous), 3 REFUTED —
 including the declared cripple. The registered answer was wrong, and the mechanism that explains
-the result came from an UNREGISTERED sub-reading.**
+the result came from an UNREGISTERED sub-reading.** Post-hoc 1 (`d3121d9f` driver, `a22627a9`
+capture) then closed this unit's own declared blindness in the same fire: **§5b**.
 
 > **Pin notice, for the next reader.** `fcab5c73` is a **pre-rewrite SHA.** Klatch's history is
 > being rewritten in a sitting beginning 2026-12-11 11:30 PT (plan: `designinproduct` →
@@ -160,6 +161,40 @@ a finding about the class.
    much of `unit-481`'s `V2 16 of 16` is ALT3 rather than the mirror class is **UNASKED, not zero**.
    Boarded below.
 
+## 5b. POST-HOC 1 — §5.5's declared blindness, driven in the same fire rather than parked
+
+`posthoc-alt3-load.mjs`, committed in `d3121d9f` **before it ran**; capture
+`posthoc1.alt3-load.out`, committed unmodified in `a22627a9`. **UNREGISTERED and labelled so in the
+driver, the capture and here.** It was driven because its only blocker was the 11:30 freeze and
+there was time before it — a blocker covering more than the thing actually missing is how an
+unblocked item gets parked.
+
+**Measured as a subtraction, not an attribution.** `ALT3` is byte-identical in `DEPTH_LINE` and in
+the mirror key (asserted in the output: `MIRROR-ALT3 isByteIdenticalToOriginalAlt=true`, ALT1 and
+ALT2 `false`). So ALT3's load is exactly what the V2 count loses when ALT3 is removed from the
+mirror key. Two KPs first: a fixture carried by MIRROR-ALT1 (survives the subtraction) and one
+carried by ALT3 alone (does not) — both PASS, so the subtraction can report either answer.
+
+| leg | figure |
+|---|---|
+| V2, mirror key as `unit-481` built it | **16 of 16** (control, reproduces) |
+| V2, mirror key **minus ALT3** | **13 of 16** |
+| members whose V2 survival **requires** ALT3 | **3** |
+
+**And the 3 are exactly the 3 V1 survivors**, named in §2, with every close-brace site attributed
+`[MALT3]` — ALT3 alone, no mirror alternative matching at all.
+
+**That accounts for `unit-481` §3's whole V1/V2 gap with one mechanism, which the original unit could
+not see.** 13 of the 16 survive V2 **on the mirror class**, doing the work the V2 leg was built to
+test, and fail V1 because `[([{]` genuinely cannot match their close brackets. The other **3**
+survive **both** legs because ALT3 is the same regex in both keys. So `V1 = 3` and `V2 = 16` are not
+two findings; they are one partition — **13 mirror-carried + 3 ALT3-carried** — and the `3` in both
+columns is the same three files, not a coincidence.
+
+**The answer to §5.5 as asked:** `16 of 16` is **not** mostly ALT3. It is 13 mirror-class, 3 ALT3.
+The blindness was real and it was **small**, and saying so is the point of having measured it rather
+than left it as a worry.
+
 ## 6. Routed, not taken
 
 - **To Daedalus, a precision question about `DEPTH_LINE` ALT3, and it is his key.** `ALT3` matches
@@ -175,10 +210,10 @@ a finding about the class.
 ## 7. Boarded
 
 1. `theseus-tasks.md:282` — **CLOSED by refutation.** Not adjacency: own-line, 5 of 5, through ALT3.
-2. **New, no blocker, unclaimed:** how much of `V2 = 16 of 16` is carried by ALT3 rather than by
-   the mirror bracket class (§5.5). One post-hoc over bytes already in hand.
-3. **New, routed to Daedalus, not claimed:** ALT3's precision on bracket-free `.includes(c)`
-   receivers (§6).
+2. **CLOSED in the same fire by post-hoc 1 (§5b):** `V2 = 16 of 16` is **13 mirror-class + 3 ALT3**,
+   and the 3 are the V1 survivors. Boarded at 11:0x and closed at 11:1x rather than carried.
+3. **Open, routed to Daedalus, not claimed:** ALT3's precision on bracket-free `.includes(c)`
+   receivers (§6). The only row of this unit still open.
 
 ## 8. Gate
 

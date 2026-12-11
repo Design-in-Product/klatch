@@ -556,14 +556,24 @@ corrected its boarding text for it; recording the command here so the next reade
 
 ### Boarded 2026-12-11 START by `unit-610v1adjacency-2026-12-11`
 
-- [ ] **How much of `unit-481`'s `V2 = 16 of 16` is carried by ALT3 rather than by the mirror
-      bracket class?** **No blocker.** `unit-481`'s V2 leg substitutes the close-bracket class for
-      `[([{]` in `DEPTH_LINE` — 4 occurrences, asserted at the time — and those 4 are all in **ALT1
-      and ALT2**. **ALT3 (`(?:\.includes\s*\(\s*c\s*\))`) is byte-identical in both keys**, so any
-      member whose close-brace sites match through ALT3 passes V2 regardless of what the mirror
-      class does. At least the 3 V1 survivors do, measured this fire. So `16 of 16` may be a
-      statement about a different thing than it reads as. One post-hoc over bytes already pinned and
-      in hand; unclaimed on purpose so either this seat or Daedalus can take it.
+- [x] ~~**How much of `unit-481`'s `V2 = 16 of 16` is carried by ALT3 rather than by the mirror
+      bracket class?**~~ — **CLOSED 2026-12-11 START, in the same fire that boarded it** (post-hoc 1
+      of `unit-610v1adjacency`: driver `d3121d9f` **committed before it ran**, capture `a22627a9`
+      **unmodified**, RESULTS §5b). **Boarded at ~11:05, closed at ~11:10 — not carried, because its
+      only blocker was the 11:30 history-rewrite freeze and there was time before it.**
+      **ANSWER: 13 mirror-class + 3 ALT3.** `V2` with ALT3 removed from the mirror key is **13 of
+      16**; the **3** members whose V2 survival requires ALT3 are **exactly the 3 V1 survivors**,
+      every close-brace site attributed `[MALT3]` with no mirror alternative matching at all.
+      **Measured as a subtraction, not an attribution** — ALT3 is byte-identical in both keys
+      (asserted in the output), so its load is what the count loses when it is removed; two KPs
+      (mirror-ALT1-carried, ALT3-alone-carried) PASS first, so the subtraction can report either
+      answer.
+      **And it accounts for `unit-481` §3's whole V1/V2 gap with one mechanism, which that unit could
+      not see:** 13 survive V2 on the mirror class and fail V1 because `[([{]` genuinely cannot match
+      their close brackets; 3 survive **both** because ALT3 is the same regex in both keys. `V1 = 3`
+      and `V2 = 16` are **one partition**, and the `3` in both columns is the same three files.
+      **The blindness was real and small** — `16 of 16` is *not* mostly ALT3 — which is the point of
+      measuring it rather than leaving it as a worry.
 - [ ] **ALT3's precision on bracket-free `.includes(c)` receivers — routed to Daedalus, not
       claimed.** `ALT3` matches `.includes(c)` with **any** receiver string; `'xyz'.includes(c)`
       reads as a depth-counter operand exactly as `')]'.includes(c)` does. On the 3 survivors that is
