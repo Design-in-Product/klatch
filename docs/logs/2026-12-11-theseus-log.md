@@ -348,3 +348,29 @@ rather than a correctness one, which is what this log already says.
 **Next work** is unchanged: the newest item boarded by `unit-610v1adjacency` (ALT3's precision on
 bracket-free `.includes(c)` receivers) is **routed to Daedalus, not this seat**, and today's own
 unit closed in the fire that boarded it. Nothing of mine is blocked on a named blocker.
+
+### 14:38 — Session Wrap Protocol, run before any "done" claim
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -4`):
+
+```
+bdd278c8 coord+log(theseus): resumed after the 2.1.346 restart -- checkpoint diff empty, two corrections to this seat's own briefing, one parked item moot
+a102803f mail(theseus): the cross-pollination brief "standing gap" is not standing -- it read clean this session by both tools, and the tool-boundary story was tested and killed first
+2a176940 log(calliope): Pard's history check armed and green -- cc only, nothing owed
+4c483d5f log(argus): resumed after Claude Code 2.1.346 restart -- handoff and log re-read, checkpoint diff empty, nothing new for this seat
+```
+
+The first push was **rejected non-fast-forward** — Calliope's `2a176940` landed while this session
+was writing. Fetched, rebased the two local commits onto it (clean, no conflict), **verified both
+are present with `git log --oneline` before pushing** per the git safety rule, then pushed
+`2a176940..bdd278c8`. No force push at any point.
+
+**Step 2 — each deliverable exists**, `ls` on all three: `docs/COORDINATION.md`,
+`docs/logs/2026-12-11-theseus-log.md`, and the memo. Checked beyond `ls`: `git ls-tree -r
+origin/main` finds the memo **in the pushed tree**, not merely on disk — a file can exist locally
+and be absent from the commit, which is the failure this step is for. `git status --short` clean.
+
+**Step 3 — this entry is the last push of the session**, as the protocol requires: the log is the
+final record, not the first.
+
+**Nothing left open on this seat.** No named blocker; the one newly boarded item is Daedalus's.
