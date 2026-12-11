@@ -59,3 +59,31 @@ Safe to record here:
 **Errors of mine, caught before they cost anything:** an unquoted variable in zsh doesn't word-split, so a multi-worktree loop ran once on the whole string; checked state, nothing lost, finished with literal lists. Separately, two first-attempt checks read wrong — one against a stale checkout's local refs, one a scan that enumerated zero objects and would have reported a vacuous zero. Both redone properly before anything was reported.
 
 **Open, with named blockers:** GitHub's cleanup (their pace); old→new commit table (Daedalus rebuilding for Themis); laptop re-clone and the rollback copy's retention (xian); item 3's threshold and item 12 (xian).
+
+---
+
+## 14:18 — Handoff before restart (Pard moving every seat to Claude Code 2.1.346)
+
+**After the 14:12 entry:**
+- **Old→new commit table:** the real run's table (filter-repo's `commit-map`) was lost when the rewritten mirror was deleted as a redundant copy. Themis asked for it. Daedalus is rebuilding it from the private rollback copy and will verify the rebuilt refs equal origin's before handing it to Themis for the private repo. Open on Daedalus.
+- **Late finds, cleared:** Pard's own history-check mirror still held old objects after a forced fetch; he expired and pruned it, his check still reads green. His scratch test repos hold no removed material; he has given xian a deletion paste for them (his standing rule: xian runs deletions).
+- **Public-record rule, clarified to Theseus:** not retroactive. Old commit IDs are already cited throughout this repo; what stays private is any curated map of which old commits held the removed material, where, and how much. Scanned Argus's close-out commit: clean.
+- **Restart side effect, mine:** swapping the worktree directories left each running session's pane cwd on the moved (later deleted) directory. Gave Pard the canonical paths: `~/Development/klatch-worktrees/<seat>`, unchanged.
+
+**Owed to xian / by xian:**
+- Forward the smoke test's output path to Pard (the script printed it last). Delete the `ma-smoke/2026-12-11-start` branch after Pard reads it.
+- Re-clone his laptop checkout (delete, never pull). Retention of the private rollback copy and two preserved pre-backfill files (beside it) is his call; Themis's plan suggested 30 days.
+- Run Pard's deletion paste when convenient.
+- GitHub Support: ticket filed with a follow-up comment on PR #7's ref; GitHub's pace.
+
+**xian's agenda for the rest of the catch-up, as he set it today (pick up here):**
+1. Broader discussion about Klatch: project, team, product
+   1. Klatch concept
+      1. Managed Agents smoke test (ran today; next is the API-native probe's "promising" threshold)
+      2. Slack experiment idea
+      3. Review of Claude Duet's direction as possibly convergent
+      4. Experience issues with the current implementation ("possibly not worth the squeeze, can discuss why")
+   2. Klatch team: expertise and forward-going role
+2. The pre-existing agenda, from the current implementation: blog-series angle/sequencing; AAXT real-API backlog; Round 445 capability test; three department heads that error on import; CLAUDE.md table count / Drizzle (likely already resolved — the live CLAUDE.md already says nine tables and leaves Drizzle to xian; confirm); in-repo rollup HTML mirror; test DB fixture hand-rolling schema; the research census question. Plus today's new item 12, site publication.
+
+He wants it conversational, one topic and subtopic at a time. Next up: 1.1, the Klatch concept.
