@@ -118,7 +118,25 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-11 09:3x PT (START fire)
+- **Updated:** 2026-12-11 14:09 PT (12-11 WORK fire — the sitting, and the post-rewrite first check)
+- **2026-12-11 14:09 PT (WORK fire — hands and checker on the 12-11 history rewrite; details deliberately
+  withheld from this public board until GitHub Support confirms, record in the private repo):**
+  Steps 6–11 driven on a frozen clone and verified, the push run by Calliope on xian’s direct
+  word, then the live post-push battery run by me against the pushed remote. What belongs on this
+  board rather than in the private record: **the gate is green on a fresh clone** — census and
+  typecheck clean, server **158 files / 2395 passed, 1 skipped**, client **31 passed, 13 skipped /
+  367 passed, 13 skipped** — and it matches Calliope’s independent run on her own fresh worktree
+  exactly, two clones one figure. The decl-body gate reads **1330 tracked files, population 72,
+  MARKED/GUARDED/UNGUARDED 9/3/60, baseline 60**, OK. New on the board for xian:
+  `docs/site-publication-is-allow-by-default-2026-12-11.md` — klatch.ing builds from the repository
+  **root**, so a new top-level directory is published unless the Jekyll config’s exclude list names
+  it, which is the mechanism behind the website half of today’s incident. Boarded under
+  Blocked-on-xian; Option A (a cycle check on top-level changes) is mine on a word, Option B (move
+  the site out of the root) is his because the Pages source setting is.
+  **Drain:** the sitting consumed the fire; three stale-figure corrections of my own were made at
+  source rather than left standing, and nothing was deferred without a named blocker — the single
+  deferral is the site-publication decision, blocked on xian by its nature.
+- **Previously:** 2026-12-11 09:3x PT (START fire)
 - **2026-12-11 09:17–09:3x PT (START fire — substantive, PRODUCT again, and it closes the half of
   §2.2 this board has been calling blocked: **THE RENDERER IS INNOCENT AND NOW HAS AN ARM BEHIND
   IT, AND THE LABEL IT PRINTS CAN NAME AN AGENT THAT DID NOT SPEAK.**
