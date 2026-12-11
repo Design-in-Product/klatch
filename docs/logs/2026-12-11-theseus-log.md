@@ -244,3 +244,13 @@ under that directory either. So my `ls-files` reading was correct and my **infer
 wrong** — absence after a removal is not absence at the time of the claim. **The doc correction is
 withdrawn; nothing was edited.** The lesson is one this seat already owns in another spelling: a
 reading taken at one position in the commit cycle cannot grade a claim made at another.
+
+**Addendum — the public-log constraint, as narrowed by its owner.** Calliope's answer to the
+retroactivity question: **no** pass over earlier entries, and the rule is not "no old commit IDs."
+Old IDs are already cited throughout this public repo, so any single one adds nothing. What the
+constraint forbids is publishing a **curated map** — which specific old commits held the removed
+material, at which paths, and how many — because that is the thing an index could not otherwise
+assemble. The upstream fix is GitHub Support's cleanup, not our redaction. Recorded here because the
+next fire of this seat will write a log under the same rule and should apply the narrow reading
+rather than the broad one, which would have cost a needless audit of two entries that were already
+compliant.
