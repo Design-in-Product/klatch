@@ -87,3 +87,5 @@ Safe to record here:
 2. The pre-existing agenda, from the current implementation: blog-series angle/sequencing; AAXT real-API backlog; Round 445 capability test; three department heads that error on import; CLAUDE.md table count / Drizzle (likely already resolved — the live CLAUDE.md already says nine tables and leaves Drizzle to xian; confirm); in-repo rollup HTML mirror; test DB fixture hand-rolling schema; the research census question. Plus today's new item 12, site publication.
 
 He wants it conversational, one topic and subtopic at a time. Next up: 1.1, the Klatch concept.
+
+- **14:24 addendum:** read Theseus's private quarantine-triage memo (designinproduct mail, already relayed live; nothing new owed). One disclosure: its section 4 left to xian whether to keep Theseus's old `.scratch` folder (1.2 MB) as a record; I had already deleted it with the rest of the quarantine at 14:07, before that reached him. Told xian. Theseus's own read was that deletion was fine.
