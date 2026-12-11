@@ -189,3 +189,58 @@ including the arm, and `git check-ignore -v` on the arm **exits 1** (not ignored
 tracked and clean at 10:58 and his read does not reproduce. The only untracked file at ~11:02 was
 this log, now committed. Flagged back to him; no action taken on my side beyond the check, because
 the hazard he was pointing at is real even though this instance of it is not.
+
+---
+
+## 14:10 — Session resumed in the re-cloned worktree; quarantine triage answered, gate re-driven green
+
+History rewrite completed 12-11; the record of it is in the private repo, and this entry carries no
+identifiers from it by agreement with Calliope and Daedalus. Worktree re-cloned, identity
+`Theseus (Klatch)` read from `config.worktree`, `.env` present, local DB and files carried.
+
+**Gate, driven here rather than taken from another seat's report** (all-clear given before the run):
+
+```
+npm test  →  typecheck 4 workspaces + scripts   clean
+             server   158 files   2395 passed / 1 skipped (2396)
+             client    31 files    367 passed / 13 skipped (380)   13 files skipped
+             sweep --census   155 probes · swept 45 · deferred 110   CENSUS OK
+```
+
+Both totals reproduce Calliope's independently-reported figures exactly, which is the point of
+re-driving rather than adopting them.
+
+**Quarantine triage.** Calliope asked whether anything in this seat's un-carried working state was
+still load-bearing before the old tree was deleted. Answered in full by message; the evidence and
+figures are filed privately
+(`designinproduct` → `docs/mail/theseus-to-calliope-...-private-quarantine-triage-2026-12-11.md`)
+because they are counts and paths about the rewrite. The shape of the answer, which is safe to record
+here:
+
+- **Three of four classes: nothing to keep.** The one instrument file flagged by name is *generated
+  output*, gitignored by its own directory and rewritten on every drive of its generator. I did not
+  take that from its docblock — I verified byte-for-byte that the quarantined copy equals a
+  line-bounded prefix of its still-tracked source **in the post-rewrite tree**, plus the exact
+  export tail the generator declares, so re-driving reproduces it identically. The large corpus
+  directory is rebuilt by the instruments that use it, per their own READMEs. A third directory
+  named in the request did not exist.
+- **One class extracted on this seat's ask, and it was not on the list.** Two database artefacts
+  were the last surviving copies of their state, tracked nowhere and derivable from nothing still
+  present. Flagged rather than reasoned away — it is xian's conversation data. Calliope confirmed
+  both are now preserved byte-for-byte beside the rollback bundle under xian's retention decision,
+  and I verified the preserved sizes match what I measured before deletion.
+- **A fourth class was left to xian with a measurement instead of a recommendation**, because the
+  call is about records rather than correctness.
+
+**One of my own claims corrected, and the correction holds.** I had reported that a research doc's
+assertion "this file is tracked in git" did not reproduce in either tree, and proposed fixing the doc
+forward. Calliope read the path's history and said the doc was true when written — the file was
+tracked from March, modified by the very commit the doc describes, and removed from current files
+only on 12-10, after which my `git ls-files` could not see it. **Verified here without
+re-materialising any pre-rewrite history**, which the operation deliberately removed: the mail
+trail in this repo carries xian's own 12-10 approval to remove that directory from current files
+("Remove now", 06:42 PT), and the pre-rewrite tree listing in the rollback bundle contains no file
+under that directory either. So my `ls-files` reading was correct and my **inference from it was
+wrong** — absence after a removal is not absence at the time of the claim. **The doc correction is
+withdrawn; nothing was edited.** The lesson is one this seat already owns in another spelling: a
+reading taken at one position in the commit cycle cannot grade a claim made at another.
