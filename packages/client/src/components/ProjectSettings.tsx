@@ -28,16 +28,22 @@ export function ProjectSettings({ projectId, onClose, onUpdated }: Props) {
 
   // Load project files
   useEffect(() => {
+    let cancelled = false;
     setProjectFilesStatus('loading');
     fetchProjectFiles(projectId)
       .then((files) => {
+        if (cancelled) return;
         setProjectFiles(files);
         setProjectFilesStatus('loaded');
       })
       .catch(() => {
+        if (cancelled) return;
         setProjectFiles([]);
         setProjectFilesStatus('failed');
       });
+    return () => {
+      cancelled = true;
+    };
   }, [projectId]);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

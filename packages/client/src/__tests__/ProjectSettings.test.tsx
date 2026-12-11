@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import './setup';
 import { ProjectSettings } from '../components/ProjectSettings';
 import type { Project, FileWithRef } from '@klatch/shared';
@@ -82,5 +82,32 @@ describe('ProjectSettings — knowledge-base files fetch status', () => {
     await waitFor(() => {
       expect(screen.getByText(/1 file — included in AI context/)).toBeInTheDocument();
     });
+  });
+
+  it('a slow-rejecting fetch for the previous project cannot overwrite a panel that already loaded (unit-608 §3b)', async () => {
+    vi.mocked(fetchProject).mockResolvedValue(project);
+    let rejectA: (err: Error) => void = () => {};
+    fetchProjectFiles.mockReturnValueOnce(new Promise((_resolve, reject) => { rejectA = reject; }));
+
+    const { rerender } = render(<ProjectSettings {...baseProps} />);
+    expect(await screen.findByText('(loading…)')).toBeInTheDocument();
+
+    fetchProjectFiles.mockResolvedValueOnce([
+      { id: 'f1', refId: 'r1', name: 'notes.md', mimeType: 'text/markdown', sizeBytes: 100, storageKey: 'k1', createdBy: null, createdAt: '' },
+    ]);
+    rerender(<ProjectSettings {...baseProps} projectId="proj2" />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/1 file — included in AI context/)).toBeInTheDocument();
+    });
+
+    // proj1's superseded fetch rejects after the switch to proj2 — must not
+    // clobber proj2's already-loaded state.
+    await act(async () => {
+      rejectA(new Error('network error'));
+    });
+
+    expect(screen.getByText(/1 file — included in AI context/)).toBeInTheDocument();
+    expect(screen.queryByText(/Couldn't load the knowledge base/)).not.toBeInTheDocument();
   });
 });

@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import './setup';
 import { ChannelSettings } from '../components/ChannelSettings';
@@ -172,5 +172,41 @@ describe('ChannelSettings — pinned-files fetch status', () => {
     });
     expect(screen.queryByText(/No files pinned to this channel/)).not.toBeInTheDocument();
     expect(screen.getByText("(couldn't load)")).toBeInTheDocument();
+  });
+
+  it('a slow-rejecting fetch for the previous channel cannot overwrite a panel that already loaded (unit-608 §3b)', async () => {
+    const channel2: Channel = { ...klatch, id: 'klatch2' };
+    let rejectA: (err: Error) => void = () => {};
+    vi.mocked(fetchChannelFiles).mockReturnValueOnce(
+      new Promise((_resolve, reject) => { rejectA = reject; })
+    );
+
+    const { rerender } = render(
+      <ChannelSettings {...baseProps} channelEntities={[]} onRemoveEntity={vi.fn()} onDeleteChannel={vi.fn()} />
+    );
+    expect(await screen.findByText('(loading…)')).toBeInTheDocument();
+
+    vi.mocked(fetchChannelFiles).mockResolvedValueOnce([
+      {
+        id: 'f1', refId: 'r1', name: 'spec-1.md', mimeType: 'text/markdown', sizeBytes: 10,
+        storageKey: 'k1', createdAt: '', scope: 'channel', scopeId: 'klatch2', refType: 'pinned', addedAt: '',
+      },
+    ]);
+    rerender(
+      <ChannelSettings {...baseProps} channel={channel2} channelEntities={[]} onRemoveEntity={vi.fn()} onDeleteChannel={vi.fn()} />
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('(1)')).toBeInTheDocument();
+    });
+
+    // klatch1's superseded fetch resolves (rejects) after the switch to klatch2 —
+    // must not clobber klatch2's already-loaded state.
+    await act(async () => {
+      rejectA(new Error('network error'));
+    });
+
+    expect(screen.getByText('(1)')).toBeInTheDocument();
+    expect(screen.queryByText("(couldn't load)")).not.toBeInTheDocument();
   });
 });

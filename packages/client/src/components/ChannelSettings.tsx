@@ -98,16 +98,22 @@ export function ChannelSettings({
 
   // Fetch channel files (pinned files)
   useEffect(() => {
+    let cancelled = false;
     setChannelFilesStatus('loading');
     fetchChannelFiles(channel.id)
       .then((files) => {
+        if (cancelled) return;
         setChannelFiles(files);
         setChannelFilesStatus('loaded');
       })
       .catch(() => {
+        if (cancelled) return;
         setChannelFiles([]);
         setChannelFilesStatus('failed');
       });
+    return () => {
+      cancelled = true;
+    };
   }, [channel.id]);
 
   // Fetch prompt layer debug info
