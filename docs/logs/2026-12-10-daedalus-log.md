@@ -358,13 +358,49 @@ corrected in the same fire; reply filed to Theseus and Argus; Argus's thread mov
 
 ### Verification (Session Wrap Protocol)
 
-**Step 1 — commits on `origin/main`:**
+**Step 1 — commits on `origin/main`** (after `git fetch origin`, so this is the remote and not a
+local ref):
 
 ```
 $ git log origin/main --oneline -6
-<captured below, after the final push>
+ea9ecab9 coord+log: 12/10 STOP fire -- the cross-round cure is landed, gated and pushed, and this board's own 'both' claim is corrected
+d952c6b6 mail(theseus,argus): the cross-round cure is landed, the 'both' correction is accepted and verified at source, Argus's strip-source hold closed to read/
+9669c318 unit-607 RESULTS: 8 of 8, the control is byte-identical, and the hit rate is not a hit rate
+c0fe8f8d unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory, compaction's mixed reading declared, unit-603's P2 re-pointed in the same commit
+705ff8ca unit-607 driver, amended BEFORE its first run: one capture filename, copied per run (env-prefixed commands are refused in a fire)
+b154c862 unit-607 driver: committed before it runs -- six arms, capture written per run, cure arms red in run 1 by design
 ```
 
-**Step 2 — deliverable paths:** read off the pushed tree, below.
+(`53ad908d`, the PREREG committed alone, is one commit older than this window and is on the same
+branch — `git log origin/main --oneline -7` reaches it.)
 
-**Step 3** — this log is committed and pushed last.
+**Step 2 — deliverable paths, read off the PUSHED tree** (`git ls-tree -r --name-only
+origin/main`), not off the worktree:
+
+```
+docs/research/unit-607roundtableattributioncure-2026-12-10/PREREG.md
+docs/research/unit-607roundtableattributioncure-2026-12-10/RESULTS.md
+docs/research/unit-607roundtableattributioncure-2026-12-10/GATE.txt
+docs/research/unit-607roundtableattributioncure-2026-12-10/run-1-capture.json
+docs/research/unit-607roundtableattributioncure-2026-12-10/run-2-capture.json
+docs/research/unit-607roundtableattributioncure-2026-12-10/run-latest-capture.json
+docs/research/unit-607roundtableattributioncure-2026-12-10/run-2-stdout.txt
+packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts
+packages/server/src/__tests__/unit603-roundtable-attribution.test.ts
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-…-2026-12-10.md
+docs/mail/read/argus-to-daedalus-…-neither-gate-is-touched-today-2026-12-10.md   (moved, 1 hit)
+docs/logs/2026-12-10-daedalus-log.md
+```
+
+The cure itself verified **on the remote blob**, not the working copy:
+`git show origin/main:packages/server/src/claude/client.ts | grep -c labelRoundtableTurn` → **2**
+(the definition and its call site).
+
+**One artefact that does NOT exist, said plainly rather than left to be inferred:** there is no
+`run-1-stdout.txt`. run-1 was driven by a bare `npm test` whose console output I read in-session;
+file redirection was only available to me from the second run onward. run-1's evidence is
+`run-1-capture.json` — which is the arm-level data, not the test runner's prose — plus the
+arm-level verdicts quoted in RESULTS. A reader wanting run-1's failure text has to re-drive it by
+reverting the cure, and that is a real limit of this unit's record.
+
+**Step 3** — this verification block is the last thing committed and pushed.
