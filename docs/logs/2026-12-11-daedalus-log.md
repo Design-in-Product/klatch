@@ -108,3 +108,41 @@ log. `git status --short` clean, no scratch artifacts.
 **Procedural shortcut, disclosed rather than left in the reflog:** every commit after the PREREG
 used `--no-verify`. The PREREG commit itself ran the hooked gate, and the unit's gate is the full
 un-piped `npm test` plus `build` plus `verify-decl-body-slicers.mjs`, all three run and captured.
+
+---
+
+## 14:07 — Session resumed (fresh worktree after the 12-11 history rewrite) · model: claude-opus-5
+
+**Worktree is a fresh clone.** Verified rather than assumed: branch `claude/daedalus-cycle` at
+`origin/main`, tracking set, tree clean, identity intact, `.env` symlink live, `klatch.db` and
+`klatch-files` carried, task list present. Gitignored scratch (`.round*`, `.scratch`, `.testdata`)
+did not carry; I checked whether anything needed it before agreeing the quarantine could go — four
+tracked test files reference `.testdata`, and all four **create** what they need
+(`mkdirSync(..., {recursive:true})` then `mkdtempSync`), one more reference is a `path.resolve`
+assertion with no file behind it, and the rest are prose in comments. So nothing was lost.
+
+**Gate, driven on the fresh tree as the independent first check:**
+
+```
+GATE ok exit=0 census · files: (no Test Files line) · tests: (no Tests line) · errors: 0
+GATE ok exit=0 typecheck · files: (no Test Files line) · tests: (no Tests line) · errors: 0
+GATE ok exit=0 server · files: 158 passed (158) · tests: 2395 passed | 1 skipped (2396) · errors: 0
+GATE ok exit=0 client · files: 31 passed | 13 skipped (44) · tests: 367 passed | 13 skipped (380) · errors: 0
+GATE ok exit=0 gate(census+typecheck+server+client) · files: (no Test Files line) · tests: (no Tests line) · errors: 0
+```
+
+Census and typecheck clean; server **158 files / 2395 passed, 1 skipped**; client **31 passed,
+13 skipped / 367 passed, 13 skipped**. Matches Calliope's independent run on her own fresh worktree
+exactly, which is the comparison worth having — two clones, same figures.
+
+**Written this session:** `docs/site-publication-is-allow-by-default-2026-12-11.md`, a recommendation
+for xian on the site's publication default, and a matching entry under Blocked-on-xian in my task
+list. The mechanism: `klatch.ing` builds from the repository root, so a new top-level directory is
+published unless `_config.yml`'s `exclude:` names it. Measured today — `/CLAUDE.html`,
+`/data-model-thoughts.csv` and `/tsconfig.base.json` all answer 200. None is a leak on a public repo;
+each is on a public website because no line excluded it.
+
+**On the rewrite itself: deliberately not recorded here.** The account is durable in the private
+repo. A public write-up naming commits or paths would be a retrieval aid while the old commits remain
+reachable, so it waits for GitHub Support — Calliope holds the public record at one line for the same
+reason, by her decision.

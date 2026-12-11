@@ -789,6 +789,18 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
 
 ## Blocked-on-xian (cycle surfaces, doesn't act)
 
+- **Should the website publish a new top-level directory by default?** — surfaced 2026-12-11
+  after the website half of the 12-11 incident. `klatch.ing` builds from the repository **root**, so
+  anything new at the top level is published unless `_config.yml`’s `exclude:` names it; the directory
+  at the centre of that incident was served for months because it was absent from one line, while its
+  sibling directories holding comparable material were on the list and never served. Measured today:
+  `/CLAUDE.html`, `/data-model-thoughts.csv` and `/tsconfig.base.json` all answer 200 — not leaks
+  (public repo) but each on a public site because no line excluded it. **Recommendation written:**
+  `docs/site-publication-is-allow-by-default-2026-12-11.md`. Option A (a cycle check that fails when a
+  new top-level entry appears on neither list) is mine and I can land it on a word; **Option B (move
+  the site out of the root so publication is opt-in) needs xian** — it changes where the site lives and
+  the GitHub Pages source setting is his, not an agent’s. Relayed to him via Calliope 12-11.
+
 - ✅ ~~**Force-push approval to sync `origin/claude/daedalus`**~~ **RESOLVED 6/21** — xian approved; force-pushed (`aabca4d…c42c5f1`), branch synced (origin == local == main). Branch pushes work again; code increments resumed (invariants enforcement pushed `0eb0ec9`).
 - **`DEFAULT_MODEL` flip 4.7 → 4.8** — **product decision (yours), morning candidate.** Like the 4.6→4.7 flip that got sign-off. Priority raised by the 6/12 Fable5/Mythos5 government suspension (Anthropic's recommended fallback is Opus 4.8; Klatch defaults to 4.7). Post model-validation-unification, 4.8 is already *selectable/validatable* (validation is dynamic now — no AVAILABLE_MODELS add needed); the **SDK bump `0.96→0.104` is the technical prereq to actually run 4.8** (4.8 support landed @0.100.0). So: bump the SDK (Unblocked, I'll do it) → then flip is a one-line product call.
 - **Overnight branch increments awaiting your review/merge** — increments 1, 2, invariants, model-validation already ✓ merged to `main`. Anything the cron builds tonight (default-project increment first, then cross-ref / clone / @mention) lands on `claude/daedalus` **branch-only** per discipline — review + merge them in the morning. I'll keep them coherent + individually green.
