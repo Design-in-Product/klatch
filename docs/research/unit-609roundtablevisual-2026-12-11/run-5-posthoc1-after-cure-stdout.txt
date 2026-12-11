@@ -1,0 +1,33 @@
+unit-609 POST-HOC 1 — point-free setters admitted to the population
+  files read:   20
+  useEffect(:   24
+  population:   10   (frozen arm: 7)
+    GUARDED     4
+    PARTIAL     0
+    UNGUARDED   6
+
+  UNGUARDED packages/client/src/App.tsx:85  called=false passed=true flag=— ← INVISIBLE to run-1
+            () => { ⏎ fetchChannels().then(setChannels).catch(console.error); ⏎ fetchEntities().then(setAllEntities).catch(console.error);
+  GUARDED   packages/client/src/App.tsx:98  called=true passed=false flag=cancelled
+            () => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(activeChannelId)
+  UNGUARDED packages/client/src/App.tsx:118  called=true passed=true flag=—
+            () => { ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChannel?.id !== 'default') { ⏎ fetchKlatchesForEntity(cha
+  UNGUARDED packages/client/src/components/ChannelSettings.tsx:62  called=false passed=true flag=— ← INVISIBLE to run-1
+            () => { ⏎ fetchProjects().then(setProjects).catch(() => {}); ⏎ }, []);
+  GUARDED   packages/client/src/components/ChannelSettings.tsx:100  called=true passed=false flag=cancelled
+            () => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');
+  UNGUARDED packages/client/src/components/ExportReviewPanel.tsx:35  called=true passed=false flag=—
+            () => { ⏎ setLoading(true); ⏎ setError(null);
+  GUARDED   packages/client/src/components/ImportDialog.tsx:1454  called=true passed=false flag=cancelled
+            () => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)
+  GUARDED   packages/client/src/components/ProjectSettings.tsx:30  called=true passed=false flag=cancelled
+            () => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');
+  UNGUARDED packages/client/src/components/ProjectSettings.tsx:75  called=true passed=false flag=—
+            () => { ⏎ fetchProject(projectId) ⏎ .then((p) => {
+  UNGUARDED packages/client/src/hooks/useModels.ts:39  called=true passed=false flag=—
+            () => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {
+
+  KP (parenthesised setters): PASS
+  KP (point-free setter, new this post-hoc): PASS — packages/client/src/App.tsx:85, packages/client/src/components/ChannelSettings.tsx:62
+  new members vs run-1: packages/client/src/App.tsx:85, packages/client/src/components/ChannelSettings.tsx:62
+  census-posthoc1.json written

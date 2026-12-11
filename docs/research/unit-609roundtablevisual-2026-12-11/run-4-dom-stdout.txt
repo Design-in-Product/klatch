@@ -1,0 +1,10 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/client[39m
+
+ [32m✓[39m src/__tests__/unit609-roundtable-visual-attribution.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 09:29:21
+[2m   Duration [22m 1.52s[2m (transform 144ms, setup 89ms, import 733ms, tests 71ms, environment 551ms)[22m
+

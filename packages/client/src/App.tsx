@@ -89,11 +89,26 @@ export default function App() {
     fetchGroundRulesPresets().then(setGroundRulesPresets).catch(console.error);
   }, []);
 
-  // Load channel entities when active channel changes
+  // Load channel entities when active channel changes.
+  // Guarded against a superseded fetch (unit-609, Daedalus 2026-12-11; same four-line shape as
+  // ImportDialog.tsx's picker effect and the two file panels Iris cured on 12-11). This one is
+  // load-bearing beyond a panel's empty state: MessageList labels each assistant row from
+  // `channelEntities`, falling back to the literal "Claude" when the id does not resolve, so a
+  // stale or empty resolve prints a speaker that did not speak.
   useEffect(() => {
+    let cancelled = false;
     fetchChannelEntities(activeChannelId)
-      .then(setChannelEntities)
-      .catch(console.error);
+      .then((entities) => {
+        if (cancelled) return;
+        setChannelEntities(entities);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error(err);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [activeChannelId]);
 
   const activeChannel = channels.find((c) => c.id === activeChannelId);

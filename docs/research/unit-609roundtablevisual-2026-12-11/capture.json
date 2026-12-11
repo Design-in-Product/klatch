@@ -7,8 +7,18 @@
       "bubbleCount": 3,
       "labels": [
         "You",
+        "Aurelia",
+        "Borges"
+      ],
+      "firstSpanReading": [
+        "You",
         "A",
         "B"
+      ],
+      "avatars": [
+        null,
+        "Aurelia",
+        "Borges"
       ],
       "aureliaHits": 1,
       "borgesHits": 1
@@ -17,8 +27,18 @@
       "bubbleCount": 3,
       "labels": [
         "You",
+        "Aurelia",
+        "Aurelia"
+      ],
+      "firstSpanReading": [
+        "You",
         "A",
         "A"
+      ],
+      "avatars": [
+        null,
+        "Aurelia",
+        "Aurelia"
       ],
       "aureliaHits": 2
     },
@@ -26,7 +46,15 @@
       "bubbleCount": 2,
       "labels": [
         "You",
+        "Aurelia"
+      ],
+      "firstSpanReading": [
+        "You",
         "A"
+      ],
+      "avatars": [
+        null,
+        "Aurelia"
       ],
       "aureliaHits": 1,
       "borgesPresent": false
@@ -38,6 +66,16 @@
         "Claude",
         "Claude"
       ],
+      "firstSpanReading": [
+        "You",
+        "Claude",
+        "Claude"
+      ],
+      "avatars": [
+        null,
+        null,
+        null
+      ],
       "claudeHits": 2,
       "aureliaPresent": false,
       "borgesPresent": false,
@@ -47,8 +85,18 @@
       "bubbleCount": 3,
       "labels": [
         "You",
+        "Aurelia",
+        "Claude"
+      ],
+      "firstSpanReading": [
+        "You",
         "A",
         "Claude"
+      ],
+      "avatars": [
+        null,
+        "Aurelia",
+        null
       ],
       "aureliaPresent": true,
       "borgesPresent": false,

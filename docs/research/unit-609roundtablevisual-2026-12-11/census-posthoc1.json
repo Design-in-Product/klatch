@@ -6,13 +6,12 @@
   "effectsSeen": 24,
   "population": 10,
   "grades": {
-    "GUARDED": 3,
+    "GUARDED": 4,
     "PARTIAL": 0,
-    "UNGUARDED": 7
+    "UNGUARDED": 6
   },
   "newMembersVsRun1": [
     "packages/client/src/App.tsx:85",
-    "packages/client/src/App.tsx:93",
     "packages/client/src/components/ChannelSettings.tsx:62"
   ],
   "members": [
@@ -28,17 +27,17 @@
     },
     {
       "file": "packages/client/src/App.tsx",
-      "line": 93,
-      "grade": "UNGUARDED",
-      "flag": null,
-      "setterCalled": false,
-      "setterPassed": true,
-      "invisibleToRun1Key": true,
-      "head": "() => { ⏎ fetchChannelEntities(activeChannelId) ⏎ .then(setChannelEntities)"
+      "line": 98,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(activeChannelId)"
     },
     {
       "file": "packages/client/src/App.tsx",
-      "line": 103,
+      "line": 118,
       "grade": "UNGUARDED",
       "flag": null,
       "setterCalled": true,
@@ -138,10 +137,9 @@
     "pass": true
   },
   "pointFreeKnownPositive": {
-    "count": 3,
+    "count": 2,
     "sites": [
       "packages/client/src/App.tsx:85",
-      "packages/client/src/App.tsx:93",
       "packages/client/src/components/ChannelSettings.tsx:62"
     ]
   }
