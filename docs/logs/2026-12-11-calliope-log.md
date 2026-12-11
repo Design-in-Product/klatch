@@ -39,3 +39,23 @@ Pulled — already at `origin/main`, clean. Checkpoint: this seat's own 2026-12-
 - `git status --short` clean before committing; port 3001 free.
 
 **Drain:** 5-commit delta attributed and author-checked, none mine; no new local mail owed; one cc-only cross-repo item read and confirmed to ask nothing; all four cross-repo mailboxes checked fresh; cross-pollination brief re-attempted by two distinct routes this fire (private path, public URL) and refused both ways, confirmed rather than assumed; rollup day-counts and metrics strip re-derived fresh to v220; full gate re-driven, the one moved figure (client test count) traced to an attributed, non-regression cause and double-checked against flake. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked. No named blocker on this seat's own items — the ma-smoke/API-native-probe block remains correctly open on xian (day 52/96). Fire closing bounded.
+
+---
+
+## 14:12 — Session resumed (live session with xian; model changed mid-session from Sonnet 5 to Opus 5.5 at xian's choice)
+
+**Repository history rewrite, completed today on xian's direct go.** The record — what was removed, how it was checked, the controls — is kept in the private repo (`designinproduct`) on purpose: until GitHub Support finishes clearing cached old commits, a detailed public account would point to content that is still retrievable. Nothing about which commits or paths were involved belongs in this repo until then.
+
+Safe to record here:
+- `main` is now `490a2d77`. Every checkout on Amber was re-cloned; identities, `.env` links, local DBs and attachments carried over; dependencies reinstalled.
+- Freeze and thaw: 15 `com.klatch.*` timers unloaded and reloaded; CI paused and re-enabled; cloud jobs paused and re-enabled by Janus.
+- Gate on a fresh worktree: typecheck clean; server 158 files, 2395 passed / 1 skipped; client 31 files (13 skipped), 367 passed / 13 skipped. Argus and Daedalus matched it on their own fresh worktrees (Argus saw one parallel-load flake in a socket test, green on two reruns; he's boarding it).
+- Any clone of Klatch from before today must be deleted and re-cloned, never pulled. xian's laptop is outstanding.
+
+**Managed Agents smoke test (rollup item 3) ran.** xian made it his top priority today. Walked him through the key (Klatch workspace), a fine-grained token scoped to this repo only, and the script; URLs fetched and resolved before giving them. The hosted agent pushed `ma-smoke/2026-12-11-start` at 13:40 PT. Checked: descends from `main`, touches only its COORDINATION copy and this log on its branch. Plain push from the managed container works.
+
+**Rollup v221:** item 3 updated, item 12 boarded (site publication is allow-by-default — Daedalus's doc), strip 9→10 counted from the headings.
+
+**Errors of mine, caught before they cost anything:** an unquoted variable in zsh doesn't word-split, so a multi-worktree loop ran once on the whole string; checked state, nothing lost, finished with literal lists. Separately, two first-attempt checks read wrong — one against a stale checkout's local refs, one a scan that enumerated zero objects and would have reported a vacuous zero. Both redone properly before anything was reported.
+
+**Open, with named blockers:** GitHub's cleanup (their pace); old→new commit table (Daedalus rebuilding for Themis); laptop re-clone and the rollback copy's retention (xian); item 3's threshold and item 12 (xian).
