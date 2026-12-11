@@ -1,0 +1,109 @@
+{
+  "unit": "unit-609roundtablevisual-2026-12-11",
+  "arm": "P6 census + P7 git control",
+  "filesRead": 20,
+  "effectsSeen": 24,
+  "population": 7,
+  "grades": {
+    "GUARDED": 3,
+    "PARTIAL": 0,
+    "UNGUARDED": 4
+  },
+  "members": [
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 103,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "declared": false,
+      "read": false,
+      "cleanup": false,
+      "head": "() => { ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChannel?.id !== 'default') {"
+    },
+    {
+      "file": "packages/client/src/components/ChannelSettings.tsx",
+      "line": 100,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ExportReviewPanel.tsx",
+      "line": 35,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "declared": false,
+      "read": false,
+      "cleanup": false,
+      "head": "() => { ⏎ setLoading(true); ⏎ setError(null);"
+    },
+    {
+      "file": "packages/client/src/components/ImportDialog.tsx",
+      "line": 1454,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 30,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 75,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "declared": false,
+      "read": false,
+      "cleanup": false,
+      "head": "() => { ⏎ fetchProject(projectId) ⏎ .then((p) => {"
+    },
+    {
+      "file": "packages/client/src/hooks/useModels.ts",
+      "line": 39,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "declared": false,
+      "read": false,
+      "cleanup": false,
+      "head": "() => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {"
+    }
+  ],
+  "knownPositive": {
+    "sites": [
+      {
+        "file": "packages/client/src/components/ImportDialog.tsx",
+        "guardedMembers": 1,
+        "members": 1
+      },
+      {
+        "file": "packages/client/src/components/ChannelSettings.tsx",
+        "guardedMembers": 1,
+        "members": 1
+      },
+      {
+        "file": "packages/client/src/components/ProjectSettings.tsx",
+        "guardedMembers": 1,
+        "members": 2
+      }
+    ],
+    "pass": true
+  },
+  "p7": {
+    "rendererLastCommit": "ec8345b8 2026-08-13 feat(round48): carried-context chip landed, two duplication/fidelity decisions closed",
+    "cureCommitSubject": "c0fe8f8d 2026-12-10 unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory, compaction's mixed reading declared, unit-603's P2 re-pointed in the same commit",
+    "cureCommitClientFilesTouched": []
+  }
+}

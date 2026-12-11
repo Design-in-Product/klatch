@@ -1,0 +1,34 @@
+unit-609 P6 — fetch-then-set effects in tracked client sources
+  files read:   20
+  useEffect(:   24
+  population:   7
+    GUARDED     3
+    PARTIAL     0
+    UNGUARDED   4
+
+  UNGUARDED packages/client/src/App.tsx:103  flag=— decl=false read=false cleanup=false
+            () => { ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChannel?.id !== 'default') {
+  GUARDED   packages/client/src/components/ChannelSettings.tsx:100  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');
+  UNGUARDED packages/client/src/components/ExportReviewPanel.tsx:35  flag=— decl=false read=false cleanup=false
+            () => { ⏎ setLoading(true); ⏎ setError(null);
+  GUARDED   packages/client/src/components/ImportDialog.tsx:1454  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)
+  GUARDED   packages/client/src/components/ProjectSettings.tsx:30  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');
+  UNGUARDED packages/client/src/components/ProjectSettings.tsx:75  flag=— decl=false read=false cleanup=false
+            () => { ⏎ fetchProject(projectId) ⏎ .then((p) => {
+  UNGUARDED packages/client/src/hooks/useModels.ts:39  flag=— decl=false read=false cleanup=false
+            () => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {
+
+  KNOWN POSITIVE: PASS
+    packages/client/src/components/ImportDialog.tsx — 1 GUARDED of 1 member(s)
+    packages/client/src/components/ChannelSettings.tsx — 1 GUARDED of 1 member(s)
+    packages/client/src/components/ProjectSettings.tsx — 1 GUARDED of 2 member(s)
+
+  P7 renderer last commit:  ec8345b8 2026-08-13 feat(round48): carried-context chip landed, two duplication/fidelity decisions closed
+  P7 unit-607 cure commit:  c0fe8f8d 2026-12-10 unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory, compaction's mixed reading declared, unit-603's P2 re-pointed in the same commit
+  P7 client files in cure:  none
+
+  App.tsx channel-entities effect rows matched by name: 0
+  census.json written
