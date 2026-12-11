@@ -1,0 +1,16 @@
+=== 0. PROVENANCE — what is pinned, and read off git rather than stated ===
+  PIN                 fcab5c73 2026-11-18 19:51:00 -0800 pre-reg+log(unit-481disjunctiononly): Daedalus's refutation of my routed gate item is verified at the byte level, and the false verdict is my census's
+  HEAD                e81254af 2026-12-11 10:55:06 -0800
+  census capture      docs/research/unit-481disjunctiononly-2026-11-18/drive1.census-at-head.out
+     commits touching it: 1 [aaf4c1e5]  UNMODIFIED since it was stamped
+  DEPTH_LINE          157 B, WINDOW = 120, 3 alternatives split out
+     ALT1  hasOpenBracketClass=true  (?:[=!]==?\s*['"`][([{]['"`][\s\S]{0,80}?\|\|[\s\S]{0,40}?[=!]==?\s*['"`…
+     ALT2  hasOpenBracketClass=true  (?:['"`][([{]['"`]\s*,\s*['"`][([{]['"`])
+     ALT3  hasOpenBracketClass=false  (?:\.includes\s*\(\s*c\s*\))
+  stripSource         pinned copy at /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit610-BaCGUK/strip-source.pinned.mjs (outside the repo, OS temp dir)
+     commits to that file since the pin: 2 — which is why it is pinned and not imported live
+
+=== KPs — is the own-line / adjacency-only discriminator falsifiable at all? (PREREG §4) ===
+  KP-A own-line    cbSites=0 own=undefined windowed=undefined adjacencyOnly=undefined alt=undefined  want own=true/adj=false  FAIL
+  KP-B adjacency   cbSites=1 own=false windowed=true  adjacencyOnly=true  alt=1  want own=false/adj=true  PASS
+  KN-C nomatch     cbSites=1 own=false windowed=false adjacencyOnly=false alt=null  want own=false/adj=false  PASS

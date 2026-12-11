@@ -162,9 +162,15 @@ const siteDetail = (code, i) => {
 };
 
 console.log('\n=== KPs — is the own-line / adjacency-only discriminator falsifiable at all? (PREREG §4) ===');
+// DRIVE-1 KP-A WAS THE WRONG FIXTURE AND THE GATE CAUGHT IT. `drive1.arm.out` is kept unmodified:
+// it exits 4 on `KP-A own-line cbSites=0`. The reason is a finding in its own right and is printed
+// below as NOTE-D rather than quietly dropped — the gate's CLOSE_BRACE key is
+// `[=!]==?\s*['"`]\}['"`]` i.e. a COMPARISON, so a file that tests brackets with
+// `')]}'.includes(c)` has NO comparison site at all and is not in the gate's population. A fixture
+// with no site cannot demonstrate an own-line match. KP-A is re-built on ALT1 instead: a one-line
+// two-sided counter, where the close-brace comparison's own line carries the open disjunction.
 const FIX = {
-  // ALT3 is `.includes(c)` and carries no bracket class, so an own-line match is reachable.
-  'KP-A own-line': "for (const c of s) {\n  if ('([{'.includes(c)) d += 1;\n  else if (')]}'.includes(c)) d -= 1;\n}\n",
+  'KP-A own-line': "for (const c of s) {\n  if (c === '(' || c === '{') d += 1; else if (c === '}') d -= 1;\n}\n",
   // The close-brace comparison's own line has no key match; the NEXT line carries the disjunction.
   'KP-B adjacency': "for (const c of s) {\n  if (c === '}') d -= 1;\n  if (c === '(' || c === '[' || c === '{') d += 1;\n}\n",
   // No key match anywhere in the window of the close-brace site.
@@ -185,6 +191,16 @@ for (const [name, src] of Object.entries(FIX)) {
   if (!pass) kpOk = false;
   console.log(`  ${name.padEnd(16)} cbSites=${cbs.length} own=${String(d?.own).padEnd(5)} windowed=${String(d?.windowed).padEnd(5)}`
     + ` adjacencyOnly=${String(d?.adjacencyOnly).padEnd(5)} alt=${d?.alt}  want own=${want.own}/adj=${want.adjacencyOnly}  ${pass ? 'PASS' : 'FAIL'}`);
+}
+// NOTE-D — reported, not graded: drive-1's rejected KP-A fixture, kept so the reason is on the record.
+{
+  const src = "for (const c of s) {\n  if ('([{'.includes(c)) d += 1;\n  else if (')]}'.includes(c)) d -= 1;\n}\n";
+  const code = stripSource(src, false);
+  const ob = all(K.OPEN_BRACE, code), cb = all(K.CLOSE_BRACE, code);
+  const c = classify(src);
+  console.log(`  NOTE-D includes-only  openBraceSites=${ob.length} closeBraceSites=${cb.length} inPop=${c.inPop}`
+    + `  — a two-sided counter written with .includes(c) has NO comparison site, so it is OUT of the`);
+  console.log('           gate population entirely. Reported, not graded: it is why drive-1\'s KP-A failed.');
 }
 if (!kpOk) die(4, 'KP-FAILED — the discriminator is not demonstrably able to report both answers. Nothing published.');
 
