@@ -1,0 +1,11 @@
+{
+  "roundtable_e1_round2": "[{\"role\":\"user\",\"content\":\"go\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ONE\"},{\"type\":\"text\",\"text\":\"TWO\"}]},{\"role\":\"user\",\"content\":\"again\"}]",
+  "roundtable_e1_round2_entry_count": 3,
+  "roundtable_e1_round2_assistant_count": 1,
+  "panel_e1_round2": "[{\"role\":\"user\",\"content\":\"go\"},{\"role\":\"assistant\",\"content\":\"ONE\"},{\"role\":\"user\",\"content\":\"again\"}]",
+  "roundtable_e2_round1": "[{\"role\":\"user\",\"content\":\"go\"},{\"role\":\"user\",\"content\":\"The following responses have been given by other participants in this roundtable discussion:\\n\\n[E1 responded]: ONE\\n\\nNow it's your turn to respond to the original message.\"}]",
+  "compaction_roundtable_e1": "[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SUMMARY-TEXT\"},{\"type\":\"text\",\"text\":\"go\"}]}]",
+  "compaction_roundtable_first_entry": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SUMMARY-TEXT\"},{\"type\":\"text\",\"text\":\"go\"}]}",
+  "compaction_panel_e1": "[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SUMMARY-TEXT\"},{\"type\":\"text\",\"text\":\"go\"}]}]",
+  "compaction_panel_first_entry": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SUMMARY-TEXT\"},{\"type\":\"text\",\"text\":\"go\"}]}"
+}

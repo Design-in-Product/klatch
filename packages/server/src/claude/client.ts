@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { EventEmitter } from 'events';
-import { getMessage, getMessages, getChannel, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, createCarriedContextArtifact, createToolUseArtifact, createFileWithMessageRef, getChannelFiles, getProjectFiles } from '../db/queries.js';
+import { getMessage, getMessages, getChannel, getEntity, updateMessage, updateChannelCompaction, getProjectForChannel, getFileArtifactsForMessages, createFileArtifact, createCarriedContextArtifact, createToolUseArtifact, createFileWithMessageRef, getChannelFiles, getProjectFiles } from '../db/queries.js';
 import type { Entity, Channel, Project, Message, MessageArtifact, MessageStopReason, StreamEvent } from '@klatch/shared';
 import { DEFAULT_MODEL, isDefaultChannelPreamble, DEFAULT_CHANNEL_PREAMBLE } from '@klatch/shared';
 import { readFile, isTextFile, isImageFile, saveFile } from '../files/storage.js';
@@ -348,6 +348,39 @@ function buildPanelHistory(channelId: string, entity: Entity): ChatMessage[] {
   return coalesceMessages(withFiles.slice(-MAX_HISTORY_MESSAGES));
 }
 
+/**
+ * unit-607 (cure for unit-603's finding). Roundtable history keeps every entity's rows and
+ * then coalesces consecutive same-role entries, so a finished round of N entities became ONE
+ * unattributed assistant turn in the next round's history. Attribution existed WITHIN a round
+ * (the synthetic user message at the `[${entity.name} responded]:` site below) and nowhere
+ * across them.
+ *
+ * The label spelling is NOT chosen here: it is that same site's, so one history cannot carry
+ * two attribution conventions (unit-607 PREREG, D1).
+ *
+ * D2, and it is the one place this can be silently wrong: `ChatMessage.content` is
+ * `string | ContentBlock[]`. The string arm is a prefix; the array arm prepends a text block
+ * rather than stringifying blocks. **The array arm is unexercised from this call site** —
+ * `Message.content` is declared `string` and the column is TEXT — so it is defensive, and that
+ * is a declared blindness, not coverage.
+ */
+const ROUNDTABLE_MIXED_ATTRIBUTION_PREAMBLE =
+  '[Summary of earlier conversation. Speaker attribution may be incomplete in this summary; ' +
+  'messages after it are labelled with who said them.]';
+
+function labelRoundtableTurn(
+  content: string | ContentBlock[],
+  entityId: string | undefined,
+  role: 'user' | 'assistant',
+): string | ContentBlock[] {
+  if (role !== 'assistant' || !entityId) return content;
+  const name = getEntity(entityId)?.name;
+  if (!name) return content;
+  const label = `[${name} responded]: `;
+  if (typeof content === 'string') return `${label}${content}`;
+  return [{ type: 'text', text: label.trimEnd() } as ContentBlock, ...content];
+}
+
 /** Roundtable mode: entity sees ALL completed messages from ALL entities */
 function buildRoundtableHistory(channelId: string): ChatMessage[] {
   const channel = getChannel(channelId);
@@ -367,14 +400,27 @@ function buildRoundtableHistory(channelId: string): ChatMessage[] {
 
   const chatMessages = filteredMessages.map((m) => ({
     role: m.role as 'user' | 'assistant',
-    content: m.content as string | ContentBlock[],
+    content: labelRoundtableTurn(
+      m.content as string | ContentBlock[],
+      m.entityId,
+      m.role as 'user' | 'assistant',
+    ),
   }));
 
   // Inject file content into user messages
   const withFiles = injectFileContent(chatMessages, channelId, filteredMessages);
 
   if (compaction) {
-    return coalesceMessages([{ role: 'user' as const, content: compaction.summary }, ...withFiles]);
+    // D3: the summary was written before any cross-round labelling existed, so a compacted
+    // roundtable hands the model a labelled recent half and an unlabelled summarised half.
+    // Re-summarising costs a call and rewrites stored state; labelling the summary's text
+    // would assert attribution it does not carry. Declaring the mixed reading is the only
+    // option that is both cheap and true. Panel mode's summary is single-speaker and gets
+    // no such warning.
+    return coalesceMessages([
+      { role: 'user' as const, content: `${ROUNDTABLE_MIXED_ATTRIBUTION_PREAMBLE}\n\n${compaction.summary}` },
+      ...withFiles,
+    ]);
   }
 
   return coalesceMessages(withFiles.slice(-MAX_HISTORY_MESSAGES));
