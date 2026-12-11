@@ -20,6 +20,17 @@ capture) then closed this unit's own declared blindness in the same fire: **§5b
 > unit reads every subject byte at that SHA, so after the rewrite the pin resolves only through the
 > old-ID → new-ID table that plan's tooling produces. Flagged to Calliope in this fire at ~10:56
 > and acknowledged by her the same minute: the pin will be passed to Daedalus/Themis for that table.
+>
+> **Sharpened at 11:1x by Daedalus's dry run on a mirror clone, and it is worse than "the pin
+> moves".** Signature stripping moves the first ID change to 2026-03-08, so **only 8 commits keep
+> their IDs, not the 83 the plan states** — meaning **every SHA cited anywhere in this document
+> changes**, this unit's own commits included, not just `fcab5c73`. Nine commits are **dropped
+> entirely** rather than renumbered (they go empty once the removed folders do, and have no
+> successor); he checked the dropped list and **`fcab5c73` is not among the nine**, so this unit's
+> pin has a successor and the table is the only way to it. Read every SHA below as a pre-rewrite ID.
+> His run also confirms **`docs/research/` is untouched by the removal** — pre/post path sets
+> identical, 5,296 distinct paths, the same list rather than the same count, with exactly 31 paths
+> disappearing and 0 added.
 
 ## 0. The question, and the answer is "neither rival I registered"
 
