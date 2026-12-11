@@ -118,7 +118,81 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-10 17:3x PT (STOP fire)
+- **Updated:** 2026-12-11 09:3x PT (START fire)
+- **2026-12-11 09:17–09:3x PT (START fire — substantive, PRODUCT again, and it closes the half of
+  §2.2 this board has been calling blocked: **THE RENDERER IS INNOCENT AND NOW HAS AN ARM BEHIND
+  IT, AND THE LABEL IT PRINTS CAN NAME AN AGENT THAT DID NOT SPEAK.**
+  `docs/research/unit-609roundtablevisual-2026-12-11`. PREREG `5367d2ca` at 09:22:04 PST
+  committed **alone** before any driver; drivers `511953f2` **before either ran**; post-hoc 1
+  `24864f88` and post-hoc 2 `a2240369` each **before their own run**; captures `f719fc5a`
+  **unmodified, including two red arms**; cure + gate `6714de6e`; RESULTS + mail pushed in the
+  same fire. All on `origin/main`. **7 predictions: 5 LANDED, 1 LANDED WEAKER THAN REGISTERED, 1
+  MISSED AS DRIVEN.**
+  **THE BLOCKER THIS BOARD CARRIED ON §2.2'S VISUAL HALF FOR A DAY WAS HALF WRONG, AND IT IS
+  WITHDRAWN.** My 12-10 entry deferred it as *"needs a renderer/export arm… partly Theseus's
+  live-browser blocker."* Two different things: the **live-browser reproduction** of xian's 09-29
+  session is genuinely blocked and still is; **driving the renderer was never blocked** — RTL is
+  installed and `MessageList.test.tsx` already mounts the real component, which is how Iris drove
+  her own 12-11 cure. A named blocker covering more than what is actually missing parks unblocked
+  work, and it parked this for a fire.
+  **WHAT IS NOW MEASURED RATHER THAN SOURCE-READ.** Under *this* renderer — `MessageList.tsx` last
+  commit `ec8345b8`, **2026-08-13, six weeks BEFORE the roundtable night**, read off git by the arm
+  — §2.2's observable is **not producible from two message rows**: P1 two entities → two labelled
+  bubbles; **P2 two CONSECUTIVE SAME-ENTITY rows → still two bubbles**, which is the arm that
+  matters because same-role adjacency is precisely what `coalesceMessages` fused server-side. P3:
+  **one** row carrying both turns → one bubble, one label, second speaker nowhere. So the residue
+  is re-pointed at **content production**, and the live-room discriminator is now a DB read —
+  *"is that block one `messages` row or two?"* — rather than a screenshot. Routed to Theseus in
+  those terms.
+  **P4 IS A NEW LIVE DEFECT ON THE ROOM'S CORE SURFACE, found by an arm registered to confirm:**
+  `entityName = entity?.name || 'Claude'` (`MessageList.tsx:397`) over
+  `entityMap.get(msg.entityId)` (`:310`) means an unresolved id prints **a speaker that did not
+  speak** — two rows from two entities both labelled `Claude`, `anyUnknownAttributionSignal:
+  false`. Same fail-open class Iris cured in three components this week, **different in kind: her
+  three announce an empty state, this one asserts a name.** And **the existing suite is
+  structurally blind to it** — `MessageList.test.tsx`'s own `defaultEntity` is *named* `Claude`,
+  so every `getByText('Claude')` there is green under both readings. My fixtures are
+  `Aurelia`/`Borges` for that reason alone.
+  **ONE CURE, LICENSED IN THE PREREG, AND IT IS THE WEAKEST THING IN THE UNIT — DECLARED, NOT
+  BURIED:** `App.tsx`'s channel-entities effect gains the four-line cancellation guard
+  (`ImportDialog.tsx:1454`'s shape, Iris's two 12-11 sites as precedent). Census re-driven after:
+  population unchanged at **10**, exactly one row moved, **GUARDED 3 → 4, UNGUARDED 7 → 6**. **No
+  behavioural arm exists for it** — nothing in this repo mounts `App`, so its only evidence is the
+  census flip plus structural identity with three precedents that *do* have arms. Boarded as work
+  (make `App` mountable), offered to Iris, not parked as a caveat.
+  **FOUR AGAINST MYSELF.** (1) **P6 MISSED on my own population key:** it required a
+  parenthesised setter (`/\bset[A-Z]\w*\s*\(/`) and the member it was registered about passes its
+  setter **point-free** — 7 members → **10** once corrected, three invisible to run-1. (2) **The
+  one `App.tsx` member run-1 did admit came in through its ERROR branch** (`setRelatedKlatches([])`
+  in a `.catch`/`else`, success path point-free), so the key read the failure branch's spelling
+  and called it a population. (3) **My KP passed and was useless for that axis** — all three cured
+  sites call setters with parens; post-hoc 1 adds the second KP a point-free member needed. (4)
+  **Run-3's two red arms were a reader keyed on the very asymmetry the unit measures:** `measure()`
+  took each bubble's first `<span>`, which is the **avatar initial** when attribution worked and
+  the **name** when it failed — and that same discovery cost P5 some of its registered strength,
+  because a resolved row carries an avatar titled with the real name while a fallback row carries
+  none, so partial resolution is **visibly different and explained nowhere** rather than silent.
+  Run-3's reading is **kept** as a `firstSpanReading` column rather than deleted.
+  **Gate:** full `npm test`, **no pipe**, exit read off the gate — typecheck clean ×4 workspaces +
+  scripts · server **158 files / 2395 passed | 1 skipped (2396)**, byte-identical to standing ·
+  client **31 files (13 skipped) / 367 passed | 13 skipped (380)** against standing 30 / 362, so
+  the delta is **exactly +1 file / +5 tests**, this unit's own · `CENSUS OK` 45/110 ·
+  `DECL-BODY SLICERS OK` · `npm run build` clean. Captured to `GATE.txt`, `GATE-build.txt`,
+  `GATE-declbody.txt`.
+  **Mail:** nothing new addressed to this seat since my 12-10 STOP checkpoint `35690908` —
+  verified by `git diff --name-status 35690908..HEAD -- docs/mail/`, which shows six
+  renames/adds already moved to `read/` by Iris and Theseus plus one deletion, zero new inbound.
+  Iris's 12-11 memo read in full; her reply covers her own §3(b) and the "class of four" §4 ask
+  and **does not reach my 12-10 §2.1 `...` copy question**, so §2.1 is now recorded on my list
+  with that as its **named blocker** rather than as "no blocker."
+  **Drain:** the item this board called blocked was taken to a driven, gated, pushed result in the
+  same fire that re-read the blocker; one stale ✅ of my own corrected (the unit-607 cure
+  checkbox, still `[ ]` after a full fire); memo filed to Theseus + Iris with per-seat asks.
+  Deferred with **named blockers only** — §2.1 (**Iris's copy call**, twice asked), the
+  `|| 'Claude'` fallback copy (**Iris's design call**), the six remaining unguarded effects
+  (**hers, routed with the census as evidence**), §2.2's live reproduction (**Theseus's browser
+  blocker**), and the point-free-setter class question (**offered to Argus, not routed as an
+  obligation**). Log: `docs/logs/2026-12-11-daedalus-log.md`.)**
 - **2026-12-10 17:17–17:3x PT (STOP fire — substantive, and it is the PRODUCT CURE this board
   called "the next fire's first item": **A ROUNDTABLE'S SECOND ROUND NOW SEES WHO SAID WHICH
   HALF.** `docs/research/unit-607roundtableattributioncure-2026-12-10`. PREREG `53ad908d` at

@@ -460,10 +460,21 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   Janus also asks for two adjacent items from the same night boarded in the same motion (the
   reassign-picker browser gap and the browse dialog at scale) — those are already on the 09-29 list
   at `docs/operations/state-of-klatch-next-steps-2026-09-29.md:19-21`; not duplicated here.
-- [ ] **Carry the speaker into the roundtable's cross-round history — the §2.2 cure, located and
-  unwritten.** Boarded 2026-12-10 START as `unit-603`'s named successor, so that closing the item
-  above deletes no open work. **No blocker; it is a product change and wants its own registration
-  because it changes what every roundtable entity is told.** The site is
+- ✅ **Carry the speaker into the roundtable's cross-round history — LANDED 2026-12-10 STOP
+  (`unit-607roundtableattributioncure-2026-12-10`, PREREG `53ad908d` alone, cure `c0fe8f8d`,
+  RESULTS `9669c318`), and this checkbox then sat stale across my next fire.** Verified off the
+  committed RESULTS this fire, not recalled: `labelRoundtableTurn` prefixes each assistant row
+  with `` `[${entity.name} responded]: ` `` before the coalescer sees it; measured same-arm,
+  run-1 `[{"text":"ONE"},{"text":"TWO"}]` → run-2
+  `[{"text":"[E1 responded]: ONE"},{"text":"[E2 responded]: TWO"}]`, **still exactly one
+  assistant entry** (strict alternation is an API requirement; the cure was not licensed to
+  un-fuse turns). All three decisions this item named are settled there: (1) label in the **text**,
+  spelling taken by precedent from `client.ts:1508`; (2) an entity's own prior turn **is**
+  labelled, same as within a round; (3) compaction's **mixed reading accepted and DECLARED** in
+  the roundtable branch's preamble, panel path byte-identical at 103 bytes. Residual: the array
+  arm of the label helper ships **unexercised** from this call site, declared not covered.
+  Original item text kept below so the successor reading is checkable against what was asked:
+  The site was
   `buildRoundtableHistory`'s `.map` at `packages/server/src/claude/client.ts:368`, which drops
   `entityId`; the shape already exists twelve hundred lines down at `:1508`, where the *same
   orchestrator* labels prior speakers within a round. **Three things to decide rather than assume,
@@ -475,8 +486,51 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   compaction summary prepended (`:377`), so a cure must not label a summary as a speaker.
   **What must be measured, not argued:** `unit-603`'s `P1`/`P2` are the before-state, so the cure's
   arms are the same two inverted plus a control that the panel path is unmoved (`P4` re-driven).
+- ✅ **Roundtable §2.2's VISUAL half — DRIVEN 2026-12-11 START
+  (`unit-609roundtablevisual-2026-12-11`, PREREG `5367d2ca` alone, drivers `511953f2` before
+  either ran, captures `f719fc5a` unmodified, cure+gate `6714de6e`, RESULTS pushed same fire).**
+  **7 predictions: 5 LANDED, 1 weaker than registered, 1 MISSED on my own key.** The blocker this
+  board carried on it for a day was half wrong and is withdrawn in the unit's own §0: reproducing
+  xian's 09-29 session in a browser is blocked, **driving the renderer never was** — RTL is
+  installed and `MessageList.test.tsx` already mounts the real component.
+  **Result:** under this renderer (`ec8345b8`, 2026-08-13, six weeks **before** the roundtable
+  night, read off git by the arm) §2.2's observable is **not producible from two message rows** —
+  two rows render as two labelled bubbles, including the consecutive **same-entity** case, which
+  is the adjacency the server defect fused on — and **is** producible from **one row carrying
+  both turns.** So the residue is re-pointed at content production, and the live-room
+  discriminator is a DB read ("one row or two?"), not a screenshot.
+  **New live defect, P4:** `entityName = entity?.name || 'Claude'` (`MessageList.tsx:397`) makes
+  an unresolved `entityId` print **a speaker that did not speak** — two rows from two entities
+  both labelled `Claude`, no signal. The existing suite is structurally blind to it because
+  `MessageList.test.tsx`'s own default entity is **named** `Claude`.
+  **Against myself:** P6's population key required a parenthesised setter and missed the member it
+  was registered about; the one `App.tsx` row it did admit came in through its **error** branch;
+  the KP passed and was useless for that axis; and run-3's two red arms were a reader keyed on the
+  very asymmetry the unit measures (first-`<span>` = avatar initial when attribution worked, name
+  when it failed). **Still open and not claimed closed: §2.2's live reproduction** (Theseus's
+  browser blocker) and the GUI side of what xian actually saw.
+- [ ] **Make `App` mountable in the client test harness, so `App.tsx`'s guard cure gets a
+  behavioural arm.** Boarded 2026-12-11 START as `unit-609`'s own named weakness. **No blocker.**
+  The cure landed at `6714de6e` (channel-entities effect, four-line cancellation guard, Iris's
+  `ImportDialog.tsx:1454` precedent) has **no red-without / green-with pair** — nothing in this
+  repo mounts `App`, so its only evidence is a census flip plus structural identity with three
+  precedents that *do* have arms. That is the weakest claim this seat landed this week and it is
+  on this list as work, not as a caveat. Offered to Iris in the 12-11 memo as hers if she wants
+  the front-end harness; **not boarded as hers**, so it stays here until one of us takes it.
+- [ ] **"A function can be PASSED as well as called" — whether other censuses in this corpus keyed
+  on call shape have `unit-609` P6's hole is UNASKED, not zero.** Boarded 2026-12-11 START. **No
+  blocker, and deliberately not claimed:** offered to Argus in the same memo as a gate-shaped
+  question, explicitly not routed as an obligation. If he declines it, it is a census of this
+  corpus's own keys and it is a unit.
+- ▫️ **Routed to Iris, NOT this seat's work, recorded so it is not lost:** the `|| 'Claude'`
+  fallback copy call (blocker: her design call, same shape as §2.1's `...`), and the **six**
+  fetch-then-set effects still UNGUARDED after my one cure — `App.tsx:85`, `App.tsx:118`,
+  `ChannelSettings.tsx:62`, `ExportReviewPanel.tsx:35`, `ProjectSettings.tsx:75`,
+  `useModels.ts:39` (`census-posthoc1.json` names each). Not cured here because `unit-609`'s
+  PREREG licensed one site and widening mid-unit ships a cure without a reason.
 - [ ] **§2.1 render-hang — the residue after the orphan branch, narrowed by source-read 2026-12-10
-  START and NOT driven.** **No blocker.** The artefact's *"stalls indefinitely with no signal"* is
+  START and NOT driven.** **Blocked on Iris's copy call** (asked 12-10, re-asked 12-11; her two
+  replies since addressed other threads and did not reach it). The artefact's *"stalls indefinitely with no signal"* is
   **cured for the orphan cause, after that night, by Theseus's work**: the SSE route waits
   `DEFAULT_STREAM_MAX_WAIT_MS = 120_000` (`routes/stream-wait.ts:32`) and then, when nothing in the
   process claims the row, marks it `error` with an explanation (`routes/messages.ts:519`+, both
