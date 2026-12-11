@@ -6,10 +6,13 @@
  * stated as decisions, with the `[${entity.name} responded]: ` spelling settled by the
  * precedent at `client.ts:1508` rather than invented here.
  *
- * This file is the DRIVER for both runs. `UNIT607_RUN` selects the capture filename:
- * run 1 is driven against uncured source (the defect still present; the cure arms are
- * EXPECTED red, and those reds are the baseline measurement), run 2 against the cure.
- * Every captured prompt is written to the unit directory and committed unmodified.
+ * This file is the DRIVER for both runs. Run 1 is driven against uncured source (the defect
+ * still present; the cure arms are EXPECTED red, and those reds are the baseline
+ * measurement), run 2 against the cure. The driver always writes
+ * `run-latest-capture.json`; the per-run filenames are assigned by `cp` between runs, so the
+ * capture BYTES are the driver's and only the filename is mine. (An env-selected filename
+ * was the first design and is not available to this seat: an env-prefixed command is refused
+ * in a fire, so the choice was between this and not capturing both runs.)
  *
  * Arms, and the keys they read — declared in the PREREG before driving:
  *
@@ -89,15 +92,13 @@ vi.mock('@anthropic-ai/sdk', () => {
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Everything this run captured, written once in `afterAll` and committed unmodified. */
-const capture: Record<string, unknown> = {
-  run: process.env.UNIT607_RUN ?? '1',
-};
+const capture: Record<string, unknown> = {};
 
 afterAll(() => {
   const out = resolve(
     __dirname,
     '../../../../docs/research/unit-607roundtableattributioncure-2026-12-10',
-    `run-${capture.run}-capture.json`,
+    'run-latest-capture.json',
   );
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(capture, null, 2) + '\n');
