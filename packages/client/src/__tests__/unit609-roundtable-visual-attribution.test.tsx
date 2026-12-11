@@ -79,15 +79,32 @@ const baseProps = {
   theme: 'light' as const,
 };
 
-/** Both counts, every time: the label count AND the structural bubble count. */
+/**
+ * Both counts, every time: the label count AND the structural bubble count.
+ *
+ * POST-HOC 2 (run-3 → run-4). `labels` was read as each bubble's FIRST `<span>`, and that
+ * reader is wrong in exactly one direction: a RESOLVED entity renders `EntityAvatar` (a
+ * classed `<span>` holding `name.charAt(0)`, `MessageList.tsx:357–367`) BEFORE the name span,
+ * while an UNRESOLVED one renders no avatar at all (`{!isUser && entity && <EntityAvatar/>}`,
+ * `:412`). So it returned the avatar initial where attribution worked and the real label where
+ * it failed. Run-3's verbatim first-failure text, kept rather than described:
+ *
+ *   P1  AssertionError: expected [ 'You', 'A', 'B' ] to deeply equal [ 'You', 'Aurelia', 'Borges' ]
+ *   P5  AssertionError: expected [ 'You', 'A', 'Claude' ] to deeply equal [ 'You', 'Aurelia', 'Claude' ]
+ *
+ * The name span is the only `<span>` in the label row with no `class` attribute, so that is what
+ * `labels` now reads. `firstSpanReading` keeps run-3's reading alongside it — the two columns
+ * differing IS the avatar asymmetry, and it would be invisible if the broken reader were simply
+ * deleted. `avatars` is the new column that asymmetry earned.
+ */
 function measure(container: HTMLElement) {
-  const bubbles = container.querySelectorAll('div.group');
-  const labels = Array.from(bubbles).map((b) => {
-    // The label row is the bubble's first `.flex.items-center` child; its <span> is the name.
-    const span = b.querySelector('span');
-    return span?.textContent ?? null;
-  });
-  return { bubbleCount: bubbles.length, labels };
+  const bubbles = Array.from(container.querySelectorAll('div.group'));
+  return {
+    bubbleCount: bubbles.length,
+    labels: bubbles.map((b) => b.querySelector('span:not([class])')?.textContent ?? null),
+    firstSpanReading: bubbles.map((b) => b.querySelector('span')?.textContent ?? null),
+    avatars: bubbles.map((b) => b.querySelector('span.rounded-full')?.getAttribute('title') ?? null),
+  };
 }
 
 /** A round of two entities, one row each — the shape `buildRoundtableHistory` fuses server-side. */
@@ -113,6 +130,9 @@ describe('unit-609 P1 — the renderer attributes per row (measured, not source-
     expect(getAllByText('Aurelia')).toHaveLength(1);
     expect(getAllByText('Borges')).toHaveLength(1);
     expect(m.labels).toEqual(['You', 'Aurelia', 'Borges']);
+    // Run-3's reading, kept as a column: the avatar initial stands where the name does.
+    expect(m.firstSpanReading).toEqual(['You', 'A', 'B']);
+    expect(m.avatars).toEqual([null, 'Aurelia', 'Borges']);
   });
 });
 
@@ -189,6 +209,9 @@ describe('unit-609 P4 — an unresolved speaker is labelled with a name that did
     expect(m.bubbleCount).toBe(3);
     // Two assistant rows from two different entities, both asserting the same wrong speaker.
     expect(getAllByText('Claude')).toHaveLength(2);
+    expect(m.labels).toEqual(['You', 'Claude', 'Claude']);
+    // No avatar on either: the fallback bubble carries LESS signal, not wrong signal, here.
+    expect(m.avatars).toEqual([null, null, null]);
     expect(queryByText('Aurelia')).toBeNull();
     expect(queryByText('Borges')).toBeNull();
     // Nothing on the surface says the attribution is a fallback.
@@ -217,6 +240,15 @@ describe('unit-609 P5 — partial resolution is silent', () => {
     expect(getByText('Aurelia')).toBeInTheDocument();
     expect(getByText('Claude')).toBeInTheDocument();
     expect(queryByText('Borges')).toBeNull();
+
+    /**
+     * P5 as REGISTERED said a reader "cannot tell the second bubble's label is a fallback."
+     * Found by post-hoc 2 and recorded against that claim: there IS one differentiator, and it
+     * is not the label. The resolved row carries a coloured avatar whose `title` is the real
+     * name; the fallback row carries none. So P5's mechanism holds and its *strength* is
+     * overstated: the difference is visible, unlabelled, and explained nowhere.
+     */
+    expect(m.avatars).toEqual([null, 'Aurelia', null]);
   });
 });
 
