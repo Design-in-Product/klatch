@@ -1,0 +1,33 @@
+=== POST-HOC: ALT3's load on unit-481's V2 = 16 of 16 (UNREGISTERED, see docblock) ===
+  PIN fcab5c73 (pre-rewrite SHA) · HEAD d3121d9f
+  MIRROR-ALT1  isByteIdenticalToOriginalAlt=false  (?:[=!]==?\s*['"`][)\]}]['"`][\s\S]{0,80}?\|\|[\s\S]{0,40}?[=!]=…
+  MIRROR-ALT2  isByteIdenticalToOriginalAlt=false  (?:['"`][)\]}]['"`]\s*,\s*['"`][)\]}]['"`])
+  MIRROR-ALT3  isByteIdenticalToOriginalAlt=true  (?:\.includes\s*\(\s*c\s*\))
+  MIRROR minus ALT3: 130 B (full mirror 159 B)
+
+--- POST-HOC KPs — can the subtraction report both answers? ---
+  PK-1 mirror-alt1   depthOnly=true  v2=true  v2NoAlt3=true   want v2=true/noAlt3=true  PASS
+  PK-2 alt3 only     depthOnly=true  v2=true  v2NoAlt3=false  want v2=true/noAlt3=false  PASS
+
+--- CONTROL — the population this post-hoc attributes ---
+  disjunction-only 16 (unit-481: 16) · V2 16 (unit-481: 16)  OK
+
+--- THE ANSWER — V2 with ALT3 removed from the mirror key ---
+  V2 (mirror key as unit-481 built it):   16 of 16
+  V2 (mirror key MINUS ALT3):             13 of 16
+  members whose V2 survival REQUIRES ALT3: 3
+      ALT3-CARRIED   docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs
+      ALT3-CARRIED   docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs
+      ALT3-CARRIED   docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs
+
+--- per-site attribution, for the ALT3-carried members only ---
+  docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs
+     L  86  matching mirror alternatives: [MALT3]   <- ALT3 ALONE
+     L 108  matching mirror alternatives: [MALT3]   <- ALT3 ALONE
+  docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs
+     L  47  matching mirror alternatives: [MALT3]   <- ALT3 ALONE
+     L  93  matching mirror alternatives: [MALT3]   <- ALT3 ALONE
+  docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs
+     L 107  matching mirror alternatives: [MALT3]   <- ALT3 ALONE
+
+=== END POST-HOC ===
