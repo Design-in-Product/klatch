@@ -1,0 +1,88 @@
+=== 0. PROVENANCE — what is pinned, and read off git rather than stated ===
+  PIN                 fcab5c73 2026-11-18 19:51:00 -0800 pre-reg+log(unit-481disjunctiononly): Daedalus's refutation of my routed gate item is verified at the byte level, and the false verdict is my census's
+  HEAD                566a3847 2026-12-11 10:56:18 -0800
+  census capture      docs/research/unit-481disjunctiononly-2026-11-18/drive1.census-at-head.out
+     commits touching it: 1 [aaf4c1e5]  UNMODIFIED since it was stamped
+  DEPTH_LINE          157 B, WINDOW = 120, 3 alternatives split out
+     ALT1  hasOpenBracketClass=true  (?:[=!]==?\s*['"`][([{]['"`][\s\S]{0,80}?\|\|[\s\S]{0,40}?[=!]==?\s*['"`…
+     ALT2  hasOpenBracketClass=true  (?:['"`][([{]['"`]\s*,\s*['"`][([{]['"`])
+     ALT3  hasOpenBracketClass=false  (?:\.includes\s*\(\s*c\s*\))
+  stripSource         pinned copy at /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit610-bkCMis/strip-source.pinned.mjs (outside the repo, OS temp dir)
+     commits to that file since the pin: 2 — which is why it is pinned and not imported live
+
+=== KPs — is the own-line / adjacency-only discriminator falsifiable at all? (PREREG §4) ===
+  KP-A own-line    cbSites=1 own=true  windowed=true  adjacencyOnly=false alt=1  want own=true/adj=false  PASS
+  KP-B adjacency   cbSites=1 own=false windowed=true  adjacencyOnly=true  alt=1  want own=false/adj=true  PASS
+  KN-C nomatch     cbSites=1 own=false windowed=false adjacencyOnly=false alt=null  want own=false/adj=false  PASS
+  NOTE-D includes-only  openBraceSites=0 closeBraceSites=0 inPop=false  — a two-sided counter written with .includes(c) has NO comparison site, so it is OUT of the
+           gate population entirely. Reported, not graded: it is why drive-1's KP-A failed.
+
+=== C1 — tracked population and depthOnly at the PIN (PREREG §4: want 68 / 18) ===
+  tree entries 6937 · in-scope by EXTS less SELF 992
+  population   mine  68   unit-481 C1  68   OK
+  depthOnly    mine  18   unit-481 C1  18   OK
+
+=== C2 — the 58-member census UNGUARDED column, off unit-481's own capture ===
+  printed total 58 · captured members 58 · unit-481 published 58   OK
+
+=== P1 — reproduce unit-481 drive3: disjunction-only 16 · V1 3 · V2 16 ===
+  unreadable at the pin: 2 docs/research/round413-instruments/his412-prefix.sliced.mjs · docs/research/round414-instruments/mine412-prefix.sliced.mjs
+  disjunction-only  mine 16   unit-481  16
+  V1 survivors      mine  3   unit-481   3
+  V2 survivors      mine 16   unit-481  16
+  P1 LANDED
+
+=== P2 — the 3 V1 survivors, NAMED for the first time (unit-481 printed only the count) ===
+  V1-SURVIVOR  ob= 2 cb= 2  docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs
+  V1-SURVIVOR  ob= 2 cb= 2  docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs
+  V1-SURVIVOR  ob= 1 cb= 1  docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs
+
+=== P3 / P4 / P5 — site by site, for every close-brace comparison of every survivor ===
+
+  docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs   close-brace sites 2 · own-line 2 · adjacency-only 0
+     L  86  own=true  adjOnly=false alt=3    fwdChars=  -58 fwdLines=  0 spans=false
+            site: else if (')]'.includes(c) || c === '}') { d -= 1; if (d === 0) break; }
+            match: .includes(c)
+     L 108  own=true  adjOnly=false alt=3    fwdChars=  -58 fwdLines=  0 spans=false
+            site: else if (')]'.includes(c) || c === '}') { d -= 1; if (d === 0) break; }
+            match: .includes(c)
+
+  docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs   close-brace sites 2 · own-line 2 · adjacency-only 0
+     L  47  own=true  adjOnly=false alt=3    fwdChars=  -38 fwdLines=  0 spans=false
+            site: else if (')]'.includes(c) || c === '}') depth -= 1;
+            match: .includes(c)
+     L  93  own=true  adjOnly=false alt=3    fwdChars=  -34 fwdLines=  0 spans=false
+            site: else if (')]'.includes(c) || c === '}') d -= 1;
+            match: .includes(c)
+
+  docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs   close-brace sites 1 · own-line 1 · adjacency-only 0
+     L 107  own=true  adjOnly=false alt=3    fwdChars=  -34 fwdLines=  0 spans=false
+            site: else if (')]'.includes(c) || c === '}') d -= 1;
+            match: .includes(c)
+
+  P3 — every survivor has >=1 adjacency-only close-brace site: false (want true, 3 of 3)  ->  REFUTED
+  P3 detail — survivors with >=1 adjacency-only site: 0 of 3
+  P4 — close-brace sites matching DEPTH_LINE on their OWN line, across all survivors: 5 (want 0)  ->  REFUTED — the survivors are MIXED (PREREG §1 third outcome)
+  P5 — max forward LINE distance of any match: 0 (want <= 2)  ->  LANDED
+  totals — close-brace sites 5 · own-line 5 · adjacency-only 0
+  UNREGISTERED sub-readings: matches spanning the line end 0 · alternative tally {"ALT3":5}
+
+=== C3 — declared WINDOW=0 cripple (PREREG §5): own line only ===
+  WINDOW=0: disjunction-only 16 (was 16) · V1 3 (was 3)
+  WINDOW=0 over the tracked population: depthOnly 18 (was 18)
+  C3 — V1 goes to 0 under WINDOW=0: false (want true)  ->  REFUTED
+  C3 honesty leg — the same cripple's effect on the OPEN-brace leg is printed above, so a
+     cripple that reddens the whole population cannot be read as evidence about the close-brace leg.
+     STILL-V1-AT-WINDOW-0  docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs
+     STILL-V1-AT-WINDOW-0  docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs
+     STILL-V1-AT-WINDOW-0  docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs
+
+=== DRIFT at HEAD — reported, grading nothing (PREREG §2) ===
+  in-scope tracked files: pin 992 -> HEAD 1329
+  the 58 census members still tracked at HEAD: 56 of 58
+  the 3 V1 survivors still tracked at HEAD: 3 of 3
+     commits since the pin on docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs: 0
+     commits since the pin on docs/research/round454-instruments/probe0-why-449s-two-reader-slices-return-null.mjs: 0
+     commits since the pin on docs/research/round455-instruments/dispose-of-w10-and-repair-the-lifter-it-needs.mjs: 0
+
+=== END ===
