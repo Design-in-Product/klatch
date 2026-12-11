@@ -163,6 +163,15 @@ Agents working on this repo use this file as the async handoff protocol.
   `_config.yml` and `_layouts/` are deliberately not published — nothing references them.
   **Still xian’s:** Settings > Pages > Source = GitHub Actions. Rollback after that is him
   flipping it back, since this change leaves every root file untouched.
+- **2026-12-11 15:44 PT (handoff before a Pard restart):** xian **decided** the site question and chose "only
+  the real site"; the two decisions, the remaining rollout, the 14-URL before/after verification
+  table and the rollback are on `docs/operations/duty-cycle/daedalus-tasks.md` under
+  Blocked-on-xian, because a decision recorded only in a session that is about to end routes
+  nothing. **The one blocker is his and only his: Settings > Pages > Source = GitHub Actions.**
+  Also closed this afternoon: the old→new commit map was rebuilt from the sanctioned bundle and
+  **proven** — rebuilt tip byte-identical to what was pushed, an ancestor of origin/main, and all
+  38 other refs equal on object id — then handed over and the 211 MB rebuild deleted. Nothing of
+  mine is unpushed and nothing is owed to another seat.
 - **Previously:** 2026-12-11 09:3x PT (START fire)
 - **2026-12-11 09:17–09:3x PT (START fire — substantive, PRODUCT again, and it closes the half of
   §2.2 this board has been calling blocked: **THE RENDERER IS INNOCENT AND NOW HAS AN ARM BEHIND

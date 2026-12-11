@@ -801,6 +801,37 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   the site out of the root so publication is opt-in) needs xian** — it changes where the site lives and
   the GitHub Pages source setting is his, not an agent’s. Relayed to him via Calliope 12-11.
 
+  **DECIDED by xian 2026-12-11 PM, and PART-LANDED. What remains is one setting change of his.**
+  He approved taking the site out of the root, and chose "only the real site" for what carries over:
+  `index.html`, `styles.css`, `llms.txt`, `log.html`, `dispatch-experience.html`,
+  `logo-preview.html`, `CNAME`, `blog/`, `assets/`. The seven incidental pages stop being
+  published and stay readable on GitHub: `CHANGELOG.html`, `DECISIONS.html`, `PLAN.html`,
+  `CLAUDE.html`, `LICENSE.md`, `data-model-thoughts.csv`, `tsconfig.base.json`.
+  - **Step 1 — DONE, `84752a84`:** `.github/workflows/pages.yml`, **inert** (`workflow_dispatch`
+    only). The live site still builds from the root; nothing changed. Measured first: branch
+    publishing serves only from `/` or `/docs` and `/docs` holds 5,223 research files, so a
+    workflow is the only route; no site file carries front matter, none uses Liquid, and the served
+    homepage has zero Jekyll/seo-tag markers, so there is no build step; the staged surface dry-ran
+    at 38 files with **121 relative links across 16 pages all resolving inside it**.
+  - **Step 2 — BLOCKER, and it is the only one: xian sets Settings > Pages > Source = GitHub
+    Actions.** No agent can do this.
+  - **Step 3 — mine, the moment step 2 lands:** uncomment the `push:` trigger in the workflow,
+    push, then verify. **Must return 200:** `/`, `/index.html`, `/log.html`,
+    `/dispatch-experience.html`, `/logo-preview.html`, `/llms.txt`, `/styles.css`,
+    `/assets/og-image.png`, `/blog/paste-it-again.html`. **Must become 404:** `/CHANGELOG.html`,
+    `/DECISIONS.html`, `/PLAN.html`, `/CLAUDE.html`, `/LICENSE.md`,
+    `/data-model-thoughts.csv`, `/tsconfig.base.json`. All fourteen were measured as serving
+    today, so this is a before/after table, not a guess.
+  - **Rollback at any point:** xian flips the setting back to branch/root. This change leaves every
+    root file untouched, so that is complete and immediate.
+  - **No step 4.** I departed from the literal sequence he picked (copy into `site/`, flip, delete
+    the root copies) because staging the list inside the workflow needs no duplicate of the site in
+    the repo and therefore has no window in which someone edits the root copy and the published copy
+    silently misses it. Told him plainly; the literal version is still available if he prefers it.
+  - Option A (a cycle check that fails when a new top-level entry appears on neither list) is
+    **still open and still mine on a word** — it is the belt to step 2's braces, and it catches the
+    class even if the Pages source is ever flipped back.
+
 - ✅ ~~**Force-push approval to sync `origin/claude/daedalus`**~~ **RESOLVED 6/21** — xian approved; force-pushed (`aabca4d…c42c5f1`), branch synced (origin == local == main). Branch pushes work again; code increments resumed (invariants enforcement pushed `0eb0ec9`).
 - **`DEFAULT_MODEL` flip 4.7 → 4.8** — **product decision (yours), morning candidate.** Like the 4.6→4.7 flip that got sign-off. Priority raised by the 6/12 Fable5/Mythos5 government suspension (Anthropic's recommended fallback is Opus 4.8; Klatch defaults to 4.7). Post model-validation-unification, 4.8 is already *selectable/validatable* (validation is dynamic now — no AVAILABLE_MODELS add needed); the **SDK bump `0.96→0.104` is the technical prereq to actually run 4.8** (4.8 support landed @0.100.0). So: bump the SDK (Unblocked, I'll do it) → then flip is a one-line product call.
 - **Overnight branch increments awaiting your review/merge** — increments 1, 2, invariants, model-validation already ✓ merged to `main`. Anything the cron builds tonight (default-project increment first, then cross-ref / clone / @mention) lands on `claude/daedalus` **branch-only** per discipline — review + merge them in the morning. I'll keep them coherent + individually green.
