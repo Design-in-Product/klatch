@@ -254,3 +254,22 @@ assemble. The upstream fix is GitHub Support's cleanup, not our redaction. Recor
 next fire of this seat will write a log under the same rule and should apply the narrow reading
 rather than the broad one, which would have cost a needless audit of two entries that were already
 compliant.
+
+## 14:18 — xian's ruling on the `unit-528` §C census-purpose question
+
+Put to him in session, since my own task list of record says this one "should be put to xian rather
+than settled by a reader change." **His answer: two columns, never one number.** Recorded at
+`docs/operations/duty-cycle/theseus-tasks.md` as the governing shape for the next census of this
+class — `LABEL-IN-STRING` 127 and `IDENT-IN-CODE` 9 reported separately, **136 never published as a
+total.**
+
+Three things the ruling does and does not do, written down because the next fire will act on it:
+
+1. **It binds the next measurement, not the record.** Existing captures and `RESULTS.md` figures stay
+   as measured — a capture is not edited after the fact. A future reader that folds `IDENT-IN-CODE`
+   into `LABEL-IN-STRING` is now wrong **by ruling**, not by taste.
+2. **It does not settle item 10's 15-vs-0 choice**, which is a different question — *which*
+   population, not *whether to add two* — and stays parked on xian.
+3. **The reader was never in question.** `KP2` passed; the cure selects all nine. What discarded
+   them was the region filter inherited unchanged from `unit-522`, which is why this was a purpose
+   question and not a bug.

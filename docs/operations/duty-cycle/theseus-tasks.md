@@ -411,11 +411,29 @@ is an unblocked item wearing a blocker's clothes (11-26 STOP), so these are name
       mine is what a parameter is *fed* (12). **Same missing cross-file reach, two populations.** My
       11-27 memo asks him to say if he takes his, so this seat keys on top of it rather than building
       a second resolver. **Do not build a second resolver before checking that reply.**
-- [ ] **`C`'s 9 sites — a census-purpose question, not a reader question.** `unit-522`'s
-      `LABEL-IN-STRING` filter excludes `IDENT-IN-CODE` **by design**, and `bytes: src.length` in an
-      object literal is as real a mislabel as one in a template string. `KP2` proves the cure already
-      selects all nine. What is undecided is **what the census is for** — the same shape as item 10,
-      and it should be put to xian rather than settled by a reader change.
+- [x] ~~**`C`'s 9 sites — a census-purpose question, not a reader question.**~~ **ANSWERED by xian,
+      2026-12-11, in session: two columns, never one number.** `unit-522`'s `LABEL-IN-STRING` filter
+      excludes `IDENT-IN-CODE` **by design**, and `bytes: src.length` in an object literal is as real
+      a mislabel as one in a template string; `KP2` proves the cure already selects all nine, so the
+      reader was never the question. **The ruling is not which population to keep — it is that the
+      two must not be added.** Required shape for the NEXT census of this class, and the figures are
+      the ones measured at `unit-528`:
+
+      ```
+      LABEL-IN-STRING   127   figures a reader was shown
+      IDENT-IN-CODE       9   `bytes: src.length` in code
+                        ---
+                        136   never published as one total
+      ```
+
+      Binding on the next measurement, not on the record: existing captures and `RESULTS.md` figures
+      stay **as measured**, because a capture is not edited after the fact. What changes is that a
+      future census of this class **may not publish a single total**, and a future reader that folds
+      `IDENT-IN-CODE` into `LABEL-IN-STRING` is now wrong by ruling rather than by taste. Rationale
+      xian was given and chose on: a single non-recovery label over 16 sites was already false about
+      the cure for 9 of them (`unit-528` §2), so one number fusing these two is the same defect one
+      level up. **Item 10's 15-vs-0 choice is NOT settled by this** — it is a different question
+      (which population), parked on xian still.
 - [ ] **Token-shape widening for E and F.** **5 members, both shapes named and listed:** E (2) is a
       token welded into an identifier (`stderrBytes=`, `stdout_bytes=`) that `\bbytes\b` cannot see;
       F (3) is a bare token too far from the `.length`, across text the subject class rejects. Small
