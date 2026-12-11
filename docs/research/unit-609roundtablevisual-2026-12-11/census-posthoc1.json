@@ -1,0 +1,148 @@
+{
+  "unit": "unit-609roundtablevisual-2026-12-11",
+  "arm": "POST-HOC 1 — population key widened to point-free setters",
+  "frozenArmPopulation": 7,
+  "filesRead": 20,
+  "effectsSeen": 24,
+  "population": 10,
+  "grades": {
+    "GUARDED": 3,
+    "PARTIAL": 0,
+    "UNGUARDED": 7
+  },
+  "newMembersVsRun1": [
+    "packages/client/src/App.tsx:85",
+    "packages/client/src/App.tsx:93",
+    "packages/client/src/components/ChannelSettings.tsx:62"
+  ],
+  "members": [
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 85,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": false,
+      "setterPassed": true,
+      "invisibleToRun1Key": true,
+      "head": "() => { ⏎ fetchChannels().then(setChannels).catch(console.error); ⏎ fetchEntities().then(setAllEntities).catch(console.error);"
+    },
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 93,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": false,
+      "setterPassed": true,
+      "invisibleToRun1Key": true,
+      "head": "() => { ⏎ fetchChannelEntities(activeChannelId) ⏎ .then(setChannelEntities)"
+    },
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 103,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": true,
+      "setterPassed": true,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChannel?.id !== 'default') { ⏎ fetchKlatchesForEntity(cha"
+    },
+    {
+      "file": "packages/client/src/components/ChannelSettings.tsx",
+      "line": 62,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": false,
+      "setterPassed": true,
+      "invisibleToRun1Key": true,
+      "head": "() => { ⏎ fetchProjects().then(setProjects).catch(() => {}); ⏎ }, []);"
+    },
+    {
+      "file": "packages/client/src/components/ChannelSettings.tsx",
+      "line": 100,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ExportReviewPanel.tsx",
+      "line": 35,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ setLoading(true); ⏎ setError(null);"
+    },
+    {
+      "file": "packages/client/src/components/ImportDialog.tsx",
+      "line": 1454,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 30,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 75,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ fetchProject(projectId) ⏎ .then((p) => {"
+    },
+    {
+      "file": "packages/client/src/hooks/useModels.ts",
+      "line": 39,
+      "grade": "UNGUARDED",
+      "flag": null,
+      "setterCalled": true,
+      "setterPassed": false,
+      "invisibleToRun1Key": false,
+      "head": "() => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {"
+    }
+  ],
+  "knownPositive": {
+    "calledSetterSites": [
+      {
+        "file": "packages/client/src/components/ImportDialog.tsx",
+        "guardedMembers": 1,
+        "members": 1
+      },
+      {
+        "file": "packages/client/src/components/ChannelSettings.tsx",
+        "guardedMembers": 1,
+        "members": 2
+      },
+      {
+        "file": "packages/client/src/components/ProjectSettings.tsx",
+        "guardedMembers": 1,
+        "members": 2
+      }
+    ],
+    "pass": true
+  },
+  "pointFreeKnownPositive": {
+    "count": 3,
+    "sites": [
+      "packages/client/src/App.tsx:85",
+      "packages/client/src/App.tsx:93",
+      "packages/client/src/components/ChannelSettings.tsx:62"
+    ]
+  }
+}

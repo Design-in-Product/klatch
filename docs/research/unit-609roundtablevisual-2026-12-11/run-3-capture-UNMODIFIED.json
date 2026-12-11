@@ -1,0 +1,58 @@
+{
+  "unit": "unit-609roundtablevisual-2026-12-11",
+  "driver": "packages/client/src/__tests__/unit609-roundtable-visual-attribution.test.tsx",
+  "rendererLastCommitClaimedInPrereg": "ec8345b8 (2026-08-13) — graded by arm-effect-guard-census.mjs, not here",
+  "arms": {
+    "P1": {
+      "bubbleCount": 3,
+      "labels": [
+        "You",
+        "A",
+        "B"
+      ],
+      "aureliaHits": 1,
+      "borgesHits": 1
+    },
+    "P2": {
+      "bubbleCount": 3,
+      "labels": [
+        "You",
+        "A",
+        "A"
+      ],
+      "aureliaHits": 2
+    },
+    "P3": {
+      "bubbleCount": 2,
+      "labels": [
+        "You",
+        "A"
+      ],
+      "aureliaHits": 1,
+      "borgesPresent": false
+    },
+    "P4": {
+      "bubbleCount": 3,
+      "labels": [
+        "You",
+        "Claude",
+        "Claude"
+      ],
+      "claudeHits": 2,
+      "aureliaPresent": false,
+      "borgesPresent": false,
+      "anyUnknownAttributionSignal": false
+    },
+    "P5": {
+      "bubbleCount": 3,
+      "labels": [
+        "You",
+        "A",
+        "Claude"
+      ],
+      "aureliaPresent": true,
+      "borgesPresent": false,
+      "claudePresent": true
+    }
+  }
+}

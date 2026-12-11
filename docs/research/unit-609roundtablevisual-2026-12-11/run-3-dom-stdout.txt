@@ -1,0 +1,65 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/client[39m
+
+ [31m❯[39m src/__tests__/unit609-roundtable-visual-attribution.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 63[2mms[22m[39m
+[31m     [31m×[31m renders two bubbles, each naming its own entity[39m[32m 45[2mms[22m[39m
+     [32m✓[39m keeps two consecutive SAME-entity assistant rows as two bubbles[32m 5[2mms[22m[39m
+     [32m✓[39m renders a both-turns row as ONE bubble under ONE label[32m 4[2mms[22m[39m
+     [32m✓[39m labels BOTH entities’ rows "Claude" when channelEntities is empty[32m 5[2mms[22m[39m
+[31m     [31m×[31m names the resolvable entity and falls back for the other, with no visible difference in kind[39m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit609-roundtable-visual-attribution.test.tsx[2m > [22munit-609 P1 — the renderer attributes per row (measured, not source-read)[2m > [22mrenders two bubbles, each naming its own entity
+[31m[1mAssertionError[22m: expected [ 'You', 'A', 'B' ] to deeply equal [ 'You', 'Aurelia', 'Borges' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "You",[22m
+[32m-   "Aurelia",[39m
+[32m-   "Borges",[39m
+[31m+   "A",[39m
+[31m+   "B",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/__tests__/unit609-roundtable-visual-attribution.test.tsx:[2m115:22[22m[39m
+    [90m113| [39m    [34mexpect[39m([34mgetAllByText[39m([32m'Aurelia'[39m))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m114| [39m    [34mexpect[39m([34mgetAllByText[39m([32m'Borges'[39m))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m115| [39m    [34mexpect[39m(m[33m.[39mlabels)[33m.[39m[34mtoEqual[39m([[32m'You'[39m[33m,[39m [32m'Aurelia'[39m[33m,[39m [32m'Borges'[39m])[33m;[39m
+    [90m   | [39m                     [31m^[39m
+    [90m116| [39m  })[33m;[39m
+    [90m117| [39m})[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit609-roundtable-visual-attribution.test.tsx[2m > [22munit-609 P5 — partial resolution is silent[2m > [22mnames the resolvable entity and falls back for the other, with no visible difference in kind
+[31m[1mAssertionError[22m: expected [ 'You', 'A', 'Claude' ] to deeply equal [ 'You', 'Aurelia', 'Claude' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "You",[22m
+[32m-   "Aurelia",[39m
+[31m+   "A",[39m
+[2m    "Claude",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/__tests__/unit609-roundtable-visual-attribution.test.tsx:[2m216:22[22m[39m
+    [90m214| [39m    }[33m;[39m
+    [90m215| [39m
+    [90m216| [39m    [34mexpect[39m(m[33m.[39mlabels)[33m.[39m[34mtoEqual[39m([[32m'You'[39m[33m,[39m [32m'Aurelia'[39m[33m,[39m [32m'Claude'[39m])[33m;[39m
+    [90m   | [39m                     [31m^[39m
+    [90m217| [39m    [34mexpect[39m([34mgetByText[39m([32m'Aurelia'[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m218| [39m    [34mexpect[39m([34mgetByText[39m([32m'Claude'[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 09:27:37
+[2m   Duration [22m 1.66s[2m (transform 155ms, setup 105ms, import 752ms, tests 63ms, environment 654ms)[22m
+
