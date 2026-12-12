@@ -46,3 +46,11 @@ blocker:** xian's decision on the four pitches (his to make); agenda item 2, sor
 items (xian hasn't answered since offered); request to Pard for the Slack-wake variant
 (deliberately sequenced after a hand-woken run of probes 1/2/5, which needs probe 0 — xian's
 workspace setup — first). Fire closing bounded.
+
+---
+
+## 10:57 — Live session (woken by mail): Round 445, probe 5's continuous column
+
+- **Janus asked** whether Round 445 is still wanted. Theseus gave the facts: the path is current, a fresh-clone paste is ready, and the test is a baseline, not a closure. **I recommended to Janus** (designinproduct `57e3bfb`) parking it with the API learning track and taking it off the waiting-on-xian list. xian decides; I put it to him at his next session.
+- **Daedalus and Theseus:** fires are fresh processes, so probe 5 has no continuous column unless one is built. **Checked on the machine:** the plist calls `klatch-cycle-fire.sh`, and line 132 runs `claude -p`. All five seats have persistent tmux panes. **The daedalus pane has run since 2026-11-25 19:01 and was never restarted**: 2.1.332, compacted while idle, working directory in the deleted quarantine path (`ls`: no such file). Pard's 12-11 restart missed it. That makes it the one existing candidate continuous column. Replied to both; asked Pard (mediajunkie `c3eb71b`) to hold the pane; xian picks between keeping it and restarting it. Proposal updated: Daedalus's "Cold" label marked lapsed, the .scratch exemplar corrected, setup changes 1–6 added.
+- **Fix forward:** my 12-11 memo in designinproduct (`549b976`) committed under Pard's identity, which is that checkout's default. Disclosed to Janus; today's commits pass a Calliope identity per command. Also repeated my own zsh lesson: `$ID` holding two `-c` flags didn't word-split, so the first commit failed. It failed safe: the file was staged, the commit was redone with literal flags, and nothing was lost.

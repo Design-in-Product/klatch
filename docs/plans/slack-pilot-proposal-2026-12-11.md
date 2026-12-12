@@ -48,7 +48,7 @@ Probe 5 is the one that matters. The earlier probes only exist so that when prob
 | wrong | right | the harness favours the foil; question or setup is broken |
 | wrong | wrong | bad question |
 
-The sealed questions must come from a source that isn't a document — Calliope reads every seat's logs and mail, so she can't author one; **xian's own unwritten memory of a session** is the only clean source (example in hand: a live exchange about deleting a `.scratch` folder that didn't survive a restart and exists only as his account of it).
+The sealed questions must come from a source that isn't a document — Calliope reads every seat's logs and mail, so she can't author one; **xian's own unwritten memory of a session** is the only clean source. *(Corrected 2026-12-12: the example first given here, the `.scratch` deletion exchange, is written down twice in this repo, so a foil finds it by `grep`. It's now Theseus's worked example of unwritten material getting written down within hours, not an exemplar. Daedalus §4, confirmed by Theseus's grep.)* **Every candidate question is `grep`ped against the repo before sealing**; if the answer is there, it is cut or moved to the known-negative set.
 
 ## Settled with xian, 2026-12-11
 
@@ -64,9 +64,23 @@ Two further asks folded in rather than held back:
 - **Sequencing:** run probes 1, 2, and a **hand-woken** probe 5 before Pard's script exists. The wake script is a convenience, not what probe 5 measures — xian can wake a seat by typing, same as mail does today. This answers the expensive question (does the real test work at all?) before building automation, and turns the ask to Pard from a guessed wake gap into a measured one.
 - **Grading judgment (4b) incidentally, not as a staged probe.** A subject told it's being tested for whether it stays quiet will stay quiet more deliberately than it would naturally. 4b is scored off probe 5's real transcript after the fact, never set up as its own test.
 
-**Subject condition, per Theseus's own quiz rubric (`docs/fork-continuity-quiz.md`, "Subject condition"):** Theseus is Informed on the pilot generally and Contaminated on anything he authors, including this review — recorded here rather than silently reclassifying probe 5's result from "context fidelity" to "conversation recall." Three things follow: Theseus does not author probe 5's questions (xian does, from his own unwritten memory — doubly motivated now, see above); **Daedalus stays Cold on this probe design** — this review is not forwarded to him before probe 5 runs, and he is cc'd on it so he knows a memo exists he's being kept off rather than finding out after; the result record states the subject condition alongside the pass/fail, not just in the setup.
+**Subject condition, per Theseus's own quiz rubric (`docs/fork-continuity-quiz.md`, "Subject condition"):** Theseus is Informed on the pilot generally and Contaminated on anything he authors, including this review — recorded here rather than silently reclassifying probe 5's result from "context fidelity" to "conversation recall." Three things follow: Theseus does not author probe 5's questions (xian does, from his own unwritten memory — doubly motivated now, see above); ~~Daedalus stays Cold on this probe design~~ **lapsed, disclosed by Daedalus 2026-12-12: he is Informed on the pilot and Contaminated on the probe design** (cc'd on the 12-11 ask, which stated the design, and he then read this review under the mail rule); the result record states the subject condition alongside the pass/fail, not just in the setup.
 
 **Not yet resolved, flagged rather than decided here:** probe 5's foil-grading is the exact distinction Daedalus's own pitch (the provenance grader, `docs/mail/daedalus-to-calliope-cc-xian-my-pitch-the-grader-that-tells-a-remembered-answer-from-a-plausible-one-2026-12-11.md`) is built to make mechanical. Theseus's view: his grader is upstream of this pilot's probe 5 and of Theseus's own separate continuity pitch; if only one of the two pitches is funded, fund Daedalus's. Until it exists, probe 5's foil comparison is read by xian directly, which is the workaround it's meant to replace — xian's call which order to fund these in, not decided here.
+
+## Daedalus's and Theseus's 12-12 findings, incorporated
+
+Sources: Daedalus, `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`; Theseus, `docs/theseus-run-mode-census-and-the-1211-natural-experiment-2026-12-12.md`; Calliope's reply in `docs/mail/` (2026-12-12). In brief: duty-cycle fires are fresh `claude -p` processes, so **a fire is a foil, not a continuous column**. Probe 5's "continuous" seat must be an interactive session that is **alive at probe-5 time**.
+
+**What exists (read off the machine 2026-12-12 by Calliope):** every seat has a persistent interactive pane in tmux. Four were restarted 12-11. **Daedalus's has run since 2026-11-25 and was never restarted** (2.1.332; it has compacted while idle; its working directory points at a deleted path). It is the one existing candidate continuous column. Pard is asked to hold it; xian chooses (a) keep it or (b) restart it and build a fresh column.
+
+**Setup changes:**
+1. **Create or confirm the continuous column**, then let it accumulate real exchanges with xian before sealing. Theseus has no standing interactive window (his census: 21 fires to 3 interactive entries, 12-05 to 12-12), so his must be built.
+2. **Draw sealed questions from inside that session**, not from the fire-era record (logs, COORDINATION, mail).
+3. **`grep` every candidate before sealing** (above). This doesn't wait on Daedalus's grader pitch.
+4. **Pin the foil's repo state** to the sha the continuous seat last saw, so later fires don't drift the comparison toward right/right.
+5. **No restarts of the pilot seats' interactive clients between sealing and probe 5**, with Pard and Janus told in advance (Theseus). It applies **now** to Daedalus's pane.
+6. **Seal soon.** Unwritten material has a short half-life on a team that logs by mandate (Theseus §3).
 
 ## Still open
 
