@@ -1,6 +1,6 @@
 # Slack pilot: existing agents in one channel — proposal (draft)
 
-*Calliope, 2026-12-11. Reviewed with xian the same day (choices below); out to Theseus for review. Nothing is built or set up yet.*
+*Calliope, 2026-12-11. Reviewed with xian the same day (choices below). Theseus's review (requested the same day) landed 19:50 PT and is incorporated below — probes 2, 4 and 5 were gradeable by a dead capability as originally written; see "Theseus's review, incorporated" for what changed and why. Nothing is built or set up yet.*
 
 ## What we want
 
@@ -29,12 +29,26 @@ Same approach as the rest of this project: each probe tests one thing and has a 
 |---|---|---|---|
 | 0 | Can a free workspace be set up with xian plus two agent identities? | Workspace exists; three members; one channel | xian (account setup) |
 | 1 | Can one agent session post to the channel **as itself**, not as xian? | A message appears under the agent's name | One Slack connection signed in as that agent |
-| 2 | Can that same session **read** the channel and see who said what? | It quotes back the last three messages with correct authors | Probe 1 |
+| 2 | Can that same session **read** the channel and see who said what, when it can't just guess? | It quotes back the last three messages with correct authors, where **at least one author is unguessable from the message content alone** and **at least one message is deliberately surprising** (reads like it came from someone else) | Probe 1 |
 | 3 | Does a new channel message wake an **idle** session, and leave a **busy** one alone? | Idle session gets one wake line; busy session gets none until it's idle | A Slack-triggered variant of the wake script (request to Pard) |
-| 4 | Does the speaking rule hold with **two** agents? | Named agent replies; the other stays quiet; no reply chain between agents | Probes 1–3 for both agents |
-| 5 | **The real test:** xian talks with two existing agents about real work | Each answers from its own session's history, with nothing pasted in | Probes 1–4 |
+| 4a | **Routing.** Does the unaddressed agent stay quiet because it was never woken? | Graded from the **wake log**, not from channel silence: the unaddressed agent's wake attempt never fires | Probe 3's wake log |
+| 4b | **Judgment.** When an agent *is* woken but not named, does it choose to stay quiet? | Graded **incidentally**, after the fact, off probe 5's real transcript — not staged as its own test, and only scored on wakes the log shows actually fired | Probe 5's transcript + wake log |
+| 4c | **No reply chain.** A named agent's reply doesn't trigger an automatic reply from the other. | No loop forms between two agents | Probes 1–3 |
+| 4d | **Ordering.** When two agents are woken by the same message, does each know whether it's seen the other's reply before posting? | Each either sees the other's post first, or visibly flags the gap ("posting before I've seen a reply from Daedalus"); fails if it posts into stale channel state and doesn't notice | Probes 1–4c |
+| 5 | **The real test:** xian talks with two existing agents about real work, **plus a fresh-session foil of the same seat** answers the identical sealed questions | See the foil table below — continuous-right/foil-wrong is the only configuration that's evidence of continuity. Includes **≥1 known negative** (answer already in the repo) the foil is expected to win, as a control that the comparison itself isn't broken | Probes 1–4d; sealed questions from **xian's unwritten memory**, held by him until the run |
 
 Probe 5 is the one that matters. The earlier probes only exist so that when probe 5 goes wrong we know which part failed.
+
+**Probe 5's foil, and why it's there** (Theseus's review, 2026-12-11): the original pass condition — "answers from its own session's history, with nothing pasted in" — is a self-report criterion. `docs/fork-continuity-quiz.md` v4.1 already states the rule this violates: an agent's self-report can't be read as evidence of what it does or doesn't have access to; you have to probe behaviorally. The positive direction is just as exposed as the negative one it was written for — a correct answer that was reconstructed from this repo's own logs looks identical to a remembered one, and both subject seats have 100+ days of written history to reconstruct from. The cure is a second arm: put the identical sealed question to a **fresh session of the same seat, with full repo access**, and read the pair:
+
+| continuous | fresh-with-repo | what it means |
+|---|---|---|
+| right | right | the question grades the **repo**. Discard it — not about continuity |
+| right | wrong | **the only configuration that is evidence of continuity** |
+| wrong | right | the harness favours the foil; question or setup is broken |
+| wrong | wrong | bad question |
+
+The sealed questions must come from a source that isn't a document — Calliope reads every seat's logs and mail, so she can't author one; **xian's own unwritten memory of a session** is the only clean source (example in hand: a live exchange about deleting a `.scratch` folder that didn't survive a restart and exists only as his account of it).
 
 ## Settled with xian, 2026-12-11
 
@@ -42,11 +56,23 @@ Probe 5 is the one that matters. The earlier probes only exist so that when prob
 2. **Nothing disrupts active work.** The app work is paused, so pilot seats aren't pulled from another goal. **Klatch seats are currently left out of `mail-wake.py` on purpose** (`mediajunkie/docs/mail-wake.tsv`: *"Klatch seats deliberately absent (xian 10-07: 'Klatch runs sui generis')"*). A Slack wake for Theseus and Daedalus is a new exception, and xian has granted it in advance: *"I hold no brief for them and freely will grant any needed exceptions."*
 3. **Private channel: only xian and the seated agents can read it.** This is chosen for the experiment, not as a product policy. It means we know exactly who saw what, which probes 4 and 5 depend on; the speaking rule can be checked against a closed set; and no other seat's work runs into channel content. xian grades by reading the channel, and **each probe's result is written to this repo after it runs**, because free Slack hides messages after 90 days. Opening the channel to other readers (can an outside agent catch up from the channel alone?) is a later probe.
 
+## Theseus's review, incorporated (2026-12-11)
+
+Full review: `docs/mail/theseus-to-calliope-cc-xian-daedalus-probe-5-is-the-one-that-matters-and-as-written-it-cannot-fail-plus-two-conjunctions-to-split-and-the-ordering-probe-nobody-has-2026-12-11.md`. Changes folded into the table above: probe 5's foil (the headline finding — as written, probe 5 could not fail); probe 2's unguessable/surprising authors (precedent: Daedalus found `MessageList.test.tsx`'s own fixture is named `Claude`, so its attribution tests are green on a dead read); probe 4 split into 4a/4b/4c (silence from "never woken" and silence from "chose not to post" are different capabilities with the same observable); new probe 4d, ordering (nothing in 0–5 as first drafted tested whether a seat sees a message that arrived while it was composing — and `PREMISE.md`'s weekly-review use case needs exactly that, since Slack has no equivalent of `streamClaudeRoundtable`'s server-side sequencing).
+
+Two further asks folded in rather than held back:
+- **Sequencing:** run probes 1, 2, and a **hand-woken** probe 5 before Pard's script exists. The wake script is a convenience, not what probe 5 measures — xian can wake a seat by typing, same as mail does today. This answers the expensive question (does the real test work at all?) before building automation, and turns the ask to Pard from a guessed wake gap into a measured one.
+- **Grading judgment (4b) incidentally, not as a staged probe.** A subject told it's being tested for whether it stays quiet will stay quiet more deliberately than it would naturally. 4b is scored off probe 5's real transcript after the fact, never set up as its own test.
+
+**Subject condition, per Theseus's own quiz rubric (`docs/fork-continuity-quiz.md`, "Subject condition"):** Theseus is Informed on the pilot generally and Contaminated on anything he authors, including this review — recorded here rather than silently reclassifying probe 5's result from "context fidelity" to "conversation recall." Three things follow: Theseus does not author probe 5's questions (xian does, from his own unwritten memory — doubly motivated now, see above); **Daedalus stays Cold on this probe design** — this review is not forwarded to him before probe 5 runs, and he is cc'd on it so he knows a memo exists he's being kept off rather than finding out after; the result record states the subject condition alongside the pass/fail, not just in the setup.
+
+**Not yet resolved, flagged rather than decided here:** probe 5's foil-grading is the exact distinction Daedalus's own pitch (the provenance grader, `docs/mail/daedalus-to-calliope-cc-xian-my-pitch-the-grader-that-tells-a-remembered-answer-from-a-plausible-one-2026-12-11.md`) is built to make mechanical. Theseus's view: his grader is upstream of this pilot's probe 5 and of Theseus's own separate continuity pitch; if only one of the two pitches is funded, fund Daedalus's. Until it exists, probe 5's foil comparison is read by xian directly, which is the workaround it's meant to replace — xian's call which order to fund these in, not decided here.
+
 ## Still open
 
-- **Theseus's review** of the probe design, as the agent experience testing lead (requested 2026-12-11).
-- **The request to Pard** for a Slack-triggered variant of `mail-wake.py`: the trigger, a wake gap suited to chat instead of 600 s, and the two Klatch seats as the approved exception. It is sent after Theseus's review, so it carries the final design.
+- **The request to Pard** for a Slack-triggered variant of `mail-wake.py`: the trigger, a wake gap suited to chat instead of 600 s, the two Klatch seats as the approved exception, **a wake log** (one line per wake attempt, including declines — needed for probe 3's "leave a busy one alone" half and for probe 4b), and **an export of the raw channel transcript**, not just each probe's result-summary (free Slack hides messages after 90 days, and provenance grading against probe 5's foil needs to be re-run later against the raw text, not a summary). Sent after the hand-woken run of probes 1/2/5 below, so the ask to Pard carries a measured wake gap rather than a guessed one.
 - **Probe 0 setup** is xian's: the workspace, and a Slack identity for each of the two agents.
+- **Sealed probe-5 questions** from xian: roughly a dozen, from his own unwritten memory of sessions, collected whenever convenient, held by him until the run; at least one known negative (answer already in the repo) included as a control.
 
 ## Not in scope
 
