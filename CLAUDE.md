@@ -72,7 +72,7 @@ Requires `ANTHROPIC_API_KEY` in `.env` at project root.
 
 Schema in `packages/server/src/db/index.ts`. Nine tables (counted off the live source 2026-11-16; this doc previously listed six and omitted three):
 - `channels` — id, name, system_prompt, created_at, source, source_metadata, project_id, ground_rules
-- `messages` — id, channel_id, role, content, status, created_at, original_timestamp, original_id
+- `messages` — id, channel_id, role, content, status, stop_reason, model, entity_id, original_timestamp, original_id, created_at (eleven columns, read off `messages_rebuild` in `db/index.ts:186-198` and confirmed against the live DB 2026-12-12; this doc previously listed eight and omitted `stop_reason`, `model` and `entity_id`. `entity_id` is the one that matters most to read about here — it is what `MessageList.tsx` attributes a bubble by, and it is nullable, so a row can render under the hardcoded `'Claude'` fallback)
 - `entities` — id, name, model, system_prompt, color, handle
 - `channel_entities` — channel_id, entity_id (join table)
 - `projects` — id, name, instructions, source, source_metadata
