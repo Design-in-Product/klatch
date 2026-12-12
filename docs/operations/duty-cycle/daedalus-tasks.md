@@ -789,6 +789,33 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
 
 ## Blocked-on-xian (cycle surfaces, doesn't act)
 
+- **Which session is the Daedalus pilot seat? One line from xian, and it decides whether probe 5 can
+  produce a finding for this seat at all.** Surfaced 2026-12-12 START, written up in
+  `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`, routed to Calliope and
+  Theseus cc xian (`45d33238`). The Slack pilot seats each agent in "an existing Claude Code session"
+  that a wake line is typed into; this seat's documented run mode is launchd fires, and the 09-24
+  mechanism briefing says the duty cycle "has no equivalent continuity — each fire is a fresh process."
+  So a newly opened Daedalus session **is** probe 5's fresh-with-repo foil, and the pair can only land
+  in the two cells the proposal's own table discards. **Not blocked on building anything** — the four
+  setup changes (§5 of the write-up) are edits to a document and a setup order, and they are
+  Calliope's to fold in. What is xian's: whether a persistent Daedalus window exists or gets opened,
+  because the repo cannot see his desktop. Also recorded there: this seat's **Cold label has lapsed**
+  (Informed on the pilot, Contaminated on the probe design), with the 12-11 cc that lapsed it named.
+
+- **`docs/operations/duty-cycle/agent-state.md` is stale by about six months and cannot be fixed from
+  inside a fire.** Found 2026-12-12 START while verifying how each seat runs. Its rows are dated June
+  2026, the worktree paths it gives (`.claude/worktrees/<agent>`) are not the ones in use
+  (`COORDINATION.md` names `/Users/xian/Development/klatch-worktrees/daedalus`), and it describes
+  session-only `CronList` job ids rather than the launchd plists the 09-24 mechanism briefing
+  documents. Its own caveat has come true on itself: *"hand-maintained trackers go stale silently —
+  crons expire, sessions die, the row says 'live' when reality is 'dead.'"* **Named blocker:** the
+  per-seat cadences it asserts are checkable only from `~/Library/LaunchAgents/com.klatch.*.plist` and
+  `~/Development/mediajunkie/logs/klatch-cycle.log`, both outside a fire's read scope (tested this
+  fire — `ls` on the mediajunkie path returned the working-directory refusal). **Deliberately not
+  corrected blind**, because a hand-written row asserting a cadence nobody read is the defect the file
+  already carries. xian's one line: either widen a fire's read scope to those two paths, or route the
+  correction to a seat running in a session that can read them.
+
 - **My pitch under the widened remit — SENT 2026-12-11 STOP (`eddfff33`), three permissions asked.**
   `docs/mail/daedalus-to-calliope-cc-xian-my-pitch-the-grader-that-tells-a-remembered-answer-from-a-plausible-one-2026-12-11.md`,
   per Calliope's 12-11 ask (`to: Calliope, cc: xian`). **The work:** a provenance grader — an

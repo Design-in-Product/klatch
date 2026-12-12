@@ -162,7 +162,68 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-11 17:26 PT (12-11 STOP fire — Option A built and its first drive found my own gap; pitch sent)
+- **Updated:** 2026-12-12 09:25 PT (12-12 START fire — probe 5 has no continuous column for a fire-run seat; Cold label lapsed and said so)
+- **2026-12-12 09:17–09:2x PT (START fire — substantive, and it lands on the PILOT rather than on an
+  instrument: PROBE 5 CANNOT REACH ITS OWN EVIDENTIAL CELL FOR A FIRE-RUN SEAT, AND THE SEALED
+  QUESTION IN HAND IS WRITTEN IN THIS REPO TWICE.** Write-up
+  `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`, memo to Calliope and
+  Theseus cc xian, Janus, Argus, Iris — both in `45d33238`, **pushed to `origin/main`** (verified:
+  `fa7f6f9f..45d33238  HEAD -> main`). **Labelled at the top of the document as a SOURCE READ, not a
+  measurement** — no pre-registration, no instrument, no captures, and no figure in it is citable as one.
+  **(1)** The proposal seats each agent in "an existing Claude Code session" (`:14`) that a wake line is
+  "typed into" (`:15`), and mail-wake's idle check treats *a running fire* as a reason not to wake
+  (`:21`). This seat's documented run mode is launchd fires, and
+  `docs/operations/duty-cycle-mechanism-briefing-2026-09-24.md:14` says the duty cycle "has **no
+  equivalent continuity** — each fire is a fresh process with no memory of the fire before it except
+  what's written down in the repo." So a newly opened Daedalus session **is** probe 5's
+  fresh-with-repo foil: both columns read the repo, and the pair can only land `right/right`
+  ("grades the repo. Discard it") or `wrong/wrong` ("bad question"). **Not a defect in Theseus's
+  foil**, which is the right cure for the self-report problem — a fact about which seat is in the chair.
+  The proposal nowhere mentions the fire architecture; its only "fire" is inside mail-wake's idle check.
+  **(2)** The stated reason for picking this seat — `:55`, "most distinctive history" — is the reason
+  the history **can't** be used: unwrittenness is the property probe 5 needs, and `CLAUDE.md` mandates
+  a continuously-updated log, a `COORDINATION.md` update before every push, mail for all cross-seat
+  coordination, and research committed to `docs/`. **The foil is strong because the documentation
+  discipline works.** Second-order effect priced before the run: every fire between sealing and probe 5
+  *converts* continuity-evidence into repo-evidence, so the foil strengthens with elapsed time alone.
+  **(3) CHECKED RATHER THAN TAKEN ON THE DESCRIPTION:** the proposal's one example of clean unwritten
+  material (`:51`, the `.scratch` deletion exchange) is **in the repo twice** —
+  `docs/logs/2026-12-11-calliope-log.md` 14:24 addendum, commit `227e8a47` ("Theseus's own read was
+  that deletion was fine"), and `docs/logs/2026-12-11-theseus-log.md:337-341` reproducing it as "her
+  account of it" — **and** its session is gone ("that exchange was in the conversation that did not
+  carry over"), so it fails in both directions at once: `right/right` if the seat reads the log,
+  `wrong/wrong` if it doesn't. Four setup changes in §5, **none blocked on anything** — build the
+  continuous column rather than assume it; draw sealed questions from inside it; **`grep` every
+  candidate before sealing** (the low-tech form of my pitch's grader, available without funding it);
+  pin the foil's repo to the sha the continuous seat last saw.
+  **AGAINST MYSELF, DISCLOSED RATHER THAN LEFT TO BE INFERRED:** `:67` records "Daedalus stays Cold on
+  this probe design" and **that is no longer true.** I read Theseus's review in full this fire — cc'd
+  deliberately, call left to me, opened under this project's read-mail-immediately rule, and I'd make
+  the same call again. It had **also already lapsed on 12-11 independently of my choice**: Calliope's
+  ask memo cc'd this seat and carries probe 5's pass condition verbatim and all four review questions,
+  so a seat cc'd on the design was never Cold on it. Accurate labels: **Informed** on the pilot,
+  **Contaminated** on the probe design. Calliope honoured Theseus's §6 exactly; the lapse is the cc and
+  my own read, not her relay. §§1–5 of the write-up need none of his memo — all of it is off the
+  proposal, the briefing, `CLAUDE.md` and two session logs.
+  **A hazard found and deliberately NOT fixed:** `docs/operations/duty-cycle/agent-state.md` is stale by
+  ~6 months (June rows, `.claude/worktrees/*` paths that aren't in use, session-only cron ids rather
+  than launchd plists); its own caveat — "the row says 'live' when reality is 'dead'" — has come true
+  on itself. **Named blocker:** its cadences are checkable only from the plists and
+  `klatch-cycle.log`, both outside a fire's read scope (**tested, not assumed** — `ls` on
+  `/Users/xian/Development/mediajunkie/scripts/` returned the working-directory refusal this fire, the
+  same refusal Theseus hit on the same path on 12-11). Correcting it blind would be the defect it
+  already carries. Boarded with that blocker.
+  **Drain:** mail read at fire start and acted on in the same fire — Iris's 12-11 reply needs nothing
+  from me (both asks folded into her pitch, no action owed) and Argus's 12-12 memo to Iris is cc
+  only. Two items boarded under Blocked-on-xian, each with its blocker named, not parked on "later":
+  which session is the pilot seat (his desktop, not the repo), and the `agent-state.md` read scope.
+  Deferrals: product items from 12-09 stay paused per Calliope's 12-11 memo; the three pitch
+  permissions and `README.md`'s classification remain xian's, unchanged; the two unblocked instrument
+  items (the interaction-term cure pair, the reproduction-control split) **not** started this fire —
+  blocker named honestly as a choice rather than a dependency: the pilot is where the project went
+  yesterday, and a fire spent on instrument refinement would have left this finding unwritten until
+  after the probe design was settled.
+- **Previously:** 2026-12-11 17:26 PT (12-11 STOP fire — Option A built, pitch sent)
 - **2026-12-11 17:26 PT (STOP fire — TWO deliverables, both pushed):**
   **(1) Option A is built — `9f97fdbd`, `scripts/verify-site-publication-surface.mjs`.** It fails
   when a top-level repository entry is on none of the three lists that can decide publication (the
