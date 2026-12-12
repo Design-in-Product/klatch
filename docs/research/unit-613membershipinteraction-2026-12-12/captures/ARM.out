@@ -1,0 +1,54 @@
+unit-613membershipinteraction — a cure pair with an INTERACTION TERM IN MEMBERSHIP
+  clock 2026-12-12 13:24:16 PST   HEAD a76147c51812   prereg a76147c5
+  frozen subject: docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+  donors sliced: D ← unit-529 (PARAM_SRC "[(,]\\s*NAME\\s*(?::[^=,)\\n]*)?=\\s*(.*)$")  G ← unit-527 (4 subs)
+  lib pins: strip-source.mjs 25470 B 347fb5cd1614 disk===HEAD true · decl-body.mjs 17928 B c5e8b2a8d618 disk===HEAD true
+  synthetic corpus: 7 plants · sh stub calls 8 · read stub misses 0
+
+  ── membership, G′ variant ─────────────────────────────────────────────
+                        PUB     DEF     GEN     BOTH    
+  |M_l| (members)       6       6       4       5       
+  excludedDirectTails   1       1       3       2       
+  interaction term  |M_BOTH| − |M_DEF| − |M_GEN| + |M_PUB| = 1
+
+  ── classes and the off-by column, G′ variant ──────────────────────────
+                        PUB     DEF     GEN     BOTH    offby   
+  SET-BOUND             1       2       1       2       0       
+  MAP-BOUND             1       1       1       1       0       
+  UNRESOLVED            1       0       1       0       0       
+  CALL                  3       3       1       2       1       
+  Σ offby = 1   FAILS = 1   at: CALL
+
+  ── the SAME plants under G AS PUBLISHED (the uncrippled row) ──────────
+  |M_l| (members)       6       6       3       3       
+  interaction term = 0   Σ offby = 0   FAILS = 0
+
+  ── per-plant, per-label class (G′) ───────────────────────────────────
+  plant     PUB          DEF          GEN          BOTH         note
+  X1        CALL         CALL         ABSENT       CALL         THE INTERACTION SITE: generic direct tail over a default-parameter binding
+  N1        CALL         CALL         CALL         CALL         matched negative: argument resolves under BOTH bindingOfs, so G' never excludes it
+  N2        CALL         CALL         ABSENT       ABSENT       matched negative: nothing resolves, so G' still excludes — the cure is not "never exclude"
+  R1        SET-BOUND    SET-BOUND    SET-BOUND    SET-BOUND    regression plant, untouched by either cure
+  R2        UNRESOLVED   SET-BOUND    UNRESOLVED   SET-BOUND    cure D's own shape: a CLASSIFICATION-only move, membership unchanged
+  R3        MAP-BOUND    MAP-BOUND    MAP-BOUND    MAP-BOUND    a bound Map — untouched by either cure
+  R4        ABSENT       ABSENT       ABSENT       ABSENT       plain direct tail: excluded by the PUBLISHED needle at all four labels
+
+  ── cells ─────────────────────────────────────────────────────────────
+  HIT     P4  the harness is graded before it is used (G′ variant, 7 plants x 4 labels)
+             28 of 28
+  HIT     P1  HEADLINE: with G′ the MEMBERSHIP INTERACTION TERM is +1, not 0
+             |M_BOTH| 5 − |M_DEF| 6 − |M_GEN| 4 + |M_PUB| 6 = 1
+  HIT     P2  with G′, Σ offby = +1 and FAILS = 1 — the +1 sits at exactly one class
+             Σ = 1 · FAILS = 1 (CALL)
+  HIT     P2b that one class is CALL (registered reasoning: keyIndirect falls through to rec.sawParen)
+             offby CALL = 1 · nonzero classes: CALL 1
+  HIT     P3  UNCRIPPLED ROW: the same plants with G AS PUBLISHED give interaction 0 and Σ offby 0
+             interaction = 0 (|M| PUB 6 · DEF 6 · GEN 3 · BOTH 3) · Σ = 0 · FAILS = 0
+  HIT     P5  WHICH SITE carries it: X1 in/in/out/in, N1 in x4, N2 in/in/out/out
+             X1 in/in/out/in [CALL CALL ABSENT CALL] · N1 in/in/in/in · N2 in/in/out/out
+  HIT     P7  AGAINST MY FRAMING: D alone still moves NO membership under G′ (|M_DEF| = |M_PUB|)
+             |M_PUB| 6 · |M_DEF| 6 · diff none
+  HIT     P6  CORPUS REACH, measured: G′ moves ZERO real sites, and there are ZERO generic direct tails
+             corpus 1044 files · |M| G′ 130 vs published G 130 · only-G′ 0 · only-G 0 · generic direct tails 0
+
+  VERDICT: 8 HIT / 0 REFUTED of 8 cells.
