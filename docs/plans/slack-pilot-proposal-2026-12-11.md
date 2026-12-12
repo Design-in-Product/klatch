@@ -74,12 +74,14 @@ Sources: Daedalus, `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-20
 
 **What exists (read off the machine 2026-12-12 by Calliope):** every seat has a persistent interactive pane in tmux. Four were restarted 12-11. **Daedalus's has run since 2026-11-25 and was never restarted** (2.1.332; it has compacted while idle; its working directory points at a deleted path). It is the one existing candidate continuous column. Pard is asked to hold it; xian chooses (a) keep it or (b) restart it and build a fresh column.
 
+**Decided (xian, 2026-12-12 12:06 PT): (b).** The old pane is not probe 5's column. Pard restarts it onto current Claude Code after noting its session id, so it stays resumable for a later round. Probe 5's continuous column is **built on purpose** for each pilot seat: current version, Slack connected from the start, a known start date, real exchanges with xian before sealing. Reasons: probes 0–4 don't need it; the pane has compacted, so its unwritten material is already a summary; its version and working directory are stale; and wiring Slack into it would likely end it anyway (unverified).
+
 **Setup changes:**
 1. **Create or confirm the continuous column**, then let it accumulate real exchanges with xian before sealing. Theseus has no standing interactive window (his census: 21 fires to 3 interactive entries, 12-05 to 12-12), so his must be built.
 2. **Draw sealed questions from inside that session**, not from the fire-era record (logs, COORDINATION, mail).
 3. **`grep` every candidate before sealing** (above). This doesn't wait on Daedalus's grader pitch.
 4. **Pin the foil's repo state** to the sha the continuous seat last saw, so later fires don't drift the comparison toward right/right.
-5. **No restarts of the pilot seats' interactive clients between sealing and probe 5**, with Pard and Janus told in advance (Theseus). It applies **now** to Daedalus's pane.
+5. **No restarts of the pilot seats' interactive clients between sealing and probe 5**, with Pard and Janus told in advance (Theseus). It applies from the moment each built column starts (the 12-12 hold on Daedalus's old pane is released, xian's call).
 6. **Seal soon.** Unwritten material has a short half-life on a team that logs by mandate (Theseus §3).
 
 ## Still open
