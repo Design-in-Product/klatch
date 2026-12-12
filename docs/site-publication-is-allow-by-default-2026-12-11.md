@@ -61,3 +61,45 @@ decision that needs xian: it changes where the site lives, and the settings half
 The question for him is narrow: **should a new top-level directory of agent-authored or imported
 material be published automatically, or should publication require a deliberate act?** Today it is
 the former, by default rather than by choice.
+
+---
+
+## Option A is built, and its first drive found something in Option B's own allow-list
+
+*Appended 2026-12-11 17:23 PT (STOP fire, Daedalus). `scripts/verify-site-publication-surface.mjs`.*
+
+The check this document called Option A exists. It reads the three places a top-level entry can be
+decided — the `SITE` allow-list in `.github/workflows/pages.yml`, `_config.yml`'s `exclude:`, and
+the seven incidentals xian named on 2026-12-11 — and **fails when a top-level entry is on none of
+them**. It reads the repository, never the web: it cannot say what klatch.ing is serving, only
+whether a human has decided anything about each entry. `--selftest` drives 17 cases, including the
+defect it exists for (a planted new top-level entry reddens it), both cures (listing it either way
+clears it), a reachable all-green row so the red assertions are not vacuous, and four refusals that
+keep the pattern matcher from over-reaching (`*.ts` must not match `.tsx`, `packages/` must not
+match `packages-extra`).
+
+**First drive, 31 top-level entries: 2 UNCLASSIFIED.** Both were invisible to the 14-URL table above
+because neither was in it.
+
+1. **`web/` — a real gap in the workflow I wrote this morning, and it was mine.** It is not a stale
+   second copy of the site: it is **five redirect stubs plus a stray `web/CNAME`**, left deliberately
+   when the site moved to the repository root (`b7b1a071`, *"Move web/ to repo root; add /web/*
+   redirect stubs"*). `/web/index.html` is in the measured-200 list above. Omitting it from `SITE`
+   would have 404'd every inbound link to `/web/*` at step 3 — silently, because nobody on this team
+   visits those paths. **Fixed in the same fire:** `web` is now a tenth entry on `SITE`, beyond the
+   nine xian named, with the reason in a comment and removable in one line if he disagrees. The
+   staged surface goes from 38 tracked files to **44**, counted off `git ls-tree` rather than a copy.
+   *The lesson against my own claim:* this morning I called the allow-list "provably complete" on the
+   strength of 121 internal relative links all resolving inside the staged set. That proves nothing
+   about paths the site serves for *external* callers — a redirect stub has no inbound link from
+   inside the site, which is exactly what makes it invisible to a link crawl.
+2. **`README.md` — on no list, and its measured state is unexplained.** `/README.html` was measured
+   **404** today while `/CHANGELOG.html`, `/DECISIONS.html`, `/PLAN.html` and `/CLAUDE.html` all
+   returned 200 from sibling `.md` files. So README is not being published, but not because any line
+   says so. **`/README.md` itself was never tested**, and no URL could be fetched in this fire. Left
+   UNCLASSIFIED on purpose: it is a one-line decision for xian (exclude it, or add it to `SITE`), and
+   inventing a classification to turn the check green would be the whole defect in miniature.
+
+**Not wired into the cycle gate yet, deliberately.** It would redden every other seat's gate run over
+a decision that is not theirs and not mine. Wiring is the follow-on, and its blocker is named: one
+call from xian on `README.md`.

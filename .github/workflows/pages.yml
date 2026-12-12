@@ -42,6 +42,7 @@ on:
   #     - 'logo-preview.html'
   #     - 'blog/**'
   #     - 'assets/**'
+  #     - 'web/**'
   #     - 'CNAME'
   #     - '.github/workflows/pages.yml'
 
@@ -64,7 +65,13 @@ jobs:
           set -eu
           mkdir -p _stage
           # The published surface. Adding to this list is the deliberate act that publishing requires.
-          SITE="index.html styles.css llms.txt log.html dispatch-experience.html logo-preview.html CNAME blog assets"
+          # `web/` is five redirect stubs, not a second copy of the site: when the site moved to
+          # the repository root (`b7b1a071`, "Move web/ to repo root; add /web/* redirect stubs")
+          # the old paths were deliberately kept alive. Omitting it would 404 every inbound link
+          # to /web/* at step 3 of this rollout, silently. Found 2026-12-11 STOP by
+          # `scripts/verify-site-publication-surface.mjs` on its first drive; it is a tenth entry
+          # beyond the nine xian named, added for that reason and removable in one line.
+          SITE="index.html styles.css llms.txt log.html dispatch-experience.html logo-preview.html CNAME blog assets web"
           for p in $SITE; do
             if [ ! -e "$p" ]; then echo "MISSING from the repo: $p" >&2; exit 1; fi
             cp -R "$p" _stage/
