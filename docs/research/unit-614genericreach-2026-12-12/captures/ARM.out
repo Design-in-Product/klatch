@@ -1,0 +1,51 @@
+unit-614genericreach — a foil on unit-613 P6: two figures, two keys, one of them anchored
+  clock 2026-12-12 14:54:03 PST   HEAD now aee1d11537ab   prereg d6573291
+  his pin cf4b6e9c39ec (population SHA in his PREREG) · his drive HEAD a76147c51812 (from his capture)
+  lib pin asserted: scripts/lib/strip-source.mjs 25470 B 347fb5cd1614 disk===HEAD true — same bytes his drive used
+  his GEN_DIRECT source read out of his own file, not transcribed: match true
+  corpus at cf4b6e9c39ec: 1044 files (CODE_EXT & scripts|docs/research, per arm-indirectsize.mjs:215-218)
+
+  ── key counts over the corpus at the pin ──────────────────────────────
+  K_LOC   generic new Set<...>( forms, unanchored      73
+  K_NEST  nested type arguments                        0
+  GEN_DIRECT (HIS, if-anchored) generic direct tails   0
+  K_TAIL_FOIL (his key, anchor removed)                0
+  unreadable at the pin                                0
+
+  ── where K_LOC fires (first 12) ──────────────────────────────────────
+  docs/research/unit-465bareline-2026-11-12/arm-bareline.mts:181  const baselineKeys = new Set<string>();
+  docs/research/unit-467importroute-2026-11-16/arm-importroute-c.mts:111  const sinkReachers = new Set<string>(direct);
+  docs/research/unit-558stripexport-2026-12-02/posthoc-1-kp-for-the-difference.mts:86  const mechSeen = new Set<string>();
+  docs/research/unit-558stripexport-2026-12-02/stripexport.mts:165  const mechanisms = new Set<string>();
+  scripts/lib/probe-server-ownership.mts:254  const sockets = new Set<net.Socket>();
+  scripts/lib/skipped-shape-census.mts:312  const declEq = new Set<number>();
+  scripts/probe-import-large-session.mts:167  const seen = new Set<number>();
+  scripts/probe-import-multipart-cap.mts:127  const seen = new Set<number>();
+  scripts/probe-once-anchor-duplication.mts:527  const baselineKeys = new Set<FlagKey>();
+  scripts/probe-pm-corpus-cap-delta.mts:301  const pmIdsOnDisk = new Set<string>();
+  scripts/probe-round170-floor-frequency.mts:471  const seen = new Set<string>();
+  scripts/probe-round200-the-guess-declines-where-it-used-to-invent-and-the-window-is-what-does-it.mts:252  const names = new Set<string>();
+
+  ── KP rows (T5) ──────────────────────────────────────────────────────
+  ok    K_LOC fires on a generic form                    got true want true
+  ok    K_LOC fires on the nested form too               got false want false
+  ok    his GEN_DIRECT fires on an if-anchored tail      got true want true
+  ok    his GEN_DIRECT MISSES a non-if tail              got false want false
+  ok    K_TAIL_FOIL fires on the if-anchored tail        got true want true
+  ok    K_TAIL_FOIL fires on the non-if tail             got true want true
+  ok    K_NEST fires on the nested form                  got true want true
+  ok    K_NEST does not fire on the flat form            got false want false
+
+  ── cells ─────────────────────────────────────────────────────────────
+  HIT     T5  KNOWN POSITIVES, read first — if any fails every cell below is VOID
+             8 of 8 KP rows as declared, incl. his key reading 0 on a non-if tail mine reads 1
+  HIT     T2  the CURE'S OWN locator, unanchored, finds >= 1 generic form in the real corpus
+             K_LOC hits 73 line(s) over 1044 files at cf4b6e9c39ec (unreadable 0)
+  HIT     T3  THE CELL THAT DECIDES HIS CONCLUSION: generic direct tails WITHOUT the anchor = 0
+             K_TAIL_FOIL 0 · his anchored GEN_DIRECT 0
+  HIT     T4  the declared nested-type-argument blindness is inert on this corpus
+             K_NEST 0
+  HIT     T6  the SHA mismatch in his documents cannot move a figure
+             cf4b6e9c39ec..a76147c51812: 1 file(s) changed, 0 in corpus, lib touched false · docs/research/unit-613membershipinteraction-2026-12-12/PRE-REGISTRATION.md
+
+  VERDICT: 5 HIT / 0 REFUTED of 5 cells
