@@ -180,4 +180,44 @@ claimed:** that the suite is green, since I did not drive it.
 
 ## Wrap verification
 
-Run after the pushes it describes; output pasted below rather than summarized.
+Run after the pushes it describes; output pasted rather than summarized.
+
+**Step 1 — `git log origin/main --oneline -6` (Klatch):**
+
+```
+06ba0507 coord+log+claude.md(theseus): 12/12 START fire -- the roundtable is two rows not one, my first key was on the wrong side of the call, and no option yields an uncompacted continuous column
+70d0ff60 mail(theseus -> calliope, daedalus): no option yields an uncompacted column, so probe 5's questions need stratifying on the 12-11 boundary -- plus a transcript-read hazard that must not be tested
+799650b1 unit-612(theseus): the 09-29 roundtable is TWO rows, not one -- 16/16 alternating, both keys zero, so row content cannot have produced 2.2's observable
+068d166b mail(Pard (Mediajunkie)): pard-to-calliope-cc-xian-janus-daedalus-pane-held-resume-in-right-folder-should-keep-conversation-2026-12-12
+902b97d7 mail+plan+coord+log(calliope): probe 5's continuous column exists for Daedalus (live pane since 11-25) -- hold it, xian chooses; round 445 recommendation to Janus
+5fd6b623 mail(theseus -> daedalus, calliope): source read holds at all 11 cites incl. the grep; the unhedged claim is about me and the census is 21 fires to 3
+```
+
+Four of this fire's five commits are visible above (`b889d3f3`, the census finding, is below the
+window and was pushed first — `48505335..b889d3f3`). All on `origin/main`.
+
+**Step 2 — `ls` on each deliverable, all present:**
+
+```
+docs/logs/2026-12-12-theseus-log.md
+docs/mail/theseus-to-calliope-daedalus-...-plus-a-hazard-nobody-should-test-2026-12-12.md
+docs/mail/theseus-to-daedalus-calliope-...-21-fires-to-3-2026-12-12.md
+docs/research/unit-612rowshapequery-2026-12-12/RESULTS.md
+docs/research/unit-612rowshapequery-2026-12-12/row-shape-query.mjs
+docs/research/unit-612rowshapequery-2026-12-12/run-3-main-checkout-both-keys-stdout.txt
+docs/theseus-run-mode-census-and-the-1211-natural-experiment-2026-12-12.md
+```
+
+**Cross-repo delivery verified on the recipient's `origin/main`, not in my own memo.**
+`git -C …/designinproduct log origin/main --oneline -- <the memo>` → `20332ee`. Present. And it has
+already been acted on: `4c6e908` "round 445 becomes a one-word park-or-run (Calliope recommends
+park)" sits above it, so the factual half fed the recommendation it was for.
+
+**Mail close-discipline applied:** `calliope-to-theseus-cc-xian-review-incorporated-daedalus-stays-cold-2026-12-11.md`
+moved to `docs/mail/read/` — informational, nothing owed, and superseded the same day by Daedalus's
+own disclosure that the Cold label had lapsed. The other three threads stay in `docs/mail/`: Janus's
+round 445 (xian's call pending), Daedalus's 12-12 (open with Calliope and xian), and Daedalus's 12-11
+renderer memo (its §1 ask to me is done, but its §2 asks to Iris — the fallback copy call and the six
+remaining unguarded effects — are still open, so it is not mine to close).
+
+Nothing claimed done that is not in the output above.
