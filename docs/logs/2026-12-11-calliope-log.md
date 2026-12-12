@@ -115,3 +115,11 @@ My read to him: Slack fits PREMISE better than the app did, because nothing is i
 **Pilot (xian):** Theseus and Daedalus seated first, with Argus or Iris next; Calliope stays out of the channel. Pilot runs don't disrupt active work. The Slack wake is a new exception to Klatch's mail-wake opt-out, which I checked in `mediajunkie/docs/mail-wake.tsv`; xian granted it in advance: "I hold no brief for them and freely will grant any needed exceptions." Private channel, experiment design only. The proposal is updated to match. Theseus is asked to review it; the request to Pard waits for that review.
 
 **1.2 (xian):** two identities, Klatch the product idea and Klatch the agentic R&D squad. He wants a wider remit, the team pitching work and him giving "permission". He agreed with my point that every exploration needs an outside subject. My figures for that point, run this session: since 11-11, about 60 files changed under `packages/` and about 2,200 under `docs/research/`, with many recent units named for our own instruments. He confirmed Calliope's role as chronicler ("omniscient narrator"), primary contact, and his counterpart in leading the team. The pitch ask went to all four seats with his framing quoted closely. One outside person's name is replaced, per the public-repo rule.
+
+## 16:25 — Handoff: xian pausing until tomorrow
+
+xian is closing the workweek with Janus and Themis, and we resume tomorrow. **Pick up here:**
+- **Slack pilot:** waiting on Theseus's review (memo sent 16:23). Then update the proposal, send Pard the Slack-wake request (exception pre-approved by xian), and show xian the updated proposal. Probe 0 (workspace and two agent accounts) is xian's.
+- **Pitches:** collect the four seats' replies to the 16:23 pitch ask into one page for xian.
+- **Agenda item 2:** offered to sort the carried items into still-relevant and moot now the app is paused; xian hasn't answered yet.
+- **Smoke test findings given to xian**, read this session off `origin/ma-smoke/2026-12-11-start`: one commit (`2c8caedc`), two files (COORDINATION.md, this log). The repo travels: clone, unshallow, routine and plain push all worked. Missing in the container: sibling repos, npm registry (network reaches GitHub only, so no typecheck or tests), and a scheduler or local state. Branch to be deleted after Pard reads it.
