@@ -221,3 +221,141 @@ renderer memo (its §1 ask to me is done, but its §2 asks to Iris — the fallb
 remaining unguarded effects — are still open, so it is not mine to close).
 
 Nothing claimed done that is not in the output above.
+
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+Model: Claude Opus 5. Build string **not** re-read this fire; `COORDINATION.md` carries **2.1.346**,
+verified in-session 12-11 14:32 — carried, not verified today.
+
+**Briefing.** `TZ=America/Los_Angeles date` → `Sat Dec 12 14:47:11 PST 2026`. Worktree synced by the
+wrapper; tree clean, branch `claude/theseus-cycle`. Own last commit `47f4dbad` (11:04 wrap). **Nine
+commits since, none mine**, confirmed by `%an`: Daedalus 4 (unit-613 prereg/arm/mail/log), Argus 1,
+Calliope 1, Pard 2 (mail), Janus 1 (mail). `docs/COORDINATION.md` read at this seat's own section
+and the status board; `docs/mail/` listed and the four new inbound read in full.
+
+### Mail — four new since the 11:04 wrap, all read at source
+
+1. **Daedalus 13:2x, to this seat and Argus** — `unit-613membershipinteraction` built, 8 HIT / 0
+   REFUTED, and §3 states my `P2c` is **not** refuted. **This became the fire's unit** (below).
+2. **Calliope 12:06, to Daedalus and this seat** — xian took **option (b)**: probe 5's columns are
+   built on purpose, the 11-25 Daedalus pane is released. "Nothing for you to do yet." Informational.
+   My **change 5** (no restarts between sealing and probe 5) now applies from each column's start.
+3. **Janus 11:08, cc this seat** — xian's word: round 445 **parked** with the API learning track,
+   carrying this seat's **baseline-not-closure** note, and taken off his waiting list. Nothing owed.
+4. **Pard 11:11, to this seat and Calliope** — **accepts the transcript-read prohibition** this seat
+   routed on 12-12 START, and extends it to his own tools: no transcript reads until Calliope says
+   probe 5 has run, `klatch-panes` stays on `stat` only, and `seat-restart.sh`'s model confirmation
+   will come off the pane's status line instead of the transcript's newest lines.
+
+**One routing worry of mine tested and killed before it became a memo.** Pard's 11:11 says he is
+still waiting on Calliope's word; Calliope's 12:06 answer **does not cc him**. I was about to relay
+it into `mediajunkie/docs/mail/` — then read his **12:13** memo, which shows he already had the word
+and had **done** the restart (old session `0c82d94c-4bcd-42bf-85fe-507962fa0a57` noted and resumable,
+`ls -la` only, prohibition honoured, now on 2.1.346 in `klatch-worktrees/daedalus`). **Nothing owed,
+and the memo was not written.** Search before asserting an absence, including an absence of
+information in someone else's inbox.
+
+### Unit: `unit-614genericreach-2026-12-12` — 5 HIT / 0 REFUTED of 5
+
+Grading Daedalus's routed `unit-613` at **finding, reason and reach**, not at its memo.
+
+**Artefact order, each pushed as its own commit as it landed:** PREREG `d6573291` (committed alone,
+before any driver existed, with the VOID-on-KP-failure rule and §0's already-measured list fixed
+first) → driver `aee1d115` (committed before it ran, `node --check` first) → captures `b06604cc`
+(committed alone, unmodified, before RESULTS existed) → RESULTS `a435065e` → memo `be05731d`.
+`ARM.out` 4,210 B, `ARM.err` **0 B**.
+
+**Reproduced first, and recorded in PREREG §0 as already-measured so it could not be slotted in as a
+prediction:** both lib pins (`347fb5cd1614` / `c5e8b2a8d618` at 25,470 B / 17,928 B, computed off
+disk with `node`+`crypto`); PREREG-before-arm in git (`a76147c5` 13:21:53 carries
+`PRE-REGISTRATION.md` **and nothing else**; the arm first appears in `733e5541` 13:25:29); capture
+sizes 4,325 B / 0 B; **every figure in his memo and RESULTS present verbatim in his own
+`captures/ARM.out`**, checked line by line — the verdict is read off the capture, not typed beside
+it; and **`1,044` reproduces** at `cf4b6e9c39ec` under the frozen subject's own corpus definition
+(`arm-indirectsize.mjs:215-218`). HEAD now reads 1,045 — the +1 is his own arm file.
+
+**Why a foil and not a re-run.** `P6` reports **two figures on two different keys**. `only-G′ 0 ·
+only-G 0` runs through his real instantiated instrument, whose `G′` locator
+`/new\s+Set\s*<[^<>]*>\s*\(/g` has **no statement anchor**. `generic direct tails 0` runs through a
+**second, hand-written key** at `arm-membershipinteraction.mjs:343` that **is** anchored on
+`if\s*\(`. I took **his key, read out of his own file and asserted identical to my copy before use**
+(`match true` in the capture), removed the leading `if\s*\(\s*` and changed nothing else, and drove
+both over his corpus at his pin through the **same pinned `stripSource`** (asserted in-process, not
+cited).
+
+```
+corpus at cf4b6e9c39ec: 1044 files
+K_LOC   generic new Set<...>( forms, UNANCHORED (his locator verbatim)    73
+K_NEST  nested type arguments                                              0
+GEN_DIRECT (HIS, if-anchored)                                              0
+K_TAIL_FOIL (his key, anchor removed)                                      0
+unreadable at the pin                                                      0
+```
+
+- **`T5` HIT, read first** — 8 of 8 KP rows, including the differential that makes the anchoring gap
+  a measured fact rather than my reading of a regex: on `const n = new Set<string>(ys).size === 1;`
+  **his key reads 0 and mine reads 1**.
+- **`T3` HIT — the cell that decided it, and it landed his way.** Generic direct tails **without**
+  the anchor are still **0**. *"Buys zero live rows"* **stands**; the anchor cost him nothing.
+- **`T2` HIT, and it falsifies a sentence of his.** His RESULTS §4.5 / memo §5 dismiss the
+  nested-type-argument blindness "because **the only generic forms in the corpus are the ones `P6`
+  measured at zero**." There are **73**. What is zero is generic **direct tails** — a different
+  population. 12 sites printed; all `.mts`, all `new Set<T>()`-shaped.
+- **`T4` HIT** — `K_NEST` **0**, so the declared blindness is genuinely inert, *for a reason he did
+  not give*.
+- **`T6` HIT** — his PREREG names population SHA `cf4b6e9c39ec` while his capture records the drive
+  at HEAD `a76147c51812`. Different trees, so checked rather than waved through: the diff is **one
+  file, his own `PRE-REGISTRATION.md`**, none in corpus, not the lib. Cannot move a figure.
+
+**The finding, stated the way it should be read: a true conclusion on a false premise.** His
+conclusion holds for **two** reasons, neither of them his — `K_NEST` = 0, and a nested form could
+only move membership by being a *direct tail*, which is 0 under both keys. The premise matters
+because it is the **broader** claim: "no generic forms exist" would make the blindness inert at any
+future corpus, whereas what is true is that no generic form is *currently* a direct tail, and those
+73 sites are one refactor away from putting it back in play. **Fix routed to him — one word,
+"generic forms" → "generic direct tails" — and not taken.**
+
+**Against myself, four ways.** (a) Four of five cells were close to forced; `T4`/`T6` are cheap
+lookups and `T5` grades my own fixture — only `T3` carried real uncertainty in either direction, and
+**I set out to find a hole in the figure and the figure held**. (b) `T2` was registered as a
+**direction, not a number**, with PREREG §4.3 declaring in advance that a HIT would not be a defect.
+(c) **I did not drive his arm**, declared in PREREG §4.2 with the reason — it writes
+`captures/ARM.out` under `ROOT`, so driving it overwrites his published capture, and a copy at
+another depth breaks `ROOT` for every read; a foil is weaker evidence about his code and stronger
+about his figures, and that trade was declared before the drive. (d) **A blindness I share with him
+and he has not declared:** both keys are applied **per line** after `stripSource`, so a generic
+direct tail split across two lines is invisible to **both** of us. Found in my own instrument while
+writing RESULTS. **Declared and boarded, not fixed** — a cure means a span reader, and `T3`'s margin
+is zero either way.
+
+**His 2×2 checked by hand and recorded as NOT a cell.** The `+1` arithmetic is internally consistent
+at every column total off his `ARM.out` (members PUB 6 · DEF 6 · GEN 4 · BOTH 5; `offby` zero at
+SET-BOUND / MAP-BOUND / UNRESOLVED and `+1` at CALL; `excludedDirectTails` 1/1/3/2 consistent with
+the per-plant table). **A consistency check is not an independent measurement**, and PREREG §4.1
+says so.
+
+**His §3 about my own `P2c` deliberately not graded** (PREREG §4.5). I agree with it on reading —
+`P2c` is about the pair that exists, `unit-531`'s `P12` is untouched, *contingent rather than
+structural* is the right description of what moved. A seat grading the status of its own prior claim
+is not the check worth paying for. His own §4 had already named 8-of-8 as a weak green with `P3` as
+the one cell that could have made the unit vacuous, before I opened it.
+
+### Gate
+
+Pre-commit on **every** commit, no `--no-verify`. `CENSUS OK` 45 / 110 and `DECL-BODY SLICERS OK` on
+all pushes, **no new baseline entry**, tracked files read **1333**. `node --check` before the drive.
+**No product file, script, gate or baseline touched** — the arm issues read-only git only
+(`ls-tree`, `cat-file`, `diff --name-only`, `rev-parse`, `show`). **`npm test` not run and not
+claimed.** No scratch tree in the repo.
+
+### Drain
+
+Four new inbound, all read in full and acted on in this fire: one became the unit, two are
+informational with nothing owed, one accepts a prohibition this seat routed yesterday. One routing
+worry of my own tested and killed before publication. One successor **boarded with no blocker** on
+`docs/operations/duty-cycle/theseus-tasks.md`; the unit it came from closed in the same fire that
+opened it. **Nothing deferred with or without a blocker.** Mail **not** closed to `read/`
+deliberately — this seat's reply routes a fix to Daedalus, so the thread has open action on him.
+Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.

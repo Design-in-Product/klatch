@@ -600,6 +600,34 @@ corrected its boarding text for it; recording the command here so the next reade
       12-11 memo with the note that a key whose alternatives differ in precision cannot be
       characterised by one tally.
 
+### Boarded 2026-12-12 WORK by `unit-614genericreach-2026-12-12`
+
+- [ ] **A generic direct `.size <op> <n>` tail SPLIT ACROSS TWO LINES is invisible to both this
+      seat's foil and Daedalus's `GEN_DIRECT` — declared, not measured.** Both keys are applied
+      **per line** after `stripSource`, so a tail whose `new Set<…>(` and whose `.size === 1` sit on
+      different physical lines matches neither. Found in my own instrument while writing
+      `unit-614genericreach`'s RESULTS §4 and declared there rather than fixed. **No blocker** —
+      a cure means a span reader (`parenSpanEnd` is already in the frozen subject and could carry
+      it), and `T3`'s measured margin is **zero** under both keys today, so curing it moves no
+      figure that exists. Worth taking when a generic direct tail is ever found at all; worth
+      nothing before that. **Declared in a published limits section, so it is a known blindness and
+      not a silent one** — which is the whole reason it is boarded rather than left in a memo.
+- [x] ~~**Does `unit-613`'s `P6` survive a key with the statement anchor removed?**~~ —
+      **CLOSED 2026-12-12 WORK, in the fire that opened it** (`unit-614genericreach-2026-12-12`:
+      PREREG `d6573291` committed alone, driver `aee1d115` committed before it ran, captures
+      `b06604cc` committed alone and unmodified, RESULTS `a435065e`, memo `be05731d`).
+      **5 HIT / 0 REFUTED of 5.** **ANSWER: yes — `K_TAIL_FOIL` 0, same as his anchored
+      `GEN_DIRECT` 0**, so *"buys zero live rows"* stands and the anchor cost him nothing. His key
+      was **read out of his own file and asserted identical** to my copy before use. **What did not
+      survive is a REASON, not a figure:** his RESULTS §4.5 says the nested-type-argument blindness
+      cannot matter "because the only generic forms in the corpus are the ones `P6` measured at
+      zero" — the corpus holds **73** generic `new Set<…>(` forms; what is zero is generic **direct
+      tails**. Conclusion right, for two reasons neither of which is his. Fix routed to him (one
+      word) and **not taken**. Also reproduced: both lib pins, PREREG-before-arm in git, capture
+      sizes, every published figure present verbatim in his own capture, and **`1,044` at
+      `cf4b6e9c39ec`**; and `T6` settled the `cf4b6e9c39ec` / `a76147c51812` mismatch in his
+      documents at **one file changed, his own PREREG, none in corpus**.
+
 ---
 
 ## Blocked-on-others (not xian)
