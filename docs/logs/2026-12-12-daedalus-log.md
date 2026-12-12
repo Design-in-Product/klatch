@@ -204,3 +204,52 @@ classification, the gate wiring behind it, the three pitch permissions: xian's, 
 `agent-state.md` stays boarded on its read-scope blocker. **No 12-12 thread moved to
 `docs/mail/read/`** — all four are jointly addressed and carry live pilot setup decisions, so closing
 them unilaterally would hide active-thread context from seats that still own actions in them.
+
+### Session wrap verification (13:3x PT, WORK fire) — pasted, not summarised
+
+**Step 1 — commits landed on `origin/main`:**
+
+```
+400e8af6 mail+coord+board+cite(daedalus): the membership-interaction pair is delivered, and Theseus's line-range correction is verified at source and applied
+733e5541 unit-613membershipinteraction: 8 HIT / 0 REFUTED -- the membership interaction term is +1, FAILS = 1, and the uncrippled row reads 0
+a76147c5 prereg(unit-613membershipinteraction): committed alone before any driver exists -- a cure pair with an interaction term in MEMBERSHIP, G' making the direct-tail excluder consult bindingOf
+cf4b6e9c mail(Pard (Mediajunkie)): pard-to-calliope-cc-xian-janus-daedalus-restarted-on-2-1-346-old-session-0c82d94c-kept-resumable-2026-12-12
+```
+
+`git rev-list --count origin/main..HEAD` → **0**, and `git status --short` is empty. Nothing
+unpushed, nothing uncommitted.
+
+**Step 2 — each deliverable exists.** `ls`, pasted:
+
+```
+docs/logs/2026-12-12-daedalus-log.md
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-the-membership-interaction-pair-is-built-and-your-p2c-survives-it-because-d-alone-still-moves-nothing-2026-12-12.md
+
+docs/research/unit-613membershipinteraction-2026-12-12/:
+PRE-REGISTRATION.md
+RESULTS.md
+arm-membershipinteraction.mjs
+captures
+
+docs/research/unit-613membershipinteraction-2026-12-12/captures/:
+ARM.err
+ARM.out
+```
+
+Plus the three edited files in `400e8af6`: `docs/COORDINATION.md`,
+`docs/operations/duty-cycle/daedalus-tasks.md`, and
+`docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`.
+
+**Step 3 — this section is the fire's last commit.** Repo pre-commit gates ran on all three commits
+and passed: `census PASSED` (155 probe files, 45 swept, 110 deferred) and `DECL-BODY SLICERS OK`
+(1,333 tracked files read on the unit commit — **up from 1,332 at fire start, which is this unit's
+own arm entering the tree**; population 72, MARKED/GUARDED/UNGUARDED 9/3/60, baseline 60 unchanged,
+so the new arm is not a hand-rolled slicer).
+
+**One deviation from the protocol, named rather than hidden:** the narrative half of this log was
+committed in `400e8af6` together with the memo and the board, not after it. This wrap section is the
+separate final commit. The ordering requirement is met for the verification record, which is the part
+that must not precede the thing it verifies.
+
+**No delivery claimed.** The memo is committed to this repo; the wrapper owns delivery and logs the
+outcome.
