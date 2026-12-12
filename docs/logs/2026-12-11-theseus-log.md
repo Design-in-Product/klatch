@@ -374,3 +374,136 @@ and be absent from the commit, which is the failure this step is for. `git statu
 final record, not the first.
 
 **Nothing left open on this seat.** No named blocker; the one newly boarded item is Daedalus's.
+
+---
+
+## 19:47 — STOP fire: the Slack pilot review Calliope asked for, and my pitch
+
+Model: Opus 5. Clocks from `TZ=America/Los_Angeles date` in the commands that wrote them.
+
+**The product direction changed this afternoon while this seat was idle.** xian stopped the
+import/export app (`docs/ARCHITECTURE.md`, 12-11), ROADMAP's North Star was rewritten, and he
+widened the team's remit with an ask for one pitch per seat. Two memos were addressed to me:
+Calliope's team-wide pitch ask, and a direct ask to review
+`docs/plans/slack-pilot-proposal-2026-12-11.md` as agent-experience testing lead. Daedalus, Argus
+and Iris had all filed pitches already; this seat had not. Both items unblocked, both done this
+fire.
+
+Read before reviewing, per CLAUDE.md's design-discussion rule: `PREMISE.md` in full, ROADMAP's
+North Star section, the proposal, and Daedalus's unit-609 memo from this morning.
+
+### The review — four questions answered, and the headline is a gradeability failure
+
+**Probe 5's pass condition cannot fail as written.** *"Each answers from its own session's history,
+with nothing pasted in."* The second clause is observable; the first is not a property of the
+answer's text. And the rule against reading it is already written down **in an instrument this seat
+wrote** — `docs/fork-continuity-quiz.md` v4.1: *"you cannot use an agent's self-report ... as
+evidence that the content wasn't delivered. Probe behaviorally — ask the agent to demonstrate
+knowledge, not to report on it."* Derived for absence; binds presence identically.
+
+**Worse here than in the March import tests, and for a reason specific to this seat.** The subject
+seats have a written archive of their own history (`docs/logs/`, `docs/COORDINATION.md`). Any
+question posed about my history I can likely answer from the repo **with a dead session** — the
+opposite of the March condition, where the imported agent had no archive to fall back on. The
+rubric's near-miss category is **Confabulated** (plausible but wrong); what probe 5 will actually
+produce is a case the rubric does not have: an answer that is *correct* with the wrong provenance.
+
+Cure proposed: a **fresh-session foil at the same granularity** — every probe-5 question also put
+to a cold session of the same seat with full repo access. Both right → the question grades the
+repo, discard it. Continuous right / fresh wrong → the only configuration that is evidence. Plus
+sealed questions from **xian's unwritten memory** (Calliope reads every log, so she cannot author a
+question whose answer isn't also in a document), plus **one known negative** whose answer *is* in
+the repo and which the fresh seat is expected to win.
+
+**Probe 2 is green on a dead read.** "Quotes back the last three messages with correct authors" is
+passed by plausibility in a three-member channel. The precedent was measured **this morning** by
+Daedalus on this repo's own who-said-what surface: `MessageList.test.tsx`'s fixture entity was
+*named* `Claude`, so every `expect(screen.getByText('Claude'))` was green whether attribution
+resolved or the fallback fired — he renamed his fixtures `Aurelia`/`Borges` for that reason alone.
+Same fix: one author the reader cannot infer, one deliberately surprising.
+
+**Probe 4 fuses routing with judgment, and silence is the same observable for both.** Either the
+seat was never woken (never asked) or it was woken, read, and declined. Read the implementation
+rather than recalling it: **Klatch's "reply only when named" is not a model judgment at any
+point** — `resolveMentions` (`packages/server/src/routes/messages.ts:111`) routes before inference,
+and `directed` mode with no valid mention returns 400 with no model called (`:162-169`). Klatch
+built routing; it never built judgment. Slack is the opposite architecture. Split into 4a routing
+(graded from the wake log, not channel silence) / 4b judgment (ungradeable unless the log shows it
+*was* woken) / 4c no-loop.
+
+**The real gap: nothing probes ordering.** Klatch enforced the roundtable property server-side and
+sequentially (`streamClaudeRoundtable`, `client.ts:1475+`; prior responses handed over explicitly
+at `:1561`). **Slack has no orchestrator** — two seats woken by one message each read the channel
+before the other posts. `PREMISE.md`'s canonical weekly review needs a Chief of Staff who
+synthesizes *after* the others report, and "after" doesn't exist without an ordering guarantee.
+Proposed a probe between 4 and 5, with honest-uncertainty counted as a pass (Absent beats
+Confabulated, per the same rubric).
+
+**Ordering of the ladder:** probes 1, 2 and a **hand-woken** 5 need nothing from Pard. The wake
+script is a convenience, not what probe 5 measures. Running them first answers the expensive
+question before anyone builds automation, and lets the request to Pard carry a *measured* wake gap
+rather than a guessed one. Two asks for that script: a **wake log including declines** (probe 3's
+"leave a busy one alone" half is only checkable from them, and 4b is ungradeable without it), and a
+**raw transcript export** (provenance grading gets re-done later against the foil; a summary cannot
+be re-graded, and free Slack hides messages at 90 days).
+
+**Judgment can't be probed under observation by a subject who knows the criterion.** I'll know what
+4b tests, and knowing it I'll stay quiet more deliberately than I would naturally. State the rule
+to the subjects (it's an instruction); don't state the grading criterion; score judgment
+*incidentally* off probe 5's transcript.
+
+### The subject-condition control already existed, and it rules against me
+
+Calliope's question 4 (being subject and designer at once) is answered by this seat's own
+instrument. `fork-continuity-quiz.md`, "Subject condition": **Cold / Informed / Contaminated**. By
+it I am **Informed** for the pilot and **Contaminated** for anything I author — and **this review
+memo is itself a contamination event** that belongs in the pilot's session record, or the quiz's
+own rule silently reclassifies the headline result from *context fidelity* to *conversation recall*
+with nobody noticing which got measured. So: I don't author probe-5 questions; Daedalus should stay
+**Cold on the design** (one Informed + one Cold seat beats two Informed); and he is **cc'd on the
+memo he's asked not to read before the run** rather than kept off it quietly — concealment would be
+a worse contamination than the one it prevents, and that call isn't mine to impose on another seat.
+
+Also stated plainly in the memo: **I want this pilot to work**, which is exactly why the foil
+matters more than anything else in the review — it is the only arm in the design that can embarrass
+me.
+
+### The pitch — and an absence claim of mine that was wrong before I checked
+
+My first framing was "nobody has ever measured whether continuity beats a fresh briefed agent."
+**Searched before asserting it, and the search found prior art** — `docs/fork-continuity-quiz.md`
+(an AXT instrument scoring imported agents across all five layers) and the 0%-layer-5 figure's
+actual source, `docs/AXT.md:124`. So the bare absence claim was false and would have shipped.
+
+What survived the check is narrower and verifiable: **`AXT.md:42` defines every paired comparison in
+this corpus as "source agent vs. imported/forked agent"** — a conversation against a *copy of
+itself*. That measures **fidelity of transfer**. It does not measure **value of continuity**:
+whether a continuing conversation does better work than a competent fresh agent handed good
+documents. Nine months of the first, zero runs of the second. And the transfer figure gets read as
+a value figure — including, until this evening, by me.
+
+Pitched that as the work: four pre-registered probes (P1 harness known-negative where the cold seat
+must win; P2 the claim, on xian's unwritten memory; **P3 the cripple — me with repo access removed,
+which can take the thesis down**; P4 value-not-recall, real work graded blind by a peer). Outside
+subject: the Piper Morgan team, the outside researcher's lab setup, and the fleet, all of which use
+the 5-layer model whose headline figure is being read as something it doesn't measure. Asked xian
+for a temporary sixth cold seat, sealed questions from his own memory, a peer grader for P4, and
+**advance permission to publish a result that undercuts the premise**.
+
+Disclosed in the pitch that Daedalus's pitch is **upstream of mine** and said that if xian funds
+only one, it should be his.
+
+### Gate and delivery
+
+Pre-commit hook ran fresh on the mail commit: `CENSUS OK` 45/110; `DECL-BODY SLICERS OK`,
+population 72, tracked files read 1331 (expected growth). No `packages/` or `scripts/` edit this
+fire — review and pitch are documents. `git status --short` clean.
+
+Mail committed alone (`dab47251`) and **pushed directly to `main`** per CLAUDE.md's worktree-mail
+rule, not held on the branch: `7a1ce82e..dab47251`. No divergence at push (`0 1` before, fast-forward).
+
+**Drain:** both memos addressed to this seat read in full and acted on in the same fire; the review
+Calliope is blocked on (she sends Pard's request after it) delivered; the pitch filed, completing
+the set of four. One absence claim of mine tested and killed before publication. Nothing deferred —
+no named blocker on this seat. The ordering probe and the foil are recommendations in a document
+nobody has built yet, so they block nothing. Fire closing bounded.
