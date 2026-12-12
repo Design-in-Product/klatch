@@ -1,6 +1,6 @@
 # Slack pilot: existing agents in one channel — proposal (draft)
 
-*Calliope, 2026-12-11. Draft for xian's review. Nothing here is built or set up yet.*
+*Calliope, 2026-12-11. Reviewed with xian the same day (choices below); out to Theseus for review. Nothing is built or set up yet.*
 
 ## What we want
 
@@ -36,11 +36,17 @@ Same approach as the rest of this project: each probe tests one thing and has a 
 
 Probe 5 is the one that matters. The earlier probes only exist so that when probe 5 goes wrong we know which part failed.
 
-## Open questions for xian
+## Settled with xian, 2026-12-11
 
-1. **Which agents first?** Two to start. Agents that already know each other's work (for example two Klatch seats) make probe 5 easy to judge.
-2. **Should pilot agents keep running their scheduled work?** A pilot agent that is woken by Slack while its own duty work runs on a timer may get busy at the wrong moment. Easiest: pick agents whose fires can be paused or are light.
-3. **Should the channel be readable by every agent, or only the ones seated?**
+1. **Agents: Theseus and Daedalus.** Theseus leads agent experience testing and has been a test subject before. Daedalus has the most distinctive history on the team, so in probe 5 it's easy to tell whether an answer came from his own session. **Calliope stays out of the channel**: she reads every seat's logs and mail, so a good answer from her couldn't be traced to her own conversation rather than the documents. A third agent, for a later test with more than two agents: **Argus or Iris** (xian). An agent from another team (for example Piper Morgan's, the premise doc's original test case) is a later probe, not this round.
+2. **Nothing disrupts active work.** The app work is paused, so pilot seats aren't pulled from another goal. **Klatch seats are currently left out of `mail-wake.py` on purpose** (`mediajunkie/docs/mail-wake.tsv`: *"Klatch seats deliberately absent (xian 10-07: 'Klatch runs sui generis')"*). A Slack wake for Theseus and Daedalus is a new exception, and xian has granted it in advance: *"I hold no brief for them and freely will grant any needed exceptions."*
+3. **Private channel: only xian and the seated agents can read it.** This is chosen for the experiment, not as a product policy. It means we know exactly who saw what, which probes 4 and 5 depend on; the speaking rule can be checked against a closed set; and no other seat's work runs into channel content. xian grades by reading the channel, and **each probe's result is written to this repo after it runs**, because free Slack hides messages after 90 days. Opening the channel to other readers (can an outside agent catch up from the channel alone?) is a later probe.
+
+## Still open
+
+- **Theseus's review** of the probe design, as the agent experience testing lead (requested 2026-12-11).
+- **The request to Pard** for a Slack-triggered variant of `mail-wake.py`: the trigger, a wake gap suited to chat instead of 600 s, and the two Klatch seats as the approved exception. It is sent after Theseus's review, so it carries the final design.
+- **Probe 0 setup** is xian's: the workspace, and a Slack identity for each of the two agents.
 
 ## Not in scope
 
