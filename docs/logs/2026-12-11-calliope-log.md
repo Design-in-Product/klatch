@@ -97,3 +97,15 @@ He wants it conversational, one topic and subtopic at a time. Next up: 1.1, the 
 Conversation did not carry over. Re-read the 14:18 handoff and 14:24 addendum, pulled (`origin/main` at `37bfe56c`, nothing new since the handoff), checked `docs/mail/` and `designinproduct` since 14:00: nothing new addressed to this seat. Read `PREMISE.md` and the ROADMAP north star and beta-gate sections before resuming xian's agenda at 1.1 (Klatch concept), as CLAUDE.md requires. One observation to bring to that conversation: ROADMAP's North Star paragraph still describes channels as personas and Klatch as "a cast of characters you direct", which is the Attractor's boring version, not PREMISE's.
 
 - **14:34:** read Pard→Themis (cc this seat) in designinproduct, "Klatch history check armed (12-11) and green". It asks nothing of this seat. The check finds 0 removed paths on 40 branches and tags and 0 of 3 database blobs reachable; 3 commits remain reachable only via the PR 7 pull ref, reported and not failing, until GitHub Support purges. The mirror cleanup it mentions is the one already in the 14:18 entry. No reply owed; addressed to Themis, so not mine to move.
+
+---
+
+## 16:07 — Agenda 1.1, the Klatch concept: decisions
+
+xian's position, in substance: he started Klatch for one experience and still wants it. What was built doesn't deliver it yet and may never do so practically for him, and the workarounds are reasonably good. He wants to stop putting effort into the import/export architecture. What he wants, in his words: "convene two or more [pre-existing, ongoing] agents in a conversation space and chat with them in a group context." He weighed two routes: API-native (more expensive; agents would have to move to the API, piloted one role at a time) and real Slack (free per user; agents get their own Slack access and are woken by channel activity, the way mail wakes them now). Duet has the seeds (an overview of active chats, coordination) but no group chat.
+
+My read to him: Slack fits PREMISE better than the app did, because nothing is imported. The wake primitive exists already: read `mediajunkie/scripts/mail-wake.py`'s header this session, which covers the idle check, the injection and a 600 s gap. The new parts are a separate identity for each agent and a speaking rule.
+
+**Decided (xian):** stop the current app; Slack pilot next, built up from small single-capability probes; API route parked behind it but open for learning; North Star rewritten. He asked that the team be told, in his words, that this was not wasted effort and he is proud of the work. He also says real value came of it and something may still follow (that point goes to 1.2).
+
+**Done:** ARCHITECTURE.md decision entry; ROADMAP North Star rewritten, with a status note and the old text left to git history; team memo (12-09 app items paused, not cancelled, pending 1.2; that framing is mine, to be confirmed with xian); draft proposal `docs/plans/slack-pilot-proposal-2026-12-11.md`. Free Slack limits taken from Slack's help center by web search (90-day visibility, 10-app cap), not checked on a live workspace.

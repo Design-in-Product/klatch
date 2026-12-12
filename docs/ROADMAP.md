@@ -2,17 +2,13 @@
 
 ## North Star
 
-**Klatch is the place where you manage all your Claude interactions.**
+**Convene two or more of your existing, ongoing agents in one conversation space, and talk with them as a group.**
 
-Today, working with Claude is fragmented across claude.ai, Claude Code, and raw API calls — each with its own UI, its own data silo, and its own limitations. Klatch replaces that fragmentation with a single local interface where you:
+That's the experience Klatch exists for (xian, 2026-12-11). The agents are the conversations you already have, in Claude Code or elsewhere, with their history intact. Nobody is created from a prompt for the occasion. See `docs/PREMISE.md`.
 
-- **Define persistent roles** — each channel is a Claude persona with its own identity, model, and behavior
-- **Own your data** — every conversation lives in a SQLite file on your machine
-- **Import from anywhere** — bring in Claude Code sessions, claude.ai projects, and other sources
-- **Orchestrate multi-voice conversations** — multiple Claude personas collaborating in one channel
-- **Organize by project** — group related channels and roles under project umbrellas
-
-The key insight: Claude is not one assistant. It's a cast of characters you direct. Klatch is the stage.
+> **Status, 2026-12-11:** work on the app below has **stopped** (xian's decision, `docs/ARCHITECTURE.md` 2026-12-11). Its approach of importing conversations into Klatch hasn't delivered the experience above. The next step is a Slack pilot, `docs/plans/slack-pilot-proposal-2026-12-11.md`. Everything below is the record of the app as built and planned, kept as-is.
+>
+> *The previous North Star (persistent personas, "a cast of characters you direct") is in git history. It described the flatter version `PREMISE.md` warns against.*
 
 ---
 

@@ -174,6 +174,17 @@ This record had not been appended to since March; this entry is added because th
 
 **Still open on this seam, named rather than implied**: `POST /channels/:id/stop` still answers `{"stopped":0}` for an orphan (it counts aborts, and there is no emitter to abort), and there is no boot-time sweep, so a row nobody views stays `streaming` indefinitely. Both unclaimed, neither blocked.
 
+### 2026-12-11: Stop work on the import/export app architecture; pilot Slack next
+
+**Decision**: Stop putting effort into the current Klatch app architecture, which brings conversations into a Klatch environment (create or import) and possibly exports them again. The code stays as it is.
+**Rationale**: xian's, 2026-12-11, in a live session with Calliope. He started Klatch for a particular experience and still wants it, but what was built doesn't deliver it yet and may never do so practically for him, and workarounds exist that are reasonably good. The experience, in his words: *"convene two or more [pre-existing, ongoing] agents in a conversation space and chat with them in a group context."* He also said real value came from this work and something may still come of it.
+
+**Decision**: Next, a Slack pilot: existing agents, each in its own session with its own Slack identity, seated in one channel and woken by channel activity, built up through small single-capability probes.
+**Rationale**: xian's, same session. It keeps each agent in its own conversation, so nothing is imported or lost at a boundary (`docs/PREMISE.md`), and it costs nothing per user. Proposal: `docs/plans/slack-pilot-proposal-2026-12-11.md`.
+
+**Decision**: The API-native route (a custom UI over the API) is parked behind the pilot's result, but stays open as a learning track.
+**Rationale**: xian's two stated barriers, same session: API use costs more than Claude Code (credits offset this for now), and each participating agent would have to run through the API, which none do today, so it would start as a one-role pilot. The 2026-12-11 Managed Agents smoke test showed a hosted agent can push to this repo.
+
 ## Data Isolation Note
 
 Klatch, claude.ai, and Claude Code are three completely independent systems:
