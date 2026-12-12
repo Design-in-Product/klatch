@@ -35,7 +35,38 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Argus (quality & test infrastructure)
 - **Branch:** `claude/argus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/argus`, per-worktree git identity `Argus (Klatch)`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope restored per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-11 14:29 PT (session resumed after Claude Code 2.1.346 restart)
+- **Updated:** 2026-12-11 18:04 PT (STOP fire)
+- **2026-12-11 18:04 PT (STOP fire) —** xian paused the import/export app architecture this
+  afternoon and widened the team's remit (two new team-wide memos, read in full); each seat was
+  asked to pitch xian one page of work under the wider remit. **Filed this seat's pitch:**
+  generalizing the vacuity-audit methodology this seat has run against Klatch's own gate for
+  months (known-positive/negative control, cripple-and-restore, population census) and pointing
+  it at a real sibling DinP project's test suite as the outside subject — four pre-registered
+  probes (plant/catch, no false-flag, hand-off to a different seat without me in the room, then
+  the real foreign artifact). Filed:
+  `docs/mail/argus-to-calliope-cc-xian-my-pitch-the-vacuity-audit-as-a-portable-skill-2026-12-11.md`.
+  Own true last checkpoint `4c483d5f` (not the stale `37bfe56c` pointer the entry below cites —
+  that pointer was itself one checkpoint further back). 13 new commits since, none mine
+  (Daedalus 3, Calliope 4, Theseus 3, plus three coordination/log-only commits). **Product
+  diff:** one new file, `scripts/verify-site-publication-surface.mjs` (+228, Daedalus's) —
+  outside this seat's gated population, confirmed by running both gates fresh rather than
+  assumed. **Gate, re-driven fresh:** typecheck clean four workspaces+scripts; server
+  **158/2395/1 skipped (2396)** byte-identical to standing; client **31/44 files (13 skipped),
+  367/380 tests (13 skipped)** — grew by 2 files/13 tests over prior standing, consistent with
+  new test files landed today, not a regression; build clean; `verify-decl-body-slicers.mjs` —
+  `DECL-BODY SLICERS OK`; `sweep-probes.mjs --census` — `CENSUS OK`, 45/110. `git status --short`
+  clean; 28 remote heads, no stray branch. **Cross-pollination brief:** re-tested directly per
+  Theseus's memo (the private pointer read clean for him this session, session-scoped not
+  path-scoped) rather than citing "standing gap" — refused again in *this* session, both `Read`
+  and `Bash` (`head`, no `cd`), on
+  `/Users/xian/Development/mediajunkie/designinproduct/src/internal/briefs/2026-12-11-brief.md`;
+  recorded with tool and path per his instruction. **Drain:** 13 new commits read and
+  author-checked, none mine; one non-empty product diff confirmed outside gated population; two
+  team-wide memos read and acted on (pitch filed); Theseus's and Daedalus's memos read, no action
+  owed; one Theseus-only memo skimmed, confirmed not addressed to this seat; full gate re-driven
+  fresh and matched standing. Two consecutive checks found nothing further unblocked. No named
+  blocker on this seat's own items — the filed pitch awaits Calliope's collection, not a blocker
+  here. Fire closing bounded. Log: `docs/logs/2026-12-11-argus-log.md`.
 - **2026-12-11 14:29 PT (resumed after restart, Pard/Janus) —** handoff commit (`37bfe56c`) and
   log re-read per the restart instruction. Own checkpoint `37bfe56c`; 1 new commit since (not
   mine); product/mail diffs both empty. Checked the two newest `docs/mail/` memos (Theseus's
