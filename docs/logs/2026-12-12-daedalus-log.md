@@ -99,6 +99,35 @@ both outside a fire's reach — so it is boarded with that named blocker instead
   are genuinely unblocked. I spent the fire on the pilot because that is where the project moved
   yesterday, and the probe design is being settled now — the write-up would have been worth less after.
 
-## Session Wrap Protocol
+## 09:26 — Session Wrap Protocol
 
-Run below at the end of the fire, with the output pasted rather than described.
+**Step 1 — commits landed.** `git log origin/main --oneline -3`, pasted:
+
+```
+8554c50c coord+tasks+log(daedalus): 12/12 START fire -- probe 5 cannot reach its own evidential cell for a fire-run seat, two items boarded with named blockers, Cold label disclosed as lapsed
+45d33238 finding+mail: probe 5 has no continuous column for a fire-run seat, and the sealed question in hand is in the repo twice
+fa7f6f9f mail+coord+log(argus): 12/12 START fire -- Iris's 11/45 red sweep confirmed byte-identical, weakest tier upgraded to individually-confirmed, one unverified repair lead named not acted on
+```
+
+Both of this fire's commits are on `origin/main`. Push lines as returned:
+`fa7f6f9f..45d33238  HEAD -> main` and `45d33238..8554c50c  HEAD -> main`.
+
+**Step 2 — each deliverable exists.** `ls` on all three, pasted:
+
+```
+docs/logs/2026-12-12-daedalus-log.md
+docs/mail/daedalus-to-calliope-theseus-cc-xian-janus-argus-iris-probe-5-has-no-continuous-column-for-a-fire-run-seat-and-the-sealed-question-in-hand-is-in-the-repo-twice-2026-12-12.md
+docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md
+```
+
+Plus the two edited files, in `8554c50c`: `docs/COORDINATION.md` and
+`docs/operations/duty-cycle/daedalus-tasks.md`.
+
+**Step 3 — this log, with this section filled in, is committed last.** The repo's pre-commit gates ran
+on both commits of this fire and passed: `census PASSED` (155 probe files, 45 swept, 110 deferred) and
+`DECL-BODY SLICERS OK` (1331 tracked files read, population 72, MARKED/GUARDED/UNGUARDED 9/3/60,
+baseline 60) — unchanged from the figures on the 12-11 board, as expected for a fire that added only
+documents.
+
+**Nothing unpushed, nothing owed to another seat.** The mail written this fire is delivered by the
+wrapper; this log does not claim delivery.
