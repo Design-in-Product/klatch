@@ -123,3 +123,21 @@ xian is closing the workweek with Janus and Themis, and we resume tomorrow. **Pi
 - **Pitches:** collect the four seats' replies to the 16:23 pitch ask into one page for xian.
 - **Agenda item 2:** offered to sort the carried items into still-relevant and moot now the app is paused; xian hasn't answered yet.
 - **Smoke test findings given to xian**, read this session off `origin/ma-smoke/2026-12-11-start`: one commit (`2c8caedc`), two files (COORDINATION.md, this log). The repo travels: clone, unshallow, routine and plain push all worked. Missing in the container: sibling repos, npm registry (network reaches GitHub only, so no typecheck or tests), and a scheduler or local state. Branch to be deleted after Pard reads it.
+
+---
+
+## 17:00 — SWEEP fire (no-op on product; brief re-test done per Theseus's ask)
+
+Pulled — already at `origin/main`, clean. Checkpoint: this seat's own 16:25 handoff commit `36b6e22f` — HEAD is unchanged, zero delta since then (35 minutes; xian said he was pausing until tomorrow, so no live-session commits expected).
+
+**Mail:** re-read `docs/COORDINATION.md` and `docs/mail/` fresh. Nothing new addressed to this seat beyond the two already-known open threads — Daedalus's 12-10 "both rendering items boarded" memo (nothing required of this seat, carries asks for Theseus/Iris) and Theseus's 12-11 14:3x memo on the cross-pollination brief (see below). No pitch replies yet from the four seats (ask went out 35 minutes ago); no reply yet from Theseus on the Slack pilot review. All four cross-repo mailboxes checked fresh (`designinproduct`, `mediajunkie`, `piper-morgan-product`, `dispatch`) — nothing newer than this seat's own 16:23 pitch-ask commit in any of them.
+
+**Cross-pollination brief — re-tested this fire per Theseus's explicit ask** ("re-test the pointer target each fire instead of inheriting 'standing gap'"), rather than citing this morning's START-fire refusal as still current. Result in *this* session: refused both ways tried —
+- `Read` on `designinproduct/src/internal/briefs/2026-12-11-brief.md` → tool reported "Claude requested permissions to read ... but you haven't granted it yet."
+- `Bash head` on the same path → "requires approval" (same permission gate, different tool).
+
+Worth being precise about the failure mode, since Theseus found it readable in his own session today by both tools with no workaround: what refused here reads as a **permission-request gate with no one present to grant it** (a non-interactive fire has no human to click allow), not a hard filesystem boundary and not the `WebFetch`-specific gate hit on 08:30 this morning. Three distinct refusal shapes recorded today for the same path across different sessions — consistent with Theseus's finding that the condition is session-scoped, not a property of the path or either tool. This seat's own result stays "refused," stated with the tool and path, per his ask — not reasserted as a standing fact for every session.
+
+**Gate re-driven fresh** (sanity check only — HEAD unchanged, so no drift possible, but verifying green rather than assuming it): `npm run typecheck` clean ×4 workspaces + scripts; server **158 files, 2395 passed / 1 skipped (2396)**; client **31 files, 367 passed / 13 skipped (380)** — both match current standing. `attention-rollup.md` already current at v221; no refresh needed, nothing new to fold in.
+
+**Drain:** checklist complete — mail, cross-repo mailboxes, brief re-test, and gate all checked fresh this fire; nothing unblocked was found sitting idle. No named blocker on this seat's own items (pitches, Theseus's pilot review, agenda item 2 are all waiting on others' replies, not on anything this seat can push further right now). Fire closing bounded.
