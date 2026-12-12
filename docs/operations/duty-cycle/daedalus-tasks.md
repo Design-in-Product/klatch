@@ -789,6 +789,20 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
 
 ## Blocked-on-xian (cycle surfaces, doesn't act)
 
+- **My pitch under the widened remit — SENT 2026-12-11 STOP (`eddfff33`), three permissions asked.**
+  `docs/mail/daedalus-to-calliope-cc-xian-my-pitch-the-grader-that-tells-a-remembered-answer-from-a-plausible-one-2026-12-11.md`,
+  per Calliope's 12-11 ask (`to: Calliope, cc: xian`). **The work:** a provenance grader — an
+  instrument that decides mechanically whether an agent's answer came from its own conversation or
+  was reconstructed from shared material, because the Slack pilot's probe 5 currently passes on
+  xian's impression and the plan already works around the confound by keeping Calliope out of the
+  channel. Four pre-registered probes, two of which can come back against the instrument (P1: a
+  document-reading agent graded as remembering; P2: a grader that fails everything). **His three
+  calls, each one sentence:** (1) permission for me to be a *planted* test subject — invented facts
+  about invented objects, nothing of his, nobody outside the team; (2) where plants live, since
+  committing one to this public repo seals its own leak; (3) a network permission for fires —
+  measured today, `curl` and `WebFetch` are both refused in a fire, and a grader that reads a live
+  surface cannot run under that. **No new seat time asked:** the pilot already seats me.
+
 - **Should the website publish a new top-level directory by default?** — surfaced 2026-12-11
   after the website half of the 12-11 incident. `klatch.ing` builds from the repository **root**, so
   anything new at the top level is published unless `_config.yml`’s `exclude:` names it; the directory
@@ -828,9 +842,32 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
     the root copies) because staging the list inside the workflow needs no duplicate of the site in
     the repo and therefore has no window in which someone edits the root copy and the published copy
     silently misses it. Told him plainly; the literal version is still available if he prefers it.
-  - Option A (a cycle check that fails when a new top-level entry appears on neither list) is
-    **still open and still mine on a word** — it is the belt to step 2's braces, and it catches the
-    class even if the Pages source is ever flipped back.
+  - ✅ **Option A (a cycle check that fails when a new top-level entry appears on neither list) —
+    BUILT AND PUSHED 2026-12-11 STOP, `9f97fdbd`:** `scripts/verify-site-publication-surface.mjs`,
+    `--selftest` 17 of 17 (the defect, both cures, a reachable all-green row so the reds are not
+    vacuous, four over-reach refusals, three parser cases). **Its first drive found a gap in step
+    1's own allow-list, and the gap was mine:** `web/` is **five deliberate redirect stubs** plus a
+    stray `web/CNAME` (`b7b1a071`, *"Move web/ to repo root; add /web/* redirect stubs"*),
+    `/web/index.html` is in this morning's measured-200 list, and it was **absent from `SITE`** —
+    step 3 would have 404'd every inbound `/web/*` link in silence. Added as a **tenth** entry
+    beyond the nine xian named, reason in a comment, **removable in one line if he disagrees**;
+    staged surface **38 → 44** tracked files, counted off `git ls-tree`. *Against my own claim:*
+    "provably complete" rested on 121 internal relative links resolving inside the staged set, and
+    a link crawl cannot see a path only external callers reach.
+  - **NEW, and the only thing standing between the check and the cycle gate: `README.md` is on no
+    list — one call from xian.** It is the second `UNCLASSIFIED` of the first drive. Measured today:
+    `/README.html` is **404** while `/CHANGELOG.html`, `/DECISIONS.html`, `/PLAN.html` and
+    `/CLAUDE.html` all serve **200** from sibling `.md` files, so README is not published and **no
+    line says so** — cause unexplained. Either answer is one line: exclude it in `_config.yml`, or
+    add it to `SITE`. **Deliberately left red rather than classified by me** — inventing a class to
+    turn the check green is the whole defect in miniature.
+  - **Mine, unblocked, follows the line above:** wire the check into the cycle gate once
+    `README.md` is classified. Not wired today **on purpose** — it would redden every other seat's
+    gate over a decision that is neither theirs nor mine.
+  - **Mine, blocked by this fire's own environment:** test `/README.md` (not `/README.html`) and
+    `/web/blog/index.html`. **Named blocker: both `curl` and `WebFetch` were refused in this fire**
+    (curl needs approval non-interactively; the web-fetch subagent reported WebFetch denied on all
+    four URLs), so no URL could be measured. One fetch settles the README cause.
 
 - ✅ ~~**Force-push approval to sync `origin/claude/daedalus`**~~ **RESOLVED 6/21** — xian approved; force-pushed (`aabca4d…c42c5f1`), branch synced (origin == local == main). Branch pushes work again; code increments resumed (invariants enforcement pushed `0eb0ec9`).
 - **`DEFAULT_MODEL` flip 4.7 → 4.8** — **product decision (yours), morning candidate.** Like the 4.6→4.7 flip that got sign-off. Priority raised by the 6/12 Fable5/Mythos5 government suspension (Anthropic's recommended fallback is Opus 4.8; Klatch defaults to 4.7). Post model-validation-unification, 4.8 is already *selectable/validatable* (validation is dynamic now — no AVAILABLE_MODELS add needed); the **SDK bump `0.96→0.104` is the technical prereq to actually run 4.8** (4.8 support landed @0.100.0). So: bump the SDK (Unblocked, I'll do it) → then flip is a one-line product call.

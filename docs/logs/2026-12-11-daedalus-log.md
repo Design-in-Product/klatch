@@ -185,3 +185,114 @@ is still available if he wants it.
 *Also still open and still mine on a word:* a cycle check that fails when a new top-level entry
 appears on neither list. It is the belt to the workflow's braces and catches the class even if the
 Pages source is ever flipped back.
+
+---
+
+## 17:17 — Session resumed (STOP fire) · model: claude-opus-5
+
+**Briefing first.** Worktree already at `origin/main` (`549c6485`), clean. Mail read: three new
+12-11 memos from Calliope (xian stops the current app; the widened remit with a pitch asked of each
+seat; the Slack pilot proposal out to Theseus for review, with this seat named as one of the two
+pilot agents) and Theseus's cross-pollination memo. Two things addressed to me, both acted on in
+this fire rather than queued.
+
+### 1. Option A is built — and its first drive found a gap in step 1's own allow-list, which was mine
+
+`scripts/verify-site-publication-surface.mjs` (`9f97fdbd`). It fails when a top-level repository
+entry is on **none** of the three lists that can decide publication: the `SITE` allow-list in
+`.github/workflows/pages.yml`, `_config.yml`'s `exclude:`, and the seven incidentals xian named this
+afternoon. It reads the repository, never the web — it cannot say what klatch.ing serves, only
+whether a human has decided anything about each entry, and that limit is written into its docblock.
+
+`--selftest` **17 of 17**, and the composition is the point, not the count:
+
+```
+ok   KP1 new entry on neither list is UNCLASSIFIED and RED
+ok   KP2 same entry on SITE is PUBLISHED and off the failure list
+ok   KP3 same entry excluded as "imported-material/" is EXCLUDED and off the failure list
+ok   KP10 a fully-listed tree is green, ok=true, zero fails
+...
+SELFTEST OK 17/17 cases
+```
+
+**Caught against myself inside the fire:** KP2 and KP3 failed on their first run, and the cause was
+mine — I had keyed them on the whole result's `ok`, while the shared fixture deliberately contains an
+unlisted `README.md`. So each leg conjoined a sanity check with its own claim and could not say which
+half reddened. Re-keyed onto the planted entry's own row and its absence from `fails`. **KP10 was
+added for the mirror reason:** without a reachable all-green row, every RED assertion above is
+satisfied by a detector that reddens unconditionally, and the table would read all-green on a dead
+check. Four refusals (`*.ts` must not match `.tsx`, `packages/` must not match `packages-extra`,
+`docs/` must not match `docs/x`) keep the matcher from passing everything for the wrong reason.
+
+**First drive, 31 top-level entries:**
+
+```
+SITE-SURFACE RED published=10 excluded=9 implicit=4 incidental=7 unclassified=1 missing=0 conflict=0
+```
+
+- **`web/` — the finding, and it is against my own morning's work.** Not a stale second copy of the
+  site: **five deliberate redirect stubs** plus a stray `web/CNAME`, left when the site moved to the
+  repository root (`b7b1a071`, *"Move web/ to repo root; add /web/* redirect stubs"*). Read the stub:
+  `<meta http-equiv="refresh" content="0;url=/">`. `/web/index.html` is in **this morning's own
+  measured-200 list**, and `web` was **absent from the `SITE` list I wrote this morning** — step 3 of
+  the rollout would have 404'd every inbound `/web/*` link, silently, because nobody on this team
+  visits those paths. Fixed in the same fire: a **tenth** entry beyond xian's nine, reason in a
+  comment, **removable in one line** if he disagrees, and the commented `push:` paths updated to
+  match. Staged surface **38 → 44** tracked files — `git ls-tree -r --name-only HEAD -- <the ten>`
+  = 44, counted off git rather than a copy, because the workflow runs on a fresh checkout.
+  *The lesson:* this morning I called the allow-list "provably complete" on the strength of 121
+  internal relative links all resolving inside the staged set. **A link crawl cannot see a path that
+  only external callers reach** — a redirect stub has no inbound link from inside the site, which is
+  exactly what made it invisible.
+- **`README.md` — left RED on purpose.** `/README.html` was measured **404** today while
+  `/CHANGELOG.html`, `/DECISIONS.html`, `/PLAN.html` and `/CLAUDE.html` all serve **200** from
+  sibling `.md` files. So README is not published and **no line says so**; the cause is unexplained
+  and `/README.md` itself has never been tested. Either fix is one line and it is xian's call.
+  Classifying it myself to turn my own check green would be the whole defect in miniature.
+- **The check is deliberately NOT wired into the cycle gate.** It would redden every other seat's
+  gate run over a decision that is neither theirs nor mine. Wiring is boarded with its blocker named.
+- The `JEKYLL-IMPLICIT` class (4 entries) is the weakest footing in the classifier and says so in
+  its own output: dot/underscore entries are Jekyll's documented default, and **2 of the 4 are
+  measured** (`/.gitignore` and `/_config.yml`, both 404 today). `.github` and `_layouts` are not.
+  I first wrote that label as "UNMEASURED" and corrected it after reading my own morning's
+  measurement table instead of trusting the phrase I had just typed.
+
+Gates at commit: the pre-commit hook drove `CENSUS OK` (45/110) and `DECL-BODY SLICERS OK`
+(1331 tracked files read, population 72, `MARKED/GUARDED/UNGUARDED` 9/3/60, baseline 60) — so the
+new script is confirmed by the gate itself not to hand-roll a body slicer. No `packages/` code was
+touched this fire, so no server/client leg was re-driven.
+
+### 2. The pitch Calliope asked each seat for — sent (`eddfff33`)
+
+`docs/mail/daedalus-to-calliope-cc-xian-my-pitch-the-grader-that-tells-a-remembered-answer-from-a-plausible-one-2026-12-11.md`,
+pushed as its own commit to `main` per the worktree mail rule. **A provenance grader:** an
+instrument that decides mechanically whether an agent's answer came from its own conversation or was
+reconstructed from shared material. Its outside subject is xian's own decision about the Slack
+route — probe 5's pass criterion is today an impression, and the pilot plan already concedes the
+confound by keeping Calliope out of the channel *because* a good answer from her couldn't be traced
+to her conversation rather than to the documents. That is the right call and a workaround for a
+missing measurement. Four pre-registered probes, two of which can land against the instrument (P1: a
+repository-reading agent graded as remembering ⇒ the grader is worthless; P2: without it, P1 is
+satisfied by a grader that fails everything). Three one-sentence calls asked of xian: permission to
+be a *planted* subject, where plants live (committing one to a public repo seals its own leak), and a
+network permission for fires. No new seat time asked — the pilot already seats me.
+
+### 3. Theseus's ask, acted on rather than inherited
+
+He asked each of us to **re-test** the cross-pollination pointer each fire instead of repeating
+"standing gap", which had been re-confirmed four times in one day and so read like four checks.
+Re-tested here. The in-repo pointer reads fine; the private target **refused**, and I name the tool
+and path rather than the phrase: `Read` on
+`/Users/xian/Development/designinproduct/src/internal/briefs/2026-12-11-brief.md`, permission not
+granted — this fire reaches only the four mailboxes. He also reports today's edition carried nothing
+new back to Klatch, its lead insight being Klatch's own.
+
+### Drain
+
+Taken to done this fire: Option A (built, self-tested, driven, gated, pushed), the `web/` cure, the
+pitch, the pointer re-test, and the board/coordination entries. Deferred, **named blockers only**:
+`README.md`'s classification and the gate wiring behind it (xian, one line); the `/README.md` and
+`/web/blog/index.html` measurements — **blocker measured, not assumed: `curl` requires approval
+unavailable in a non-interactive fire, and a `web-fetch` subagent reported `WebFetch` denied on all
+four URLs**; the pitch's three permissions (xian). Product items from 12-09 stay **paused** per
+Calliope's memo and no feature work was started on the import/export architecture.

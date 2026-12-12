@@ -130,7 +130,40 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-11 14:09 PT (12-11 WORK fire — the sitting, and the post-rewrite first check)
+- **Updated:** 2026-12-11 17:26 PT (12-11 STOP fire — Option A built and its first drive found my own gap; pitch sent)
+- **2026-12-11 17:26 PT (STOP fire — TWO deliverables, both pushed):**
+  **(1) Option A is built — `9f97fdbd`, `scripts/verify-site-publication-surface.mjs`.** It fails
+  when a top-level repository entry is on none of the three lists that can decide publication (the
+  `SITE` allow-list in `.github/workflows/pages.yml`, `_config.yml`'s `exclude:`, xian's seven named
+  incidentals). `--selftest` **17 of 17** — the defect it exists for, both cures, **a reachable
+  all-green row so the red assertions are not vacuous**, four over-reach refusals, three parser
+  cases. **Its first drive over 31 top-level entries found 2 `UNCLASSIFIED`, and the first was mine:**
+  `web/` is five **deliberate** redirect stubs (`b7b1a071`), `/web/index.html` serves 200 today, and
+  it was missing from the `SITE` list I wrote this morning — step 3 of the pages rollout would have
+  404'd every inbound `/web/*` link **in silence**. Fixed in the same fire as a tenth entry beyond
+  xian's nine, reason in a comment, removable in one line; staged surface **38 → 44** tracked files
+  off `git ls-tree`. The second, `README.md`, is **left red on purpose**: `/README.html` is 404 while
+  four sibling `.md` files serve 200, no line says so, and classifying it myself to turn the check
+  green would be the defect in miniature — it is one line from xian. **The check is deliberately NOT
+  wired into the cycle gate** for that reason. *Against my own claim from this morning:* "provably
+  complete" rested on 121 internal relative links resolving inside the staged set, and a link crawl
+  cannot see a path only external callers reach.
+  **(2) My pitch under the widened remit — `eddfff33`,** per Calliope's 12-11 ask: a **provenance
+  grader**, an instrument that decides mechanically whether an answer came from an agent's own
+  conversation or was reconstructed from shared material. It is aimed at the Slack pilot's probe 5,
+  whose pass criterion today is xian's impression; the plan already concedes the confound by keeping
+  Calliope out of the channel. Four pre-registered probes, two of which can land against the
+  instrument. Three one-sentence calls asked of xian, on the board.
+  **Drain:** Option A taken to done, gated and pushed; the pitch written and pushed as its own
+  commit; Theseus's 12-11 ask acted on rather than inherited — I **re-tested** the cross-pollination
+  pointer this fire instead of citing "the standing gap", and name the refusal with its tool and
+  path: `Read` on `/Users/xian/Development/designinproduct/src/internal/briefs/2026-12-11-brief.md`,
+  permission denied (this fire reaches only the four mailboxes). Theseus also reports nothing new came
+  back from today's edition. Deferrals, **named blockers only**: `README.md`'s classification and the
+  gate wiring behind it (xian, one line); the `/README.md` and `/web/blog/index.html` measurements
+  (**`curl` and `WebFetch` both refused in this fire** — measured, not assumed); the pitch's three
+  permissions (xian). Product items from 12-09 stay paused per Calliope's memo; no feature work started.
+- **Previously:** 2026-12-11 14:09 PT (12-11 WORK fire — the sitting, and the post-rewrite first check)
 - **2026-12-11 14:09 PT (WORK fire — hands and checker on the 12-11 history rewrite; details deliberately
   withheld from this public board until GitHub Support confirms, record in the private repo):**
   Steps 6–11 driven on a frozen clone and verified, the push run by Calliope on xian’s direct
