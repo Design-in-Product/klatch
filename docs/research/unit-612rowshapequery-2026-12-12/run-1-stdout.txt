@@ -1,0 +1,12 @@
+SELFTEST
+  KP  one row, two distinct speakers        flagged=true        PASS
+  KN1 two rows, one speaker each            flagged=no           PASS
+  KN2 one row, same name twice              flagged=no           PASS
+  SELFTEST/1 PASS kp=true kn1=true kn2=true
+
+DB target: /Users/xian/Development/klatch-worktrees/theseus/klatch.db
+  channels: 2
+  - general (2026-08-27 21:53:32) assistant_rows=0 multi_marker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0
+  - vesper-1-1-AGATE (2026-08-27T21:53:39.553Z) assistant_rows=0 multi_marker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0
+
+VERDICT/1 NO-POPULATION channels=2 assistant_rows=0 — this DB holds no assistant rows, so it cannot answer the one-row-or-two question. NOT a clean result.

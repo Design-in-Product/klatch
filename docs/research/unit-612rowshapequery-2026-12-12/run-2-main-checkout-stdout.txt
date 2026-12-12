@@ -1,0 +1,17 @@
+SELFTEST
+  KP  one row, two distinct speakers        flagged=true        PASS
+  KN1 two rows, one speaker each            flagged=no           PASS
+  KN2 one row, same name twice              flagged=no           PASS
+  SELFTEST/1 PASS kp=true kn1=true kn2=true
+
+DB target: /Users/xian/Development/klatch/klatch.db
+  channels: 5
+  - general (2026-09-25 02:28:04) assistant_rows=0 multi_marker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0
+  - iris — 2026-09-19 (2026-09-29T00:19:40.484Z) assistant_rows=3 multi_marker_rows=0 consecutive_pairs=2 (distinct_entity=0) null_entity_rows=0
+  - calliope — 2026-09-19 (2026-09-29T00:23:29.409Z) assistant_rows=26 multi_marker_rows=0 consecutive_pairs=25 (distinct_entity=0) null_entity_rows=0
+  - state of the product chat (2026-09-29T00:24:08.276Z) assistant_rows=0 multi_marker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0
+  - first true conversation test (2026-09-29T00:25:46.382Z) assistant_rows=32 multi_marker_rows=0 consecutive_pairs=31 (distinct_entity=26) null_entity_rows=0
+
+VERDICT/1 NO-ONE-ROW-MULTI-SPEAKER assistant_rows=61 consecutive-row shapes are P1/P2 territory; null_entity_rows=0
+  Under unit-609 this means §2.2's observable did NOT come from a fused row in this DB.
+  If a fused block was nevertheless seen on this data, P1/P2 are wrong and that is the finding.

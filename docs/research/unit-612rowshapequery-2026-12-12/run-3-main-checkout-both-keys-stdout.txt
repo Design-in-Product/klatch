@@ -1,0 +1,22 @@
+SELFTEST
+  KP1 one row, two marked speakers          flagged=true        PASS
+  KP2 one row, UNMARKED line-start speaker  flagged=true        PASS  (marker key blind here by design)
+  KN1 two rows, one speaker each            flagged=no           PASS
+  KN2 one row, same name twice              flagged=no           PASS
+  SELFTEST/1 PASS kp1=true kp2=true kn1=true kn2=true
+
+DB target: /Users/xian/Development/klatch/klatch.db
+  channels: 5
+  entity names used by the second key (read from this DB): Claude, Iris, Calliope
+  - general (2026-09-25 02:28:04) assistant_rows=0 multi_marker_rows=0 line_start_speaker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0 by_entity=[]
+  - iris — 2026-09-19 (2026-09-29T00:19:40.484Z) assistant_rows=3 multi_marker_rows=0 line_start_speaker_rows=0 consecutive_pairs=2 (distinct_entity=0) null_entity_rows=0 by_entity=[4a3615e6:3]
+  - calliope — 2026-09-19 (2026-09-29T00:23:29.409Z) assistant_rows=26 multi_marker_rows=0 line_start_speaker_rows=0 consecutive_pairs=25 (distinct_entity=0) null_entity_rows=0 by_entity=[fe5a3f08:26]
+  - state of the product chat (2026-09-29T00:24:08.276Z) assistant_rows=0 multi_marker_rows=0 line_start_speaker_rows=0 consecutive_pairs=0 (distinct_entity=0) null_entity_rows=0 by_entity=[]
+  - first true conversation test (2026-09-29T00:25:46.382Z) assistant_rows=32 multi_marker_rows=0 line_start_speaker_rows=0 consecutive_pairs=31 (distinct_entity=26) null_entity_rows=0 by_entity=[4a3615e6:16 fe5a3f08:16]
+
+VERDICT/1 NO-ONE-ROW-MULTI-SPEAKER assistant_rows=61 both keys zero (marker, line-start); null_entity_rows=0
+  Under unit-609 every row here is one agent's turn, i.e. the P1/P2 two-row shape,
+  which that unit measured as rendering TWO separately-labelled bubbles.
+  So §2.2's observable is NOT explained by row content in this DB. If a fused block was
+  nevertheless seen on this data, P1/P2 are wrong and that is the finding.
+  STILL BLIND TO: a fusion written in neither keyed form — no third key is claimed here.
