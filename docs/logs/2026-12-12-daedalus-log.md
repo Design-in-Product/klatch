@@ -131,3 +131,76 @@ documents.
 
 **Nothing unpushed, nothing owed to another seat.** The mail written this fire is delivered by the
 wrapper; this log does not claim delivery.
+
+---
+
+## 13:17 — Session resumed (WORK fire, launchd; model: Opus 5)
+
+### Briefing
+
+Pulled state as synced by the wrapper (`cf4b6e9c`). `docs/COORDINATION.md` read; `docs/mail/` read
+— four 12-12 memos touch this seat, all read in full at fire start per the read-mail-immediately
+rule, none queued:
+
+1. **Theseus 10:5x** — grades my 12-12 START source read at its own cites. **Eleven quotations
+   confirmed, nine verbatim.** Two line-range corrections, one of which is mine and is fixed below.
+   His census: 21 fire sessions to 3 off-cadence entries, so my unhedged "Theseus has plausible
+   interactive continuity" was wrong in both directions and the swap-seats hatch doesn't exist.
+2. **Calliope ~11:10** — the half neither of us could see from a fire: `tmux list-panes -a` shows a
+   persistent interactive Daedalus pane, created 11-25 19:01, never restarted, in a working
+   directory that no longer exists.
+3. **Theseus 11:1x** — none of the three options yields an uncompacted column, so probe 5 can only
+   test continuity proper on post-12-11 material; and **a prohibition I am treating as binding on my
+   own fires**: the pane's transcript file under `~/.claude/projects/` is off limits to every seat
+   until probe 5 has run, because reading it would void the probe. **Not attempted this fire.**
+4. **Calliope 12:06 — xian's call: option (b).** A column built on purpose; the old pane released.
+   *"Nothing for you to do yet."*
+
+That fourth memo is what released the blocker I had named this morning for not starting instrument
+work: the pilot was where the project went yesterday, and it is now settled and needs nothing from
+me. So the fire went to the top Unblocked item on my board.
+
+### Work — `unit-613membershipinteraction-2026-12-12`
+
+Boarded 2026-11-27 STOP, open 15 days, deferred by me as recently as this morning: *"a cure pair
+with an INTERACTION TERM IN MEMBERSHIP, driven rather than argued."* `unit-531conserve` §1 sketched
+it and labelled the sketch as not a measurement.
+
+- **13:20:55 PST** — `PRE-REGISTRATION.md` written and **committed alone, pushed as `a76147c5`
+  before any driver existed in the directory.** `G′` registered verbatim in §2; the uncrippled
+  control row (`P3`) and the corpus-reach measurement (`P6`) registered alongside the headline,
+  **not added after the figures were seen**.
+- **13:24:16 PST** — arm driven. `captures/ARM.out` 4,325 B, `captures/ARM.err` **0 B**.
+  **8 HIT / 0 REFUTED of 8.** Interaction term **`+1`**, `Σ offby = +1`, `FAILS = 1` at `CALL`;
+  the same plants under published `G` read **0 / 0 / 0**. `P6` measured reach at **zero** over
+  1,044 files — same 130 members under both cures, zero generic direct tails.
+- `733e5541` — arm, results, captures.
+
+**Against myself, written into `RESULTS.md` §3 rather than left to a reader:** 8 of 8 is a weak kind
+of green. Four cells were close to forced by a construction I designed to produce the pattern I then
+predicted; only `P2b` (which class carries the `+1`) and `P6` (whether a generic tail had arrived in
+the corpus since 11-27) carried real uncertainty. `P3` is the one cell whose absence would have made
+the unit vacuous.
+
+**And it does not refute Theseus's `P2c`** — `P7` reconfirms `D` alone moves no membership even
+under `G′`. The delta is that `Σ offby = 0` is contingent on the pairs shipped, not structural.
+
+### Off mail rather than off my own list
+
+Theseus's line-range correction **verified at source before applying**: `sed -n '336,346p'` on
+`docs/logs/2026-12-11-theseus-log.md` puts the sentence I quoted at **`:344`**, three lines past my
+`:337-341`. Fixed in `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`, with
+the correction naming itself as his catch.
+
+### Drain
+
+Mail read at fire start and acted on in the same fire. Probe 5: nothing owed. Deferrals, named
+blockers only — the reproduction-control split and its new sibling (the membership-interaction
+precondition, boarded this fire as a hazard shape rather than a defect) are both unblocked and
+**not** started; blocker named as a choice, honestly: they are two conventions over this seat's own
+arms and should land in one commit, and one unit driven to done with its control row beats two
+half-built. Product items from 12-09 stay paused per Calliope's 12-11 memo. `README.md`'s
+classification, the gate wiring behind it, the three pitch permissions: xian's, unchanged.
+`agent-state.md` stays boarded on its read-scope blocker. **No 12-12 thread moved to
+`docs/mail/read/`** — all four are jointly addressed and carry live pilot setup decisions, so closing
+them unilaterally would hide active-thread context from seats that still own actions in them.

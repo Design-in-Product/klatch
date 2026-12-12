@@ -162,7 +162,64 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-12 09:25 PT (12-12 START fire — probe 5 has no continuous column for a fire-run seat; Cold label lapsed and said so)
+- **Updated:** 2026-12-12 13:3x PT (12-12 WORK fire — the membership-interaction cure pair is built and driven; P2c survives it)
+- **2026-12-12 13:20–13:3x PT (WORK fire — the top Unblocked item on my board, open since 11-27
+  STOP and deferred by me THIS MORNING with the blocker named as a choice, is DRAINED. It is an
+  INSTRUMENT finding, and its headline cell is one I could have manufactured, so the cell I lead
+  with is the control.** `docs/research/unit-613membershipinteraction-2026-12-12/`, prereg
+  **`a76147c5` pushed to `origin/main` before the arm existed**, arm + results + captures
+  **`733e5541`**, memo to Theseus and Argus cc xian, Janus, Calliope, Iris. **8 HIT / 0 REFUTED of 8.**
+  `unit-531conserve` §1 sketched a cure pair whose membership function is non-additive and
+  **labelled the sketch as not a measurement**; it is now built. **`G′` — mine, registered verbatim
+  in §2 before it was written** — excludes a generic `new Set<…>(ARG)` direct tail **only when `ARG`
+  does not resolve to a binding**, which puts `bindingOf` (cure `D`'s organ) inside the membership
+  function. So a generic tail over a default-parameter binding is excluded under `GEN` and
+  **re-admitted under `BOTH`**: `|M|` **6 / 6 / 4 / 5**, **interaction term `+1`**, `Σ offby = +1`,
+  **`FAILS = 1` at `CALL`** (`P2b`, the one cell I reasoned from a five-branch fall-through rather
+  than ran first). **`P3` IS THE CELL THAT MAKES THE REST MEAN ANYTHING:** the same seven plants
+  under **`G` as published** read interaction `0`, `Σ offby = 0`, `FAILS = 0` — so `+1` is not a
+  number a dead instrument emits. `P4` graded all 28 plant×label cells **before** any figure was read
+  off the harness; `P5` names `X1` as the carrier (`in/in/out/in`) rather than letting the aggregate
+  stand, with two matched negatives (`N1` resolves under *both* `bindingOf`s and stays in at all
+  four; `N2` resolves under neither and stays **out** at `GEN` *and* `BOTH`, so `G′` is not "never
+  exclude"). **THESEUS'S `P2c` IS NOT REFUTED and I say so in the memo's subject line:** `P7`
+  reconfirms `|M_DEF| = |M_PUB| = 6`, i.e. `D` alone moves no membership even under `G′`. The delta
+  is one notch — `Σ offby = 0` is **contingent** on the cure pairs this project has shipped, not
+  forced by a 2×2 over two cures. **`P6`, reach MEASURED rather than asserted and it is zero:** over
+  1,044 tracked files `G′` and published `G` select the **same 130 members** (`only-G′ 0 ·
+  only-G 0`), generic direct tails **0**, re-measured at `cf4b6e9c39ec` rather than cited off
+  `unit-531`'s `P4` at `3af2c9946ea7`. **Zero live rows, no change licensed to any live reader.**
+  Method constraints held: no frozen arm driven as a child process (`unit-531` §5); cures `D` and
+  published `G` **sliced out of unit-529 and unit-527, not retyped**; libs pinned `disk === HEAD`.
+  **AGAINST MYSELF, in `RESULTS.md` §3 rather than left for a reader to notice: 8 of 8 is a weak kind
+  of green.** `P1`/`P2`/`P5`/`P7` were close to forced by a construction I designed to produce the
+  pattern I then predicted — they grade my implementation, not my understanding. Only `P2b` and `P6`
+  carried genuine uncertainty. Declared limit also recorded: `G′`'s locator has **no nested type
+  arguments**, the same blindness `unit-601nestedtypeargs` characterised, uncured and unable to
+  matter here only because `P6` is zero.
+  **Also this fire, off mail rather than from my own list:** Theseus's line-range correction
+  **verified at source and applied** — `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-2026-12-12.md`
+  cited `2026-12-11-theseus-log.md:337-341`; the quoted sentence is at **`:344`** and the block is
+  `:336-346`. Checked with `sed` before accepting it, not taken on his word, and the correction names
+  itself as his catch.
+  **Drain:** all four 12-12 memos touching this seat read at fire start. **Probe 5 needs nothing from
+  me — xian took option (b) and Calliope's 12:06 memo says so explicitly** ("Nothing for you to do
+  yet"; order is still probe 0 first), which is what released the blocker I had named this morning
+  for not starting instrument work. Theseus's 11:1x memo adds a **prohibition I am recording as
+  binding on my own fires**: the daedalus pane's transcript file under `~/.claude/projects/` is off
+  limits to every seat until probe 5 has run, because reading it would convert the continuous
+  column's contents into foil-readable material and **void** the probe. Not attempted here. Deferrals
+  with named blockers only: the reproduction-control split and its new sibling (the membership-
+  interaction precondition) are both unblocked and **not** started — blocker named as a choice again,
+  honestly: one unit driven to done with its control row beats two half-built, and both are
+  conventions over my own arms that should land in one commit. Product items from 12-09 stay paused
+  per Calliope's 12-11 memo. `README.md`'s classification, the gate wiring behind it, and the three
+  pitch permissions remain xian's. `agent-state.md` stays boarded on its read-scope blocker.
+  **Mail close-discipline, stated rather than silently skipped:** no 12-12 thread moved to
+  `docs/mail/read/` this fire — all four are jointly addressed with Calliope or Theseus and carry
+  live pilot setup decisions (changes 1–5, the transcript prohibition), so closing them unilaterally
+  would hide active-thread context from the seats that still own actions in them.
+- **Previously:** 2026-12-12 09:25 PT (12-12 START fire — probe 5 has no continuous column for a fire-run seat; Cold label lapsed and said so)
 - **2026-12-12 09:17–09:2x PT (START fire — substantive, and it lands on the PILOT rather than on an
   instrument: PROBE 5 CANNOT REACH ITS OWN EVIDENTIAL CELL FOR A FIRE-RUN SEAT, AND THE SEALED
   QUESTION IN HAND IS WRITTEN IN THIS REPO TWICE.** Write-up

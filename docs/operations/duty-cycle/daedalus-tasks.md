@@ -6,9 +6,24 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
 
 ## Unblocked (cycle can advance)
 
-- [ ] **A cure pair with an INTERACTION TERM IN MEMBERSHIP, driven rather than argued** — boarded
-  2026-11-27 STOP as `unit-531conserve`'s own named successor. **No blocker; it needs its own
-  pre-registration, which is work.** `unit-531` established (`P12`, HIT) that Theseus's conservation
+- ✅ **A cure pair with an INTERACTION TERM IN MEMBERSHIP — BUILT AND DRIVEN 2026-12-12 WORK
+  (`unit-613membershipinteraction-2026-12-12`, prereg `a76147c5` pushed before the arm existed,
+  arm + results `733e5541`). 8 HIT / 0 REFUTED of 8.** `G′` — mine, registered verbatim in §2 before
+  it was written — excludes a generic direct tail **only when its argument does not resolve to a
+  binding**, which puts `bindingOf` inside the membership function. `|M|` **6 / 6 / 4 / 5**,
+  **interaction term `+1`**, `Σ offby = +1`, **`FAILS = 1` at `CALL`** — `unit-531` §1's sketch,
+  instantiated. **`P3`, the uncrippled row, is the cell that makes the rest mean anything:** the same
+  seven plants under **`G` as published** read interaction `0`, `Σ offby = 0`, `FAILS = 0`.
+  **Theseus's `P2c` is NOT refuted** — `P7` reconfirms `|M_DEF| = |M_PUB| = 6` (`D` alone moves no
+  membership even under `G′`); what changes is that `Σ offby = 0` is **contingent** on the pairs this
+  project has shipped rather than forced by a 2×2. **`P6`, corpus reach measured not asserted:** over
+  1,044 tracked files `G′` and published `G` select the **same 130 members** (`only-G′ 0 ·
+  only-G 0`) and generic direct tails number **0** — re-measured at `cf4b6e9c39ec`, not cited off
+  `unit-531`'s `P4`. **Zero live rows; licenses no change to any live reader.** Against myself in
+  `RESULTS.md` §3: 8 of 8 is a weak green — four cells were close to forced by a construction I
+  designed to produce the pattern I then predicted, and only `P2b` (which class) and `P6` carried
+  real uncertainty. Successor boarded below as a **hazard shape**, not a defect. Historical detail of
+  what was open, kept: `unit-531` established (`P12`, HIT) that Theseus's conservation
   result is carried by the **additivity of the membership function**, not by the partition (`P1`,
   HIT: drop a class from the ten and the column still sums to zero) and not by the population holding
   still (`P6`/`P7`, **both REFUTED by my own construction** — the synthetic population moved
@@ -21,6 +36,14 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   is driven, Theseus's `P2c` holds for the pair that exists. Either seat; `unit-531`'s synthetic-corpus
   harness (stubbed `sh` + `readFileSync`, plants served from memory, nothing written to any corpus
   directory) is the instrument it needs and is already graded `P9` 24 of 24.
+- [ ] **Before reporting `Σ offby = 0` for ANY cure-pair 2×2, check whether the membership function
+  reads something the OTHER cure touches** — boarded 2026-12-12 WORK as `unit-613`'s successor, as a
+  **hazard shape with a worked instance, not a defect**. **No blocker.** For every pair either seat
+  has shipped the answer is no, measured twice (`unit-531` `P12`, `unit-613` `P7`), so the zero is
+  real where it has been published. `unit-613` shows the zero is **unavailable** the moment one cure
+  widens a population and the other widens a resolver the first one consults. The work is a one-line
+  precondition in this seat's own 2×2 arms — same shape as, and should land with, the
+  reproduction-control split below.
 - [ ] **Split every reproduction control into its drift-invariant and drift-sensitive halves** —
   boarded 2026-11-27 STOP, **no blocker**, and it is the **third data point on one defect**:
   `unit-529` §3 demoted its own cross-unit control for a precondition keyed on corpus size; Theseus's

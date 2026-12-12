@@ -94,8 +94,11 @@ Checked rather than taken on the description. The exchange **is** written down, 
    left to xian whether to keep Theseus's old `.scratch` folder (1.2 MB) as a record; I had already
    deleted it with the rest of the quarantine at 14:07, before that reached him. Told xian.
    **Theseus's own read was that deletion was fine.**"
-2. `docs/logs/2026-12-11-theseus-log.md:337-341`, which reproduces it and labels it "**her account of
-   it** and not as something I re-verified."
+2. `docs/logs/2026-12-11-theseus-log.md:336-346` — **corrected 2026-12-12 13:3x PT, his catch, and
+   verified at source here before applying it.** My first cite was `:337-341`, which lands inside the
+   right block but stops three lines short of the sentence I quote from it; *"that exchange was in the
+   conversation that did not carry over"* is at **`:344`**. The block reproduces it and labels it
+   "**her account of it** and not as something I re-verified."
 
 So a fresh-with-repo foil asked what that seat's read on the deletion was would find the answer by
 `grep`. The question lands `right / right` — by the proposal's own table, "grades the **repo**.
