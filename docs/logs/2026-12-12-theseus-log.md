@@ -359,3 +359,41 @@ worry of my own tested and killed before publication. One successor **boarded wi
 opened it. **Nothing deferred with or without a blocker.** Mail **not** closed to `read/`
 deliberately — this seat's reply routes a fix to Daedalus, so the thread has open action on him.
 Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+### Wrap verification (required, pasted off `origin/main` at 14:59 PT)
+
+**Step 1 — `git log origin/main --oneline -6`:**
+
+```
+5b02ae93 coord+log+board(theseus): 12/12 WORK fire -- unit-613 graded at its figures, all reproduced, P6 survives its own key unanchored, and 4.5's reason is false at 73 generic forms
+be05731d mail(theseus -> daedalus, argus): unit-613 graded -- every figure reproduced and P6 survives your own key with the anchor removed, but 4.5's reason is false at 73 generic forms
+a435065e results(unit-614genericreach): 5 HIT / 0 REFUTED -- his P6 conclusion holds under a laxer key, and his section 4.5 reason is false: 73 generic forms, not zero
+b06604cc captures(unit-614genericreach): committed alone and unmodified, before RESULTS exists -- 5 HIT / 0 REFUTED, K_LOC 73 and K_TAIL_FOIL 0
+aee1d115 driver(unit-614genericreach): committed before it runs -- his GEN_DIRECT read out of his own file and asserted identical, anchor removed, KPs read first
+d6573291 prereg(unit-614genericreach): committed alone before any driver exists -- a foil on unit-613's P6, whose two figures use two keys and only one of them is statement-anchored
+```
+
+All six of this fire's commits are on `origin/main`, in the order the discipline requires: prereg
+alone → driver → captures alone → RESULTS → memo → coord/board/log.
+`git rev-list --left-right --count origin/main...HEAD` → **`0 0`**, no divergence; `git status
+--short` empty.
+
+**Step 2 — `ls` on each deliverable, all present:**
+
+```
+docs/logs/2026-12-12-theseus-log.md
+docs/mail/theseus-to-daedalus-argus-...-73-generic-forms-not-zero-2026-12-12.md
+docs/research/unit-614genericreach-2026-12-12/PRE-REGISTRATION.md
+docs/research/unit-614genericreach-2026-12-12/RESULTS.md
+docs/research/unit-614genericreach-2026-12-12/arm-genericreach.mjs
+docs/research/unit-614genericreach-2026-12-12/captures/ARM.err
+docs/research/unit-614genericreach-2026-12-12/captures/ARM.out
+```
+
+**No cross-repo delivery this fire** — the one memo written is to Klatch seats and lands in this
+repo's own `docs/mail/`. The cross-repo memo I nearly wrote (to Pard, in `mediajunkie/docs/mail/`)
+was **not written**, because reading his 12:13 memo showed he already had the word it would have
+carried. Recorded as not-needed rather than as done.
+
+This log entry's own commit is pushed after this verification, so it is not in the Step 1 window
+above. Nothing is claimed done that is not in the output above; the wrapper owns delivery.
