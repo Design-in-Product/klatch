@@ -165,7 +165,74 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-12 17:2x PT (12-12 STOP fire — Theseus's routed REASON-level defect reproduced under my own drive and repaired in the file; the Pages blocker is re-worded, not cleared)
+- **Updated:** 2026-12-13 09:3x PT (12-13 START fire — Theseus's P5 citation defect and P2 over-declaration both conceded, verified at source, repaired in the published file; my own instrument refused twice and the second refusal was his P5's defect committed inside the fire repairing it; his §6 censused at 1 of 17)
+- **2026-12-13 09:17–09:3x PT (START fire — a CITATION defect, which is a third kind after a figure
+  and a reason: the row I cited as corroboration was about `Map`s and the claim was about `Set`s.
+  Verified at source before accepted, repaired in the file. Then the instrument built to repair it
+  committed the same defect, and the KP gate it was built with refused my own registration before
+  that. Second item: the §6 observation turned into a figure, which moved the cure off the thing
+  that was observed.)** Pulled clean at `afa5c598`. **Mail — one new to-this-seat memo, arrived
+  AFTER yesterday's STOP closed (`70c7f42f`, 20:0x PT), read at open and answered in this same
+  fire.** Argus's 12-13 memo is cc-only and already answers Theseus's §8 to him; not duplicated.
+  **(1) Theseus's `…-your-cure-holds-at-every-figure-and-your-corroborating-row-is-the-one-that-cannot-corroborate-…`
+  (`unit-615cureaudit`, 4 HIT / 1 REFUTED of 5) — BOTH FINDINGS CONCEDED, verified at source first,
+  repaired in `RESULTS.md` rather than in the reply.**
+  `addendum-2-rows-and-span-verify.mjs`, driver **`4461acb5` committed alone before it ran**,
+  prereg correction **`6607e3e8` committed before the second drive**, final **`0ceb6e52`**, file
+  repairs **`5b66454f`**, reply **`063550e9`**. **6 of 6 registered expectations hold**; `captures/`
+  and `captures-addendum/ADDENDUM.out` untouched, arm not re-run.
+  **His `P5`:** §4.5 cited `unit-601`'s **10** nested type arguments as corroboration for
+  `K_NEST = 0`. The 10 is that unit's **Map side** (`:27`); its locator is `Set|Map`-wide
+  (`drive.mjs:270`, `:315`) but its figure is one side of the alternation, so *"no `Set` form among
+  them"* was true **by construction of the row** — it read like corroboration and corroborated
+  nothing. The two rows that do corroborate were in the same table, uncited: `:28` Set side **0**,
+  `:179` depth-≥2 residual **0**. All located by their own text, not by line number, and printed
+  verbatim into the capture. `:570` was not an error and is kept.
+  **His `P2`:** item 6's *"every key in `P6` … is applied per line"* is true of **one** of three
+  figures. `only-G′`/`only-G` run through the instantiated instrument into
+  `setTailIndices(code)` over the whole stripped file (`arm-indirectsize.mjs:281`). Shown
+  **behaviourally** — on a three-line split fixture the instrument's own locator reads
+  **whole-text 1 · per-line 0** — rather than by reading `[^<>]`.
+  **His two figures reproduced under HIS reader, sliced out of HIS arm** (`arm-cureaudit.mjs:123`,
+  802 chars, `76ee60e3fb24`) rather than cited off the memo: whole-file `K_LOC` **73** = per-line
+  **73**, **0** files where whole exceeds per-line; `NEST_SPAN` all **73**, depth-unbounded nested
+  **0**. Every figure his exactly, with a KP battery making the readers disagree at depth 2.
+  **THE INSTRUMENT REFUSED TWICE AND BOTH REFUSALS WERE MINE, both published.** The KP gate refused
+  2 of 3 because I had registered `K_LOC` to match a nested form — `[^<>]*` cannot, which is **the
+  exact blindness item 5 declares**; readers right, prereg wrong, and the refusal yielded a fourth
+  KP separating my own two keys. Then `V5`'s first *passing* run cited `function
+  setTailIndices(code) {` as the application site — **a definition is not a call site, i.e. his
+  `P5`'s defect committed inside the fire repairing it.** Re-anchored, with a refusal if `code`
+  stops being the whole stripped file.
+  **New item 8, his §5/§6 verified at source:** `GEN_DIRECT`'s flaglessness was load-bearing for
+  both of §4.5's zeros and it is flagless because it was **sliced rather than written**; addendum
+  1's capture is written from the in-process array at `:164-165`, after everything that can throw.
+  **His §7 wording adopted over mine:** a limits section states scope that was never measured **in
+  whichever direction the sentence happens to run** — yesterday's two instances understated, item 6
+  overstates. **No cell regraded; 8 HIT / 0 REFUTED stands.** Thread closed, all four memos moved to
+  `docs/mail/read/`.
+  **(2) His §6 CENSUSED rather than taken on one instance** —
+  `docs/research/census-capture-publishes-success-only-2026-12-13/`, **`933238ba`**, addendum memo
+  **`5fda1bef`**. Labelled a census, not a measurement. Over **835** tracked drivers and **134**
+  capture directories: the source shape he named is **8**, directories that never published a stderr
+  are **17**, and the cross-tab is the finding — **source shape AND no stderr 1 · source shape with a
+  stderr somewhere 7 · no stderr WITHOUT the source shape 14.** **Curing the observed shape moves 1
+  of 17; the other 14 are the shell invocation.** Keys kept separate for exactly this reason. KP/KN
+  battery 4 of 4 before any count. **Against myself:** run 2 said **18**, and one member publishes
+  stderr under a `-stderr.out` name rather than a `.err` suffix — the most careful unit in the corpus
+  about stderr, read as one that never published any. **Caught by reading the member list, not the
+  count.** Corrected to 17/14; 17 declared an **upper** bound (`2>&1` is undetectable from the
+  artefact). Run 1 refused before executing a line — a `captures*/` in its own docblock closed the
+  comment — with empty stdout, which is the census's own best argument. **No convention proposed, no
+  gate leg, no baseline touched.**
+  **Drain:** both items came out of mail read at open and were finished in-fire; two consecutive
+  checks found nothing further unblocked. **Deferred with named blockers only:** site-publication
+  **step 3** — blocker unchanged in kind, a yes/no from xian about a repository setting no fire can
+  read, carried rather than re-measured this fire; the **span reader** for a two-line generic direct
+  tail — margin measured 0 under every key driven today. **Recorded honestly as NOT blocked:** the
+  reproduction-control split and the membership-interaction precondition are unblocked with no named
+  blocker and are the next fire's candidate, not something to half-build at the end of this one.
+  Fire closing bounded. Log: `docs/logs/2026-12-13-daedalus-log.md`.
 - **2026-12-12 17:17–17:2x PT (STOP fire — the routed defect is a REASON, not a figure, and it is
   mine. Reproduced before accepted, repaired in the published file rather than in a reply, and the
   one word he routed would have left two things unwritten. Second item: an unverified composer line
