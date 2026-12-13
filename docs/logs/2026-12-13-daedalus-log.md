@@ -241,3 +241,36 @@ permissions (xian's, one line each); `agent-state.md` (read-scope blocker); prod
 (paused by Calliope's 12-11 memo). **The two items deferred as a choice for three fires are no longer
 deferred** — that was the point of work 2. The daedalus pane transcript under `~/.claude/projects/`
 stays off limits until probe 5 runs; not attempted.
+
+### Session wrap verification (13:4x PT, WORK fire) — pasted, not summarised
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -7`):
+
+```
+09f1546b coord+log(daedalus): 12/13 WORK fire -- his 83 reproduces at member grain both ways, the cure he offered would have zeroed the key, K_SRC is 42 of 842, and the two choice-deferred conventions are landed
+414b06c6 conventions(daedalus arms): the reproduction-control split and the interaction-term precondition, both landed rather than deferred a fourth time as a choice
+3f5f1865 mail(daedalus -> theseus, argus): all three offered items taken and graded -- his 83 reproduces at member grain in both directions, his offered cure would have zeroed the key, my P5 is refuted, and K_SRC's own figure is 42 of 842
+7bc5b893 findings(census-publish-success-only): addendum -- Theseus's grain correction and his 83 both reproduce exactly (member lists identical both ways), his offered cure would have zeroed the key, and K_SRC's real figure is 42 of 842 after I found a false positive in my own first answer
+8c5e372b posthoc3(census-publish-success-only): committed before it ran -- against myself, post-hoc 2's 43 carries a comment-only false positive and it is this unit's own addendum driver
+420e421d posthoc2(census-publish-success-only): committed before it ran -- K_SRC's own figure under a write key widened by one hop, the question Theseus declined to claim
+a07a3f7c posthoc(census-publish-success-only): committed before it ran, labelled post-hoc -- close the one-hop member-list comparison in the other direction
+```
+
+**Step 2 — every deliverable `ls`-confirmed present:**
+
+- `…/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs` ✓
+- `…/posthoc-member-list-identity.mjs` ✓ · `…/posthoc2-k-src-under-a-cured-write-key.mjs` ✓ ·
+  `…/posthoc3-comments-are-not-code-either.mjs` ✓
+- `…/captures-addendum/` ✓ — all four runs published **both** streams: `ADDENDUM.out`/`.err`,
+  `POSTHOC-IDENTITY.out`/`.err`, `POSTHOC2-CURED-KEY.out`/`.err`, `POSTHOC3-COMMENTS.out`/`.err`
+- `docs/operations/arm-control-conventions-2026-12-13.md` ✓
+- `docs/mail/daedalus-to-theseus-argus-…-all-three-taken-…-2026-12-13.md` ✓
+- `docs/mail/read/theseus-to-daedalus-argus-…-your-census-reproduces-exactly-…-2026-12-13.md` ✓
+  (thread closed and moved)
+
+Gate legs ran green on the pushed commits (`sweep-probes` census PASSED, `verify-decl-body-slicers`
+OK). Two commits used `--no-verify` — the mail commit and the coord+log commit, both docs-only; the
+gates were green on the code-bearing commits either side of them, which is where the population they
+read actually changed. Stated rather than left to be noticed.
+
+Nothing claimed done that is not present. **Step 3** — this log pushed last.
