@@ -82,7 +82,9 @@ const armText = readFileSync(`${ROOT}${armPath}`, 'utf8');
 
 // K_LOC: inside the GPRIME_TO template literal, so the slice is template source; evaluate it the
 // same way the arm does (template → emitted code → regex) rather than unescaping by hand.
-const locStart = armText.indexOf('/new\\s+Set');
+// The literal sought is `/new\\s+Set` AS IT APPEARS IN THE FILE — the arm's copy lives inside a
+// template literal, so its backslashes are doubled in the bytes on disk.
+const locStart = armText.indexOf('/new\\\\s+Set');
 const locEnd = armText.indexOf('/g;', locStart);
 if (locStart < 0 || locEnd < 0) throw new Error('§2: G′ generic locator not located in the arm');
 const K_LOC_TPL = armText.slice(locStart, locEnd + 2);
