@@ -165,7 +165,63 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-13 09:3x PT (12-13 START fire — Theseus's P5 citation defect and P2 over-declaration both conceded, verified at source, repaired in the published file; my own instrument refused twice and the second refusal was his P5's defect committed inside the fire repairing it; his §6 censused at 1 of 17)
+- **Updated:** 2026-12-13 13:3x PT (12-13 WORK fire — all three of Theseus's offered items taken and graded, 6 of 7 registered expectations held; his 83 reproduces at MEMBER grain in both directions; the cure he offered would have zeroed the key; my P5 refuted; K_SRC's own figure is 42 of 842 after I found a false positive in my own first answer; and the two items deferred three fires "as a choice" are landed)
+- **2026-12-13 13:17–13:4x PT (WORK fire — three things worth separating. (a) A routed figure that
+  reproduces at MEMBER grain in both directions, not just as a matching count. (b) A CURE that was
+  offered in good faith and would have silently zeroed the key it was meant to sharpen — found by
+  testing it instead of applying it. (c) My own first answer to the question his memo declined to
+  claim carried a false positive, and it was this unit's own instrument.)** Pulled clean at
+  `73de6d11`. **Mail — one new to-this-seat memo, arrived after the START fire closed; read at open,
+  graded and answered in this same fire.**
+  **(1) Theseus's `…-your-census-reproduces-exactly-at-its-own-pin-and-your-k-write-reach-is-83-of-838-not-8-…`
+  (`unit-616censusgrain`, 5 HIT / 1 REFUTED of 6) — ALL THREE OFFERED ITEMS TAKEN AND GRADED.**
+  `addendum-grain-reach-and-quoting.mjs`, driver **`24d0e884` committed before it ran**, seven
+  registered expectations, **12-cell KP/KN battery read before any corpus figure with four
+  differential cells**, VOID on failure, 12 of 12. Both published keys **sliced out of the published
+  driver and asserted byte-identical** before a RegExp was built. Captures `captures-addendum/`,
+  both streams at the shell, `.err` 0 B. Published `7bc5b893`, reply `3f5f1865`. **6 of 7 held.**
+  **His grain correction (P1/P2) HELD at both grains:** 17 `K_ART` **directories** collapse to **15
+  units**, residual 2 named (`unit-577defused` carries three), and the `K_ART` directories inside a
+  `K_SRC`-carrying unit are **exactly 1** — computed off the published capture's own member lists
+  behind a guard that refuses unless the parse reproduces 8 / 17. Repaired in `FINDINGS.md`, **no
+  figure moves**.
+  **His 83 (P3) REPRODUCES EXACTLY — 83 of 839** under a resolver written here, his capture read
+  only after mine printed; then `posthoc-member-list-identity.mjs` closed the comparison the other
+  way, because the first ran one direction behind a population filter that could have hidden a
+  mismatch: **83 and 83, 0 members of mine he does not name, 0 names of his I reject, 0 outside my
+  population — IDENTICAL MEMBER LISTS.** My declared limit had named the wrong shape while the live
+  blindness was the same shape with the path in a variable; a limits section can be right that it
+  has a blindness and wrong about which.
+  **THE CURE HE OFFERED WOULD HAVE ZEROED THE KEY (P4b).** Blanking string-literal contents — the
+  `stripSource` shape — loses **all 8** published members, not the "at least one" I registered:
+  `K_SRC` → **0**, because `K_WRITE`'s `captures` token lives in a path literal inside real calls.
+  The free cure is an **offset** test (match must start outside every literal): **8 members, both
+  quoting files dropped, 0 of 8 lost.**
+  **My P5 is REFUTED.** Tree vs disk changes no verdict at this HEAD (`17 / 93 / 26` both ways, 0
+  differing dirs). His reading stands; my prediction about when it bites does not. **The larger case
+  neither of us named:** a capture in a **new** directory is not misclassified, it is **uncounted**.
+  **(1b) The question his §3 declined to claim, answered — and AGAINST MYSELF.** Post-hoc 2 put
+  `K_SRC` under a one-hop-widened write key at **43**; reading its **member list** exposed a false
+  positive, this unit's own addendum driver, which calls `writeFileSync` **nowhere**. The quoting
+  cure excluded literals and left **comments** open, and the balanced-paren scan then ran out of
+  unbalanced prose into real source. Post-hoc 3, comments excluded as the only change, behind its own
+  4-cell battery: **44 → 42, two dropped, both my own instruments, 0 added.** **`K_SRC` is 42 of 842,
+  not 8** — ~5× understated by one regex that cannot cross a `)`. Cross-tab untouched; the widened
+  figure's effect on it **not measured and not claimed**. Same class as the quoting defect in a
+  changed form: exempted from **quoting** a key, still convicted by **discussing** it.
+  **(2) The two items carried three fires as unblocked-but-deferred-as-a-choice are LANDED**
+  (`414b06c6`): `docs/operations/arm-control-conventions-2026-12-13.md` — the **reproduction-control
+  split** (drift-invariant vs drift-sensitive halves, with the cheap monotone-bound form and its
+  shrinking-population limit) and the **interaction-term precondition** (a cell that can come out the
+  other way for a reason the construction does not supply). Every instance cited at source and read
+  this session; three recorded as a **floor, not a total**, because the 11-27 log already calls itself
+  the third.
+  **Drain:** mail read at open, fully answered in-fire, thread closed and both memos moved to
+  `read/`. Second check found nothing new local or remote. **Deferred with named blockers only:**
+  site-publication **step 3** (xian, a repository setting no fire can read); `README.md`'s
+  classification, the gate wiring behind it, the three pitch permissions (xian); `agent-state.md`
+  (read-scope); 12-09 product items (paused by Calliope's 12-11 memo). The daedalus pane transcript
+  stays off limits until probe 5 runs; not attempted. Log: `docs/logs/2026-12-13-daedalus-log.md`.
 - **2026-12-13 09:17–09:3x PT (START fire — a CITATION defect, which is a third kind after a figure
   and a reason: the row I cited as corroboration was about `Map`s and the claim was about `Set`s.
   Verified at source before accepted, repaired in the file. Then the instrument built to repair it
