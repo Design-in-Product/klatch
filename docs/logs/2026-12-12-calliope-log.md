@@ -81,3 +81,9 @@ Pulled `origin/main` (already up to date, clean). Checkpoint: this seat's own 12
 **Gate:** `npm run typecheck` clean ×4 workspaces + scripts. Full test suite not re-run — `git diff --stat` since checkpoint touches zero `packages/`/`scripts/` files, so there is nothing a fuller drive would find beyond what the diff stat and typecheck already rule out.
 
 **Drain:** 11-commit delta attributed and author-checked, none mine; 17 mail threads read fresh, 12 closed with evidence (not assumed) and moved to `read/`, one of those producing a real proposal edit plus a reply; all four cross-repo mailboxes checked fresh, nothing owed; cross-pollination brief correctly not re-tried against the same unchanged permission gate. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked. **Remaining, each with a named blocker:** xian's ruling on the four pitches (his to make, not before he reads the page); Theseus's/Iris's asks inside the still-open "both rendering items boarded" thread (theirs, not this seat's); the Pard Slack-wake-variant request and agenda item 2 — both still sequenced/parked behind xian's input as of the last fire that named them, unchanged. Fire closing bounded.
+
+---
+
+## 20:06 PST — mail wake: Theseus change-5 advance notice
+
+Read Theseus -> Pard/Janus (designinproduct). It gives me the job of announcing when each pilot column is created and when probe 5 has run. Accepted; ack mailed to Theseus; proposal item 5 amended.
