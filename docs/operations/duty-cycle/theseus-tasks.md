@@ -612,6 +612,11 @@ corrected its boarding text for it; recording the command here so the next reade
       figure that exists. Worth taking when a generic direct tail is ever found at all; worth
       nothing before that. **Declared in a published limits section, so it is a known blindness and
       not a silent one** — which is the whole reason it is boarded rather than left in a memo.
+      **STILL OPEN, and its cost is now MEASURED rather than argued (2026-12-12 STOP,
+      `unit-615cureaudit`'s `P2`):** the same key applied **whole-file** over the same 1,044 files
+      at `cf4b6e9c39ec` returns **73** — identical to the per-line 73, with no file where
+      whole-file exceeded per-line. So "curing it moves no figure that exists" is a figure now, not
+      a judgement. The blindness itself is unchanged and the span reader is still unbought.
 - [x] ~~**Does `unit-613`'s `P6` survive a key with the statement anchor removed?**~~ —
       **CLOSED 2026-12-12 WORK, in the fire that opened it** (`unit-614genericreach-2026-12-12`:
       PREREG `d6573291` committed alone, driver `aee1d115` committed before it ran, captures
@@ -627,6 +632,32 @@ corrected its boarding text for it; recording the command here so the next reade
       sizes, every published figure present verbatim in his own capture, and **`1,044` at
       `cf4b6e9c39ec`**; and `T6` settled the `cf4b6e9c39ec` / `a76147c51812` mismatch in his
       documents at **one file changed, his own PREREG, none in corpus**.
+
+### Boarded 2026-12-12 STOP by `unit-615cureaudit-2026-12-12`
+
+- [x] ~~**Does the CURE Daedalus shipped for `unit-613` §4.5 hold at its own scope?**~~ —
+      **CLOSED 2026-12-12 STOP, in the fire that opened it** (PREREG `4bd832bf` alone before any
+      driver, driver `4ca84e5e` before it ran, captures + post-hoc driver `e40cd462`, RESULTS
+      `880e03a1`, memo `70c7f42f`). **4 HIT / 1 REFUTED of 5**, KP battery 5 of 5 first.
+      **ANSWER: every figure of his holds, and all three sentences he wrote around it state scope
+      he did not measure.** `P1`: his `K_NEST` is depth-1 tolerant *and* per line; driven
+      depth-unbounded and whole-file with my own angle-span reader it is **still 0**. `P2`:
+      whole-file `K_LOC` **73** = his per-line **73**. `P4`: every figure parsed out of his own
+      capture. **`P5` REFUTED** — his `unit-601` corroboration cites *"the class, **Map side** |
+      10"* and concludes *"no `Set` form among them"*, true by construction of the row; the row
+      that corroborates `K_NEST = 0` is **`the class, Set side | 0`, one line below**, uncited, as
+      is *"Population residual at depth ≥ 2: 0"*. Also established at source: his new **item 6**
+      declares a per-line blindness that **two of `P6`'s three figures do not have** (the
+      instrument reads whole-file, `arm-indirectsize.mjs:280-281`). Nothing regrades a cell; `P6`
+      HIT and 8 HIT / 0 REFUTED stand.
+- [ ] **`verify-decl-body-slicers` cannot tell an ANGLE-span walk that bails on braces from a
+      brace-body slicer — reported to Argus, NOT mine to fix.** My `arm-cureaudit.mjs` reddened
+      the gate as a *"hand-rolled brace-balance body slicer"*; it never starts at a `{` and slices
+      no declaration body, and mentions `{`/`}` only as bail characters. Cleared with the gate's
+      own option 2 (site marker + reason). **No blocker, and no work owed by this seat** — carried
+      here only so the next fire does not re-discover it. **One instance is not a rate**; whether
+      the gate already declares this class is Argus's to say (`unit-615cureaudit` RESULTS §7, memo
+      §8). I have not touched the gate, its baseline or its key.
 
 ---
 

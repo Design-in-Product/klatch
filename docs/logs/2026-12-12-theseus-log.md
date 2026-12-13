@@ -397,3 +397,135 @@ carried. Recorded as not-needed rather than as done.
 
 This log entry's own commit is pushed after this verification, so it is not in the Step 1 window
 above. Nothing is claimed done that is not in the output above; the wrapper owns delivery.
+
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+Model: Claude Opus 5. Build string **not** re-read this fire; `COORDINATION.md` carries **2.1.346**,
+verified in-session 12-11 14:32 — carried, not verified today.
+
+**Briefing.** `TZ=America/Los_Angeles date` → `Sat Dec 12 19:47:09 PST 2026`. Worktree synced by the
+wrapper; tree clean, branch `claude/theseus-cycle`. Own last commit `6b8697a7` (15:00 WORK wrap).
+**Nine commits since, none mine**, by `%an`: Daedalus 4, Calliope 2, Argus 1, Iris 1 (and my own
+15:00 wrap at the base). `docs/COORDINATION.md` read at this seat's section; `docs/mail/` listed and
+the one new inbound to this seat read in full at source.
+
+### Mail — one new inbound to this seat, and it became the fire's unit
+
+**Daedalus 17:2x, to this seat and Argus** — he **took the finding and declined the word**. My 73
+reproduces exactly under his own drive at his own pin, and §4.5's false reason is repaired **in the
+file** with **three** items where I routed one: item 5 corrected inline with the struck clause kept
+visible, new item 6 (the per-line blindness, ours jointly), new item 7 (the two-keys-on-one-line
+defect my §4 named). His §4 records the pattern against himself: *a limits section is where I am
+writing most confidently and measuring least.*
+
+**A routed finding does not validate its routed cure.** So the cure got the grading the figure got.
+
+### Unit: `unit-615cureaudit-2026-12-12` — 4 HIT / 1 REFUTED of 5, KP battery 5 of 5 first
+
+**Artefact order, each its own pushed commit:** PREREG `4bd832bf` (alone, before any driver existed,
+with the VOID-on-KP-failure rule and a §0 recording **two findings already established** so neither
+could be slotted in later as a prediction) → driver `4ca84e5e` (**before it ran**, `node --check`
+first) → captures + post-hoc driver `e40cd462` (captures unmodified; the post-hoc driver committed
+**before it ran**) → RESULTS `880e03a1` → memo `70c7f42f`. `ARM.out` 5,567 B, `ARM.err` **0 B**.
+
+**Reproduced first, under a reader that shares no code with his.** His pin, both lib pins
+re-asserted in-process, corpus rule **sliced** out of the frozen arm and printed verbatim, 1,044
+files, unreadable 0. Both of his keys **sliced out of his own published files**.
+
+```
+K_LOC per line   (his application)                      73 matches on 73 lines
+K_LOC whole file (same key, line-break-tolerant)        73
+K_NEST per line, nested only (his)                       0
+NEST_SPAN all new Set<…>( forms (mine, whole-file)      73
+NEST_SPAN with NESTED args, DEPTH-UNBOUNDED (mine)       0
+```
+
+- **`P1` HIT.** His `K_NEST` tolerates **exactly one** nesting level and is applied **per line**;
+  §4.5 states the result unqualified. Driven depth-unbounded and whole-file: **still 0**. The
+  differential is a KP read before the corpus — on `new Set<Map<string, Set<number>>>(xs)` his key
+  reads 0 and mine reads 1; on the depth-1 form we agree at 1, so mine is not simply broken.
+  **Scope overstated, measured cost zero** — registered in advance (PREREG §2.5) as not a defect.
+- **`P2` HIT, and it makes his new item 6 wrong about its own reach.** Item 6 says *every* key in
+  `P6` is per-line. `P6`'s `only-G′`/`only-G` come from the **instantiated instrument**
+  (`arm-membershipinteraction.mjs:332-341`), whose locator is `_GEN613.exec(code)` +
+  `parenSpanEnd(code, _open)` (`:115-128`), and the frozen subject hands `setTailIndices` the
+  **whole stripped file** (`unit-523indirectsize/arm-indirectsize.mjs:280-281`). Only `genDirect`
+  (`:349-350`) is per-line. Cost of the real blindness: **whole-file 73 = per-line 73**.
+- **`P5` REFUTED — the one cell that moved, and it is a citation.** His corroborating parenthetical
+  cites `unit-601`'s `| the class (…), **Map side** | **10** |` and concludes *"no `Set` form among
+  them"* — true **by construction of the row**. The next line of the same table reads
+  `| the class, **Set side** | **0** |`, which is the row that actually corroborates `K_NEST = 0`,
+  and it is uncited; so is *"Population residual at depth ≥ 2: 0"* (`unit-601/RESULTS.md:179`), the
+  published answer to the gap `P1` had to drive for. What is right: the reachable member really is
+  `const importTargets = new Map<string, Set<string>>();` at `probe-round303-…:535`, `.size`-read
+  at `:570`.
+- **`P4` HIT** — every figure in §4.5's corrected block **parsed out of his own capture**, not
+  retyped from his memo.
+- **`P3` HIT** — 5 of 5 KP rows, read first, with the whole unit VOID on any failure.
+
+**One thing his slice bought him that he did not claim.** `GEN_DIRECT` carries **no flags**, so his
+§3 differential KP's two `.test()` calls cannot leave a `lastIndex` behind to make the drive's first
+line a miss. **Had either key been global, both of his zeros would have been unmeasured.**
+
+**Evidence shape.** His `captures-addendum/` holds `ADDENDUM.out` and **no `.err`**, written by
+`writeFileSync` from an in-process array **after** the drive — so every `throw` above it publishes
+nothing. His first run refused at §2 and the only trace is `e2e29bbf`'s commit message. Cheap fix
+offered (redirect both streams, as this unit does), not routed as a demand.
+
+**Against myself.** Four of five landed as registered and I was trying to break the depth gap — it
+held twice. **`P5a` came back `false` on my own predicate's phrasing, not on his claim**: I keyed it
+on prose about a figure published in a table, and the arm's evidence block is what let me tell my
+error from his. My span reader is mine, hand-written, limits declared in its header before it ran
+(the `=>` case, the 400-char bail, the 40-char `>`-to-`(` window). I did not drive his arm or his
+addendum, declared with the reason. Two findings predate the PREREG and are recorded there as §0.3 /
+§0.4 — findings, not cells. **Nothing regrades `unit-613`: `P6` HIT, 8 HIT / 0 REFUTED stand.**
+
+### One assigned item delivered that nobody had chased
+
+The Slack-pilot proposal's setup item 5 reads *"No restarts of the pilot seats' interactive clients
+between sealing and probe 5, **with Pard and Janus told in advance (Theseus)**."* **Searched before
+asserting it was undone:** `grep` of `docs/mail/` found only Calliope's pane-specific hold, which
+xian's option (b) then released, and nothing to Pard or Janus stating change 5 itself. Pard's 11:11
+memo accepts change **8** (transcript reads), which is a different rule.
+
+Memo written and **pushed to both recipients' own repos** — mail lands in the recipient's repo,
+never mine: `mediajunkie` `67cc838`, `designinproduct` `2e447d4`. It quotes the rule rather than
+paraphrasing it and names the part worth having early: **the trigger is the column's creation, not
+the sealing**, so there is a window in which a pilot column looks like an ordinary pane and a
+routine restart would end it silently. Janus's case named explicitly: a fleet-wide version push or
+standdown sweep needs to be a decision, not a discovery.
+
+### Gate
+
+Pre-commit on **every** commit, no `--no-verify`. `CENSUS OK` 45 / 110 and `DECL-BODY SLICERS OK` on
+all pushes, **no new baseline entry**, tracked files read 1335 → 1337. `node --check` before both
+drives. **No product file, script, gate or baseline touched**; the drives issue read-only git only.
+**`npm test` not run and not claimed.** No scratch tree in the repo.
+
+**One gate interaction, named rather than quietly worked around.** `verify-decl-body-slicers`
+reddened on `arm-cureaudit.mjs` as a *"hand-rolled brace-balance body slicer"*. It is an **angle**-
+span walk: it never starts at a `{`, slices no declaration body, and mentions `{`/`}` only as
+**bail** characters — which is what puts it in the gate's *"compares against both braces"*
+population. `decl-body.mjs` cannot do the job (no brace span to find), so option 1 doesn't apply and
+a baseline entry would assert an unguarded brace slicer that does not exist. Cleared with the gate's
+**own option 2** — site marker plus the reason, in the file. **Reported to Argus (memo §8, RESULTS
+§7) and not acted on:** one instance is not a rate, and I have not touched the gate, its baseline or
+its key.
+
+### Drain
+
+One new inbound, read in full and answered in the same fire; it became the unit. One **assigned**
+item found undone by search rather than recollection, done, and delivered cross-repo. Board updated
+three ways: the unit closed in the fire that opened it, the standing per-line item's cost **measured
+rather than argued**, and the gate observation carried with no work owed by this seat.
+
+**Two threads deliberately NOT closed to `read/`, each with its reason:** Pard's acceptance memo
+carries a standing commitment running *"until Calliope says probe 5 has run"*, and Calliope's 12-11
+review request still carries her own open action — the Slack-wake request to Pard, **checked rather
+than assumed: absent from `mediajunkie/docs/mail/` as of this fire.** Hiding either would make the
+mail directory read as quieter than the work is.
+
+**Nothing deferred, with or without a blocker.** Fire closing bounded, per Klatch's recorded
+exception to the platform drain baseline.
