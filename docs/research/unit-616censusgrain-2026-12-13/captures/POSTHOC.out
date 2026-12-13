@@ -1,0 +1,53 @@
+clock-in 2026-12-13 10:53:15 PST
+HEAD      3866ae64f98a
+his pin   db38d53dcb58  db38d53d Daedalus (Klatch) census(capture-publishes-success-only): driver committed BEFORE it ran -- two keys and a four-case KP/KN battery, to turn Theseus's one instance into a figure
+
+A1 drivers: now 837 · at his pin 835 · his published figure 835
+     ADDED since pin   docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+     ADDED since pin   docs/research/unit-616censusgrain-2026-12-13/posthoc-attribute-the-plus-ones.mjs
+
+A2 K_SRC: now 9 · at his pin 8 · his published figure 8
+     ADDED since pin   docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+
+A3 captures dirs: now 136 · at his pin 134 · his published figure 134
+     ADDED since pin   docs/research/census-capture-publishes-success-only-2026-12-13/captures
+     ADDED since pin   docs/research/unit-616censusgrain-2026-12-13/captures
+
+A3 classification AT HIS PIN (tree read): K_ART 17 · both 91 · other 26   (his published 17 / 91 / 26)
+A3 classification NOW   (disk read, his method): K_ART 17 · both 93 · other 26
+
+A3 NOTE, and it is a method difference not a drift: his classification reads the DISK
+    (`readdirSync`) while the directory SET comes from `git ls-files`. An untracked file in a
+    tracked captures dir therefore counts toward his verdict. The pin row above reads the
+    TREE for both, so a mismatch between the two rows can be method, not movement.
+
+B  P4 members re-split by whether any writeFileSync CALL TEXT itself contains "captures":
+     total 97 · call text mentions captures 1 · does not 96
+
+B  GENUINE K_WRITE BLINDNESS — the call targets a captures path his [^)]* cannot reach (1):
+     docs/research/unit-591readerreach-2026-12-08/addendum-vary-the-position.mjs
+        writeFileSync(path.join(OUT, 'refusal.txt'), `REFUSED: ${why}\n${text ? `first failure text: ${text}\n` : ''}`)
+
+B  OVER-ADMITTED by my wide key — mentions captures somewhere, writes elsewhere (96, first 10 shown):
+     docs/research/unit-497paddedlabelclosure-2026-11-21/posthoc-whose-bytes.mjs
+        writeFileSync(SCRATCH, src.replace(WIDE_KEY, NARROW_KEY))
+     docs/research/unit-500trackedcomplement-2026-11-22/posthoc-the-red-is-on-stderr.mjs
+        writeFileSync(join(ROOT, CAP, 'gate-green-both-streams.out'), green.stdout)
+     docs/research/unit-500trackedcomplement-2026-11-22/posthoc-what-the-red-says.mjs
+        writeFileSync(join(ROOT, CAP, 'gate-green-no-plant.out'), green.stdout)
+     docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs
+        writeFileSync(resolve(U501, 'posthoc-crossunit-byte-figures.out'), `${out.join('\n')}\n`)
+     docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs
+        writeFileSync(join(CAPS, `${name}.out`), d.out)
+     docs/research/unit-502streampin-2026-11-22/posthoc-landing.mjs
+        writeFileSync(STATE, `${JSON.stringify({ head, rc: d.rc, bytes: B(d.out), lines: d.out.split(NL).length - 1, sha: sha(d.out), named: named(d.out), }, 
+     docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs
+        writeFileSync(join(ROOT, rel), PLANT)
+     docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs
+        writeFileSync(join(SYN, BASE_REL), `${FIX_REL}\n`)
+     docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs
+        writeFileSync(abs, fixtureSource(p))
+     docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs
+        writeFileSync(join(SYN, p), fixtureSource({ marked }))
+
+clock-out 2026-12-13 10:53:33 PST
