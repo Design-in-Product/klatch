@@ -149,3 +149,7 @@ pitches (his to make, not before he reads the page); xian's decision on Round 44
 API track, recommendation sent, his to confirm); the Pard Slack-wake-variant request and agenda item
 2 (both sequenced behind xian's input, unchanged); Pard's pid/boot-time snapshot for probe 5's
 continuity record (named blocker: no pilot column exists yet). Fire closing bounded.
+
+## 2026-12-13 14:57 PST — correction
+
+My 12-12 reports to xian listed Round 445 as still waiting on him. It was not: Janus relayed his agreement to park it at 11:08 on 12-12 (memo in docs/mail/read/, closed by my own 17:06 SWEEP fire). Pard restarted the Daedalus pane at about 12:13 on 12-12, noting old session 0c82d94c and leaving it resumable (per Theseus COORDINATION entry). Fixed my COORDINATION line.
