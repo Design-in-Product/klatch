@@ -1,0 +1,49 @@
+clock 2026-12-13 13:23:21 PST
+HEAD  420e421d2f0a
+
+population (tracked .mjs/.mts under docs/research/): 841
+K_SRC as published at this HEAD:            10
+K_SRC under a cured write key + quoting cure: 43
+  gained (invisible to the published key):  34
+  lost   (quoting files, correctly dropped): 1
+     DROPPED docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+
+THE FIGURE THIS ANSWERS: how many drivers accumulate a report into an array AND write it to a
+captures path, counting the one-hop variable form the published key could not see.
+Gained members, all of them, because a count conceals a false positive and a list does not:
+     docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs
+     docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs
+     docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs
+     docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs
+     docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs
+     docs/research/unit-511readcountname-2026-11-24/confirm-landed.mjs
+     docs/research/unit-511readcountname-2026-11-24/posthoc-anchor-census.mjs
+     docs/research/unit-511readcountname-2026-11-24/posthoc-matcher-vs-prose.mjs
+     docs/research/unit-513consumernull-2026-11-24/arm-consumernull.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-helper-resolution.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-nonliteral-matchers.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-shape-classes.mjs
+     docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs
+     docs/research/unit-515keyekp-2026-11-25/posthoc-source-subject.mjs
+     docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs
+     docs/research/unit-517branchorder-2026-11-25/posthoc-hazard.mjs
+     docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs
+     docs/research/unit-519positionblindkey-2026-11-25/posthoc-overadmission.mjs
+     docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs
+     docs/research/unit-531conserve-2026-11-27/posthoc-drift-attribution.mjs
+     docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs
+     docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs
+     docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs
+     docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs
+     docs/research/unit-597libblanker-2026-12-09/drive.mjs
+     docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs
+     docs/research/unit-598unionslot-2026-12-09/unionslot.mjs
+     docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs
+     docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs
+     docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs
+
+clock-out 2026-12-13 13:23:21 PST
