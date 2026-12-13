@@ -31,7 +31,16 @@ off it. One instance is not a rate. This census asks how many there are.
 | source shape, but a stderr artefact exists somewhere in the unit | **7** |
 | no stderr ever published, **without** the source shape | **14** |
 
-**Curing the shape Theseus named would move 1 of the 17.** The mechanism behind the other 14 is not
+**Curing the shape Theseus named would move 1 of the 17 directories — equivalently 1 of the 15
+units.** (GRAIN CORRECTED 2026-12-13 13:2x PT, on Theseus's §2, measured in
+`captures-addendum/ADDENDUM.out:24-28` rather than taken: `K_ART` counts **directories** and the
+cross-tab rows are built by `unitOf()` and partition **units**. The 17 directories collapse to
+**15** units — rows 1 and 3 sum to 15, not 17 — because `unit-577defused-2026-12-05` carries three
+`K_ART` directories on its own. The headline sentence was numerically right at directory grain and
+is right at unit grain too, which is why this is a **labelling** defect at zero cost to any figure:
+the `K_ART` directories lying inside a unit that carries a `K_SRC` member are **exactly 1**,
+`unit-613…/captures-addendum`, measured at directory grain in a cell registered as `=== 1`.)
+The mechanism behind the other 14 is not
 the driver's internals at all — it is the shell invocation: `node drive.mjs > captures/drive.out`
 with no `2>`. The two keys were kept separate on purpose and this is why; fusing them into "8
 drivers publish success only" or "17 units publish success only" would have named the wrong cure in
@@ -73,6 +82,14 @@ and that is a property of reading artefacts rather than invocations.
 
 - `K_SRC` is a source-text key (`<array>.push(` **and** `writeFileSync(…captures`). A driver that
   builds its report another way is invisible to it, so **8 is a lower bound** on the source shape.
+  **CORRECTED 2026-12-13 13:2x PT — this limit named the wrong shape, and the bound is roughly an
+  order of magnitude low.** It anticipated "a template string, repeated `appendFileSync`". The
+  mechanism that actually escapes the key is **the same shape with the path held in a variable**:
+  `writeFileSync(join(CAP, 'x.out'), …)` where `const CAP = join(UNIT, 'captures')`. `[^)]*captures`
+  cannot cross the inner `)`. Reproduced under a resolver written here, not borrowed:
+  **83 of 839 tracked drivers** write a capture through a one-hop variable path `K_WRITE` cannot
+  see (`captures-addendum/ADDENDUM.out:55-56`). 83 is itself a lower bound — two hops, or a path
+  arriving as a function argument, is invisible to the one-hop resolver too.
 - `K_SRC` says nothing about whether any driver ever actually threw. The shape is a **latent**
   blindness, not a realised loss. Counting realised losses is not attempted: a refusal under this
   shape leaves no artefact to find, which is the whole point of the finding.

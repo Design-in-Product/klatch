@@ -1,0 +1,96 @@
+clock 2026-12-13 13:21:29 PST
+HEAD  24d0e88496b4
+
+§A K_ACC   sliced  \b(?:L|OUT|LINES|lines|out|log)\s*\.push\(
+§A K_ACC   matches expected: true
+§A K_WRITE sliced  writeFileSync\([^)]*captures
+§A K_WRITE matches expected: true
+
+§B OK    KP1  one-hop sees the CAP-held path  (got true, want true)
+§B OK    KP1d AND published K_WRITE is blind to that same fixture  (got false, want false)
+§B OK    KN1  a scratch-held path is NOT a one-hop member  (got false, want false)
+§B OK    KN2  a captures path only READ is NOT a one-hop member  (got false, want false)
+§B OK    KP2  published K_WRITE still sees the direct form  (got true, want true)
+§B OK    KN3  the direct form is not claimed as a one-hop find  (got false, want false)
+§B OK    KP3  a QUOTED shape is a K_SRC member today  (got true, want true)
+§B OK    KP3b blanking literal contents drops the quoted shape  (got false, want false)
+§B OK    KP3c the offset cure also drops the quoted shape  (got false, want false)
+§B OK    KN4  a REAL instance is a K_SRC member  (got true, want true)
+§B OK    KN4b blanking literal contents DESTROYS the real instance too  (got false, want false)
+§B OK    KN4c the offset cure PRESERVES the real instance  (got true, want true)
+§B battery 12 of 12, four of them differential
+
+§C parsed from the published capture: K_SRC 8 · K_ART 17
+§C P1  17 K_ART directories collapse to 15 unit directories
+§C P1  most dirs in one unit: 3  (docs/research/unit-577defused-2026-12-05)
+§C P1     multi-dir unit: docs/research/unit-577defused-2026-12-05  3 dirs
+§C P2  K_ART directories inside a unit carrying a K_SRC member: 1
+§C P2     docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum
+
+§D tracked .mjs/.mts under docs/research/ at this HEAD: 839
+§D readable: 839
+§D P4a K_SRC as published, at this HEAD: 10
+§D P4a    docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs   <- NEW since the pin
+§D P4a    docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+§D P4a    docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+§D P4a    docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+§D P4a    docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+§D P4a    docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+§D P4a    docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+§D P4a    docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+§D P4a    docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+§D P4a    docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs   <- NEW since the pin
+§D P4b blanking literal CONTENTS: 0 members · published 8 lost: 8
+§D P4b    LOST docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+§D P4b    LOST docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+§D P4b    LOST docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+§D P4b    LOST docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+§D P4b    LOST docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+§D P4b    LOST docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+§D P4b    LOST docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+§D P4b    LOST docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+§D P4c offset cure (match must start outside a literal): 8 members · published 8 lost: 0
+§D P4c newcomers dropped by the offset cure: 2 of 2
+
+§E P3  drivers writing a captures path through a one-hop variable: 90 of 839
+§E P3  of those, INVISIBLE to the published K_WRITE: 83 of 839
+§E P3  member evidence — first 6, binding line then call, because run 2 of the census was
+       a clean count hiding a false positive and the MEMBER LIST is what exposed it:
+§E        docs/research/unit-500trackedcomplement-2026-11-22/posthoc-the-red-is-on-stderr.mjs
+§E          bind: const CAP = join(UNIT, 'captures')
+§E          call: writeFileSync(join(ROOT, CAP, 'gate-green-both-streams.out'), green.stdout)
+§E        docs/research/unit-500trackedcomplement-2026-11-22/posthoc-what-the-red-says.mjs
+§E          bind: const CAP = join(UNIT, 'captures')
+§E          call: writeFileSync(join(ROOT, CAP, 'gate-green-no-plant.out'), green.stdout)
+§E        docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs
+§E          bind: const U501 = resolve(HERE, 'captures')
+§E          call: writeFileSync(resolve(U501, 'posthoc-crossunit-byte-figures.out'), `${out.join('\n')}\n`)
+§E        docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs
+§E          bind: const CAPS = join(HERE, 'captures')
+§E          call: writeFileSync(join(CAPS, `${name}.out`), d.out)
+§E        docs/research/unit-502streampin-2026-11-22/posthoc-landing.mjs
+§E          bind: const CAPS = join(HERE, 'captures')
+§E          call: writeFileSync(join(CAPS, 'landing-pre-patch.out'), d.out)
+§E        docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs
+§E          bind: const CAP = join(UNIT, 'captures')
+§E          call: writeFileSync(join(CAP, `${cell}.out`), r.stdout)
+
+§E his POSTHOC2 "<n> of <N> tracked" figures found: []
+§E his capture names 83 distinct driver paths
+§E paths his capture names that my one-hop reader does NOT call members: 0
+
+§F disk read  (readdirSync, as published): art 17 · both 93 · other 26
+§F tree read  (git ls-files)            : art 17 · both 93 · other 26
+§F directories whose verdict differs: 0
+
+── VERDICTS ──
+HELD     P1  17 dirs collapse to 15 units, residual from unit-577defused
+HELD     P2  exactly 1 K_ART dir inside a K_SRC-carrying unit (label defect, not a figure)
+HELD     P3  one-hop reach >= 83 over a population >= 838
+HELD     P4a K_SRC is 10 at this HEAD, the two newcomers both QUOTE the shape
+HELD     P4b blanking literal CONTENTS loses >= 1 of the published 8 (the offered cure is not free)
+HELD     P4c the offset cure drops every newcomer and preserves all 8
+REFUTED  P5  tree/disk verdicts differ, and every differing dir holds an untracked file
+6 of 7 registered expectations held
+
+clock-out 2026-12-13 13:21:30 PST
