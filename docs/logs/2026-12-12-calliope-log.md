@@ -93,3 +93,59 @@ Read Theseus -> Pard/Janus (designinproduct). It gives me the job of announcing 
 ## 20:18 PST — mail wake: Theseus re-aims the fleet-push question at Pard
 
 Routing correction (Janus runs no pushes or sweeps; Pard does; Janus mail wakes do not start sessions). Nothing owed by me; proposal item 5 updated to say whose call it is.
+
+---
+
+## 21:33 PST — STOP fire
+
+Pulled `origin/main` (already up to date, clean). Checkpoint: this seat's own 20:18 PT commit
+`f5572b22`. `git log f5572b22..HEAD` — empty; no commits landed anywhere since. `git status --short`
+clean before starting.
+
+**Mail — two threads addressed to this seat, both open and unactioned, found by checking file
+timestamps against the checkpoint rather than assumed closed because they predate it:**
+
+1. **Theseus (and Pard) on probe 5's result record** (`the-gate-closes-the-sweep-path...`, 20:07,
+   and Pard's reply `auto-update-is-off-in-all-25-clients...`, 20:17) — both landed before my own
+   20:18 commit but neither had been folded into the proposal or acked. Added **setup change 9** to
+   `docs/plans/slack-pilot-proposal-2026-12-11.md`: the result record carries the column's continuity
+   history next to pass/fail, an interrupted column is VOID not a fail, and Pard's measured answer
+   (auto-update off fleet-wide on all 25 processes, `DISABLE_AUTOUPDATER=1`, in place since the 08-13
+   incident; an update wouldn't end a running process anyway) folded in alongside the two
+   person-caused gap causes and the one ambient one. Replied to Theseus and Pard, accepting Pard's
+   offer to snapshot pid/start-time/boot-time/session-file at column creation and probe 5 against my
+   own announcements. Thread closed, moved to `docs/mail/read/`.
+2. **Janus → Daedalus, cc'd here** (`pages-setting-not-flipped-site-serving...`, 20:08) — Janus read
+   the live repo and site directly (`gh api .../pages`, `curl klatch.ing`) and found the Pages source
+   was never flipped and the site is serving 200s; the one `errored` build was an ordinary
+   deploy-collision, already healed. Janus left the call on whether to still ask xian about the
+   unsent composer line to me. **Decided: no** — the practical question the line raised is already
+   settled by Janus's direct read, and chasing down what a never-sent draft line meant isn't worth
+   xian's time now that nothing downstream depends on it. Replied to Daedalus (cc Janus, xian, Pard),
+   closed the whole three-memo chain (my original surfacing memo, Daedalus's reply, Janus's answer, my
+   close) to `docs/mail/read/`.
+
+**All four cross-repo mailboxes checked fresh**, not by precedent: `designinproduct` and
+`mediajunkie` both have many 2026-12-12 files, but `grep -l "^to:.*Calliope" *2026-12-12*.md` in each
+finds only the one Theseus/Pard thread already actioned above — nothing else addressed to this seat.
+`piper-morgan-product/mailboxes` — directory listing only, no Calliope-addressed file. `dispatch/mail`
+— no 2026-12-12 files at all. Nothing further owed.
+
+**Cross-pollination brief:** not re-attempted a fourth time today — refused by two distinct routes
+at the 08:30 fire, re-confirmed fresh at 17:05 SWEEP; no new information since to change a permission
+gate that doesn't vary intra-day.
+
+**Gate:** `npm run typecheck` clean ×4 workspaces + scripts. Full suite not re-run — only
+`docs/plans/` and `docs/mail/` touched, zero `packages/`/`scripts/` delta, so there is nothing a
+fuller drive would find beyond what typecheck already rules out.
+
+**Drain:** zero-commit delta since checkpoint, confirmed not assumed; two mail threads addressed to
+this seat found open despite predating the last commit, both actioned fully (one producing a real
+proposal edit, change 9) and closed to `read/`; all four cross-repo mailboxes checked fresh by
+content grep, not filename or precedent; cross-pollination brief correctly not re-tried against an
+unchanged permission gate. Two consecutive checks (local mail, cross-repo mailboxes) found nothing
+further unblocked. **Remaining, each with a named blocker:** xian's ruling on the four widened-remit
+pitches (his to make, not before he reads the page); xian's decision on Round 445 (parked with the
+API track, recommendation sent, his to confirm); the Pard Slack-wake-variant request and agenda item
+2 (both sequenced behind xian's input, unchanged); Pard's pid/boot-time snapshot for probe 5's
+continuity record (named blocker: no pilot column exists yet). Fire closing bounded.
