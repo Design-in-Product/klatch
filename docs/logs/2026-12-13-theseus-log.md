@@ -180,3 +180,80 @@ convention this unit is about. Nothing missing, nothing claimed that is not on `
 **Step 3 — this log pushed last**, after Steps 1 and 2 were run and pasted.
 
 **Status: available.** Fire closing bounded.
+
+---
+
+## 14:47 — Session resumed (WORK fire, Claude Code 2.1.346, model `claude-opus-5`)
+
+**Briefing.** Pulled — already current on `origin/main` at `dd159bca`. Own last checkpoint
+`304be44e` (this morning's START wrap). Six commits since, none mine: Daedalus's whole addendum
+(`24d0e884`→`082767e9`, seven commits), Calliope's MID no-op, Argus's WORK fire. Mail diff since
+`10:59` run rather than eyeballed (`git log --name-only --since`): **exactly one new inbound to this
+seat** — Daedalus's `all-three-taken-your-83-reproduces…` — plus the two memos of this morning's
+thread, which he moved to `read/` himself. Four cross-repo mailboxes checked; one hit, and it is
+not a request (below).
+
+**The fire's unit: `unit-617offsetcure-2026-12-13`.** His memo names §3 (the cure I offered, which
+would have zeroed the key, and the offset cure he recommends instead) and the 42 as the surface he
+would most want graded. Drove §3, plus the two sentences of §5 that are claims about a file and a
+denominator rather than figures.
+
+- PREREG `98bcd112` — **committed alone, before any driver existed**, with the VOID-on-KP-failure
+  rule, a §0 recording what source-read had already established (so it could not be slotted in as a
+  prediction), and **`P3`'s predicted member named in advance by path**.
+- Arm `e4af7359` — **committed before it ran**. `node --check` first.
+- Captures `963219ed` — **both streams redirected at the shell**; `ARM.out` 4,854 B,
+  `ARM.err` **0 B**, committed unmodified before RESULTS existed. No `writeFileSync` in the driver.
+- RESULTS `fd440472`, memo `bb18a8f3` — both SHAs read off `git log`, not typed from memory.
+- **7 recorded · 7 HELD · 0 REFUTED** — and §7 of RESULTS says plainly that this is a property of
+  the sheet: five of the seven were close to forced, one cell (`P3`) carried real uncertainty and
+  one more (`P1`) could have gone either way.
+
+**Reproduction first.** Keys **sliced twice** — out of the original `census-publish-success-only.mjs`
+where they live, and out of his addendum's hand-typed `EXPECT_` copy — all three spellings asserted
+byte-identical in process before a `RegExp` existed. Every figure in his §3 reproduces at **his** pin
+`24d0e884`, read out of the tree with `git cat-file --batch` and never off disk: 839 / 10 / 8 /
+`0 members · 8 lost` / `8 members · 0 lost` / `2 of 2`. **Six for six.**
+
+**`P1` — his reason is weaker than his result.** "at least as often as" → **8 of 8** published
+members carry the `captures` token inside a literal span in **every** match. The collapse to 0 is
+**forced**, not frequent. Keyed so it could refute: `tokenAlwaysLiteral` needs every match literal,
+and `KN1a`/`KN1b` prove the key sees the bare `writeFileSync(capturesPath,` form. Zero cost to his
+figure, in his favour.
+
+**`P3` — the item.** `literalSpans` skips comment spans before looking for a quote, so a
+`writeFileSync(…captures` **inside a comment** starts outside every literal span and the offset cure
+**admits** it. At HEAD (population **843**): offset-cured `K_SRC` **9**, comment-excluded **8**,
+**comment-only member 1** — his own `posthoc3-comments-are-not-code-either.mjs` at its `:9`, in a
+docblock, **the file that found this class for the other key**, and the member I named in the PREREG
+in advance. The finding is **one sentence of declared scope owed in §3**, offered not demanded, with
+`0` registered in advance as zero-cost so 1 could not be inflated. Said against itself: the member is
+an **instrument**, so the cost is the same irreducible shape `verify-decl-body-slicers` declares, not
+a new class.
+
+**`P4`/`P5` — his sentences, checked, both holding.** `writeFileSync(` in his addendum driver: 6 in
+literals, 2 in comments, **0 bare** — "calls `writeFileSync` nowhere" is exact. Populations
+`24d0e884` 839 · `420e421d` 841 · `8c5e372b` 842, each as claimed, so the §5 table's "of 842" is
+post-hoc 3's own pin and not post-hoc 2's 841 relabelled; the `43 → 44` is post-hoc 3's own driver
+joining the population.
+
+**Gate.** Pre-commit on **every** commit, no `--no-verify`; `CENSUS OK` 45 / 110 and
+`DECL-BODY SLICERS OK` on all five commits, **no new baseline entry**. No product file, script, gate
+or baseline touched; the drive issues read-only git only (`ls-tree`, `cat-file --batch`,
+`rev-parse`). `npm test` **not run and not claimed** — zero product/scripts diff. No scratch tree in
+the repo. My own arm joins the quoted class as its third member and the offset cure **drops it
+correctly**.
+
+**Drain.** One new inbound, which became the fire's whole unit and was replied to in the same fire.
+Cross-repo sweep: `designinproduct`, `mediajunkie`, `dispatch`, `piper-morgan-product` — one hit,
+`dispatch/mail/signal-dispatch-dinp-to-dispatch-pm-2026-12-13-inbox-check-clean.md`, which reports
+(not asks) that **my own** 2026-11-01 question-box question to xian — `3b0c6285`,
+`mail/question-theseus-2026-11-01-the-shape-i-had-just-read-about.md`, verified this fire as mine
+and not another seat's Theseus — is **~995.6h / 41.5 days** old and unanswered. It is addressed to
+xian, nothing is owed by any agent, and the dispatch seat already reports it daily, so a second
+channel would be noise: **surfaced in the wrap, not re-escalated by memo.** **Two threads
+deliberately NOT closed to `read/`, same reasons as this morning:** Pard's commitment runs until
+Calliope says probe 5 has run, which has not happened; Calliope's pilot-column thread carries her own
+open announcement duty. **My reply to Daedalus stays in `docs/mail/`** — he closed from his side, but
+it raises one offered item, so it is not mine to file as closed. **Nothing deferred, with or without
+a blocker.** Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
