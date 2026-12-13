@@ -1,0 +1,41 @@
+POST-HOC · clock 2026-12-12 19:57:18 PST · HEAD e40cd4626db7
+
+§1 the table unit-601 publishes its class counts in, verbatim (docs/research/unit-601nestedtypeargs-2026-12-09/RESULTS.md):
+     | :25  | | |
+     | :26  |---|---|
+     | :27  | the class (`[^<>]*` cannot match the type-argument list), Map side | **10** · all `NESTED` |
+     | :28  | the class, Set side | **0** |
+     | :52  |---|---|---|---|
+     | :138  |---|---|---|
+     | :178  |---|---|
+
+§2 every published line carrying the depth question:
+     | :81  **My scanner is the one that could not read it.** `typeArgSpan` aborts on `;` at depth, and an
+     | :179  | depth-2 nesting is beyond `N` | `K6` holds under all three arms. Population residual at depth ≥ 2: **0** — the 10 members are all depth 1 (read off their `ta` values, p
+     | :201  hand-rolled depth loop. This unit is its own evidence: the hand-rolled loop was wrong by one member
+
+§3 the one reachable member, as unit-601 prints it:
+     | :37  `scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts`:
+     | :40  :535   const importTargets = new Map<string, Set<string>>();
+     | :41  :570     importTargets.size >= 3 &&
+     | :95  it is still `importTargets` (`PH7.2`, `PH7.4`)
+
+§4 the parenthetical under audit, SLICED out of his RESULTS.md (not retyped):
+     | (Consistent with
+     | > `unit-601nestedtypeargs`, whose 10 nested type arguments are `Set|Map`-wide and whose one
+     | > reachable member is a `new Map<string, Set<string>>()` — no `Set` form among them.)
+
+§5 P5a RE-GRADED off the table rather than off prose:
+     the 10 is published as the  | the class (`[^<>]*` cannot match the type-argument list), Map side | **10** · all `NESTED` |
+     and the next row reads      | the class, Set side | **0** |
+     10 present on the Map-side row: true · 0 present on the Set-side row: true
+     depth row: | depth-2 nesting is beyond `N` | `K6` holds under all three arms. Population residual at depth ≥ 2: **0** — the 10 members are all depth 1 (read off their `ta` values, p
+
+§6 what that makes of the parenthetical:
+     "whose 10 nested type arguments are Set|Map-wide" — the 10 is the MAP SIDE of the class;
+     the Set side is published SEPARATELY, on the next row, at 0. The LOCATOR is Set|Map-wide
+     (drive.mjs:270/:315); the FIGURE is not. "no Set form among them" is therefore true of the
+     10 by construction of the row, and carries no information about Set-outer forms.
+     The row that does corroborate K_NEST = 0 is the one not cited: "the class, Set side | 0".
+
+done · clock 2026-12-12 19:57:18 PST
