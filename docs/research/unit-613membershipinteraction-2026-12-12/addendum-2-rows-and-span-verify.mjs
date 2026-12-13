@@ -155,9 +155,21 @@ say(`§2 NEST_SPAN HIS, sliced from ${hisPath}:${spanFromLine} (${SPAN_REGION.le
 say('');
 
 // ─── §3 V4 — KP BATTERY, READ FIRST. VOID on any failure ────────────────────────────────────────
+// CORRECTED 2026-12-13 09:2x PT, AFTER THE FIRST RUN REFUSED HERE, and the refusal was MINE.
+// As registered above, KP1 and KP2 carried `loc: 1`. The first drive (capture
+// `captures-addendum-2/ADDENDUM2.err`, driver `4461acb5`) refused at §3 with 2 of 3 failing:
+// `K_LOC` reads **0** on both nested fixtures, because `K_LOC` IS `/new\s+Set\s*<[^<>]*>\s*\(/g`
+// and `[^<>]*` cannot match a nested type-argument list — which is the exact blindness RESULTS
+// §4 item 5 declares. I registered an expectation at the wider scope for the third time in two
+// days, in the same direction the limits section does it. The readers were right; the prereg was
+// wrong. `loc` corrected to 0 on KP1/KP2 and the original values kept visible in this comment.
+//
+// The refusal also turned KP1/KP2 into a FOURTH known positive worth more than the three asked
+// for: `K_LOC` 0 / `K_NEST` 1 on the depth-1 form is the differential that separates MY two keys
+// from each other. Addendum 1 separated `GEN_DIRECT` from `K_TAIL_FOIL` and never separated these.
 const KPS = [
-  ['KP1 depth-2', 'const a = new Set<Map<string, Set<number>>>(xs).size;', { nest: 0, span: 1, loc: 1 }],
-  ['KP2 depth-1', 'const b = new Set<Map<K, V>>(xs).size;', { nest: 1, span: 1, loc: 1 }],
+  ['KP1 depth-2', 'const a = new Set<Map<string, Set<number>>>(xs).size;', { nest: 0, span: 1, loc: 0 }],
+  ['KP2 depth-1', 'const b = new Set<Map<K, V>>(xs).size;', { nest: 1, span: 1, loc: 0 }],
   ['KP3 plain  ', 'const c = new Set<string>(xs).size;', { nest: 0, span: 0, loc: 1 }],
 ];
 let kpFails = 0;
@@ -173,7 +185,10 @@ for (const [id, src, want] of KPS) {
   say(`        all NEST_SPAN forms found: ${sites.length} [${sites.map((s) => `${s.text}${s.nested ? ' NESTED' : ''}`).join(' | ')}]`);
 }
 if (kpFails > 0) throw new Error(`§3 VOID: ${kpFails} of ${KPS.length} known positives failed — the corpus figures below would be unreadable`);
-say('§3 KP battery 3 of 3 — the two readers DISAGREE on depth-2 (0 vs 1), so agreement below is not two copies of one key');
+say('§3 KP battery 3 of 3 — K_LOC vs NEST_SPAN disagree on depth-2 (0 vs 1) and K_LOC vs K_NEST');
+say('   disagree on depth-1 (0 vs 1), so the corpus agreement below is not copies of one key.');
+say('   This battery REFUSED on its first run and the error was the PREREG, not a reader — see the');
+say('   corrected table in the source and `ADDENDUM2.err` from driver 4461acb5.');
 say('');
 
 // ─── §4 V5 — item 6 is over-declared, shown behaviourally ───────────────────────────────────────

@@ -1,0 +1,25 @@
+clock 2026-12-13 09:21:13 PST · HEAD 4461acb5a8bb · population cf4b6e9c39ec
+
+§0 pin held  scripts/lib/strip-source.mjs  25470 B  347fb5cd1614
+§0 pin held  scripts/lib/decl-body.mjs  17928 B  c5e8b2a8d618
+§0 population pin cf4b6e9c39ec resolves to a commit
+
+§1 V1  unit-601nestedtypeargs/RESULTS.md, verbatim at source:
+     :27  | the class (`[^<>]*` cannot match the type-argument list), Map side | **10** · all `NESTED` |
+     :28  | the class, Set side | **0** |
+     :179  | depth-2 nesting is beyond `N` | `K6` holds under all three arms. Population residual at depth ≥ 2: **0** — the 10 members are all depth 1 (read off 
+§1 V1  that unit's locator lines (both sides in one alternation):
+     drive.mjs:270  const head = /^new\s+(?:Set|Map)\s*/.exec(code.slice(newIdx, newIdx + 24));
+     drive.mjs:315  const newColl = () => /new\s+(?:Set|Map)\s*(?=<|\()/g;
+§1 V1  Map side 10 true · Set side 0 true · depth-≥2 residual 0 true · locator Set|Map-wide true
+
+§2 K_LOC     MINE, sliced from docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs (GPRIME_TO patch text) -> /new\s+Set\s*<[^<>]*>\s*\(/g
+§2 K_NEST    MINE, sliced from docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs:111 -> /new\s+Set\s*<(?:[^<>]|<[^<>]*>)*>\s*\(/g
+§2 NEST_SPAN HIS, sliced from docs/research/unit-615cureaudit-2026-12-12/arm-cureaudit.mjs:123 (802 chars, 76ee60e3fb24) — evaluated, not retyped
+
+§3 KP1 depth-2  K_NEST 0/0 · NEST_SPAN nested 1/1 · K_LOC 0/1  FAIL
+        all NEST_SPAN forms found: 1 [new Set<Map<string, Set<number>>> NESTED]
+§3 KP2 depth-1  K_NEST 1/1 · NEST_SPAN nested 1/1 · K_LOC 0/1  FAIL
+        all NEST_SPAN forms found: 1 [new Set<Map<K, V>> NESTED]
+§3 KP3 plain    K_NEST 0/0 · NEST_SPAN nested 0/0 · K_LOC 1/1  OK
+        all NEST_SPAN forms found: 1 [new Set<string>]
