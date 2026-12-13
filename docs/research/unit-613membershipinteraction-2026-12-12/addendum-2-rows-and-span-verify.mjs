@@ -202,9 +202,19 @@ say(`§4 V5  the instrument's own locator on it: WHOLE-TEXT ${wholeN} · PER-LIN
   `${wholeN === 1 && lineN === 0 ? 'OK — `per line` is FALSE of this key' : 'FAIL — the demonstration does not hold'}`);
 const frozenPath = 'docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs';
 const frozenLines = readFileSync(`${ROOT}${frozenPath}`, 'utf8').split('\n');
-const applyIdx = frozenLines.findIndex((l) => l.includes('setTailIndices(code)'));
-if (applyIdx < 0) throw new Error('§4: the frozen subject no longer calls setTailIndices(code)');
-say('§4 V5  and the application site in the FROZEN subject, verbatim:');
+// CORRECTED 2026-12-13 09:2x PT, same fire, before this citation was published anywhere.
+// Run 2 matched `setTailIndices(code)` on the DEFINITION (`function setTailIndices(code) {`, :159)
+// and printed that as "the application site". A definition is not a call site
+// ([[feedback_an_import_is_not_a_call_site]]) — and citing a line that cannot carry the claim is
+// the exact defect Theseus's P5 routed at this unit an hour earlier. Anchored on the assignment
+// instead, and the predicate below now REFUSES if the whole stripped file is not what is passed.
+const applyIdx = frozenLines.findIndex((l) => /=\s*setTailIndices\(code\)/.test(l));
+if (applyIdx < 0) throw new Error('§4: the frozen subject no longer ASSIGNS from setTailIndices(code)');
+const feedsWholeFile = frozenLines
+  .slice(Math.max(0, applyIdx - 3), applyIdx)
+  .some((l) => /const\s+code\s*=\s*stripSource\(/.test(l));
+if (!feedsWholeFile) throw new Error('§4: `code` at the call site is no longer the whole stripped file');
+say('§4 V5  and the CALL site in the FROZEN subject, verbatim (definition is at :159 and is not this):');
 for (let i = applyIdx - 2; i <= applyIdx; i += 1) say(`       ${frozenPath}:${i + 1}  ${frozenLines[i].trim()}`);
 const p6Lines = armText.split('\n')
   .map((l, i) => [i + 1, l])

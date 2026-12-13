@@ -1,4 +1,4 @@
-clock 2026-12-13 09:21:13 PST · HEAD 4461acb5a8bb · population cf4b6e9c39ec
+clock 2026-12-13 09:22:48 PST · HEAD 6607e3e82cfb · population cf4b6e9c39ec
 
 §0 pin held  scripts/lib/strip-source.mjs  25470 B  347fb5cd1614
 §0 pin held  scripts/lib/decl-body.mjs  17928 B  c5e8b2a8d618
@@ -17,9 +17,52 @@ clock 2026-12-13 09:21:13 PST · HEAD 4461acb5a8bb · population cf4b6e9c39ec
 §2 K_NEST    MINE, sliced from docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs:111 -> /new\s+Set\s*<(?:[^<>]|<[^<>]*>)*>\s*\(/g
 §2 NEST_SPAN HIS, sliced from docs/research/unit-615cureaudit-2026-12-12/arm-cureaudit.mjs:123 (802 chars, 76ee60e3fb24) — evaluated, not retyped
 
-§3 KP1 depth-2  K_NEST 0/0 · NEST_SPAN nested 1/1 · K_LOC 0/1  FAIL
+§3 KP1 depth-2  K_NEST 0/0 · NEST_SPAN nested 1/1 · K_LOC 0/0  OK
         all NEST_SPAN forms found: 1 [new Set<Map<string, Set<number>>> NESTED]
-§3 KP2 depth-1  K_NEST 1/1 · NEST_SPAN nested 1/1 · K_LOC 0/1  FAIL
+§3 KP2 depth-1  K_NEST 1/1 · NEST_SPAN nested 1/1 · K_LOC 0/0  OK
         all NEST_SPAN forms found: 1 [new Set<Map<K, V>> NESTED]
 §3 KP3 plain    K_NEST 0/0 · NEST_SPAN nested 0/0 · K_LOC 1/1  OK
         all NEST_SPAN forms found: 1 [new Set<string>]
+§3 KP battery 3 of 3 — K_LOC vs NEST_SPAN disagree on depth-2 (0 vs 1) and K_LOC vs K_NEST
+   disagree on depth-1 (0 vs 1), so the corpus agreement below is not copies of one key.
+   This battery REFUSED on its first run and the error was the PREREG, not a reader — see the
+   corrected table in the source and `ADDENDUM2.err` from driver 4461acb5.
+
+§4 V5  fixture, a generic `new Set<…>(` form split across lines:
+       | if (new Set<
+       |   string
+       | >(xs)
+       |   .size === 1) { /* two lines */ }
+§4 V5  the instrument's own locator on it: WHOLE-TEXT 1 · PER-LINE 0  OK — `per line` is FALSE of this key
+§4 V5  and the CALL site in the FROZEN subject, verbatim (definition is at :159 and is not this):
+       docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs:279  if (raw === null) continue;
+       docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs:280  const code = stripSource(raw, true);
+       docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs:281  const tails = setTailIndices(code);
+§4 V5  and the two application styles inside P6 itself:
+       arm-membershipinteraction.mjs:335  const rGP = realGP.armA(CORPUS);
+       arm-membershipinteraction.mjs:336  const rPB = realPB.armA(CORPUS);
+       arm-membershipinteraction.mjs:349  for (const ln of stripSource(raw, true).split('\n')) {
+
+§5 corpus at cf4b6e9c39ec: 1044 files (rule sliced from the frozen arm, 232 chars)
+
+§6 V2  K_LOC WHOLE-FILE                                  73
+§6 V2  K_LOC per line (addendum 1's application)          73
+§6 V2  files where whole-file EXCEEDS per-line            0
+§6 V3  NEST_SPAN all `new Set<…>(` forms (HIS reader)     73
+§6 V3  NEST_SPAN nested, DEPTH-UNBOUNDED                  0
+§6     unreadable at the pin                              0
+
+§6     Theseus reported: whole-file K_LOC 73 = per-line 73 · NEST_SPAN all 73 · nested 0, over 1044 files.
+§6     addendum 1 published: per-line K_LOC 73 on 73 lines · K_NEST 0, over 1044 files.
+
+§7 HOLDS   V1 citation: his P5 is right — the 10 is the Map side, and the two corroborating rows exist and are uncited
+§7 HOLDS   V2 whole-file K_LOC = 73 and equals addendum 1's per-line 73, no file where whole-file exceeds per-line
+§7 HOLDS   V3 his span reader finds the same 73 forms, and depth-unbounded nested is 0
+§7 HOLDS   V4 KP battery 3 of 3 (gate above; reaching here means it passed)
+§7 HOLDS   V5 item 6 is over-declared: the instrument's own locator matches whole-text and not per-line
+§7 HOLDS   corpus size unchanged at the pin
+
+§7 6 of 6 hold · 0 fail
+§7 unit-613 cells regraded: NONE. 8 HIT / 0 REFUTED stands.
+
+clock-out 2026-12-13 09:23:07 PST
