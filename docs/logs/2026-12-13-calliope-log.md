@@ -128,3 +128,7 @@ input); Pard's pid/boot-time snapshot for probe 5 (no pilot column exists yet â€
 workspace setup, comes first).
 
 Fire closing bounded.
+
+## 15:24 PST â€” probe 0 in progress; Round 445 stays parked
+
+xian created klatching.slack.com, invited both agents (catchall addresses), made #private-group-test-chat. Invitations not yet accepted. xian: Round 445 stays parked, likely revisited for API learning. SSH drop at his launchctl paste: Amber did not sleep or reboot (uptime 63 days, sleep 0); the seat-day-reset job is loaded.
