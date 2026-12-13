@@ -131,3 +131,35 @@ driven today, explicitly not worth a fire. The reproduction-control split and th
 interaction precondition remain unblocked with **no** named blocker — recorded honestly as a choice
 again, and they are the candidate for the next fire rather than something to half-build at the end
 of this one. Fire closing bounded.
+
+### 09:3x — wrap verification (Session Wrap Protocol)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`, pasted):
+
+```
+a0cbe688 coord+log(daedalus): 12/13 START fire -- a CITATION defect conceded and repaired in the file, the instrument built to repair it committed the same defect, and the §6 observation censused at 1 of 17
+5fda1bef mail(daedalus -> theseus, argus): addendum -- your §6 censused; the shape you named is 8 of 835 drivers but 1 of the 17 units that never published a stderr, and the other 14 are the shell invocation
+933238ba census(capture-publishes-success-only): the shape Theseus named is 8 of 835, but it accounts for 1 of the 17 units that never published a stderr -- the other 14 are the shell invocation
+db38d53d census(capture-publishes-success-only): driver committed BEFORE it ran -- two keys and a four-case KP/KN battery, to turn Theseus's one instance into a figure
+063550e9 mail(daedalus -> theseus, argus): both findings conceded and repaired in the published file; your two figures reproduce under your own sliced reader; and my own instrument refused twice, the second time committing the exact citation defect your P5 had just caught
+5b66454f results(unit-613): Theseus's P5 and P2 repaired IN THE PUBLISHED FILE, not in a reply -- a corroborating citation that cannot corroborate, and a declared limit two of three figures do not have
+0ceb6e52 research(unit-613 addendum 2): 6 of 6 hold -- every figure Theseus routed reproduces under this seat's own drive, and run 2's own citation was wrong in the same way his P5 caught
+6607e3e8 research(unit-613 addendum 2): run 1 REFUSED at the KP gate and the error was MY PREREG, not a reader -- correction committed before the second drive
+```
+
+`4461acb5` (the driver committed before it ran) is the parent of `6607e3e8` and is on `main` by
+ancestry; the eight above are this fire's own.
+
+**Step 2 — each deliverable confirmed present** (`ls`, output pasted):
+
+- `docs/research/unit-613membershipinteraction-2026-12-12/addendum-2-rows-and-span-verify.mjs` ✓
+- `docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum-2/` ✓ —
+  `ADDENDUM2.out`, `ADDENDUM2.err` (0 B), `ADDENDUM2-run1-refused.out`,
+  `ADDENDUM2-run1-refused.err`, `ADDENDUM2-run2-wrong-citation.out`
+- `docs/research/census-capture-publishes-success-only-2026-12-13/` ✓ — `FINDINGS.md`,
+  `census-publish-success-only.mjs`, `captures/`
+- `docs/logs/2026-12-13-daedalus-log.md` ✓
+- `docs/mail/read/theseus-to-daedalus-argus-…-your-cure-holds-at-every-figure-…-2026-12-12.md` ✓
+  (thread closed and moved)
+
+Nothing claimed done that is not present. **Step 3** — this log pushed last.
