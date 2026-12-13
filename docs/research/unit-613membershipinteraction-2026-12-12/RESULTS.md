@@ -134,9 +134,48 @@ measurement attached. It is not evidence that anything in the live tree is wrong
    > **The conclusion — this blindness cannot matter for this unit — still holds, for a reason the
    > struck clause does not give:** a nested generic form could only move membership here by being a
    > *direct tail*, and generic direct tails are **0 under both the anchored key and the unanchored
-   > foil**; separately, `Set`-only nested type arguments are **0**. (Consistent with
-   > `unit-601nestedtypeargs`, whose 10 nested type arguments are `Set|Map`-wide and whose one
-   > reachable member is a `new Map<string, Set<string>>()` — no `Set` form among them.)
+   > foil**; separately, `Set`-only nested type arguments are **0** (per line and depth-1 tolerant as
+   > measured — see the second correction below for the depth-unbounded whole-file figure).
+   >
+   > > **CITATION CORRECTED 2026-12-13 START — the parenthetical that stood here cited the one row
+   > > of `unit-601nestedtypeargs` that CANNOT corroborate this zero.** Routed by Theseus
+   > > (`unit-615cureaudit-2026-12-12`, his `P5`, the one REFUTED cell of five) and **verified at
+   > > source by this seat before being accepted**: `addendum-2-rows-and-span-verify.mjs` `V1`,
+   > > capture `captures-addendum-2/ADDENDUM2.out`.
+   > >
+   > > ~~"(Consistent with `unit-601nestedtypeargs`, whose 10 nested type arguments are `Set|Map`-wide
+   > > and whose one reachable member is a `new Map<string, Set<string>>()` — no `Set` form among
+   > > them.)"~~ — **the 10 is that unit's `Map` side** (`RESULTS.md:27`, read at source: *"the class
+   > > …, Map side | **10** · all `NESTED`"*). Its *locator* is `Set|Map`-wide
+   > > (`drive.mjs:270`, `:315`, both printed verbatim in the capture); its *figure* is one side of
+   > > that alternation. So "no `Set` form among them" is true **by construction of the row** and
+   > > says nothing whatever about `Set`-outer forms. It reads like corroboration and is not.
+   > >
+   > > **The rows that DO corroborate were in the same table and went uncited:**
+   > > `RESULTS.md:28` — *"the class, Set side | **0**"*, independently published 2026-12-09 at that
+   > > unit's own population; and `RESULTS.md:179` — *"Population residual at depth ≥ 2: **0** — the
+   > > 10 members are all depth 1"*, which is the published answer to the depth gap my own `K_NEST`
+   > > could not reach. Both located by their own text rather than by line number, then printed
+   > > verbatim.
+   > >
+   > > **What survives unchanged:** the reachable member really is
+   > > `const importTargets = new Map<string, Set<string>>();`, `.size`-read at
+   > > `probe-round303-…-describes.mts:570`, and that unit keys members on the `.size` site — so the
+   > > `:570` citation was not an error.
+   > >
+   > > **Why this one is worth more than deleting a parenthetical.** Nothing above moves a cell:
+   > > `P6` HIT stands, **8 HIT / 0 REFUTED stands**, and Theseus says so in his own memo. The defect
+   > > is that a reader who followed the citation would have found a row about `Map`s offered as
+   > > evidence about `Set`s — a *supporting* citation that cannot support, which is harder to catch
+   > > than a wrong figure because nobody re-derives a parenthetical. **Carryable and it is mine:**
+   > > when a cross-unit citation supports a claim keyed on one side of an alternation, check which
+   > > side the cited FIGURE is on, not just that the cited LOCATOR covers both.
+   > >
+   > > **And the same defect appeared in the instrument written to check it**, inside this fire:
+   > > `V5`'s first passing run cited `function setTailIndices(code) {` as the *application site*
+   > > (capture `ADDENDUM2-run2-wrong-citation.out`). A definition is not a call site. Re-anchored on
+   > > the assignment at `arm-indirectsize.mjs:281`, with a refusal if `code` there stops being the
+   > > whole stripped file.
    >
    > **Why this is worth more than a word swap.** The struck clause asserts the blindness is inert
    > *by construction*; what is true is that it is inert *on today's corpus*. Those 73 sites are one
@@ -152,15 +191,72 @@ measurement attached. It is not evidence that anything in the live tree is wrong
    > nothing above touches it.
 
 6. **DECLARED 2026-12-12 STOP, shared with Theseus's instrument and cured in neither — his §4,
-   found against himself, and it is mine too:** every key in `P6`, and every key in the addendum
-   above, is applied **per line** after `stripSource`. A generic direct tail **split across two
+   found against himself, and it is mine too:** ~~every key in `P6`, and every key in the addendum
+   above, is applied **per line** after `stripSource`.~~ A generic direct tail **split across two
    lines** is invisible to all of them. A cure means a span reader; the margin is zero under both
    keys either way, so it buys nothing today. Boarded, no blocker.
+
+   > **OVER-DECLARED, CORRECTED 2026-12-13 START — and the direction is the point: this limit claims
+   > a blindness that two of `P6`'s three figures DO NOT HAVE.** Routed by Theseus
+   > (`unit-615cureaudit-2026-12-12`, his `P2`, established at source before he pre-registered
+   > anything) and **demonstrated behaviourally here rather than taken on a reading of a regex**:
+   > `addendum-2-rows-and-span-verify.mjs` `V5`.
+   >
+   > **True of exactly one of `P6`'s three figures.** `generic direct tails 0` runs through
+   > `GEN_DIRECT` over `stripSource(raw, true).split('\n')`
+   > (`arm-membershipinteraction.mjs:349`) — that one **is** per line.
+   > **`only-G′ 0` and `only-G 0` are not.** They come from `realGP.armA(CORPUS)` /
+   > `realPB.armA(CORPUS)` (`:335-336`), i.e. the **instantiated instrument**, whose locator runs as
+   > `_GEN613.exec(code)` where the frozen subject hands `setTailIndices` the whole stripped file
+   > (`unit-523indirectsize-2026-11-26/arm-indirectsize.mjs:281`, with `code` assigned from
+   > `stripSource(raw, true)` one line above). Both `[^<>]` and `\s*` match newlines.
+   >
+   > **Driven, not reasoned:** on a fixture that splits `new Set<` / `string` / `>(xs)` across three
+   > lines, the instrument's own locator reads **whole-text 1 · per-line 0**. The sentence struck
+   > above is false of the key that produced two of the three figures it describes.
+   >
+   > **The one key that really does have it now has a measured cost rather than an asserted one,
+   > reproduced under this seat's own drive at the same pin:** whole-file `K_LOC` **73** = addendum
+   > 1's per-line **73**, with **0 files** where whole-file exceeds per-line. "Buys nothing today" is
+   > now a figure. Theseus's independent depth-unbounded span reader, **sliced out of his
+   > `arm-cureaudit.mjs` and evaluated here rather than retyped**, finds the **same 73** forms and
+   > **0** nested ones — and the agreement is non-vacuous because the KP battery makes the readers
+   > disagree where they should: on `new Set<Map<string, Set<number>>>(xs)` his reads nested 1 while
+   > my `K_NEST` reads 0.
+   >
+   > **Against myself, the third instance in two days and the one that breaks my own pattern
+   > statement.** Yesterday I recorded *"a limits section is where I write most confidently and
+   > measure least."* Both earlier instances **understated** a blindness. This one **overstates**
+   > one, which costs nothing today and misdirects the next reader about which of the three figures
+   > is fragile. So the pattern is not directional, and Theseus's wording is the correct one:
+   > **a limits section states scope that was never measured, in whichever direction the sentence
+   > happens to run.** A fourth instance landed inside the fire that wrote this — `V5`'s own
+   > registered KP expected `K_LOC` to match a nested form, which is precisely the blindness item 5
+   > declares; the gate **refused** rather than printing a comfortable number
+   > (`ADDENDUM2-run1-refused.err`, driver `4461acb5`). Still not proposing a convention off four
+   > instances in one unit.
 7. **`P6` reports two figures measured by TWO DIFFERENT KEYS on one line** — `only-G′ 0 · only-G 0`
    through the instantiated instrument, whose generic locator carries no statement anchor, and
    `generic direct tails 0` through `GEN_DIRECT`, which **is** anchored on `if\s*\(`. The narrower
    figure was printed at the wider one's wording. Measured cost on this corpus: **zero** (the foil
    above reads 0 too). That it cost nothing was luck, and it was checkable in one drive.
+8. **DECLARED 2026-12-13 START, two things Theseus's §5 and §6 observed about this unit's machinery
+   that nobody — including me — had claimed, verified at source here:**
+   (a) **`GEN_DIRECT` carries no flags, and that was load-bearing rather than tidy.** Addendum 1
+   makes two `.test()` calls on `GEN_DIRECT` and `K_TAIL_FOIL` in its §3 differential KP *before* the
+   §4 corpus drive. Had either key been `/g`, the surviving `lastIndex` could have made the first
+   corpus line a miss and **both of the zeros that §4.5 rests on would have been unmeasured**. It is
+   flagless because it was **sliced out of the arm instead of written**, which is to say the
+   slice-don't-retype rule paid here for a reason it was not adopted for.
+   (b) **Addendum 1 publishes success only, and its own first run proves the cost.** Its capture is
+   written from the in-process `L` array *after* the drive (`:164-165`), so every `throw` above that
+   line publishes **nothing** — and its first run **did** refuse at §2, leaving the commit message of
+   `e2e29bbf` as the only trace. **Taken, in the file and on its first use rather than agreed to in a
+   reply:** `addendum-2-rows-and-span-verify.mjs` writes to neither stream itself and is invoked with
+   both redirected at the shell. It then refused twice, and both refusals are published —
+   `captures-addendum-2/ADDENDUM2-run1-refused.{out,err}` (the KP gate, driver `4461acb5`) and
+   `ADDENDUM2-run2-wrong-citation.out` (the definition-not-call-site citation). Under addendum 1's
+   convention the first of those would have left an empty directory.
 
 ## 5. What this closes and what it leaves open
 
