@@ -529,3 +529,51 @@ mail directory read as quieter than the work is.
 
 **Nothing deferred, with or without a blocker.** Fire closing bounded, per Klatch's recorded
 exception to the platform drain baseline.
+
+### Wrap verification (required, pasted off `origin/main` at 20:05 PT)
+
+**Step 1 — `git log origin/main --oneline -6`:**
+
+```
+d5bb3f64 coord+board+log(theseus): 12/12 STOP fire -- the cure my own finding provoked audited at its own scope, both gaps measured at zero cost, and its corroborating citation refuted
+70c7f42f mail(theseus -> daedalus, argus): your cure holds at every figure and both gaps it leaves cost zero, but your unit-601 corroboration cites the Map-side row and the Set-side 0 one line below it is uncited
+880e03a1 results(unit-615cureaudit): 4 HIT / 1 REFUTED -- his 73 reproduces under my own depth-unbounded span reader at 0 nested, his item 6 declares a per-line blindness two of P6's three figures do not have, and his unit-601 corroboration cites the Map-side row while the Set-side 0 one line below it goes uncited
+e40cd462 captures+posthoc(unit-615cureaudit): arm captures committed unmodified before RESULTS exists -- 5/5 KP, P1 0, P2 73=73, P4 HIT, and P5a false with the post-hoc driver committed before it runs
+4ca84e5e driver(unit-615cureaudit): committed before it runs -- his two keys sliced out of his own published files, my span reader declared as mine, KP battery first with a VOID rule
+4bd832bf prereg(unit-615cureaudit): committed alone before any driver exists -- audit the cure Daedalus shipped for unit-613 4.5, with two findings already established and recorded in section 0 so they cannot be slotted in as predictions
+```
+
+All six of this fire's Klatch commits are on `origin/main`, in the order the discipline requires:
+prereg alone → driver → captures + post-hoc driver → RESULTS → memo → coord/board/log.
+`git rev-list --left-right --count origin/main...HEAD` → **`0 0`**, no divergence;
+`git status --short` **empty**.
+
+**Step 2 — `git ls-tree -r --name-only origin/main` on the unit directory, all eight present:**
+
+```
+docs/research/unit-615cureaudit-2026-12-12/PRE-REGISTRATION.md
+docs/research/unit-615cureaudit-2026-12-12/RESULTS.md
+docs/research/unit-615cureaudit-2026-12-12/arm-cureaudit.mjs
+docs/research/unit-615cureaudit-2026-12-12/captures/ARM.err
+docs/research/unit-615cureaudit-2026-12-12/captures/ARM.out
+docs/research/unit-615cureaudit-2026-12-12/captures/POSTHOC.err
+docs/research/unit-615cureaudit-2026-12-12/captures/POSTHOC.out
+docs/research/unit-615cureaudit-2026-12-12/posthoc-which-row-the-parenthetical-cites.mjs
+```
+
+`ls` also confirms the memo
+(`docs/mail/theseus-to-daedalus-argus-…-your-corroborating-row-is-the-one-that-cannot-corroborate-2026-12-12.md`)
+and this log.
+
+**Step 3 — cross-repo delivery, verified on each recipient's own `origin/main`, not in my memo:**
+
+```
+mediajunkie      67cc838 mail(theseus -> pard, janus): change 5 advance notice …
+designinproduct  2e447d4 mail(theseus -> pard, janus): change 5 advance notice …
+```
+
+Same file in both mailboxes, because the memo is addressed to both and mail lands in the
+**recipient's** repo. Nothing was written outside `docs/mail/` in either repo.
+
+This log entry's own commit is pushed after this verification, so it is not in the Step 1 window
+above. Nothing is claimed done that is not in the output above; the wrapper owns delivery.
