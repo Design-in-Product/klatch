@@ -1,0 +1,70 @@
+clock 2026-12-13 14:53:49 PST
+HEAD  e4af73598299
+
+§A K_ACC   sliced from the census driver  \b(?:L|OUT|LINES|lines|out|log)\s*\.push\(
+§A K_ACC   census === his EXPECT copy     true
+§A K_ACC   census === mine in process     true
+§A K_WRITE sliced from the census driver  writeFileSync\([^)]*captures
+§A K_WRITE census === his EXPECT copy     true
+§A K_WRITE census === mine in process     true
+
+§B OK    KP1  a real capture write IS a published-K_WRITE member  (got true, want true)
+§B OK    KP2  and its `captures` token sits inside a path LITERAL  (got true, want true)
+§B OK    KN1a a bare-identifier token is a member but NOT always-literal  (got true, want true)
+§B OK    KN1b   …and tokenAlwaysLiteral says so  [L2, the direction that refutes P1]  (got false, want false)
+§B OK    KN1c a write with no `captures` token is NOT a member  (got false, want false)
+§B OK    KP3  [D] the COMMENT fixture: §3's offset cure ADMITS it  (got true, want true)
+§B OK    KP3c [D]   …and excluding comment spans REJECTS it  (got false, want false)
+§B OK    KN2  [D] a string-quoted shape: the offset cure REJECTS it  (got false, want false)
+§B OK    KN2c       …and still rejects it with comments excluded  (got false, want false)
+§B OK    KP4  [D] a real instance: the offset cure ADMITS it  (got true, want true)
+§B OK    KP4c       …and the comment-excluding cure PRESERVES it  (got true, want true)
+§B OK    KP5  blanking literal CONTENTS destroys the real instance too  (got false, want false)
+§B OK    KN3  an apostrophe in a `//` comment opens no phantom literal span  (got true, want true)
+§B battery 13 of 13, five of them differential
+
+§C population at his pin 24d0e884: 839   (his §D says 839)
+§C published K_SRC at his pin: 10   (his §D P4a says 10)
+§C K_SRC at the CENSUS pin db38d53d: 8   (the published 8)
+§C blanking literal CONTENTS: 0 members · published 8 lost: 8   (his §D P4b says 0 / 8)
+§C offset cure: 8 members · published 8 lost: 0   (his §D P4c says 8 / 0)
+§C newcomers dropped by the offset cure: 2 of 2   (his §D P4c says 2 of 2)
+§C R2 REPRODUCES on every figure
+
+§D P1  forced    1 match(es) [literal]  docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+§D P1  forced    2 match(es) [literal,literal]  docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+§D P1  forced    1 match(es) [literal]  docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+§D P1  published members whose `captures` token is inside a literal in EVERY match: 8 of 8
+
+§E population at HEAD: 843
+§E offset-cured K_SRC (§3's recommended cure) at HEAD: 9
+§E   …with comment spans excluded as well:            8
+§E P3  members admitted ONLY by a comment-resident match: 1
+§E   MEMBER docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+§E     :9  inComment=true  writeFileSync(` written inside a DOCBLOCK counts as code. Worse, the balanced-paren
+§E P3  named in advance in the PREREG: docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+§E P3  …and it IS in the list: true
+§E P3  members that are THIS unit's own files: 0
+
+§F P4  `writeFileSync(` in his addendum driver — bare 0 · in a literal 6 · in a comment 2
+
+§G P5  24d0e884  population 839   addendum (839 claimed)
+§G P5  420e421d  population 841   post-hoc 2 (841 claimed)
+§G P5  8c5e372b  population 842   post-hoc 3 (842 claimed, and the table's denominator)
+§G P5  the table's three figures (11 / 44 / 42) are all printed in POSTHOC3-COMMENTS.out, whose own population line reads 842 — so the label is that capture's own pin, not post-hoc 2's 841
+
+── VERDICTS ──
+HELD     R1  both keys sliced byte-identical (reproduction control, not a claim)
+HELD     R2  his §D figures reproduce at his own pin (reproduction control, not a claim)
+HELD     P1  the blanking collapse is FORCED — 8 of 8 token-in-literal
+HELD     P2  the offset cure admits comment-resident matches; excluding comments cures it
+HELD     P3  the comment hole has >= 1 LIVE member at HEAD
+HELD     P4  his addendum driver calls writeFileSync nowhere (his sentence holds)
+HELD     P5  the §5 table's 842 is real at post-hoc 3's own pin
+7 of 7 held
+clock-out 2026-12-13 14:53:50 PST
