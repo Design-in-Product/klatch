@@ -1,0 +1,193 @@
+clock-in 2026-12-13 10:51:27 PST
+HEAD      2b8fe35c3713
+subject   docs/research/census-capture-publishes-success-only-2026-12-13/census-publish-success-only.mjs
+          933238ba Daedalus (Klatch) 2026-12-13
+
+§1 K_ACC sliced: /\b(?:L|OUT|LINES|lines|out|log)\s*\.push\(/
+§1 K_ACC match true   (my copy: /\b(?:L|OUT|LINES|lines|out|log)\s*\.push\(/)
+§1 K_WRITE sliced: /writeFileSync\([^)]*captures/
+§1 K_WRITE match true   (my copy: /writeFileSync\([^)]*captures/)
+
+§4 OK    KP-A  his K_ACC matches the array name he enumerated  (got true, want true)
+§4 OK    KN-A  his K_ACC says NO to the same shape under another array name  (got false, want false)
+§4 OK    KP-B  my wider push key says YES to that same other name  (got true, want true)
+§4 OK    KP-C  his K_WRITE matches an inline captures path  (got true, want true)
+§4 OK    KN-C  his K_WRITE says NO when a ) precedes the literal  (got false, want false)
+§4 OK    KP-D  my capture-literal key says YES to that same nested form  (got true, want true)
+§4 OK    KN-D  my capture-literal key says NO to a driver that writes no capture  (got false, want false)
+§4 OK    KP-E  his named instance IS in K_SRC  (got true, want true)
+§4 OK    KN-E  his cure is NOT in K_SRC  (got false, want false)
+§4 OK    KP-F  captures-addendum IS in K_ART  (got true, want true)
+§4 OK    KP-G  U615/captures is a tracked captures dir at all  (got true, want true)
+§4 OK    KP-H  U615/captures is classified BOTH-STREAMS (not merely not-a-member)  (got true, want true)
+§4 battery 12 of 12 — both his keys and both of mine are alive and can say NO
+
+§5 P5 — his five headline figures, recomputed:
+     REFUTED  tracked .mjs/.mts under docs/research/: mine 836 · his 835
+     REFUTED  K_SRC members: mine 9 · his 8
+     REFUTED  tracked captures dirs: mine 135 · his 134
+     HIT      K_ART (.out, no stderr artefact): mine 17 · his 17
+     REFUTED  publishing BOTH streams: mine 92 · his 91
+     P5 verdict: REFUTED — 4 figure(s) moved
+     (unreadable 0 · neither/other dirs 26)
+
+§6 P1 — do the 17 K_ART DIRECTORIES collapse to fewer UNITS?
+     K_ART directories           17
+     distinct units among them   15
+     P1 predicate artUnits.size < artMembers.length : true
+     P1 registered figure 15 : matches
+     P1 verdict: HIT
+
+     his §6 rows, recomputed on units:
+        source shape AND no stderr        1
+        source shape, stderr elsewhere    8
+        no stderr, WITHOUT source shape   14
+        rows 1+3 sum to 15 · K_ART directories 17 · residual 2
+
+     units carrying MORE THAN ONE K_ART directory (the residual, named):
+        docs/research/unit-577defused-2026-12-05  3 dirs
+           docs/research/unit-577defused-2026-12-05/captures-addendum
+           docs/research/unit-577defused-2026-12-05/captures-grid
+           docs/research/unit-577defused-2026-12-05/captures-posthoc2
+
+§7 P2 — K_ART DIRECTORIES inside a unit that carries the source shape:
+     docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum
+     count 1 · registered expectation 1
+     P2 verdict: HIT — the headline is numerically right at directory grain
+
+§8 P3 — files his K_WRITE matches, carrying <ident>.push( OUTSIDE his six names, NOT in K_SRC:
+     docs/research/unit-501redbranchpin-2026-11-22/arm-redbranchpin.mjs  [fails]
+     docs/research/unit-501redbranchpin-2026-11-22/posthoc-which-lines-move.mjs  [dropped, moved, report]
+     docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs  [cands, frozenEvidence, liveEvidence, resolved, spawnLines]
+     docs/research/unit-512matchersubject-2026-11-24/posthoc-application-mode.mjs  [rows]
+     docs/research/unit-512matchersubject-2026-11-24/posthoc-rename-kp.mjs  [appendedBroke, rows]
+     docs/research/unit-512matchersubject-2026-11-24/posthoc-resolve-unresolved.mjs  [found, resolvedAll]
+     docs/research/unit-514equalityconsumer-2026-11-24/posthoc-which-conjunct-fires.mjs  [rows]
+     docs/research/unit-560orphanrestart-2026-12-02/drive.mts  [events]
+     docs/research/unit-560orphanrestart-2026-12-02/posthoc-the-hang-repeats.mts  [events]
+     docs/research/unit-561falseorphan-2026-12-03/drive.mts  [ents, events]
+     docs/research/unit-562claimedhang-2026-12-03/drive.mts  [ents, events, sinkSockets]
+     docs/research/unit-564sharedb-2026-12-03/drive.mts  [ents, events, sinkSockets]
+     docs/research/unit-566abortcatch-2026-12-04/drive.mts  [ents, sinkSockets]
+     docs/research/unit-566abortcatch-2026-12-04/posthoc-name-the-caller.mts  [conns, ents]
+     docs/research/unit-566abortcatch-2026-12-04/posthoc-sink-per-stop.mts  [ents, sinkAcceptedAt, sinkSockets]
+     docs/research/unit-567abortcatch-2026-12-04/boot-capture.mts  [cells]
+     docs/research/unit-567abortcatch-2026-12-04/matrix.mjs  [rows]
+     docs/research/unit-569abortcure-2026-12-04/drive-mixed-cell.mts  [ents, frames, heldResponses, talkerReqs]
+     docs/research/unit-569abortcure-2026-12-04/drive.mts  [ents, frames, sinkSockets]
+     docs/research/unit-571streamhalf-2026-12-04/drive.mts  [ents, sinkSockets]
+     docs/research/unit-575reopened-2026-12-05/posthoc-neutrality.mjs  [occ]
+     docs/research/unit-593restorepair-2026-12-08/addendum-read-the-verdict-off-the-arm.mjs  [ARGVS, rows]
+     docs/research/unit-593restorepair-2026-12-08/grade-the-pair.mjs  [ARGVS, rows]
+     docs/research/unit-599mapgeneric-2026-12-09/posthoc-why-k7-failed-and-what-the-cure-can-never-reach.mjs  [boundNames, cells, litCmp, withSizeUse]
+     docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs  [LEGS, aborted, realMovers]
+     docs/research/unit-601nestedtypeargs-2026-12-09/posthoc2-my-scanner-undercounts-and-the-published-ten-is-exact.mjs  [LEGS, abortedRows, litCmps, members, p1Hits, relabelled]
+     count 26 · registered expectation >= 1
+     P3 verdict: HIT
+     DECLARED: this over-admits. A file that pushes into an unrelated array and separately
+     writes a capture is a member here and is NOT necessarily an instance of the hazard.
+     The figure measures the allow-list's REACH; the member list above is what prices it.
+
+§9 P4 — files with writeFileSync( and a captures-bearing path literal that K_WRITE MISSES:
+     docs/research/unit-497paddedlabelclosure-2026-11-21/posthoc-whose-bytes.mjs
+     docs/research/unit-500trackedcomplement-2026-11-22/posthoc-the-red-is-on-stderr.mjs
+     docs/research/unit-500trackedcomplement-2026-11-22/posthoc-what-the-red-says.mjs
+     docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs
+     docs/research/unit-502streampin-2026-11-22/arm-stream-pin.mjs
+     docs/research/unit-502streampin-2026-11-22/posthoc-landing.mjs
+     docs/research/unit-503stalelabelwidth-2026-11-22/arm-realgate-newones.mjs
+     docs/research/unit-503stalelabelwidth-2026-11-22/arm-stalelabelwidth.mjs
+     docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs
+     docs/research/unit-505markedabsentpair-2026-11-22/arm-markedabsentpair.mjs
+     docs/research/unit-506labelmultiset-2026-11-23/arm-labelmultiset.mjs
+     docs/research/unit-507pathlabelpairs-2026-11-23/arm-pathlabelpairs.mjs
+     docs/research/unit-508grainvsextraction-2026-11-23/arm-grainvsextraction.mjs
+     docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs
+     docs/research/unit-509extractionrefusal-2026-11-23/posthoc-wsfile.mjs
+     docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs
+     docs/research/unit-510quotepathskip-2026-11-23/confirm-landed.mjs
+     docs/research/unit-510quotepathskip-2026-11-23/posthoc-quoting-and-identity.mjs
+     docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs
+     docs/research/unit-511readcountname-2026-11-24/confirm-landed.mjs
+     docs/research/unit-511readcountname-2026-11-24/posthoc-anchor-census.mjs
+     docs/research/unit-511readcountname-2026-11-24/posthoc-matcher-vs-prose.mjs
+     docs/research/unit-513consumernull-2026-11-24/arm-consumernull.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-application-subject.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-helper-resolution.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-linelevel-reconcile.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-nonliteral-matchers.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs
+     docs/research/unit-513consumernull-2026-11-24/posthoc-shape-classes.mjs
+     docs/research/unit-515keyekp-2026-11-25/arm-keyekp.mjs
+     docs/research/unit-515keyekp-2026-11-25/posthoc-source-subject.mjs
+     docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs
+     docs/research/unit-517branchorder-2026-11-25/posthoc-hazard.mjs
+     docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs
+     docs/research/unit-519positionblindkey-2026-11-25/posthoc-overadmission.mjs
+     docs/research/unit-527setgeneric-2026-11-27/arm-setgeneric.mjs
+     docs/research/unit-529defaultparam-2026-11-27/arm-defaultparam.mjs
+     docs/research/unit-530compose-2026-11-27/arm-compose.mjs
+     docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs
+     docs/research/unit-531conserve-2026-11-27/posthoc-drift-attribution.mjs
+     docs/research/unit-533exhaust-2026-11-28/arm-exhaust.mjs
+     docs/research/unit-563bootsweep-2026-12-03/cripple-matrix.mjs
+     docs/research/unit-565chanstop-2026-12-04/drive.mjs
+     docs/research/unit-570deleterow-2026-12-04/matrix.mjs
+     docs/research/unit-572deadrow-2026-12-05/matrix-addendum-p11.mjs
+     docs/research/unit-572deadrow-2026-12-05/matrix.mjs
+     docs/research/unit-572deadrow-2026-12-05/section-a-driver.mjs
+     docs/research/unit-573p11reproof-2026-12-05/matrix.mjs
+     docs/research/unit-573p11reproof-2026-12-05/posthoc-discriminator.mjs
+     docs/research/unit-573p11reproof-2026-12-05/posthoc-unreached-assertion.mjs
+     docs/research/unit-574p11swap-2026-12-05/matrix-direction.mjs
+     docs/research/unit-574p11swap-2026-12-05/matrix.mjs
+     docs/research/unit-575reopened-2026-12-05/census.mjs
+     docs/research/unit-576samesentence-2026-12-05/census.mjs
+     docs/research/unit-576samesentence-2026-12-05/posthoc-separable.mjs
+     docs/research/unit-577defused-2026-12-05/posthoc-reorder-vs-comment.mjs
+     docs/research/unit-579runquote-2026-12-06/census-repaired.mjs
+     docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs
+     docs/research/unit-580mechanism-2026-12-06/mechanism.mjs
+     docs/research/unit-581suffix-2026-12-06/posthoc-is-it-in-the-repo.mjs
+     docs/research/unit-581suffix-2026-12-06/posthoc2-widen-the-harvest.mjs
+     docs/research/unit-581suffix-2026-12-06/posthoc3-whose-strings-are-they.mjs
+     docs/research/unit-581suffix-2026-12-06/suffix-reach.mjs
+     docs/research/unit-583lockfilelicense-2026-12-06/lockfile-license.mjs
+     docs/research/unit-583lockfilelicense-2026-12-06/posthoc-rekey-and-sideeffect.mjs
+     docs/research/unit-584lockfileresolve-2026-12-07/correction-status-reader.mjs
+     docs/research/unit-584lockfileresolve-2026-12-07/posthoc-two-lockfiles.mjs
+     docs/research/unit-585guardreach-2026-12-07/guard-reach.mjs
+     docs/research/unit-585guardreach-2026-12-07/posthoc-mutation-target.mjs
+     docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs
+     docs/research/unit-586round455restore-2026-12-07/correction-string-literals.mjs
+     docs/research/unit-586round455restore-2026-12-07/grade-the-restore-arm.mjs
+     docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs
+     docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs
+     docs/research/unit-588cripplerestore-2026-12-07/grade-the-cripple-restore.mjs
+     docs/research/unit-589vocab-2026-12-07/addendum-position-preserving-slot.mjs
+     docs/research/unit-589vocab-2026-12-07/vocab.mjs
+     docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs
+     docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs
+     docs/research/unit-591readerreach-2026-12-08/addendum-vary-the-position.mjs
+     docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs
+     docs/research/unit-592cwdshorthand-2026-12-08/addendum-pinned-equivalence.mjs
+     docs/research/unit-592cwdshorthand-2026-12-08/cwdshorthand.mjs
+     docs/research/unit-594s4corpusleg-2026-12-08/addendum-drive.mjs
+     docs/research/unit-594s4corpusleg-2026-12-08/leg4-drive.mjs
+     docs/research/unit-595worktreetargets-2026-12-08/addendum-scope.mjs
+     docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs
+     docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs
+     docs/research/unit-597libblanker-2026-12-09/drive.mjs
+     docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs
+     docs/research/unit-598unionslot-2026-12-09/unionslot.mjs
+     docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs
+     docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs
+     docs/research/unit-602timeoutbudget-2026-12-09/timeoutbudget.mjs
+     docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs
+     count 96 · registered expectation >= 1
+     P4 verdict: HIT
+     DECLARED: a difference of two readers; both blindnesses are inherited. Members need a
+     hand read to say whether each writes a capture or merely mentions one.
+
+clock-out 2026-12-13 10:51:27 PST
