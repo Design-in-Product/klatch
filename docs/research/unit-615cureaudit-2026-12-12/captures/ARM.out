@@ -1,0 +1,84 @@
+unit-615cureaudit — clock 2026-12-12 19:55:29 PST · HEAD 4ca84e5e8325 · population pin cf4b6e9c39ec
+
+§0 pin held  scripts/lib/strip-source.mjs  25470 B  347fb5cd1614
+§0 pin held  scripts/lib/decl-body.mjs  17928 B  c5e8b2a8d618
+§0 population pin cf4b6e9c39ec resolves to a commit
+
+§1 corpus rule sliced from docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs (232 chars), verbatim:
+     | const CODE_EXT = /\.(mjs|mts|js|ts|cjs)$/;
+     | const tracked = sh('git ls-files').split('\n').filter(Boolean);
+     | const corpus = tracked.filter(
+     |   (p) => CODE_EXT.test(p) && (p.startsWith('scripts/') || p.startsWith('docs/research/')),
+     | );
+§1 corpus at cf4b6e9c39ec: 1044 files
+
+§2 K_LOC      HIS, sliced from docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs (GPRIME_TO patch text) -> /new\s+Set\s*<[^<>]*>\s*\(/g
+§2 K_NEST_HIS HIS, sliced from docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs:111 -> /new\s+Set\s*<(?:[^<>]|<[^<>]*>)*>\s*\(/g
+§2 NEST_SPAN  MINE, hand-written and declared: angle-span walk from /new\s+Set\s*</, whole-file, depth-unbounded
+
+§3 PASS  KP1 depth-2 nested Set, one line
+        spanNested want 1 got 1 · nestHis want 0 got 0
+        all: spanAll 1 · spanNested 1 · nestHis 0 · locLine 0 · locFile 0
+§3 PASS  KP2 depth-1 nested Set, one line
+        spanNested want 1 got 1 · nestHis want 1 got 1
+        all: spanAll 1 · spanNested 1 · nestHis 1 · locLine 0 · locFile 0
+§3 PASS  KP3 generic Set split across two lines
+        locLine want 0 got 0 · locFile want 1 got 1
+        all: spanAll 1 · spanNested 0 · nestHis 0 · locLine 0 · locFile 1
+§3 PASS  KP4 plain non-generic new Set(
+        spanAll want 0 got 0 · locFile want 0 got 0
+        all: spanAll 0 · spanNested 0 · nestHis 0 · locLine 0 · locFile 0
+§3 PASS  KP5 Map-outer with a nested Set arg
+        spanAll want 0 got 0 · nestHis want 0 got 0
+        all: spanAll 0 · spanNested 0 · nestHis 0 · locLine 0 · locFile 0
+§3 KP battery: 5 of 5 PASS — the keys are differentiated on fixtures before any corpus count
+
+§4 corpus at cf4b6e9c39ec: 1044 files · unreadable 0
+
+  K_LOC per line   (HIS application)                      73 matches on 73 lines
+  K_LOC whole file (SAME key, line-break-tolerant)        73
+  K_NEST_HIS per line, nested only (HIS)                  0
+  NEST_SPAN all new Set<…>( forms (MINE, whole-file)      73
+  NEST_SPAN of those with NESTED args, depth-unbounded    0
+
+  P1 (depth gap cost):     NEST_SPAN nested = 0  HIT as registered — scope overstated, cost zero
+  P2 (per-line gap cost):  K_LOC whole-file 73 vs per-line 73  HIT as registered — cost zero
+
+§5 P4 — figures that must appear in BOTH his capture and his RESULTS:
+     OK   "73 matches on 73 lines"  capture true · RESULTS true
+     OK   "1044"  capture true · RESULTS true
+     OK   "347fb5cd1614"  capture true · RESULTS true
+     OK   "c5e8b2a8d618"  capture true · RESULTS true
+     OK   "cf4b6e9c39ec"  capture true · RESULTS true
+     OK   K_LOC = 73/73 (parsed out of his capture, not retyped from his memo)
+     OK   K_NEST = 0 (parsed out of his capture, not retyped from his memo)
+     OK   GEN_DIRECT = 0 (parsed out of his capture, not retyped from his memo)
+     OK   FOIL = 0 (parsed out of his capture, not retyped from his memo)
+     OK   UNREAD = 0 (parsed out of his capture, not retyped from his memo)
+§5 P4: HIT
+§5 his captures-addendum/ holds: docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum/ADDENDUM.out
+§5 his captures/ holds:          docs/research/unit-613membershipinteraction-2026-12-12/captures/ARM.err · docs/research/unit-613membershipinteraction-2026-12-12/captures/ARM.out
+
+§6 P5 — lines in unit-601 RESULTS.md mentioning a nested-type-argument COUNT:
+§6 lines mentioning "reachable":
+     | **One reachable member, one moved row, zero hazards.** Not "a tenth of the Map family was
+     | - the newly admitted member `byHost` has **`sizeReads = 0`**, so the reachable count stays **1** and
+§6 locator-shaped lines in unit-601 drive.mjs naming Set and/or Map:
+     | :270 const head = /^new\s+(?:Set|Map)\s*/.exec(code.slice(newIdx, newIdx + 24));
+     | :302 ['const a = new Map<string, Set<number>>();', 'string, Set<number>', 'NESTED'],
+     | :303 ['const a = new Set<Map<string, number>>();', 'Map<string, number>', 'NESTED'],
+     | :304 ['const a = new Map<string, Map<string, Set<number>>>();', 'string, Map<string, Set<number>>', 'NESTED'],
+     | :308 ['const a = new Map<string, Set<number>>(b);', 'string, Set<number>', 'NESTED'],
+     | :315 const newColl = () => /new\s+(?:Set|Map)\s*(?=<|\()/g;
+     | :521 'const a = new Map<string, Set<number>>();\nif (a.size === 1) f();\n',
+     | :524 'const a = new Set<Map<string, number>>();\nif (a.size === 1) f();\n',
+     | :530 'const a = new Map<string, Map<string, Set<number>>>();\nif (a.size === 1) f();\n',
+     | :533 'if ((new Map<string, Set<number>>(xs)).size === 1) f();\n',
+     | :536 'const a = new Map<string, Set<number>>();\nif (a.size > 0) f();\n',
+
+§6 P5a  "10" published as the nested-type-argument count in unit-601 RESULTS   false
+§6 P5b  the published locator vocabulary is Set|Map-wide                       true
+§6 P5c  "new Map<string, Set<string>>" present in unit-601 RESULTS             true
+§6 P5: see printed evidence above — a FALSE row may be his claim OR my predicate, and the lines above separate them
+
+done · clock 2026-12-12 19:55:52 PST · HEAD 4ca84e5e8325
