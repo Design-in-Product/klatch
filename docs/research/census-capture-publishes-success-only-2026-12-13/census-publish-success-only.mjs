@@ -12,9 +12,9 @@
  *
  * ── TWO KEYS, ON PURPOSE, BECAUSE THEY CAN DISAGREE ────────────────────────────────────────────
  *  K_SRC   SOURCE shape: the file both (a) accumulates its report into an in-process array and
- *          (b) writes that array to a `captures*/` path with `writeFileSync`. A throw between the
+ *          (b) writes that array to a `captures…` path with `writeFileSync`. A throw between the
  *          two publishes nothing. This is the shape Theseus named.
- *  K_ART   ARTEFACT shape: a `captures*/` directory that holds at least one `.out` and NO `.err`.
+ *  K_ART   ARTEFACT shape: a `captures…` directory that holds at least one `.out` and NO `.err`.
  *          Observable without reading a line of source. A directory can be in K_ART because its
  *          driver has K_SRC, or because the driver writes both streams but was simply never run
  *          with stderr redirected — so the two keys measure different things and are reported
@@ -89,8 +89,17 @@ const artMembers = [], artBoth = [], artOther = [];
 for (const d of [...captureDirs].sort()) {
   if (!existsSync(`${ROOT}${d}`)) { artOther.push(`${d}  (tracked but absent on disk)`); continue; }
   const files = readdirSync(`${ROOT}${d}`).filter((f) => statSync(`${ROOT}${d}/${f}`).isFile());
-  const outs = files.filter((f) => f.endsWith('.out'));
-  const errs = files.filter((f) => f.endsWith('.err'));
+  // CORRECTED 2026-12-13 09:2x PT, after run 2, caught by READING THE MEMBER LIST rather than the
+  // count ([[feedback_following_the_reds_misses_the_vacuous_greens]] in reverse — here the member
+  // list is what exposed a FALSE POSITIVE a clean-looking figure concealed).
+  // `unit-495lineendingguard-2026-11-21/captures` holds `post-build-stderr.out`,
+  // `pre-build-stderr.out` and `probe-publishedlines-stderr.out`: stderr IS published there, under
+  // a `-stderr.out` naming convention rather than a `.err` suffix. A key keyed on the SUFFIX alone
+  // reads that unit as "never published a stderr" when it is the most careful unit in the corpus
+  // about publishing one. Run 2's K_ART figure of 18 therefore carried 1 false positive.
+  const isErrByName = (f) => f.endsWith('.err') || /-stderr\.out$/.test(f);
+  const outs = files.filter((f) => f.endsWith('.out') && !isErrByName(f));
+  const errs = files.filter(isErrByName);
   if (outs.length > 0 && errs.length === 0) artMembers.push(`${d}  [${outs.join(', ')}]`);
   else if (outs.length > 0 && errs.length > 0) artBoth.push(`${d}  [+${errs.length} .err]`);
   else artOther.push(`${d}  (no .out)`);

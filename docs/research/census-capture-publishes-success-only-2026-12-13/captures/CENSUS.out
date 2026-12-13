@@ -1,0 +1,181 @@
+clock 2026-12-13 09:28:33 PST
+HEAD  db38d53dcb58
+
+§1 tracked .mjs/.mts under docs/research/: 835
+§2 K_SRC members: 8 · unreadable 0
+§3 tracked captures dirs: 134 · K_ART (.out, no .err): 17 · both streams: 91 · neither/other: 26
+
+§4 OK    KP1 Theseus's named instance IS in K_SRC  (got true, want true)
+§4 OK    KN1 this morning's cure is NOT in K_SRC  (got false, want false)
+§4 OK    KP2 captures-addendum IS in K_ART  (got true, want true)
+§4 OK    KN2 his own unit's captures is NOT in K_ART (publishes both)  (got false, want false)
+§4 battery 4 of 4 — both keys are alive and both can say NO
+
+§5 K_SRC — drivers that accumulate a report and write it AFTER the drive: 8 of 835
+     docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+     docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+     docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+     docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+     docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+     docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+     docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+     docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+
+§5 K_ART — tracked captures dirs holding a .out and NO .err: 17 of 134
+     docs/research/unit-567abortcatch-2026-12-04/captures  [boot.out]
+     docs/research/unit-570deleterow-2026-12-04/captures  [arms.out, gate.out, matrix.out]
+     docs/research/unit-572deadrow-2026-12-05/captures  [arms.out, baseline.out, gate-after.out, matrix-C1.out, matrix-C2.out, matrix-C3.out, matrix-C4.out, matrix-C5.out, matrix-p11-C1.out, matrix-p11-C4.out, section-a-C-P.out, section-a-C-S.out, section-a-U.out]
+     docs/research/unit-573p11reproof-2026-12-05/captures  [discriminator-R-C3p.out, discriminator-R-CB.out, matrix-C2p.out, matrix-C3p.out, matrix-CB.out, matrix-CC.out, matrix-U.out, posthoc-R-C2p.out, posthoc-R-U.out]
+     docs/research/unit-574p11swap-2026-12-05/captures  [matrix-C-B.out, matrix-C-C.out, matrix-C1.out, matrix-C2p.out, matrix-C3p.out, matrix-F-C3p.out, matrix-F-CB.out, matrix-U.out, matrix-direction-C-B.out, matrix-direction-C-C.out, matrix-direction-C1.out, matrix-direction-C2p.out, matrix-direction-C3p.out, matrix-direction-U.out]
+     docs/research/unit-577defused-2026-12-05/captures-addendum  [cell-A-CR.out, cell-A-U.out, cell-AB-CR.out, cell-AB-U.out]
+     docs/research/unit-577defused-2026-12-05/captures-grid  [cell-A-C3p.out, cell-A-CB.out, cell-A-U.out, cell-AB-C3p.out, cell-AB-CB.out, cell-AB-U.out, cell-B-C3p.out, cell-B-CB.out, cell-B-U.out, cell-N-C3p.out, cell-N-CB.out, cell-N-U.out]
+     docs/research/unit-577defused-2026-12-05/captures-posthoc2  [cell-AC-C3p.out, cell-AC-CB.out, cell-AC-U.out, cell-CMT-C3p.out, cell-CMT-CB.out, cell-CMT-U.out]
+     docs/research/unit-581suffix-2026-12-06/captures  [fixture.out]
+     docs/research/unit-596initclonetargets-2026-12-08/captures  [drive.out]
+     docs/research/unit-598unionslot-2026-12-09/captures  [drive.out, posthoc.out]
+     docs/research/unit-600untrackedarm-2026-12-09/captures  [drive.out, posthoc.out]
+     docs/research/unit-602timeoutbudget-2026-12-09/captures  [posthoc.out, posthoc2.out, timeoutbudget.out]
+     docs/research/unit-604pickerfailopen-2026-12-10/captures  [arm-pickerfailopen.out]
+     docs/research/unit-606filepanelsempty-2026-12-10/captures  [arm-filepanelsempty.out]
+     docs/research/unit-608curedifferential-2026-12-10/captures  [partA-differential.out, partB-positive.out]
+     docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum  [ADDENDUM.out]
+
+§5 captures dirs publishing BOTH streams: 91
+     docs/research/unit-495lineendingguard-2026-11-21/captures  [+3 .err]
+     docs/research/unit-497paddedlabelclosure-2026-11-21/captures  [+5 .err]
+     docs/research/unit-498closureatthegate-2026-11-21/captures  [+4 .err]
+     docs/research/unit-499livekeypositivecontrol-2026-11-21/captures  [+7 .err]
+     docs/research/unit-500trackedcomplement-2026-11-22/captures  [+2 .err]
+     docs/research/unit-501redbranchpin-2026-11-22/captures  [+5 .err]
+     docs/research/unit-502streampin-2026-11-22/captures  [+7 .err]
+     docs/research/unit-503stalelabelwidth-2026-11-22/captures  [+7 .err]
+     docs/research/unit-504mixedstalelabels-2026-11-22/captures  [+8 .err]
+     docs/research/unit-505markedabsentpair-2026-11-22/captures  [+9 .err]
+     docs/research/unit-506labelmultiset-2026-11-23/captures  [+7 .err]
+     docs/research/unit-507pathlabelpairs-2026-11-23/captures  [+4 .err]
+     docs/research/unit-508grainvsextraction-2026-11-23/captures  [+4 .err]
+     docs/research/unit-509extractionrefusal-2026-11-23/captures  [+7 .err]
+     docs/research/unit-510quotepathskip-2026-11-23/captures  [+32 .err]
+     docs/research/unit-511readcountname-2026-11-24/captures  [+2 .err]
+     docs/research/unit-512matchersubject-2026-11-24/captures  [+5 .err]
+     docs/research/unit-513consumernull-2026-11-24/captures  [+8 .err]
+     docs/research/unit-514equalityconsumer-2026-11-24/captures  [+6 .err]
+     docs/research/unit-515keyekp-2026-11-25/captures  [+2 .err]
+     docs/research/unit-516secondargfixture-2026-11-25/captures  [+3 .err]
+     docs/research/unit-517branchorder-2026-11-25/captures  [+2 .err]
+     docs/research/unit-518routedternaryreach-2026-11-25/captures  [+2 .err]
+     docs/research/unit-519positionblindkey-2026-11-25/captures  [+2 .err]
+     docs/research/unit-520builtlabelreach-2026-11-25/captures  [+2 .err]
+     docs/research/unit-521setsizefalsegreen-2026-11-26/captures  [+2 .err]
+     docs/research/unit-522lengthasbytes-2026-11-26/captures  [+3 .err]
+     docs/research/unit-523indirectsize-2026-11-26/captures  [+2 .err]
+     docs/research/unit-524sixtyvsfiftyfour-2026-11-26/captures  [+1 .err]
+     docs/research/unit-526fiftyeight-2026-11-26/captures  [+1 .err]
+     docs/research/unit-527setgeneric-2026-11-27/captures  [+2 .err]
+     docs/research/unit-528prefixform-2026-11-27/captures  [+3 .err]
+     docs/research/unit-529defaultparam-2026-11-27/captures  [+3 .err]
+     docs/research/unit-530compose-2026-11-27/captures  [+3 .err]
+     docs/research/unit-531conserve-2026-11-27/captures  [+2 .err]
+     docs/research/unit-532orphan-2026-11-27/captures  [+2 .err]
+     docs/research/unit-533exhaust-2026-11-28/captures  [+1 .err]
+     docs/research/unit-534unsound-2026-11-28/captures  [+1 .err]
+     docs/research/unit-535sound-2026-11-28/captures  [+2 .err]
+     docs/research/unit-536destructure-2026-11-28/captures  [+3 .err]
+     docs/research/unit-537driftthird-2026-11-28/captures  [+1 .err]
+     docs/research/unit-538arrival-2026-11-28/captures  [+1 .err]
+     docs/research/unit-539regime-2026-11-29/captures  [+3 .err]
+     docs/research/unit-540regrade-2026-11-29/captures  [+3 .err]
+     docs/research/unit-541sixthrow-2026-11-29/captures  [+3 .err]
+     docs/research/unit-542consumerlabel-2026-11-29/captures  [+2 .err]
+     docs/research/unit-543marginofone-2026-11-29/captures  [+2 .err]
+     docs/research/unit-544forinit-2026-11-29/captures  [+3 .err]
+     docs/research/unit-545curedkey-2026-11-30/captures  [+2 .err]
+     docs/research/unit-546bracelessbody-2026-11-30/captures  [+2 .err]
+     docs/research/unit-547stmtpath-2026-11-30/captures  [+2 .err]
+     docs/research/unit-548viafield-2026-11-30/captures  [+1 .err]
+     docs/research/unit-549viacure-2026-11-30/captures  [+1 .err]
+     docs/research/unit-550anchorshadow-2026-11-30/captures  [+2 .err]
+     docs/research/unit-552regimeword-2026-12-01/captures  [+3 .err]
+     docs/research/unit-553cellgrain-2026-12-01/captures  [+4 .err]
+     docs/research/unit-554overcapture-2026-12-01/captures  [+4 .err]
+     docs/research/unit-555unitnum-2026-12-01/captures  [+3 .err]
+     docs/research/unit-556rawjsonseam-2026-12-01/captures  [+2 .err]
+     docs/research/unit-557seamreach-2026-12-02/captures  [+5 .err]
+     docs/research/unit-558stripexport-2026-12-02/captures  [+3 .err]
+     docs/research/unit-559throwreach-2026-12-02/captures  [+8 .err]
+     docs/research/unit-560orphanrestart-2026-12-02/captures  [+2 .err]
+     docs/research/unit-561falseorphan-2026-12-03/captures  [+4 .err]
+     docs/research/unit-562claimedhang-2026-12-03/captures  [+2 .err]
+     docs/research/unit-564sharedb-2026-12-03/captures  [+1 .err]
+     docs/research/unit-566abortcatch-2026-12-04/captures  [+3 .err]
+     docs/research/unit-569abortcure-2026-12-04/captures  [+2 .err]
+     docs/research/unit-571streamhalf-2026-12-04/captures  [+1 .err]
+     docs/research/unit-575reopened-2026-12-05/captures  [+3 .err]
+     docs/research/unit-577defused-2026-12-05/captures-q1  [+1 .err]
+     docs/research/unit-586round455restore-2026-12-07/captures  [+1 .err]
+     docs/research/unit-586round455restore-2026-12-07/captures-addendum  [+1 .err]
+     docs/research/unit-586round455restore-2026-12-07/captures-correction  [+1 .err]
+     docs/research/unit-588cripplerestore-2026-12-07/captures  [+1 .err]
+     docs/research/unit-588cripplerestore-2026-12-07/captures-addendum  [+1 .err]
+     docs/research/unit-589vocab-2026-12-07/captures  [+1 .err]
+     docs/research/unit-589vocab-2026-12-07/captures-addendum  [+1 .err]
+     docs/research/unit-590chanstoprestore-2026-12-08/captures  [+1 .err]
+     docs/research/unit-590chanstoprestore-2026-12-08/captures-addendum  [+1 .err]
+     docs/research/unit-591readerreach-2026-12-08/captures  [+1 .err]
+     docs/research/unit-591readerreach-2026-12-08/captures-addendum  [+1 .err]
+     docs/research/unit-595worktreetargets-2026-12-08/captures  [+1 .err]
+     docs/research/unit-595worktreetargets-2026-12-08/captures-addendum  [+1 .err]
+     docs/research/unit-599mapgeneric-2026-12-09/captures  [+1 .err]
+     docs/research/unit-601nestedtypeargs-2026-12-09/captures  [+1 .err]
+     docs/research/unit-613membershipinteraction-2026-12-12/captures  [+1 .err]
+     docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum-2  [+2 .err]
+     docs/research/unit-614genericreach-2026-12-12/captures  [+1 .err]
+     docs/research/unit-615cureaudit-2026-12-12/captures  [+2 .err]
+     docs/research/verification-theseus-2026-11-21-stop-unit499-landing/captures  [+1 .err]
+
+§5 neither / other: 26
+     docs/research/unit-551shadowwiden-2026-12-01/captures  (no .out)
+     docs/research/unit-563bootsweep-2026-12-03/captures  (no .out)
+     docs/research/unit-565chanstop-2026-12-04/captures  (no .out)
+     docs/research/unit-576samesentence-2026-12-05/captures  (no .out)
+     docs/research/unit-578capacity-2026-12-06/captures  (no .out)
+     docs/research/unit-579runquote-2026-12-06/captures  (no .out)
+     docs/research/unit-580mechanism-2026-12-06/captures  (no .out)
+     docs/research/unit-581suffix-2026-12-06/captures-posthoc  (no .out)
+     docs/research/unit-581suffix-2026-12-06/captures-posthoc2  (no .out)
+     docs/research/unit-581suffix-2026-12-06/captures-posthoc3  (no .out)
+     docs/research/unit-582license-2026-12-06/captures  (no .out)
+     docs/research/unit-583lockfilelicense-2026-12-06/captures  (no .out)
+     docs/research/unit-583lockfilelicense-2026-12-06/captures-posthoc  (no .out)
+     docs/research/unit-584lockfileresolve-2026-12-07/captures  (no .out)
+     docs/research/unit-584lockfileresolve-2026-12-07/captures-addendum  (no .out)
+     docs/research/unit-584lockfileresolve-2026-12-07/captures-correction  (no .out)
+     docs/research/unit-584lockfileresolve-2026-12-07/captures-posthoc  (no .out)
+     docs/research/unit-585guardreach-2026-12-07/captures  (no .out)
+     docs/research/unit-585guardreach-2026-12-07/captures-posthoc  (no .out)
+     docs/research/unit-587cwdshape-2026-12-07/captures  (no .out)
+     docs/research/unit-592cwdshorthand-2026-12-08/captures  (no .out)
+     docs/research/unit-592cwdshorthand-2026-12-08/captures-addendum  (no .out)
+     docs/research/unit-593restorepair-2026-12-08/captures  (no .out)
+     docs/research/unit-593restorepair-2026-12-08/captures-addendum  (no .out)
+     docs/research/unit-594s4corpusleg-2026-12-08/captures  (no .out)
+     docs/research/unit-597libblanker-2026-12-09/captures  (no .out)
+
+§6 cross-tab by UNIT directory (the two keys are on different objects, so this is a join):
+     source shape AND no .err ever published   1
+     source shape, but a .err exists somewhere 7
+        docs/research/unit-512matchersubject-2026-11-24
+        docs/research/unit-528prefixform-2026-11-27
+        docs/research/unit-534unsound-2026-11-28
+        docs/research/unit-535sound-2026-11-28
+        docs/research/unit-597libblanker-2026-12-09
+        docs/research/unit-599mapgeneric-2026-12-09
+        docs/research/unit-601nestedtypeargs-2026-12-09
+     no .err published, WITHOUT the source shape 14   <- a second mechanism
+
+§6 READ THIS BEFORE QUOTING A FIGURE: the second row and the third row are why the keys were
+   not fused. A unit in the third row publishes success only for some reason OTHER than the
+   array-write shape — most likely a driver whose stderr was simply never redirected. Curing
+   the source shape would not move it.
+
+clock-out 2026-12-13 09:28:33 PST
