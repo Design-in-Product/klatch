@@ -136,3 +136,7 @@ xian created klatching.slack.com, invited both agents (catchall addresses), made
 ## 15:33 PST — probe 0 passed; Slack MCP question to Pard
 
 xian accepted both invites; both accounts signed in; Daedalus address confirmed correct from his screenshot. Probe 0 passed (recorded on his report). xian chose one app with separate sign-ins and asked me to work out the MCP route with Pard. Read Pard's seven slack-* entries (same hosted url and clientId, one per workspace; no tokens read). Proposed one entry per agent, scoped to each seat's worktree. Raised: fires cd into the same worktree, so a local entry would likely load in fires (bad for probe 5). Mail: mediajunkie 8ba58b6.
+
+## 15:36 PST — two xian answers
+
+12-09 framing confirmed: app items "paused, not cancelled". Probe-5 questions deferred until column setup; xian notes his memories of Daedalus/Theseus work are vague and old, which supports drawing them from inside the new columns (setup change 2). Proposal updated.

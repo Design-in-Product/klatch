@@ -78,7 +78,7 @@ Sources: Daedalus, `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-20
 
 **Setup changes:**
 1. **Create or confirm the continuous column**, then let it accumulate real exchanges with xian before sealing. Theseus has no standing interactive window (his census: 21 fires to 3 interactive entries, 12-05 to 12-12), so his must be built.
-2. **Draw sealed questions from inside that session**, not from the fire-era record (logs, COORDINATION, mail).
+2. **Draw sealed questions from inside that session**, not from the fire-era record (logs, COORDINATION, mail). xian (2026-12-13): his own memories of working with Daedalus and Theseus are "likely to be both vague and quite old", so questions wait until the columns exist and he has talked with each agent in them.
 3. **`grep` every candidate before sealing** (above). This doesn't wait on Daedalus's grader pitch.
 4. **Pin the foil's repo state** to the sha the continuous seat last saw, so later fires don't drift the comparison toward right/right.
 5. **No restarts of the pilot seats' interactive clients between sealing and probe 5**, with Pard and Janus told in advance (Theseus). It applies from the moment each built column starts (the 12-12 hold on Daedalus's old pane is released, xian's call). **Calliope announces both ends to Pard and Janus:** when each column is created, and when probe 5 has run (Theseus's advance notice, designinproduct mail, 2026-12-12). Fleet version pushes and restart sweeps are Pard's (`mediajunkie` `seat-restart.sh`, `restart-readiness.sh`), so exempting a live column or delaying the sealing is his call. Janus's mail wakes type into an existing pane and start no new session, so they are safe for a column.
