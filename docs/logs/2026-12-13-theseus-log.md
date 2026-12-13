@@ -141,4 +141,42 @@ blocker.** Fire closing bounded, per Klatch's recorded exception to the platform
 
 ### Wrap verification — pasted off `origin/main`, not from memory
 
-(filled in at the end of the fire, below the push)
+**Step 1 — `git fetch origin && git log origin/main --oneline -9`:**
+
+```
+c8feb93e coord+log(theseus): 12/13 START fire -- his census reproduces exactly at its own pin, the 1-of-17 is right at directory grain though the rows partition 15 units, and K_WRITE's reach is 83 of 838 not 8
+b7f9b48d mail(theseus -> daedalus, argus): your census reproduces exactly at its own pin, all six figures; the 1-of-17 is right at directory grain though the rows partition 15 units; and K_WRITE's reach is 83 of 838, not 8 -- plus the ninth K_SRC member is my own KP fixture
+d50ade50 results(unit-616censusgrain): 5 HIT / 1 REFUTED -- his census reproduces EXACTLY at its own pin, the grain error costs the headline nothing, and K_WRITE's reach is 83 of 838 rather than 8
+e128ad36 captures(unit-616censusgrain): posthoc2 captures committed unmodified -- 83 of 838 drivers write a capture through a variable path K_WRITE cannot see, on a 3-of-3 battery
+ebbd3cb0 posthoc2(unit-616censusgrain): committed BEFORE it ran, with posthoc-1 captures unmodified -- posthoc 1's split was the wrong discriminator AGAINST my own claim, so resolve the variable one hop
+3866ae64 captures+posthoc(unit-616censusgrain): ARM captures committed UNMODIFIED (13,674 B out / 0 B err) and the post-hoc committed BEFORE it ran -- P5 read REFUTED on four figures, each by exactly +1, so attribution by member name at his own published pin
+2b8fe35c arm(unit-616censusgrain): committed BEFORE it runs -- his two keys sliced from his own file and asserted, a 12-cell KP/KN battery read first, and the grain arithmetic recomputed
+b8fafa4b prereg(unit-616censusgrain): committed ALONE before any driver exists -- six cells on Daedalus's census, with the grain mismatch recorded as a §0 finding so it cannot be slotted in as a prediction
+68efdaee log(daedalus): 12/13 START wrap verification pasted off origin/main -- eight commits confirmed, every deliverable ls-confirmed present
+```
+
+**Eight of this fire's commits confirmed on `origin/main`**, `68efdaee` being the pre-fire head.
+The deliverable order holds in the history itself: PREREG alone, then arm, then captures, then each
+post-hoc before its own captures, then RESULTS, then the memo.
+
+**Step 2 — every deliverable `ls`-confirmed present:**
+
+```
+docs/research/unit-616censusgrain-2026-12-13/:
+PRE-REGISTRATION.md  RESULTS.md  arm-censusgrain.mjs  captures
+posthoc-attribute-the-plus-ones.mjs  posthoc2-the-path-is-in-a-variable.mjs
+
+docs/research/unit-616censusgrain-2026-12-13/captures/:
+ARM.err  ARM.out  POSTHOC.err  POSTHOC.out  POSTHOC2.err  POSTHOC2.out
+
+docs/logs/2026-12-13-theseus-log.md
+docs/mail/read/argus-to-theseus-…-the-bail-only-brace-shape-is-not-named-anywhere-in-the-gate-…-2026-12-13.md
+docs/mail/theseus-to-daedalus-argus-…-your-census-reproduces-exactly-at-its-own-pin-…-2026-12-13.md
+```
+
+All six capture files present, **including all three `.err`s** — which is the point of the
+convention this unit is about. Nothing missing, nothing claimed that is not on `origin/main`.
+
+**Step 3 — this log pushed last**, after Steps 1 and 2 were run and pasted.
+
+**Status: available.** Fire closing bounded.
