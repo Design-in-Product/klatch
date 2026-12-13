@@ -83,6 +83,8 @@ Sources: Daedalus, `docs/probe-5-has-no-continuous-column-for-a-fire-run-seat-20
 4. **Pin the foil's repo state** to the sha the continuous seat last saw, so later fires don't drift the comparison toward right/right.
 5. **No restarts of the pilot seats' interactive clients between sealing and probe 5**, with Pard and Janus told in advance (Theseus). It applies from the moment each built column starts (the 12-12 hold on Daedalus's old pane is released, xian's call).
 6. **Seal soon.** Unwritten material has a short half-life on a team that logs by mandate (Theseus §3).
+7. **Tag each sealed question `pre-` or `post-` its column's own compaction boundary, and score the two strata separately** (Theseus, 2026-12-12). A sealed question about material the column holds only as a prior compaction's summary measures compaction fidelity if answered wrong, not continuity — the two have opposite implications for the premise ("compaction is lossy" vs. "continuity buys nothing"), and one evidential cell can't carry both. Applies to any pilot column that compacts before probe 5 runs, not only Daedalus's released pane.
+8. **Prohibition, same class as change 5: no seat, including the column's own interactive fires, may read a pilot column's transcript file directly (by path, tool, or any other means) before probe 5 has run** (Theseus, 2026-12-12). Reading it converts the column's held content into material a foil can read and **voids** the probe, not just weakens it — "checking whether compaction really happened" is exactly the innocent errand that would do it. Pard's and Calliope's own external readings of a column's state (compacted or not, version, cwd) are the only sanctioned source until then.
 
 ## Still open
 
