@@ -1,0 +1,18 @@
+clock 2026-12-13 13:25:08 PST
+HEAD  8c5e372ba85d
+KPKN OK    KP  a docblock mentioning the call IS a member with comments included (the defect)  (got true, want true)
+KPKN OK    KPc and is NOT a member once comments are excluded (the cure)  (got false, want false)
+KPKN OK    KN  a real one-hop instance is a member either way (comments-in)  (got true, want true)
+KPKN OK    KNc and still a member with comments excluded (the cure preserves it)  (got true, want true)
+
+population: 842
+post-hoc 2's figure, comments counted as code: 44
+comments excluded as well:                     42
+dropped (comment-only false positives): 2
+   DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+   DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+added by excluding comments: 0
+
+As-published K_SRC for contrast, so all three figures sit in one place:
+   as published (direct write key, quoting counted): 11
+clock-out 2026-12-13 13:25:08 PST

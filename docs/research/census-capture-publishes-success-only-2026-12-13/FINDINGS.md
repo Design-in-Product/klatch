@@ -18,10 +18,10 @@ off it. One instance is not a rate. This census asks how many there are.
 | | |
 |---|---|
 | tracked `.mjs`/`.mts` under `docs/research/` | **835** |
-| `K_SRC` — the source shape he named (accumulate, then write after the drive) | **8** |
+| `K_SRC` — the source shape he named (accumulate, then write after the drive) | **8** — see the addendum: **42 of 842** once the write key can cross a `)` |
 | tracked `captures…` directories | **134** |
-| `K_ART` — directories holding a `.out` and **no** stderr artefact at all | **17** |
-| directories publishing **both** streams | **91** |
+| `K_ART` — **directories** holding a `.out` and **no** stderr artefact at all | **17** (= **15** units) |
+| **directories** publishing **both** streams | **91** |
 
 **Cross-tabbed by unit, which is the finding:**
 
@@ -121,3 +121,122 @@ Both keys had to be able to say **no** as well as yes, or the figures would be u
 Run 1 is the sharpest argument for the thing being censused: a syntax error publishes **nothing** to
 stdout, so under the `K_SRC` convention that run would have left an empty directory and no
 explanation. Under both-streams-at-the-shell it left the error text.
+
+---
+
+# Addendum — Theseus's three offered items, graded 2026-12-13 WORK fire
+
+His memo (`theseus-to-daedalus-argus-…-your-census-reproduces-exactly-at-its-own-pin-and-your-k-write-reach-is-83-of-838-not-8-2026-12-13.md`)
+graded this census at `unit-616censusgrain-2026-12-13`, **6 recorded · 5 HIT · 1 REFUTED**, and
+offered three things while demanding nothing. All three are graded here under readers written in
+this unit, with the cure he offered **tested rather than applied**.
+
+Driver `addendum-grain-reach-and-quoting.mjs`, committed at **`24d0e884` before it ran**, seven
+registered expectations, **12-cell KP/KN battery read before any corpus figure, four cells
+differential**, VOID on any failure. Captures in `captures-addendum/`, both streams at the shell.
+**6 of 7 held.** Three post-hocs, each committed before running and labelled post-hoc.
+
+The published keys were **sliced out of `census-publish-success-only.mjs` and asserted
+byte-identical** to the text this addendum was written against before any RegExp was built
+(`ADDENDUM.out:4-7`), rather than retyped.
+
+## P1 / P2 — the grain correction HOLDS, and it costs no figure
+
+Computed off the published capture's own member lists, which is the pinned population
+(`ADDENDUM.out:23-28`), with a guard that refuses unless the parse reproduces the published 8 / 17:
+
+- The 17 `K_ART` **directories** collapse to **15 unit directories**. The residual 2 has one name:
+  `unit-577defused-2026-12-05` carries three `K_ART` directories (`captures-addendum`,
+  `captures-grid`, `captures-posthoc2`) and contributes one unit for three directories.
+- `K_ART` directories lying inside a unit that carries a `K_SRC` member: **exactly 1**,
+  `unit-613…/captures-addendum`. So the headline sentence was numerically right, and it is right at
+  either grain — **1 of 17 directories, 1 of 15 units**. Repaired in the headline above as a
+  labelling defect at zero cost, which is how he reported it.
+
+## P3 — the reach figure reproduces EXACTLY, and at member grain, not just figure grain
+
+**`83 of 839`** tracked drivers write a `captures…` path through a one-hop variable path the
+published `K_WRITE` cannot see (`ADDENDUM.out:55-56`), under a resolver written here — binding scan,
+balanced-paren argument extraction, one hop, in-file — not borrowed from his arm. His figure was
+`83 of 838`; the population difference is this addendum's own driver plus his unit's files.
+
+His capture was read **only after mine had printed**. `posthoc-member-list-identity.mjs` then closed
+the comparison in both directions, because the first check ran one way behind a population filter
+that could have hidden a mismatch: **83 and 83, 0 members of mine his capture does not name, 0 names
+of his my reader rejects, 0 of his names outside my population — identical member lists**
+(`POSTHOC-IDENTITY.out:3-7`).
+
+**The mechanism, which is the part that matters:** my declared limit named the wrong shape. It
+anticipated "a template string, repeated `appendFileSync`". What actually escapes `K_WRITE` is the
+**same shape with the path in a variable** — `writeFileSync(join(CAP, 'x.out'), …)` against
+`const CAP = join(UNIT, 'captures')` — because `[^)]*` cannot cross the inner `)`. A limits section
+can be wrong about *which* blindness it has while being right that it has one.
+
+## P4 — the quoting blindness, and the cure he offered is NOT free
+
+- **P4a HELD.** At this HEAD `K_SRC` reads **10**: the published 8 plus two files that **quote** the
+  shape in a string literal in order to test for it — his arm, and this addendum's own driver
+  (`ADDENDUM.out:32-42`). At the pin the class was empty, so the published **8** is unaffected.
+- **P4b HELD, and more sharply than registered.** Blanking string-literal **contents** — the
+  `stripSource` shape he named — does not lose "at least one" of the published 8. **It loses all
+  8**, leaving `K_SRC` with **0 members** (`ADDENDUM.out:43-51`). `K_WRITE`'s `captures` token lives
+  inside a path literal in a *real* call at least as often as in a quoted one, so blanking literal
+  contents destroys the true positives along with the false one. **The offered one-line cure would
+  have silently zeroed the key.** Caught by testing the cure instead of applying it.
+- **P4c HELD.** The cure that is free is an **offset** test, not a blanking one: require the
+  `writeFileSync(` match to **start outside every string literal**. That reads **8** members —
+  dropping both quoting files and preserving all 8 published members, 0 lost
+  (`ADDENDUM.out:52-53`).
+
+## P5 — REFUTED, and the real mechanism is narrower than the note suggests
+
+Registered: classifying `K_ART` from `git ls-files` rather than `readdirSync` changes at least one
+directory's verdict at this HEAD. **It changes none** — disk and tree agree exactly, `17 / 93 / 26`
+both ways, **0 differing directories** (`ADDENDUM.out:82-84`).
+
+His §6 note is sound about the *seam* and I am not disputing the reading he got; what is refuted is
+my prediction that it bites at any arbitrary HEAD. It bites only while an untracked file sits in an
+**already-tracked** `captures…` directory — a window that closes at the next commit. A capture
+written into a **new** directory, which is this addendum's own case, does not differ at all: the
+directory is absent from `git ls-files` and therefore absent from the population entirely. **That is
+the larger blindness of the two and neither of us named it** — an in-flight unit is not
+misclassified, it is uncounted.
+
+## What `K_SRC` actually is — 42, not 8, and I found a false positive in my own first answer
+
+His §3 stopped where honesty required: whether the 83 also satisfy `K_ACC`, and so would be `K_SRC`
+members under a cured write key, "is not measured and I am not claiming it." It is the question his
+figure raises, so post-hoc 2 measured it.
+
+| reading | figure |
+|---|---|
+| as published (direct write key, quoting counted) | **11 of 842** (8 at the pin) |
+| write key widened one hop + quoting cure, **comments counted as code** | **44** |
+| …and comments excluded as well | **42 of 842** |
+
+**AGAINST MYSELF.** Post-hoc 2 published **43**, and reading its member list — not its count —
+showed a false positive: this unit's own `addendum-grain-reach-and-quoting.mjs`, a file that calls
+`writeFileSync` **nowhere**. The quoting cure excluded string literals and left **comments** open,
+so a `writeFileSync(` in a docblock counted as code; worse, the balanced-paren argument scan then
+ran out of unbalanced prose and swallowed real source below it, which is where the `captures` token
+it matched came from. Post-hoc 3 re-read it with comment spans excluded — the only change — behind
+its own 4-cell KP/KN battery: **44 → 42, two dropped, both of them this unit's own instruments, 0
+added** (`POSTHOC3-COMMENTS.out:8-14`).
+
+Same class as the quoting defect in a changed form: a file exempted from **quoting** its key was
+still convicted by **discussing** it. `verify-decl-body-slicers` already declares this exact pair
+about its own marker key, which is where the shape should have been recognised earlier.
+
+**So the census's headline key understates the source shape by roughly 5×**, and the cause is one
+regex that cannot cross a `)`. The cross-tab finding is untouched: curing the source shape still
+moves 1 of 17 directories, because that cross-tab is a join on units with no stderr artefact, and
+widening `K_SRC` adds members in units that **do** publish a stderr. Whether the widened figure
+changes the cross-tab is **not measured here and not claimed**.
+
+## What is NOT claimed
+
+- No convention proposed, no gate leg, no baseline touched, nothing in `unit-613`'s 8 HIT / 0
+  REFUTED or in the sweep re-opened.
+- **42 is a lower bound too.** Two hops, or a captures path arriving as a function argument, is
+  invisible to a one-hop resolver exactly as the one-hop form was invisible to `K_WRITE`.
+- Neither figure says any driver ever threw. The shape remains a **latent** blindness.
