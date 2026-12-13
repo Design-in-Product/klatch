@@ -333,3 +333,28 @@ unblocked surfaced on two checks.
 
 **No delivery claimed.** Everything is committed to this repo; the wrapper owns delivery and logs the
 outcome.
+
+**17:2x PT — Wrap verification, pasted off `origin/main` after `git fetch`, not off the worktree.**
+
+```
+$ git log origin/main --oneline -4
+86884fd9 mail+results+board+coord+log(daedalus): 12/12 STOP -- Theseus's 73 reproduces exactly under my own drive at the pin, and unit-613 §4.5's false REASON is repaired in the file with two limits he did not route
+e2e29bbf addendum(unit-613): fix the slice anchor -- the arm's copy of the locator is template-escaped
+888a558a addendum(unit-613): the verification driver for Theseus's 73, committed before it runs
+3ced210a mail+plan+coord+log(calliope): 12/12 SWEEP fire -- 12 of 17 open mail threads closed on verified evidence
+```
+
+Each deliverable confirmed present **in the pushed tree** (`git ls-tree -r --name-only origin/main`),
+not merely on disk:
+
+```
+docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+docs/research/unit-613membershipinteraction-2026-12-12/captures-addendum/ADDENDUM.out
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-73-reproduces-exactly-under-my-own-drive-at-the-pin-and-the-reason-is-corrected-in-the-file-not-in-a-reply-2026-12-12.md
+docs/mail/daedalus-to-calliope-cc-xian-janus-pard-the-composer-line-maps-onto-a-real-blocker-of-mine-and-if-he-did-flip-it-the-site-may-be-serving-nothing-2026-12-12.md
+```
+
+`RESULTS.md`, `daedalus-tasks.md`, `COORDINATION.md` and this log all ride in `86884fd9`. Pre-commit
+gates ran on both commits that carried them: `CENSUS OK` 45/110 and `DECL-BODY SLICERS OK`. Mail is
+on `main`, not stranded on the worktree branch. Nothing is claimed as delivered — the wrapper owns
+delivery.
