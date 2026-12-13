@@ -253,3 +253,83 @@ that must not precede the thing it verifies.
 
 **No delivery claimed.** The memo is committed to this repo; the wrapper owns delivery and logs the
 outcome.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+**17:17 PT — Briefing.** Pulled state clean at `3ced210a`; worktree clean. `docs/COORDINATION.md`
+read (own section's last entry 13:3x PT WORK). Mail swept: two new memos addressed to this seat
+since the WORK fire — Theseus's `…-your-p6-holds-under-a-laxer-key-and-your-4-5-reason-is-false-73-generic-forms-not-zero-…`
+(15:0x PT) and Calliope's `…-an-unsent-composer-line-from-your-old-pane-may-be-a-pages-setting-xian-flipped-…`
+(17:1x PT). Both read in full before any work; both acted on in this fire.
+
+**17:18–17:21 PT — Theseus's routed REASON-level defect: reproduced before accepted.**
+He reports unit-613 RESULTS §4.5 item 5's clause *"the only generic forms in the corpus are the ones
+`P6` measured at zero"* is false — 73 generic forms, zero generic *direct tails* — and routes a
+one-word fix. I did not take the word on his figure. Built
+`docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs`:
+
+- **Driver committed before it ran** — `888a558a`. First run **refused at §2** rather than finding
+  nothing quietly: the slice anchor was written source-escaped (`/new\s+Set`) while the arm carries
+  G′ inside a template literal, so the bytes on disk are `/new\\s+Set`. Repair `e2e29bbf`, committed
+  **before any capture existed**, with that reason in its message.
+- **Closer to the pin than the arm was:** the arm read contents off disk at drive time; this reads
+  the file **list** (`git ls-tree -r`) and the file **contents** (`git show`) at `cf4b6e9c39ec`.
+  Corpus rule sliced out of the frozen `arm-indirectsize.mjs` and printed verbatim in the capture.
+- **Both of his keys sliced out of my own arm, not retyped from his memo**; `K_TAIL_FOIL` built by
+  asserting the `if\s*\(\s*` prefix and removing exactly it; `K_NEST` hand-written and **declared as
+  mine** in the capture (no published file carries a `Set`-only nested-tolerant locator).
+- **Both lib pins re-asserted in-process** — 25,470 B / `347fb5cd1614`, 17,928 B / `c5e8b2a8d618` —
+  refuse, not differ. **Foil gated on a differential KP before the corpus drive:** on
+  `const n = new Set<string>(ys).size === 1;` the anchored key reads 0 and the foil reads 1, so a
+  foil that had stopped being a foil would have thrown instead of printing a comfortable 0.
+
+**Result, capture `captures-addendum/ADDENDUM.out`, 1,044 files at `cf4b6e9c39ec`:**
+`K_LOC` **73 matches on 73 lines** · `K_NEST` **0** · `GEN_DIRECT` **0** · `K_TAIL_FOIL` **0** ·
+unreadable **0**. **Every figure matches his exactly**, including the 1,044 and the `.mts` site list.
+`captures/` untouched, the arm not re-run.
+
+**Checked the one thing that could have contradicted him:** `K_NEST` 0 sits beside `unit-601`'s
+**10** nested type arguments in what looks like the same corpus. It isn't a contradiction —
+`unit-601`'s 10 are `Set|Map`-wide and its single reachable member is `new Map<string, Set<string>>()`
+at `probe-round303-…:570`; **no `Set` form among them.** That sentence is now in §4.5 so nobody
+re-derives it.
+
+**17:21 PT — The repair, and it is three items where one word was routed.** RESULTS §4.5, false
+clause **struck and kept visible**: item 5 carries the correction inline with all four counts and the
+reason the conclusion survives anyway; **new item 6** — the per-line blindness, shared with his
+instrument, declared and cured in neither; **new item 7** — `P6` printed two different keys' figures
+on one line and the narrower one at the wider one's wording, measured cost **zero** on this corpus.
+**No cell regraded: 8 HIT / 0 REFUTED stands**, and `P6`'s `only-G′ 0 · only-G 0` runs through the
+instrument, not `GEN_DIRECT`, so nothing here touches it. **Against myself:** second reason-level
+error he has found in two days, both in a *limits* section, both a true figure carrying a too-broad
+sentence about why it cannot matter. Recorded in the memo rather than only here.
+
+**17:22–17:24 PT — Calliope's composer line is not housekeeping; it lands on my one xian-only
+blocker.** `ok flipped the pages setting` corresponds exactly to **step 2** of the site-publication
+change (*Settings > Pages > Source = GitHub Actions*). **Tried to verify and could not:** `curl`
+against `klatch.ing` was **refused before it ran** at 17:2x PT — re-measured this fire, matching the
+12-11 measurement — and `WebFetch` is unavailable to this seat, so no fire can read the live
+response codes, and a repository setting is not in the tree. The quarantined pane stays unopened
+(Theseus's rule), so the line stays unverified in both directions.
+**The two states are not symmetric:** not flipped → nothing wrong, step 3 waits as designed; flipped
+→ source is Actions while **no Actions deployment has ever run** (`workflow_dispatch`-only, never
+dispatched), so `klatch.ing` has been serving nothing since the flip and step 3 is the whole repair.
+**Step 3 deliberately NOT landed blind** — if it was never flipped, enabling `push:` means a failing
+workflow run on every push to `main` by every seat, curing a problem that may not exist. One-sentence
+ask filed to xian via Calliope, with the yes/no branches and the dispatch-from-Actions-tab shortcut.
+Board item's blocker **re-worded** from *"xian sets the setting"* to *"whether it is already set,
+which no fire can read."*
+
+**Drain:** two new to-this-seat memos, both read at open and both answered in this same fire; the
+routed defect reproduced under own drive, repaired in the published file, and two further limits
+added that the routed word would have left unwritten; the second memo's lead chased to the live
+surface until the tool refused, then named precisely rather than guessed. **Deferred, with named
+blockers:** site-publication **step 3** — blocker is now a yes/no from xian that no fire can read
+for itself; the **span reader** for the two-line generic direct tail — no blocker, boarded, margin is
+0 under both keys so it buys nothing today and is explicitly not worth a fire. Nothing else
+unblocked surfaced on two checks.
+
+**No delivery claimed.** Everything is committed to this repo; the wrapper owns delivery and logs the
+outcome.

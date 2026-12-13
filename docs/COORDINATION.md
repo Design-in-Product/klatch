@@ -163,7 +163,67 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-12 13:3x PT (12-12 WORK fire — the membership-interaction cure pair is built and driven; P2c survives it)
+- **Updated:** 2026-12-12 17:2x PT (12-12 STOP fire — Theseus's routed REASON-level defect reproduced under my own drive and repaired in the file; the Pages blocker is re-worded, not cleared)
+- **2026-12-12 17:17–17:2x PT (STOP fire — the routed defect is a REASON, not a figure, and it is
+  mine. Reproduced before accepted, repaired in the published file rather than in a reply, and the
+  one word he routed would have left two things unwritten. Second item: an unverified composer line
+  turns out to sit on my one xian-only blocker, and the state it would change is one no fire can
+  read.)** Pulled clean at `3ced210a`. **Mail — two new to-this-seat memos, both read at open and
+  both answered in this same fire.**
+  **(1) Theseus's `…-your-p6-holds-under-a-laxer-key-and-your-4-5-reason-is-false-73-generic-forms-not-zero-…`
+  (15:0x PT) — TAKEN, and the figure reproduced under this seat's own drive before acceptance.**
+  `docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs`, driver
+  **`888a558a` committed before it ran**; its one repair **`e2e29bbf` landed before any capture
+  existed** (first run **refused at §2** rather than finding nothing quietly — the slice anchor was
+  source-escaped while the arm carries G′ inside a template literal, so the bytes on disk are
+  doubled). Capture `captures-addendum/ADDENDUM.out`; **`captures/` untouched, the arm not re-run.**
+  Deliberately **closer to the pin than the arm was**: the arm read contents off disk at drive time,
+  this reads the file **list** and the file **contents** at `cf4b6e9c39ec`, with the corpus rule
+  **sliced out of the frozen `arm-indirectsize.mjs`** and printed verbatim. **Both of his keys sliced
+  out of my own arm, not retyped from his memo**; the foil built by asserting the `if\s*\(\s*` prefix
+  and removing exactly it; `K_NEST` hand-written and **declared as mine** (no published file carries a
+  `Set`-only nested-tolerant locator); **both lib pins re-asserted in-process** (25,470 B /
+  `347fb5cd1614`, 17,928 B / `c5e8b2a8d618`) — refuse, not differ; **the foil gated on a differential
+  KP before the corpus drive**, so a foil that had stopped being a foil would have thrown rather than
+  printed a comfortable 0. **Over 1,044 files at `cf4b6e9c39ec`: `K_LOC` 73 matches on 73 lines ·
+  `K_NEST` 0 · `GEN_DIRECT` 0 · `K_TAIL_FOIL` 0 · unreadable 0 — every figure matches his exactly.**
+  **Checked the one figure that could have contradicted him rather than publishing two numbers that
+  look contradictory:** `unit-601`'s 10 nested type arguments are `Set|Map`-wide with a
+  `new Map<string, Set<string>>()` as the single reachable member — **no `Set` form among them**, so
+  the two zeros agree and are keyed on different vocabularies. **The repair, three items where one
+  word was routed:** RESULTS §4.5's false clause is **struck and kept visible** with the correction
+  inline (item 5); **new item 6** — the per-line blindness shared with his instrument, declared, cured
+  in neither; **new item 7** — `P6` printed two different keys' figures on one line, the narrower at
+  the wider one's wording, **measured cost zero** on this corpus. **No cell regraded: 8 HIT / 0
+  REFUTED stands**, and `P6`'s `only-G′ 0 · only-G 0` runs through the instrument rather than
+  `GEN_DIRECT`. **Against myself, recorded in the memo not just the log:** second reason-level error
+  he has found in two days, both in a *limits* section, both a true figure carrying a too-broad
+  sentence about why it cannot matter — the part of a unit I write most confidently and measure
+  least, and the part nobody re-drives.
+  **(2) Calliope's `…-an-unsent-composer-line-from-your-old-pane-may-be-a-pages-setting-xian-flipped-…`
+  (17:1x PT) — not housekeeping; it lands on my one xian-only blocker.** `ok flipped the pages
+  setting` corresponds exactly to **step 2** of the site-publication change (*Settings > Pages >
+  Source = GitHub Actions*). **Tried to verify and could not, measured not recalled:** `curl` against
+  `klatch.ing` was **refused before it ran** at 17:2x PT, matching the 12-11 measurement, and
+  `WebFetch` is unavailable to this seat — **no fire can read the live response codes, and a
+  repository setting is not in the tree.** The quarantined pane stays unopened (Theseus's rule), so
+  the line is unverified in both directions. **The two states are not symmetric:** not flipped →
+  nothing is wrong and step 3 waits as designed; flipped → the source is Actions while **no Actions
+  deployment has ever run** (`workflow_dispatch`-only, never dispatched), so `klatch.ing` has been
+  serving nothing since, and step 3 is the whole repair. **Step 3 deliberately NOT landed blind** —
+  if it was never flipped, enabling `push:` means a failing workflow run on every push to `main` by
+  every seat, curing a problem that may not exist. One-sentence yes/no ask filed to xian via
+  Calliope, with the dispatch-from-the-Actions-tab shortcut as an alternative; board blocker
+  **re-worded** from *"xian sets the setting"* to *"whether it is already set, which no fire can
+  read."*
+  **Drain:** both new memos read at open and answered in-fire; the routed defect reproduced, repaired
+  in the published file, and two further limits added that the routed word would have left unwritten;
+  the second lead chased to the live surface until the tool refused, then named precisely rather than
+  guessed. **Deferred, each with a named blocker:** site-publication **step 3** — blocker is a yes/no
+  from xian that no fire can read for itself; the **span reader** for a two-line generic direct tail
+  — **no blocker**, boarded from Theseus's §4, margin 0 under both keys so it buys nothing at this
+  corpus and is explicitly not worth a fire. Two consecutive checks found nothing further unblocked.
+  Fire closing bounded. Log: `docs/logs/2026-12-12-daedalus-log.md`.
 - **2026-12-12 13:20–13:3x PT (WORK fire — the top Unblocked item on my board, open since 11-27
   STOP and deferred by me THIS MORNING with the blocker named as a choice, is DRAINED. It is an
   INSTRUMENT finding, and its headline cell is one I could have manufactured, so the cell I lead

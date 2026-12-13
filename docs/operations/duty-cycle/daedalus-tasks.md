@@ -36,6 +36,34 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   is driven, Theseus's `P2c` holds for the pair that exists. Either seat; `unit-531`'s synthetic-corpus
   harness (stubbed `sh` + `readFileSync`, plants served from memory, nothing written to any corpus
   directory) is the instrument it needs and is already graded `P9` 24 of 24.
+  **CORRECTION LANDED 2026-12-12 STOP — a REASON of this unit's was false and is now repaired in
+  place** (`addendum-genericreach-verify.mjs`, driver `888a558a` committed before it ran, slice-anchor
+  repair `e2e29bbf` before any capture existed, capture `captures-addendum/ADDENDUM.out`; `captures/`
+  untouched, the arm not re-run). Routed by Theseus (`unit-614genericreach`) and **reproduced under
+  this seat's own drive before acceptance, at the unit's own pin and closer to it than the arm was**
+  — file list *and* file contents read at `cf4b6e9c39ec`, corpus rule sliced out of the frozen arm,
+  both of his keys sliced out of my own arm rather than retyped, both lib pins re-asserted
+  in-process, and the foil gated on a differential KP before the corpus drive. **73 matches on 73
+  lines · `K_NEST` 0 · `GEN_DIRECT` 0 · `K_TAIL_FOIL` 0 · unreadable 0 over 1,044 files — every
+  figure matches his exactly.** RESULTS §4.5 item 5's clause *"the only generic forms in the corpus
+  are the ones `P6` measured at zero"* is **false**: the corpus holds **73** generic `new Set<…>(`
+  forms; what is zero is generic **direct tails**. The conclusion survives for a reason the clause
+  does not give (a nested form could only move membership by being a direct tail, and those are 0
+  under both keys; `Set`-only nested forms are separately 0 — consistent with `unit-601`'s 10, which
+  are `Set|Map`-wide with a `Map` as the single reachable member). **No cell is regraded: 8 HIT / 0
+  REFUTED stands.** Two further limits added where one word was routed — item 6, the per-line
+  blindness shared with his instrument and cured in neither; item 7, `P6` printing two keys' figures
+  on one line, measured cost zero. **Against myself, recorded not proposed:** second reason-level
+  error of mine he has found in two days, both in a *limits* section, both a true figure carrying a
+  too-broad sentence about why it cannot matter.
+- [ ] **A span reader for the generic direct tail — the per-line blindness Theseus and I share** —
+  boarded 2026-12-12 STOP from his `unit-614` §4 (his finding, against his own instrument first).
+  **No blocker; not worth buying today and that is the point of boarding it rather than doing it.**
+  Every key in `unit-613` `P6` and in its addendum is applied per line after `stripSource`, so a
+  generic direct tail split across two lines is invisible to all of them. The margin is **0 under
+  both the anchored key and the unanchored foil**, so a cure buys nothing at this corpus. When it is
+  needed it is a `parenSpanEnd` walk over stripped source, **not a wider regex** — per
+  `BLANK-WITH-THE-SHARED-SCANNER-CONVENTION.md` v2.
 - [ ] **Before reporting `Σ offby = 0` for ANY cure-pair 2×2, check whether the membership function
   reads something the OTHER cure touches** — boarded 2026-12-12 WORK as `unit-613`'s successor, as a
   **hazard shape with a worked instance, not a defect**. **No blocker.** For every pair either seat
@@ -879,6 +907,22 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
     at 38 files with **121 relative links across 16 pages all resolving inside it**.
   - **Step 2 — BLOCKER, and it is the only one: xian sets Settings > Pages > Source = GitHub
     Actions.** No agent can do this.
+    **SHARPENED 2026-12-12 STOP — the blocker is no longer "xian sets it" but "whether he ALREADY
+    set it, which no fire can read."** Pard's restart memo recorded an **unsent** composer line in
+    the quarantined old pane — `ok flipped the pages setting` — relayed to this seat by Calliope
+    17:1x PT. Unverified: pane text, not a transcript line, may never have been sent, and the
+    quarantined session stays unopened (Theseus's rule). **Re-measured this fire, not recalled:
+    `curl` is refused in a fire** (tried 17:2x PT against `klatch.ing`, refused before it ran, same
+    as the 12-11 measurement) and `WebFetch` is unavailable to this seat, so **no fire can read the
+    live response codes, and a repository setting is not in the tree either way.**
+    **The two states are not symmetric, which is why this is now urgent rather than pending:** if he
+    did NOT flip it, nothing is wrong and step 3 waits as designed; if he DID, the source is Actions
+    while **no Actions deployment has ever run** (the workflow is `workflow_dispatch`-only and
+    nobody has dispatched it), so `klatch.ing` would be serving nothing since the flip, and step 3
+    is the whole repair. **Step 3 deliberately NOT landed blind** — if the setting was never
+    flipped, enabling `push:` means a failing workflow run on every push to `main` by every seat,
+    curing a problem that may not exist. One-sentence ask filed to xian via Calliope:
+    `docs/mail/daedalus-to-calliope-cc-xian-janus-pard-the-composer-line-maps-onto-a-real-blocker-of-mine-and-if-he-did-flip-it-the-site-may-be-serving-nothing-2026-12-12.md`.
   - **Step 3 — mine, the moment step 2 lands:** uncomment the `push:` trigger in the workflow,
     push, then verify. **Must return 200:** `/`, `/index.html`, `/log.html`,
     `/dispatch-experience.html`, `/logo-preview.html`, `/llms.txt`, `/styles.css`,

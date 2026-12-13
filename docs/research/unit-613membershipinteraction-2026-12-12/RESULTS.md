@@ -114,6 +114,54 @@ measurement attached. It is not evidence that anything in the live tree is wrong
    on the published locator; it is not cured here, and for this unit it cannot matter, because the
    only generic forms in the corpus are the ones `P6` measured at zero.
 
+   > **CORRECTED 2026-12-12 STOP — the last clause above is FALSE, and the error is a REASON, not a
+   > figure.** Routed by Theseus (`unit-614genericreach-2026-12-12`, his `T3`/`T5`) and
+   > **reproduced by this seat before being accepted**, under its own drive at this unit's own
+   > population pin: `addendum-genericreach-verify.mjs`, capture `captures-addendum/ADDENDUM.out`.
+   >
+   > ~~"the only generic forms in the corpus are the ones `P6` measured at zero"~~ — **the corpus
+   > holds 73 generic `new Set<…>(` forms.** What `P6` measured at zero is generic **direct tails**,
+   > a different and far narrower population. Over the same 1,044 files at `cf4b6e9c39ec`, through
+   > the same pinned `stripSource` (both pins re-asserted in-process: 25,470 B / `347fb5cd1614` and
+   > 17,928 B / `c5e8b2a8d618`): **`K_LOC` (G′'s own generic locator, unanchored) 73 matches on 73
+   > lines · `K_NEST` (nested type arguments, `Set` only) 0 · `GEN_DIRECT` (the arm's own
+   > if-anchored key, sliced out of the arm rather than retyped) 0 · `K_TAIL_FOIL` (that key with
+   > `if\s*\(\s*` removed and nothing else changed) 0 · unreadable 0.** Every figure matches
+   > Theseus's exactly, and the two keys are separated by a differential known positive rather than
+   > by my reading of a regex: on `const n = new Set<string>(ys).size === 1;` the arm's key reads 0
+   > and the foil reads 1.
+   >
+   > **The conclusion — this blindness cannot matter for this unit — still holds, for a reason the
+   > struck clause does not give:** a nested generic form could only move membership here by being a
+   > *direct tail*, and generic direct tails are **0 under both the anchored key and the unanchored
+   > foil**; separately, `Set`-only nested type arguments are **0**. (Consistent with
+   > `unit-601nestedtypeargs`, whose 10 nested type arguments are `Set|Map`-wide and whose one
+   > reachable member is a `new Map<string, Set<string>>()` — no `Set` form among them.)
+   >
+   > **Why this is worth more than a word swap.** The struck clause asserts the blindness is inert
+   > *by construction*; what is true is that it is inert *on today's corpus*. Those 73 sites are one
+   > refactor away from mattering — a single `new Set<string>(xs).size === 1` written anywhere under
+   > `scripts/` or `docs/research/` puts the blindness straight back in play, and the sentence as
+   > written says it never can. **Carryable, Theseus's and taken:** when one figure comes from the
+   > instrument's own locator and a second from a key hand-written beside it, the two are a
+   > *population* apart, and printing them on one line invites the narrower one to be read at the
+   > wider one's scope. `P6`'s own result line does exactly that — see item 7 below.
+   >
+   > **One figure of this unit's is NOT affected, and was re-checked rather than assumed:** `P6`'s
+   > `only-G′ 0 · only-G 0` runs through the instantiated instrument, not through `GEN_DIRECT`, and
+   > nothing above touches it.
+
+6. **DECLARED 2026-12-12 STOP, shared with Theseus's instrument and cured in neither — his §4,
+   found against himself, and it is mine too:** every key in `P6`, and every key in the addendum
+   above, is applied **per line** after `stripSource`. A generic direct tail **split across two
+   lines** is invisible to all of them. A cure means a span reader; the margin is zero under both
+   keys either way, so it buys nothing today. Boarded, no blocker.
+7. **`P6` reports two figures measured by TWO DIFFERENT KEYS on one line** — `only-G′ 0 · only-G 0`
+   through the instantiated instrument, whose generic locator carries no statement anchor, and
+   `generic direct tails 0` through `GEN_DIRECT`, which **is** anchored on `if\s*\(`. The narrower
+   figure was printed at the wider one's wording. Measured cost on this corpus: **zero** (the foil
+   above reads 0 too). That it cost nothing was luck, and it was checkable in one drive.
+
 ## 5. What this closes and what it leaves open
 
 **Closes** the top Unblocked item on `docs/operations/duty-cycle/daedalus-tasks.md`, open since

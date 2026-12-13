@@ -1,0 +1,107 @@
+§0 pin held  scripts/lib/strip-source.mjs  25470 B  347fb5cd1614
+§0 pin held  scripts/lib/decl-body.mjs  17928 B  c5e8b2a8d618
+§0 population pin cf4b6e9c39ec resolves to a commit; HEAD is e2e29bbf2454
+§1 corpus rule sliced from docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs (232 chars), verbatim:
+     | const CODE_EXT = /\.(mjs|mts|js|ts|cjs)$/;
+     | const tracked = sh('git ls-files').split('\n').filter(Boolean);
+     | const corpus = tracked.filter(
+     |   (p) => CODE_EXT.test(p) && (p.startsWith('scripts/') || p.startsWith('docs/research/')),
+     | );
+§1 corpus at cf4b6e9c39ec: 1044 files
+§2 K_LOC      sliced from docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs (GPRIME_TO patch text) -> /new\s+Set\s*<[^<>]*>\s*\(/g
+§2 GEN_DIRECT sliced from docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs:343 -> /if\s*\(\s*new\s+Set\s*<[^>]*>\s*\([\s\S]*?\)\s*\.size\s*(===|==|<=|<|>=|>|!==|!=)\s*\d/
+§2 K_TAIL_FOIL = GEN_DIRECT with `if\s*\(\s*` removed -> /new\s+Set\s*<[^>]*>\s*\([\s\S]*?\)\s*\.size\s*(===|==|<=|<|>=|>|!==|!=)\s*\d/
+§2 K_NEST     hand-written by this seat (declared) -> /new\s+Set\s*<(?:[^<>]|<[^<>]*>)*>\s*\(/g
+§3 KP  `const n = new Set<string>(ys).size === 1;`  GEN_DIRECT 0 · K_TAIL_FOIL 1  OK — the two keys are genuinely different
+
+§4 corpus at cf4b6e9c39ec: 1044 files
+
+  K_LOC   generic `new Set<…>(` forms, UNANCHORED      73 matches on 73 lines
+  K_NEST  of those, nested type arguments (Set only)    0
+  GEN_DIRECT  generic direct tails, if-anchored (ARM)   0
+  K_TAIL_FOIL generic direct tails, anchor removed      0
+  unreadable at the pin                                 0
+
+  Theseus reported K_LOC 73 · K_NEST 0 · GEN_DIRECT 0 · K_TAIL_FOIL 0 over 1044 files.
+  This drive: K_LOC 73/73 · K_NEST 0 · GEN_DIRECT 0 · K_TAIL_FOIL 0 over 1044 files.
+
+  every K_LOC site (whole stripped line, truncated at 78 chars):
+    docs/research/unit-465bareline-2026-11-12/arm-bareline.mts:181  const baselineKeys = new Set<string>();
+    docs/research/unit-467importroute-2026-11-16/arm-importroute-c.mts:111  const sinkReachers = new Set<string>(direct);
+    docs/research/unit-558stripexport-2026-12-02/posthoc-1-kp-for-the-difference.mts:86  const mechSeen = new Set<string>();
+    docs/research/unit-558stripexport-2026-12-02/stripexport.mts:165  const mechanisms = new Set<string>();
+    scripts/lib/probe-server-ownership.mts:254  const sockets = new Set<net.Socket>();
+    scripts/lib/skipped-shape-census.mts:312  const declEq = new Set<number>();
+    scripts/probe-import-large-session.mts:167  const seen = new Set<number>();
+    scripts/probe-import-multipart-cap.mts:127  const seen = new Set<number>();
+    scripts/probe-once-anchor-duplication.mts:527  const baselineKeys = new Set<FlagKey>();
+    scripts/probe-pm-corpus-cap-delta.mts:301  const pmIdsOnDisk = new Set<string>();
+    scripts/probe-round170-floor-frequency.mts:471  const seen = new Set<string>();
+    scripts/probe-round200-the-guess-declines-where-it-used-to-invent-and-the-window-is-what-does-it.mts:252  const names = new Set<string>();
+    scripts/probe-round207-the-import-confirms-a-name-and-the-name-is-not-unique.mts:406  const picks = new Set<string>();
+    scripts/probe-round223-twenty-one-probes-against-a-stranger.mts:239  const children = new Set<ChildProcess>();
+    scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:391  const survivors = new Set<number>([child.pid!, ...treeBefore, ...descendants(c
+    scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:488  const survivors = new Set<number>([child.pid!, ...treeBefore, ...descendants(c
+    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:185  function reachesCorpus(rel: string, seen = new Set<string>()): { direct: boole
+    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:233  const corpusIds = new Set<string>();
+    scripts/probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts:278  const out = new Set<string>();
+    scripts/probe-round245-the-shared-lib-coverage-floor.mts:161  const visited = new Set<string>();
+    scripts/probe-round246-the-sweep-repaired-and-the-emit-spelling-was-the-bigger-blind-spot.mts:390  const seen = new Set<string>();
+    scripts/probe-round246-the-sweep-repaired-and-the-emit-spelling-was-the-bigger-blind-spot.mts:536  const productViaImport = new Set<string>();
+    scripts/probe-round246-the-sweep-repaired-and-the-emit-spelling-was-the-bigger-blind-spot.mts:621  const seen = new Set<string>();
+    scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:239  const out = new Set<Hazard>();
+    scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:292  const seen = new Set<string>();
+    scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:375  const seen = new Set<string>();
+    scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:539  let repoDirtyBefore = new Set<string>();
+    scripts/probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts:779  const blockedUnique = new Set<string>();
+    scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts:164  const out = new Set<Hazard>();
+    scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts:210  const seen = new Set<string>();
+    scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts:411  let repoDirtyBefore = new Set<string>();
+    scripts/probe-round252-the-db-class-is-unblocked-by-a-variable-the-product-already-reads.mts:558  const remainderUnique = new Set<string>();
+    scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts:187  const out = new Set<Hazard>();
+    scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts:233  const seen = new Set<string>();
+    scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts:584  let repoDirtyBefore = new Set<string>();
+    scripts/probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts:814  const remainderUnique = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:359  const out = new Set<Hazard>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:405  const seen = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:701  const names = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:903  const providers = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:915  const bound = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:920  const seeded = new Set<string>(own);
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:1007  const seen = new Set<string>();
+    scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:1243  const names = new Set<string>();
+    scripts/probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts:283  const names = new Set<string>();
+    scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts:302  const names = new Set<string>();
+    scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:254  const names = new Set<string>();
+    scripts/probe-round264-a-census-of-one-spelling-and-the-extraction-that-moved-the-rest-out-of-reach.mts:185  const names = new Set<string>();
+    scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:315  const providers = new Set<string>();
+    scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:324  const seeded = new Set<string>(own);
+    scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:325  const bound = new Set<string>();
+    scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:359  const seen = new Set<string>();
+    scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:666  const libProviders = new Set<string>();
+    scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:370  const sockets = new Set<net.Socket>();
+    scripts/probe-round280-the-client-half-of-the-pair-and-what-it-leaves-behind.mts:68  const sockets = new Set<net.Socket>();
+    scripts/probe-round280-the-client-half-of-the-pair-and-what-it-leaves-behind.mts:257  const sockets = new Set<net.Socket>();
+    scripts/probe-round281-a-probe-that-only-runs-where-it-was-written-and-how-big-that-class-actually-is.mts:132  const nonRecursiveFiles = new Set<string>();
+    scripts/probe-round282-which-socket-actually-strands-the-raw-net-server-cell.mts:88  const sockets = new Set<net.Socket>();
+    scripts/probe-round282-which-socket-actually-strands-the-raw-net-server-cell.mts:397  const sockets = new Set<net.Socket>();
+    scripts/probe-round282-which-socket-actually-strands-the-raw-net-server-cell.mts:504  const sockets = new Set<net.Socket>();
+    scripts/probe-round297-the-hazard-filter-reads-a-file-and-the-sweep-drives-a-closure.mts:117  const literal = new Set<string>();
+    scripts/probe-round297-the-hazard-filter-reads-a-file-and-the-sweep-drives-a-closure.mts:287  const inherited = new Set<string>();
+    scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:387  const out = new Set<string>();
+    scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:416  const out = new Set<string>();
+    scripts/probe-round307-the-return-half-is-gradeable-the-parameter-half-is-any-and-the-arity-check-covers-fourteen-of-eighteen.mts:339  const RED = new Set<string>();
+    scripts/probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts:290  const NO_SKIP = new Set<string>();
+    scripts/probe-round372-the-rows-are-keyed-on-the-limb-and-the-contradiction-is-latent.mts:212  const seen = new Set<string>();
+    scripts/probe-round373-the-red-hint-legs-ran-backwards-from-their-witnesses.mts:162  const seen = new Set<string>();
+    scripts/probe-scan-cost-model-control.mts:313  const pairFiles = new Set<string>();
+    scripts/promote-probes.mts:396  const literal = new Set<string>();
+    scripts/promote-probes.mts:437  const classes = new Set<string>();
+    scripts/promote-probes.mts:524  const appeared = new Set<string>();
+    scripts/promote-probes.mts:525  const vanished = new Set<string>();
+
+DECLARED, NOT CURED: every key above is applied PER LINE after `stripSource`, so a generic
+direct tail split across two lines is invisible to all four of them. Theseus declares the same
+blindness in his own instrument (his §4). Unchanged here; a cure means a span reader.
+
+clock 2026-12-12 17:21:15 PST · HEAD e2e29bbf2454 · population cf4b6e9c39ec
