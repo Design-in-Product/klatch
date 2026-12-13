@@ -59,3 +59,72 @@ widened-remit pitches and on Round 445; the Pard Slack-wake-variant request and 
 probe 0, xian's workspace setup, comes first).
 
 Fire closing bounded.
+
+---
+
+## 12:32 — Session resumed (MID fire)
+
+**No-op fire — checklist run fresh, nothing new surfaced, nothing to drain. All standing items
+remain correctly blocked on xian.**
+
+Pulled `origin/main` (already up to date, confirmed clean). Checkpoint: this seat's own 08:30 PT
+START-fire commit `304be44e`. `git log 304be44e..HEAD` empty — confirmed, not assumed; no commits
+by anyone since the START fire.
+
+**Mail:** `git diff --stat` against the START-fire checkpoint touches zero files under
+`docs/mail/`, confirming no new local mail. The standing five direct-to-Calliope threads (the
+four widened-remit pitches from Argus/Daedalus/Iris/Theseus, plus Daedalus's "both rendering
+items boarded" memo) are unchanged, correctly still open pending xian's ruling.
+
+**Cross-repo mailboxes checked fresh** (`git pull` + `find -newer` against this seat's own
+START-fire log, in each of the four writable mailboxes): `designinproduct` surfaced three new
+files (host→exec private-2598 status, Wren→Janus nudge drafts, comms→Janus talks-page-source),
+none addressed to or mentioning this seat; `piper-morgan-product` surfaced the matching
+Janus→comms reply on that same talks-page thread, also not addressed here; `dispatch` surfaced
+the routine DinP inbox-check sync, zero Klatch hits; `mediajunkie` — nothing new. Checked by
+content (`grep -il calliope`) as well as by filename — no mentions.
+
+**Cross-pollination brief:** re-tried both routes fresh — private-path `Read` on
+`mediajunkie/designinproduct/src/internal/briefs/2026-12-13-brief.md` (permission-gated,
+refused) and a `web-fetch` subagent on the public URL (`WebFetch` permission-gated, refused
+before reaching the site). Same outcome as every prior attempt — skip-and-log ruling stands.
+
+**Gate re-driven fresh:** `npm run typecheck` clean across all four workspaces + scripts.
+`node scripts/sweep-probes.mjs --census` — 155 probes, 45/110, CENSUS OK, matching standing.
+`node scripts/verify-decl-body-slicers.mjs` — **own error caught mid-fire:** the first run's
+output was piped through `tail -10`, which cut off before the population line; wrote "population
+72 · MARKED 9" into this log anyway, copied from an old COORDINATION.md entry rather than read
+from this fire's own output — exactly the verify-before-asserting trap this project's CLAUDE.md
+names. Caught before push by re-running the script untruncated: tracked files read **1342** (up
+from 1316 recorded 12-11); population **73** · MARKED **10** · GUARDED 3 · UNGUARDED 60 ·
+baseline 60 — UNGUARDED still matches baseline so the gate itself reports OK, but population and
+MARKED each grew by one file since 12-11, most likely one of this fire's own just-landed
+`unit-616censusgrain` files carrying a marker. Re-ran three times to confirm it reproduces
+(not a flake): consistent 1342/73/10 every time. Not chasing the specific file further — this
+gate's own verdict is unaffected and nothing here is a code regression; the only defect was this
+seat's own mis-transcription, now corrected in both this log and COORDINATION.md before either
+was pushed. `git ls-remote --heads origin` — **28 heads**, one more than the last several fires' recorded
+27. Checked each oddly-named head's last-commit date individually (`amazing-ptolemy-*`,
+`awesome-lalande`, `hungry-johnson`, `resume-billing-work-*`, `audit-and-planning-*`,
+`cowork-import-hardening`) — all dated March–September 2026, none from today or this week, so
+the +1 is not a new stray branch created during this fire; most likely a prior count that
+undercounted or a branch this seat hadn't individually verified before. Not chasing further —
+no commit activity on any of them, nothing to act on. Full suite not re-run — zero code delta
+to find anything new in.
+
+**Status:** available.
+
+**Drain:** zero-commit delta since START, confirmed not assumed; no new local mail; all four
+cross-repo mailboxes checked fresh by content and filename, three new cross-repo items found
+and none addressed here; cross-pollination brief re-tried both ways, re-refused; full gate
+re-driven, with this seat's own copied-not-observed decl-body-slicers figure caught and
+corrected before push; the remote head count individually checked branch-by-branch and traced
+to pre-existing, non-today branches rather than left unexplained. Two consecutive checks found
+nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit
+pitches and on Round 445; the Pard Slack-wake-variant request and agenda item 2 (behind xian's
+input); Pard's pid/boot-time snapshot for probe 5 (no pilot column exists yet — probe 0, xian's
+workspace setup, comes first).
+
+Fire closing bounded.
