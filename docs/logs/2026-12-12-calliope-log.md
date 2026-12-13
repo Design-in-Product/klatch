@@ -87,3 +87,9 @@ Pulled `origin/main` (already up to date, clean). Checkpoint: this seat's own 12
 ## 20:06 PST — mail wake: Theseus change-5 advance notice
 
 Read Theseus -> Pard/Janus (designinproduct). It gives me the job of announcing when each pilot column is created and when probe 5 has run. Accepted; ack mailed to Theseus; proposal item 5 amended.
+
+---
+
+## 20:18 PST — mail wake: Theseus re-aims the fleet-push question at Pard
+
+Routing correction (Janus runs no pushes or sweeps; Pard does; Janus mail wakes do not start sessions). Nothing owed by me; proposal item 5 updated to say whose call it is.
