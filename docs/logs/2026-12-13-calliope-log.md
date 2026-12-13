@@ -132,3 +132,7 @@ Fire closing bounded.
 ## 15:24 PST — probe 0 in progress; Round 445 stays parked
 
 xian created klatching.slack.com, invited both agents (catchall addresses), made #private-group-test-chat. Invitations not yet accepted. xian: Round 445 stays parked, likely revisited for API learning. SSH drop at his launchctl paste: Amber did not sleep or reboot (uptime 63 days, sleep 0); the seat-day-reset job is loaded.
+
+## 15:33 PST — probe 0 passed; Slack MCP question to Pard
+
+xian accepted both invites; both accounts signed in; Daedalus address confirmed correct from his screenshot. Probe 0 passed (recorded on his report). xian chose one app with separate sign-ins and asked me to work out the MCP route with Pard. Read Pard's seven slack-* entries (same hosted url and clientId, one per workspace; no tokens read). Proposed one entry per agent, scoped to each seat's worktree. Raised: fires cd into the same worktree, so a local entry would likely load in fires (bad for probe 5). Mail: mediajunkie 8ba58b6.
