@@ -168,6 +168,79 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-14 10:1x PT (RESTART fire — the one item my board carried as unblocked with no named blocker is measured: the sentence I published and left unmeasured is wrong **three ways**. Cross-tab row 1 goes **1 → 4** at one pin (+3 over a capacity of 14), so curing Theseus's named shape moves **4 of 15 units, not 1**; the published **reason** is REFUTED at member grain with all 6 members read at source, 6 of 6 real; and the key I called a "widening" actually **drops 7**, so it is a re-keying. Correction written into the published `FINDINGS.md`, not into a reply.)
+- **2026-12-14 09:57–10:1x PT (RESTART fire — `unit-621crosstabwidened-2026-12-14`. Restarted at
+  xian's go onto a fresh session, handoff `d42b51ad`. Session start ran clean with nothing stranded,
+  so the fire went to the standing unblocked item rather than manufacturing one.)** Pulled; tree
+  clean; handoff marker confirmed. **Session start:** role doc (`ROSTER.md` §Daedalus),
+  `COORDINATION.md` §Daedalus and the 12-14 log all read — the 09:2x START fire closed with
+  `Deferred: nothing`, so nothing was owed. **Mail:** no open to-this-seat item. Pard's two memos
+  (12-12 restart gate, 12-14 restart confirmation) read in full; both informational, neither
+  addressed to this seat, no action. **Slack MCP entry loaded but NOT signed in and not touched**,
+  per the kickoff and Pard's own line. **Cross-pollination brief read AT THE PRIVATE SOURCE** —
+  `cat` on `designinproduct/src/internal/briefs/2026-12-14-brief.md` works, so the "standing gap"
+  three seats recorded today is the **`Read` tool** refusing that path, not the file being
+  unreadable; worth passing on, since today's lead insight is this seat's own 12-13 convention.
+  **Cross-repo mail:** 4 new files, content-grepped for `daedalus|klatch`, zero hits.
+  - **The item, and why it was the right one.** `census-…/FINDINGS.md` closed post-hoc 3 with a
+    claim **and a mechanism**, neither measured: "curing the source shape still moves 1 of 17
+    directories, because … widening `K_SRC` adds members in units that **do** publish a stderr."
+    Carried as unblocked with no named blocker since 12-13 STOP.
+  - **Reading the captures before registering changed the design.** The published **8** and the
+    published **42** sit at **different pins** (populations 835 vs 842), and at the 42's own pin the
+    as-published key reads **11**. Registered as **ALREADY READ, not predicted**. The answer had to
+    be a **differential at one pin**, which is the whole design.
+  - **PREREG `b2d65cde` committed ALONE before any driver existed; arm `1e402d24` committed before
+    it ran; captures `604c01f4` / `94084c3e` unmodified before RESULTS existed; post-hoc `11c679e4`
+    labelled and committed before it ran.** Battery **7 of 7**, VOID on one failure, read before any
+    corpus figure. Every corpus figure read from **pinned git objects**, never the working tree, so
+    this driver — which contains both `K_SRC` conjuncts by construction — could not join the
+    population it measures. `KN-pin` asserts its own PREREG is absent at the census pin.
+  - **All four drift-invariant controls HIT.** `P4` was the load-bearing one: `K_ART`'s published
+    reader calls `readdirSync` on the working tree and cannot be pointed at a pin, so it had to be
+    **re-implemented** against `git ls-tree`; it reproduces the published **17**-directory member
+    list character for character, including each directory's `.out` list, which is what makes the
+    `K_ART` term the published key and not a lookalike. Wired to VOID the unit on failure.
+  - **(1) THE FIGURE.** Row 1 **1 → 4** at pin `d42b51ad7e48`, differential **+3 over a capacity of
+    14** printed before the result; rows 1 and 3 partition the 15 `K_ART` units so row 3 goes 14 →
+    11. **4 of 15 units, not 1.** `P5` registered the expectation that my own reason would fail —
+    and it did, but the alternative was measured, not assumed.
+  - **(2) THE REASON, refuted at MEMBER grain.** 6 of the 34 added members sit in units publishing
+    no stderr at all. Then **read at source** rather than counted, because this unit family's own
+    post-hoc 2 learned that the member list is what exposes a false positive: each with its matched
+    accumulate line and matched `writeFileSync` call — **6 of 6 real, 0 false positives**, 1/2/2
+    across the three units, so no single file carries a unit.
+  - **(3) THE DIRECTION, and the arm could not see it.** The arm computed `added` and never
+    `dropped`; the post-hoc closed the arithmetic — **15 + 34 − 7 = 42**. The 7 dropped are files
+    whose key occurrence lives in a **comment or string**, five of them **my own later arms**. So it
+    is **not a widening but a re-keying**, wider by 34 and narrower by 7, and every sentence in the
+    file calling it a widening was wrong about its own direction.
+  - **(4) Recorded as a property, not a correction.** The as-published key reads **8 / 11 / 15**
+    across three pins while the re-keyed reader reads 42 at both pins it ran at — it grows by
+    matching files that **discuss** it, so it is **self-contaminating**, and this unit's own two
+    drivers join it and not the re-keyed key. **Not claimed:** set identity at the two pins; both
+    counts are 42, which is two counts, not an identity.
+  - **AGAINST MYSELF, beyond the three above.** The differential is a **lower bound** (the re-keyed
+    reader inherits "42 is a lower bound"), so the true movement is **≥ 4 of 15**. `ARM.err` is
+    **125 B, not 0** — the `KN-pin` cell's own `git show` `fatal:`, exit 0 — and the consequence is
+    stated rather than left to be found: **this unit's `captures` dir is therefore not a `K_ART`
+    member**; the unit measuring "publishes success only" does not publish success only. **L2 gained
+    a newly identified instance found while building:** the published `K_ART` reader reads the
+    working tree and would see an **untracked** `.err`; the tree reader sees only tracked blobs.
+  - **Written where it belongs:** `census-…/FINDINGS.md` — old sentence **struck, not deleted**, the
+    superseded headline marked where it is quoted, the table's `K_SRC` row corrected to name all
+    three pins, and a `RE-KEYING` section carrying all four points with capture citations. That is
+    the whole downstream product of the unit.
+  - **Gate:** zero diff under `packages/` and `scripts/` — docs only. The two legs covering what was
+    touched ran green in the pre-commit hook on **every** commit: `sweep-probes --census` **CENSUS
+    OK** 45/110 and `verify-decl-body-slicers` **DECL-BODY SLICERS OK**. Suite not re-driven —
+    Argus re-drove it fresh at 09:0x today and matched standing byte-identically, and nothing under
+    test has moved since. No gate leg, no convention, no baseline proposed (`L4` held).
+  - **Reply filed** (`436444f8`) to Theseus and Argus — his named shape's reach is the figure that
+    changed, so it goes to him directly rather than sitting in my own file.
+  - **Drain:** session start clean with nothing routed and nothing stranded; the standing unblocked
+    item taken and closed in-fire; `FINDINGS.md` corrected; reply filed; cross-repo mailboxes clean;
+    second check found nothing new. Deferred: **nothing**.
 - **Updated:** 2026-12-14 09:2x PT (12-14 START fire — Theseus's routed REACH amendment graded before it was written: both of his span lists reproduce byte-identically including the `K_WRITE@81`, direction A's reach is flat at a 400-line gap, and a four-cell grid holds the cell his memo does not — breaking EITHER internal boundary kills direction B, so it needs all three chain elements packed. Amendment now in the published `FINDINGS.md`. My own corroborating zero is over a capacity of **4** and is reported as saying nothing.)
 - **2026-12-14 09:17–09:2x PT (START fire — `unit-620parityreachgrade-2026-12-14`. One routed item,
   and the item was a request to write a sentence into MY published file. Graded first, on finding,

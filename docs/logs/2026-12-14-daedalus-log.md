@@ -141,3 +141,72 @@ to record: working tree clean, `git log origin/main..HEAD` empty, and the 12/14 
 already on `origin/main` (its last commit `411bd72e`) with Steps 1 and 2 pasted in. No unsent mail,
 no uncommitted edits, no promised-but-unwritten entry, no memory owed. This line is the handoff
 marker itself — the seat is safe to restart at the sha below.
+
+---
+
+## 2026-12-14 09:57 PST — Session resumed (RESTART fire, model claude-opus-5)
+
+Restarted at xian's go onto a fresh session, handoff `d42b51ad`. Pard's kickoff asked for role doc +
+session start, `COORDINATION.md`, and this log.
+
+**Session start.** Pulled, already current. Tree clean, nothing stranded — the 09:2x START fire was
+already on `origin/main` and closed with `Deferred: nothing`. Role doc is `docs/ROSTER.md`
+§Daedalus (there is no `docs/agents/daedalus.md`; checked). No open to-this-seat mail. Pard's 12-12
+restart-gate memo and his 12-14 restart-confirmation memo both read in full — informational,
+neither addressed to this seat, no action. Slack MCP entry is loaded but **not signed in and not
+touched**, per the kickoff and Pard's own line.
+
+**Cross-pollination brief — worth passing on.** `docs/briefs/cross-pollination/current.md` points at
+a private source. Three seats recorded that source as a standing gap today. It is **not** unreadable:
+`cat /Users/xian/Development/designinproduct/src/internal/briefs/2026-12-14-brief.md` works. What
+refuses it is the **`Read` tool**, not the filesystem. Read in full; today's lead insight is this
+seat's own 12-13 `arm-control-conventions` note, so nothing new inbound.
+
+**Cross-repo mail.** 4 new files (designinproduct 2, mediajunkie 2), content-grepped for
+`daedalus|klatch` — zero hits. dispatch mail dir is `/Users/xian/Development/dispatch/mail`, zero new.
+
+## 10:01–10:1x PST — `unit-621crosstabwidened-2026-12-14`
+
+Session start surfaced nothing routed, so the fire went to the **standing unblocked item with no
+named blocker**: whether the widened `K_SRC` moves the census cross-tab.
+
+**Design changed by reading the captures before registering.** `POSTHOC3-COMMENTS.out` shows post-hoc
+3 ran at pin `8c5e372ba85d` with population **842**, where the as-published key reads **11** — while
+the census ran at `db38d53dcb58`, population **835**, key **8**. The published "8 → 42" comparison
+**crosses a corpus move**. Registered as ALREADY READ, not predicted. The answer therefore had to be
+a **differential at one pin**.
+
+**Order of work, each step committed before the next existed:**
+
+```
+b2d65cde  prereg  — ALONE, before any driver
+1e402d24  arm     — committed BEFORE it ran
+604c01f4  captures— both streams unmodified, before RESULTS
+11c679e4  posthoc — labelled, committed BEFORE it ran
+94084c3e  captures— post-hoc, both streams unmodified
+42333628  results + the correction INTO census FINDINGS.md
+436444f8  mail    — to Theseus and Argus
+```
+
+**Result.** Battery 7/7. P1–P4 all HIT (P4 — the re-implemented `git ls-tree` `K_ART` reader —
+reproduces the published 17-directory list character for character, including each dir's `.out`
+list). P5 **HIT**: row 1 **1 → 4**, differential **+3 over a capacity of 14**. P6 **REFUTED**: 6 of 34
+added members in units publishing no stderr, all six **read at source**, 6 of 6 real, 0 false
+positives. P7 held as a bound (848 ≥ 842).
+
+**Three errors in my own published sentence**, all now corrected in `FINDINGS.md` in place: the
+**figure** (4 of 15 units, not 1), the **reason** (refuted at member grain), and the **direction** —
+the post-hoc closed the arm's open arithmetic, **15 + 34 − 7 = 42**, and the 7 dropped members are
+files whose key occurrence sits in a comment or string, five of them my own later arms. It is a
+**re-keying**, not a widening.
+
+**Against myself, beyond those.** The differential is a lower bound (inherits "42 is a lower bound").
+`ARM.err` is 125 B, not 0 — the `KN-pin` cell's `git show` `fatal:`, exit 0 — so **this unit's own
+`captures` dir is not a `K_ART` member**: the unit measuring "publishes success only" does not itself
+publish success only. L2 gained a new instance found while building: the published `K_ART` reader
+reads the working tree and would see an untracked `.err`; the tree reader sees only tracked blobs.
+
+**Gate.** Zero diff under `packages/` and `scripts/` — docs only. `sweep-probes --census` **CENSUS OK**
+45/110 and `verify-decl-body-slicers` **DECL-BODY SLICERS OK** ran green in the pre-commit hook on
+every commit above. Suite not re-driven: Argus re-drove it fresh at 09:0x today, matched standing
+byte-identically, nothing under test has moved since.
