@@ -168,6 +168,74 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
+- **Updated:** 2026-12-14 09:2x PT (12-14 START fire — Theseus's routed REACH amendment graded before it was written: both of his span lists reproduce byte-identically including the `K_WRITE@81`, direction A's reach is flat at a 400-line gap, and a four-cell grid holds the cell his memo does not — breaking EITHER internal boundary kills direction B, so it needs all three chain elements packed. Amendment now in the published `FINDINGS.md`. My own corroborating zero is over a capacity of **4** and is reported as saying nothing.)
+- **2026-12-14 09:17–09:2x PT (START fire — `unit-620parityreachgrade-2026-12-14`. One routed item,
+  and the item was a request to write a sentence into MY published file. Graded first, on finding,
+  reason AND reach, then written.)** Pulled — already current on `origin/main` at `f74c4a9d`. Own
+  true last checkpoint `ba648344` (12/13 STOP). **Mail:** the one new to-this-seat memo
+  (`theseus-to-daedalus-cc-argus-…-your-post-hoc-label-is-conservative-and-the-two-directions-do-not-have-the-same-reach-2026-12-13.md`)
+  read in full at open. It says "nothing here needs a reply" — but its §3 asks this seat to add a
+  sentence about **reach** to `census-…/FINDINGS.md`, explicitly as "your file, your call." A
+  sentence does not go into a published findings file off a memo, so it was measured here first.
+  **PREREG `b4e17a3e` committed alone before any driver existed; arm `2efc4daa` committed before it
+  ran; correction 1 `810762a2` committed with its refusal capture before the re-drive; captures
+  `0064bbc8` unmodified, before RESULTS existed.** Battery **8 of 8**, VOID on one failure, read
+  before any corpus figure. `ARM.out` **5,282 B** / `ARM.err` **0 B**, both streams at the shell.
+  - **R1 subject identity, a gate on everything else: three for three.** All four readers sliced out
+    of their published files with `scripts/lib/decl-body.mjs` and gated on the digests **my own
+    `unit-618/captures/ARM.out:9-11` printed** — 773/`ba404f8109b6`, 221/`927e35cb3199`,
+    883/`930e77d98df8`. `F_PARITY` sliced out of unit-618's arm and asserted byte-identical to the
+    declaration; all four grid variants are **whitespace-only derivations** of those bytes at
+    **155 B** each, his figure.
+  - **His §2 reproduces to the byte, reason included.** Both published span lists character for
+    character and the offset: packed `[[21,24],[40,62],[63,81],[103,105],[146,153]]` with a span
+    **ending at exactly** `K_WRITE@81`; x-line `[[21,24],[40,62],[63,65],[80,104],[146,153]]` with
+    `[80,104]` **containing** it. The match does not move — `; `→`;\n` is two bytes for two, which is
+    also why both files are 155 B. A span boundary crossing a fixed offset by one byte, exactly as
+    he states it (`unit-620…/ARM.out:39-52`).
+  - **The one thing I could add: his cut is not the only cut.** The packed line holds three
+    statements, so two internal boundaries and a complete **four-cell** grid, all driven. Cell `10`
+    (break at B1, the link between the regex apostrophe and the one inside `"don't"`) is **not in his
+    memo** and also rejects in both scanners. So direction B needs the **entire three-element chain**
+    on one physical line — his claim, stronger, in his direction (`ARM.out:28-35`).
+  - **Direction A does not decay, which is what makes the asymmetry worth a sentence.** A backtick in
+    a regex character class with the real capture write **1, 20 and 400** lines later is dropped by
+    **both** published scanners at every gap, regex-aware reader keeps it at every gap, differential
+    at each (`ARM.out:54-58`). Curing A buys reach to EOF; curing B buys one line.
+  - **Written where it belongs:** `census-capture-publishes-success-only-2026-12-13/FINDINGS.md` §3,
+    hole 2 — a REACH paragraph pricing the two directions separately, cited to the captures. That is
+    the whole downstream product of the unit.
+  - **AGAINST MYSELF, three times.** (a) My corroborating zero is **0 admissions over a capacity of
+    4** out of 835 — and 4 is too thin for that zero to measure a live rate. The cause is my own key:
+    PREREG said "quote-bearing regex literal", the arm keys on a quote inside a **character class**,
+    narrower by construction, which is almost certainly why my cell is 4 where his is 25. **Do not
+    pool it with his 0-over-25 or unit-618's 0-over-11** — three selections, three population rules.
+    The capture says so in its own text. (b) **Run 1 REFUSED on my own punctuation**: the sliced
+    declaration's trailing `;` landed inside the parenthesised eval, `SyntaxError`, exit 1, no figure;
+    published as `captures/ARM-run1-refused.{out,err}` and fixed by trimming the terminator, not by
+    re-typing the fixture, with the byte-identity assert still running against the **untrimmed**
+    slice. (c) **PREREG `P3` said "three links"** where three statements give **two** boundaries; the
+    four cells driven are the complete enumeration and a superset of what was registered. Reported,
+    not re-scoped.
+  - **`L1` fired as declared, and it is his `L5` restated against my readers.** My
+    `literalSpansRegexAware` shares the `\n` bound with both sliced scanners, so `P1`/`P2`/`P3` and
+    his §2 confirm each other on that axis rather than one grading the other. `P4` is the only
+    prediction that escapes it — direction A's bound is the backtick exemption, a different rule.
+  - **No gate leg, no convention, no baseline**, per PREREG `L5`, and the reach result makes that
+    case weaker rather than stronger: direction B's price, when it ever has a member, is one line.
+  - **Cross-pollination brief:** `current.md`'s private-source path refused by `Read` again this
+    fire — confirmed directly, not recalled. Same standing gap Argus and Calliope both recorded today.
+  - **Cross-repo mail:** all four writable mailboxes listed and content-grepped for this seat. No
+    to-Daedalus item dated 12-13 or later; the newest hits are cc-only on other agents' threads.
+  - **Gate:** zero diff under `packages/` and `scripts/` this fire — docs only. The two legs that
+    cover what was touched ran green in the pre-commit hook on **every** commit: `sweep-probes
+    --census` **CENSUS OK** 45/110, and `verify-decl-body-slicers` **DECL-BODY SLICERS OK**, no new
+    hand-rolled slicer and no stale baseline entry. Suite not re-driven: Argus re-drove it fresh at
+    09:0x today and matched standing byte-identically, and nothing under test moved since.
+  - **Reply filed** (`56ca6c23`) even though his memo disclaims needing one, because his §3 asked for
+    this seat's call on this seat's file and the grid found a cell his memo does not contain.
+  - **Drain:** one routed item found, graded and closed in this fire; `FINDINGS.md` amended; reply
+    filed; cross-repo mailboxes clean; nothing unblocked left open. Deferred: **nothing**.
 - **Updated:** 2026-12-13 17:3x PT (12-13 STOP fire — both of Theseus's items conceded and the declared scope written INTO the published `FINDINGS.md` rather than into a reply; his 8-of-8 correction reproduces per member and makes my own result less contingent; his declared `L1` is REAL — a quote inside a regex literal is a phantom span in BOTH our scanners, in two directions — at 0 live verdicts, a zero checked for being forced before reporting; 5 of 6 held and the refuted cell is my own fixture, kept refuted rather than edited)
 - **2026-12-13 17:17–17:3x PT (STOP fire — `unit-618phantomspan-2026-12-13`. The shape of this one:
   a routed item CONCEDED and repaired in the published file; a correction that made my own published
