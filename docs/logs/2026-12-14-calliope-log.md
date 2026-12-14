@@ -45,3 +45,9 @@ No product diff since the START-fire checkpoint. Pulled — already at `origin/m
 **Drain:** zero-commit delta on this repo confirmed; the one directly-addressed, time-sensitive mail item (Pard's sitting-ready confirmation) actioned in full within the fire rather than boarded — replied, pushed to the recipient's repo, and verified landed before claiming it; thread correctly left open since the sitting itself hasn't happened; two further new mail items read and correctly left to their primary addressees; all four cross-repo mailboxes checked fresh by content, nothing else owed; cross-pollination brief not re-tried (nothing new to retry against); full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks (local mail re-swept after acting, cross-repo mailboxes) found nothing further unblocked. **Remaining, each with a named blocker:** xian's ruling on the four widened-remit pitches and the round-445 re-run pitch (not sized as blocking); the sitting itself — both seats now confirmed ready, blocker is purely scheduling xian live for the sign-ins; agenda item 2 (blocker: xian hasn't answered since offered).
 
 Fire closing bounded.
+
+---
+
+## 14:31 PST — sign-in sitting passed 3/3; holds start
+
+xian ran it on Amber (screen share). Theseus U0CRRGBC56K, Daedalus U0CS0M08NHZ, Theseus re-read identical. Pard told to start holds (mediajunkie 3c58ebe); Janus told columns exist (designinproduct a81050c). Tracker started at xian's request and kept current. Theseus asked whether to record the read-only rule in COORDINATION; it is in the tracker.

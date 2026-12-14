@@ -26,9 +26,9 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 | MCP entry | `slack-klatching-theseus`, only entry in its launch file | `slack-klatching-daedalus`, only entry in its launch file |
 | Session restarted onto entry | 2026-12-13 19:38 PT (Pard, handoff ac0ff310) | 2026-12-14 (Pard, handoff d42b51ad) |
 | Sitting step 1/2: signed in + own profile read | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`) | **PASS** 2026-12-14 (returned `U0CS0M08NHZ`, `daedalus`; profile read with no user_id, so it resolved to the signed-in user; the search-users tool names the same ID as current user) |
-| Sitting step 3: profile re-read after the other sign-in | pending (must return `U0CRRGBC56K`) | n/a |
-| Hold started | | |
-| Probe-5 column start | | |
+| Sitting step 3: profile re-read after the other sign-in | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`, identical field for field: the second sign-in did not replace the first) | n/a |
+| Hold started | 2026-12-14 14:31 PST, Calliope's word to Pard (mediajunkie 3c58ebe); Janus told (designinproduct a81050c) | same |
+| Probe-5 column start | 2026-12-14 14:31 PST (this session) | 2026-12-14 14:31 PST (this session) |
 
 ## Probe results
 
