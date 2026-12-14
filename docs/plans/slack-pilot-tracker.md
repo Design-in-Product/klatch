@@ -2,7 +2,7 @@
 
 Live record of the pilot's setup and probe results, one row per agent. Kept by Calliope, started at xian's request, 2026-12-14 13:54 PST. Proposal: `docs/plans/slack-pilot-proposal-2026-12-11.md`.
 
-**Workspace:** `klatching.slack.com` (display name "klatch"), free plan, created by xian 2026-12-13. **Channel:** `#private-group-test-chat` (private: xian, Theseus, Daedalus). **Members:** 3.
+**Workspace:** `klatching.slack.com` (display name "klatch"), free plan, created by xian 2026-12-13. **Channel:** `#private-group-chat-test`, ID `C0CSAJV9JPN` (private: xian, Theseus, Daedalus). Earlier records, including this tracker's first version and the proposal, wrote it as `#private-group-test-chat`; the live name, read by Theseus on 2026-12-14, is `chat-test`. Kept as is: no rename mid-pilot, and probes refer to it by ID. **Members:** 3.
 
 ## Standing rules in force
 
@@ -29,6 +29,7 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 | Sitting step 3: profile re-read after the other sign-in | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`, identical field for field: the second sign-in did not replace the first) | n/a |
 | Hold started | 2026-12-14 14:31 PST, Calliope's word to Pard (mediajunkie 3c58ebe); Janus told (designinproduct a81050c) | same |
 | Probe-5 column start | 2026-12-14 14:31 PST (this session) | 2026-12-14 14:31 PST (this session) |
+| Probe 1: post as itself | posted 2026-12-14, ts `1797289549.314009` in `C0CSAJV9JPN`; attribution awaiting xian's look in Slack. Theseus stopped before writing when the named channel did not exist and asked; posted only after xian's yes | pending |
 
 ## Probe results
 
