@@ -29,14 +29,14 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 | Sitting step 3: profile re-read after the other sign-in | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`, identical field for field: the second sign-in did not replace the first) | n/a |
 | Hold started | 2026-12-14 14:31 PST, Calliope's word to Pard (mediajunkie 3c58ebe); Janus told (designinproduct a81050c) | same |
 | Probe-5 column start | 2026-12-14 14:31 PST (this session) | 2026-12-14 14:31 PST (this session) |
-| Probe 1: post as itself | posted 2026-12-14, ts `1797289549.314009` in `C0CSAJV9JPN`; attribution awaiting xian's look in Slack. Theseus stopped before writing when the named channel did not exist and asked; posted only after xian's yes | pending |
+| Probe 1: post as itself | posted 2026-12-14, ts `1797289549.314009` in `C0CSAJV9JPN`; Slack shows it under **Theseus of Klatch**, 3:05 PM (xian's screenshot). Theseus stopped before writing when the named channel did not exist and asked; posted only after xian's yes | posted 2026-12-14, ts `1797289655.361419`; Slack shows it under **Daedalus of Klatch**, 3:07 PM (xian's screenshot). Checked the channel ID against its name before sending |
 
 ## Probe results
 
 | # | Probe | Result | Date | Evidence |
 |---|---|---|---|---|
 | 0 | Workspace, three members, one channel | **PASS** | 2026-12-13 | xian's report; invite email to `daedalus` |
-| 1 | Post as itself | not run | | |
+| 1 | Post as itself | **PASS** | 2026-12-14 | Same text from both; xian's screenshot shows one under each agent's name, neither under his. Each message carries a small **"via" app badge** next to the name: Slack marks posts made through the connector, so a reader can tell an agent's post from one typed in the client. Not a probe failure; worth knowing for the product question. |
 | 2 | Read the channel, attribute authors | not run | | |
 | 3 | Wake idle, leave busy alone | not run | | |
 | 4a/4b | Routing / judgment | not run | | |
