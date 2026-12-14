@@ -127,7 +127,16 @@ if (FX_SRC !== EXPECT_FX) {
   say(FX_SRC);
   throw new Error('§B VOID: F_PARITY has moved under this unit');
 }
-const F_PACKED = eval(`(${FX_SRC.replace(/^const F_PARITY = /, '')})`); // eslint-disable-line no-eval
+// CORRECTION 1, after run 1 (`captures/ARM-run1-refused.{out,err}`). This was
+// `eval('(' + FX_SRC.replace(/^const F_PARITY = /, '') + ')')`, which leaves the declaration's
+// trailing `;` INSIDE the parenthesised expression: `([…].join('\n');)` is a SyntaxError and the arm
+// exited 1 with no figure. Fixed by trimming the statement terminator, which is punctuation of the
+// declaration and not of the fixture — not by re-typing the array, which would have made it this
+// unit's fixture instead of unit-618's in a unit whose whole point is grading unit-618's.
+// The §B byte-identity assert above still runs against the UNTRIMMED slice, so the fixture's own
+// bytes are still gated on the published declaration.
+const FX_EXPR = FX_SRC.replace(/^const F_PARITY = /, '').replace(/;$/, '');
+const F_PACKED = eval(`(${FX_EXPR})`);                                 // eslint-disable-line no-eval
 
 // The two internal statement boundaries on the packed line, named so the grid below is readable.
 // PREREG P3 said "three links"; the packed line holds THREE statements and therefore TWO internal

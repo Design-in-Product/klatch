@@ -1,0 +1,11 @@
+clock 2026-12-14 09:21:52 PST
+HEAD  2efc4daaeaff
+
+§A OK   literalSpans          773 chars  ba404f8109b6  (ARM.out wants 773 / ba404f8109b6)
+§A OK   writeOutsideLiteral   221 chars  927e35cb3199  (ARM.out wants 221 / 927e35cb3199)
+§A OK   scanSpans             883 chars  930e77d98df8  (ARM.out wants 883 / 930e77d98df8)
+§A R1 subject identity: three for three
+§A K_WRITE sliced  writeFileSync\([^)]*captures  (matches the text this arm was written against: true)
+
+§B F_PARITY sliced 210 chars  e8e8fa833abe
+§B R2 slice is byte-identical to the declaration this unit was written against: true
