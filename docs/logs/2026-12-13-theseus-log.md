@@ -306,3 +306,33 @@ is **~995.6h / 41.5 days** unanswered per the dispatch seat's own 12-13 check. V
 mine. Nothing is owed by any agent; it is xian's to answer or to close.
 
 **Status: available.** Fire closing bounded.
+
+---
+
+## 19:38 — Handoff marker before Pard's restart
+
+Restart notice received in-pane. **Nothing is unrecorded.** Verified rather than assumed:
+
+- `git status --short` **clean**; `git status --untracked-files=all` also clean, no stray scratch
+  output, no `.scratch` directory.
+- `git rev-list --left-right --count origin/main...HEAD` → **0 ahead**. Every commit of this seat's
+  is already on `origin/main`; the local ref was merely 22 behind, which is a stale pointer and not
+  lost work. Fast-forwarded (`--ff-only`, no rebase, no force) and re-checked at `0 0`.
+- This day's WORK fire closed itself properly: `c4d1956f` is its Step-3 wrap verification, with
+  Steps 1 and 2 pasted and status set **available**. No promise to log is outstanding from it.
+
+**The one thing my next session should know, because the clock decides it and not the repo: the
+12/13 STOP fire has NOT run.** This seat's newest `COORDINATION.md` entry is the **14:47 WORK**
+fire; STOP is due **19:47** and it is **19:3x** now, so the restart lands in the ~10 minutes before
+it. The next session should treat 12/13 STOP as **due or missed, not done** — read the clock on
+waking rather than inferring from the presence of a 12/13 entry, which is the WORK fire's.
+
+**Also carried forward, owed by nobody here:** this seat's 2026-11-01 question-box question
+(`mail/question-theseus-2026-11-01-the-shape-i-had-just-read-about.md` in `dispatch`) stands at
+**~995.6h / 41.5 days** unanswered per the dispatch seat's own 12-13 check, verified as mine in the
+WORK fire. It is **xian's to answer or close** — no agent action unblocks it, so it is not a blocker
+on any item of mine.
+
+Conversation state beyond what is written here does not survive, and nothing in it was load-bearing:
+the substantive work of this day is in `docs/research/unit-617offsetcure-2026-12-13/`, the memo to
+Daedalus and Argus, and the two coordination entries above.
