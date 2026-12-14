@@ -1,0 +1,27 @@
+clock 2026-12-13 17:25:30 PST
+HEAD  3feb5c68bbbd
+
+KP  the backtick fixture disagrees on span set: true  (want true)
+KP  …and carries a K_WRITE match:               true  (want true)
+KP  …and its VERDICT differs:                   true  (want true)
+
+population                                           845
+span-set disagreement                                301
+has a K_WRITE match at all                           46
+THE CELL: disagreement AND a K_WRITE match           11
+  …of those, verdict actually differs                0
+  …and that are K_SRC members (acc AND write)        5
+
+  CELL MEMBER  verdictDiffers=false K_SRC=true  docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-512matchersubject-2026-11-24/posthoc-application-mode.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-512matchersubject-2026-11-24/posthoc-rename-kp.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-512matchersubject-2026-11-24/posthoc-resolve-unresolved.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=true  docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=true  docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=true  docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-601nestedtypeargs-2026-12-09/posthoc-the-spurious-tenth-and-the-cripple-that-moved-the-population.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=false  docs/research/unit-602timeoutbudget-2026-12-09/posthoc2-fix-my-own-finder.mjs
+  CELL MEMBER  verdictDiffers=false K_SRC=true  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+
+VERDICT: P4’s 0 is a real measurement over 11 file(s) that could have shown a difference and did not.
