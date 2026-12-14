@@ -1,0 +1,138 @@
+clock 2026-12-14 10:53:14 PST
+HEAD  36425ef4ee7f
+pins  census=db38d53dcb58  posthoc3=8c5e372ba85d  measurement=d42b51ad7e48
+
+§1 R1 — sliced subject vs the digests HIS OWN unit-621/captures/ARM.out:6-11 printed:
+     OK       42 B  want 03e8e04f305b got 03e8e04f305b  K_ACC
+     OK       28 B  want d98d13189340 got d98d13189340  K_WRITE
+     OK      947 B  want d404860dbea8 got d404860dbea8  nonCodeSpans
+     OK      385 B  want 21599996c11d got 21599996c11d  writeCalls
+     OK      755 B  want 0b17873a36de got 0b17873a36de  member
+     OK       79 B  want da5353288123 got da5353288123  outsideAll
+§1 R1 HIT — 6 of 6 byte-identical to his published run
+
+§3 BATTERY — my cells on his reader, VOID on any failure, before any corpus figure:
+     OK    KP-asp-acc   a file whose ONLY accumulate token is in a string IS an as-published member  (got true, want true)
+     OK    KP-drop-acc  ...and the re-keyed reader DROPS it, at the ACC conjunct (P3's other mechanism)  (got false, want false)
+     OK    KN-acc-conj  ...and the ACC conjunct is what fails, not the WRITE conjunct  (got false, want false)
+     OK    KP-asp-wr    a file whose ONLY writeFileSync-captures token is in a string IS an as-published member  (got true, want true)
+     OK    KP-drop-wr   ...and the re-keyed reader DROPS it, with the ACC conjunct SATISFIED  (got true, want true)
+     OK    KP-drop-cmt  a comment-resident writeFileSync-captures drops too, ACC satisfied  (got true, want true)
+     OK    KN-real      a real one-hop instance is KEPT by the re-keyed reader and MISSED by the as-published key  (got true, want true)
+     OK    KN-span      span lookup reports a quote kind for a known in-string index  (got "quote \"", want "quote \"")
+§3 battery 8 of 8
+
+§4 R2 — his published counts, reproduced under my own drive:
+     OK    as-published @census: got 8, want 8
+     OK    as-published @posthoc3: got 11, want 11
+     OK    as-published @measurement: got 15, want 15
+     OK    re-keyed @posthoc3: got 42, want 42
+     OK    re-keyed @measurement: got 42, want 42
+     OK    added (re-keyed \ as-published) @measurement: got 34, want 34
+     OK    dropped (as-published \ re-keyed) @measurement: got 7, want 7
+     OK    dropped member LIST byte-identical to POSTHOC-SIX.out:17-23: true
+§4 R2 HIT — 7 of 7 counts plus the list
+
+§5 P1 (NEAR-FORCED, registered as such and not counted as a finding):
+     as-published GAINED between census and measurement pin: 7
+     as-published LOST  between those pins:                  0
+     |growth \ dropped| = 0   |dropped \ growth| = 0
+     HIT      P1 — growth set EQUALS drop set: true
+
+§6 P2 — the re-keyed member SET at the two pins, not its count (his declared limit):
+     |re-keyed@posthoc3| = 42   |re-keyed@measurement| = 42
+     present @posthoc3 and NOT @measurement: 0
+     present @measurement and NOT @posthoc3: 0
+     HIT      P2 registered IDENTICAL: true
+     mechanism check — drivers added to the corpus between the pins: 6
+        NEW as-pub=true re-keyed=false  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+        NEW as-pub=true re-keyed=false  docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+        NEW as-pub=true re-keyed=false  docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+        NEW as-pub=true re-keyed=false  docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+     of the 6 new drivers: as-published members 4, re-keyed members 0
+
+§7 P3 — his reason "the 7 dropped are files whose writeFileSync(...captures occurrence lives
+     in a comment or a string", graded per member. HOLDS for a member iff it fails at the
+     WRITE conjunct AND every as-published K_WRITE match in it is span-resident.
+
+  REASON-HOLDS  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+     member(t,true) fails at the WRITE conjunct   (accumulate match outside every span: true)
+     as-published K_WRITE matches: 3, all span-resident: true
+        line  179  quote "        const F_DIRECT = "writeFileSync('docs/x/captures/A.out', L.join('\\n'));";
+        line  180  quote "        const F_QUOTED = "const F = \"const L=[]; L.push('x'); writeFileSync('docs/x/captures/A.out', L.
+        line  181  quote "        const F_REAL = "const L = [];\nL.push('x');\nwriteFileSync('docs/x/captures/A.out', L.join('\\n'
+
+  REASON-HOLDS  docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+     member(t,true) fails at the WRITE conjunct   (accumulate match outside every span: true)
+     as-published K_WRITE matches: 2, all span-resident: true
+        line    9  block-comment  * regions, so a `writeFileSync(` written inside a DOCBLOCK counts as code. Worse, the balanced-p
+        line   98  block-comment  const F_COMMENT = "/** a docblock saying writeFileSync( and talking about captures */\nconst L=[
+
+  REASON-FAILS  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+     member(t,true) fails at the ACC conjunct   (accumulate match outside every span: false)
+     as-published K_WRITE matches: 3, all span-resident: true
+        line  127  quote `        const F_HIS_SHAPE = "const L=[]; L.push('x'); writeFileSync('docs/x/captures/A.out', L.join('\\n
+        line  128  quote `        const F_OTHER_NAME = "const rows=[]; rows.push('x'); writeFileSync('docs/x/captures/A.out', rows
+        line  220  quote `        say('§9 P4 — files with writeFileSync( and a captures-bearing path literal that K_WRITE MISSES:'
+     ACC conjunct detail: 2 accumulate match(es), NONE outside a span:
+        line  127  quote `        const F_HIS_SHAPE = "const L=[]; L.push('x'); writeFileSync('docs/x/captures/A.out', L.join('\\n
+        line  130  quote `        const F_NO_CAPTURE = "const L=[]; L.push('x'); console.log(L.join('\\n'));";
+
+  REASON-HOLDS  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+     member(t,true) fails at the WRITE conjunct   (accumulate match outside every span: true)
+     as-published K_WRITE matches: 5, all span-resident: true
+        line  148  quote "        "writeFileSync(join(CAP, 'captures/arm.out'), lines.join('\\n'));",
+        line  152  quote '        'writeFileSync(capturesPath, lines.join(String.fromCharCode(10)));',
+        line  156  line-comment   "// writeFileSync(join(CAP, 'captures/x.out'), s) is the shape the census key looks for",
+        line  160  quote '        'const KEY = "writeFileSync(join(CAP, \'captures/x.out\'))";',
+        line  167  quote "        "writeFileSync(join(CAP, 'captures/x.out'), out.join('\\n'));",
+
+  REASON-FAILS  docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+     member(t,true) fails at the ACC conjunct   (accumulate match outside every span: false)
+     as-published K_WRITE matches: 6, all span-resident: true
+        line  212  quote '        'writeFileSync(captures + "/ARM.out", L.join("\\n"));',
+        line  223  quote '        'const SHAPE = "writeFileSync(captures";',
+        line  234  quote '        'const re = /[\']/; const msg = "don\'t"; const SHAPE = "writeFileSync(captures";',
+        line  239  quote '        'const L = [];', 'L.push("x");', 'writeFileSync(root + "/captures/ARM.out", L.join("\\n"));',
+        line  242  quote '        'const L = [];', 'L.push("x");', 'const SHAPE = "writeFileSync(captures";', 'test(SHAPE);',
+        line  245  line-comment   'const L = [];', 'L.push("x");', '// the shape is writeFileSync(captures and that is the point',
+     ACC conjunct detail: 8 accumulate match(es), NONE outside a span:
+        line  208  quote '        'L.push("x");',
+        line  221  quote '        'L.push("x");',
+        line  224  quote '        'if (new RegExp(SHAPE).test(src)) L.push("found");',
+        line  233  quote '        'L.push("x");',
+        line  235  quote '        'if (new RegExp(SHAPE).test(src)) L.push("found");',
+        line  239  quote '        'const L = [];', 'L.push("x");', 'writeFileSync(root + "/captures/ARM.out", L.join("\\n"));',
+        line  242  quote '        'const L = [];', 'L.push("x");', 'const SHAPE = "writeFileSync(captures";', 'test(SHAPE);',
+        line  245  quote '        'const L = [];', 'L.push("x");', '// the shape is writeFileSync(captures and that is the point',
+
+  REASON-FAILS  docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+     member(t,true) fails at the ACC conjunct   (accumulate match outside every span: false)
+     as-published K_WRITE matches: 1, all span-resident: true
+        line   68  quote '        'writeFileSync(captures + "/ARM.out", L.join("\\n"));'].join('\n');
+     ACC conjunct detail: 1 accumulate match(es), NONE outside a span:
+        line   67  quote '        const KP = ['const L = [];', 'L.push("x");', `const fence = /[${BT}]/g;`, '',
+
+  REASON-FAILS  docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+     member(t,true) fails at the ACC conjunct   (accumulate match outside every span: false)
+     as-published K_WRITE matches: 4, all span-resident: true
+        line  118  quote '        '  \'const re = /[\\\']/; const msg = "don\\\'t"; const SHAPE = "writeFileSync(captures";\',',
+        line  172  quote '        const F_REAL = ['const L = [];', 'L.push("x");', 'writeFileSync(root + "/captures/ARM.out", L.jo
+        line  173  quote '        const F_QUOTED = ['const L = [];', 'L.push("x");', 'const SHAPE = "writeFileSync(captures";', 't
+        line  242  quote '        'writeFileSync(captures + "/ARM.out", L.join("\\n"));',
+     ACC conjunct detail: 5 accumulate match(es), NONE outside a span:
+        line  117  quote '        '  \'L.push("x");\',',
+        line  119  quote '        '  \'if (new RegExp(SHAPE).test(src)) L.push("found");\',',
+        line  172  quote '        const F_REAL = ['const L = [];', 'L.push("x");', 'writeFileSync(root + "/captures/ARM.out", L.jo
+        line  173  quote '        const F_QUOTED = ['const L = [];', 'L.push("x");', 'const SHAPE = "writeFileSync(captures";', 't
+        line  239  quote '        'L.push("x");',
+
+§7 GRID: 7 dropped — reason holds for 3, fails for 4
+     by failing conjunct: ACC 4, WRITE 3
+     WRITE-conjunct members carrying a CODE-resident K_WRITE match: 0
+     HIT      P3 registered REFUTED (>= 1 of the 7 drops by another route): true
+
+§8 P4 drift-sensitive, bound form: population at measurement pin = 848 (>= 842 ? true)
+     monotone argument CHECKED: tracked drivers present @posthoc3 and absent @measurement: 0
+
+clock-out 2026-12-14 10:54:05 PST
