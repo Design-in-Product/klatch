@@ -1,0 +1,73 @@
+clock 2026-12-14 10:04:57 PST
+HEAD  1e402d24bc2f
+pins  census=db38d53dcb58  posthoc3=8c5e372ba85d  measurement=d42b51ad7e48
+
+§1 sliced subject, sha256-12 of each slice (pin against these, do not re-slice):
+        42 B  03e8e04f305b  K_ACC
+        28 B  d98d13189340  K_WRITE
+       947 B  d404860dbea8  nonCodeSpans
+       385 B  21599996c11d  writeCalls
+       755 B  0b17873a36de  member
+        79 B  da5353288123  outsideAll (L1, anchored slice)
+
+§3 KP/KN battery — VOID on any failure, read before any corpus figure:
+     OK    KP-pin    a file known to exist at the census pin reads non-empty there  (got true, want true)
+     OK    KN-pin    THIS unit's own PREREG is ABSENT at the census pin (the fixture cannot join)  (got false, want false)
+     OK    KP-art    unit-613/captures-addendum IS a K_ART member at the pin  (got true, want true)
+     OK    KN-art    unit-615cureaudit/captures is NOT (publishes both streams)  (got false, want false)
+     OK    KN-suffix unit-495lineendingguard/captures is NOT (carries the -stderr.out correction)  (got false, want false)
+     OK    KP-join   unit-613 IS in cross-tab row 1 under the as-published key (the published 1)  (got true, want true)
+     OK    KN-join   a K_ART unit with no K_SRC member is NOT in row 1 (the join can say NO)  (got true, want true)
+     KN-join used: docs/research/unit-567abortcatch-2026-12-04
+§3 battery 7 of 7
+
+§4 DRIFT-INVARIANT controls (pinned):
+     HIT      P1  sliced as-published key at census pin gives exactly 8, member list byte-identical
+              count 8, list-identical true
+     HIT      P2  sliced as-published key at post-hoc 3 pin gives exactly 11
+              count 11
+     HIT      P3  sliced widened reader at post-hoc 3 pin gives exactly 42, the 2 named FPs absent
+              count 42, FPs present 0
+     HIT      P4  tree-based K_ART at census pin gives exactly 17 dirs, member list byte-identical
+              dirs 134, K_ART 17, list-identical true
+
+§5 P7 drift-sensitive, bound form: population at measurement pin = 848 (>= 842 ? true)
+§5 at measurement pin: K_ART dirs 17, K_ART units 15, as-published K_SRC 15
+§5 P8 CAPACITY for row 1 to grow = 15 K_ART units - 1 already in row 1 = 14
+
+§6 CROSS-TAB AT THE MEASUREMENT PIN, both keys, same pin, so corpus drift cancels:
+     row 1 (source shape AND no stderr ever published) under AS-PUBLISHED key: 1
+        docs/research/unit-613membershipinteraction-2026-12-12
+     row 1 under WIDENED key: 4
+        docs/research/unit-596initclonetargets-2026-12-08
+        docs/research/unit-598unionslot-2026-12-09
+        docs/research/unit-600untrackedarm-2026-12-09
+        docs/research/unit-613membershipinteraction-2026-12-12
+     row 3 (no stderr, WITHOUT the source shape) as-published 14 -> widened 11
+
+§6 P5 DIFFERENTIAL = 4 - 1 = 3
+     HIT      P5 registered: differential > 0, i.e. my own published reason FAILS
+     capacity was 14, so this is 3 of 14 available units
+
+§7 P6 the published reason, at MEMBER grain: "widening adds members in units that DO publish a stderr"
+     members added by the widening at this pin: 34
+     of those, in a unit that publishes NO stderr artefact (K_ART): 6
+        docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs
+        docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs
+        docs/research/unit-598unionslot-2026-12-09/unionslot.mjs
+        docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs
+        docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs
+        docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs
+     REFUTED  P6 — the reason is REFUTED if ANY added member's unit publishes no stderr
+
+§7 the new row-1 units the widening brings in, with the member that brings each in:
+     docs/research/unit-596initclonetargets-2026-12-08
+        via docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs (added by widening)
+     docs/research/unit-598unionslot-2026-12-09
+        via docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs (added by widening)
+        via docs/research/unit-598unionslot-2026-12-09/unionslot.mjs (added by widening)
+     docs/research/unit-600untrackedarm-2026-12-09
+        via docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs (added by widening)
+        via docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs (added by widening)
+
+clock-out 2026-12-14 10:06:20 PST
