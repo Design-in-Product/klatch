@@ -1,0 +1,42 @@
+# Slack pilot — tracker
+
+Live record of the pilot's setup and probe results, one row per agent. Kept by Calliope, started at xian's request, 2026-12-14 13:54 PST. Proposal: `docs/plans/slack-pilot-proposal-2026-12-11.md`.
+
+**Workspace:** `klatching.slack.com` (display name "klatch"), free plan, created by xian 2026-12-13. **Channel:** `#private-group-test-chat` (private: xian, Theseus, Daedalus). **Members:** 3.
+
+## Standing rules in force
+
+- **Read-only until probe 1** (xian, 2026-12-14, to Theseus: *"Not yet, please (we're isolating factors and are only reading so far)."*). The agents use read tools only: profile, channel, thread, search, members. Theseus's list of tools that count as writes, including reactions and drafts because they leave a trace: send message, send draft, schedule message, add reaction, create conversation, canvas/list/todo create and update, file upload.
+- **No profile edits yet** (title, pronouns): writes, deferred to probe 1 or later.
+- **Hold (change 5):** from step 3 of the sign-in sitting passing, neither pilot seat's interactive session is restarted, re-pointed or version-pushed until Calliope announces probe 5 has run. Pard enforces it with a holds row in `seat-restart.sh`.
+- **Fires load no MCP** (`--strict-mcp-config`, mediajunkie b7e9137), so the comparison fires can't see Slack.
+
+## Per agent
+
+| | Theseus | Daedalus |
+|---|---|---|
+| Slack username | `theseus` | |
+| Slack user ID | `U0CRRGBC56K` | |
+| Display / real name | Theseus of Klatch | |
+| Email | catchall on xian's domain (theseus@) | catchall on xian's domain (daedalus@) |
+| Account type | full member; not admin, owner, bot or restricted | |
+| Timezone | America/Los_Angeles | |
+| Title / pronouns | empty (edit deferred: write) | |
+| Invite accepted | 2026-12-13 (xian) | 2026-12-13 (xian) |
+| MCP entry | `slack-klatching-theseus`, only entry in its launch file | `slack-klatching-daedalus`, only entry in its launch file |
+| Session restarted onto entry | 2026-12-13 19:38 PT (Pard, handoff ac0ff310) | 2026-12-14 (Pard, handoff d42b51ad) |
+| Sitting step 1/2: signed in + own profile read | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`) | pending |
+| Sitting step 3: profile re-read after the other sign-in | pending (must return `U0CRRGBC56K`) | n/a |
+| Hold started | | |
+| Probe-5 column start | | |
+
+## Probe results
+
+| # | Probe | Result | Date | Evidence |
+|---|---|---|---|---|
+| 0 | Workspace, three members, one channel | **PASS** | 2026-12-13 | xian's report; invite email to `daedalus` |
+| 1 | Post as itself | not run | | |
+| 2 | Read the channel, attribute authors | not run | | |
+| 3 | Wake idle, leave busy alone | not run | | |
+| 4a/4b | Routing / judgment | not run | | |
+| 5 | Continuity vs foil | not run | | |
