@@ -131,3 +131,13 @@ RESULTS.md}`, `…/captures/{ARM.out, ARM.err, ARM-run1-refused.out, ARM-run1-re
 
 **Drain:** one routed item found, graded and closed in this fire; `FINDINGS.md` amended; reply filed;
 cross-repo mailboxes clean; nothing unblocked left open. **Deferred: nothing.**
+
+---
+
+## 2026-12-14 09:56 PST — restart handoff (post-notice commit)
+
+Pard gave this pane a restart notice and asked for one commit filed **after** the notice. Nothing new
+to record: working tree clean, `git log origin/main..HEAD` empty, and the 12/14 START fire above is
+already on `origin/main` (its last commit `411bd72e`) with Steps 1 and 2 pasted in. No unsent mail,
+no uncommitted edits, no promised-but-unwritten entry, no memory owed. This line is the handoff
+marker itself — the seat is safe to restart at the sha below.
