@@ -1,0 +1,58 @@
+clock 2026-12-14 14:55:19 PST
+HEAD  bb896d64c3ea
+prereg d025299253f6  measurement pin d42b51ad7e48
+
+§1 R1a — sliced subject vs the six digests unit-621/captures/ARM.out:6-11 published:
+     OK       42 B  want 03e8e04f305b got 03e8e04f305b  K_ACC
+     OK       28 B  want d98d13189340 got d98d13189340  K_WRITE
+     OK      947 B  want d404860dbea8 got d404860dbea8  nonCodeSpans
+     OK      385 B  want 21599996c11d got 21599996c11d  writeCalls
+     OK      755 B  want 0b17873a36de got 0b17873a36de  member
+     OK       79 B  want da5353288123 got da5353288123  outsideAll
+     OK    the subject file on disk is byte-identical to its blob at d42b51ad7e48: true
+§1 R1a HIT — 6 of 6, and the subject is the pinned blob
+
+§2 SUBSTITUTION GATE — the three outsideAll call sites in the sliced member body:
+     OK    ACC  site occurs 1 time(s) (want 1)
+     OK    BIND site occurs 1 time(s) (want 1)
+     OK    CALL site occurs 1 time(s) (want 1)
+     OK    total 'outsideAll' occurrences in the sliced body: 3 (want 3)
+     variant bodies — surviving site count, size, digest, and whose variant it is:
+        OK    BASE         left 3 (want 3)   755 B  0b17873a36de  want 0b17873a36de  [his]
+        OK    ACC_BLIND    left 2 (want 2)   733 B  53821cdd8fed  want 53821cdd8fed  [his]
+        OK    WRITE_BLIND  left 1 (want 1)   708 B  63dbcab1f06e  want 63dbcab1f06e  [his]
+        OK    BOTH_BLIND   left 0 (want 0)   686 B  4dedaa3e5339  want 4dedaa3e5339  [his]
+        OK    BIND_BLIND   left 2 (want 2)   733 B  a58965c87add  (no published digest)  [mine (P3)]
+        OK    CALL_BLIND   left 2 (want 2)   730 B  fd2d92f90c94  (no published digest)  [mine (P3)]
+     OK    6 DISTINCT variant digests: true  (a variant byte-identical to another measures nothing)
+§2 substitution gate + R1b HIT — his four variant bodies reproduce byte-for-byte; the two new ones are distinct
+
+§3 R2 — population at d42b51ad7e48: 848 tracked drivers under docs/research (all read via cat-file --batch)
+     OK    population       got 848, want 848
+     OK    as-published     got 15, want 15
+     OK    BASE re-keyed    got 42, want 42
+     OK    dropped          got 7, want 7
+     OK    partition ACC 4 / WRITE 3 (want 4 / 3)
+     OK    his grid row BASE         got 0/0/0, want 0/0/0
+     OK    his grid row ACC_BLIND    got 0/0/0, want 0/0/0
+     OK    his grid row WRITE_BLIND  got 0/3/3, want 0/3/3
+     OK    his grid row BOTH_BLIND   got 4/3/7, want 4/3/7
+§3 R2 HIT — every published figure of his reproduces under this unit's drive
+
+     ACC   docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+     ACC   docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+     ACC   docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+     ACC   docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+     WRITE docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+     WRITE docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+     WRITE docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+
+§4 P1 — GRAFT GATE first: a maximally favourable write-side carrier appended to each ACC member
+     FAIL  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+           code-resident writeFileSync( calls 0 -> 0 (want 0 -> 1); grafted call args carry CAP624: false; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+     OK    docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+     OK    docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+     OK    docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true

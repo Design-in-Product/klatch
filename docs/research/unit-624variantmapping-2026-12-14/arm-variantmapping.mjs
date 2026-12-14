@@ -215,20 +215,28 @@ say('');
 
 // ─── §4 P1 — the graft: can either one-sided row respond to the write side at all? ───────────────
 const GRAFT = "\nconst CAP624 = join(HERE, 'captures');\nwriteFileSync(CAP624, 'x');\n";
-say('§4 P1 — GRAFT GATE first: a maximally favourable write-side carrier appended to each ACC member');
+// CORRECTION 1, declared. Run 1 (captures/ARM-run1-refused.{out,err}) APPENDED the graft and the
+// gate refused: on arm-censusgrain.mjs the appended call stayed code-resident 0 -> 0, i.e. the graft
+// landed INSIDE a non-code span, because that file's byte stream leaves a quote span open at EOF.
+// The fix changes the graft's POSITION, not its content: prepended at offset 0 nothing is open yet,
+// so the carrier is code-resident by construction. Both positions are measured and printed, so the
+// failure that forced the correction stays visible rather than being tidied away.
+say('§4 P1 — GRAFT GATE first: a maximally favourable write-side carrier PREPENDED to each ACC member');
+say('     (run 1 appended it; 1 of 4 landed inside a span and the gate refused — see ARM-run1-refused.out)');
 let graftFail = 0;
 const grafted = new Map();
 for (const p of ACC4) {
-  const orig = texts.get(p); const g = orig + GRAFT;
+  const orig = texts.get(p); const g = GRAFT + orig; const gApp = orig + GRAFT;
   grafted.set(p, g);
   const before = codeResidentCalls(orig).length;
   const after = codeResidentCalls(g).length;
-  const argsOk = after > 0 && /CAP624/.test(codeResidentCalls(g).slice(-1)[0].args);
+  const afterApp = codeResidentCalls(gApp).length;
+  const argsOk = after > 0 && /CAP624/.test(codeResidentCalls(g).find((c) => /CAP624/.test(c.args))?.args ?? '');
   const reproOk = memberIn('BASE', orig) === false && memberIn('ACC_BLIND', orig) === false && memberIn('WRITE_BLIND', orig) === false;
   const ok = before === 0 && after === 1 && argsOk && reproOk;
   if (!ok) graftFail += 1;
   say(`     ${ok ? 'OK  ' : 'FAIL'}  ${p}`);
-  say(`           code-resident writeFileSync( calls ${before} -> ${after} (want 0 -> 1); grafted call args carry CAP624: ${argsOk}; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: ${reproOk}`);
+  say(`           code-resident writeFileSync( calls ${before} -> ${after} prepended (want 0 -> 1); appended it would be ${afterApp}; args carry CAP624: ${argsOk}; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: ${reproOk}`);
 }
 if (graftFail > 0) throw new Error(`VOID: graft gate failed on ${graftFail} member(s) — the fixture does not carry the property`);
 say('     graft gate HIT — 4 of 4 carry exactly one code-resident write call resolving through a code-resident bind');
