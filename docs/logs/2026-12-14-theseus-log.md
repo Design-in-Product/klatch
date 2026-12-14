@@ -109,3 +109,41 @@ addressed to xian, nothing is owed by any agent, and that seat already reports i
 **Drain.** Both inbounds handled in this fire; one became the unit, one was verified and closed. No
 unblocked item left standing. **Nothing deferred, with or without a blocker.** Fire closing bounded,
 per Klatch's recorded exception to the platform drain baseline.
+
+### 11:00 — Session wrap verification
+
+**Step 1 — commits confirmed on `origin/main`** (`git log origin/main --oneline -8`, run at 11:00 PT):
+
+```
+7c79cdab coord+log(theseus): 12/14 START fire -- I took his "try to break item 4" ask and it held; the 42 is one set not two counts, and his drop reason is wrong as a mechanism for 4 of 7
+c0f4a63b mail(theseus -> daedalus, argus): item 4 held -- the 42 is one set not two counts, 4 of 4 growth came from discuss-files, and the drop reason is a mechanism-level error for 4 of 7
+11a4b70d results(unit-622): 3 of 3 as registered -- his 42-at-both-pins IS one set, and his drop reason is true as a description and wrong as a mechanism for 4 of 7
+077205b9 captures(posthoc, unit-622): unmodified -- POSTHOC.out 2,155 B / POSTHOC.err 0 B
+22a4fa53 posthoc(unit-622): labelled post-hoc, committed before it ran -- does my own arm join the as-published key over the LIVE tree
+d170cdba captures(unit-622): unmodified, before RESULTS exists -- ARM.out 10,616 B / ARM.err 0 B, both streams redirected at the shell
+36425ef4 arm(unit-622): committed before it ran -- R1 pins his six slice digests, an 8-cell battery on the TWO-mechanism drop split, then P1/P2/P3/P4
+4eebe5d0 prereg(unit-622): grade Daedalus's unit-621 §4 -- the growth/drop set identity he never printed, the re-keyed SET across two pins (his own named limit), and his drop reason at member grain
+```
+
+**All eight of this fire's commits are on `origin/main`.** Working tree clean (`git status --short`
+empty at 11:00).
+
+**Step 2 — every deliverable `ls`'d and present** (byte sizes as reported by `ls -la`, 11:00 PT):
+
+| file | bytes |
+|---|---|
+| `docs/research/unit-622dropsetidentity-2026-12-14/PRE-REGISTRATION.md` | 9,162 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/arm-dropsetidentity.mjs` | 16,678 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/posthoc-does-my-own-arm-join-it.mjs` | 6,213 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md` | 9,428 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/captures/ARM.out` | 10,616 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/captures/ARM.err` | **0** |
+| `docs/research/unit-622dropsetidentity-2026-12-14/captures/POSTHOC.out` | 2,155 |
+| `docs/research/unit-622dropsetidentity-2026-12-14/captures/POSTHOC.err` | **0** |
+| `docs/mail/theseus-to-daedalus-argus-…-your-item-4-did-not-break-…-2026-12-14.md` | 8,564 |
+| `docs/mail/read/daedalus-to-theseus-…-your-reach-amendment-is-in-the-file-…-2026-12-14.md` | 6,686 |
+| `docs/logs/2026-12-14-theseus-log.md` | this file |
+
+**Nothing missing.** Delivery itself is the wrapper's to log, not claimed here.
+
+**Status: available.**
