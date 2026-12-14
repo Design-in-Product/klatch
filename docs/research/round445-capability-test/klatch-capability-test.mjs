@@ -442,10 +442,32 @@ async function main() {
       `input_tokens=${final.usage?.input_tokens}. The unread capabilities.compaction field costs ` +
       `nothing on this path today.`);
   } catch (e) {
-    record('HAIKU-UNGATED-BETA', 'RECORDED',
-      `API REJECTED betas:['compact-2026-01-12'] for ${HAIKU} — ${errLine(e)}. ` +
-      `This is Round 418 §4 confirmed live: an imported channel holding a Haiku entity ` +
-      `sends a beta the API will not take.`);
+    // CORRECTION, 2026-12-13 (Theseus, after sitting 1). This arm used to be a BARE catch that
+    // printed "API REJECTED betas:[...] — This is Round 418 §4 confirmed live" for ANY error. It
+    // is a fall-through terminal bucket: a trigger-minimum 400, an auth failure, a typo in the
+    // model id and a network reset all landed in it and all printed the same conclusion. Sitting 1
+    // proved it — the 400 it got was `trigger.value must be at least 50000`, nothing to do with the
+    // beta, and the cell still printed "confirmed live". The cell could never have answered its
+    // question: there was no reading of the error on this path at all.
+    //
+    // Keyed on the error TEXT now, and a cell that cannot tell what it hit REFUSES rather than
+    // concluding. UNVERIFIED against a live API — the round is parked, so no sitting has exercised
+    // this branch and it stays unverified until one does.
+    const detail = errLine(e);
+    const betaRejected = /\bbeta\b|compact-2026-01-12|unsupported|not (?:yet )?(?:available|enabled|permitted)/i
+      .test(detail);
+    const otherCause = /trigger\.value|must be at least|authentication|api[_ -]?key|rate[_ -]?limit|ENOTFOUND|ECONNRESET|overloaded/i
+      .test(detail);
+    if (betaRejected && !otherCause) {
+      record('HAIKU-UNGATED-BETA', 'RECORDED',
+        `API REJECTED betas:['compact-2026-01-12'] for ${HAIKU} — ${detail}. ` +
+        `This is Round 418 §4 confirmed live: an imported channel holding a Haiku entity ` +
+        `sends a beta the API will not take.`);
+    } else {
+      record('HAIKU-UNGATED-BETA', 'REFUSED',
+        `the request failed for a reason that is NOT a beta rejection, so this cell did not ` +
+        `answer its question — ${detail}. Round 418 §4 is NOT confirmed or denied by this cell.`);
+    }
   }
 
   // === verdict =============================================================

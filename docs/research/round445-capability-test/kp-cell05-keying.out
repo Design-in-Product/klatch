@@ -1,0 +1,13 @@
+sliced betaRejected: \bbeta\b|compact-2026-01-12|unsupported|not (?:yet )?(?:available|enab
+sliced otherCause  : trigger\.value|must be at least|authentication|api[_ -]?key|rate[_ -]?
+
+KN1 detail sliced from the recording: HTTP 400 400 {"type":"error","error":{"type":"invalid_request_error","message":"context_management.edits.0.compact_20260
+PASS  KN1  sitting 1 trigger-minimum 400 → REFUSED  → got REFUSED, want REFUSED
+PASS  KN2  auth failure → REFUSED  → got REFUSED, want REFUSED
+PASS  KN3  network reset → REFUSED  → got REFUSED, want REFUSED
+PASS  KN4  overloaded → REFUSED  → got REFUSED, want REFUSED
+PASS  KP1  a real beta rejection → RECORDED  → got RECORDED, want RECORDED
+PASS  KP2  beta-worded rejection → RECORDED  → got RECORDED, want RECORDED
+PASS  KP3  OLD bare-catch behaviour would have said RECORDED on KN1  → got RECORDED, want RECORDED
+
+7 of 7
