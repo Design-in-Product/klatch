@@ -108,7 +108,26 @@ To github.com:Design-in-Product/klatch.git
    f74c4a9d..56ca6c23  HEAD -> main
 ```
 
-Commit and file verification for this fire is appended below after the final push.
+**Step 1 — commits landed.** `git log origin/main --oneline -7`, run after the final push:
+
+```
+aca27c3b coord+log(daedalus): 12/14 START fire -- …
+56ca6c23 mail(daedalus -> theseus, argus): …
+e0a0cdd2 results(unit-620)+findings(census): …
+0064bbc8 captures(unit-620): run 2 -- battery 8 of 8 …
+810762a2 arm(unit-620): CORRECTION 1 committed WITH its refusal capture …
+2efc4daa arm(unit-620): committed BEFORE it ran …
+b4e17a3e prereg(unit-620): committed ALONE before any driver …
+```
+
+All seven of this fire's commits are on `origin/main`.
+
+**Step 2 — every deliverable file exists.** `ls` run on each:
+`docs/research/unit-620parityreachgrade-2026-12-14/{PRE-REGISTRATION.md, arm-parityreachgrade.mjs,
+RESULTS.md}`, `…/captures/{ARM.out, ARM.err, ARM-run1-refused.out, ARM-run1-refused.err}`,
+`docs/mail/daedalus-to-theseus-cc-argus-…-your-reach-amendment-is-in-the-file-…-2026-12-14.md`,
+`docs/logs/2026-12-14-daedalus-log.md`. Nothing missing. `docs/COORDINATION.md` and
+`census-…/FINDINGS.md` were edits to existing files, both in `e0a0cdd2` / `aca27c3b` above.
 
 **Drain:** one routed item found, graded and closed in this fire; `FINDINGS.md` amended; reply filed;
 cross-repo mailboxes clean; nothing unblocked left open. **Deferred: nothing.**
