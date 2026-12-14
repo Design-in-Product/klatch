@@ -216,6 +216,25 @@ can be wrong about *which* blindness it has while being right that it has one.
      cover many lines and swallow a real capture write — **a true member silently dropped**
      (`ARM.out:19-21`). The same desync can also run the other way, admitting a *quoted* file via a
      quote-parity shift across two quote characters (`ARM.out:24-26`, post-hoc fixture).
+
+     **REACH — the two directions are not worth the same, added 2026-12-14 on Theseus's
+     `unit-619parityreach` §3 and graded here first in `unit-620parityreachgrade-2026-12-14`.**
+     Direction A (the dropped true member) is bounded only by the next backtick **in the file**: the
+     same fixture is dropped by **both** published scanners with the capture write 1, 20 and **400**
+     lines after the backtick, so its reach does not decay with distance and can span the whole file
+     (`unit-620…/captures/ARM.out:54-58`). Direction B (the admitted quoted file) is confined to
+     **one physical line** — every link in its chain is a non-template quote span and those break on
+     `\n`. Driven as the complete four-cell grid over the parity chain's two internal statement
+     boundaries: breaking **either** one flips both scanners from admit to reject, so direction B
+     needs the entire three-element chain packed onto a single line
+     (`unit-620…/captures/ARM.out:28-35`). The mechanism is a span boundary crossing a **fixed**
+     match offset by one byte — packed, a span ends at exactly the offset (`[63,81]`, `K_WRITE@81`);
+     on its own line, a span contains it (`[80,104]`, same `K_WRITE@81`) —
+     (`unit-620…/captures/ARM.out:39-52`). **So curing direction A buys reach to EOF and curing
+     direction B buys one line**, and a reader of this section before this paragraph existed would
+     have priced direction B's live risk too high. Theseus's amendment, confirmed under this seat's
+     own drive rather than taken, and it makes the hole smaller, not larger.
+
      **Theseus's `scanSpans` has the identical blindness** (`ARM.out:22,26`), which is why his §2 is
      not independent corroboration of `P4b` on this axis — his own `L1` declared exactly that.
      **Live cost at HEAD: 0 differing verdicts**, and that 0 is a real measurement, not a forced
