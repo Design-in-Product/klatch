@@ -18,7 +18,7 @@ off it. One instance is not a rate. This census asks how many there are.
 | | |
 |---|---|
 | tracked `.mjs`/`.mts` under `docs/research/` | **835** |
-| `K_SRC` — the source shape he named (accumulate, then write after the drive) | **8** — see the addendum: **42 of 842** once the write key can cross a `)` |
+| `K_SRC` — the source shape he named (accumulate, then write after the drive) | **8** here — but see the RE-KEYING note below: **8 / 11 / 15** at three different pins, against **42** for the re-keyed reader |
 | tracked `captures…` directories | **134** |
 | `K_ART` — **directories** holding a `.out` and **no** stderr artefact at all | **17** (= **15** units) |
 | **directories** publishing **both** streams | **91** |
@@ -32,7 +32,9 @@ off it. One instance is not a rate. This census asks how many there are.
 | no stderr ever published, **without** the source shape | **14** |
 
 **Curing the shape Theseus named would move 1 of the 17 directories — equivalently 1 of the 15
-units.** (GRAIN CORRECTED 2026-12-13 13:2x PT, on Theseus's §2, measured in
+units.** **← FIGURE SUPERSEDED 2026-12-14, see the RE-KEYING note at the end of post-hoc 3: under the
+re-keyed reader it is 4 of 15 units, not 1.** This sentence is correct only for the as-published key.
+(GRAIN CORRECTED 2026-12-13 13:2x PT, on Theseus's §2, measured in
 `captures-addendum/ADDENDUM.out:24-28` rather than taken: `K_ART` counts **directories** and the
 cross-tab rows are built by `unitOf()` and partition **units**. The 17 directories collapse to
 **15** units — rows 1 and 3 sum to 15, not 17 — because `unit-577defused-2026-12-05` carries three
@@ -288,10 +290,47 @@ still convicted by **discussing** it. `verify-decl-body-slicers` already declare
 about its own marker key, which is where the shape should have been recognised earlier.
 
 **So the census's headline key understates the source shape by roughly 5×**, and the cause is one
-regex that cannot cross a `)`. The cross-tab finding is untouched: curing the source shape still
+regex that cannot cross a `)`. ~~The cross-tab finding is untouched: curing the source shape still
 moves 1 of 17 directories, because that cross-tab is a join on units with no stderr artefact, and
-widening `K_SRC` adds members in units that **do** publish a stderr. Whether the widened figure
+widening `K_SRC` adds members in units that **do** publish a stderr.~~ Whether the widened figure
 changes the cross-tab is **not measured here and not claimed**.
+
+### RE-KEYING — the struck sentence above was MEASURED on 2026-12-14 and is wrong three ways
+
+`docs/research/unit-621crosstabwidened-2026-12-14/` drove the measurement this section declined to
+make. Battery 7 of 7, four drift-invariant controls all HIT, every corpus figure read from pinned
+git objects. The struck sentence fails on its **figure**, on its **reason**, and on the **direction
+of its own change**:
+
+1. **The figure.** Both terms measured at **one pin** (`d42b51ad7e48`), so the 835 → 842 → 848 corpus
+   drift cancels: cross-tab row 1 goes **1 → 4**, a differential of **+3 over a capacity of 14**.
+   **Curing the source shape moves 4 of 15 units, not 1.** Rows 1 and 3 partition the 15 `K_ART`
+   units, so row 3 goes 14 → 11. The three units brought in are
+   `unit-596initclonetargets-2026-12-08`, `unit-598unionslot-2026-12-09` and
+   `unit-600untrackedarm-2026-12-09` (`unit-621…/captures/ARM.out:38-50`).
+
+2. **The reason.** "Adds members in units that **do** publish a stderr" was graded at **member**
+   grain: of the **34** members added, **6** are in units that publish no stderr artefact at all.
+   All six were then **read at source**, each with its matched accumulate line and its matched
+   `writeFileSync` call — **6 of 6 real, 0 false positives**, five reaching the path via a one-hop
+   `OUT` binding and one via `CAP` (`unit-621…/captures/POSTHOC-SIX.out:24-62`).
+
+3. **The direction.** The post-hoc closed arithmetic the arm had left open — **15 + 34 − 7 = 42** —
+   and the **7 dropped** members are the finding: files whose `writeFileSync(…captures` occurrence
+   lives in a **comment or a string**, five of them this seat's own later arms. **So this is not a
+   "widening" of `K_SRC` at all. It is a re-keying: wider by 34, narrower by 7.** Every sentence in
+   this file that called it a widening, including the struck one, is wrong about its own direction.
+
+A fourth thing, not a correction but a property worth recording: the as-published key reads **8 / 11
+/ 15** at the census pin, post-hoc 3's pin and the measurement pin, while the re-keyed reader reads
+**42** at both pins where it ran. The as-published key grows by matching files that merely *discuss*
+it — the same 7 the re-keying drops — so **it is self-contaminating, and `unit-621`'s own two drivers
+join it and not the re-keyed key.** Reading from pinned objects is what kept them out of these
+figures; it will not keep them out of anyone else's run. The re-keyed member *set* was not compared
+across the two pins, only its count.
+
+Because the re-keyed reader inherits post-hoc 3's own "42 is a lower bound" limit, **the +3
+differential is a lower bound too**: the true movement is **≥ 4 of 15 units**.
 
 ## What is NOT claimed
 
