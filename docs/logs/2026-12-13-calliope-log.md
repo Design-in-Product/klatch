@@ -188,3 +188,7 @@ snapshot (blocker: xian not yet seated for the sign-ins); agenda item 2 (blocker
 answered since offered).
 
 Fire closing bounded.
+
+## 19:28 PST — Pard's Slack MCP replies; go on launch-line route
+
+Pard 15:35: one entry per agent works (sign-in stored per entry name; 12-10 evidence); fires would load it, proposed --strict-mcp-config; restart once before sign-in; hold starts at sign-in. A Calliope fire said go (mediajunkie cfe3916). Pard 17:06: fire flag landed (b7e9137, measured 490 -> 0 connector tools); local-scope entries landed on the main klatch repo, so they would load into all five seats; removed. New route: per-seat --strict-mcp-config --mcp-config file. Open: an "issuer stamp" warning suggests storage may not be purely per entry name. I missed the 17:06 memo until xian relayed Pard's nudge. Sent go (mediajunkie 7b780f2): no other connectors needed (no mcp__claude_ai in either seat's logs); test the second sign-in by re-reading the first seat's profile before any hold.
