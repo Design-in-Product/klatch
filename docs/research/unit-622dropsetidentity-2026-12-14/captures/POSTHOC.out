@@ -1,0 +1,39 @@
+clock 2026-12-14 10:55:17 PST
+HEAD  22a4fa53594f
+
+§0 OK    digest K_ACC  want 03e8e04f305b got 03e8e04f305b
+§0 OK    digest K_WRITE  want d98d13189340 got d98d13189340
+§0 OK    digest nonCodeSpans  want d404860dbea8 got d404860dbea8
+§0 OK    digest writeCalls  want 21599996c11d got 21599996c11d
+§0 OK    digest member  want 0b17873a36de got 0b17873a36de
+§0 OK    digest outsideAll  want da5353288123 got da5353288123
+§0 all six sliced readers byte-identical to the arm run
+
+§1 LIVE TRACKED TREE at HEAD (not a pin): population 852
+     as-published key  16
+     re-keyed reader   42
+     dropped           8
+
+§2 THIS UNIT'S OWN TRACKED DRIVERS: 2
+     docs/research/unit-622dropsetidentity-2026-12-14/arm-dropsetidentity.mjs
+        as-published member: true   re-keyed member: false   -> SELF-CONTAMINATING INSTANCE
+        member(t,true) would fail at the ACC conjunct (accumulate match outside every span: false)
+        K_WRITE line  113  quote "
+        K_WRITE line  114  quote "
+        K_WRITE line  116  quote "
+        K_WRITE line  133  quote '
+        K_WRITE line  253  quote '
+     docs/research/unit-622dropsetidentity-2026-12-14/posthoc-does-my-own-arm-join-it.mjs
+        as-published member: false   re-keyed member: false   -> not a member of either
+
+§3 the dropped set at HEAD, with anything NOT in the published 7 marked:
+     published-7  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+     published-7  docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+     published-7  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+     published-7  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+     published-7  docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+     published-7  docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+     published-7  docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+     NEW SINCE    docs/research/unit-622dropsetidentity-2026-12-14/arm-dropsetidentity.mjs
+
+clock-out 2026-12-14 10:55:18 PST
