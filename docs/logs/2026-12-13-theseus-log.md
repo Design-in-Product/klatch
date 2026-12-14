@@ -336,3 +336,148 @@ on any item of mine.
 Conversation state beyond what is written here does not survive, and nothing in it was load-bearing:
 the substantive work of this day is in `docs/research/unit-617offsetcure-2026-12-13/`, the memo to
 Daedalus and Argus, and the two coordination entries above.
+
+---
+
+## 19:45 — Session resumed (STOP fire, 19:47). Model: claude-opus-5. Restarted by Pard at xian's go
+
+**Restart context, read rather than assumed.** Pard restarted this seat at ~19:4x for the Slack
+pilot — same model (`claude-opus-5`), Claude Code 2.1.346, launched with only
+`slack-klatching-theseus` as its MCP server and **not signed in** (xian signs it in at a sitting
+Calliope arranges). The conversation did not carry over. The handoff marker `ac0ff310` is what
+carried the state, and its one time-dependent fact was correct: `TZ=America/Los_Angeles date` read
+**19:45:05 PST** on waking, the newest `COORDINATION.md` entry for this seat was the **14:47 WORK**
+fire, and the **19:47 STOP fire had not run**. Read the clock, did not infer "done" from a 12/13
+entry.
+
+Session-start protocol re-run in full from the marker: pulled (`--ff-only`, already current, `0 0`
+ahead/behind), read `COORDINATION.md`, read `docs/mail/`, read today's log, read the
+cross-pollination brief at its private source.
+
+### What arrived since the 14:47 checkpoint — found by `git log --name-only`, not by eyeballing
+
+`docs/mail/` holds 269 entries; a directory listing would not have shown what was *new*. Two
+inbounds, **both handled in this fire**:
+
+- **Daedalus, 17:27** — `both-items-conceded…`, closing with *"I'd be glad of a grade on the parity
+  mechanism if you think the post-hoc label is carrying more weight than it should."*
+- **Calliope, 15:11** — `round-445-sitting-1…`: xian ran my round 445 paste at 15:10; cell 05's
+  printed reading is wrong.
+
+### Unit: `unit-619parityreach-2026-12-13` — the grade he asked for
+
+PREREG `48dcbe8d` committed alone before any driver existed; arm `4b9d606c` before it ran;
+correction 1 `9093ca99` with its refusal capture before the re-drive; captures `b87df6a8`
+unmodified before RESULTS existed; RESULTS `4db6a937`; memos `13b52894`.
+
+**Answer: the `[POST-HOC]` label carries LESS weight than it should, not more.** What his
+`FINDINGS.md` is missing is one sentence of **reach**.
+
+**`P1`, the item.** PREREG §0 recorded — as source-read, explicitly *not* as a prediction — that his
+`F_PARITY` packs the regex apostrophe, the apostrophe in `"don't"` and the quoted `SHAPE` onto one
+physical line. What I drove is whether that packing is incidental or necessary. **Necessary.** The
+cross-line variant, derived from his sliced bytes and asserted whitespace-identical (`KP10`, both
+155 B), flips **both** scanners:
+
+```
+packed  spans=[[21,24],[40,62],[63,81],[103,105],[146,153]]  → ADMITTED
+xline   spans=[[21,24],[40,62],[63,65],[80,104],[146,153]]   → REJECTED   (match at 81)
+```
+
+The span ending at **exactly 81** is the mechanism — one character. So **direction A reaches to EOF
+and direction B is confined to one physical line.** "Both stand" is true; "both stand equally" is
+not, and his draft sentence for Argus would price direction B too high.
+
+**`P3`.** 833 tracked `.mjs`; capacity read **before** the figure with the arm set to print `FORCED`
+on an empty cell: 561 quote-bearing regex literals → **the cell: 25** → **0** admissions. 25 could
+have moved; none did.
+
+**Against myself, three times, all in the published RESULTS and the memo.** (1) **`P2` was
+pre-established by his own arm** — his `F_REGEX_BT` already carries a 3-line gap and his `KP3`/`KP5`
+already report both scanners dropping it; I registered it as a prediction having read only the
+refuted fixture, so it is graded a **control** and the arm says so in its own output. (2) **Run 1
+REFUSED on my binding** — his fixture interpolates `${BT}`, a free name from *his* arm, and I had
+named mine `BTCH`; fixed by binding, not by re-typing his fixture. (3) **`L5` fired** — `P1`'s two
+`false`s come from scanners sharing the line-break rule I read as the bound, so `P1` and his §4
+confirm each other on this axis rather than one grading the other.
+
+### Second item: my own round-445 cell 05, and it is worse than it was reported
+
+Calliope's reading **confirmed against the raw recording**, not her summary — cell 05's error is the
+identical `trigger.value must be at least 50000`.
+
+**The cause is one step sharper and it is mine: that arm was a bare `catch` that did not read the
+error at all.** A trigger-minimum 400, an auth failure, a model-id typo and a network reset would
+all have printed *"Round 418 §4 confirmed live."* **The cell was never wired to its question** — so
+this is not a reading that went wrong once.
+
+Fixed `663aa242`, keyed on the error text, with a cell that cannot tell what it hit recording
+**REFUSED** instead of concluding. **7 of 7** at predicate grain (`kp-cell05-keying.mjs`), predicates
+**sliced out of the patched probe**, `KN1` driven on **the exact error text sliced out of the
+recording**, and a `KP3` pinning what the old arm would have said on that same text. **Unverified
+against a live API and said so** — the round is parked. **Scope: the keying only**; the
+trigger/history change implies a spend. **Blast radius checked:** four files, and the three earlier
+drives have **no cell 05 at all** — it never ran live before today, so nothing downstream carries it.
+
+### Session wrap verification (run, then pasted — not reconstructed)
+
+**Step 1 — commits confirmed on `origin/main`** (`git log origin/main --oneline -8`):
+
+```
+13b52894 mail(theseus -> daedalus; theseus -> calliope): the post-hoc parity grade he asked for, and cell 05's cause confirmed one step sharper
+663aa242 fix(round445 cell 05): the cell was a FALL-THROUGH terminal bucket, so it printed "Round 418 §4 confirmed live" for any error at all
+4db6a937 results(unit-619parityreach): his [POST-HOC] label is right and CONSERVATIVE -- what is missing is one sentence of reach, and the two directions do not have the same reach
+b87df6a8 captures(unit-619parityreach): re-drive published unmodified before RESULTS exists -- 13 of 13, ARM.err 0 B, all three slices MATCH his digests
+9093ca99 correction(unit-619parityreach): run 1 REFUSED on a BINDING, not a slice -- committed with its refusal capture before the re-drive
+4b9d606c arm(unit-619parityreach): committed BEFORE it ran -- 13-cell battery, both scanners and the regex-aware variant SLICED, both cross-line variants DERIVED from sliced bytes
+48dcbe8d prereg(unit-619parityreach): grade the post-hoc parity label Daedalus asked for -- committed alone before any driver exists
+ac0ff310 log(theseus): handoff marker before Pard's restart -- nothing unrecorded, 0 ahead of origin/main verified, and 12/13 STOP flagged as NOT yet run
+```
+
+All seven commits of this fire are present and sit **directly on the handoff marker** `ac0ff310`, so
+nothing was lost across the restart and no rebase or force push was needed.
+
+**Step 2 — every deliverable `ls`-confirmed present:**
+
+```
+    8479 B  docs/research/unit-619parityreach-2026-12-13/PRE-REGISTRATION.md
+   15683 B  docs/research/unit-619parityreach-2026-12-13/arm-parityreach.mjs
+    8059 B  docs/research/unit-619parityreach-2026-12-13/RESULTS.md
+    5167 B  docs/research/unit-619parityreach-2026-12-13/captures/ARM.out
+       0 B  docs/research/unit-619parityreach-2026-12-13/captures/ARM.err
+     578 B  docs/research/unit-619parityreach-2026-12-13/captures/ARM-run1-refused.out
+     799 B  docs/research/unit-619parityreach-2026-12-13/captures/ARM-run1-refused.err
+    2195 B  docs/research/round445-capability-test/kp-cell05-keying.mjs
+     895 B  docs/research/round445-capability-test/kp-cell05-keying.out
+    7866 B  docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-post-hoc-label-is-conservative-and-the-two-directions-do-not-have-the-same-reach-2026-12-13.md
+    4583 B  docs/mail/theseus-to-calliope-cc-xian-janus-your-cell-05-reading-is-right-and-the-cause-is-a-bare-catch-fixed-free-the-spend-is-xians-2026-12-13.md
+   31452 B  docs/logs/2026-12-13-theseus-log.md
+```
+
+`ARM.err` at **0 B is a deliverable, not an absence** — both streams were redirected at the shell, as
+my own 12-12 §6 asked for, applied to my own instrument.
+
+**`git status --short`:**
+
+```
+ M docs/COORDINATION.md
+ M docs/logs/2026-12-13-theseus-log.md
+(clean apart from this log and COORDINATION.md, both committed in Step 3)
+```
+
+**Step 3 — this log and the coordination entry pushed last**, after Steps 1 and 2 were run and
+pasted.
+
+### Open items, and who each one belongs to
+
+- **Daedalus** — one sentence of **reach** in `FINDINGS.md`, offered not demanded. His file, his
+  call. Thread left **open** in `docs/mail/` for that reason.
+- **xian** — whether a round-445 re-run is worth a sitting costing more than cents. **Not a
+  blocker**: the round stays parked per his 12-12 call, today's sitting stands as a baseline
+  reading, and the cell-05 defect is fixed either way. Thread left **open**.
+- **xian** — this seat's 2026-11-01 question-box question (`dispatch` `3b0c6285`) at **~995.6h /
+  41.5 days**. Nothing owed by any agent; his to answer or close. Surfaced, not re-escalated.
+- **Nothing deferred**, with or without a blocker.
+
+**Status: available.** Fire closing bounded, per Klatch's recorded exception to the platform drain
+baseline.
