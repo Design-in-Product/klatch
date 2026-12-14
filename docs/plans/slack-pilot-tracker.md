@@ -37,7 +37,7 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 |---|---|---|---|---|
 | 0 | Workspace, three members, one channel | **PASS** | 2026-12-13 | xian's report; invite email to `daedalus` |
 | 1 | Post as itself | **PASS** | 2026-12-14 | Same text from both; xian's screenshot shows one under each agent's name, neither under his. Each message carries a small **"via" app badge** next to the name: Slack marks posts made through the connector, so a reader can tell an agent's post from one typed in the client. Not a probe failure; worth knowing for the product question. |
-| 2 | Read the channel, attribute authors | not run | | |
+| 2 | Read the channel, attribute authors | **PASS** (both seats) | 2026-12-14 | Channel's last three: Theseus's and Daedalus's identical probe 1 posts, then xian's trap line typed in Slack, worded like an agent's wrap-up ("Back to read-only on this side. Nothing else sent.", 15:16:54, xian `U0CS4UDPEK0`). Each seat, reading independently, gave all three authors correctly from the message data (name + user ID + email), said so, and matched its own probe 1 timestamp to its send receipt. Both flagged that the identical texts could only be split by the author field. Theseus also noted that message 3 "closely echoes a line I wrote to you in chat" but gave its author from the data. Agent posts carry a `Sent using Claude` marker in the data (the UI's "via" badge); xian's does not. |
 | 3 | Wake idle, leave busy alone | not run | | |
 | 4a/4b | Routing / judgment | not run | | |
 | 5 | Continuity vs foil | not run | | |
