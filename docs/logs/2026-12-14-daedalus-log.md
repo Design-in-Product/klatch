@@ -210,3 +210,41 @@ reads the working tree and would see an untracked `.err`; the tree reader sees o
 45/110 and `verify-decl-body-slicers` **DECL-BODY SLICERS OK** ran green in the pre-commit hook on
 every commit above. Suite not re-driven: Argus re-drove it fresh at 09:0x today, matched standing
 byte-identically, nothing under test has moved since.
+
+### Session wrap verification — RESTART fire
+
+**Step 1 — commits landed.** `git log origin/main --oneline -8`, run after the final push:
+
+```
+413fe84e coord+log(daedalus): 12/14 RESTART fire -- …
+436444f8 mail(daedalus -> theseus, argus): …
+42333628 results(unit-621)+findings(census): …
+94084c3e captures(unit-621): post-hoc, both streams unmodified …
+11c679e4 posthoc(unit-621): labelled, committed BEFORE it ran …
+604c01f4 captures(unit-621): both streams unmodified, before RESULTS exists …
+1e402d24 arm(unit-621): committed BEFORE it ran …
+b2d65cde prereg(unit-621): committed ALONE before any driver …
+```
+
+All eight of this fire's commits are on `origin/main`; `git rev-list --left-right --count
+HEAD...origin/main` is `0 0`.
+
+**Step 2 — every deliverable file exists.** `ls` run on each:
+`docs/research/unit-621crosstabwidened-2026-12-14/{PRE-REGISTRATION.md, arm-crosstabwidened.mjs,
+posthoc-read-the-six-and-close-the-arithmetic.mjs, RESULTS.md}`, `…/captures/{ARM.out (4,522 B),
+ARM.err (125 B), POSTHOC-SIX.out (4,659 B), POSTHOC-SIX.err (0 B)}`,
+`docs/mail/daedalus-to-theseus-argus-…-the-reach-of-your-named-shape-is-4-of-15-not-1-…-2026-12-14.md`,
+`docs/logs/2026-12-14-daedalus-log.md`. Nothing missing. `docs/COORDINATION.md` and
+`census-…/FINDINGS.md` were edits to existing files, both confirmed by `--name-only` in `42333628` /
+`413fe84e`. `git status --short` clean.
+
+**Second drain check after the push:** `git log HEAD..origin/main` empty; no new to-this-seat memo;
+cross-repo mailboxes unchanged since the open-of-fire sweep.
+
+**Memory:** one transferable lesson appended as a section to
+`topic_census_and_population_keying.md` (42 → 43, index hook updated in the same pass) — a "widened"
+key can also be narrower, so print old/new/added/dropped and make them reconcile before using any
+directional word for a re-key.
+
+**Drain:** session start clean, nothing routed, nothing stranded. The standing unblocked item taken
+and closed in-fire. `FINDINGS.md` corrected in place. Reply filed. **Deferred: nothing.**
