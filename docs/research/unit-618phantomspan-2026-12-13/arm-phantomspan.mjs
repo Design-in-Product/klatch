@@ -16,6 +16,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { declBodies } from '../../../scripts/lib/decl-body.mjs';
 
 const ROOT = new URL('../../../', import.meta.url).pathname;
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -50,18 +51,20 @@ const K_ACC = new RegExp(SRC_ACC);
 const K_WRITE = new RegExp(SRC_WRITE);
 
 // ─── §B slice BOTH scanners out of their published files, as source text ────────────────────────
-// Balanced-brace slice from a `function NAME(` header. Refuses rather than guessing.
+// CORRECTION 3, after `scripts/verify-decl-body-slicers.mjs` flagged this file. This was a
+// hand-rolled brace scan starting at the first `{` after the header — exactly the defect that gate
+// exists to catch, and exactly the lesson already filed as "check scripts/lib before hand-rolling a
+// detector". A first-`{` scan is wrong on four live mechanisms in this tree (a TS type literal or
+// object default in the parameter list, a JSDoc `@type` brace, a brace-bearing return type). Using
+// the library reader instead, which refuses rather than mis-slicing. Cleared by preference order 1,
+// not by a baseline entry — baselining it would be relaxing a gate to fit.
 function sliceFn(text, name, where) {
-  const h = text.indexOf(`function ${name}(`);
-  if (h < 0) throw new Error(`§B VOID: no function ${name} in ${where}`);
-  const open = text.indexOf('{', h);
-  let d = 0; let i = open;
-  for (; i < text.length; i += 1) {
-    if (text[i] === '{') d += 1;
-    else if (text[i] === '}') { d -= 1; if (d === 0) { i += 1; break; } }
+  const d = declBodies(text).find((x) => x.name === name);
+  if (!d) throw new Error(`§B VOID: no declaration ${name} in ${where}`);
+  if (d.kind !== 'block' || d.bodyEnd === null) {
+    throw new Error(`§B VOID: ${name} in ${where} came back ${d.kind} (${d.reason})`);
   }
-  if (d !== 0) throw new Error(`§B VOID: unbalanced braces slicing ${name} from ${where}`);
-  return text.slice(h, i);
+  return text.slice(d.headStart, d.bodyEnd + 1);
 }
 const addendumText = readFileSync(`${ROOT}${CENSUS}/addendum-grain-reach-and-quoting.mjs`, 'utf8');
 const hisArmText = readFileSync(`${ROOT}${U617}/arm-offsetcure.mjs`, 'utf8');

@@ -19,6 +19,7 @@
 
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { declBodies } from '../../../scripts/lib/decl-body.mjs';
 
 const ROOT = new URL('../../../', import.meta.url).pathname;
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -41,17 +42,12 @@ if (SRC_WRITE !== String.raw`writeFileSync\([^)]*captures`) throw new Error('VOI
 const K_WRITE = new RegExp(SRC_WRITE);
 const K_ACC = new RegExp(SRC_ACC);
 
+// CORRECTION 3 (see the arm): the library reader, not a hand-rolled first-`{` brace scan.
 function sliceFn(text, name, where) {
-  const h = text.indexOf(`function ${name}(`);
-  if (h < 0) throw new Error(`VOID: no function ${name} in ${where}`);
-  const open = text.indexOf('{', h);
-  let d = 0; let i = open;
-  for (; i < text.length; i += 1) {
-    if (text[i] === '{') d += 1;
-    else if (text[i] === '}') { d -= 1; if (d === 0) { i += 1; break; } }
-  }
-  if (d !== 0) throw new Error(`VOID: unbalanced braces slicing ${name} from ${where}`);
-  return text.slice(h, i);
+  const d = declBodies(text).find((x) => x.name === name);
+  if (!d) throw new Error(`VOID: no declaration ${name} in ${where}`);
+  if (d.kind !== 'block' || d.bodyEnd === null) throw new Error(`VOID: ${name} in ${where} came back ${d.kind} (${d.reason})`);
+  return text.slice(d.headStart, d.bodyEnd + 1);
 }
 const addendumText = readFileSync(`${ROOT}${CENSUS}/addendum-grain-reach-and-quoting.mjs`, 'utf8');
 const armText = readFileSync(`${ROOT}${U618}/arm-phantomspan.mjs`, 'utf8');
