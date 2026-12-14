@@ -1,0 +1,78 @@
+clock 2026-12-14 10:08:01 PST
+HEAD  11c679e4c6df
+pin   measurement=d42b51ad7e48
+
+§0 OK    digest K_ACC  want 03e8e04f305b got 03e8e04f305b
+§0 OK    digest K_WRITE  want d98d13189340 got d98d13189340
+§0 OK    digest nonCodeSpans  want d404860dbea8 got d404860dbea8
+§0 OK    digest writeCalls  want 21599996c11d got 21599996c11d
+§0 OK    digest member  want 0b17873a36de got 0b17873a36de
+§0 OK    digest outsideAll  want da5353288123 got da5353288123
+§0 all six sliced readers byte-identical to the arm run
+
+§1 MEMBER-GRAIN ARITHMETIC AT ONE PIN, the arm printed only two of these four:
+     population                      848
+     as-published key                15
+     widened key                     42
+     added   (widened, not as-pub)   34
+     DROPPED (as-pub, not widened)   7   <- the arm never computed this
+        DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+        DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+        DROPPED docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+        DROPPED docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+        DROPPED docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+        DROPPED docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+        DROPPED docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+     check: 15 + 34 - 7 = 42 (want 42) OK
+
+§2 THE MEMBERS THE HEADLINE RESTS ON — added, and in a unit that publishes no stderr: 6
+
+  docs/research/unit-596initclonetargets-2026-12-08/initclonetargets.mjs
+     unit docs/research/unit-596initclonetargets-2026-12-08  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 163:  "out.push({ argv: a.inner.trim().slice(0,"
+     WRITE line 37:  writeFileSync("join(OUT, 'refusal.txt'), `REFUSED exit ${code}\\n${msg}\\n`"
+     via   one hop via `OUT`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+  docs/research/unit-598unionslot-2026-12-09/posthoc-offsets-and-c2.mjs
+     unit docs/research/unit-598unionslot-2026-12-09  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 106:  "lines.push(s); console.log(s); };"
+     WRITE line 103:  writeFileSync("join(OUT, 'posthoc.json'), `${JSON.stringify(out, null, 2)}\\n`"
+     via   one hop via `OUT`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+  docs/research/unit-598unionslot-2026-12-09/unionslot.mjs
+     unit docs/research/unit-598unionslot-2026-12-09  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 388:  "lines.push(s); console.log(s); };"
+     WRITE line 44:  writeFileSync("join(OUT, 'refusal.txt'), `REFUSED exit ${code}\\n${msg}\\n`"
+     via   one hop via `OUT`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+  docs/research/unit-600untrackedarm-2026-12-09/posthoc-reach-kp-and-the-zero.mjs
+     unit docs/research/unit-600untrackedarm-2026-12-09  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 125:  "lines.push(s); console.log(s); };"
+     WRITE line 123:  writeFileSync("join(OUT, 'posthoc.json'), `${JSON.stringify(out, null, 2)}\\n`"
+     via   one hop via `OUT`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+  docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs
+     unit docs/research/unit-600untrackedarm-2026-12-09  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 264:  "lines.push(s); console.log(s); };"
+     WRITE line 33:  writeFileSync("join(OUT, 'refusal.txt'), `${msg}\\n`"
+     via   one hop via `OUT`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+  docs/research/unit-613membershipinteraction-2026-12-12/arm-membershipinteraction.mjs
+     unit docs/research/unit-613membershipinteraction-2026-12-12  (K_ART: publishes a .out and no stderr artefact)
+     ACC   line 362:  "L.push('unit-613membershipinteraction — "
+     WRITE line 401:  writeFileSync("`${ROOT}${CAP}/ARM.out`, out"
+     via   one hop via `CAP`
+     REAL   both conjuncts matched in code, outside every comment and string span
+
+§2 VERDICT: 6 of 6 are real; 0 false positive(s)
+§2 the row-1 differential of 3 survives iff the 3 units still each hold >= 1 real member:
+     docs/research/unit-596initclonetargets-2026-12-08  real members 1
+     docs/research/unit-598unionslot-2026-12-09  real members 2
+     docs/research/unit-600untrackedarm-2026-12-09  real members 2
+
+clock-out 2026-12-14 10:08:18 PST
