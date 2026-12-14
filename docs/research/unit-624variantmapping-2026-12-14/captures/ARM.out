@@ -1,5 +1,5 @@
-clock 2026-12-14 14:55:19 PST
-HEAD  bb896d64c3ea
+clock 2026-12-14 14:56:37 PST
+HEAD  6153da742f54
 prereg d025299253f6  measurement pin d42b51ad7e48
 
 §1 R1a — sliced subject vs the six digests unit-621/captures/ARM.out:6-11 published:
@@ -47,12 +47,85 @@ prereg d025299253f6  measurement pin d42b51ad7e48
      WRITE docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
      WRITE docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
 
-§4 P1 — GRAFT GATE first: a maximally favourable write-side carrier appended to each ACC member
-     FAIL  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
-           code-resident writeFileSync( calls 0 -> 0 (want 0 -> 1); grafted call args carry CAP624: false; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+§4 P1 — GRAFT GATE first: a maximally favourable write-side carrier PREPENDED to each ACC member
+     (run 1 appended it; 1 of 4 landed inside a span and the gate refused — see ARM-run1-refused.out)
+     OK    docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+           code-resident writeFileSync( calls 0 -> 1 prepended (want 0 -> 1); appended it would be 0; args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
      OK    docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
-           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+           code-resident writeFileSync( calls 0 -> 1 prepended (want 0 -> 1); appended it would be 1; args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
      OK    docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
-           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+           code-resident writeFileSync( calls 0 -> 1 prepended (want 0 -> 1); appended it would be 1; args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
      OK    docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
-           code-resident writeFileSync( calls 0 -> 1 (want 0 -> 1); grafted call args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+           code-resident writeFileSync( calls 0 -> 1 prepended (want 0 -> 1); appended it would be 1; args carry CAP624: true; ungrafted BASE/ACC_BLIND/WRITE_BLIND all false: true
+     graft gate HIT — 4 of 4 carry exactly one code-resident write call resolving through a code-resident bind
+
+     P1 cells — the SAME 4 members, with the write side made maximally favourable:
+        docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+           grafted:  WRITE_BLIND=false   ACC_BLIND=true   BASE=false   BOTH_BLIND=true
+        docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+           grafted:  WRITE_BLIND=false   ACC_BLIND=true   BASE=false   BOTH_BLIND=true
+        docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+           grafted:  WRITE_BLIND=false   ACC_BLIND=true   BASE=false   BOTH_BLIND=true
+        docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+           grafted:  WRITE_BLIND=false   ACC_BLIND=true   BASE=false   BOTH_BLIND=true
+
+     HIT   P1a — WRITE_BLIND still false for 4 of 4 grafted members
+           (WRITE_BLIND = the ACC site LEFT span-aware. If 4 of 4, no write-side property can reach them:
+            the cell his PREREG registered as THE OPEN ONE is forced, and its declared failure mode is unreachable.)
+     HIT   P1b — ACC_BLIND true for 4 of 4 grafted members
+           (ACC_BLIND = the ACC site MADE span-blind. If 4 of 4, that row does respond to the write side:
+            the cell his PREREG registered as FORCED and did not count is the live one, and its 0 is a measurement.)
+
+§5 P3 (mine, an extension) — splitting his WRITE_BLIND into its two sites, over the 3 WRITE members:
+        docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+           BIND_BLIND=false  CALL_BLIND=true  WRITE_BLIND=true  | code-resident captures binds: 9
+        docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+           BIND_BLIND=false  CALL_BLIND=true  WRITE_BLIND=true  | code-resident captures binds: 2
+        docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+           BIND_BLIND=false  CALL_BLIND=true  WRITE_BLIND=true  | code-resident captures binds: 2
+     HIT   P3a — CALL_BLIND alone recovers 3 of 3
+     HIT   P3b — BIND_BLIND alone recovers 0 of 3
+           (If 3 and 0: the write-side drop is entirely the CALL site; the bind site drops nobody, so
+            his two-mechanism split is coarser than the reader and one of its two halves is inert here.)
+
+§6 P2 — reach of the mapping, located by line in the published files (HEAD blobs, not disk):
+     P2a  his unit-623 RESULTS.md — 8 line(s) carrying a mapping token:
+        :  23  | `ACC_BLIND` — cure the **write**-span mechanism only | 0 | 0 | **0** |
+        :  24  | `WRITE_BLIND` — cure the **accumulate**-span mechanism only | **0** | 3 | **3** |
+        :  30  "cure only the write-span mechanism and those 4 still drop" — is right and is **forced** by the
+        :  31  `return false` at `posthoc3…mjs:86`; `ACC_BLIND`'s row of zeros is that forcing, registered as `P1`
+        :  32  and **not counted as a finding**. The dual was not forced, and it also holds: `WRITE_BLIND` recovers
+        :  83  relaxation **live**: `F_ACC_SPAN` recovers under `ACC_BLIND` and not `WRITE_BLIND`, `F_WR_SPAN` the
+        :  94  conjunct exists for the ACC-4, so `ACC_BLIND` could not have recovered them. It is registered and
+        : 133  **Explicitly NOT claimed:** `WRITE_BLIND` and `ACC_BLIND` are counterfactual readers for attributing
+     P2b  the published FINDINGS.md — 2 line(s) carrying a mapping token:
+        : 337  4 × 4 battery: curing **only** the write-span mechanism recovers **0 of 4** (forced by the early
+        : 338  return) and curing **only** the accumulate-span mechanism also recovers **0 of 4**, while
+     ---  his unit-623 PRE-REGISTRATION.md (known, §0) — 11 line(s) carrying a mapping token:
+        :  17  He stated one consequence: *"Cure only the write-span mechanism and those 4 still drop."* That half is
+        :  60  | `ACC_BLIND` | **`true`** | span-aware | span-aware |
+        :  61  | `WRITE_BLIND` | span-aware | **`true`** | **`true`** |
+        :  64  `ACC_BLIND` is the reader you get by **curing only the write-span mechanism** (accumulate side left
+        :  65  span-blind, i.e. as-published). `WRITE_BLIND` is the reader you get by **curing only the
+        :  66  accumulate-span mechanism**. Naming is by what is blind, not by what is cured, and the table above is
+        :  88  | | `BASE` | `ACC_BLIND` | `WRITE_BLIND` | `BOTH_BLIND` |
+        : 111  - **P1 — FORCED, registered as such, NOT counted as a finding.** Under `ACC_BLIND` (= write-span
+        : 115  - **P2 — THE OPEN ONE. Predicted: `WRITE_BLIND` (= accumulate-span cure only) recovers 0 of the 4
+        : 123  - **P3 — Predicted: `WRITE_BLIND` recovers exactly the 3 WRITE-conjunct members (3 of 3).** Can fail:
+        : 145  - **L2 — the variants are a textual counterfactual, not a proposed cure.** `WRITE_BLIND` is not a fix
+
+§7 P4 — LIVE tracked tree at HEAD (this arm is in this population on purpose):
+     population 854 (>= 853 ? true)   as-published 17   BASE re-keyed 42   dropped 9
+     this arm tracked: true   as-published member: false   re-keyed member: false
+     MISS  P4 — bound met AND this arm is the Nth instance of the class
+        DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+        DROPPED docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+        DROPPED docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs
+        DROPPED docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs
+        DROPPED docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs
+        DROPPED docs/research/unit-618phantomspan-2026-12-13/posthoc-is-the-zero-forced.mjs
+        DROPPED docs/research/unit-620parityreachgrade-2026-12-14/arm-parityreachgrade.mjs
+        DROPPED docs/research/unit-622dropsetidentity-2026-12-14/arm-dropsetidentity.mjs
+        DROPPED docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+
+clock-out 2026-12-14 14:56:38 PST
