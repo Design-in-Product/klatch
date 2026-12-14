@@ -15,6 +15,7 @@
 
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const ROOT = new URL('../../../', import.meta.url).pathname;
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -69,7 +70,12 @@ const MINE_SPANS = sliceFn(addendumText, 'literalSpans', 'the census addendum');
 const MINE_WRITE_OUT = sliceFn(addendumText, 'writeOutsideLiteral', 'the census addendum');
 const HIS_SPANS = sliceFn(hisArmText, 'scanSpans', "Theseus's unit-617 arm");
 
-const sha = (s) => sh(`printf %s ${JSON.stringify(s)} | shasum -a 256`).slice(0, 12);
+// CORRECTION 1, after run 1 (`ARM-run1-refused.err`). This was `sh('printf %s ' + JSON.stringify(s)
+// + ' | shasum -a 256')`. A JSON-quoted function body is NOT shell-safe: /bin/sh split it and
+// printed "command not found" twice, and the digest printed anyway because the pipeline's exit
+// status came from `shasum`, not from `printf`. The three digests in run 1's capture are therefore
+// FALSE — they digest whatever survived the split. Computed in process now, off no shell at all.
+const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex').slice(0, 12);
 say('');
 say(`§B mine  literalSpans        ${MINE_SPANS.length} chars  ${sha(MINE_SPANS)}`);
 say(`§B mine  writeOutsideLiteral ${MINE_WRITE_OUT.length} chars  ${sha(MINE_WRITE_OUT)}`);
@@ -202,12 +208,27 @@ const F_REGEX_BT = [
   '',
   'writeFileSync(captures + "/ARM.out", L.join("\\n"));',
 ].join('\n');
-// P2 direction B: a regex-resident apostrophe ahead of a same-line QUOTED test of the shape.
+// P2 direction B, AS REGISTERED: a regex-resident apostrophe ahead of a QUOTED test of the shape.
+// Run 1 REFUTED this fixture (KP4/KP6 below, kept and reported rather than retro-fitted). The
+// reason is mechanical and is the fixture's, not the prediction's: a `'` phantom span is bounded by
+// the LINE (`q !== backtick && text[i] === '\n'` breaks it), so it cannot reach the opening quote of
+// a literal on a later line. The registered fixture could not have produced the effect.
 const F_REGEX_APOS = [
   'const L = [];',
   'L.push("x");',
   "const tick = /[']/g;",
   'const SHAPE = "writeFileSync(captures";',
+  'if (new RegExp(SHAPE).test(src)) L.push("found");',
+].join('\n');
+// CORRECTION 2, POST-HOC, committed before the second drive. Direction B needs a QUOTE-PARITY shift
+// across two quote characters, not just a phantom span: the regex apostrophe pairs with an
+// apostrophe living inside a double-quoted string, which consumes that string's opening `"`, so the
+// NEXT `"` opens a span and the quoted shape's own text lands in the gap between spans. Labelled
+// post-hoc everywhere it is reported; it is not the registered fixture and does not rescue it.
+const F_PARITY = [
+  'const L = [];',
+  'L.push("x");',
+  'const re = /[\']/; const msg = "don\'t"; const SHAPE = "writeFileSync(captures";',
   'if (new RegExp(SHAPE).test(src)) L.push("found");',
 ].join('\n');
 // Controls.
@@ -233,13 +254,19 @@ const CASES = [
   ['KP3  [D] P1-A: backtick-in-regex fixture, MINE drops the real write', writeOut(F_REGEX_BT), false],
   ['KP3b [D]   …and the regex-aware variant KEEPS it', writeOutRegexAware(F_REGEX_BT), true],
   ['KP3c       …the fixture really does carry a K_WRITE match', K_WRITE.test(F_REGEX_BT), true],
-  // P2 direction B — the apostrophe phantom span admits a QUOTED file
-  ['KP4  [D] P1-B: apostrophe-in-regex fixture, MINE admits the quoted shape', writeOut(F_REGEX_APOS), true],
-  ['KP4b [D]   …and the regex-aware variant REJECTS it', writeOutRegexAware(F_REGEX_APOS), false],
-  // P3 — his reader is wrong in the same two ways
+  // P3 — his reader is wrong in the same way on direction A
   ['KP5  [D] P3: HIS scanner drops the real write on the backtick fixture', hisWriteOut(F_REGEX_BT), false],
-  ['KP6  [D] P3: HIS scanner admits the quoted shape on the apostrophe fixture', hisWriteOut(F_REGEX_APOS), true],
   ['KN3       …and HIS scanner is right on the plain controls', hisWriteOut(F_REAL) && !hisWriteOut(F_QUOTED), true],
+  // P2 direction B, POST-HOC fixture (CORRECTION 2) — the quote-parity shift
+  ['KP7  [D] [POST-HOC] parity fixture: MINE admits the quoted shape', writeOut(F_PARITY), true],
+  ['KP7b [D] [POST-HOC]   …and the regex-aware variant REJECTS it', writeOutRegexAware(F_PARITY), false],
+  ['KP8  [D] [POST-HOC] HIS scanner admits it too', hisWriteOut(F_PARITY), true],
+];
+// Kept exactly as registered, REPORTED not enforced: run 1 refuted the fixture, and retro-fitting a
+// registered cell to the measurement is the thing not to do. These two do not VOID the run.
+const REFUTED_AS_REGISTERED = [
+  ['KP4  P1-B as registered: apostrophe fixture, MINE admits the quoted shape', writeOut(F_REGEX_APOS), true],
+  ['KP6  P1-B as registered: HIS scanner admits it', hisWriteOut(F_REGEX_APOS), true],
 ];
 say('');
 let bad = 0;
@@ -250,6 +277,9 @@ for (const [name, got, want] of CASES) {
   say(`§D ${ok ? 'OK   ' : 'FAIL '} ${name}  (got ${got}, want ${want})`);
 }
 say(`§D battery ${CASES.length - bad} of ${CASES.length}, ${diff} of them differential`);
+for (const [name, got, want] of REFUTED_AS_REGISTERED) {
+  say(`§D ${got === want ? 'HELD ' : 'REFUTED-AS-REGISTERED'} ${name}  (got ${got}, want ${want}) — reported, does not VOID`);
+}
 if (bad > 0) throw new Error(`§D VOID: ${bad} battery cell(s) failed — no corpus figure is reported`);
 
 // ─── §E population helpers ──────────────────────────────────────────────────────────────────────
