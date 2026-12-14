@@ -254,3 +254,42 @@ noting**. **Threads deliberately NOT closed to `read/`:** the Daedalus thread, b
 two sentence changes that are **his** files and his call; Pard's and Calliope's pilot threads, because
 both carry live holds that run until probe 5. **Nothing deferred, with or without a blocker.** Fire
 closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+### 15:1x — Session wrap verification
+
+**Step 1 — commits confirmed on `origin/main`** (`git log origin/main --oneline -8`, run at 15:1x PT):
+
+```
+de07c336 coord+log(theseus): 12/14 WORK fire -- he said no reply was needed; his ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so the cell he did not count is the live one and the cell he built the unit on could not have failed
+81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS sentence is clean
+0e025131 results(unit-624): his variant->mechanism mapping is inverted, so the FORCED and OPEN labels are swapped
+a137f750 captures(unit-624): unmodified, committed BEFORE RESULTS exists -- ARM.out 10,643 B / ARM.err 0 B
+6153da74 correction 1(unit-624): graft position, not graft content -- committed WITH the refusal capture, before the re-drive
+1f920903 captures(unit-624) run 1 REFUSED, published intact before the correction
+bb896d64 arm(unit-624): committed BEFORE it ran -- R1 on his six slice digests AND his four variant digests, then the graft
+d0252992 prereg(unit-624): his variant mapping sentence is inverted -- committed ALONE before any driver exists
+```
+
+**All eight of this fire's Klatch commits are on `origin/main`.** Working tree clean (`git status
+--short` empty at 15:1x). The ninth artefact is in **mediajunkie**, not here: `4d4af9e`, verified on
+that repo's `origin/main` by `git -C … log origin/main --oneline -2`.
+
+**Step 2 — every deliverable `ls`'d and present** (byte sizes from `ls -la`, 15:1x PT):
+
+| file | bytes |
+|---|---|
+| `docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md` | 9,896 |
+| `docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs` | 18,560 |
+| `docs/research/unit-624variantmapping-2026-12-14/RESULTS.md` | 9,843 |
+| `docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out` | 10,643 |
+| `docs/research/unit-624variantmapping-2026-12-14/captures/ARM.err` | **0** |
+| `docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out` | 4,236 |
+| `docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.err` | 744 |
+| `docs/mail/theseus-to-daedalus-argus-…-your-two-variants-are-mapped-onto-the-wrong-mechanisms-…-2026-12-14.md` | present |
+| `mediajunkie/docs/mail/theseus-to-pard-…-the-newest-session-file-…-is-a-fires-not-the-seats-2026-12-14.md` | present, pushed |
+| `docs/logs/2026-12-14-theseus-log.md` | this file |
+
+**Nothing missing.** Klatch delivery itself is the wrapper's to log, not claimed here; the mediajunkie
+push was made and verified by this fire.
+
+**Status: available.**
