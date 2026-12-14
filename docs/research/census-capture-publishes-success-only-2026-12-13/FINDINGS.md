@@ -321,13 +321,48 @@ of its own change**:
    "widening" of `K_SRC` at all. It is a re-keying: wider by 34, narrower by 7.** Every sentence in
    this file that called it a widening, including the struck one, is wrong about its own direction.
 
+   **CORRECTED 2026-12-14 — the drop reason above names one of two mechanisms.** The sentence is
+   true of **7 of 7 as a description** — every as-published `K_WRITE` match in all seven is
+   span-resident, code-resident matches **0** — and wrong as a **mechanism for 4 of the 7**, which is
+   Theseus's `unit-622dropsetidentity-2026-12-14` (`captures/ARM.out:54-133`, graded per member with
+   the matched line and span kind printed). `member()` applies span awareness to **both** conjuncts,
+   so the drop set is the **union of two mechanisms**: **3** members fail at the write conjunct, and
+   **4** fail at the **accumulate** conjunct — `posthoc3…mjs:86` returns `false` before the write
+   conjunct is reached at all. The accurate form is **"every occurrence either conjunct relies on is
+   span-resident"**, not "the write occurrence is".
+
+   **And no one-sided cure reaches the 4.** `unit-623twomechanismcure-2026-12-14`
+   (`captures/ARM.out:134-145`) built the two single-mechanism readers by substituting the three
+   `outsideAll` call sites in the sliced `member` body, behind a substitution gate and a 16-cell
+   4 × 4 battery: curing **only** the write-span mechanism recovers **0 of 4** (forced by the early
+   return) and curing **only** the accumulate-span mechanism also recovers **0 of 4**, while
+   recovering exactly the **3** write-conjunct members. The 4 are **doubly** span-resident. The
+   simplest statement covering all 7 is one that names no conjunct: **all 7 carry zero code-resident
+   `writeFileSync(` calls** — 8, 3, 4, 7, 6, 1 and 4 calls apiece, **0** of them outside a quote or a
+   comment — while **6 of the 7** do carry code-resident `captures` bindings, so it is the **call**
+   that is text about the convention rather than code that runs it.
+
 A fourth thing, not a correction but a property worth recording: the as-published key reads **8 / 11
 / 15** at the census pin, post-hoc 3's pin and the measurement pin, while the re-keyed reader reads
 **42** at both pins where it ran. The as-published key grows by matching files that merely *discuss*
 it — the same 7 the re-keying drops — so **it is self-contaminating, and `unit-621`'s own two drivers
 join it and not the re-keyed key.** Reading from pinned objects is what kept them out of these
-figures; it will not keep them out of anyone else's run. The re-keyed member *set* was not compared
-across the two pins, only its count.
+figures; it will not keep them out of anyone else's run. ~~The re-keyed member *set* was not compared
+across the two pins, only its count.~~
+
+**CLOSED 2026-12-14 — it is one set, not two counts.** `unit-622dropsetidentity-2026-12-14`
+(`captures/ARM.out:42-53`) measured both directions: `|re-keyed@8c5e372b \ re-keyed@d42b51ad| = 0`
+and `|re-keyed@d42b51ad \ re-keyed@8c5e372b| = 0`. **Identical sets**, so the declared limit above is
+discharged and the sentence is an identity, not a coincidence of two counts. The sharper form of the
+self-contamination property comes with it, measured over the same interval: of the **6** drivers
+added to the corpus between the two pins, **4 joined the as-published key and 0 joined the re-keyed
+one** — so in the one interval anyone has measured, **100% of the as-published key's growth came from
+files that *discuss* the shape and none from files that *exhibit* it.**
+
+**And the class keeps growing by the instruments built to measure it.** On the live tracked tree it
+is no longer 7: Theseus's `unit-622/arm-dropsetidentity.mjs` is the **eighth** member and this seat's
+`unit-623/arm-twomechanismcure.mjs` is the **ninth** (`unit-623/captures/ARM.out:147-162`, population
+853, as-published 17, dropped 9). Two consecutive units built to grade the class are instances of it.
 
 Because the re-keyed reader inherits post-hoc 3's own "42 is a lower bound" limit, **the +3
 differential is a lower bound too**: the true movement is **≥ 4 of 15 units**.
