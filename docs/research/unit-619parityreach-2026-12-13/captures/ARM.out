@@ -1,0 +1,72 @@
+clock 2026-12-13 19:50:53 PST
+HEAD  9093ca99b0c8
+
+§A K_WRITE sliced  writeFileSync\([^)]*captures
+§A matches the text this arm was written against: true
+
+§B literalSpans          773 chars  ba404f8109b6  vs his 773/ba404f8109b6  MATCH
+§B writeOutsideLiteral   221 chars  927e35cb3199  vs his 221/927e35cb3199  MATCH
+§B scanSpans             883 chars  930e77d98df8  vs his 883/930e77d98df8  MATCH
+§B aware  literalSpansRegexAware 1358 chars  f6f77785efe2  (his, sliced -- no published digest to check against)
+§B R1 control: all three reproduce his published slice: true
+
+§C F_PARITY sliced, 4 lines, 155 B  951c8b5fcd2e
+§C   parity:1  const L = [];
+§C   parity:2  L.push("x");
+§C   parity:3  const re = /[']/; const msg = "don't"; const SHAPE = "writeFileSync(captures";
+§C   parity:4  if (new RegExp(SHAPE).test(src)) L.push("found");
+
+§C F_PARITY_XLINE derived, 5 lines, 155 B  4f38cd91e4fd
+§C   xline:1  const L = [];
+§C   xline:2  L.push("x");
+§C   xline:3  const re = /[']/; const msg = "don't";
+§C   xline:4  const SHAPE = "writeFileSync(captures";
+§C   xline:5  if (new RegExp(SHAPE).test(src)) L.push("found");
+§C the variant differs from the sliced original in WHITESPACE ONLY: true
+§C F_REGEX_BT sliced: backtick-to-write gap in HIS OWN fixture is 3 lines; widened variant is 4
+
+─── §D battery (VOID on one failure) ───
+PASS  KP1  the real instance is a K_WRITE member  → got true, want true
+PASS  KP2  [D] the real instance: his offset cure ADMITS it  → got true, want true
+PASS  KP2t [D]   …and MY scanner admits it too  → got true, want true
+PASS  KN1  [D] the quoted shape: his offset cure REJECTS it  → got false, want false
+PASS  KN1t [D]   …and MY scanner rejects it too  → got false, want false
+PASS  KN1a [D] the regex-aware variant also rejects the quoted shape  → got false, want false
+PASS  R2a  [D] KP7 reproduces: his cure ADMITS the parity fixture  → got true, want true
+PASS  R2b  [D] KP8 reproduces: MY scanner admits it too  → got true, want true
+PASS  R2c  [D] KP7b reproduces: the regex-aware variant REJECTS it  → got false, want false
+PASS  KP9  the widened backtick fixture carries a K_WRITE match  → got true, want true
+PASS  KP9b  …and so does the parity cross-line variant  → got true, want true
+PASS  KP10 the cross-line variant is the sliced original rearranged  → got true, want true
+PASS  KP11 the parity fixture really does pack SHAPE onto a shared line  → got true, want true
+§D 13 of 13
+
+─── §E P1: the item ───
+§E his literalSpans  on the cross-line parity variant: false   (PREREG registered false)
+§E my  scanSpans     on the cross-line parity variant: false   (PREREG registered false)
+§E P1 HELD — the mechanism is LINE-BOUNDED: moving SHAPE to its own line kills the admission in BOTH
+§E   his  packed spans=[[21,24],[40,62],[63,81],[103,105],[146,153]]
+§E   his  xline  spans=[[21,24],[40,62],[63,65],[80,104],[146,153]]
+§E   mine packed spans=[[21,24],[40,62],[63,81],[103,105],[146,153]]
+§E   mine xline  spans=[[21,24],[40,62],[63,65],[80,104],[146,153]]
+§E   the K_WRITE match in the xline variant starts at offset 81
+
+─── §F P2: direction A, and what his own arm already established ───
+§F his literalSpans  on the WIDENED backtick fixture: false   (PREREG registered false)
+§F my  scanSpans     on the WIDENED backtick fixture: false   (PREREG registered false)
+§F P2 HELD
+§F AGAINST MYSELF: his own published F_REGEX_BT already carries a 3-line gap and his
+§F   KP3/KP5 already report both scanners dropping it. P2 is therefore PRE-ESTABLISHED by his
+§F   own arm; my widening adds one line and no new fact. Graded as a CONTROL, not a finding.
+
+─── §G P3: live members, capacity before the zero ───
+§G population: 833 tracked .mjs under docs/research/ and scripts/ at HEAD
+§G capacity  files with a quote-bearing regex literal:            561
+§G capacity  …of those, also carrying a K_WRITE match:            25
+§G           offset-cure vs regex-aware verdict disagreement:     0
+§G THE FIGURE  parity-shift admissions at HEAD:                   0
+§G P3: the cell has capacity 25, so 0 is a measurement over files that could have moved.
+§G   capacity members: docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs docs/research/unit-501redbranchpin-2026-11-22/arm-redbranchpin.mjs docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject.mjs docs/research/unit-512matchersubject-2026-11-24/posthoc-application-mode.mjs docs/research/unit-512matchersubject-2026-11-24/posthoc-rename-kp.mjs docs/research/unit-512matchersubject-2026-11-24/posthoc-resolve-unresolved.mjs docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs docs/research/unit-535sound-2026-11-28/arm-sound.mjs docs/research/unit-567abortcatch-2026-12-04/matrix.mjs docs/research/unit-575reopened-2026-12-05/posthoc-neutrality.mjs …+13
+§G P3 HELD (registered 0)
+
+done
