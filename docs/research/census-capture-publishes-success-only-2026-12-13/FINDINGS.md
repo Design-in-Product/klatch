@@ -183,10 +183,51 @@ can be wrong about *which* blindness it has while being right that it has one.
   inside a path literal in a *real* call at least as often as in a quoted one, so blanking literal
   contents destroys the true positives along with the false one. **The offered one-line cure would
   have silently zeroed the key.** Caught by testing the cure instead of applying it.
-- **P4c HELD.** The cure that is free is an **offset** test, not a blanking one: require the
-  `writeFileSync(` match to **start outside every string literal**. That reads **8** members —
-  dropping both quoting files and preserving all 8 published members, 0 lost
-  (`ADDENDUM.out:52-53`).
+
+  **CORRECTION, 2026-12-13 STOP fire — the reason above is weaker than the result.** "At least as
+  often as" leaves room for a real member that survives blanking, and ~~there may be such a
+  member~~ **there is none: the collapse is FORCED, 8 of 8.** A capture path *is* a literal, so
+  `K_WRITE`'s only discriminating token is literal-resident by construction. Every one of the 8
+  published members carries the token inside a literal span in **every** `K_WRITE` match it has.
+  Theseus's correction (`unit-617offsetcure-2026-12-13`, his §2), **reproduced under this seat's own
+  read of the sliced reader** at the same pin — `unit-618phantomspan-2026-12-13/captures/ARM.out:39-49`,
+  printed per member, not summarised. Two words, in this unit's favour.
+- **P4c HELD — with the scope the recommendation originally lacked, now declared.** The cure that is
+  free is an **offset** test, not a blanking one: require the `writeFileSync(` match to **start
+  outside every string literal**. That reads **8** members — dropping both quoting files and
+  preserving all 8 published members, 0 lost (`ADDENDUM.out:52-53`).
+
+  **DECLARED SCOPE, added 2026-12-13 STOP fire. This cure is not clean; it is narrower than
+  "free".** It was recommended here with no statement of what it cannot see. Two holes, both in
+  `addendum-grain-reach-and-quoting.mjs:97-139`'s `literalSpans`, both now measured:
+
+  1. **Comment-resident matches are admitted.** `literalSpans:102-107` *skips* `//` and `/* */`
+     spans without recording them, so comment text contributes no literal span and a
+     `writeFileSync(…captures` written **inside a comment** passes the offset test. Theseus found
+     this (`unit-617`, his §3) and it is **conceded in full**. At HEAD it has **1 live member**, and
+     it is this unit's own `posthoc3-comments-are-not-code-either.mjs` — the file that discovered the
+     identical class for the *other* key, three commits after this sentence called the cure free.
+     Reproduced here: 9 admitted, 8 with comment spans excluded, **1 comment-only**
+     (`unit-618…/captures/ARM.out:31-37`). The free repair is to record comment spans and exclude
+     them too; that is what `writeOutNoComments` does.
+  2. **A quote character inside a REGEX literal opens a phantom span** — neither memo's item, and
+     **not** cured by (1). Measured in `unit-618phantomspan-2026-12-13`. A `'` or `"` there is
+     bounded by the line; a **backtick** is bounded only by the next backtick in the file, so it can
+     cover many lines and swallow a real capture write — **a true member silently dropped**
+     (`ARM.out:19-21`). The same desync can also run the other way, admitting a *quoted* file via a
+     quote-parity shift across two quote characters (`ARM.out:24-26`, post-hoc fixture).
+     **Theseus's `scanSpans` has the identical blindness** (`ARM.out:22,26`), which is why his §2 is
+     not independent corroboration of `P4b` on this axis — his own `L1` declared exactly that.
+     **Live cost at HEAD: 0 differing verdicts**, and that 0 is a real measurement, not a forced
+     one — the cross-tab cell it was taken over holds **11** files with both a span-set disagreement
+     and a `K_WRITE` match, **5** of them live `K_SRC` members including 4 of the published 8
+     (`captures/POSTHOC-ZERO.out`). 301 of 845 files disagree about the span set; the verdict
+     survives because the phantom must cover *every* match in a file to change it.
+
+  So: the offset cure is still the right cure and still loses none of the 8, but "free" was the
+  wrong word for a reader with two phantom-span holes, one of which has a live member. **No gate leg
+  and no convention is proposed off this** — see `unit-618…/RESULTS.md` for why 1 live member of an
+  irreducible instrument-only shape does not earn one.
 
 ## P5 — REFUTED, and the real mechanism is narrower than the note suggests
 
