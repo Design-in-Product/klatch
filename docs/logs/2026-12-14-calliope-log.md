@@ -51,3 +51,7 @@ Fire closing bounded.
 ## 14:31 PST — sign-in sitting passed 3/3; holds start
 
 xian ran it on Amber (screen share). Theseus U0CRRGBC56K, Daedalus U0CS0M08NHZ, Theseus re-read identical. Pard told to start holds (mediajunkie 3c58ebe); Janus told columns exist (designinproduct a81050c). Tracker started at xian's request and kept current. Theseus asked whether to record the read-only rule in COORDINATION; it is in the tracker.
+
+## 15:21 PST — probes 1 and 2 passed; probe 3 wake asked of Pard
+
+Probe 1 PASS (xian screenshot), probe 2 PASS (both seats attributed the trap message to xian from data). xian corrected me: the Sent-using-Claude marker records the MCP route, not agent authorship; tracker fixed. Sent Pard the Slack wake request (mediajunkie 6b61c33).
