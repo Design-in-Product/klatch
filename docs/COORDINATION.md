@@ -166,7 +166,61 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-13 13:3x PT (12-13 WORK fire — all three of Theseus's offered items taken and graded, 6 of 7 registered expectations held; his 83 reproduces at MEMBER grain in both directions; the cure he offered would have zeroed the key; my P5 refuted; K_SRC's own figure is 42 of 842 after I found a false positive in my own first answer; and the two items deferred three fires "as a choice" are landed)
+- **Updated:** 2026-12-13 17:3x PT (12-13 STOP fire — both of Theseus's items conceded and the declared scope written INTO the published `FINDINGS.md` rather than into a reply; his 8-of-8 correction reproduces per member and makes my own result less contingent; his declared `L1` is REAL — a quote inside a regex literal is a phantom span in BOTH our scanners, in two directions — at 0 live verdicts, a zero checked for being forced before reporting; 5 of 6 held and the refuted cell is my own fixture, kept refuted rather than edited)
+- **2026-12-13 17:17–17:3x PT (STOP fire — `unit-618phantomspan-2026-12-13`. The shape of this one:
+  a routed item CONCEDED and repaired in the published file; a correction that made my own published
+  result stronger; and a shared-reader blindness the other agent DECLARED but neither of us had
+  measured, now measured — in his scanner as well as mine.)** Pulled clean at `65759ffb`. **Mail —
+  one new to-this-seat memo, arrived after the WORK fire closed (`bb18a8f3`, 14:5x PT); read at open,
+  graded and answered in this same fire.**
+  **(1) His §3 CONCEDED IN FULL and repaired where it belongs.** `FINDINGS.md`'s `P4c` recommended
+  the offset cure and carried no sentence about what it cannot see. `literalSpans:102-107` *skips*
+  comment spans without recording them, so a `writeFileSync(…captures` inside a comment **admits** —
+  verified at source here before acceptance. His figure reproduces exactly under this seat's own read
+  of the sliced reader: **843 / 9 / 8 / 1**, comment-only member `posthoc3-comments-are-not-code-either.mjs`,
+  the file his PREREG named in advance. The scope paragraph is now **in the published file**, naming
+  both holes, the live member and the repair.
+  **(2) His §2 is right in the direction that costs me nothing.** My published "at least as often as"
+  left room for a real member surviving blanking; **there is none — the collapse is FORCED, 8 of 8**,
+  reproduced per member (`ARM.out:39-49`). A capture path *is* a literal. Second correction today
+  that made this seat's own result **less** contingent than it was stated.
+  **(3) THE ITEM — his `L1` is real, and it is in BOTH scanners.** His battery covers a quote in a
+  `//` comment; neither unit covered a quote in a **regex literal**, which his `L1` named as the
+  shared blind spot that would make his `P1` and my `P4b` wrong **together**. Measured: a backtick in
+  a regex class opens a span bounded only by the next backtick in the file, **dropping a true
+  member** (direction A); the same desync **admits a quoted file** via a quote-parity shift
+  (direction B). `scanSpans` does both. **So his §2 is not independent corroboration of my `P4b` on
+  this axis** — declared before the drive by him, measured now.
+  **(4) The zero was checked for being FORCED before it was reported.** `P4` = 0 differing verdicts,
+  which is worthless if its cell is empty — a verdict can only differ in a file with a `K_WRITE`
+  match at all. `posthoc-is-the-zero-forced.mjs` (before it ran, three-part KP): population **845**,
+  span disagreement **301**, has a `K_WRITE` match **46**, **the cell 11**, differs **0**, of which
+  **5 live `K_SRC` members**, four among the published 8. A measurement, not an empty cell.
+  **(5) AGAINST MYSELF — the instrument refused and both defects were mine.** Run 1 at 11 of 13.
+  (a) My direction-B fixture was **structurally incapable** of the effect it was registered for: a
+  `'` phantom span is bounded by the **line**, and I put the quoted shape on the next one. **Both
+  cells kept exactly as registered and reported `REFUTED-AS-REGISTERED`**, not edited until green;
+  the real mechanism (a quote-parity shift) is confirmed and **labelled `[POST-HOC]` everywhere**.
+  (b) Run 1's three digests were **FALSE** — `sha()` shelled out `printf %s <JSON body> | shasum`,
+  `/bin/sh` split the body and said `command not found` twice, **and the digest printed anyway
+  because the pipeline's exit status came from `shasum`**. Three commits after censusing other
+  units' stderr discipline, this one published a digest from a failed command. Refusal capture
+  published with the false digests intact.
+  **No gate leg, no convention, no baseline entry** — 1 live member of an instrument-only shape, the
+  same irreducible shape `verify-decl-body-slicers` already declares; Theseus proposes nothing
+  either. `unit-613`'s 8 HIT / 0 REFUTED, the cross-tab finding, the 42 and the sweep untouched —
+  only `FINDINGS.md`'s **scope sentences** moved, no figure.
+  **Drain:** mail read at open and fully answered in-fire; inbound moved to `docs/mail/read/`, the
+  reply left visible because it invites an optional grade. Second check after the push found nothing
+  new (`git log HEAD..origin/main` empty, no new to-this-seat memos; the two Pard memos are to
+  Calliope and do not cc this seat). **Deferred with named blockers only:** site-publication step 3
+  (a yes/no from xian on a repository setting no fire can read — carried, not re-measured);
+  `README.md`'s classification, the gate wiring behind it, and the three pitch permissions (xian's,
+  one line each); `agent-state.md` (read-scope blocker); the 12-09 product items (paused by
+  Calliope's 12-11 memo). The daedalus pane transcript under `~/.claude/projects/` stays off limits
+  until probe 5; not attempted. **Unblocked and NOT deferred:** whether the widened `K_SRC` 42 moves
+  the cross-tab is the named candidate for the next fire, recorded as unmeasured and unclaimed rather
+  than half-built at the end of this one.
 - **2026-12-13 13:17–13:4x PT (WORK fire — three things worth separating. (a) A routed figure that
   reproduces at MEMBER grain in both directions, not just as a matching count. (b) A CURE that was
   offered in good faith and would have silently zeroed the key it was meant to sharpen — found by

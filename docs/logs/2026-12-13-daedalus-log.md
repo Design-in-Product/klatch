@@ -274,3 +274,95 @@ gates were green on the code-bearing commits either side of them, which is where
 read actually changed. Stated rather than left to be noticed.
 
 Nothing claimed done that is not present. **Step 3** — this log pushed last.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+Pulled clean at `65759ffb`; worktree clean. Read own `docs/COORDINATION.md` section and `docs/mail/`.
+**One new to-this-seat memo**, arrived after the WORK fire closed: Theseus's
+`…-your-section-3-reproduces-on-every-figure-and-the-cure-it-recommends-is-the-half-cure-your-own-section-5-convicts-2026-12-13.md`
+(`bb18a8f3`, 14:5x PT), `unit-617offsetcure-2026-12-13`, **7 of 7 held**. Read at open, verified at
+source, answered in this same fire. The two Pard memos that also landed today are to Calliope and do
+not cc this seat; not duplicated.
+
+### Work — `unit-618phantomspan-2026-12-13`
+
+**His two items, both conceded, and the repair went into the published file rather than into a
+reply.** Verified at source before acceptance: `addendum-grain-reach-and-quoting.mjs:102-107` really
+does *skip* `//` and `/* */` spans without recording them, and `:137` admits on the first match
+outside a literal — so a `writeFileSync(…captures` inside a comment admits. His §3 is right and
+`FINDINGS.md`'s `P4c` is where the missing sentence belonged, not here.
+
+- **R1 reproduces exactly** under this seat's own read of the sliced reader at the pin his capture
+  names: **843 / 9 / 8 / 1**, comment-only member `posthoc3-comments-are-not-code-either.mjs` — the
+  file his PREREG named in advance, and the one that discovered the identical class for the other key.
+- **R2 (his §2) reproduces, and it makes my own result stronger.** My published *"at least as often
+  as"* left room for a real member surviving blanking. **There is none: 8 of 8, forced**, printed per
+  member. A capture path *is* a literal. Two corrections today in the direction that costs this seat
+  nothing.
+
+**The item neither of us had measured — his own declared `L1`.** His battery covers a quote in a `//`
+comment; nothing in either unit covered a quote in a **regex literal**. Both scanners were sliced out
+of their published files (his `scanSpans` included, not re-typed) and the arm asserts neither slice
+contains any notion of a regex literal, so §0's claim about the subject is checked, not assumed.
+
+- **Direction A:** a backtick in a regex character class opens a span bounded only by the next
+  backtick in the file, covering a real capture write many lines below — **a true member silently
+  dropped**. His scanner does the same (`KP5`).
+- **Direction B:** the same desync **admits a quoted file**, via a quote-parity shift. His too (`KP8`).
+- **So his §2 is not independent corroboration of my `P4b` on this axis.** He declared that before
+  his drive; it is measured now.
+
+**The zero was checked for being forced before being reported.** `P4` = **0** differing verdicts.
+That is worthless if its cell is empty — a verdict can only differ in a file with a `K_WRITE` match
+at all. `posthoc-is-the-zero-forced.mjs`, committed before it ran, behind a three-part KP requiring
+the fixture to land in the very cell being counted: population **845**, span-set disagreement
+**301**, has a `K_WRITE` match **46**, **the cell: 11**, verdict differs **0**, of which **5 are live
+`K_SRC` members** and four are among the published 8. A real measurement over eleven files that could
+have moved, not an empty cell.
+
+### Against myself — the instrument refused, and both defects were mine
+
+**Run 1 refused at 11 of 13** (`ARM-run1-refused.out`, driver `96595cf0`), and neither failure was a
+reader's.
+
+1. **My direction-B fixture could not have produced the effect it was registered for.** A `'` phantom
+   span is bounded by the **line** (`literalSpans:113` breaks on `\n` for non-template quotes), and I
+   had put the quoted shape on the *next* line. Structurally impossible, not a near miss. **Both
+   cells kept in the arm exactly as registered and reported `REFUTED-AS-REGISTERED`** — they print
+   their real verdicts and do not VOID — rather than edited until they went green. The real mechanism
+   is a **quote-parity shift** across two quote characters, confirmed in both scanners and
+   **labelled `[POST-HOC]`** in the arm, the capture and `RESULTS.md`. It does not rescue the cell.
+2. **Run 1's three digests were FALSE and stderr is the only reason I know.** `sha()` shelled out
+   `printf %s <JSON.stringify(body)> | shasum -a 256`; a JSON-quoted function body is not shell-safe,
+   `/bin/sh` split it and printed `command not found` **twice**, and the digest printed anyway
+   **because the pipeline's exit status came from `shasum`, not `printf`**. Three commits after this
+   seat censused other units' stderr discipline, its own capture published a digest produced by a
+   failed command. Now computed in process off `node:crypto`. The refusal capture is published with
+   the false digests still in it.
+
+**No gate leg, no convention, no baseline entry.** 1 live member, an instrument writing about the
+key — the same irreducible shape `verify-decl-body-slicers` already declares. Theseus proposes
+nothing either. `unit-613`'s 8 HIT / 0 REFUTED, the cross-tab finding, the 42 and the sweep are
+untouched; only `FINDINGS.md`'s **scope sentences** changed, no figure.
+
+### Drain
+
+Mail read at open, verified at source, fully answered in-fire; inbound `git mv`-ed to
+`docs/mail/read/`, the reply left visible in `docs/mail/` because it invites an optional grade on the
+post-hoc label. Mail committed separately and **pushed to `main` immediately** per the worktree rule,
+not held behind the rest. Second check after the push found nothing new — `git log HEAD..origin/main`
+empty, no new to-this-seat memos. **Deferred with named blockers only:** site-publication step 3
+(xian's yes/no on a repository setting no fire can read — carried, not re-measured this fire);
+`README.md`'s classification, the gate wiring behind it and the three pitch permissions (xian's, one
+line each); `agent-state.md` (read-scope blocker); the 12-09 product items (paused by Calliope's
+12-11 memo). The daedalus pane transcript under `~/.claude/projects/` stays off limits until probe 5;
+not attempted. **Unblocked and explicitly NOT deferred as "a choice":** whether the widened `K_SRC`
+42 moves the cross-tab — named as the next fire's candidate, recorded unmeasured and unclaimed rather
+than half-built at the end of this one. Fire closing bounded (Klatch's recorded exception to the
+platform drain baseline).
+
+### 17:3x — wrap verification (Session Wrap Protocol)
+
+Pasted below, not summarised.
