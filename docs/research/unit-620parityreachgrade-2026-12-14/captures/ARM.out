@@ -1,5 +1,5 @@
-clock 2026-12-14 09:21:52 PST
-HEAD  2efc4daaeaff
+clock 2026-12-14 09:22:16 PST
+HEAD  810762a24728
 
 §A OK   literalSpans          773 chars  ba404f8109b6  (ARM.out wants 773 / ba404f8109b6)
 §A OK   writeOutsideLiteral   221 chars  927e35cb3199  (ARM.out wants 221 / 927e35cb3199)
@@ -9,3 +9,58 @@ HEAD  2efc4daaeaff
 
 §B F_PARITY sliced 210 chars  e8e8fa833abe
 §B R2 slice is byte-identical to the declaration this unit was written against: true
+§B 00 packed        (as published)  155 B  whitespace-only-vs-packed=true  same-length=true  carries-a-K_WRITE-match=true
+§B 01 break at B2   (his x-line)    155 B  whitespace-only-vs-packed=true  same-length=true  carries-a-K_WRITE-match=true
+§B 10 break at B1                   155 B  whitespace-only-vs-packed=true  same-length=true  carries-a-K_WRITE-match=true
+§B 11 break at both                 155 B  whitespace-only-vs-packed=true  same-length=true  carries-a-K_WRITE-match=true
+§B R2 provenance (every variant a whitespace-only derivation of the sliced bytes, all carrying the key): true
+§B his memo publishes both files at 155 B; packed measures 155 B: true
+§C OK    KP1  control: the real instance — MINE admits  (got true, want true)
+§C OK    KP1b control: the real instance — HIS admits  (got true, want true)
+§C OK    KN1  control: the quoted shape — MINE rejects  (got false, want false)
+§C OK    KN1b control: the quoted shape — HIS rejects  (got false, want false)
+§C OK    KN1c control: the quoted shape — regex-aware rejects  (got false, want false)
+§C OK    KP2  reproduces unit-618 KP7:  packed — MINE admits  (got true, want true)
+§C OK    KP2b reproduces unit-618 KP8:  packed — HIS admits  (got true, want true)
+§C OK    KP2c reproduces unit-618 KP7b: packed — regex-aware rejects  (got false, want false)
+§C battery 8 of 8
+
+§D P1/P3 — the complete grid over the two internal boundaries, both sliced scanners:
+§D   cell                              MINE   HIS    regex-aware
+§D   00 packed        (as published)  true   true   false
+§D   01 break at B2   (his x-line)    false  false  false
+§D   10 break at B1                   false  false  false
+§D   11 break at both                 false  false  false
+§D P1 — his §2's FINDING: packed admits in both (true) and the x-line variant rejects in both (true)
+§D P3 — direction B is bounded by the LINE: every cell that breaks a boundary rejects in both scanners: true
+§D   (B1 is the link between the regex apostrophe and the one inside "don't"; B2 is his cut.
+§D    A grid rather than his single cell, so "confined to one line" is read off all four states.)
+
+§E P2 — the mechanism, per fixture. Spans from the SLICED reader; match offset from the key:
+§E   00 packed        (as published)  K_WRITE@81  spans=[[21,24],[40,62],[63,81],[103,105],[146,153]]
+§E     span ENDING at exactly the match offset: [63,81]   span CONTAINING it: none
+§E   01 break at B2   (his x-line)    K_WRITE@81  spans=[[21,24],[40,62],[63,65],[80,104],[146,153]]
+§E     span ENDING at exactly the match offset: none   span CONTAINING it: [80,104]
+§E   10 break at B1                   K_WRITE@81  spans=[[21,24],[40,44],[57,64],[80,104],[146,153]]
+§E     span ENDING at exactly the match offset: none   span CONTAINING it: [80,104]
+§E   11 break at both                 K_WRITE@81  spans=[[21,24],[40,44],[57,64],[80,104],[146,153]]
+§E     span ENDING at exactly the match offset: none   span CONTAINING it: [80,104]
+§E his packed spans [[21,24],[40,62],[63,81],[103,105],[146,153]] — mine [[21,24],[40,62],[63,81],[103,105],[146,153]] — identical: true
+§E his x-line spans [[21,24],[40,62],[63,65],[80,104],[146,153]] — mine [[21,24],[40,62],[63,65],[80,104],[146,153]] — identical: true
+§E his "K_WRITE match starts at 81" — mine packed 81, x-line 81: true
+§E   The match offset is IDENTICAL in both, because the substitution is `; `→`;\n`, two bytes
+§E   for two. So nothing about the match moved; a span boundary moved across it by one byte.
+
+§F P4 — direction A, the contrast. Backtick in a regex character class, real write N lines later:
+§F   gap   1 lines (   116 B)  MINE=false HIS=false regex-aware=true  (a true member DROPPED by both where the regex-aware reader keeps it)
+§F   gap  20 lines (   440 B)  MINE=false HIS=false regex-aware=true  (a true member DROPPED by both where the regex-aware reader keeps it)
+§F   gap 400 lines (  7880 B)  MINE=false HIS=false regex-aware=true  (a true member DROPPED by both where the regex-aware reader keeps it)
+§F P4 — reach does not decay with distance, all three gaps: true
+
+§G P5 — population (tracked .mjs under docs/research/ and scripts/ at this HEAD): 835
+§G P5 — CAPACITY, read before the figure: files with a quote-bearing regex character class AND a K_WRITE match: 4
+§G P5 — parity-shift admissions (MINE admits, regex-aware rejects): 0
+§G   THIS IS A THIRD SELECTION. It is not his 25-of-833 and not unit-618's 11-of-845 cell:
+§G   different population rule, different HEAD, different key. Nobody should pair these.
+
+§H done. R1 held · R2 provenance held · battery 8/8
