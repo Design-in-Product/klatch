@@ -96,12 +96,18 @@ const awareWriteOut = (text) => {
 };
 
 // ─── §C fixtures: SLICED out of his arm, variants DERIVED from those bytes ──────────────────────
+// CORRECTION 1, after run 1 REFUSED (`captures/ARM-run1-refused.err`, driver 4b9d606c). The slice
+// was right and the BINDING was wrong: his `F_REGEX_BT` interpolates `${BT}`, a free name declared
+// in HIS arm (`const BT = String.fromCharCode(96)`), and I had named my own copy `BTCH`, so a bare
+// `eval` of the sliced bytes threw `ReferenceError: BT is not defined`. The fixture's free names are
+// bound with a real closure now, the same way the sliced function bodies already were -- re-typing
+// the fixture to remove the interpolation would have made it my fixture instead of his.
+const BT = String.fromCharCode(96);
 const sliceFixture = (name) => {
   const m = dArmText.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\n\\]\\.join\\('\\\\n'\\));`));
   if (!m) throw new Error(`§C VOID: could not slice fixture ${name} out of his published arm`);
-  return { src: m[1], val: eval(`(${m[1]})`) };                        // eslint-disable-line no-eval
+  return { src: m[1], val: new Function('BT', `return (${m[1]});`)(BT) };
 };
-const BTCH = String.fromCharCode(96);
 const fx = {};
 for (const n of ['F_PARITY', 'F_REGEX_BT', 'F_REAL', 'F_QUOTED']) fx[n] = sliceFixture(n);
 const F_PARITY = fx.F_PARITY.val;
@@ -137,7 +143,7 @@ const bl = F_REGEX_BT.split('\n');
 const wIdx = bl.findIndex((l) => K_WRITE.test(l));
 if (wIdx < 0) throw new Error('§C VOID: no line in the sliced backtick fixture carries a K_WRITE match');
 const F_REGEX_BT_XLINE = [...bl.slice(0, wIdx), '', ...bl.slice(wIdx)].join('\n');
-const btGapHis = wIdx - bl.findIndex((l) => l.includes(BTCH));
+const btGapHis = wIdx - bl.findIndex((l) => l.includes(BT));
 say(`§C F_REGEX_BT sliced: backtick-to-write gap in HIS OWN fixture is ${btGapHis} lines; `
   + `widened variant is ${btGapHis + 1}`);
 

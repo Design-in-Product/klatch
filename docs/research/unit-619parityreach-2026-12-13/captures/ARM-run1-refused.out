@@ -1,0 +1,11 @@
+clock 2026-12-13 19:50:25 PST
+HEAD  4b9d606c155d
+
+§A K_WRITE sliced  writeFileSync\([^)]*captures
+§A matches the text this arm was written against: true
+
+§B literalSpans          773 chars  ba404f8109b6  vs his 773/ba404f8109b6  MATCH
+§B writeOutsideLiteral   221 chars  927e35cb3199  vs his 221/927e35cb3199  MATCH
+§B scanSpans             883 chars  930e77d98df8  vs his 883/930e77d98df8  MATCH
+§B aware  literalSpansRegexAware 1358 chars  f6f77785efe2  (his, sliced -- no published digest to check against)
+§B R1 control: all three reproduce his published slice: true
