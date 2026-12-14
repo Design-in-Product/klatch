@@ -1,0 +1,13 @@
+/bin/sh: ) {\n      const start = i; const q = c; i += 1;\n      while (i < text.length) {\n        if (text[i] === \) { i += 2; continue; }\n        if (text[i] === q) { i += 1; break; }\n        if (q !== : command not found
+/bin/sh: ) {\n      const a = i; const q = c; i += 1;\n      while (i < text.length) {\n        if (text[i] === \) { i += 2; continue; }\n        if (text[i] === q) { i += 1; break; }\n        if (q !== : command not found
+file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs:253
+if (bad > 0) throw new Error(`§D VOID: ${bad} battery cell(s) failed — no corpus figure is reported`);
+                   ^
+
+Error: §D VOID: 2 battery cell(s) failed — no corpus figure is reported
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-618phantomspan-2026-12-13/arm-phantomspan.mjs:253:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v26.5.0

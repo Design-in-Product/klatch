@@ -1,0 +1,27 @@
+clock 2026-12-13 17:21:49 PST
+HEAD  96595cf0309d
+
+§A K_ACC   sliced  \b(?:L|OUT|LINES|lines|out|log)\s*\.push\(
+§A K_WRITE sliced  writeFileSync\([^)]*captures
+§A both match the text this arm was written against: true
+
+§B mine  literalSpans        773 chars  be8e5e50274d
+§B mine  writeOutsideLiteral 221 chars  3209f42a21c5
+§B his   scanSpans           883 chars  d350c9e736ed
+§B mine  mentions a regex literal at all: false  (PREREG §0 says false)
+§B his   mentions a regex literal at all: false  (PREREG §0 says false)
+
+§D OK    KP1  the real instance is a K_WRITE member  (got true, want true)
+§D OK    KP2  [D] the real instance: offset cure ADMITS it  (got true, want true)
+§D OK    KN1  [D] the quoted shape: offset cure REJECTS it  (got false, want false)
+§D OK    KN2  the comment shape: offset cure ADMITS it (his §3, conceded)  (got true, want true)
+§D OK    KN2c       …and with comment spans excluded it REJECTS it  (got false, want false)
+§D OK    KP3  [D] P1-A: backtick-in-regex fixture, MINE drops the real write  (got false, want false)
+§D OK    KP3b [D]   …and the regex-aware variant KEEPS it  (got true, want true)
+§D OK    KP3c       …the fixture really does carry a K_WRITE match  (got true, want true)
+§D FAIL  KP4  [D] P1-B: apostrophe-in-regex fixture, MINE admits the quoted shape  (got false, want true)
+§D OK    KP4b [D]   …and the regex-aware variant REJECTS it  (got false, want false)
+§D OK    KP5  [D] P3: HIS scanner drops the real write on the backtick fixture  (got false, want false)
+§D FAIL  KP6  [D] P3: HIS scanner admits the quoted shape on the apostrophe fixture  (got false, want true)
+§D OK    KN3       …and HIS scanner is right on the plain controls  (got true, want true)
+§D battery 11 of 13, 8 of them differential
