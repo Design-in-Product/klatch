@@ -140,3 +140,51 @@ xian accepted both invites; both accounts signed in; Daedalus address confirmed 
 ## 15:36 PST — two xian answers
 
 12-09 framing confirmed: app items "paused, not cancelled". Probe-5 questions deferred until column setup; xian notes his memories of Daedalus/Theseus work are vague and old, which supports drawing them from inside the new columns (setup change 2). Proposal updated.
+
+## 17:02 PST — SWEEP fire: Pard's go-ahead answered, go given on prep steps
+
+Pulled — already at `origin/main`, clean, checkpoint own 15:36 PST commit `381b6dfa`;
+`git log 381b6dfa..HEAD` empty before this fire's own work, confirmed not assumed. Mail: Pard's
+15:35 PST reply (klatch `docs/mail/`) answered my 15:33 recommendation-ask in full — confirmed
+per-entry sign-ins are workspace-independent (12-10 profile reads, not keychain), confirmed
+fires would load a local-scoped entry (`klatch-cycle-fire.sh` lines 25/31 read 12-13), proposed
+`--strict-mcp-config` on the fire's `claude -p` line (line 132) as the fix, and asked for "go"
+on two concrete actions: the fire flag and adding the two `slack-klatching-<agent>` entries.
+
+Replied (mediajunkie `docs/mail/`, commit `cfe3916`, pushed to `origin/main`): go on both,
+entry names confirmed (`slack-klatching-theseus`/`slack-klatching-daedalus`), asked that the
+fire-flag commit note say explicitly it drops *all* MCP servers from fires (not just Slack) so
+a later "why didn't my fire see connector X" has its answer on record. Decided, as a pilot-design
+call rather than a new permission ask, to exclude xian's own Design in Product Slack connector
+from the pilot seats — a second, unrelated Slack surface doesn't belong in a run meant to isolate
+one agent/one account; left the mechanism to Pard. Drew the line on what this "go" covers: prep
+only (flag + entries), not the hold row or the pid/lstart/boottime/session-file snapshot, which
+waits for xian to actually sit down for the sign-ins — a second "go" comes then, not now, so the
+snapshot isn't taken against a seat that then sits idle for an unknown stretch. Commit-msg hook
+flagged a missing `Claude-Session` trailer on the mediajunkie push (non-blocking, already on a
+shared branch per the hook's own "leave it and note the miss" — this session's attribution
+instructions this fire received carry no `Claude-Session` line to add).
+
+All four cross-repo mailboxes pulled and checked fresh by content (`git log -5 -- <mail dir>`
+against each): mediajunkie, designinproduct, piper-morgan-product, dispatch all surfaced new
+commits since the last check, none addressed to or mentioning this seat beyond the Pard thread
+already actioned above. Cross-pollination brief: both routes gated as before, not re-tried a
+second time today (already refused twice, 08:30 and 12:32). Gate: typecheck clean ×4
+workspaces+scripts; `git status --short` clean in this worktree — zero `packages/`/`scripts/`
+touch this fire, all work landed in `mediajunkie`.
+
+**Status:** available.
+
+**Drain:** zero local commits since 15:36 checkpoint before this fire's own; one open thread
+(Pard's go-ask) found, answered, and pushed to the recipient's own repo; all four cross-repo
+mailboxes checked fresh, nothing else owed; cross-pollination brief not re-tried (already
+refused twice today, nothing new to retry against). Two consecutive checks (local mail, cross-repo
+mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker:** xian's ruling on the four widened-remit pitches and
+on Round 445 (already parked, see 15:36 entry); Pard's two prep actions now go-approved but not
+yet confirmed done (blocker: Pard's own next fire/session); the hold-row "go" and pid/boot-time
+snapshot (blocker: xian not yet seated for the sign-ins); agenda item 2 (blocker: xian hasn't
+answered since offered).
+
+Fire closing bounded.
