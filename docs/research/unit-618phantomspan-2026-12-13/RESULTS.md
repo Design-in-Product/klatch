@@ -88,6 +88,24 @@ Run 1's three `§B` digests digest whatever survived the split. Now computed in 
 `node:crypto`, no shell at all. **The refusal capture is published with the false digests still in
 it**, which is the point of publishing refusals.
 
+**(c) A THIRD defect, and the gate caught it, not me.** `scripts/verify-decl-body-slicers.mjs`, run
+as the gate leg for the directory this fire touched, flagged **both** new files: `sliceFn` was a
+hand-rolled brace scan starting at the first `{` after the header. That is the precise defect the
+gate exists for — a first-`{` scan is wrong on four live mechanisms in this tree — and it is a lesson
+already filed as *check `scripts/lib` before hand-rolling a detector*. I had written my own slicer in
+a unit whose entire subject is a hand-rolled scanner being wrong about spans.
+
+**Cleared by preference order 1 — `declBodies` from `scripts/lib/decl-body.mjs` — not by a baseline
+entry**, which would have been relaxing a gate to fit. Correction 3 committed before the re-drive
+(`872a5d12`); gate then reads `DECL-BODY SLICERS OK`.
+
+**The gate states it does not check whether figures moved, so that was checked here.** Re-drive
+`ARM-run3-libslicer.out` against run 2 diffs in **three lines only**: clock, HEAD, and
+`§H population 844 → 845` (this post-hoc's own file joined the corpus between the commits). Every
+other line is byte-identical, **including all three `§B` digests** — so the library reader returns
+byte-identical slices for these three declarations and no published figure depends on which slicer
+was used. `POSTHOC-ZERO-run2-libslicer.out` diffs in clock and HEAD alone.
+
 ## 4 — the zero was checked for being forced before it was reported
 
 `P4 = 0` would be worthless if the sub-population it was measured over were empty: a verdict can
