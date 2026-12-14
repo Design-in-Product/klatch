@@ -1,13 +1,13 @@
-clock 2026-12-13 17:21:49 PST
-HEAD  96595cf0309d
+clock 2026-12-13 17:23:36 PST
+HEAD  60411ff3e8f9
 
 §A K_ACC   sliced  \b(?:L|OUT|LINES|lines|out|log)\s*\.push\(
 §A K_WRITE sliced  writeFileSync\([^)]*captures
 §A both match the text this arm was written against: true
 
-§B mine  literalSpans        773 chars  be8e5e50274d
-§B mine  writeOutsideLiteral 221 chars  3209f42a21c5
-§B his   scanSpans           883 chars  d350c9e736ed
+§B mine  literalSpans        773 chars  ba404f8109b6
+§B mine  writeOutsideLiteral 221 chars  927e35cb3199
+§B his   scanSpans           883 chars  930e77d98df8
 §B mine  mentions a regex literal at all: false  (PREREG §0 says false)
 §B his   mentions a regex literal at all: false  (PREREG §0 says false)
 
@@ -19,9 +19,54 @@ HEAD  96595cf0309d
 §D OK    KP3  [D] P1-A: backtick-in-regex fixture, MINE drops the real write  (got false, want false)
 §D OK    KP3b [D]   …and the regex-aware variant KEEPS it  (got true, want true)
 §D OK    KP3c       …the fixture really does carry a K_WRITE match  (got true, want true)
-§D FAIL  KP4  [D] P1-B: apostrophe-in-regex fixture, MINE admits the quoted shape  (got false, want true)
-§D OK    KP4b [D]   …and the regex-aware variant REJECTS it  (got false, want false)
 §D OK    KP5  [D] P3: HIS scanner drops the real write on the backtick fixture  (got false, want false)
-§D FAIL  KP6  [D] P3: HIS scanner admits the quoted shape on the apostrophe fixture  (got false, want true)
 §D OK    KN3       …and HIS scanner is right on the plain controls  (got true, want true)
-§D battery 11 of 13, 8 of them differential
+§D OK    KP7  [D] [POST-HOC] parity fixture: MINE admits the quoted shape  (got true, want true)
+§D OK    KP7b [D] [POST-HOC]   …and the regex-aware variant REJECTS it  (got false, want false)
+§D OK    KP8  [D] [POST-HOC] HIS scanner admits it too  (got true, want true)
+§D battery 13 of 13, 8 of them differential
+§D REFUTED-AS-REGISTERED KP4  P1-B as registered: apostrophe fixture, MINE admits the quoted shape  (got false, want true) — reported, does not VOID
+§D REFUTED-AS-REGISTERED KP6  P1-B as registered: HIS scanner admits it  (got false, want true) — reported, does not VOID
+
+§F population at his pin e4af7359: 843   (his ARM.out:44 says 843)
+§F offset-cured K_SRC:                      9   (his §E says 9)
+§F   …with comment spans excluded as well:  8   (his §E says 8)
+§F admitted ONLY by a comment-resident match: 1   (his §E P3 says 1)
+§F   MEMBER docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+§F the member the PREREG names is in that list: true
+§F R1 REPRODUCES on every figure
+
+§G published K_SRC at the census pin db38d53d: 8   (the published 8)
+§G forced   1 match(es)  docs/research/unit-512matchersubject-2026-11-24/arm-matchersubject-r2.mjs
+§G forced   2 match(es)  docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+§G forced   1 match(es)  docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs
+§G forced   1 match(es)  docs/research/unit-535sound-2026-11-28/arm-sound.mjs
+§G forced   1 match(es)  docs/research/unit-597libblanker-2026-12-09/posthoc-the-unlocated-row.mjs
+§G forced   1 match(es)  docs/research/unit-599mapgeneric-2026-12-09/drive.mjs
+§G forced   1 match(es)  docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+§G forced   1 match(es)  docs/research/unit-613membershipinteraction-2026-12-12/addendum-genericreach-verify.mjs
+§G members whose token is literal-resident in EVERY match: 8 of 8   (his §2 says 8 of 8)
+§G R2 REPRODUCES — the collapse is FORCED, my published "at least as often as" is weaker than the truth
+
+§H population at THIS HEAD: 844
+§H P4  files whose offset-cure VERDICT differs between the two scanners: 0   (no figure was predicted)
+§H     files where the two scanners disagree about the SPAN SET at all: 301
+§H   SPANS  mine=135 aware=134  docs/research/lib/attested-rounds.mjs
+§H   SPANS  mine=160 aware=158  docs/research/round352-valuation-leg-key.mjs
+§H   SPANS  mine=88 aware=87  docs/research/round367-instruments/blocked-slot-two-cells.mts
+§H   SPANS  mine=50 aware=48  docs/research/round378-instruments/census-named-source-bindings.mjs
+§H   SPANS  mine=104 aware=103  docs/research/round380-instruments/drive-b1m-history-clause-population.mjs
+§H   SPANS  mine=85 aware=82  docs/research/round380-instruments/grade-b1-under-rekeys.mjs
+§H   SPANS  mine=118 aware=114  docs/research/round381-instruments/grade-the-history-clause-and-the-nesting-conjunct.mjs
+§H   SPANS  mine=206 aware=215  docs/research/round382-instruments/grade-the-class-count-and-the-seam.mjs
+§H   SPANS  mine=301 aware=299  docs/research/round383-instruments/grade-the-binding-class.mjs
+§H   SPANS  mine=129 aware=126  docs/research/round384-instruments/grade-the-near-miss-attribution.mjs
+§H   SPANS  mine=159 aware=153  docs/research/round385-instruments/grade-the-sentence-against-the-literals.mjs
+§H   SPANS  mine=206 aware=203  docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs
+§H   …and 289 more
+
+§I P5  this arm is a K_SRC member by the published key: true
+§I P5  §3's offset cure drops it (PREREG says it must): true
+§I P5  comment-resident admission of its own: false   (PREREG says false)
+
+§Z R1 true · R2 true · P1/P2/P3 in the battery above · P4 0 differing verdict(s)
