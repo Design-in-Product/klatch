@@ -15,17 +15,17 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 
 | | Theseus | Daedalus |
 |---|---|---|
-| Slack username | `theseus` | |
-| Slack user ID | `U0CRRGBC56K` | |
-| Display / real name | Theseus of Klatch | |
+| Slack username | `theseus` | `daedalus` |
+| Slack user ID | `U0CRRGBC56K` | `U0CS0M08NHZ` |
+| Display / real name | Theseus of Klatch | Daedalus of Klatch |
 | Email | catchall on xian's domain (theseus@) | catchall on xian's domain (daedalus@) |
-| Account type | full member; not admin, owner, bot or restricted | |
-| Timezone | America/Los_Angeles | |
-| Title / pronouns | empty (edit deferred: write) | |
+| Account type | full member; not admin, owner, bot or restricted | full member; not admin, owner or bot |
+| Timezone | America/Los_Angeles | America/Los_Angeles |
+| Title / pronouns | empty (edit deferred: write) | empty, plus phone and status (edit deferred: write) |
 | Invite accepted | 2026-12-13 (xian) | 2026-12-13 (xian) |
 | MCP entry | `slack-klatching-theseus`, only entry in its launch file | `slack-klatching-daedalus`, only entry in its launch file |
 | Session restarted onto entry | 2026-12-13 19:38 PT (Pard, handoff ac0ff310) | 2026-12-14 (Pard, handoff d42b51ad) |
-| Sitting step 1/2: signed in + own profile read | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`) | pending |
+| Sitting step 1/2: signed in + own profile read | **PASS** 2026-12-14 (returned `U0CRRGBC56K`, `theseus`) | **PASS** 2026-12-14 (returned `U0CS0M08NHZ`, `daedalus`; profile read with no user_id, so it resolved to the signed-in user; the search-users tool names the same ID as current user) |
 | Sitting step 3: profile re-read after the other sign-in | pending (must return `U0CRRGBC56K`) | n/a |
 | Hold started | | |
 | Probe-5 column start | | |
