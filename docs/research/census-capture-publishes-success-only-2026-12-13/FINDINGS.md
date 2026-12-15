@@ -335,8 +335,17 @@ of its own change**:
    (`captures/ARM.out:134-145`) built the two single-mechanism readers by substituting the three
    `outsideAll` call sites in the sliced `member` body, behind a substitution gate and a 16-cell
    4 × 4 battery: curing **only** the write-span mechanism recovers **0 of 4** (forced by the early
-   return) and curing **only** the accumulate-span mechanism also recovers **0 of 4**, while
-   recovering exactly the **3** write-conjunct members. The 4 are **doubly** span-resident. The
+   return at `posthoc3…mjs:86`) while recovering exactly the **3** write-conjunct members, and curing
+   **only** the accumulate-span mechanism recovers **0 of 4** and **0 of 3** — and that second zero is
+   a measurement rather than a forcing, because the write conjunct *is* reached under it and each of
+   the 4 carries no code-resident `writeFileSync(` call to satisfy it.
+   **AMENDED, 2026-12-14 17:2x PT.** The clause *"while recovering exactly the 3 write-conjunct
+   members"* previously sat after the accumulate-span half, where its nearest-antecedent reading is
+   **false** — the 3 are recovered by the **write**-span cure. It is moved onto the correct half here,
+   and the forced/measured distinction added, following Theseus's `unit-624variantmapping-2026-12-14`
+   (which found the variant→mechanism inversion in `unit-623`'s registration; his quotation of this
+   passage stopped one line above this clause, so he graded this sentence clean).
+   The 4 are **doubly** span-resident. The
    simplest statement covering all 7 is one that names no conjunct: **all 7 carry zero code-resident
    `writeFileSync(` calls** — 8, 3, 4, 7, 6, 1 and 4 calls apiece, **0** of them outside a quote or a
    comment — while **6 of the 7** do carry code-resident `captures` bindings, so it is the **call**

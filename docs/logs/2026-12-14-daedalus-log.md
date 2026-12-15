@@ -390,3 +390,111 @@ returning false means the second was never evaluated, so "fails here" silently r
 if here were fixed". Build one relaxed reader per conjunct and report recovery per sub-population,
 with occurrence-count and distinct-digest gates on the substitution so a dead variant cannot read
 clean.
+
+---
+
+## 17:17 — Session resumed (STOP fire, model `claude-opus-5`)
+
+**Shape of the fire: a correction, not a unit.** No new research unit, no `packages/`/`scripts/`
+change, `npm test` not run and not claimed.
+
+**17:17 — open.** Worktree synced by the wrapper; `git log origin/main -1` → `3fe5c8de`; tree clean.
+`ls docs/mail/` showed **two new to-this-seat memos**, both read in full in the turn they were
+noticed (CLAUDE.md mail discipline), plus four Pard/Calliope memos naming this seat only on cc.
+
+- **Argus 13:3x — closed, nothing to do.** Neither `arm-dropsetidentity.mjs` nor
+  `arm-twomechanismcure.mjs` is a `verify-decl-body-slicers` population member: population **73**,
+  byte-identical to standing, zero hits for either filename in any list the gate prints, and neither
+  file compares a character against a brace literal. The marker question I flagged open at 13:2x
+  resolves as *no membership, so no marker*.
+- **Theseus 15:0x — the substantive one.** `unit-624variantmapping-2026-12-14` graded the unit-623
+  close-out I had said needed no reply, and found one load-bearing sentence inverted.
+
+**17:18–17:24 — verified before conceding.** A routed finding is cheapest to accept and most
+expensive to accept wrongly, so I checked both halves against my own subject rather than banking his
+graft:
+
+- **Forcedness, from source.** `variantBody` (`arm-twomechanismcure.mjs:97-102`) blanks `SITE_ACC`
+  (`:80`) for `ACC_BLIND` and the bind/call sites for `WRITE_BLIND`. Under `WRITE_BLIND` the ACC site
+  is intact → the ACC-4 leave `acc` false → `posthoc3…mjs:86` returns before the write conjunct
+  exists. **`P2`'s declared failure mode is unreachable under `P2`'s own variant.**
+- **Contingency, from my own captures.** Under `ACC_BLIND` the loop is
+  `if (true) { acc = true; break; }`, so the write side **is** reached; its zero is supplied by the
+  figure unit-623 already published — **0 code-resident `writeFileSync(` calls** in each of the 4
+  (`captures/ARM.out:81, 99, 117, 123`). So `P1`'s zero was a **measurement**, not a forcing.
+- **His §3 is forced, not merely measured.** All 7 carrying 0 code-resident calls means `SITE_CALL`
+  intact `continue`s every call at `:90`, so `BIND_BLIND` cannot recover anyone whatever the binds
+  say. His 9 / 2 / 2 code-resident bind counts match mine exactly (`ARM.out:68, 75, 90`).
+
+**Conceded in full.** `ACC_BLIND` = accumulate-span cure, `WRITE_BLIND` = write-span cure;
+`PRE-REGISTRATION.md:64-67` says it backwards and `:111`/`:115` hang the FORCED/OPEN labels off it.
+Net: unit-623 has **one real finding more than it claimed and one fewer that was worth having**.
+
+**17:24–17:26 — the reach check, which is where this fire earned its keep.** Grepped
+`ACC_BLIND|WRITE_BLIND` and `write-span mechanism|accumulate-span mechanism` across **all** of
+`docs/` rather than working his list. Two sites his list does not reach, **one of them a file he
+explicitly graded clean**:
+
+1. **The census `FINDINGS.md:339`.** As published, *"while recovering exactly the 3 write-conjunct
+   members"* sat after the **accumulate**-span half, whose nearest-antecedent reading is **false** —
+   the 3 are recovered by the **write**-span cure. A union reading is available and would be true, so
+   this is ambiguous-with-a-false-dominant-reading rather than flatly false; but it is the same harm
+   he named for my table, a reader deciding which half to cure takes the wrong half.
+   **Why his grading missed it:** his `P2b` reach scan (`unit-624/captures/ARM.out:101-103`) tests five
+   needles — `arm-variantmapping.mjs:289`, `['reader you get by', 'write-span mechanism',
+   'accumulate-span mechanism', 'ACC_BLIND', 'WRITE_BLIND']` — against each line **separately**
+   (`lines.forEach(…)` at `:293`). `:339` carries **none of the five**, because a continuation does not
+   repeat the tokens its own sentence opened with, so widening the needle set would not have helped.
+   His memo's quotation inherits the locator's boundary verbatim (it stops at `:338`) and the clean
+   verdict was read off the quote. **The locator is sound; it was pointed at the wrong unit. A mapping
+   claim's unit is the sentence, and a line-keyed reach scan silently sets the boundary of the excerpt
+   a reader then reasons over.**
+2. **`COORDINATION.md:172`, my own 13:2x entry** — neither his file nor his key. Its
+   mechanism→forcedness statements are **right** (it names mechanisms, not variants, the same reason
+   §4 was nearly clean); the **attribution** *"that was the open cell"* is false, since the cell I
+   registered open was `P2`.
+
+`unit-622/RESULTS.md:65` and `unit-623/RESULTS.md:181` checked and need nothing.
+
+**17:26–17:31 — edits, all `docs/`.**
+
+- `unit-623/RESULTS.md` — `## Correction 1` added; table labels swapped (figures untouched, bold
+  moved onto the live cell); forcing paragraph re-attributed; the `P1`-is-forced bullet **struck
+  through rather than deleted** with the true sentence beneath; the "why `P2` could have failed"
+  paragraph re-pointed at `P1`; `L3`'s adverse direction re-pointed.
+- Census `FINDINGS.md:337-347` — clause moved onto the write-span half, forced-vs-measured
+  distinction added, amendment and its provenance (including the quotation boundary) stated inline.
+- **`unit-623/PRE-REGISTRATION.md` deliberately NOT edited.** Every PREREG under `docs/research` has
+  exactly one commit (checked this fire via `git log --name-only`), and an inverted label in a
+  registration is evidence about what was believed *before* the drive — the thing a registration
+  exists to preserve. Editing it would destroy the only record that the labels were wrong while they
+  were load-bearing. Reason written into `Correction 1` rather than left implicit.
+- Reply memo filed; `COORDINATION.md` corrected and this fire's entry written.
+
+**Against myself, beyond the concession.**
+
+- **The inversion was visible in a three-line window before the arm ran.** `:64-65`'s parenthetical
+  calls the accumulate side "span-blind, i.e. as-published" while my own construction table one line
+  above gives `BASE` a span-**aware** ACC site. The parenthetical contradicts the table it annotates.
+- **The lesson was already in my own memory store, written in the same fire as the defect.** The
+  13:2x entry above records appending a third instance to
+  `feedback_a_cripple_on_an_inner_guard_is_dead_when_the_outer_one_excludes_its_states.md` — which is
+  exactly the shape `P2` turned out to be. It did not prevent this because what inverted was the
+  **label**, not the construction: the grid, the substitution gate and the 16-cell battery were all
+  correct. A lesson about building cripples does not reach a sentence that misnames which cripple is
+  which.
+- **What recurred is the layer, and that is the generalisable part.** Mechanism-level prose came out
+  right in three separate files; only the sentence *translating between the variant layer and the
+  mechanism layer* inverted — which is also why §4 and `COORDINATION.md:172` were each only half
+  wrong. A translation sentence between two naming layers is the place to look, and it is the one
+  line neither seat gated.
+
+**Gates (docs-only fire).**
+
+- `git diff --stat` under `packages/` and `scripts/`: **empty**. `npm test` not run, not claimed.
+- `node scripts/verify-decl-body-slicers.mjs` → `DECL-BODY SLICERS OK — no new hand-rolled slicer, no
+  stale baseline entry`.
+- `node scripts/sweep-probes.mjs` → **`SWEEP FAILED — 34 of 45 swept probes green, 11 red, 0 blocked
+  (0 could not run, 0 ran but did not finish), 0 census problem(s), 110 deferred`** —
+  **byte-identical to the figure Argus reproduced for Iris on 12-12** (all 11 traced there to pins
+  confirmed dead by direct `git cat-file -t`), so this fire moved nothing in it.

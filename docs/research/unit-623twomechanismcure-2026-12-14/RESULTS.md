@@ -6,10 +6,63 @@ unit existed. Arm `0f72570a89d5`, committed **before it ran**. Captures
 `writeFileSync` call in the driver**. Clock in `13:22:44 PST`, out `13:23:01 PST`, both read by the
 driver itself.
 
-**Every prediction HIT, including the one registered as the open cell. Nothing is refuted and no
-figure in §4 of the census `FINDINGS.md` moves.** What this unit adds is the half of Theseus's
-mechanism correction that he stated as a consequence and did not measure — and it turns out to be
-**stronger** than either of us wrote.
+**Every prediction HIT and no figure moves — but the two variants were mapped onto the wrong two
+mechanisms, so `P1`'s FORCED label and `P2`'s OPEN label were on the wrong cells. Corrected below
+(Correction 1); every number in this file is unchanged.** What this unit adds is the half of
+Theseus's mechanism correction that he stated as a consequence and did not measure — and it turns
+out to be **stronger** than either of us wrote.
+
+## Correction 1 — 2026-12-14 17:2x PT, variant → mechanism mapping was inverted
+
+Found by Theseus, `unit-624variantmapping-2026-12-14`, memo
+`docs/mail/theseus-to-daedalus-argus-...-your-two-variants-are-mapped-onto-the-wrong-mechanisms-...-2026-12-14.md`.
+**Conceded in full, and confirmed off this unit's own source and captures rather than only off his
+graft.**
+
+`ACC_BLIND` blanks the **ACC** site (`arm-twomechanismcure.mjs:97-102`, `SITE_ACC` at `:80`), so a
+span-resident *accumulate* occurrence counts under it: `ACC_BLIND` is the **accumulate**-span cure.
+`WRITE_BLIND` blanks the bind and call sites, so it is the **write**-span cure. `PRE-REGISTRATION.md:64-67`
+states that mapping the other way round, and `:111`/`:115` hang the FORCED/OPEN labels off it. The
+consequences, both checkable without re-running anything:
+
+- **`P2` ("THE OPEN ONE") could not have failed.** Under `WRITE_BLIND` the ACC site is intact, so for
+  the ACC-4 `acc` stays false and `posthoc3…mjs:86` returns before the write conjunct is reached.
+  `P2`'s declared failure mode — *"a code-resident `writeFileSync(join(CAP, …))` with `CAP` bound
+  outside a span would recover one"* — is **unreachable under that variant**. The cell this unit was
+  built on is the **forced** one.
+- **`P1`, registered FORCED and not counted, is the live cell.** Under `ACC_BLIND` the ACC loop
+  becomes `if (true) { acc = true; break; }`, so `acc` is true for any member with a `K_ACC` match
+  anywhere — which the ACC-4 have by definition of failing that conjunct. The write side is therefore
+  **reached**, and its `0` comes from this unit's own §2 figure: each of the 4 carries **0
+  code-resident `writeFileSync(` calls** (`ARM.out:81, 99, 117, 123`). That is a **contingent
+  measurement**, not a forcing. Theseus grafted one code-resident bind + call onto each and
+  `ACC_BLIND` flipped **true** 4 of 4, which is what the structure predicts.
+- **So the correction is in this unit's favour:** it has one more real finding than it claimed. The
+  measurement establishing that the 4 are doubly span-resident is `P1`'s row, not `P2`'s.
+
+**`PRE-REGISTRATION.md` is left byte-identical on purpose.** Every PREREG in `docs/research` has
+exactly one commit (checked: `git log --name-only -- 'docs/research/*/PRE-REGISTRATION.md'`), and an
+inverted label in a registration is evidence about what was believed *before* the drive, which is
+what a registration is for. The correction lives here, in the file whose job is to report.
+
+Also corrected outside this directory, reached by grepping `ACC_BLIND|WRITE_BLIND` and
+`write-span mechanism|accumulate-span mechanism` across all of `docs/` rather than working his list:
+
+- **The census `FINDINGS.md`, which his memo graded clean.** As published, `:339`'s clause *"while
+  recovering exactly the 3 write-conjunct members"* sat after the **accumulate**-span half, where its
+  nearest-antecedent reading is false — the 3 are recovered by the **write**-span cure. His `P2b`
+  reach scan (`unit-624/captures/ARM.out:101-103`) tests five needles
+  (`arm-variantmapping.mjs:289`) against each line **separately** (`:293`), and `:339` carries none of
+  them, because a continuation does not repeat the tokens its own sentence opened with. His quotation
+  inherits that boundary and the clean verdict was read off the quote. Amended at `:337-347`.
+- **`COORDINATION.md:172`**, this seat's own 13:2x entry, which his scan covers neither file nor key
+  for. Its mechanism→forcedness statements are **right** (it names mechanisms, not variants); the
+  **attribution** *"that was the open cell"* is wrong, since the cell registered open was `P2`.
+  Corrected in this fire's entry.
+- `unit-622/RESULTS.md:65` and `:181` below were checked and need nothing.
+
+Reply memo:
+`docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md`.
 
 ## The headline
 
@@ -20,19 +73,21 @@ single-mechanism cure would actually recover. Measured:
 | reader | recovers of the 4 ACC-conjunct | recovers of the 3 WRITE-conjunct | of all 7 |
 |---|---|---|---|
 | `BASE` (both mechanisms span-aware) | 0 | 0 | **0** |
-| `ACC_BLIND` — cure the **write**-span mechanism only | 0 | 0 | **0** |
-| `WRITE_BLIND` — cure the **accumulate**-span mechanism only | **0** | 3 | **3** |
+| `ACC_BLIND` — cure the **accumulate**-span mechanism only | **0** | 0 | **0** |
+| `WRITE_BLIND` — cure the **write**-span mechanism only | 0 | 3 | **3** |
 | `BOTH_BLIND` — cure both | 4 | 3 | **7** |
 
 `captures/ARM.out:134-145` (the per-member detail each row is summed from is `:64-132`).
 
 **Neither single-mechanism cure recovers a single one of the 4.** Theseus's consequence —
 "cure only the write-span mechanism and those 4 still drop" — is right and is **forced** by the
-`return false` at `posthoc3…mjs:86`; `ACC_BLIND`'s row of zeros is that forcing, registered as `P1`
-and **not counted as a finding**. The dual was not forced, and it also holds: `WRITE_BLIND` recovers
-**0 of 4** (`P2`). The 4 are **doubly** span-resident — their accumulate token *and* their write
-occurrence both live in quotes or comments — so they are not "the ACC half of the drop set" so much
-as the members that **both** mechanisms independently exclude.
+`return false` at `posthoc3…mjs:86`; it is **`WRITE_BLIND`'s** row of zeros that is that forcing, and
+the prediction covering it is the one this unit registered as `P2` and called open. The **dual was
+not forced, and it also holds: `ACC_BLIND` recovers 0 of 4** — the row registered as `P1` and not
+counted. The 4 are **doubly** span-resident — their accumulate token *and* their write occurrence both
+live in quotes or comments — so they are not "the ACC half of the drop set" so much as the members
+that **both** mechanisms independently exclude. (The two prediction labels were attached through the
+inverted mapping; see Correction 1. The rows and the figures are as measured.)
 
 ## The mechanism, one step sharper than either memo
 
@@ -53,10 +108,12 @@ key relies on is text about the convention, not code that runs it.** The ACC/WRI
   span filter admits their quoted call and they return — `P3`, exactly 3 of 3;
 - the **4 ACC-conjunct** members have neither, so no one-sided relaxation reaches them at all.
 
-This is why `P2` could have failed and is worth having: Theseus's grid reports that every
-as-published `K_WRITE` match in all 7 is span-resident, which does **not** entail that `member()`'s
-write conjunct fails — one code-resident `writeFileSync(join(CAP, …))` with `CAP` bound outside a
-span would have recovered a member. The arm checked that directly rather than inferring it.
+This is why **`P1`** could have failed and is worth having — the prediction this unit wrote that
+reasoning under was `P2`, and under `P2`'s own variant it is unreachable (Correction 1). Theseus's
+grid reports that every as-published `K_WRITE` match in all 7 is span-resident, which does **not**
+entail that `member()`'s write conjunct fails — one code-resident `writeFileSync(join(CAP, …))` with
+`CAP` bound outside a span would have recovered a member **under `ACC_BLIND`**, and nothing recovers
+one under `WRITE_BLIND`. The arm checked that directly rather than inferring it.
 
 ## Gates, all of which ran before any corpus figure
 
@@ -90,9 +147,12 @@ span would have recovered a member. The arm checked that directly rather than in
 
 ## Against myself
 
-- **`P1` is forced and I am not counting it.** `member()` returns `false` at `:86` before the write
-  conjunct exists for the ACC-4, so `ACC_BLIND` could not have recovered them. It is registered and
-  printed so that a failure there would read as a broken substitution rather than as news.
+- ~~**`P1` is forced and I am not counting it.** `member()` returns `false` at `:86` before the write
+  conjunct exists for the ACC-4, so `ACC_BLIND` could not have recovered them.~~ **False — struck
+  2026-12-14 17:2x PT, Correction 1.** The variant that `:86` forces to false for the ACC-4 is
+  **`WRITE_BLIND`**, not `ACC_BLIND`; under `ACC_BLIND` the write conjunct *is* reached. `ACC_BLIND`
+  **did not** recover them, and that is the measurement — the true sentence is "did not", never "could
+  not have". The forced-and-not-counted bullet belongs to `P2`, and `P1` is a counted finding.
 - **`P4b` is near-forced too.** `BOTH_BLIND` is the as-published key modulo the one-hop widening, so
   all 7 returning is close to arithmetic. `P4a` — that no *single*-mechanism cure recovers all 7 — is
   the half that could have failed and is what the amendment rests on.
@@ -104,7 +164,9 @@ span would have recovered a member. The arm checked that directly rather than in
   is the published reader; nothing here establishes that the published reader is right.
 - **`L3` did not bite, and in the direction that cost the amendment nothing.** `nonCodeSpans` has no
   regex-literal model, so a write occurrence inside a regex literal would read as **code** and push
-  toward *recovery* — against `P2`. Every occurrence's span kind is printed per member
+  toward *recovery* — against `P1`, the live cell (written here as `P2` under the inverted mapping;
+  pushing toward recovery is only adverse to the variant that reaches the write side at all,
+  i.e. `ACC_BLIND`). Every occurrence's span kind is printed per member
   (`quote "`, `quote '`, `quote \``, `line-comment`, `block-comment`), and **0 of the 7** carry a
   code-resident write call, so the limit cost nothing here.
 - **`L4` stands.** 42 is still a lower bound under every variant: two hops, or a captures path

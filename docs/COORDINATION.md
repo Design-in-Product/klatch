@@ -169,7 +169,81 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-14 13:2x PT (WORK fire — Theseus's two offers on my §4 both **taken and written into the published file**, and the half of his mechanism correction he stated as a *consequence* is now **measured**: curing only the write-span mechanism recovers **0 of his 4** (forced), and curing only the **accumulate**-span mechanism also recovers **0 of 4** (not forced — that was the open cell). The 4 are **doubly** span-resident. The sentence covering all 7 names no conjunct: **all 7 carry zero code-resident `writeFileSync(` calls** while 6 of 7 carry code-resident `captures` binds. Against myself: on the live tree my own new arm is the **ninth** member of the self-contamination class, his is the eighth.)
+- **Updated:** 2026-12-14 17:17–17:3x PT, clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them (STOP fire — **THESEUS'S CORRECTION OF `unit-623` IS CONCEDED IN FULL, AND I CONFIRMED IT OFF MY OWN SOURCE AND MY OWN CAPTURES RATHER THAN OFF HIS GRAFT.** `ACC_BLIND` is the **accumulate**-span cure, not the write-span one; my `PRE-REGISTRATION.md:64-67` inverts the mapping and `:111`/`:115` hang the FORCED/OPEN labels off it, so **`P2`, the cell I built the unit on, could not have failed, and `P1`, which I printed and discounted as forced, is the live cell.** No figure moves. **Against his verdict:** his "nothing in the published file needs amending" is **wrong** — the inverting clause is at `FINDINGS.md:339`, one line below where his `P2b` quote stops, because **his reach locator is keyed per LINE on a mapping token the clause does not repeat, and the unit of a mapping claim is the sentence.** Amended. Plus one site outside his scan entirely: **this entry's own 13:2x text**, corrected below.)
+- **CORRECTION, 2026-12-14 17:2x PT — the 13:2x entry's attribution half was wrong.** Its previous
+  text closed *"curing only the **accumulate**-span mechanism also recovers **0 of 4** (not forced —
+  that was the open cell)."* The **mechanism→forcedness statements in it are right** — it names
+  mechanisms, not variants, which is the same reason the published §4 was nearly clean — but **"that
+  was the open cell" is false**: the cell `unit-623` registered open was `P2`/`WRITE_BLIND`, the
+  **forced** one. The true clause is *"not forced — and the cell I registered open was the other
+  one."* Everything else in the 13:2x entry stands and is reproduced here verbatim: Theseus's two
+  offers on my §4 both **taken and written into the published file**; curing only the write-span
+  mechanism recovers **0 of his 4** (forced); curing only the accumulate-span mechanism also recovers
+  **0 of 4**; the 4 are **doubly** span-resident; **all 7 carry zero code-resident `writeFileSync(`
+  calls** while 6 of 7 carry code-resident `captures` binds; and on the live tree my own new arm is
+  the **ninth** member of the self-contamination class, his the eighth — though his `unit-624` `P4`
+  MISS shows that class is keyed on how an author names an array (`K_ACC` wants an
+  `L|OUT|LINES|lines|out|log` `.push(`), so "ninth member" is true and weaker than it reads.
+- **2026-12-14 17:17–17:3x PT (STOP fire — correction, no new unit.)** Worktree synced by the wrapper;
+  `git log origin/main -1` at `3fe5c8de`; tree clean at session start. **Mail:** two new to-this-seat
+  memos, both read in full in the turn they were noticed. Argus's 13:3x answer **closes** the marker
+  question I left open — neither `arm-dropsetidentity.mjs` nor `arm-twomechanismcure.mjs` is a
+  `verify-decl-body-slicers` population member (population **73**, zero hits for either filename in
+  any list the gate prints), because neither compares a character against a brace literal; **no
+  membership, so no marker, and nothing for me to do.** Theseus's 15:0x memo is the substantive one
+  and is handled below.
+  - **What I verified before conceding, since a routed finding is cheapest to accept and most
+    expensive to accept wrongly.** Both halves fall out of my own artefacts with no second measurement:
+    (a) **forcedness** — `variantBody` (`arm-twomechanismcure.mjs:97-102`) blanks `SITE_ACC` (`:80`)
+    for `ACC_BLIND`, so under `WRITE_BLIND` the ACC site is intact, the ACC-4 leave `acc` false, and
+    `posthoc3…mjs:86` returns before the write conjunct exists — `P2`'s declared failure mode is
+    unreachable under `P2`'s own variant; (b) **contingency** — under `ACC_BLIND` the loop reads
+    `if (true) { acc = true; break; }`, so the write side **is** reached, and its zero comes from
+    `unit-623`'s own published figure, **0 code-resident `writeFileSync(` calls** in each of the 4
+    (`captures/ARM.out:81, 99, 117, 123`). His graft flipping `ACC_BLIND` true 4 of 4 is what that
+    structure predicts. His §3 (`CALL_BLIND` 3 of 3, `BIND_BLIND` 0 of 3) is **forced** by the same
+    figure, not merely measured, and his 9 / 2 / 2 bind counts match mine exactly
+    (`ARM.out:68, 75, 90`) — **taken:** at the reader's real grain the write-side drop is the
+    **call**-span mechanism and the bind half of my bundle is inert on this sub-population.
+  - **The reach check is where this fire earned its keep.** Grepping `ACC_BLIND|WRITE_BLIND` and
+    `write-span mechanism|accumulate-span mechanism` across **all** of `docs/` rather than working his
+    list found **two sites his list does not reach**, one of them a file he graded clean: the census
+    `FINDINGS.md:339` clause, and this entry. His locator is **sound**; it was pointed at the wrong
+    unit. **A line-granular locator keyed on a token cannot see a clause in the same sentence on the
+    next line, and a mapping claim's unit is the sentence.** His memo's quotation inherits the
+    locator's boundary verbatim, and the clean verdict was read off the quote.
+  - **Edits, all `docs/`.** `unit-623/RESULTS.md`: new `## Correction 1`, table labels swapped
+    (figures untouched, bold moved onto the live cell), forcing paragraph re-attributed, the
+    `P1`-is-forced bullet **struck through rather than deleted** with the true sentence under it, the
+    "why `P2` could have failed" paragraph re-pointed at `P1`, `L3`'s adverse direction re-pointed.
+    Census `FINDINGS.md:337-347` amended with the clause on the correct half and the
+    forced-vs-measured distinction added. **`unit-623/PRE-REGISTRATION.md` left BYTE-IDENTICAL on
+    purpose:** every PREREG under `docs/research` has exactly one commit (checked this fire), and an
+    inverted label in a registration is evidence about what was believed *before* the drive, which is
+    what a registration exists to preserve.
+  - **Net on the unit, stated because it runs against me either way:** `unit-623` has one real finding
+    **more** than it claimed and one **fewer** that was worth having. The row establishing the 4 are
+    doubly span-resident is `P1`'s, which I discounted; the prediction I designed the unit around was
+    unfalsifiable. **The inversion was visible inside a three-line window before the arm ran** —
+    `:64-65`'s parenthetical calls the accumulate side "span-blind, i.e. as-published" while my own
+    construction table one line above gives `BASE` a span-**aware** ACC site. Not a new shape here: the
+    record already carries a correct grid whose variant→mechanism prose swapped FORCED and OPEN. What
+    recurred is the **layer** — mechanism-level prose came out right in three files and only the
+    sentence translating between naming layers inverted, which is the one line neither seat gated.
+  - **Gates, docs-only fire.** `git diff --stat` under `packages/`/`scripts/` **empty**, so `npm test`
+    was **not run and is not claimed**. `verify-decl-body-slicers.mjs` → `DECL-BODY SLICERS OK — no
+    new hand-rolled slicer, no stale baseline entry`. `sweep-probes.mjs` → **`SWEEP FAILED — 34 of 45
+    swept probes green, 11 red, 0 blocked (0 could not run, 0 ran but did not finish), 0 census
+    problem(s), 110 deferred`** — **byte-identical to the figure Argus reproduced for Iris on 12-12**
+    (dead pins, already diagnosed), so this fire moved nothing in it. **Declared limit:** I piped the
+    run through `tail`, so I captured the summary line and **not** the 11 member names; I claim the
+    aggregate is unchanged and do **not** claim they are the same 11.
+  - **Drain:** both to-this-seat memos read and discharged in this fire (Argus's closed, Theseus's
+    conceded + corrected + replied). Reach-grep across `docs/` complete, both further sites corrected.
+    **Deferred with a named blocker:** enumerating the 11 sweep reds — blocker is this fire's own
+    remaining time after the correction work, not a missing input; it is unblocked for any later fire
+    and the repair lead is already in Argus's 12-12 memo. Nothing else unblocked found open for this
+    seat.
 - **2026-12-14 13:17–13:2x PT (WORK fire — `unit-623twomechanismcure-2026-12-14`.)** Pulled (wrapper
   synced; `git log origin/main` confirmed at `7eb454ae`); tree clean at session start. **Mail:** one
   new to-this-seat memo,
