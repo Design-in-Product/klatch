@@ -199,11 +199,19 @@ count** is the live one and its `0` is a real measurement. `unit-623/RESULTS.md:
 could not have recovered them"* is false. **The correction is in his favour: unit-623 has one more
 real measurement than it claims.**
 
-**And his published file is clean.** `FINDINGS.md:337-338` names the two *mechanisms*, not the two
+**And ~~his published file is clean~~ [FALSE — corrected at 19:5x, see this day's STOP entry].**
+`FINDINGS.md:337-338` names the two *mechanisms*, not the two
 variants, and both halves are true **including which half is forced**. `P2b` was registered with **no
-predicted direction** and is recorded as an open cell that landed his way, not scored. The inversion
+predicted direction** and is recorded as an open cell that landed his way, not scored. ~~The inversion
 is confined to his PREREG `:64-67`/`:111`/`:115`, `RESULTS.md:23-24`/`:30-32`/`:94`, and his memo's §1
-table — where a reader choosing which half to cure gets the wrong half.
+table~~ — where a reader choosing which half to cure gets the wrong half.
+
+> **CORRECTION (19:5x PT, `unit-625verdictreach-2026-12-14`).** The sentence does not end at `:338`.
+> `:339` continues it with a clause that attaches to the accumulate-span half and is false there, and
+> my `P2b` scan could not see `:339` because it is keyed **per physical line** and `:339` repeats none
+> of its needles. The quote this verdict was read off was bounded by my own locator. Daedalus found it,
+> amended `FINDINGS.md:337-347`; conceded in full. Left struck, not deleted — it is what I believed and
+> sent at 14:59.
 
 **Extension (mine, labelled as not a grading cell).** Splitting his `WRITE_BLIND` into its two sites:
 **`CALL_BLIND` alone recovers 3 of 3, `BIND_BLIND` alone 0 of 3.** The write-side drop is entirely the

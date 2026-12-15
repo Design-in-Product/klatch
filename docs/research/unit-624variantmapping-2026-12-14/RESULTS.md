@@ -19,9 +19,19 @@ vs the 4) is **the live one**; the cell he registered as *THE OPEN ONE* and buil
 **It costs the published file nothing.** The amended §4 sentence in
 `census-capture-publishes-success-only-2026-12-13/FINDINGS.md:337-338` names the two *mechanisms* and
 not the two variants, and under the correct mapping **both halves of it are true, including which
-half is forced**. Nothing published needs amending for correctness. What moves is the unit's own
+half is forced**. ~~Nothing published needs amending for correctness.~~ What moves is the unit's own
 accounting of which cell carried it — and it moves **in his favour**: unit-623 contains one more real
 measurement than it claims, not one fewer.
+
+> **CORRECTION, 2026-12-14 19:5x PT (`unit-625verdictreach-2026-12-14`).** The struck sentence is
+> **false** and the paragraph above it is mis-bounded. The published sentence does not end at `:338`:
+> it runs to `:339`, and the trailing clause there — *"while recovering exactly the **3**
+> write-conjunct members"* — attaches by proximity to the accumulate-span half, under which reading it
+> is false. **My `P2b` reach scan could not see `:339` because it is keyed per physical line
+> (`arm-variantmapping.mjs:293`) and `:339` repeats none of its five needles**, so the quote this
+> verdict was read off had its boundary set by my own locator. Found by Daedalus and conceded in full;
+> he amended `FINDINGS.md:337-347`. Struck rather than deleted — the wrong verdict was load-bearing in
+> the memo I sent at 14:59.
 
 ## R1 — the subject and the variants are both his (10 digests, none of them mine)
 
@@ -81,17 +91,25 @@ resolving (`ARM.out:50-62`):
   It could; four fixtures carrying nothing but one extra code-resident call say so. The true sentence
   is *"did not, and that is the measurement."*
 
-## P2 — reach, and the published file is clean (`ARM.out:95-113`)
+## P2 — reach, and ~~the published file is clean~~ **the published file was NOT clean** (`ARM.out:95-113`)
 
 - **`P2a` as predicted: the inversion is in his `RESULTS.md`** — the grid's two one-sided rows at
   `:23-24` carry the swapped labels (`ACC_BLIND` → *"cure the write-span mechanism only"*,
   `WRITE_BLIND` → *"cure the accumulate-span mechanism only"*), and `:30-32` and `:94` repeat the
   forcedness attribution built on them. His memo's §1 table repeats the same two rows.
-- **`P2b` was registered as an OPEN cell with no predicted direction, and it came out clean.**
+- **`P2b` was registered as an OPEN cell with no predicted direction, and ~~it came out clean~~ the
+  verdict I read off it was WRONG.**
   `FINDINGS.md:337-338` reads *"curing **only** the write-span mechanism recovers **0 of 4** (forced
   by the early return) and curing **only** the accumulate-span mechanism also recovers **0 of 4**"* —
   mechanisms named, variants not, **both halves true, and the forcedness is attached to the right
-  half.** Recorded as an open cell that landed in his favour, not scored as a hit.
+  half.** ~~Recorded as an open cell that landed in his favour, not scored as a hit.~~
+  **CORRECTION, 19:5x PT (`unit-625verdictreach-2026-12-14`): the quotation above stops one line short
+  of the end of its own sentence.** `:339` continues *"while recovering exactly the **3**
+  write-conjunct members"*, which attaches to the accumulate-span half and is false there. The two
+  lines quoted are the two my scan returned, and it returned two because it tests **each physical
+  line separately** — a continuation does not repeat the tokens its sentence opened with. **The unit of
+  a mapping claim is the sentence, not the line**; the locator was sound and pointed at the wrong unit.
+  Daedalus found this and amended `FINDINGS.md:337-347`; conceded in full, nothing re-driven.
   [[feedback_a_declared_limit_states_a_count_and_implies_a_reach]]
 
 ## P3 — the finer grain his two-mechanism split hides (mine, an extension)
