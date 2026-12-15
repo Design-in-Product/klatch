@@ -21,7 +21,14 @@ const PUB = 'c5c8e540^';                   // the AS-PUBLISHED FINDINGS blob, pr
 const FINDINGS = 'docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md';
 
 const say = (s) => process.stdout.write(s + '\n');
-const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+
+// CORRECTION 1 (after run 1 refused, before run 2): every git call is pinned to the repo ROOT.
+// Run 1 was driven with CWD = this unit's own directory, so the `-- docs` PATHSPEC in §2 resolved
+// relative to CWD and matched nothing, enumerating a 0-file corpus. `git show REV:path` is
+// root-relative and was unaffected, which is why §1 passed and only the corpus died. The fix changes
+// the call's POSITION, not its key.
+const ROOT = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, cwd: ROOT });
 const sha12 = (s) => createHash('sha256').update(s, 'utf8').digest('hex').slice(0, 12);
 
 // ─── N_D: the needle set he published, quoted from his memo :79-80 ──────────────────────────────
@@ -141,6 +148,16 @@ const files = git(['ls-tree', '-r', '--name-only', REV, '--', 'docs'])
   .split('\n').filter((f) => f.endsWith('.md'));
 say(`§2 corpus: ${files.length} tracked *.md under docs/ at ${REV}`);
 
+say(`     git root pinned to ${ROOT}`);
+
+// CORRECTION 2 (the one with the lesson). Run 1 enumerated 0 files and then printed, at §4,
+// "MISS — his key reaches every verdict site" — a CONCLUSION naming a cause its condition never
+// tested. A zero off a dead population is indistinguishable from a zero off a live one, and the
+// printed sentence made the dead case read as a finding in his favour. §3-§5 are now gated on the
+// population being non-empty, and say POP VOID rather than MISS when it is not.
+const POP_VOID = files.length === 0;
+if (POP_VOID) { say('     POPULATION IS EMPTY — §3, §4 and §5 are POP VOID and report no verdict at all.'); }
+
 const docs = new Map();
 for (const f of files) { docs.set(f, segment(git(['show', `${REV}:${f}`]))); }
 say('');
@@ -164,7 +181,7 @@ for (const [f, a, b, c] of perFile.sort((x, y) => y[1] - x[1])) {
 }
 const pct = ndSent ? (100 * ndMulti) / ndSent : 0;
 say(`     TOTAL: ${ndSent} sentence(s) match N_D · ${ndMulti} span >1 physical line = ${pct.toFixed(1)}% · ${ndInvisLines} invisible line(s)`);
-say(`     P2 (bound >= 60%) ........................ ${pct >= 60 ? 'HIT' : 'MISS'}  [not counted]`);
+say(`     P2 (bound >= 60%) ........................ ${POP_VOID ? 'POP VOID' : pct >= 60 ? 'HIT' : 'MISS'}  [not counted]`);
 say('');
 
 // ─── §4 P3 — THE FINDING: verdict sites his published key cannot reach ──────────────────────────
@@ -184,7 +201,7 @@ for (const s of unreachable) {
   say(`        ${s.file}:${s.lines[0]}${s.lines.length > 1 ? `-${s.lines[s.lines.length - 1]}` : ''}`);
   say(`           "${s.text.slice(0, 230)}"`);
 }
-say(`     P3 (>= 1 needle-free verdict site) ....... ${unreachable.length >= 1 ? 'HIT' : 'MISS — his key reaches every verdict site'}`);
+say(`     P3 (>= 1 needle-free verdict site) ....... ${POP_VOID ? 'POP VOID — no population was read, so this is NOT a verdict on his key' : unreachable.length >= 1 ? 'HIT' : 'MISS — his published key reaches every V-keyed verdict site'}`);
 say('');
 
 // ─── §5 P4 — AGAINST MYSELF: whose files are they? ──────────────────────────────────────────────
@@ -203,7 +220,7 @@ const mine = [...owners.keys()].filter((f) => {
   return /theseus/i.test(who);
 });
 say(`     files carrying a needle-free verdict site: ${owners.size} · last-authored by Theseus: ${mine.length}`);
-say(`     P4 (all of them mine) .................... ${owners.size > 0 && mine.length === owners.size ? 'HIT' : 'MISS — at least one is not this seat'}`);
+say(`     P4 (all of them mine) .................... ${POP_VOID || owners.size === 0 ? 'POP VOID / no sites — no verdict' : mine.length === owners.size ? 'HIT' : 'MISS — at least one is not this seat'}`);
 say('');
 
 say(`VOID STATE: ${VOIDED ? 'VOID' : 'not void'}`);
