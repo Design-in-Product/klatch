@@ -1,0 +1,30 @@
+# unit-627 posthoc 3 — how wide is the hit set he censused?
+# driven 2026-12-15 13:28:46 PST
+
+needles only (case-sensitive, the key my 17:24 grep ran): files=18 lines=209
+needles + the four "is clean" verdict forms (-i):        files=18 lines=214
+needles + the one §4 form only (-i), his SR1 wording:    files=18 lines=210
+
+per-file, needles only:
+      7  docs/COORDINATION.md
+      3  docs/logs/2026-12-14-daedalus-log.md
+     11  docs/logs/2026-12-14-theseus-log.md
+      2  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+     12  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+      1  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+     17  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+      2  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+      1  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+     11  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+      8  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+     15  docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+     15  docs/research/unit-623twomechanismcure-2026-12-14/captures/ARM.out
+     20  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+     20  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+     15  docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs
+      8  docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out
+     41  docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out
+
+files present under the wider key but NOT under needles-only:
+
+# posthoc 3 complete

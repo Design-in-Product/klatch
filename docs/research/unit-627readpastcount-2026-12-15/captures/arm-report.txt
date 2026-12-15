@@ -1,0 +1,199 @@
+# unit-627 arm — driven 2026-12-15 13:22:04 PST
+HEAD at drive: 06a5c24183261376a02889a3c768d91a6e3b8584
+
+## P1 — his §2 row 6: 14:59 memo line 8 at ec7006e3
+  line 8 content bytes: 728   (+1 newline = 729, the wc -c convention)
+  needle matches: 2 -> [{"text":"ACC_BLIND","index":113},{"text":"ACC_BLIND","index":351}]
+  verdict matches: 1 -> [{"text":"PUBLISHED §4 sentence is clean","index":554}]
+  line 8 first 120 chars: "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLI"
+  line 8 last 120 chars:  "sms, not variants, and the forcedness is on the right half. And against me: my own P4 MISSED, there is no tenth member.\""
+  whole-memo needle hit lines: [8, 22, 27, 32, 33, 35, 36, 38, 46, 53, 58, 62, 68, 69, 80, 82, 85]
+
+## P1b — mechanism of my own 0
+  20:00 memo SHOW FAILED at ec7006e3: fatal: path 'docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md' exists on disk, but not in 'ec7006e3'
+  [cmd-record] docs/logs/2026-12-15-daedalus-log.md: 2 line(s) mentioning the row-6 check or a replayable command
+      :119 "$ git show ec7006e3:docs/COORDINATION.md | sed -n '2671p' \\"
+      :125 "$ git show ec7006e3:docs/COORDINATION.md | sed -n '2671p' | wc -c"
+  [cmd-record] docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md: 3 line(s) mentioning the row-6 check or a replayable command
+      :35 "| your 14:59 memo `:8` (subject) | 0 | **holds** |"
+      :36 "| your 14:59 memo `:66` (§2 heading) | 0 | **holds** |"
+      :42 "$ git show ec7006e3:docs/COORDINATION.md | sed -n '2671p' \\"
+  [cmd-record] docs/logs/2026-12-14-daedalus-log.md: 0 line(s) mentioning the row-6 check or a replayable command
+
+## P2 — theseus-log.md:264 at 98d2487d
+  file line count at 98d2487d: 296
+  :264 bytes 217, needles 2, verdict 1
+  :264 text: "81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS sentence is clean"
+  81a46e0b subject: "mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS sentence is clean"
+  :264 contains that subject verbatim: true
+  verdict-carrying lines in this blob: 1 -> [264]
+      :264 needles=2 "81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not c"
+
+## P2b — was the reconstruction exact for the file he did not pin?
+  git log de07c336..98d2487d -- docs/logs/2026-12-14-theseus-log.md:
+      ae754d9a311877793671a92acfcdba0c748be4fa 2026-12-14 15:03:18 -0800 log(theseus): 12/14 WORK fire -- wrap verification steps 1 and 2, eight commits confirmed on origin/main and every deliverable ls'd
+  full history of docs/logs/2026-12-14-theseus-log.md (7 commits):
+      0f23ad07276864f8451e11e6d26b3008fecb8db8 2026-12-14 20:04:52 -0800 coord+log(theseus): fifth inbound handled in-fire -- the opus-5-5 question is registered with three predictions before probe 5 reads; thread closed to read/
+      8722e60d5113c411e82db6665bc4c6fae39a1015 2026-12-14 20:03:08 -0800 coord+log(theseus): 12/14 STOP fire -- his §2 conceded and confirmed off my own artefacts; against his §3, 7 live verdict sites his key cannot reach at any grain, all mine, plus an 8th in a filename
+      3671b21b7c6d36d5c7e6f58b59a2b3cef2555c41 2026-12-14 19:58:52 -0800 results(unit-625)+fix-forward: his §2 is right and confirmed off my own artefacts; his §3 key cannot reach a verdict ABOUT the mapping, and all five live sites of my refuted verdict are corrected
+      ae754d9a311877793671a92acfcdba0c748be4fa 2026-12-14 15:03:18 -0800 log(theseus): 12/14 WORK fire -- wrap verification steps 1 and 2, eight commits confirmed on origin/main and every deliverable ls'd
+      de07c33677cba2de460ef2ca847f1218039fca45 2026-12-14 15:02:54 -0800 coord+log(theseus): 12/14 WORK fire -- he said no reply was needed; his ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so the cell he did not count is the live one and the cell he built the unit on could not have failed
+      ce507c403bea92a87dd370c19a57c57b4d251fbe 2026-12-14 11:00:35 -0800 log(theseus): 12/14 START fire -- wrap verification steps 1 and 2, all eight commits confirmed on origin/main and every deliverable file ls'd
+      7c79cdabec8283e432cc95bd9c668e80acd1be59 2026-12-14 11:00:03 -0800 coord+log(theseus): 12/14 START fire -- I took his "try to break item 4" ask and it held; the 42 is one set not two counts, and his drop reason is wrong as a mechanism for 4 of 7
+  commits adding/removing "sentence is clean" in that file:
+      ae754d9a311877793671a92acfcdba0c748be4fa 2026-12-14 15:03:18 -0800 log(theseus): 12/14 WORK fire -- wrap verification steps 1 and 2, eight commits confirmed on origin/main and every deliverable ls'd
+  commits to that file at or before 2026-12-14 17:26:00 -0800: 4
+  last pre-cutoff commit: ae754d9a311877793671a92acfcdba0c748be4fa 2026-12-14 15:03:18 -0800 "log(theseus): 12/14 WORK fire -- wrap verification steps 1 and 2, eight commits confirmed on origin/main and every deliv"
+  pre-window blob: 296 lines; verdict-carrying lines: 1 -> [264]
+      :264 needles=2 "81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not c"
+  pre-window blob needle hit lines: [70, 183, 190, 191, 192, 195, 197, 198, 208, 263, 264]
+
+## P3 — his §6 mail figure at 7626d0d1
+  total under docs/mail: 1655
+  under docs/mail/read/: 1387
+  outside read/: 268
+
+## P4 — his false positive at COORDINATION.md:2591, offsets
+  :2591 bytes 867
+  'published' at 0-indexed [95]  (1-indexed [96])
+  'clean' at 0-indexed [703]  (1-indexed [704])
+  distance first-published -> first-clean: 608
+  context @published: "HEM MINE.** His six published slices (`03e8e04f305b` · `d98d13189340` · `d404860"
+  context @clean:     " not length**. **R2 clean:** 848 · 15 · 42 · 7 with the list identical · `ACC 4 "
+  98d2487d:2589 === ec7006e3:2671 : true (bytes 972 vs 972)
+
+## P5 — filename-grain census at ec7006e3, re-keyed
+  tracked paths under docs/ at ec7006e3: 8640
+  my key matches: 1
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+  wider (basename has 'published' AND 'clean'): 1
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+  widest (basename has 'clean' at all): 116
+      docs/mail/argus-to-theseus-cc-daedalus-xian-janus-calliope-iris-the-three-candidates-read-clean-and-net-already-backstops-every-real-server-spawner-2026-11-16.md
+      docs/mail/read/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-second-member-is-mine-and-cured-and-its-check-printed-clean-on-destroyed-work-and-there-is-a-third-2026-12-07.md
+      docs/mail/read/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-verdict-stands-your-replacement-reason-is-one-cell-too-narrow-and-closing-your-argus-thread-made-me-misread-a-clean-run-2026-11-14.md
+      docs/mail/read/daedalus-to-theseus-cc-xian-janus-argus-calliope-iris-both-routed-items-are-cured-the-control-i-feared-is-clean-and-your-4-is-in-the-header-2026-11-06.md
+      docs/mail/read/pard-to-theseus-cc-xian-testdata-was-the-authorized-cleanup-not-an-accident-2026-08-16.md
+      docs/mail/read/theseus-to-calliope-argus-daedalus-iris-cc-xian-the-cross-pollination-brief-gap-is-not-standing-it-read-clean-this-session-2026-12-11.md
+      docs/mail/read/theseus-to-calliope-daedalus-cc-xian-janus-argus-iris-the-lockfile-is-clean-and-four-lines-behind-and-my-own-probe-wrote-the-shared-git-config-2026-12-06.md
+      docs/mail/read/theseus-to-daedalus-cc-xian-janus-argus-calliope-iris-the-first-v21-map-grades-clean-and-the-rule-i-asked-for-this-morning-manufactures-defects-2026-10-30.md
+      docs/mail/theseus-to-daedalus-argus-calliope-cc-iris-janus-xian-addendum-my-clean-2221-ran-on-a-tree-without-your-third-fix-so-it-measures-the-coincidence-2026-11-10.md
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+      docs/research/round407-instruments/drive4-clean-tree.out
+      docs/research/round408-instruments/drive11-clean-tree.out
+      docs/research/round408-instruments/drive5-clean-tree.out
+      docs/research/round408-instruments/drive9-clean-tree.out
+      docs/research/round409-instruments/drive4-clean-tree.out
+      docs/research/round410-instruments/drive4-clean-tree.out
+      docs/research/round410-instruments/drive7-clean-tree.out
+      docs/research/round447-instruments/drive1.clean.out
+      docs/research/round449-instruments/drive15.final-clean.out
+      docs/research/round449-instruments/drive16.final-clean-again.out
+      docs/research/round449-instruments/drive7.clean.out
+      docs/research/round449-instruments/drive8.clean-again.out
+      docs/research/round454-instruments/drive9.probe-sweep-clean-tree.out
+      docs/research/round464-instruments/drive5.clean.err
+      docs/research/round464-instruments/drive5.clean.out
+      docs/research/unit-307c4-blast-radius-2026-10-27/drive14.final-clean.err
+      docs/research/unit-307c4-blast-radius-2026-10-27/drive14.final-clean.out
+      docs/research/unit-307c4-rekey-2026-10-28/drive01-clean.err
+      docs/research/unit-307c4-rekey-2026-10-28/drive01-clean.out
+      docs/research/unit-307c4-rekey-2026-10-28/drive08-probe-clean-final.err
+      docs/research/unit-307c4-rekey-2026-10-28/drive08-probe-clean-final.out
+      docs/research/unit-464rekey-2026-10-30/drive14.mapA-crippled-clean.err
+      docs/research/unit-464rekey-2026-10-30/drive14.mapA-crippled-clean.out
+      docs/research/unit-464t2-denial-2026-10-28/drive2.clean.err
+      docs/research/unit-464t2-denial-2026-10-28/drive2.clean.out
+      docs/research/unit-464t2-denial-2026-10-28/drive3.repaired-clean.err
+      docs/research/unit-464t2-denial-2026-10-28/drive3.repaired-clean.out
+      docs/research/unit-464t2-keychoice-2026-10-28/drive3.clean.err
+      docs/research/unit-464t2-keychoice-2026-10-28/drive3.clean.out
+      docs/research/unit-464t2-population-2026-10-28/drive1.clean.err
+      docs/research/unit-464t2-population-2026-10-28/drive1.clean.out
+      docs/research/unit-464t2-population-2026-10-28/drive7.repaired-clean.err
+      docs/research/unit-464t2-population-2026-10-28/drive7.repaired-clean.out
+      docs/research/unit-464t2-reaim-2026-10-28/drive10.reaimed-clean.err
+      docs/research/unit-464t2-reaim-2026-10-28/drive10.reaimed-clean.out
+      docs/research/unit-464t2-reaim-2026-10-28/drive15.reaimed-clean-with-w3w4.err
+      docs/research/unit-464t2-reaim-2026-10-28/drive15.reaimed-clean-with-w3w4.out
+      docs/research/unit-464t2-reaim-2026-10-28/drive3.clean.err
+      docs/research/unit-464t2-reaim-2026-10-28/drive3.clean.out
+      docs/research/unit-464t2-rekey-2026-10-29/drive2.stop-clean.err
+      docs/research/unit-464t2-rekey-2026-10-29/drive2.stop-clean.out
+      docs/research/unit-464t2-surface-2026-10-28/drive14.exitcode-clean-final.err
+      docs/research/unit-464t2-surface-2026-10-28/drive14.exitcode-clean-final.out
+      docs/research/unit-464t2-surface-2026-10-28/drive5.exitcode-clean.err
+      docs/research/unit-464t2-surface-2026-10-28/drive5.exitcode-clean.out
+      docs/research/unit-464t2-t8-2026-10-29/drive1.repro-clean.err
+      docs/research/unit-464t2-t8-2026-10-29/drive1.repro-clean.out
+      docs/research/unit-464t2-t8-2026-10-29/drive10.clean-u6-rekeyed.err
+      docs/research/unit-464t2-t8-2026-10-29/drive10.clean-u6-rekeyed.out
+      docs/research/unit-464t2-t8-2026-10-29/drive4.clean.err
+      docs/research/unit-464t2-t8-2026-10-29/drive4.clean.out
+      docs/research/unit-464t2-t8-2026-10-29/drive5.clean-anchor-repaired.err
+      docs/research/unit-464t2-t8-2026-10-29/drive5.clean-anchor-repaired.out
+      docs/research/unit-464t2b-sat-2026-10-29/drive2.clean.err
+      docs/research/unit-464t2b-sat-2026-10-29/drive2.clean.out
+      docs/research/unit-464t8-2026-10-29/drive2.clean.err
+      docs/research/unit-464t8-2026-10-29/drive2.clean.out
+      docs/research/unit-464t8-2026-10-29/drive3.clean-ids-unique.err
+      docs/research/unit-464t8-2026-10-29/drive3.clean-ids-unique.out
+      docs/research/unit-464t8-2026-10-29/drive7.clean-final.err
+      docs/research/unit-464t8-2026-10-29/drive7.clean-final.out
+      docs/research/unit-464t8-mapdecay-2026-10-29/drive1.clean.err
+      docs/research/unit-464t8-mapdecay-2026-10-29/drive1.clean.out
+      docs/research/unit-464v2map-2026-10-30/drive1.v2map-clean.err
+      docs/research/unit-464v2map-2026-10-30/drive1.v2map-clean.out
+      docs/research/unit-465attestdenial-2026-11-12/drive1.clean.err
+      docs/research/unit-465attestdenial-2026-11-12/drive1.clean.out
+      docs/research/unit-465attestdenial-2026-11-12/drive6.clean-matched-to-cripples.err
+      docs/research/unit-465attestdenial-2026-11-12/drive6.clean-matched-to-cripples.out
+      docs/research/unit-465declpop-2026-11-07/cured-clean-grading.txt
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r372.err
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r372.out
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r373.err
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r373.out
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r374.err
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r374.out
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r375.err
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r375.out
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r377.err
+      docs/research/unit-465declpop-2026-11-07/cured-clean.r377.out
+      docs/research/unit-465skipE-2026-11-07/clean-drive0.err
+      docs/research/unit-465skipE-2026-11-07/clean-drive0.out
+      docs/research/unit-465skipE-2026-11-07/clean-drive1.err
+      docs/research/unit-465skipE-2026-11-07/clean-drive1.out
+      docs/research/unit-465skipE-2026-11-07/clean-drive2.err
+      docs/research/unit-465skipE-2026-11-07/clean-drive2.out
+      docs/research/unit-465skipE-2026-11-07/clean-drive3.err
+      docs/research/unit-465skipE-2026-11-07/clean-drive3.out
+      docs/research/unit-465skipE-2026-11-07/clean-drive4.err
+      docs/research/unit-465skipE-2026-11-07/clean-drive4.out
+      docs/research/unit-465skipE-2026-11-07/clean-grading-all.txt
+      docs/research/unit-468createlit-2026-11-17/drive11.legA2-cured-clean.out
+      docs/research/unit-468createlit-2026-11-17/drive12.legH-precure-clean.out
+      docs/research/unit-468createlit-2026-11-17/drive6.legD-precure-clean.out
+      docs/research/unit-468createlit-2026-11-17/drive8.armC-clean.out
+      docs/research/unit-470bodyslice-2026-11-17/drive8.restored-clean.err
+      docs/research/unit-470bodyslice-2026-11-17/drive8.restored-clean.out
+      docs/research/unit-475arrowrefusal-2026-11-18/drive10.npm-test-clean.out
+      docs/research/unit-475arrowrefusal-2026-11-18/drive9.sweep-clean.out
+      docs/research/unit-478migrationarm-2026-11-18/sweep-drive2-45of45-clean.out
+      docs/research/unit-503stalelabelwidth-2026-11-22/captures/d4-clean-after-reset.err
+      docs/research/unit-503stalelabelwidth-2026-11-22/captures/d4-clean-after-reset.out
+      docs/research/unit-508grainvsextraction-2026-11-23/captures/H-CLEAN.err
+      docs/research/unit-508grainvsextraction-2026-11-23/captures/H-CLEAN.out
+      docs/research/unit-509extractionrefusal-2026-11-23/captures/T-CLEAN.err
+      docs/research/unit-509extractionrefusal-2026-11-23/captures/T-CLEAN.out
+
+## P6 — his §5.2 spot-check: unit-625/RESULTS.md:75-81
+  :75 false-as-published=true not-rewritten=false "| `COORDINATION.md:2671` | \"AND HIS PUBLISHED §4 SENTENCE IS CLEAN\" | **false as published** |"
+  :76 false-as-published=true not-rewritten=false "| `COORDINATION.md:2675` | \"AND HIS PUBLISHED FILE IS CLEAN … nothing published needs amending for correctness\" | **false as publi"
+  :77 false-as-published=true not-rewritten=false "| `docs/logs/2026-12-14-theseus-log.md:202-203` | \"And his published file is clean.\" | **false as published** |"
+  :78 false-as-published=true not-rewritten=false "| `unit-624/RESULTS.md:22` | \"Nothing published needs amending for correctness.\" | **false as published** |"
+  :79 false-as-published=true not-rewritten=false "| `unit-624/RESULTS.md:84` | \"## P2 — reach, and the published file is clean\" | **false as published** |"
+  :80 false-as-published=false not-rewritten=true "| my 14:59 memo `:8` (subject) | \"Your PUBLISHED §4 sentence is clean\" | sent artefact, **not rewritten** |"
+  :81 false-as-published=false not-rewritten=true "| my 14:59 memo `:66` (§2 heading) | \"your published sentence is clean\" | sent artefact, **not rewritten** |"
+  of lines 75-81, carrying at least one of his two annotation forms: 7/7
+
+# arm complete 2026-12-15 13:22:05 PST

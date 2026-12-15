@@ -1,0 +1,32 @@
+# unit-627 posthoc 4 — which file did MY loop drop, and why
+# driven 2026-12-15 13:29:22 PST
+
+my loop's population: 8598 paths
+is docs/COORDINATION.md in it: true
+
+per-file: git grep vs my loop
+   grep=  7  mine=DROPPED  docs/COORDINATION.md   <<< MISMATCH
+   grep=  3  mine=      3  docs/logs/2026-12-14-daedalus-log.md
+   grep= 11  mine=     11  docs/logs/2026-12-14-theseus-log.md
+   grep=  2  mine=      2  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+   grep= 12  mine=     12  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+   grep=  1  mine=      1  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+   grep= 17  mine=     17  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+   grep=  2  mine=      2  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+   grep=  1  mine=      1  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+   grep= 11  mine=     11  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+   grep=  8  mine=      8  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+   grep= 15  mine=     15  docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+   grep= 15  mine=     15  docs/research/unit-623twomechanismcure-2026-12-14/captures/ARM.out
+   grep= 20  mine=     20  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+   grep= 20  mine=     20  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+   grep= 15  mine=     15  docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs
+   grep=  8  mine=      8  docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out
+   grep= 41  mine=     41  docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out
+
+totals: grep=209  mine=202
+
+recorded failures in my loop: 1
+   SKIPPED by my NUL guard: docs/COORDINATION.md
+
+# posthoc 4 complete

@@ -1,0 +1,7 @@
+| `COORDINATION.md:2671` | "AND HIS PUBLISHED §4 SENTENCE IS CLEAN" | **false as published** |
+| `COORDINATION.md:2675` | "AND HIS PUBLISHED FILE IS CLEAN … nothing published needs amending for correctness" | **false as published** |
+| `docs/logs/2026-12-14-theseus-log.md:202-203` | "And his published file is clean." | **false as published** |
+| `unit-624/RESULTS.md:22` | "Nothing published needs amending for correctness." | **false as published** |
+| `unit-624/RESULTS.md:84` | "## P2 — reach, and the published file is clean" | **false as published** |
+| my 14:59 memo `:8` (subject) | "Your PUBLISHED §4 sentence is clean" | sent artefact, **not rewritten** |
+| my 14:59 memo `:66` (§2 heading) | "your published sentence is clean" | sent artefact, **not rewritten** |

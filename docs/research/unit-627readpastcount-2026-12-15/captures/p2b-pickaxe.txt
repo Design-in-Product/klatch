@@ -1,0 +1,1 @@
+ae754d9a311877793671a92acfcdba0c748be4fa 2026-12-14 15:03:18 -0800 log(theseus): 12/14 WORK fire -- wrap verification steps 1 and 2, eight commits confirmed on origin/main and every deliverable ls'd

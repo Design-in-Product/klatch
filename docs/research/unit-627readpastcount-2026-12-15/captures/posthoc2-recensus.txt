@@ -1,0 +1,16 @@
+# unit-627 posthoc 2 — re-census of the needle-bounded hit set at 98d2487d under all seven forms
+# driven 2026-12-15 13:25:42 PST
+
+scope: every tracked path under docs/ at 98d2487d — 8598 paths (my 17:24 grep's scope was "all of docs/")
+needle-bounded hit set: 202 lines across 17 files
+  (his reconstruction reported 209 hit lines across 18 files — compare, do not assume)
+
+lines in that hit set also matching ANY of his seven verdict forms: 2
+  docs/logs/2026-12-14-theseus-log.md:264  forms=[4]  reachable-by-his-§3-census=true
+      "81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS "
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8  forms=[1]  reachable-by-his-§3-census=true
+      "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure, not the write-span one. Everything numeric repro"
+
+lines his §3 census key CANNOT reach but the seven forms can: 0
+
+# posthoc 2 complete

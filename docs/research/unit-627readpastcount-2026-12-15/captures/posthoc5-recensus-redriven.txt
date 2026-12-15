@@ -1,0 +1,41 @@
+# unit-627 posthoc 5 — re-census RE-DRIVEN with no NUL guard
+# driven 2026-12-15 13:30:43 PST
+
+hit-set files (git grep -l): 18
+     7 hit line(s)   [CONTAINS A NUL BYTE — the file my earlier guard dropped]  docs/COORDINATION.md
+     3 hit line(s)  docs/logs/2026-12-14-daedalus-log.md
+    11 hit line(s)  docs/logs/2026-12-14-theseus-log.md
+     2 hit line(s)  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+    12 hit line(s)  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+     1 hit line(s)  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+    17 hit line(s)  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+     2 hit line(s)  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+     1 hit line(s)  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+    11 hit line(s)  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+     8 hit line(s)  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+    15 hit line(s)  docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+    15 hit line(s)  docs/research/unit-623twomechanismcure-2026-12-14/captures/ARM.out
+    20 hit line(s)  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+    20 hit line(s)  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+    15 hit line(s)  docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs
+     8 hit line(s)  docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out
+    41 hit line(s)  docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out
+
+hit set: 209 lines across 18 files   (his §3 reports 209 across 18)
+
+lines in the hit set matching ANY of his seven verdict forms: 3
+   docs/COORDINATION.md:2589  forms=[1]  reachable-by-his-§3-census=true
+       "- **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands that wrote them (**WORK fire — SUBSTANTIVE: HIS CLOSE-OUT SAID \"NOTHIN"
+   docs/logs/2026-12-14-theseus-log.md:264  forms=[4]  reachable-by-his-§3-census=true
+       "81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your"
+   docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8  forms=[1]  reachable-by-his-§3-census=true
+       "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure, not the write-span one. Ever"
+
+lines his §3 census key CANNOT reach but the seven forms can: 0
+
+## reach — does any tracked CODE file carry a NUL byte? (scripts/probe-round308 guard)
+   tracked code files (round308's extension set): 1583
+   carrying a NUL byte: 0
+   round308's walk SKIPs: node_modules, .git, .testdata, dist, build, docs — so docs/COORDINATION.md is out of its scope twice over (directory skip AND extension filter).
+
+# posthoc 5 complete
