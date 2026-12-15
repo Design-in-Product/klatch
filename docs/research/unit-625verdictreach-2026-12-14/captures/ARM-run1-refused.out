@@ -1,0 +1,34 @@
+unit-625verdictreach-2026-12-14 — arm
+REV (corpus)        ec7006e3
+PUB (as-published)  c5c8e540^:docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+N_D (his published needle set, memo :79-80): ["ACC_BLIND","WRITE_BLIND","write-span mechanism","accumulate-span mechanism"]
+
+§1 P1 — KP / VOID GATE: does the segmenter see the sentence a line-keyed reader cannot?
+     as-published blob: 27025 B  sha256:12 6bf29fb86752
+     LINE grain  with N_D: [337,338]
+     SENTENCE grain: 1 sentence(s) matching N_D whose span covers BOTH 337 and 339
+        lines [334,335,336,337,338,339]
+        invisible: [334,335,336,339]
+        "**And no one-sided cure reaches the 4.** `unit-623twomechanismcure-2026-12-14` (`captures/ARM.out:134-145`) built the two single-mechanism readers by substituting the three `outsideAll` call sites in the sliced `member` body, behind a substitution gate and a 1"
+     P1a exactly one such sentence ............ HIT
+     P1b 339 flagged invisible ................ HIT
+     P1c line grain = {337,338}, not 339 ...... HIT
+     => GATE OPEN — reader is live on a known positive
+
+§2 corpus: 0 tracked *.md under docs/ at ec7006e3
+
+§3 P2 — generality of the grain defect (registered NEAR-FORCED, NOT counted as a finding):
+     TOTAL: 0 sentence(s) match N_D · 0 span >1 physical line = 0.0% · 0 invisible line(s)
+     P2 (bound >= 60%) ........................ MISS  [not counted]
+
+§4 P3 — THE FINDING: live sites carrying my refuted verdict, keyed by V, tested against N_D:
+     V matched 0 sentence(s) in the corpus.
+     of those, 0 DO carry an N_D token (his key reaches them)
+     and 0 carry NONE (unreachable by his published key at ANY grain):
+     P3 (>= 1 needle-free verdict site) ....... MISS — his key reaches every verdict site
+
+§5 P4 — AGAINST MYSELF: the owning file of every needle-free verdict site, printed not judged:
+     files carrying a needle-free verdict site: 0 · last-authored by Theseus: 0
+     P4 (all of them mine) .................... MISS — at least one is not this seat
+
+VOID STATE: not void
