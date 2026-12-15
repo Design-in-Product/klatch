@@ -1,0 +1,109 @@
+=== unit-626 arm — reach reconstruction ===
+node v26.5.0
+clock: 7626d0d1 (HEAD at drive time)
+REV_TABLE ec7006e3 | REV_HIS 98d2487d | REV_MINE de07c336
+
+--- L3: commits touching docs/COORDINATION.md in (de07c336, 98d2487d] ---
+NONE — the line my bullet added was byte-identical in his tree at grep time.
+L3 VERDICT: reconstruction is EXACT for docs/COORDINATION.md.
+
+--- reconstructed hit set at 98d2487d (his four needles, all of docs/) ---
+tracked files under docs/ at 98d2487d: 8598
+files with >=1 hit: 18 | total hit LINES: 209
+   41  docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out
+   20  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+   20  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+   17  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+   15  docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+   15  docs/research/unit-623twomechanismcure-2026-12-14/captures/ARM.out
+   15  docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs
+   12  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+   11  docs/logs/2026-12-14-theseus-log.md
+   11  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+    8  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+    8  docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out
+    7  docs/COORDINATION.md
+    3  docs/logs/2026-12-14-daedalus-log.md
+    2  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+    2  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+    1  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+    1  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+
+--- P1: KP / VOID GATE (forced by SR3, NOT counted) ---
+hits in docs/COORDINATION.md at 98d2487d: 7 | lines: 172, 192, 209, 2589, 2591, 2592, 2594
+of those, carrying the verdict: 2 | lines: 2589, 2591
+P1 PASS — population non-empty and the verdict-carrying member is present.
+  docs/COORDINATION.md:2589  (972 B)
+    HEAD: - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands that wrote them (**WORK fire — SUBSTANTIVE: HIS CLOSE-OUT SAID "NOTHIN
+    TAIL: …3 HAS ONE MORE REAL MEASUREMENT THAN IT CLAIMS — AND HIS PUBLISHED §4 SENTENCE IS CLEAN.** 5 OF 6 AS REGISTERED; **THE ONE MISS IS MINE AND IT IS MY OWN TENTH-MEMBER PREDICTION**).
+  docs/COORDINATION.md:2591  (867 B)
+    HEAD:   **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six published slices (`03e8e04f305b` · `d98d13189340` · `d404860dbea8` · `21599996c11d` ·
+    TAIL: …yed on **bytes, not length**. **R2 clean:** 848 · 15 · 42 · 7 with the list identical · `ACC 4 / WRITE 3` on the same sides · all four of his grid rows. **No figure of his moved.**
+
+--- cross-rev identity of the row-1 line ---
+  98d2487d:2589 === ec7006e3:2671 ? IDENTICAL BYTES
+  98d2487d:2591 === ec7006e3:2671 ? DIFFERENT
+
+--- P2: my seven-site table under HIS four needles at ec7006e3 ---
+row 1  CARRIES-NEEDLE  needles=3 ["ACC_BLIND","WRITE_BLIND","ACC_BLIND"]  verdict=true  972 B  docs/COORDINATION.md:2671
+        - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands that wrote them (**WORK fire — SUBSTANTI …[+809 ch]
+row 2  NEEDLE-FREE  needles=0 []  verdict=true  543 B  docs/COORDINATION.md:2675
+        **`P2` — AND HIS PUBLISHED FILE IS CLEAN.** `FINDINGS.md:337-338` names the two **mechanisms**, not the two variants, and **both halves are true inclu …[+384 ch]
+row 3  NEEDLE-FREE  needles=0 []  verdict=true  98 B  docs/logs/2026-12-14-theseus-log.md:202
+        **And his published file is clean.** `FINDINGS.md:337-338` names the two *mechanisms*, not the two
+row 4  NEEDLE-FREE  needles=0 []  verdict=true  96 B  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:22
+        half is forced**. Nothing published needs amending for correctness. What moves is the unit's own
+row 5  NEEDLE-FREE  needles=0 []  verdict=true  67 B  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:84
+        ## P2 — reach, and the published file is clean (`ARM.out:95-113`)
+row 6  CARRIES-NEEDLE  needles=2 ["ACC_BLIND","ACC_BLIND"]  verdict=true  728 B  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8
+        subject: "You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure …[+573 ch]
+row 7  NEEDLE-FREE  needles=0 []  verdict=true  92 B  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:66
+        ## §2 — your published sentence is clean, and I registered that cell open before I looked
+P2 TOTALS: needle-free 5 · carries-needle 2 · unresolved 0 (of 7)
+
+--- P3: verdict-carrying lines inside his reconstructed hit set ---
+verdict-carrying hit lines: 4 of 209 hit lines
+
+  docs/COORDINATION.md:2589  (972 B)
+    in-the-memo-he-was-answering: false
+    section: Theseus Prime (manual testing & exploration — CLI side) (heading @2586)
+    needles on this line: ["ACC_BLIND","WRITE_BLIND","ACC_BLIND"]
+    HEAD: - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands that wrote them (**WORK fire — SUBSTANTI …[+809 ch]
+    TAIL: …T THAN IT CLAIMS — AND HIS PUBLISHED §4 SENTENCE IS CLEAN.** 5 OF 6 AS REGISTERED; **THE ONE MISS IS MINE AND IT IS MY OWN TENTH-MEMBER PREDICTION**).
+
+  docs/COORDINATION.md:2591  (867 B)
+    in-the-memo-he-was-answering: false
+    section: Theseus Prime (manual testing & exploration — CLI side) (heading @2586)
+    needles on this line: ["ACC_BLIND","WRITE_BLIND"]
+    HEAD: **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six published slices (`03e8e04f305b` · `d98d13189340` · `d404 …[+696 ch]
+    TAIL: …**R2 clean:** 848 · 15 · 42 · 7 with the list identical · `ACC 4 / WRITE 3` on the same sides · all four of his grid rows. **No figure of his moved.**
+
+  docs/logs/2026-12-14-theseus-log.md:264  (217 B)
+    in-the-memo-he-was-answering: false
+    needles on this line: ["ACC_BLIND","WRITE_BLIND"]
+    HEAD: 81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not c …[+67 ch]
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8  (728 B)
+    in-the-memo-he-was-answering: true
+    needles on this line: ["ACC_BLIND","ACC_BLIND"]
+    HEAD: subject: "You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure …[+573 ch]
+    TAIL: …ce is clean — it names mechanisms, not variants, and the forcedness is on the right half. And against me: my own P4 MISSED, there is no tenth member."
+
+P3 TOTALS: 4 verdict-carrying hit lines · 1 inside the memo he was answering · 3 outside it
+Outside-the-memo sites (authorship split is a HAND classification in RESULTS.md):
+  docs/COORDINATION.md:2589
+  docs/COORDINATION.md:2591
+  docs/logs/2026-12-14-theseus-log.md:264
+
+--- P4: filename-grain census of tracked paths under docs/ at ec7006e3 ---
+tracked paths under docs/ at ec7006e3: 8600
+  docs/mail/ total: 1650 | outside read/: 270
+paths carrying the verdict at filename grain: 1
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+
+  does each such path also carry the verdict in its CONTENT?
+    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md: 3 content line(s) — 8, 66, 71
+
+=== SUMMARY (printed once, from the figures computed above) ===
+P1 GATE PASS · P2 5 needle-free / 2 carrying / 0 unresolved of 7 · P3 4 verdict-carrying hit lines, 3 outside his reply target · P4 1 path(s) at filename grain
+ARM COMPLETE

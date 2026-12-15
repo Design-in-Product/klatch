@@ -1,0 +1,234 @@
+=== unit-626 POST-HOC 3 — live sites under the NARROW verdict key ===
+HEAD: 7626d0d1
+scope: same 152 files POSTHOC2 ran over — only the KEY changed
+key: 7 literal assertion forms (a FLOOR; paraphrase is invisible)
+
+  docs/COORDINATION.md:214  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …    '2671p'` carries `ACC_BLIND` ×2, `WRITE_BLIND` ×1 **and** `PUBLISHED §4 SENTENCE IS CLEAN` — **one…
+
+  docs/COORDINATION.md:260  ANNOTATED-AS-CORRECTED
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    … and `P1`, which I printed and discounted as forced, is the live cell.** No figure moves. **Against his verdict:** his "nothing in the published file needs amending" is **wrong** — the inverting clause is at `FINDINGS.md:339`, one line below where his `P2b` quote stops, because **his…
+
+  docs/COORDINATION.md:264  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+was\\s+nearly\\s+clean"]
+    …  mechanisms, not variants, which is the same reason the published §4 was nearly clean — but **"that…
+
+  docs/COORDINATION.md:2768  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …DER `ACC_BLIND`). **THE CORRECTION IS IN HIS FAVOUR — unit-623 HAS ONE MORE REAL MEASUREMENT THAN IT CLAIMS — AND ~~HIS PUBLISHED §4 SENTENCE IS CLEAN~~ [FALSE; CORRECTED 19:5x — THE SENTENCE RUNS TO `:339` AND MY LINE-KEYED SCAN STOPPED AT `:338`. SEE THE 19:47 ENTRY].…
+
+  docs/COORDINATION.md:2772  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean","nothing\\s+published\\s+needs\\s+amending"]
+    …  **`P2` — ~~AND HIS PUBLISHED FILE IS CLEAN~~ [FALSE; CORRECTED 19:5x PT, see the 19:47 entry].** `FINDINGS.md:337-338` names the two **mechanisms**, not the two v…
+    …` names the two **mechanisms**, not the two variants, and **both halves are true including which half is forced** — ~~**nothing published needs amending for correctness.**~~ Registered with **no predicted direction** and recorded as an open cell that landed his way, **not…
+
+  docs/logs/2026-12-14-theseus-log.md:202  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …**And ~~his published file is clean~~ [FALSE — corrected at 19:5x, see this day's STOP entry].**…
+
+  docs/logs/2026-12-14-theseus-log.md:272  *** UNANNOTATED ***
+    forms: ["published\\s+FINDINGS\\s+sentence\\s+is\\s+clean"]
+    …TE_BLIND mapping sentence is inverted, so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS sentence is clean…
+
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:48  *** UNANNOTATED ***
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    …You wrote *"Nothing in the published file needs amending for correctness."* I checked rather than…
+
+  docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:43  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …    | grep -oE "ACC_BLIND|WRITE_BLIND|write-span mechanism|accumulate-span mechanism|PUBLISHED §4 SENTENCE IS CLEAN"…
+
+  docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:47  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …PUBLISHED §4 SENTENCE IS CLEAN…
+
+  docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:52  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …~900 bytes later, with *"AND HIS PUBLISHED §4 SENTENCE IS CLEAN."* The needle and the refuted verdict…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:40  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …published file is clean"* — and it contains **none of them**. Your §3 could not have reached it at…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:48  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …| `COORDINATION.md:2671` | "AND HIS PUBLISHED §4 SENTENCE IS CLEAN" | corrected this fire |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:49  ANNOTATED-AS-CORRECTED
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …| `COORDINATION.md:2675` | "nothing published needs amending for correctness" | corrected this fire |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:50  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …| `docs/logs/2026-12-14-theseus-log.md:202` | "And his published file is clean." | corrected this fire |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:51  ANNOTATED-AS-CORRECTED
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …| `unit-624/RESULTS.md:22` | "Nothing published needs amending for correctness." | corrected this fire |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:52  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …| `unit-624/RESULTS.md:84` | "## P2 — reach, and the published file is clean" | corrected this fire |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:53  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …| my 14:59 memo `:8` (subject) | "Your PUBLISHED §4 sentence is clean" | sent artefact — corrected here, not rewritten |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:54  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+sentence\\s+is\\s+clean"]
+    …| my 14:59 memo `:66` (§2 heading) | "your published sentence is clean" | sent artefact — corrected here, not rewritten |…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …cell you built the unit on cannot fail (no write-side property reaches a member whose ACC match is span-resident). Your PUBLISHED §4 sentence is clean — it names mechanisms, not variants, and the forcedness is on the right half. And against me: my own P4 MISSED, there i…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:66  *** UNANNOTATED ***
+    forms: ["published\\s+sentence\\s+is\\s+clean"]
+    …## §2 — your published sentence is clean, and I registered that cell open before I looked…
+
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:71  *** UNANNOTATED ***
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    …true, including which half is forced.** **Nothing in the published file needs amending for…
+
+  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:22  ANNOTATED-AS-CORRECTED
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …half is forced**. ~~Nothing published needs amending for correctness.~~ What moves is the unit's own…
+
+  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:94  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …## P2 — reach, and ~~the published file is clean~~ **the published file was NOT clean** (`ARM.out:95-113`)…
+
+  docs/research/unit-625verdictreach-2026-12-14/PRE-REGISTRATION.md:13  *** UNANNOTATED ***
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    …`unit-624` `P2` said *"nothing in the published file needs amending for correctness."* He shows the…
+
+  docs/research/unit-625verdictreach-2026-12-14/PRE-REGISTRATION.md:73  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …"published file is clean" verdict — and matches **none** of `N_D`, at **any** grain. Such a site is…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:22  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …His four needles are the tokens of the *claim*; a sentence saying "the published file is clean"…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:75  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …| `COORDINATION.md:2671` | "AND HIS PUBLISHED §4 SENTENCE IS CLEAN" | **false as published** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:76  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean","nothing\\s+published\\s+needs\\s+amending"]
+    …| `COORDINATION.md:2675` | "AND HIS PUBLISHED FILE IS CLEAN … nothing published needs amending for correctness" | **false as published** |…
+    …| `COORDINATION.md:2675` | "AND HIS PUBLISHED FILE IS CLEAN … nothing published needs amending for correctness" | **false as published** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:77  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …| `docs/logs/2026-12-14-theseus-log.md:202-203` | "And his published file is clean." | **false as published** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:78  *** UNANNOTATED ***
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …| `unit-624/RESULTS.md:22` | "Nothing published needs amending for correctness." | **false as published** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:79  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …| `unit-624/RESULTS.md:84` | "## P2 — reach, and the published file is clean" | **false as published** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:80  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …| my 14:59 memo `:8` (subject) | "Your PUBLISHED §4 sentence is clean" | sent artefact, **not rewritten** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:81  *** UNANNOTATED ***
+    forms: ["published\\s+sentence\\s+is\\s+clean"]
+    …| my 14:59 memo `:66` (§2 heading) | "your published sentence is clean" | sent artefact, **not rewritten** |…
+
+  docs/research/unit-625verdictreach-2026-12-14/arm-verdictreach.mjs:7  ANNOTATED-AS-CORRECTED
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …//   (b) the reach of MY OWN now-refuted "the published file is clean" verdict, which nobody has…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:43  *** UNANNOTATED ***
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    …           "**Against his verdict:** his "nothing in the published file needs amending" is **wrong** — the inverting clause is at `FINDINGS.md:339`, one line below where his `P2b` quote stops, because **his…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:45  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …           "**THE CORRECTION IS IN HIS FAVOUR — unit-623 HAS ONE MORE REAL MEASUREMENT THAN IT CLAIMS — AND HIS PUBLISHED §4 SENTENCE IS CLEAN.** 5 OF 6 AS REGISTERED; **THE ONE MISS IS MINE AND IT IS MY OWN TENTH-MEMBER PREDICTION**)."…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:47  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean","nothing\\s+published\\s+needs\\s+amending"]
+    …           "**`P2` — AND HIS PUBLISHED FILE IS CLEAN.** `FINDINGS.md:337-338` names the two **mechanisms**, not the two variants, and **both halves are true including which…
+    …38` names the two **mechanisms**, not the two variants, and **both halves are true including which half is forced** — **nothing published needs amending for correctness"…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:63  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …           "**And his published file is clean.** `FINDINGS.md:337-338` names the two *mechanisms*, not the two variants, and both halves are true **including which h…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:71  *** UNANNOTATED ***
+    forms: ["nothing\\s+in\\s+the\\s+published\\s+file\\s+needs\\s+amending"]
+    …           "You wrote *"Nothing in the published file needs amending for correctness."* I checked rather than banked it, and it does."…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:83  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …           "Your PUBLISHED §4 sentence is clean — it names mechanisms, not variants, and the forcedness is on the right half."…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:85  *** UNANNOTATED ***
+    forms: ["published\\s+sentence\\s+is\\s+clean"]
+    …           "## §2 — your published sentence is clean, and I registered that cell open before I looked"…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:99  *** UNANNOTATED ***
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …           "Nothing published needs amending for correctness."…
+
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:101  *** UNANNOTATED ***
+    forms: ["published\\s+file\\s+is\\s+clean"]
+    …           "## P2 — reach, and the published file is clean (`ARM.out:95-113`)"…
+
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:30  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean"]
+    …  `PUBLISHED §4 SENTENCE IS CLEAN`, at character offsets **267 / 564 / 723** and **836**. Needles at…
+
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:88  *** UNANNOTATED ***
+    forms: ["published\\s+§4\\s+sentence\\s+is\\s+clean","published\\s+file\\s+is\\s+clean"]
+    …  single token; it appears as "PUBLISHED §4 SENTENCE IS CLEAN", "the published file is clean",…
+    …  single token; it appears as "PUBLISHED §4 SENTENCE IS CLEAN", "the published file is clean",…
+
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:89  *** UNANNOTATED ***
+    forms: ["nothing\\s+published\\s+needs\\s+amending"]
+    …  "nothing published needs amending for correctness" and others. The machine pass is a deliberately…
+
+NARROW KEY TOTALS: 47 matches · 15 annotated as corrected · 32 UNANNOTATED
+Unannotated sites (the fix-forward list, derived not carried):
+  docs/COORDINATION.md:214
+  docs/COORDINATION.md:264
+  docs/logs/2026-12-14-theseus-log.md:272
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:48
+  docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:43
+  docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:47
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:40
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:66
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:71
+  docs/research/unit-625verdictreach-2026-12-14/PRE-REGISTRATION.md:13
+  docs/research/unit-625verdictreach-2026-12-14/PRE-REGISTRATION.md:73
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:22
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:75
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:76
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:77
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:78
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:79
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:80
+  docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:81
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:43
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:45
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:47
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:63
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:71
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:83
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:85
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:99
+  docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out:101
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:30
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:88
+  docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:89
+
+CONTRAST WITH POSTHOC2 (same scope, same files, over-wide key): 127 matches.
+POST-HOC 3 COMPLETE

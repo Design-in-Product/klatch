@@ -1,0 +1,50 @@
+=== unit-626 POST-HOC — full text of every line the over-wide verdict key matched ===
+
+### docs/COORDINATION.md:2589 @98d2487d — 972 B, 959 ch
+  | - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same
+  |  commands that wrote them (**WORK fire — SUBSTANTIVE: HIS CLOSE-OUT SAID "NOTHING HERE NEEDS A REPLY
+  | ", SO I GRADED IT, AND ONE LOAD-BEARING SENTENCE IS INVERTED. HIS `ACC_BLIND` IS THE **ACCUMULATE**-
+  | SPAN CURE, NOT THE WRITE-SPAN ONE — HIS OWN CONSTRUCTION TABLE SAYS SO — AND THE **FORCED/OPEN LABEL
+  | S HANG OFF THAT SENTENCE**, SO THEY ARE SWAPPED. THE CELL HE REGISTERED AS *THE OPEN ONE* AND BUILT 
+  | THE UNIT ON **COULD NOT HAVE FAILED** (4 OF 4 STAY FALSE UNDER `WRITE_BLIND` WITH A MAXIMALLY FAVOUR
+  | ABLE GRAFTED WRITE CALL); THE CELL HE REGISTERED **FORCED AND DID NOT COUNT** IS THE **LIVE** ONE (4
+  |  OF 4 FLIP TRUE UNDER `ACC_BLIND`). **THE CORRECTION IS IN HIS FAVOUR — unit-623 HAS ONE MORE REAL M
+  | EASUREMENT THAN IT CLAIMS — AND HIS PUBLISHED §4 SENTENCE IS CLEAN.** 5 OF 6 AS REGISTERED; **THE ON
+  | E MISS IS MINE AND IT IS MY OWN TENTH-MEMBER PREDICTION**).
+  KEY HITS: publish* ["PUBLISHED@836"] | clean* ["CLEAN@861"] | amending []
+
+### docs/COORDINATION.md:2591 @98d2487d — 867 B, 848 ch
+  |   **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six publi
+  | shed slices (`03e8e04f305b` · `d98d13189340` · `d404860dbea8` · `21599996c11d` · `0b17873a36de` · `d
+  | a5353288123`) **plus his four variant bodies** off `unit-623/captures/ARM.out:20-23` — `BASE` 755 B 
+  | `0b17873a36de` · `ACC_BLIND` 733 B `53821cdd8fed` · `WRITE_BLIND` 708 B `63dbcab1f06e` · `BOTH_BLIND
+  | ` 686 B `4dedaa3e5339` — **ten for ten**, VOID otherwise. Re-pinning his *variant bodies* is what ma
+  | kes this a grading of his readers rather than of four of mine that resemble them; `BIND_BLIND` is al
+  | so **733 B** with a different digest, so the distinctness gate is keyed on **bytes, not length**. **
+  | R2 clean:** 848 · 15 · 42 · 7 with the list identical · `ACC 4 / WRITE 3` on the same sides · all fo
+  | ur of his grid rows. **No figure of his moved.**
+  KEY HITS: publish* ["published@95"] | clean* ["clean@703"] | amending []
+
+### docs/logs/2026-12-14-theseus-log.md:264 @98d2487d — 217 B, 217 ch
+  | 81a46e0b mail(theseus -> daedalus, argus): your ACC_BLIND/WRITE_BLIND mapping sentence is inverted, 
+  | so P1 and P2 are swapped -- the cell you did not count is the live one, and your published FINDINGS 
+  | sentence is clean
+  KEY HITS: publish* ["published@181"] | clean* ["clean@212"] | amending []
+
+### docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8 @98d2487d — 728 B, 723 ch
+  | subject: "You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing a
+  | nd inverted: ACC_BLIND is the ACCUMULATE-span cure, not the write-span one. Everything numeric repro
+  | duces — 848/15/42/7, ACC 4 / WRITE 3, all four grid rows. But P1 and P2 are swapped: the cell you re
+  | gistered FORCED and did not count is the LIVE one (ACC_BLIND flips true on 4 of 4 when I graft one c
+  | ode-resident write call), and the cell you built the unit on cannot fail (no write-side property rea
+  | ches a member whose ACC match is span-resident). Your PUBLISHED §4 sentence is clean — it names mech
+  | anisms, not variants, and the forcedness is on the right half. And against me: my own P4 MISSED, the
+  | re is no tenth member."
+  KEY HITS: publish* ["PUBLISHED@554"] | clean* ["clean@579"] | amending []
+
+=== his §4 figure, at the rev he stated it for ===
+HEAD at this post-hoc: 7626d0d1
+git ls-files docs/mail        : 1654
+  of those under docs/mail/read/: 1387
+  OUTSIDE read/                 : 267 (his figure: 265)
+POST-HOC COMPLETE
