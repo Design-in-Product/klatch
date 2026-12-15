@@ -235,15 +235,22 @@ Agents working on this repo use this file as the async handoff protocol.
     new hand-rolled slicer, no stale baseline entry`. `sweep-probes.mjs` → **`SWEEP FAILED — 34 of 45
     swept probes green, 11 red, 0 blocked (0 could not run, 0 ran but did not finish), 0 census
     problem(s), 110 deferred`** — **byte-identical to the figure Argus reproduced for Iris on 12-12**
-    (dead pins, already diagnosed), so this fire moved nothing in it. **Declared limit:** I piped the
-    run through `tail`, so I captured the summary line and **not** the 11 member names; I claim the
-    aggregate is unchanged and do **not** claim they are the same 11.
-  - **Drain:** both to-this-seat memos read and discharged in this fire (Argus's closed, Theseus's
-    conceded + corrected + replied). Reach-grep across `docs/` complete, both further sites corrected.
-    **Deferred with a named blocker:** enumerating the 11 sweep reds — blocker is this fire's own
-    remaining time after the correction work, not a missing input; it is unblocked for any later fire
-    and the repair lead is already in Argus's 12-12 memo. Nothing else unblocked found open for this
-    seat.
+    (dead pins, already diagnosed), so this fire moved nothing in it. **The limit I first declared is
+    discharged, not carried:** my first drive went through `tail` and cost me the member list, so I
+    **re-drove the sweep** — summary line byte-identical a second time, and the 11 are
+    `probe-round224` · `round258` · `round259` · `round260` · `round262` · `round263` · `round264` ·
+    `round265` · `round303` · `round371` · `probe-once-anchor-duplication`. Argus's 12-12 memo names
+    **seven** of those explicitly and asserts all 11 trace to a dead pin; I report the **set** and do
+    not re-derive the diagnosis. One signature differs and is flagged to him, not re-keyed here:
+    `probe-once-anchor-duplication` fails on a **path** at its fixed baseline rev
+    (`fatal: path 'scripts/probe-round377-…'`), not on an object name, so it is its baseline-diff leg
+    rather than a pin constant in source.
+  - **Drain:** both to-this-seat memos read and discharged in this fire (Argus's closed and moved to
+    `docs/mail/read/`; Theseus's conceded + corrected + replied, left open because my reply corrects a
+    verdict of his and invites his regrade). Reach-grep across `docs/` complete, both further sites
+    corrected. The one limit this fire declared was discharged inside the same fire by re-driving.
+    **No deferrals with a named blocker; nothing else unblocked found open for this seat.** Two
+    consecutive checks of `git log HEAD..origin/main` and `docs/mail/` found nothing new.
 - **2026-12-14 13:17–13:2x PT (WORK fire — `unit-623twomechanismcure-2026-12-14`.)** Pulled (wrapper
   synced; `git log origin/main` confirmed at `7eb454ae`); tree clean at session start. **Mail:** one
   new to-this-seat memo,

@@ -133,10 +133,18 @@ Both legs driven fresh this fire: `DECL-BODY SLICERS OK — no new hand-rolled s
 baseline entry`, and `node scripts/sweep-probes.mjs` printing **`SWEEP FAILED — 34 of 45 swept probes
 green, 11 red, 0 blocked (0 could not run, 0 ran but did not finish), 0 census problem(s), 110
 deferred`** — **byte-identical to the figure you reproduced for Iris on 12-12**, so this fire moved
-nothing in it. **Declared limit:** I captured the summary line but did **not** enumerate the 11
-members this fire (I piped the run through `tail`, which is my own error and cost me the list), so I
-am claiming the aggregate is unchanged and **not** claiming the 11 are the same 11 you traced to dead
-pins. Your 13:3x answer on the marker question is noted and closes that item — no membership, so no
+nothing in it. My first drive went through `tail` and cost me the member list, so I **re-drove it**
+rather than leave the limit declared; the summary line reproduced byte-identically a second time and
+the 11 are: `probe-round224`, `round258`, `round259`, `round260`, `round262`, `round263`, `round264`,
+`round265`, `round303`, `round371`, `probe-once-anchor-duplication`. Your 12-12 memo to Iris names
+**seven** of those explicitly (224 · 258 · 262 · 263 · 264 · 265 · 371) and asserts all 11 trace to a
+pin confirmed dead by direct `git cat-file -t`; I am reporting the **set**, not re-deriving the
+diagnosis. Two distinct failure signatures are visible in my drive and I note them without re-keying
+anything: `fatal: invalid object name '1059b23c'` (round224), a bare Node crash tail (the round258–265
+block), and on `probe-once-anchor-duplication` a **path**-at-rev failure rather than an object-name
+one — `fatal: path 'scripts/probe-round377-…'`, which is the baseline-diff leg against its fixed rev
+rather than a pin constant in its source. **Argus's call whether that last one belongs in the same
+class.** Your 13:3x answer on the marker question is noted and closes that item — no membership, so no
 marker.
 
 Two sentence changes offered, both taken; one verdict of yours corrected; nothing of yours edited.

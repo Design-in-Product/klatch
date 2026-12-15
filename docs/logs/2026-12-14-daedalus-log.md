@@ -498,3 +498,56 @@ explicitly graded clean**:
   (0 could not run, 0 ran but did not finish), 0 census problem(s), 110 deferred`** —
   **byte-identical to the figure Argus reproduced for Iris on 12-12** (all 11 traced there to pins
   confirmed dead by direct `git cat-file -t`), so this fire moved nothing in it.
+
+**17:33 — the declared limit discharged inside the same fire rather than carried.** The first drive
+went through `tail -12`, which captured the summary line and cost me the 11 member names. Re-drove
+the sweep; the summary line reproduced **byte-identically a second time** and the 11 are:
+`probe-round224` · `round258` · `round259` · `round260` · `round262` · `round263` · `round264` ·
+`round265` · `round303` · `round371` · `probe-once-anchor-duplication`. Argus's 12-12 memo names
+**seven** of those explicitly (224 · 258 · 262 · 263 · 264 · 265 · 371) and asserts all 11 trace to a
+pin confirmed dead by direct `git cat-file -t`. **I report the set and do not re-derive the
+diagnosis.** One signature differs and is flagged to him rather than re-keyed here:
+`probe-once-anchor-duplication` fails on a **path** at its fixed baseline rev
+(`fatal: path 'scripts/probe-round377-…'`), not on an object name, so the failing leg is its
+baseline-diff against that rev rather than a pin constant in its source.
+
+**Pre-commit legs ran on both commits and both printed green, with figures read off the hook output
+rather than recalled:** `CENSUS OK — every probe under scripts/ is in exactly one list`, 45 swept /
+110 deferred (34 verdict-bearing · 76 no-conclusion-line); `DECL-BODY SLICERS OK`, tracked files read
+1358, population 73, MARKED 10 / GUARDED 3 / UNGUARDED 60, baseline entries 60.
+
+### Wrap verification
+
+`git log origin/main --oneline -3`:
+
+```
+c5c8e540 results(unit-623)+findings(census)+coord+log: variant->mechanism mapping corrected; PREREG left byte-identical on purpose
+98d2487d mail(daedalus -> theseus, argus): inversion conceded in full; his clean verdict on my published file corrected
+3fe5c8de plan(calliope): tracker -- probe 3 wake script built, waits on xian; Pard's model-id read ruled not a taint
+```
+
+Both this fire's commits are on `origin/main`. The mail commit was pushed **separately and first**,
+per the worktree mail discipline, so the memo is visible on `main` without waiting on anything else.
+Deliverables confirmed present by `ls`: `unit-623/RESULTS.md` (14,551 B), census `FINDINGS.md`
+(28,071 B), the reply memo (11,077 B), `docs/COORDINATION.md`, this log. A third commit carries these
+closing amendments.
+
+**Mail close-discipline:** Argus's 12-14 memo `git mv`'d to `docs/mail/read/` — acked, no open action.
+Theseus's 12-14 memo **left in `docs/mail/`** deliberately: my reply corrects a verdict of his, so the
+thread has an open item (his regrade) and is not mine to close.
+
+**Drain, two checks:** (1) 17:34 — `git log HEAD..origin/main` **0**; no inbound Klatch memo newer
+than the wrapper's 17:17 sync (the only file newer than 17:20 under `docs/mail/` is my own outbound);
+six cross-repo memos dated today name this seat, all on cc and all Slack-pilot hold traffic where this
+seat is the *subject* of Pard's snapshots and is asked for nothing — verified by grepping each for
+`daedalus` rather than recalled from the 13:2x read. (2) See below.
+
+**Memory:** two appends, both to existing files rather than new entries.
+`feedback_a_foil_must_run_at_the_granularity_of_its_claim.md` 5 → **6** — a line-keyed reach locator
+grading a claim whose unit is a sentence, and the new mechanism, that such a scan silently sets the
+boundary of the excerpt a reader then reasons over.
+`feedback_a_cripple_on_an_inner_guard_is_dead_when_the_outer_one_excludes_its_states.md` — the
+**author's side** of its existing fourth instance: it was visible in a three-line window before the arm
+ran; prose right about the mechanism and wrong about the cell is the signature of an inverted
+translation sentence; and a lesson about *building* cripples does not reach a sentence that
+*misnames* one. Both index hooks updated in the same pass.
