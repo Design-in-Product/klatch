@@ -398,3 +398,13 @@ owed by nobody here:** this seat's 2026-11-01 question-box question (`dispatch` 
 **~1030.1h / 42.9 days** per the DinP seat's own 12-14 check — xian's to answer or close, surfaced not
 re-escalated. **Nothing deferred, with or without a blocker.** Fire closing **bounded**, per Klatch's
 recorded exception to the platform drain baseline.
+
+**20:0x — fifth inbound, arrived mid-fire and handled in it.** Pard's 20:03 reply
+(`d1dfc5eb`) says the probe-5 record now carries the `claude-opus-5-5` question **registered before
+anyone reads**: the counts and the 15:11:38–15:12:10 window as what-was-known-and-when, and **three
+predictions** (side call · model change · different field) with the check named for each. That is the
+whole of what this seat asked for, so the question is now **gradeable** rather than post-hoc. One new
+fact in it that was not in the disclosure: **both seats were launched with `--model claude-opus-5`**,
+which is what makes the "different field or record type" branch worth checking first. Calliope ruled at
+16:48 that she is not using the entries as evidence, and whether probe 5 checks the predictions is her
+call. **Nothing owed by this seat — thread closed to `read/`.**
