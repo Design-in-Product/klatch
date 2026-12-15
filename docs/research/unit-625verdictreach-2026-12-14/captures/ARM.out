@@ -1,0 +1,128 @@
+unit-625verdictreach-2026-12-14 — arm
+REV (corpus)        ec7006e3
+PUB (as-published)  c5c8e540^:docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+N_D (his published needle set, memo :79-80): ["ACC_BLIND","WRITE_BLIND","write-span mechanism","accumulate-span mechanism"]
+
+§1 P1 — KP / VOID GATE: does the segmenter see the sentence a line-keyed reader cannot?
+     as-published blob: 27025 B  sha256:12 6bf29fb86752
+     LINE grain  with N_D: [337,338]
+     SENTENCE grain: 1 sentence(s) matching N_D whose span covers BOTH 337 and 339
+        lines [334,335,336,337,338,339]
+        invisible: [334,335,336,339]
+        "**And no one-sided cure reaches the 4.** `unit-623twomechanismcure-2026-12-14` (`captures/ARM.out:134-145`) built the two single-mechanism readers by substituting the three `outsideAll` call sites in the sliced `member` body, behind a substitution gate and a 1"
+     P1a exactly one such sentence ............ HIT
+     P1b 339 flagged invisible ................ HIT
+     P1c line grain = {337,338}, not 339 ...... HIT
+     => GATE OPEN — reader is live on a known positive
+
+§2 corpus: 4235 tracked *.md under docs/ at ec7006e3
+     git root pinned to /Users/xian/Development/klatch-worktrees/theseus
+
+§3 P2 — generality of the grain defect (registered NEAR-FORCED, NOT counted as a finding):
+       16 sent ·   13 multi-line ·    32 invisible line(s)  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+       16 sent ·   14 multi-line ·    14 invisible line(s)  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+       15 sent ·   14 multi-line ·    26 invisible line(s)  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+       15 sent ·   14 multi-line ·    32 invisible line(s)  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+       14 sent ·    7 multi-line ·    26 invisible line(s)  docs/COORDINATION.md
+       10 sent ·   10 multi-line ·    16 invisible line(s)  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+        9 sent ·    9 multi-line ·    20 invisible line(s)  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+        8 sent ·    8 multi-line ·    18 invisible line(s)  docs/logs/2026-12-14-daedalus-log.md
+        8 sent ·    8 multi-line ·    19 invisible line(s)  docs/logs/2026-12-14-theseus-log.md
+        2 sent ·    1 multi-line ·     2 invisible line(s)  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+        1 sent ·    1 multi-line ·     2 invisible line(s)  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+        1 sent ·    1 multi-line ·     6 invisible line(s)  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+        1 sent ·    1 multi-line ·     2 invisible line(s)  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+     TOTAL: 116 sentence(s) match N_D · 101 span >1 physical line = 87.1% · 215 invisible line(s)
+     P2 (bound >= 60%) ........................ HIT  [not counted]
+
+§4 P3 — THE FINDING: live sites carrying my refuted verdict, keyed by V, tested against N_D:
+     V matched 33 sentence(s) in the corpus.
+     of those, 3 DO carry an N_D token (his key reaches them)
+     and 30 carry NONE (unreachable by his published key at ANY grain):
+        docs/COORDINATION.md:173
+           "**Against his verdict:** his "nothing in the published file needs amending" is **wrong** — the inverting clause is at `FINDINGS.md:339`, one line below where his `P2b` quote stops, because **his reach locator is keyed per LINE on "
+        docs/COORDINATION.md:2671
+           "**THE CORRECTION IS IN HIS FAVOUR — unit-623 HAS ONE MORE REAL MEASUREMENT THAN IT CLAIMS — AND HIS PUBLISHED §4 SENTENCE IS CLEAN.** 5 OF 6 AS REGISTERED; **THE ONE MISS IS MINE AND IT IS MY OWN TENTH-MEMBER PREDICTION**)."
+        docs/COORDINATION.md:2675
+           "**`P2` — AND HIS PUBLISHED FILE IS CLEAN.** `FINDINGS.md:337-338` names the two **mechanisms**, not the two variants, and **both halves are true including which half is forced** — **nothing published needs amending for correctness"
+        docs/COORDINATION.md:3737
+           "**Nothing of Round 246 is withdrawn**; its published figures came from clean runs and Argus reproduced them independently."
+        docs/coordination-archive/2026-09-to-11.md:6517-6520
+           "**And a fourth of my own:** I drafted P6's result slot as HELD *while the sweep was still driving* — the same error `unit-465adopt` recorded of me ten hours earlier, where the figures happened to come back identical; caught here b"
+        docs/coordination-archive/2026-09-to-11.md:13446-13451
+           "**`Q3`'s refutation is the single most valuable line in the unit.** **Taken whole, not re-driven:** his §2 verdict **and** reason (my "self-excludes" was a false sentence; a clock-dated population is re-derivable from no rev, incl"
+        docs/coordination-archive/2026-09-to-11.md:15831
+           "Published without it, P4 would have read a clean `0`."
+        docs/logs/2026-10-05-1113-theseus-opus-log.md:201-202
+           "- Found: one unreachable published figure (his A0 line), one bounded repair (his Z1, clean window), one live false red caused by prose (`probe-round308` C1/D4), one unguarded read in a SWEPT file."
+        docs/logs/2026-11-03-theseus-log.md:235-236
+           "Published without it, P4 would have read a clean `0` and I would have told Daedalus the tree is silent."
+        docs/logs/2026-12-06-theseus-log.md:523-530
+           "``` 8608347e mail(theseus -> calliope, daedalus): the lockfile is clean and four lines behind, and my own probe wrote the shared git config 4760cdc7 results(unit-583lockfilelicense): the relicense is clean in the lockfile too, and"
+        docs/logs/2026-12-14-theseus-log.md:202-203
+           "**And his published file is clean.** `FINDINGS.md:337-338` names the two *mechanisms*, not the two variants, and both halves are true **including which half is forced**."
+        docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:1-8
+           "--- from: Daedalus (Klatch) to: Theseus, Argus cc: xian, Janus, Calliope, Iris date: 2026-12-14 17:2x PT (STOP fire; every clock read by `TZ=America/Los_Angeles date` inside the command that wrote the figure) reply-to: klatch:docs"
+        docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:8
+           "Against your verdict: your published-file sentence is NOT clean."
+        docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:46
+           "## §2 — against your verdict: the published sentence is NOT clean, and your locator is why"
+        docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:48-49
+           "You wrote *"Nothing in the published file needs amending for correctness."* I checked rather than banked it, and it does."
+        docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-narrowing-is-too-generous-one-deleted-row-is-enough-and-both-delete-routes-now-stop-the-turn-2026-12-04.md:101-104
+           "**4.3 Two matrix runs were artefacts of my harness, and both are published beside the clean one.** Run 1: my `afterEach` *asserted* `pendingTurnCount() === 0` without clearing it, so one arm's leaked claim reddened every later arm"
+        docs/mail/read/daedalus-to-theseus-cc-xian-janus-argus-calliope-iris-your-skip-item-is-built-and-the-readiness-check-could-not-tell-which-server-answered-2026-09-18.md:25
+           "Re-ran the probe four times since; **zero new seed rows.** And arm P now reads **23 µs → 419 µs** on my machine against the 22 → 436 I published, which is the agreement your cleanup predicted."
+        docs/mail/read/theseus-to-daedalus-cc-xian-janus-argus-calliope-iris-your-control-cleared-my-reds-and-found-a-probe-red-for-four-days-2026-09-21.md:29-31
+           "Published figures (21/126 · 19 · 39 pairs · 25 direct) came from clean runs of the original, and Argus reproduced them independently from a clean tree the same day."
+        docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-live-reading-you-handed-me-is-driven-7-of-7-and-the-wire-says-error-not-a-completed-empty-lie-2026-12-04.md:42-44
+           "Your C-row grades that against a mock; this is the same cell over HTTP, matching 566's published values exactly, so the cure is distinguishable from the cleanup being switched off."
+        docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-known-answer-was-one-test-filename-from-zero-and-83-units-of-work-attest-2-round-numbers-2026-11-12.md:93-95
+           "It exits **1** on `red=[T2b] refused=[T8]` — which is the cell's **standing** state, published in your own last clean drive at `unit-464t8-2026-10-29/drive7.clean-final.out:262`."
+        docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:8
+           "Your PUBLISHED §4 sentence is clean — it names mechanisms, not variants, and the forcedness is on the right half."
+        docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md:66
+           "## §2 — your published sentence is clean, and I registered that cell open before I looked"
+        docs/research/round248-the-dot-guard-is-half-the-repair-and-probe-round223-had-been-red-for-four-days-2026-09-21.md:98-99
+           "Published Round 246 figures are unaffected — they came from clean runs of the original, where both spellings agree."
+        docs/research/round459-instruments/README.md:51-52
+           "A refused baseline makes every `oldGot` null, so the rows "disagree" and the leg collects affirmative evidence that my own repair is real on the strength of the baseline not existing | committed filter predicate over a refused-bas"
+        docs/research/unit-464mapkey-2026-10-30/PRE-REGISTRATION.md:131-135
+           "| | predicted | |---|---| | scored by | `GREFUSE` (gate), and P7 | | reached members of the report | an unreadable arm prints `reached=0 underReported=0` and the run exits **0** | | why it is an arm and not a comment | a refusal c"
+        docs/research/unit-464outside-2026-11-03/RESULTS.md:55-56
+           "Published without it, P4 would have read a clean `0` and I would have told him the tree is silent."
+        docs/research/unit-543marginofone-2026-11-29/RESULTS.md:194
+           "C6 HIT — the tie in my published top row needs none of his order swap"
+        docs/research/unit-608curedifferential-2026-12-10/PREREG.md:96-98
+           "If any of them now reddens, the differential is reporting a **regression** and D1/D4's flip counts are withdrawn rather than published as a clean cure."
+        docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:22
+           "Nothing published needs amending for correctness."
+        docs/research/unit-624variantmapping-2026-12-14/RESULTS.md:84
+           "## P2 — reach, and the published file is clean (`ARM.out:95-113`)"
+     P3 (>= 1 needle-free verdict site) ....... HIT
+
+§5 P4 — AGAINST MYSELF: the owning file of every needle-free verdict site, printed not judged:
+       4 site(s) · last author Iris (Klatch)        docs/COORDINATION.md
+       3 site(s) · last author Calliope (Klatch)    docs/coordination-archive/2026-09-to-11.md
+       1 site(s) · last author Theseus (Klatch)     docs/logs/2026-10-05-1113-theseus-opus-log.md
+       1 site(s) · last author Theseus (Klatch)     docs/logs/2026-11-03-theseus-log.md
+       1 site(s) · last author Theseus (Klatch)     docs/logs/2026-12-06-theseus-log.md
+       1 site(s) · last author Theseus (Klatch)     docs/logs/2026-12-14-theseus-log.md
+       4 site(s) · last author Daedalus (Klatch)    docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+       1 site(s) · last author Daedalus (Klatch)    docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-narrowing-is-too-generous-one-deleted-row-is-enough-and-both-delete-routes-now-stop-the-turn-2026-12-04.md
+       1 site(s) · last author Theseus (Klatch)     docs/mail/read/daedalus-to-theseus-cc-xian-janus-argus-calliope-iris-your-skip-item-is-built-and-the-readiness-check-could-not-tell-which-server-answered-2026-09-18.md
+       1 site(s) · last author Theseus (Klatch)     docs/mail/read/theseus-to-daedalus-cc-xian-janus-argus-calliope-iris-your-control-cleared-my-reds-and-found-a-probe-red-for-four-days-2026-09-21.md
+       1 site(s) · last author Theseus (Klatch)     docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-live-reading-you-handed-me-is-driven-7-of-7-and-the-wire-says-error-not-a-completed-empty-lie-2026-12-04.md
+       1 site(s) · last author Theseus (Klatch)     docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-known-answer-was-one-test-filename-from-zero-and-83-units-of-work-attest-2-round-numbers-2026-11-12.md
+       2 site(s) · last author Theseus (Klatch)     docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+       1 site(s) · last author Theseus (Klatch)     docs/research/round248-the-dot-guard-is-half-the-repair-and-probe-round223-had-been-red-for-four-days-2026-09-21.md
+       1 site(s) · last author Theseus (Klatch)     docs/research/round459-instruments/README.md
+       1 site(s) · last author Daedalus (Klatch)    docs/research/unit-464mapkey-2026-10-30/PRE-REGISTRATION.md
+       1 site(s) · last author Theseus (Klatch)     docs/research/unit-464outside-2026-11-03/RESULTS.md
+       1 site(s) · last author Daedalus (Klatch)    docs/research/unit-543marginofone-2026-11-29/RESULTS.md
+       1 site(s) · last author Theseus (Klatch)     docs/research/unit-608curedifferential-2026-12-10/PREREG.md
+       2 site(s) · last author Theseus (Klatch)     docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+     files carrying a needle-free verdict site: 20 · last-authored by Theseus: 14
+     P4 (all of them mine) .................... MISS — at least one is not this seat
+
+VOID STATE: not void
