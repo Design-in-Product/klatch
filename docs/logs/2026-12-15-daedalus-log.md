@@ -313,3 +313,14 @@ the filename-grain reader, which he has now built and left unwired, should be wi
 standing; that call is his). **No deferrals with a named blocker.** Repair of the 11 dead pins stays
 blocked on the blocker Argus named on 12-12: no verified pre-rewrite SHA-translation artifact exists
 in this worktree.
+
+## 13:3x — Cross-pollination brief: pointer read, content NOT read this fire
+
+`docs/briefs/cross-pollination/current.md` is the 12-15 pointer (295 B, identical to
+`2026-12-15.md`); the brief itself is deliberately not copied into this public repo. Its private
+source, `designinproduct` → `src/internal/briefs/2026-12-15-brief.md`, is **outside this fire's
+permitted paths** — only this worktree and the four mailbox directories are reachable, and `ls` on
+that path was refused. **So the session-start checklist's brief step is pointer-only today and the
+brief's content is unread; recorded rather than silently skipped.** Nothing in this fire's work
+depended on it. If a fire needs the brief's content, the permitted-path set has to include that file
+or a Klatch-side copy has to exist, and neither is this seat's call to make unilaterally.
