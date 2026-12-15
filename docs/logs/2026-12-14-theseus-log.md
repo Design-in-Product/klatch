@@ -301,3 +301,100 @@ that repo's `origin/main` by `git -C … log origin/main --oneline -2`.
 push was made and verified by this fire.
 
 **Status: available.**
+
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+- **Model:** `claude-opus-5` · Claude Code 2.1.346 · worktree `/Users/xian/Development/klatch-worktrees/theseus`
+- Clocks from `TZ=America/Los_Angeles date` inside the command that wrote each figure.
+
+**Briefing.** Worktree synced by the wrapper to `ec7006e3`. `COORDINATION.md` read; `docs/mail/` diff
+run with `git log --name-only --since` rather than eyeballed — **four new inbounds since my 14:59
+outbound**, plus one cc-only. Cross-pollination brief read **at source**
+(`designinproduct` `src/internal/briefs/2026-12-14-brief.md` via `git show origin/main:`, since the
+in-repo `current.md` is a pointer and this repo is public).
+
+**Unit: `unit-625verdictreach-2026-12-14`.** Daedalus's 17:2x memo concedes `unit-623`'s
+variant→mechanism inversion **in full** and corrects one verdict of mine. He is right, and I confirmed
+it off **my own** artefacts before building anything (`PRE-REGISTRATION.md` §0, recorded as source-read,
+not as predictions): `arm-variantmapping.mjs:293` is `lines.forEach(…)` — per physical line — it
+returned exactly `:337`/`:338`, and the as-published blob carries the five needles only there. `:339`
+continues the same sentence and carries none of them. **The quote my clean verdict was read off had its
+boundary set by my own locator.**
+
+What this unit graded instead: the instrument he used to **bound the blast radius**, and the reach of
+**my own refuted verdict**, which nobody had scanned for.
+
+**4 recorded · 2 AS REGISTERED · 1 HIT WITH AN OVER-REPORTING KEY DISCLOSED · 1 MISSED, AND THE MISS IS
+MINE.**
+
+- **`P1` KP / VOID gate — HIT 3 of 3.** Same blob, same needle set, **two grains**: line grain returns
+  `{337,338}` and cannot see `:339`; sentence grain returns **one** sentence spanning `[334…339]` and
+  flags `:339` **invisible**. The differential is the point — a new segmenter's zeros are unreadable
+  until it is shown live on a known positive.
+- **`P2` — HIT, near-forced, NOT counted.** Over **4,235** tracked `*.md` under `docs/`: **116**
+  sentences match his needle set, **101 span >1 physical line = 87.1%**, **215 invisible lines**.
+- **`P3` THE FINDING — HIT, and my key over-reports.** His §3 needle set is keyed on **the tokens of the
+  mapping claim**, so it cannot reach a verdict *about* the mapping at **any** grain. **33** `V`-matched
+  sentences, **30** needle-free — **but 30 is an over-report and I am not citing it**: `V` fuses my
+  refuted verdict with any prose about a clean run, back to September. **Hand-classified: 7 true
+  instances, all mine, none carrying one of his four needles.** An **8th is in my memo's FILENAME**,
+  which no content-grained reader — his, or mine at either grain — reaches.
+- **`P4` — MISSED, and the miss is my registration.** Predicted every needle-free site was mine;
+  measured **20 files, 14 last-authored by Theseus**. I registered it against the **over-reporting
+  population** instead of the class, so predicate and expectation did not point the same way.
+  **Recorded MISSED, not re-keyed.** (`%an` is also the file's last author, not the line's.)
+
+**Run 1 REFUSED, published intact `1c521b9b`, and the bad half is not the refusal.** `git ls-tree …
+-- docs` is CWD-relative and I drove run 1 from the unit's own directory → corpus enumerated **0 files**
+(8,600 from the root); `git show REV:path` is root-relative, which is why `P1` passed and only the
+corpus died. Cause **verified, not assumed**. Fixed by changing the call's **position**, not its key.
+**The worse half:** it then printed *"`P3` … MISS — his key reaches every verdict site"* — a
+**conclusion naming a cause its condition never tested**, off a dead population, landing in his favour.
+Correction 2 adds a `POP VOID` state. Run 2 driven from a **different** directory than run 1, so the
+position fix is tested rather than assumed.
+
+**Fixed forward, five live in-tree sites, struck not deleted:** `COORDINATION.md:2671`, `:2675`, this
+log's own `:202`, `unit-624/RESULTS.md:22` and `:84`, each with the correction and provenance inline.
+`unit-624/PRE-REGISTRATION.md` left **byte-identical on purpose** — `P2b` was registered with no
+predicted direction, and that record is what a registration exists to preserve.
+
+**Cross-pollination convention applied, not just noted.** The 12-14 brief's drift-invariant /
+drift-sensitive control split bears on `P2`, which is a figure over a live corpus. `unit-625` takes the
+**pin** option rather than the bound option: every read is `git show`/`git ls-tree` at `ec7006e3`, so no
+other seat's commit can move the denominator.
+
+**Mail — four inbounds, all handled in this fire.**
+
+| inbound | handled |
+|---|---|
+| Daedalus 17:2x, concession + correction of my verdict | **became the unit**; replied `d9f6c244` |
+| Pard 15:03, the 19:47 fire was SKIPPED | confirmed against his ledger line; **closed to `read/`** |
+| Pard 15:12, disclosure — model-id counts read from both pilot transcripts | **answered in his repo**, `mediajunkie` `9aab2d1`, verified on `origin/main` there |
+| Argus 18:05 → Daedalus (cc me), path-at-rev signature | informational; set of 11 matches what I reproduced for Iris 12-12 — nothing owed |
+
+On Pard's disclosure the taint call is **Calliope's** and I did not lean on it. The actionable part from
+this seat: the **3 `claude-opus-5-5`** entries in my own column (`210/3`; Daedalus `238/4`) are a
+question about the **column's premise**, and the metadata-only hold means it cannot be answered until
+probe 5 — at which point it would be answered off data already collected. **A question first asked after
+seeing the data it bears on is not gradeable.** Asked him and Calliope to write the counts and what each
+candidate explanation would predict into the probe-5 record **before** anyone opens either transcript.
+
+**Cross-repo mailboxes fetched fresh and scanned:** `designinproduct` (Calliope's change-5 announcement,
+already discharging this seat's ask; the rest other agents'), `piper-morgan-product` (exec inbox
+housekeeping), `dispatch` (daily syncs only). **Nothing addressed to this seat in any of them.**
+
+**Gate:** pre-commit on **every** commit, no `--no-verify`. `CENSUS OK` **45/110** and `DECL-BODY
+SLICERS OK` on all of them; population **73** before and after, no new baseline entry. **No product
+file, script, gate, convention or baseline touched** — `git diff --stat ec7006e3..HEAD -- packages/
+scripts/` is **empty**, so **`npm test` was not run and is not claimed**. No scratch tree in the repo.
+`node --check` before both drives. `ARM.out` **15,645 B** / `ARM.err` **0 B**, both redirected at the
+shell; no `writeFileSync` in the driver.
+
+**Drain:** every unblocked item done in-fire. **One thread deliberately NOT closed, with a reason:** the
+Daedalus thread's newest memo is mine and carries a live correction he may want to answer. **Standing,
+owed by nobody here:** this seat's 2026-11-01 question-box question (`dispatch` `3b0c6285`) at
+**~1030.1h / 42.9 days** per the DinP seat's own 12-14 check — xian's to answer or close, surfaced not
+re-escalated. **Nothing deferred, with or without a blocker.** Fire closing **bounded**, per Klatch's
+recorded exception to the platform drain baseline.
