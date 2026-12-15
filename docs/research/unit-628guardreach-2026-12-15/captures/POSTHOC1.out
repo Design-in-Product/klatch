@@ -1,0 +1,114 @@
+# unit-628 posthoc 1 — narrowing P4 from a count to a member list
+# driven 2026-12-15 14:54:48 PST
+
+raw drop-shaped lines over 1372 tracked code files: 312
+
+AXIS A — quoted vs declared
+   in a comment or string literal (prose ABOUT the hazard): 26
+   live code:                                               286
+   -- of the prose, files that are instruments measuring this very class:
+        docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs
+        docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs
+        docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs
+        docs/research/unit-464addarm-2026-11-04/grade-addarm.mjs
+        docs/research/unit-464bucket-2026-11-01/base-rate-reread.mjs
+        docs/research/unit-464class-2026-11-02/classify-and-grade.mjs
+        docs/research/unit-464grep-2026-11-01/base-rate-of-the-steal.mjs
+        docs/research/unit-464kind-2026-11-05/kind-resolve.mjs
+        docs/research/unit-464steal-2026-11-01/base-rate-on-the-reachable-set.mjs
+        docs/research/unit-464t2-denial-2026-10-28/grade-the-denial-model.mjs
+        docs/research/unit-494lineendingreach-2026-11-20/arm-lineending-reach.mjs
+        docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs
+        docs/research/unit-511readcountname-2026-11-24/arm-readcountname.mjs
+        docs/research/unit-556rawjsonseam-2026-12-01/posthoc-b4-the-key-was-broken.mjs
+        docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs
+        docs/research/unit-628guardreach-2026-12-15/posthoc-narrow-the-331.mjs
+        scripts/verify-decl-body-slicers.mjs
+
+AXIS B — does a whole-file read sit in the dropped statement?
+   drop guards a read (population loss possible): 152
+   drop guards something else (not a population loss by this key): 134
+
+AXIS C — counted vs silent, among the 152 that guard a read
+   drop is counted or named within ±8 lines: 15
+   drop is SILENT:                           137
+
+==============================================================================
+THE NARROWED MEMBER LIST — silent drops of a whole-file read, in live code
+==============================================================================
+
+STANDING (scripts/ or packages/ — re-runs on every sweep): 14
+   scripts/probe-browse-cold-figure-gap.mts:296
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-browse-endpoint-second-corpus.mts:177
+       } catch { return false; }
+   scripts/probe-browse-endpoint-second-corpus.mts:304
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-browse-endpoint-vs-channel-count.mts:403
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-browse-latency-end-to-end.mts:543
+       try { entries = fs.readdirSync(exportDir, { withFileTypes: true }); } catch { return []; }
+   scripts/probe-fingerprint-cache-endpoint.mts:278
+       try { fl = fs.readdirSync(path.join(dir, entry.name), { withFileTypes: true }); } catch { continue; }
+   scripts/probe-import-large-session.mts:214
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-multi-root-browse.mts:302
+       try { names = fs.readdirSync(dir); } catch { continue; }
+   scripts/probe-pm-corpus-cap-delta.mts:319
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-round227-arm-o-on-a-corpus-where-the-cap-fires.mts:281
+       try { entries = fs.readdirSync(exportDir, { withFileTypes: true }); } catch { return []; }
+   scripts/probe-round233-arm-m-and-the-endpoint-can-walk-different-corpora.mts:171
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts:586
+       try { b = fs.readFileSync(f); } catch { continue; }
+   scripts/probe-scan-latency-vs-cap.mts:63
+       try { files = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
+   scripts/refresh-import-fixtures.mjs:102
+       catch { continue; }
+
+RESEARCH instruments (one-off, capture already published): 123
+   docs/research/round403-instruments/live-census-over-all-fifteen.mjs:131
+   docs/research/round420-instruments/grade-the-418-repair.mjs:212
+   docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:60
+   docs/research/round430-instruments/grade-the-convention-gate.mjs:300
+   docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:55
+   docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:97
+   docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:98
+   docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:344
+   docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs:64
+   docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs:78
+   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:88
+   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:102
+   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:343
+   docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:552
+   docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs:121
+   docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs:431
+   docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs:492
+   docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs:530
+   docs/research/round439-instruments/attribute-the-ungradeable-red.mjs:69
+   docs/research/round439-instruments/attribute-the-ungradeable-red.mjs:121
+   docs/research/round440-instruments/census-the-gate-line-grammar-his-cure-must-cover.mjs:85
+   docs/research/round440-instruments/census-the-gate-line-grammar-his-cure-must-cover.mjs:166
+   docs/research/round440-instruments/census-the-gate-line-grammar-his-cure-must-cover.mjs:170
+   docs/research/round440-instruments/census-the-gate-line-grammar-his-cure-must-cover.mjs:348
+   docs/research/round441-instruments/key-the-silent-class-from-source.mjs:99
+   docs/research/round446-instruments/grade-my-own-oracle-predicate.mjs:135
+   docs/research/round448-instruments/grade-the-four-list-scorer.mjs:149
+   docs/research/round450-instruments/census-the-row-vocabulary.mjs:86
+   docs/research/round450-instruments/grade-the-row-guards.mjs:404
+   docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs:169
+   … 93 more
+
+==============================================================================
+THE INSTRUMENT IN ITS OWN POPULATION
+==============================================================================
+rows drawn from this unit's own files: 6
+   docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:110  comment=false string=true
+   docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:272  comment=false string=true
+   docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:273  comment=false string=true
+   docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:310  comment=false string=true
+   docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:311  comment=false string=true
+   docs/research/unit-628guardreach-2026-12-15/posthoc-narrow-the-331.mjs:11  comment=true string=false
+
+# posthoc 1 complete 2026-12-15 14:55:10 PST

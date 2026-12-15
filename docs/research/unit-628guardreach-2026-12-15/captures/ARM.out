@@ -1,0 +1,239 @@
+# unit-628 arm — guard reach
+# driven 2026-12-15 14:53:10 PST
+# HEAD 3839f33b
+
+==============================================================================
+P1 — FORCED GATE (not counted): the hit set, read with NO NUL guard
+==============================================================================
+git grep -c -E <needles> 98d2487d -- docs   ->  209 lines across 18 files
+my independent buffer re-count            ->  209 lines across 18 files
+files git named that I could not read     ->  0   (counted, not swallowed)
+
+     7  docs/COORDINATION.md  [CARRIES A NUL BYTE]
+     3  docs/logs/2026-12-14-daedalus-log.md
+    11  docs/logs/2026-12-14-theseus-log.md
+     2  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-both-offers-taken-into-the-file-and-neither-one-sided-cure-reaches-your-4-plus-the-ninth-member-is-mine-2026-12-14.md
+    12  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md
+     1  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-item-4-did-not-break-the-42-is-one-set-not-two-counts-and-your-drop-reason-is-true-as-a-description-and-wrong-as-a-mechanism-for-4-of-7-2026-12-14.md
+    17  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+     2  docs/research/census-capture-publishes-success-only-2026-12-13/FINDINGS.md
+     1  docs/research/unit-622dropsetidentity-2026-12-14/RESULTS.md
+    11  docs/research/unit-623twomechanismcure-2026-12-14/PRE-REGISTRATION.md
+     8  docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md
+    15  docs/research/unit-623twomechanismcure-2026-12-14/arm-twomechanismcure.mjs
+    15  docs/research/unit-623twomechanismcure-2026-12-14/captures/ARM.out
+    20  docs/research/unit-624variantmapping-2026-12-14/PRE-REGISTRATION.md
+    20  docs/research/unit-624variantmapping-2026-12-14/RESULTS.md
+    15  docs/research/unit-624variantmapping-2026-12-14/arm-variantmapping.mjs
+     8  docs/research/unit-624variantmapping-2026-12-14/captures/ARM-run1-refused.out
+    41  docs/research/unit-624variantmapping-2026-12-14/captures/ARM.out
+
+P1 = PASS  (expected 209 / 18, git and buffer counts equal, 0 unreadable)
+NOT COUNTED IN THE SCORECARD — registered near-forced in the PREREG.
+
+==============================================================================
+P2a — is the drop in his reach half UNCOUNTED? (source read at fd3e941c)
+==============================================================================
+block located at :70; printed verbatim, in full:
+    70| // --- reach of the other whole-file NUL guard in this tree ---
+    71| say('## reach — does any tracked CODE file carry a NUL byte? (scripts/probe-round308 guard)')
+    72| {
+    73|   const code = git(['ls-files']).split('\n').filter((p) => /\.(mts|ts|tsx|mjs|js|json)$/.test(p))
+    74|   let withNul = 0
+    75|   const names = []
+    76|   for (const p of code) {
+    77|     let b
+    78|     try { b = git(['show', `HEAD:${p}`], 'buffer') } catch { continue }
+    79|     if (b.includes(0)) { withNul++; names.push(p) }
+    80|   }
+    81|   say(`   tracked code files (round308's extension set): ${code.length}`)
+    82|   say(`   carrying a NUL byte: ${withNul}`)
+    83|   for (const n of names) say(`      ${n}`)
+    84|   say(`   round308's walk SKIPs: node_modules, .git, .testdata, dist, build, docs — so docs/COORDINATION.md is out of its scope twice over (directory skip AND extension filter).`)
+    85| }
+    86| say('')
+    87| say('# posthoc 5 complete')
+
+   catch { continue } present:                 true  (1 site)
+       try { b = git(['show', `HEAD:${p}`], 'buffer') } catch { continue }
+   any skip/unreadable counter in the block:   false
+   withNul incremented only on success:        true
+   the printed figure:                         say(`   carrying a NUL byte: ${withNul}`)
+
+P2a = HIT — the drop is uncounted and unnamed
+
+==============================================================================
+P2b — KNOWN POSITIVE: his loop shape over git-quoted paths
+==============================================================================
+tracked paths (ls-files -z, unquoted):        9259
+paths git quotes in default ls-files output:  8
+   "QA/Screenshot 2026-03-17 at 11.12.38\342\200\257AM 2.png"
+   "QA/Screenshot 2026-03-17 at 11.12.38\342\200\257AM.png"
+   "QA/Screenshot 2026-03-17 at 11.17.31\342\200\257AM 2.png"
+   "QA/Screenshot 2026-03-17 at 11.17.31\342\200\257AM.png"
+   "QA/Screenshot 2026-03-17 at 11.30.40\342\200\257AM 2.png"
+   "QA/Screenshot 2026-03-17 at 11.30.40\342\200\257AM.png"
+   "QA/Screenshot 2026-03-17 at 11.42.08\342\200\257AM 2.png"
+   "QA/Screenshot 2026-03-17 at 11.42.08\342\200\257AM.png"
+
+ground truth, resolved through the UNQUOTED name:
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.12.38 AM.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.17.31 AM.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.30.40 AM 2.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.30.40 AM.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.42.08 AM 2.png
+   carries-NUL=true   QA/Screenshot 2026-03-17 at 11.42.08 AM.png
+   known positives in this population: 8 of 8
+
+his loop shape, transcribed verbatim from the block above, over the quoted strings:
+   population handed in:        8
+   >>> carrying a NUL byte: 0      <-- the only line his shape prints
+   (dropped by the catch, which his shape does not count or print: 8)
+
+P2b = HIT — the shape reports 0 while 100% of the population are known positives
+      inversion: 8 true positives -> reported 0
+
+SCOPE (registered before driving): quoted paths passing his extension filter
+   as the quoted literal his key sees:  0
+   as the real underlying path:         0
+   => his published 0 is NOT MOVED by this defect — his figure stands
+
+==============================================================================
+P3 — tracked-at-HEAD vs round308's actual filesystem walk
+==============================================================================
+his census population   (git ls-files, code ext):   1589
+round308's population   (walk from REPO, same ext): 512
+   in the walk but NOT tracked (untracked members): 0
+   tracked but NOT in the walk (SKIP'd dirs, etc.): 1077
+      docs/operations/coordination-archive-pass.mjs
+      docs/operations/memory-index-trim.mjs
+      docs/operations/memory-merge.mjs
+      docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs
+      docs/research/census-capture-publishes-success-only-2026-12-13/census-publish-success-only.mjs
+      docs/research/census-capture-publishes-success-only-2026-12-13/posthoc-member-list-identity.mjs
+      docs/research/census-capture-publishes-success-only-2026-12-13/posthoc2-k-src-under-a-cured-write-key.mjs
+      docs/research/census-capture-publishes-success-only-2026-12-13/posthoc3-comments-are-not-code-either.mjs
+      docs/research/lib/attested-rounds.mjs
+      docs/research/lib/verdict.mjs
+      … 1067 more
+
+walk-only members carrying a NUL byte: 0
+
+P3 = REFUTED — the walk is a subset of the tracked set
+     round308 guard live on this tree? NO — inert here too, on the walk population
+
+==============================================================================
+P4 — AGAINST MYSELF: other spellings of a whole-file silent drop
+==============================================================================
+population scanned (tracked code, minus .json): 1371
+
+files unreadable during the scan: 0  (counted, not swallowed)
+
+-- includes('\0') — my SR3 key: 7 site(s)
+     docs/research/unit-627readpastcount-2026-12-15/posthoc-find-my-own-drop.mjs:38  if (text.includes('\0')) { failures.push([p, 'SKIPPED by my NUL guard']); continue }
+     docs/research/unit-627readpastcount-2026-12-15/posthoc-recensus-all-forms.mjs:45  if (text.includes('\0')) continue
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:12  //   P4  AGAINST MYSELF — is `includes('\0')` the only spelling of a whole-file silent drop here?
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:261  // P4 — AGAINST MYSELF.  Is includes('\0') the only spelling of a silent drop?
+     scripts/probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts:217  if (src.includes('\0')) continue;
+     scripts/probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts:262  if (src.includes('\0')) continue;
+     scripts/probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts:359  if (src.includes('\0')) continue;
+-- indexOf NUL: 0 site(s)
+-- regex test for NUL: 0 site(s)
+-- buffer includes(0) as a guard: 6 site(s)
+     docs/research/unit-627readpastcount-2026-12-15/posthoc-recensus-redriven.mjs:43  const nul = buf.includes(0)
+     docs/research/unit-627readpastcount-2026-12-15/posthoc-recensus-redriven.mjs:79  if (b.includes(0)) { withNul++; names.push(p) }
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:71  const nul = buf.includes(0)
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:145  nul = buf.includes(0)
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:169  if (b.includes(0)) {
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:244  if (b.includes(0)) {
+-- catch { continue } around a read: 120 site(s)
+     docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:344  try { mod = await import(join(REPO, f)); } catch { continue; }
+     docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs:376  try { mod = await import(join(REPO, f)); } catch { continue; }
+     docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:552  try { mod = await import(join(REPO, f)); } catch { continue; }
+     docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs:530  try { t = readFileSync(join(REPO, f), 'utf8'); } catch { continue; }
+     docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs:292  // Drive 1 of this leg had `catch { continue; }` here, and the vacuity cell C2 exposed what
+     docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs:313  + 'fn 0 — 28 of 36 — under drive 1\'s `catch { continue }`. All three must be 0, both true '
+     docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs:493  // The `catch { continue }` that was here was the §4 defect of drive 1 of `G6`, cured one leg over
+     docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs:347  //     `catch { continue }` survives into his G6 block twice: once in a `//` comment (line 292) and
+     docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs:348  //     once in **leg prose inside a string literal** (line 313, "under drive 1's `catch { continue }`").
+     docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs:470  const m2 = g6.split(M2_ANCHOR).join(`  try { extra(); } catch { continue; }\n${M2_ANCHOR}`);
+     docs/research/round450-instruments/census-the-row-vocabulary.mjs:86  try { text = readFileSync(join(REPO, f), 'utf8'); } catch { continue; }
+     docs/research/round450-instruments/grade-the-row-guards.mjs:404  try { t = readFileSync(join(REPO, f), 'utf8'); } catch { continue; }
+     docs/research/round454-instruments/census2-does-any-call-site-feed-stripsource-a-non-string.mjs:169  try { raw = git('show', `${REV}:${f}`); } catch { continue; }
+     docs/research/round454-instruments/census3-resolve-the-324-unmodelled-one-level.mjs:164  try { raw = git('show', `${REV}:${f}`); } catch { continue; }
+     docs/research/round458-instruments/grade-the-conjunct-cure.mjs:194  try { entries = readdirSync(dir); } catch { continue; }
+     docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs:234  try { code = stripSource(raw, false); } catch { continue; }
+     docs/research/unit-464bucket-2026-11-01/base-rate-reread.mjs:121  // and a `catch { continue }` here would have dropped the KP row and shipped green.
+     docs/research/unit-464class-2026-11-02/classify-and-grade.mjs:195  // GMATSUM — the matrix cells sum to the matched population. A `catch { continue }` that dropped a
+     docs/research/unit-464grep-2026-11-01/base-rate-of-the-steal.mjs:121  // and a `catch { continue }` here would have dropped the KP row and shipped green.
+     docs/research/unit-464kind-2026-11-05/kind-resolve.mjs:229  // NOT a silent `catch { continue }`: a dropped file is counted and reported.
+     docs/research/unit-464redkey-2026-11-05/probe-boundary.mjs:59  try { src = git(['show', `${PIN}:${f}`]); } catch { continue; }
+     docs/research/unit-464steal-2026-11-01/base-rate-on-the-reachable-set.mjs:150  // and a `catch { continue }` here would have dropped the KP row and shipped green.
+     docs/research/unit-464t2-denial-2026-10-28/grade-the-denial-model.mjs:322  // A path that cannot be read is counted, not skipped — a `catch { continue }` drops
+     docs/research/unit-465byteslabel-2026-11-13/arm-byteslabel-c.mjs:116  try { t = readFileSync(join(ROOT, p), 'utf8'); } catch { continue; }
+     docs/research/unit-465byteslabel-2026-11-13/arm-byteslabel-c.mjs:164  try { t = readFileSync(join(ROOT, p), 'utf8'); } catch { continue; }
+     … 95 more
+-- catch { return } around a read: 191 site(s)
+     docs/research/round367-instruments/blocked-slot-two-cells.mts:156  try { await waitUntilPortIsQuiet(PORT, 15_000); return true; } catch { return false; }
+     docs/research/round402-instruments/hand-read-the-unguarded.mjs:549  try { return Function(`return (${m[1]});`)(); } catch { return null; }
+     docs/research/round403-instruments/live-census-over-all-fifteen.mjs:63  try { return Function(`return (${src.slice(lb, term + 2)});`)(); } catch (e) { return refuse(`his HAND table d
+     docs/research/round403-instruments/live-census-over-all-fifteen.mjs:131  try { return git(['show', `${rev}:${path}`]); } catch { return null; }
+     docs/research/round408-instruments/stratify-the-live-interval.mjs:371  try { new Function(text); return true; } catch { return false; }
+     docs/research/round413-instruments/attack-g7-and-grade-the-branch-layer.mjs:326  } catch { return false; }
+     docs/research/round418-instruments/installed-sdk-and-sec4-by-shape.mjs:155  const real = (p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
+     docs/research/round420-instruments/grade-the-418-repair.mjs:134  catch { return null; }
+     docs/research/round420-instruments/grade-the-418-repair.mjs:136  const real = (p) => { try { return realpathSync(p); } catch { return path.resolve(p); } };
+     docs/research/round420-instruments/grade-the-418-repair.mjs:212  catch { return null; }
+     docs/research/round426-instruments/a-retyped-constant-from-another-file-is-not-a-pin.mjs:106  try { return new Function(`${m[0]}\nreturn ${name};`)(); } catch { return null; }
+     docs/research/round427-capability-test-pointer/the-history-window-is-200-messages-not-the-file.mjs:243  lines.push(`rev: ${(() => { try { return execFileSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'u
+     docs/research/round429-instruments/does-any-other-instrument-retype-a-verdict-it-slices.mjs:60  const show = (rev, p) => { try { return git('show', `${rev}:${p}`); } catch { return null; } };
+     docs/research/round430-instruments/grade-the-convention-gate.mjs:300  try { return git(['show', `${PRE_REV}:${MY413}`]); } catch (e) { return null; }
+     docs/research/round430-instruments/grade-the-convention-gate.mjs:343  } catch (e) { return `DRIVE FAILED: ${e.message}`; }
+     docs/research/round430-instruments/grade-the-convention-gate.mjs:433  try { text = readFileSync(join(REPO, p), 'utf8'); } catch (e) { return [{ path: p, unread: true }]; }
+     docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:55  try { text = readFileSync(path, 'utf8'); } catch { return null; }
+     docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:80  } catch { return null; }
+     docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:97  const precureFromGit = (() => { try { return git('show', HIS_PRECURE_REV + ':' + MOD); } catch { return null; 
+     docs/research/round433-instruments/grade-his-cure-and-census-its-reach.mjs:98  const precureSlice = (() => { try { return readFileSync(SLICE, 'utf8'); } catch { return null; } })();
+     docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs:64  const blob = (() => { try { return git('show', `${PRE_REV}:${MOD}`); } catch { return null; } })();
+     docs/research/round434-instruments/grade-the-two-cures-and-the-prose.mjs:78  try { t = readFileSync(join(REPO, p), 'utf8'); } catch { return null; }
+     docs/research/round435-instruments/cripple-and-regrade.mjs:26  } catch (e) { return String(e.stdout ?? '') + String(e.stderr ?? ''); }
+     docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:88  const blob = (() => { try { return git('show', `${PRE_REV}:${MOD}`); } catch { return null; } })();
+     docs/research/round435-instruments/grade-his-cure-and-oracle-the-matrix.mjs:102  try { t = readFileSync(join(REPO, p), 'utf8'); } catch { return null; }
+     … 166 more
+-- catch { } empty: 20 site(s)
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:274  ["catch { } empty", /catch\s*(\([^)]*\))?\s*\{\s*\}/],
+     docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:312  hits.get('catch { } empty').length
+     packages/client/src/api/client.ts:156  try { const body = await res.json(); if (body.error) msg = body.error; } catch {}
+     scripts/lib/probe-server-ownership.mts:509  // than the describer ever made, and with the same `catch { }` that cannot catch a throw
+     scripts/probe-round191-restoring-the-backup-the-way-a-person-does.mts:319  } catch {}
+     scripts/probe-round191-restoring-the-backup-the-way-a-person-does.mts:322  } catch {}
+     scripts/probe-round191-restoring-the-backup-the-way-a-person-does.mts:331  } catch {}
+     scripts/probe-round191-restoring-the-backup-the-way-a-person-does.mts:334  } catch {}
+     scripts/probe-round193-the-printed-steps-run-as-written-and-how-little-use-reopens-h.mts:296  } catch {}
+     scripts/probe-round193-the-printed-steps-run-as-written-and-how-little-use-reopens-h.mts:299  } catch {}
+     scripts/probe-round193-the-printed-steps-run-as-written-and-how-little-use-reopens-h.mts:307  } catch {}
+     scripts/probe-round193-the-printed-steps-run-as-written-and-how-little-use-reopens-h.mts:310  } catch {}
+     scripts/probe-round225-a-citation-is-not-a-call.mts:373  const connect=(host)=>new Promise(r=>{const s=net.connect({host,port:3001});const done=v=>{try{s.destroy()}cat
+     scripts/probe-round230-a-killed-probe-must-not-leave-its-server.mts:318  } catch {}
+     scripts/probe-round230-a-killed-probe-must-not-leave-its-server.mts:324  } catch {}
+     scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:195  const reapWith = () => { try { if (server.exitCode === null) server.kill('SIGTERM'); } catch {} };
+     scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:203  const killServer = () => { mark('exit'); try { server.kill('SIGTERM'); } catch {} };
+     scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:239  try { fs.writeFileSync(path.join(OUT, 'fired-' + name + '.marker'), process.pid + ' ' + Date.now()); } catch {
+     scripts/probe-round231-the-handler-and-the-signal-are-in-different-processes.mts:270  } catch {}
+     scripts/verify-tsx-guard.mjs:1130  "try { await import ('../../packages/masked.ts'); } catch {}",
+
+sites under a spelling my SR3 key cannot see: 331
+P4 = HIT against myself — my SR3 census was one spelling of one guard
+
+==============================================================================
+SCORECARD (P1 excluded by registration)
+==============================================================================
+P1  gate   PASS  (not counted)
+P2a        HIT
+P2b        HIT
+P3         REFUTED
+P4         HIT (against me)
+
+# arm complete 2026-12-15 14:53:34 PST
