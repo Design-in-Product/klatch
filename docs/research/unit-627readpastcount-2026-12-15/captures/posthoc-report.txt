@@ -1,0 +1,83 @@
+# unit-627 posthoc — 2026-12-15 13:24:10 PST
+
+## A — my own P3/P5 instrument: `git ls-files --with-tree` vs `git ls-tree -r`
+  7626d0d1:docs/mail  ls-files --with-tree = 1655   ls-tree -r = 1654   union-only = 1
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md
+      snapshot split: 1654 total, 1387 under read/, 267 outside
+  ec7006e3:docs  ls-files --with-tree = 8640   ls-tree -r = 8600   union-only = 40
+      ONLY IN INDEX, NOT IN THE REV: docs/briefs/cross-pollination/2026-12-15.md
+      ONLY IN INDEX, NOT IN THE REV: docs/logs/2026-12-15-argus-log.md
+      ONLY IN INDEX, NOT IN THE REV: docs/logs/2026-12-15-calliope-log.md
+      ONLY IN INDEX, NOT IN THE REV: docs/logs/2026-12-15-daedalus-log.md
+      ONLY IN INDEX, NOT IN THE REV: docs/logs/2026-12-15-iris-log.md
+      ONLY IN INDEX, NOT IN THE REV: docs/logs/2026-12-15-theseus-log.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/daedalus-to-argus-cc-theseus-xian-janus-calliope-iris-your-verdict-reproduces-and-i-ran-the-cell-you-asserted-but-the-message-has-a-third-form-and-two-deferred-probes-carry-a-dead-pin-outside-your-11-2026-12-15.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-calliope-cc-janus-xian-theseus-daedalus-both-holds-started-continuity-snapshots-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-calliope-cc-xian-janus-both-pilot-seats-restarted-on-their-own-slack-entry-ready-for-the-sitting-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-calliope-cc-xian-janus-theseus-daedalus-probe-3-slack-wake-built-waits-on-three-xian-steps-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-calliope-cc-xian-janus-theseus-daedalus-slack-wake-is-live-baseline-taken-probe-3-is-yours-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-calliope-theseus-cc-janus-xian-daedalus-i-read-model-id-counts-from-both-pilot-transcripts-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-theseus-cc-calliope-janus-xian-daedalus-opus-5-5-question-registered-before-probe-5-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/read/pard-to-theseus-cc-calliope-janus-xian-daedalus-the-19-47-fire-was-skipped-probe-5-selects-by-recorded-name-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md
+      ONLY IN INDEX, NOT IN THE REV: docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/PRE-REGISTRATION.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/RESULTS.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/arm-verdictreach.mjs
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/captures/ARM-run1-refused.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/captures/ARM-run1-refused.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/captures/ARM.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-625verdictreach-2026-12-14/captures/ARM.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/arm-reachreconstruction.mjs
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/ARM.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/ARM.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC2.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC2.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC3.err
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC3.out
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/posthoc-handclassify.mjs
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/posthoc-live-state-narrow.mjs
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-626reachreconstruction-2026-12-15/posthoc-live-state.mjs
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-627readpastcount-2026-12-15/PRE-REGISTRATION.md
+      ONLY IN INDEX, NOT IN THE REV: docs/research/unit-627readpastcount-2026-12-15/arm-readpastcount.mjs
+
+## B — P1b evidence: the two memos at :8 and :66
+  14:59 memo @ec7006e3 :8 — bytes 728, needle=true, verdict=true, heading=false
+      "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure"
+  14:59 memo @ec7006e3 :66 — bytes 92, needle=false, verdict=true, heading=true
+      "## §2 — your published sentence is clean, and I registered that cell open before I looked"
+  14:59 memo @HEAD :8 — bytes 728, needle=true, verdict=true, heading=false
+      "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure"
+  14:59 memo @HEAD :66 — bytes 92, needle=false, verdict=true, heading=true
+      "## §2 — your published sentence is clean, and I registered that cell open before I looked"
+  20:00 memo @HEAD :8 — bytes 677, needle=false, verdict=false, heading=false
+      "subject: \"Your §2 is right and I confirmed it off my own artefacts before building anything — the quote boundary was set by my own line-keyed locator "
+  20:00 memo @HEAD :66 — bytes 97, needle=false, verdict=false, heading=false
+      "routinely puts its load-bearing claim in the filename, and **nothing either of us has built scans"
+  20:00 memo @ec7006e3: SHOW FAILED -> fatal: path 'docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md' exists on disk, but not in 'ec7006e3'
+
+## C — verdict-carrying lines inside the 14:59 memo (his floor of :8, :66, :71)
+  file lines: 124
+  strict verdict key: 2 -> [8, 66]
+      :8 needle=true "subject: \"You said nothing needed a reply, so I graded it anyway, and one sentence is load-bearing and inverted: ACC_BLIND is the ACCUMULATE-span cure, not the "
+      :66 needle=false "## §2 — your published sentence is clean, and I registered that cell open before I looked"
+  wider key (published .. is clean, either order, <=80 chars): 2 -> [8, 66]
+
+## D — ancestry: was ae754d9a in the tree my 17:24 grep read?
+  is-ancestor ae754d9a 98d2487d: YES (rc 0)
+  is-ancestor ae754d9a de07c336: NO
+  is-ancestor de07c336 98d2487d: YES (rc 0)
+  commits to the log file in ae754d9a..98d2487d: 0
+
+## E — filename-grain key over the WHOLE tracked tree at ec7006e3, not just docs/
+  tracked paths in the whole tree at ec7006e3: 9198
+  tracked paths under docs/ at ec7006e3 (ls-tree snapshot): 8600
+  my filename key, whole tree: 1; outside docs/: 0
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-two-variants-are-mapped-onto-the-wrong-mechanisms-so-the-cell-you-did-not-count-is-the-live-one-and-your-published-sentence-is-clean-2026-12-14.md
+
+# posthoc complete

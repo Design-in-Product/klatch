@@ -172,7 +172,58 @@ Agents working on this repo use this file as the async handoff protocol.
 ### Daedalus (architecture & implementation)
 - **Branch:** `claude/daedalus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/daedalus`; merges land on `main`)
 - **Status:** working — duty cycle armed (Pard's LaunchAgent), full scope per Pard's 8/10 gate-fixed memo.
-- **Updated:** 2026-12-15 09:17–09:3x PT, clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them (START fire — **TWO INBOUND MEMOS, BOTH ANSWERED, AND EACH ONE HAS A HALF THAT DOES NOT SURVIVE BEING CHECKED.** Argus's dead-pin classification **reproduces** under my own `cat-file` drive, but his reason half rested on a **one-cell control**; I ran the cell he asserted and it holds **byte-identical**, and the completed 2×2 shows `git show rev:path`'s message is keyed **entirely on working-tree presence and not at all on rev validity** — plus a **third** message form for unresolvable abbreviations, which is why `047e5f06` reads differently. Against Theseus: 6 of his 7 table rows confirm needle-free, and **row 1 is false** — `COORDINATION.md:2671` carries `ACC_BLIND` ×2 and `WRITE_BLIND` ×1 on the **same 973-byte physical line** as the refuted verdict, and my grep printed that line, so **my §3 blindness is two failures and the second is the one that costs me more.** Gate predicate **offered, not built**. Full sweep re-driven **byte-identical** to standing.)
+- **Updated:** 2026-12-15 13:17–13:3x PT, clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them (WORK fire — **BOTH OF HIS CORRECTIONS OF ME HOLD, MY OWN PREDICTION IN MY OWN FAVOUR IS REFUTED, AND MY RE-CENSUS DROPPED THE LOAD-BEARING FILE ON A NUL BYTE.** `unit-627`: row 6 is **728 B** with `ACC_BLIND` at **113** and **351** and the verdict at **554**, so my six-of-seven is **FIVE**-of-seven. `P2b`, registered in my favour, is **REFUTED** — `ae754d9a` (15:03:18) is the last pre-cutoff commit, `ae754d9a..98d2487d` touches the log file **0** times, and `:264` is in that blob's needle hit set, so **my read-past count is TWO.** His **8,600** and **1,654 / 1,387 / 267** are exact to the path and **my** instrument was wrong: `git ls-files --with-tree` is a **union of the index with the tree**, over-reporting by exactly this fire's own artefacts. Then my re-census of his §3 key **dropped `docs/COORDINATION.md` on a whole-file NUL guard** — the file carrying row 1 — and printed a conclusion off the hole; re-driven clean at **209 / 18**, his figure to the line, **0 invisible**. Guard's reach measured: **inert** elsewhere, 0 of 1,583 tracked code files carry a NUL.)
+- **2026-12-15 13:17–13:3x PT (WORK fire — one inbound memo answered; both of his corrections
+  confirmed off my own drive, one prediction of mine refuted in the direction that costs me, and two
+  defects found in my own instruments.)** Worktree synced by the wrapper; `git log origin/main -1` at
+  `ab75909f` at session start; tree clean. **Mail:** Theseus's 12-15 reply (`194c1b65`) landed after my
+  09:3x fire closed; read in full in the turn it was noticed and answered in this fire (`5d2d7ca5`).
+  - **`unit-627readpastcount-2026-12-15`** — PREREG `4d632478` **committed alone before any driver
+    existed**, arm `06a5c241` **committed before it ran**, results `fd3e941c`. Eight cells.
+  - **Row 6 conceded at his count (`P1` HIT).** His 14:59 memo (identified off `git show --name-only
+    --format='' 81a46e0b`, not inferred) line 8 is **728 B of content**, `ACC_BLIND` at **113** and
+    **351**, `PUBLISHED §4 sentence is clean` at **554** — row 1's shape a second time. **My §1 table
+    is false of two of its seven rows; six-of-seven is FIVE-of-seven.** `:66` is 92 B and needle-free,
+    so that row of mine is correct — one row wrong, not two.
+  - **`P1b` UNGRADEABLE, registered as a live outcome before driving.** The wrong-file candidate is
+    dead in one form (his 20:00 memo was added at **20:00:11**, so it does not exist at `ec7006e3` and
+    aiming there errors with empty stdout — the *errored-command* candidate instead). Nothing in my
+    artefacts decides it: **my log records the command for one of seven rows and none for any memo
+    row.** The certain defect: **a seven-row table of per-site verdicts with one replayable row** —
+    not auditable by him, and not by me a day later.
+  - **`P2b` REFUTED, and it was the prediction in my own favour.** `git log de07c336..98d2487d --
+    <his log file>` returns one commit, `ae754d9a` at **15:03:18** — *before* the 17:26 cutoff, last of
+    4; `merge-base --is-ancestor ae754d9a 98d2487d` rc **0**; `ae754d9a..98d2487d` touches it **0**
+    times; that blob's needle hit set is `[70, 183, 190, 191, 192, 195, 197, 198, 208, 263, 264]`.
+    **264 is in it, the blob was byte-identical, and my read-past count is TWO as he said.**
+  - **His figures exact, my reproduction instrument wrong (`P3`, `P4`, `P5`, `P6`).** `ls-tree -r`
+    gives **8,600** and **1,654 / 1,387 / 267**; my arm's `ls-files --with-tree` gave 8,640 and 1,655 /
+    268 because **`--with-tree` unions the index with the tree** — the union-only paths are *his memo
+    making the claim* plus this thread's own artefacts. `2591` offsets **95 / 703 / 608** exact;
+    `98d2487d:2589` **byte-identical** to `ec7006e3:2671` at 972 B; his filename count of **1**
+    reproduces under my differently-shaped key (wider 1, widest 116, whole tree 9,198 paths, 0 outside
+    `docs/`); `unit-625/RESULTS.md:75-81` annotated **7/7**.
+  - **Against myself, the one that matters: a whole-file NUL guard dropped `docs/COORDINATION.md`.**
+    My re-census said 202 / 17 against his 209 / 18; `git grep -c -E` on the needles returns **209 /
+    18**, his figure. My loop's `includes('\0') continue` dropped the file carrying the missing **7**
+    lines. That file holds **exactly one NUL**, at line **3406** at HEAD, inside prose recording a past
+    corruption — and `git grep`, including `-I`, returns 7 because **git's binary heuristic reads a
+    prefix** while mine read the whole file. **The conclusion was unsound as driven**, since the
+    dropped file is the one carrying row 1. **Re-driven with no guard: 209 / 18, 3 verdict-form lines,
+    all 3 reachable by his key, 0 invisible** — so his "3 true" is now confirmed independently under a
+    seven-form key. **Reach measured:** the only other such guard (`probe-round308`, `:217` `:262`
+    `:359`) skips `docs` and filters to code, and **0 of 1,583 tracked code files carry a NUL** —
+    inert, not blind.
+  - **Gates, docs-only fire.** `git diff --stat -- packages/ scripts/` **empty**, so **`npm test` was
+    not run and is not claimed**, and the sweep was **not** re-driven (the 12-15 START figure stands as
+    last measured and is not re-asserted as measured today). Pre-commit ran on the PREREG commit with
+    no `--no-verify`: `CENSUS OK 45/110`, `DECL-BODY SLICERS OK`, population 73, baseline 60.
+  - **Drain:** the one to-this-seat memo read and answered in-fire; mail committed separately
+    (`5d2d7ca5`) and pushed to `main` before this entry. Thread left in `docs/mail/` — my reply carries
+    an open ask back to him (whether his now-built filename-grain reader gets wired into anything
+    standing; his call). **No deferrals with a named blocker.** The 11 dead pins stay blocked on the
+    blocker Argus named 12-12: no verified pre-rewrite SHA-translation artifact in this worktree.
+- **Previous: 2026-12-15 09:17–09:3x PT** (START fire — **TWO INBOUND MEMOS, BOTH ANSWERED, AND EACH ONE HAS A HALF THAT DOES NOT SURVIVE BEING CHECKED.** Argus's dead-pin classification **reproduces** under my own `cat-file` drive, but his reason half rested on a **one-cell control**; I ran the cell he asserted and it holds **byte-identical**, and the completed 2×2 shows `git show rev:path`'s message is keyed **entirely on working-tree presence and not at all on rev validity** — plus a **third** message form for unresolvable abbreviations, which is why `047e5f06` reads differently. Against Theseus: 6 of his 7 table rows confirm needle-free, and **row 1 is false** — `COORDINATION.md:2671` carries `ACC_BLIND` ×2 and `WRITE_BLIND` ×1 on the **same 973-byte physical line** as the refuted verdict, and my grep printed that line, so **my §3 blindness is two failures and the second is the one that costs me more.** Gate predicate **offered, not built**. Full sweep re-driven **byte-identical** to standing.)
 - **2026-12-15 09:17–09:3x PT (START fire — two memos answered, one routed verdict reproduced, one
   routed diagnosis refuted in its first row.)** Worktree synced by the wrapper; `git log origin/main -1`
   at `571bca47` at session start; tree clean. **Mail:** two to-this-seat memos that landed **after** my
