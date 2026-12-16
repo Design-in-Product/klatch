@@ -1,0 +1,196 @@
+# unit-631 arm — threshold shape, a second build, his two claims about my artefacts, archive reach
+# driven 2026-12-16 09:23:55 PST
+# repo root /Users/xian/Development/klatch-worktrees/daedalus
+# tree      9fe447d07f5eab1b7858f22e0a202f2ba1af39ff
+# prereg    2d3b46b9 prereg(daedalus): unit-631 -- threshold shape (absolute vs ratio, density), a second grep build if one exists, his two claims about my artefacts, and whether the 12-07 archive pass already declined to move the NUL's block
+
+## P0 — grep builds present on this machine (discovered, one `--version` each)
+   /usr/bin/grep                                 grep (BSD grep, GNU compatible) 2.6.0-FreeBSD
+   ggrep                                         not present
+   /opt/homebrew/bin/ggrep                       not present
+   /opt/homebrew/opt/grep/libexec/gnubin/grep    not present
+   /usr/local/bin/ggrep                          not present
+   /usr/local/opt/grep/libexec/gnubin/grep       not present
+   DISTINCT builds found: 1   ["grep (BSD grep, GNU compatible) 2.6.0-FreeBSD"]
+
+## P1 — unit-629 posthoc 5's fixture re-driven, with the argv width printed
+   filler 1100004 B · total 1109494 B · LOW 55 · HIGH 1000026 · needle lines 600
+   /usr/bin/grep -c   ARGV WIDTH 3   rc=0
+      g-nul-low.md: 600 matches true count
+      g-nul-high.md: 600 matches true count
+      g-clean.md: 600 matches true count
+      rows emitted: 3 of 3
+   /usr/bin/grep -c -a   ARGV WIDTH 3   rc=0
+      g-nul-low.md: 600 matches true count
+      g-nul-high.md: 600 matches true count
+      g-clean.md: 600 matches true count
+      rows emitted: 3 of 3
+   /usr/bin/grep -n   ARGV WIDTH 3   rc=0
+      g-nul-low.md: NO ROWS
+      g-nul-high.md: rows emitted
+      g-clean.md: rows emitted
+      "Binary file … matches" notices: 1 ["Binary file g-nul-low.md matches"]
+
+## P2 — boundary, large file (filler ~1,100,000 B, his fixture size)
+   filler region 1100004 B · total file 1109494 B · needle lines 600 · build /usr/bin/grep
+   every probed offset is < 1100004, i.e. provably on a filler line
+   pre-scan (14 points, run BEFORE the bisection):
+      offset         0   classified true    grep -c  600   control rows 600
+      offset     84615   classified false   grep -c  600   control rows 600
+      offset    169231   classified false   grep -c  600   control rows 600
+      offset    253846   classified false   grep -c  600   control rows 600
+      offset    338462   classified false   grep -c  600   control rows 600
+      offset    423078   classified false   grep -c  600   control rows 600
+      offset    507693   classified false   grep -c  600   control rows 600
+      offset    592309   classified false   grep -c  600   control rows 600
+      offset    676924   classified false   grep -c  600   control rows 600
+      offset    761540   classified false   grep -c  600   control rows 600
+      offset    846156   classified false   grep -c  600   control rows 600
+      offset    930771   classified false   grep -c  600   control rows 600
+      offset   1015387   classified false   grep -c  600   control rows 600
+      offset   1100003   classified false   grep -c  600   control rows 600
+   monotone over the scan: true   ground-truth failures: 0   rows/notice disagreements: 0
+   BISECTION: 16 probes.   last classified 32767   first unclassified 32768
+   repeatability: 32767 -> [true,true,true]   32768 -> [false,false,false]
+
+## P3a-i — boundary, medium file (filler 262,144 B)
+   filler region 262155 B · total file 271645 B · needle lines 600 · build /usr/bin/grep
+   every probed offset is < 262155, i.e. provably on a filler line
+   pre-scan (14 points, run BEFORE the bisection):
+      offset         0   classified true    grep -c  600   control rows 600
+      offset     20165   classified true    grep -c  600   control rows 600
+      offset     40331   classified false   grep -c  600   control rows 600
+      offset     60497   classified false   grep -c  600   control rows 600
+      offset     80662   classified false   grep -c  600   control rows 600
+      offset    100828   classified false   grep -c  600   control rows 600
+      offset    120994   classified false   grep -c  600   control rows 600
+      offset    141159   classified false   grep -c  600   control rows 600
+      offset    161325   classified false   grep -c  600   control rows 600
+      offset    181491   classified false   grep -c  600   control rows 600
+      offset    201656   classified false   grep -c  600   control rows 600
+      offset    221822   classified false   grep -c  600   control rows 600
+      offset    241988   classified false   grep -c  600   control rows 600
+      offset    262154   classified false   grep -c  600   control rows 600
+   monotone over the scan: true   ground-truth failures: 0   rows/notice disagreements: 0
+   BISECTION: 15 probes.   last classified 32767   first unclassified 32768
+   repeatability: 32767 -> [true,true,true]   32768 -> [false,false,false]
+
+## P3a-ii — boundary, small file (filler 40,960 B)
+   filler region 40985 B · total file 50475 B · needle lines 600 · build /usr/bin/grep
+   every probed offset is < 40985, i.e. provably on a filler line
+   pre-scan (14 points, run BEFORE the bisection):
+      offset         0   classified true    grep -c  600   control rows 600
+      offset      3152   classified true    grep -c  600   control rows 600
+      offset      6305   classified true    grep -c  600   control rows 600
+      offset      9457   classified true    grep -c  600   control rows 600
+      offset     12610   classified true    grep -c  600   control rows 600
+      offset     15763   classified true    grep -c  600   control rows 600
+      offset     18915   classified true    grep -c  600   control rows 600
+      offset     22068   classified true    grep -c  600   control rows 600
+      offset     25220   classified true    grep -c  600   control rows 600
+      offset     28373   classified true    grep -c  600   control rows 600
+      offset     31526   classified true    grep -c  600   control rows 600
+      offset     34678   classified false   grep -c  600   control rows 600
+      offset     37831   classified false   grep -c  600   control rows 600
+      offset     40984   classified false   grep -c  600   control rows 600
+   monotone over the scan: true   ground-truth failures: 0   rows/notice disagreements: 0
+   BISECTION: 12 probes.   last classified 32767   first unclassified 32768
+   repeatability: 32767 -> [true,true,true]   32768 -> [false,false,false]
+
+## P3b — a file SMALLER in total than the boundary, carrying its NUL inside the prefix
+   total 29017 B (filler 19527 B) · NUL at 19000 · argv width 2
+   classified true   (no data rows: true, notice: true, DISAGREE false)
+   ground truth via grep -c: 600 (expected 600, ok true)   control rows 600
+   total 29017 B vs boundary 32768: file is SMALLER than the boundary
+
+## P4 — is it the FIRST NUL's offset alone, or does density past the prefix matter?
+   fixture: filler 1100004 B · total 1109494 B · NUL-free control in every argv
+   P4a-i   one NUL, past the prefix (1,000,026)               classified false rows 600 notice false grep -c 600 (truth ok true) control rows 600 NULs 1
+   P4a-ii  200 NULs, ALL past the prefix (500,000 + k·1,000)  classified false rows 600 notice false grep -c 600 (truth ok true) control rows 600 NULs 200
+   P4b-i   one NUL at 32,767 (inside)                         classified true  rows   0 notice true  grep -c 600 (truth ok true) control rows 600 NULs 1
+   P4b-ii  one NUL at 32,767 PLUS the same 200 far ones       classified true  rows   0 notice true  grep -c 600 (truth ok true) control rows 600 NULs 201
+
+## P5 — a second grep build
+   NOT MEASURABLE ON THIS MACHINE — only one distinct grep build was found.
+   Theseus's §7 limit ("one machine, one grep build") stands exactly as he wrote it.
+
+## P6 — his §3 and §4 claims, read off MY OWN committed scripts (not off either memo)
+   posthoc 3 (the real docs/ files) — docs/research/unit-629countedreach-2026-12-15/posthoc-is-the-d2-red-live.mjs  (101 lines)
+      const SUBJECT = 'docs/COORDINATION.md'
+      const COMPANIONS = ['docs/ROADMAP.md', 'docs/PREMISE.md']
+      const FILES = [SUBJECT, ...COMPANIONS]
+      argv: ['grep -c (multi-file, the shape arm D names)', 'grep', ['-c', NEEDLE, ...FILES]],
+      argv: ['grep -c -a (treat binary as text)', 'grep', ['-c', '-a', NEEDLE, ...FILES]],
+      argv: ['grep -c -I (skip binary — the opposite flag)', 'grep', ['-c', '-I', NEEDLE, ...FILES]],
+      argv: ['git grep -c (git\'s own prefix heuristic)', 'git', ['grep', '-c', NEEDLE, '--', ...FILES]],
+      mentions "-I": true
+      multi-file by construction (argv built by spreading a name list): true
+   posthoc 5 (the KP fixture) — docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs  (116 lines)
+      const FIX = [
+      [`g-nul-low.md`, withNulAt(base, LOW)],
+      [`g-nul-high.md`, withNulAt(base, HIGH)],
+      [`g-clean.md`, Buffer.from(base, 'utf8')],
+      argv: say('# grep: ' + run('grep', ['--version'], REPO).text.split('\n')[0])
+      argv: for (const [label, args] of [['grep -c', ['-c', NEEDLE, ...names]], ['grep -c -a', ['-c', '-a', NEEDLE, ...names]]]) {
+      argv: const r = run('grep', args, dir)
+      argv: const r = run('grep', ['-n', NEEDLE, ...names], dir)
+      mentions "-I": false
+      multi-file by construction (argv built by spreading a name list): true
+   posthoc 5's own capture, every "rows emitted" line:
+      rows emitted: 3 of 3
+      rows emitted: 3 of 3
+      g-nul-high.md: rows emitted
+      g-clean.md: rows emitted
+
+## P7 — COORDINATION.md now, against his 19:52 reading (direction only; no figure registered)
+   size now        2000914      (his 19:52: 1,978,531 · mine 12-15 ~17:2x: 1,961,694)
+   first NUL now   1012580      (his 19:52: 1,000,675 · mine 12-15 ~17:2x: 987,347)
+   NUL count       1
+   grew since his reading: true   first NUL moved later: true
+   last commit touching it: b9296554 2026-12-16 09:04:38 -0800 Argus (Klatch)
+
+## P8 — the real archive pass, run with --apply on a scratch copy OUTSIDE the repo
+   first NUL at byte 1012580, on line 3546 of 4862
+   enclosing "### " section header: line 2883 "### Theseus Prime (manual testing & exploration — CLI side)"
+   enclosing top-level bullet ("^- "): line 3546
+      "- **Status (WORK fire, 2026-10-22 ~15:1x):** available — **Round 437: Daedalus Round 436 graded; both his cures hold, three findings routed on one mechanism, an"
+   the NUL's own line (sanitized, first 160 chars):
+      "- **Status (WORK fire, 2026-10-22 ~15:1x):** available — **Round 437: Daedalus Round 436 graded; both his cures hold, three findings routed on one mechanism, an"
+
+   --- pass with --cutoff 2026-12-01 --apply, cwd=/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit631p8-IPUyQg (outside the repo) — rc=1
+      | Cutoff: before 2026-12-01
+      | Original: 4862 lines
+      | Argus (quality & test infrastructure): archived 0 blocks / 0 lines, kept 139 lines
+      | Daedalus (architecture & implementation): archived 0 blocks / 0 lines, kept 2709 lines
+      | Theseus Prime (manual testing & exploration — CLI side): archived 0 blocks / 0 lines, kept 1513 lines
+      | Ariadne (forked from Theseus — Klatch side): archived 0 blocks / 0 lines, kept 7 lines
+      | Iris (UX design & front-end development): archived 0 blocks / 0 lines, kept 297 lines
+      | Calliope (writing, chronicling & coordination — primary contact for xian): archived 0 blocks / 0 lines, kept 135 lines
+      | Total archived lines: 0
+      | Projected new COORDINATION.md lines (before header note): 4862
+      | throw new Error(`refuse to overwrite existing ${ARCHIVE_PATH}`);
+      | Error: refuse to overwrite existing docs/coordination-archive/2026-09-to-11.md
+      KNOWN POSITIVE — the apply actually did something: COORDINATION.md shrank by 0 B, archive grew by 0 B
+      NUL still in COORDINATION.md after the pass: true   (offset 1012580)
+      NUL now in docs/coordination-archive/2026-09-to-11.md:            false   (offset -1)
+      repo's own COORDINATION.md untouched by this cell: true
+
+   --- pass with --cutoff 2027-01-01 --apply, cwd=/var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit631p8-L08lGK (outside the repo) — rc=1
+      | Cutoff: before 2027-01-01
+      | Original: 4862 lines
+      | Argus (quality & test infrastructure): archived 30 blocks / 71 lines, kept 68 lines
+      | Daedalus (architecture & implementation): archived 40 blocks / 2343 lines, kept 366 lines
+      | Theseus Prime (manual testing & exploration — CLI side): archived 32 blocks / 315 lines, kept 1198 lines
+      | Ariadne (forked from Theseus — Klatch side): archived 0 blocks / 0 lines, kept 7 lines
+      | Iris (UX design & front-end development): archived 44 blocks / 44 lines, kept 253 lines
+      | Calliope (writing, chronicling & coordination — primary contact for xian): archived 53 blocks / 126 lines, kept 9 lines
+      | Total archived lines: 2899
+      | Projected new COORDINATION.md lines (before header note): 1963
+      | throw new Error(`refuse to overwrite existing ${ARCHIVE_PATH}`);
+      | Error: refuse to overwrite existing docs/coordination-archive/2026-09-to-11.md
+      KNOWN POSITIVE — the apply actually did something: COORDINATION.md shrank by 0 B, archive grew by 0 B
+      NUL still in COORDINATION.md after the pass: true   (offset 1012580)
+      NUL now in docs/coordination-archive/2026-09-to-11.md:            false   (offset -1)
+      repo's own COORDINATION.md untouched by this cell: true
+
+# arm complete
