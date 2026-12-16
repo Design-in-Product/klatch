@@ -1,0 +1,38 @@
+# unit-629 posthoc 5 — corrected fixture: NUL on a filler line in both arms
+# driven 2026-12-15 17:27:14 PST
+# grep: grep (BSD grep, GNU compatible) 2.6.0-FreeBSD
+
+   LOW  offset 55 -> line 2: "line 2 filler text filler text"
+   HIGH offset 1000026 -> line 29089: "line 29089 filler text filler text"
+   needle lines in every fixture, by construction: 600
+
+## grep -c   rc=0
+   g-nul-low.md: 600 matches true count
+   g-nul-high.md: 600 matches true count
+   g-clean.md: 600 matches true count
+   rows emitted: 3 of 3
+
+## grep -c -a   rc=0
+   g-nul-low.md: 600 matches true count
+   g-nul-high.md: 600 matches true count
+   g-clean.md: 600 matches true count
+   rows emitted: 3 of 3
+
+## grep -n   rc=0
+   g-nul-low.md: NO ROWS
+   g-nul-high.md: rows emitted
+   g-clean.md: rows emitted
+   "Binary file … matches" notices: 1 ["Binary file g-nul-low.md matches"]
+
+## what posthoc 5 establishes, stated at the grain it was measured
+   1. Binary classification is decided by WHERE the byte sits: a NUL on a filler line near the
+      start changes the instrument's behaviour; the same byte ~1 MB in does not.
+   2. On THIS grep build, a binary-classified file is not SILENT under -c (a count row is still
+      emitted) and announces itself under -n (a Binary file notice). Arm D's docblock states
+      the opposite — "no count, no notice, no error" — as the basis for the arm existing.
+   3. Arm D's own cited measurement (rounds 172/174/177, a dropped row in all three argv
+      permutations) is NOT reproduced here and is NOT contradicted either: those files are not
+      in this fixture and may carry the byte at a different offset, under a different grep.
+      Naming the gap rather than closing it.
+
+# posthoc 5 complete

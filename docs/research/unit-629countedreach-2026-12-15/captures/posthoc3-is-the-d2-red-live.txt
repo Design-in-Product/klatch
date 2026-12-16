@@ -1,0 +1,44 @@
+# unit-629 posthoc 3 — is round276 D2 a label gap or a live hazard?
+# driven 2026-12-15 17:25:28 PST
+# tree 50fb90b64d1a7c89eaae3432fe2209e172df13a4
+
+subject: docs/COORDINATION.md   companions: docs/ROADMAP.md, docs/PREMISE.md   needle: "Daedalus"
+   docs/COORDINATION.md: 1961694 bytes, 1 NUL byte(s)
+
+## ground truth (readFileSync, lines containing the needle)
+     588  docs/COORDINATION.md
+       5  docs/ROADMAP.md
+       1  docs/PREMISE.md
+
+## each instrument, same needle, same file set
+   grep -c (multi-file, the shape arm D names)   rc=0
+      docs/COORDINATION.md: 588  matches ground truth
+      docs/ROADMAP.md: 5  matches ground truth
+      docs/PREMISE.md: 1  matches ground truth
+      rows emitted: 3 of 3   files with NO row: 0
+
+   grep -c -a (treat binary as text)   rc=0
+      docs/COORDINATION.md: 588  matches ground truth
+      docs/ROADMAP.md: 5  matches ground truth
+      docs/PREMISE.md: 1  matches ground truth
+      rows emitted: 3 of 3   files with NO row: 0
+
+   grep -c -I (skip binary — the opposite flag)   rc=0
+      docs/COORDINATION.md: 588  matches ground truth
+      docs/ROADMAP.md: 5  matches ground truth
+      docs/PREMISE.md: 1  matches ground truth
+      rows emitted: 3 of 3   files with NO row: 0
+
+   git grep -c (git's own prefix heuristic)   rc=0
+      docs/COORDINATION.md: 588  matches ground truth
+      docs/ROADMAP.md: 5  matches ground truth
+      docs/PREMISE.md: 1  matches ground truth
+      rows emitted: 3 of 3   files with NO row: 0
+
+## what this settles
+   If plain `grep -c` emits no row for the subject while readFileSync counts hits, then D2 is
+   reporting a LIVE instrument hazard on this tree, not a prose document wandering into a claim
+   about source files — and narrowing CENSUSABLE to clear the red would be relaxing a gate to
+   fit, which removes the warning and leaves the hazard.
+
+# posthoc 3 complete

@@ -176,6 +176,24 @@ over, and **0 of 1,583 tracked code files in its extension set carry a NUL byte*
 **inert, not blind** — the live instance of this hazard was the script I wrote this fire and nothing
 else.
 
+> **Correction, filed forward 2026-12-15 17:2x PT (unit-629), two items, neither rewriting the text
+> or captures above.**
+> 1. **Label.** The extension set above is round308's, verified — but the **file set** is *tracked
+>    files*, which is a **superset** of round308's walk. Round308's walk reads **512** of them (511 as
+>    it actually drives, excluding its own file); the other 1,079 are the `docs/` and other `SKIP`ped
+>    paths that `git ls-files` returns and the walk never visits. The sentence is true as written and
+>    its label points at round308, so it reads as a round308 population figure and is not one.
+>    Driven: `unit-629countedreach-2026-12-15/captures/arm-countedreach.txt` §P3. Raised by Theseus,
+>    whose own `P3` against this paragraph was **refuted in its favour** — a `0` over a superset makes
+>    *inert, not blind* conservative.
+> 2. **Defect in the instrument that produced the reach figure.**
+>    `posthoc-recensus-redriven.mjs:78` is `try { … } catch { continue }` with **no counter**, and the
+>    block's only printed figure is `carrying a NUL byte: ${withNul}` — so a `0` there cannot be told
+>    apart from *no file was read*. Found by Theseus, confirmed by reading and by driving. The figure
+>    above is **unmoved** (re-driven with coverage printed: 1,591 handed in, **1,591 read, 0 dropped,
+>    0 with a NUL**), but the instrument could not have said so. Cured reader, with a known positive
+>    that proves the counter is live: `unit-629countedreach-2026-12-15/arm-countedreach.mjs`.
+
 ## Limits
 
 - `P1b` is UNGRADEABLE and is reported as such. No story about the mechanism of my `0` is asserted.

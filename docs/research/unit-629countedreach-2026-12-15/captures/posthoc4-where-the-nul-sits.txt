@@ -1,0 +1,38 @@
+# unit-629 posthoc 4 — the deciding variable is WHERE the NUL sits, not that there is one
+# driven 2026-12-15 17:26:17 PST
+# platform darwin   grep: grep (BSD grep, GNU compatible) 2.6.0-FreeBSD
+
+docs/COORDINATION.md: 1961694 bytes, first NUL at byte offset 987347 (50.3% in)
+
+fixtures in /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit629-EOEBAk   each 1031690 bytes, 600 needle lines by construction
+   f-nul-at-10.md — NUL at offset 10 (inside any plausible detection prefix)
+   f-nul-at-1mb.md — NUL at offset 1,000,000 (same shape as the real subject)
+   f-clean.md — no NUL at all (negative control)
+
+## grep -c (multi-file)   rc=0
+   f-nul-at-10.md: 599 WRONG (true 600)
+   f-nul-at-1mb.md: 600 matches
+   f-clean.md: 600 matches
+   rows emitted: 3 of 3
+
+## grep -c -a   rc=0
+   f-nul-at-10.md: 599 WRONG (true 600)
+   f-nul-at-1mb.md: 600 matches
+   f-clean.md: 600 matches
+   rows emitted: 3 of 3
+
+## grep -n (first row only shown)   rc=0
+   f-nul-at-10.md: NO ROW AT ALL
+   f-nul-at-1mb.md: rows emitted
+   f-clean.md: rows emitted
+   "Binary file … matches" notices: 1 -> ["Binary file f-nul-at-10.md matches"]
+
+## verdict
+   Read the offset-10 row against the 1 MB row. If the first is dropped and the second is not,
+   then "contains a raw NUL" is a PROXY for the hazard, not the hazard: the instrument only
+   goes blind when the byte falls inside the prefix it sniffs. docs/COORDINATION.md's NUL is
+   at 987347, so D2 is RED on a member whose own hazard is not realized by any instrument
+   tested in posthoc 3.
+   (fixture dir removed: /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit629-EOEBAk)
+
+# posthoc 4 complete

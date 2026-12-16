@@ -1,0 +1,134 @@
+# unit-629 — counted reach
+# driven 2026-12-15 17:21:30 PST
+# tree 50fb90b64d1a7c89eaae3432fe2209e172df13a4   repo /Users/xian/Development/klatch-worktrees/daedalus
+
+## P1 — known positive: does the cured counter actually count?
+   tracked paths git ls-files emits QUOTED: 8
+   tracked paths carrying a non-ASCII byte, via -z: 8   (same set: true)
+
+   P1a — BROKEN route: the quoted spellings, which is what my :78 loop consumed
+   [P1a] population handed in: 8
+   [P1a] read: 0   dropped (counted, and named below): 8   population === read + dropped: true
+   [P1a] carrying a NUL byte: 0   (of 0 actually read, NOT of 8 handed in)
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.12.38\342\200\257AM 2.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.12.38\342\200\257AM.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.17.31\342\200\257AM 2.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.17.31\342\200\257AM.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.30.40\342\200\257AM 2.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.30.40\342\200\257AM.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.42.08\342\200\257AM 2.png"
+      DROPPED: "QA/Screenshot 2026-03-17 at 11.42.08\342\200\257AM.png"
+
+   P1b — FIXED route: the same files by their real (-z) names
+   [P1b] population handed in: 8
+   [P1b] read: 8   dropped (counted, and named below): 0   population === read + dropped: true
+   [P1b] carrying a NUL byte: 8   (of 8 actually read, NOT of 8 handed in)
+      NUL: QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png
+      NUL: QA/Screenshot 2026-03-17 at 11.12.38 AM.png
+      NUL: QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png
+      NUL: QA/Screenshot 2026-03-17 at 11.17.31 AM.png
+      NUL: QA/Screenshot 2026-03-17 at 11.30.40 AM 2.png
+      NUL: QA/Screenshot 2026-03-17 at 11.30.40 AM.png
+      NUL: QA/Screenshot 2026-03-17 at 11.42.08 AM 2.png
+      NUL: QA/Screenshot 2026-03-17 at 11.42.08 AM.png
+
+   P1a verdict: dropped === population (8 === 8) and withNul === 0 (0) -> counter is LIVE: true
+   P1b verdict: dropped === 0 (0) and withNul === population (8 === 8): true
+   >>> the uncured shape would have printed "carrying a NUL byte: 0" for P1a with no other line.
+
+## P2 — cured reach figure over the real population (round308 extension set, -z route)
+   [P2] population handed in: 1591
+   [P2] read: 1591   dropped (counted, and named below): 0   population === read + dropped: true
+   [P2] carrying a NUL byte: 0   (of 1591 actually read, NOT of 1591 handed in)
+   LABEL, corrected per his §3: these are TRACKED files matching round308's EXTENSION SET.
+   They are NOT round308's walk — see P3 for the walk's own count.
+
+## P3 — round308's own walk, transcribed from its source
+   | const SKIP = new Set(['node_modules', '.git', '.testdata', 'dist', 'build', 'docs']);
+   | const walk = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) {
+   |   if (SKIP.has(e.name)) continue; const p = join(dir, e.name);
+   |   if (e.isDirectory()) walk(p);
+   |   else if (/\.(mts|ts|tsx|mjs|js|json)$/.test(e.name) && !(excludeSelf && p === SELF)) out.push(p); } }
+   | walk(REPO)
+   in round308's walk (incl. self; it excludes 1 file as its own): 512
+   in the walk but NOT tracked: 0
+   tracked (round308 ext set) but NOT in the walk: 1079
+   512 + 1079 = 1591   vs tracked population 1591
+   walk is a strict SUBSET of the tracked population: true
+
+## P4 — probe-round276 arm D, transcribed from its source at HEAD
+   | tracked = execFileSync('git', ['ls-files', '-z'], …).toString('utf8').split('\0').filter(Boolean);
+   | const CENSUSABLE = /\.(mts|ts|mjs|js|tsx|json|md|css|html|sh|yml|yaml)$/;
+   | const source = tracked.filter((f) => CENSUSABLE.test(f));
+   | for (const f of source) { let b; try { b = fs.readFileSync(f); } catch { continue; }
+   |   let n = 0; for (let i = 0; i < b.length; i++) if (b[i] === 0) n++; if (n) offenders.push(`${f} (${n} NUL)`); }
+   | check('D1', …, source.length > 500, `${source.length} censusable of ${tracked.length} tracked files`);
+   | check('D2', 'no censusable source file contains a raw NUL byte', offenders.length === 0, …);
+   D1 population (source.length, the PRE-LOOP array): 5895 censusable of 9268 tracked
+   files actually read: 5895   dropped by the catch at :586 (counted HERE, not by the probe): 0
+   D1 verdict as the probe would print it: PASS
+   D2 offenders: 1
+      docs/COORDINATION.md (1 NUL)
+   D2 verdict as the probe would print it: FAIL
+   D1 cannot see a drop at :586 — it reports source.length, the pre-loop array, as its evidence.
+   On this tree that catch is inert: 0 dropped of 5895 read.
+
+## P5 — census: probes whose NUL-freedom assertion runs over a .md-inclusive population
+   probe files in scripts/: 187
+   carrying BOTH an .md-inclusive extension list AND a raw-NUL test: 1
+      probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts   ext-list(s): mts|ts|mjs|js|tsx|json|md|css|html|sh|yml|yaml
+   .md-inclusive extension list but NO raw-NUL test: 0
+   raw-NUL test but NO .md-inclusive extension list: 50
+      nul-only: backfill-entity-bindings.mts
+      nul-only: compare-klatch-corpora.mjs
+      nul-only: exact-tests.mjs
+      nul-only: geometry-marking-before-seed.mjs
+      nul-only: inspect-klatch-db.mjs
+      nul-only: measure-marker-floor.mjs
+      nul-only: probe-backfill-entity-sizing.mts
+      nul-only: probe-browse-cold-figure-gap.mts
+      nul-only: probe-browse-endpoint-second-corpus.mts
+      nul-only: probe-carried-context-carveout-eviction.mjs
+      nul-only: probe-import-entity-binding.mts
+      nul-only: probe-import-live-http.mts
+      nul-only: probe-once-anchor-duplication.mts
+      nul-only: probe-path-c-chat-binding-live.mts
+      nul-only: probe-pm-corpus-cap-delta.mts
+      nul-only: probe-recall-tool.mjs
+      nul-only: probe-round170-floor-frequency.mts
+      nul-only: probe-round176-backfill-cli-end-to-end.mts
+      nul-only: probe-round179-backfill-flag-spellings-and-undo-errors.mts
+      nul-only: probe-round183-undo-record-against-the-database-it-is-aimed-at.mts
+      nul-only: probe-round185-what-the-undo-classifier-knows-a-run-by.mts
+      nul-only: probe-round187-the-binding-rule-at-the-inputs-it-was-argued-from.mts
+      nul-only: probe-round189-the-restore-wording-on-a-minted-channel.mts
+      nul-only: probe-round191-restoring-the-backup-the-way-a-person-does.mts
+      nul-only: probe-round193-the-printed-steps-run-as-written-and-how-little-use-reopens-h.mts
+      nul-only: probe-round202-the-grammar-not-the-distance-and-the-only-basis-the-corpus-supports.mts
+      nul-only: probe-round203-the-corpus-is-lineages-and-the-sheet-warns-about-one-of-them.mts
+      nul-only: probe-round204-the-undo-over-a-role-apply-driven-end-to-end.mts
+      nul-only: probe-round205-the-plan-and-the-apply-pick-opposite-ends-of-a-duplicated-name.mts
+      nul-only: probe-round207-the-import-confirms-a-name-and-the-name-is-not-unique.mts
+      nul-only: probe-round213-reassign-live-http.mts
+      nul-only: probe-round220-reassign-on-the-march-corpus.mts
+      nul-only: probe-round224-a-skip-must-not-summarise-as-a-pass.mts
+      nul-only: probe-round225-a-citation-is-not-a-call.mts
+      nul-only: probe-round242-the-band-selects-bytes-and-arm-a-is-one-row.mts
+      nul-only: probe-round250-the-drive-was-never-priced-and-the-port-is-one-line-of-product.mts
+      nul-only: probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts
+      nul-only: probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts
+      nul-only: probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts
+      nul-only: probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts
+      nul-only: probe-round301-the-limbs-partition-by-construction-and-the-price-landed-in-the-instrument-that-priced-it.mts
+      nul-only: probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts
+      nul-only: probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts
+      nul-only: probe-round310-the-eighteen-file-backlog-is-three-harness-shapes-and-two-are-near-mechanical.mts
+      nul-only: probe-round323-the-cheap-cure-for-a-frozen-figure-empties-the-tripwire-and-leaves-the-exit-code-lying.mts
+      nul-only: probe-round324-the-skips-figure-has-four-states-and-the-two-no-arm-claims-are-where-a-lowercase-channel-lands.mts
+      nul-only: probe-round325-the-fourth-exit-shape-returns-zero-and-restaging-an-inflated-pin-promotes-measurements-to-hard-checks.mts
+      nul-only: probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts
+      nul-only: probe-scan-latency-vs-cap.mts
+      nul-only: verify-decl-body-slicers.mjs
+   KNOWN POSITIVE — round276 found by this key: true   (if false, the key is BROKEN, not green)
+
+# unit-629 arm complete

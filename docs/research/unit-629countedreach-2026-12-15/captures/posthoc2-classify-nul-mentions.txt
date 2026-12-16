@@ -1,0 +1,65 @@
+# unit-629 posthoc 2 — classifying the NUL match site in each union member
+# driven 2026-12-15 17:23:34 PST
+
+## measure-marker-floor.mjs
+   NUL-pattern match sites: 2
+   : 327  DELIMITER (`split('\0')` for git -z output, not a byte test)
+           "}).split('\\0').filter((f) => f.endsWith('.md'));"
+   : 356  DELIMITER (`split('\0')` for git -z output, not a byte test)
+           ".split('\\0').filter(Boolean);"
+   => carries a real raw-NUL BYTE TEST: NO — every match is prose or a -z delimiter
+
+## probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts
+   NUL-pattern match sites: 12
+   :  42  COMMENT (prose about the hazard)
+           "* - **D** — no tracked source file may contain a raw NUL byte. This arm is not thematic decoration;"
+   :  52  COMMENT (prose about the hazard)
+           "* !b1.chips.includes(defaultEntityName ?? '<NUL>')"
+   :  55  COMMENT (prose about the hazard)
+           "* A raw NUL makes `grep` classify the file as binary, and with `-c`/`-n` over several files grep"
+   :  62  COMMENT (prose about the hazard)
+           "* files, 37 contain NUL, 35 legitimately binary, exactly 2 source files.** Bounded — and bounded is"
+   : 567  OTHER — classify by hand
+           "console.log('\\n--- Arm D — no tracked source file may contain a raw NUL byte ---');"
+   : 572  DELIMITER (`split('\0')` for git -z output, not a byte test)
+           ".toString('utf8').split('\\0').filter(Boolean);"
+   : 579  COMMENT (prose about the hazard)
+           "// docx) are expected to contain NUL and are not the subject."
+   : 588  BYTE TEST (a real raw-NUL predicate)
+           "for (let i = 0; i < b.length; i++) if (b[i] === 0) n++;"
+   : 589  OTHER — classify by hand
+           "if (n) offenders.push(`${f} (${n} NUL)`);"
+   : 592  OTHER — classify by hand
+           "check('D1', 'the NUL census walked a non-trivial population', source.length > 500,"
+   : 595  OTHER — classify by hand
+           "check('D2', 'no censusable source file contains a raw NUL byte', offenders.length === 0,"
+   : 600  OTHER — classify by hand
+           "console.log(`  note: a raw NUL makes grep emit NO ROW for the file (not a zero, not a notice). ` +"
+   => carries a real raw-NUL BYTE TEST: YES
+
+## probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts
+   NUL-pattern match sites: 1
+   : 231  COMMENT (prose about the hazard)
+           "// and grep has emitted no row at all for a file containing a NUL byte."
+   => carries a real raw-NUL BYTE TEST: NO — every match is prose or a -z delimiter
+
+## probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts
+   NUL-pattern match sites: 1
+   : 150  COMMENT (prose about the hazard)
+           "// count, and grep has emitted no row at all for a file containing a NUL byte."
+   => carries a real raw-NUL BYTE TEST: NO — every match is prose or a -z delimiter
+
+## result
+   union members examined: 4
+   carrying a real raw-NUL byte test: 1
+      probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts
+   eliminated as prose-or-delimiter: 3
+      measure-marker-floor.mjs
+      probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts
+      probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts
+
+   P5 figure: the LIVE class is 1. The figure of 1 survives the widening;
+   the single-spelling KEY that produced it did not — it was green for the wrong reason, and
+   three of the four candidates had to be eliminated by reading rather than excluded by the key.
+
+# posthoc 2 complete

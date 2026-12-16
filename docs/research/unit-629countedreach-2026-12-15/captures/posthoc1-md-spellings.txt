@@ -1,0 +1,31 @@
+# unit-629 posthoc 1 — md-inclusion under six spellings
+# driven 2026-12-15 17:22:46 PST
+
+probe files in scripts/: 187   known positive: probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts
+
+## per-spelling reach, and whether each key can see the known positive
+   S1 regex-literal ext group:   1 file(s)   sees round276: YES
+   S2 array/list literal of extensions:   0 file(s)   sees round276: no — this key is blind to the KP, so its figure is not a reach claim
+   S3 endsWith('.md'):   1 file(s)   sees round276: no — this key is blind to the KP, so its figure is not a reach claim
+   S4 extname comparison:   0 file(s)   sees round276: no — this key is blind to the KP, so its figure is not a reach claim
+   S5 glob / path pattern:   3 file(s)   sees round276: no — this key is blind to the KP, so its figure is not a reach claim
+   S6 bare regex alternation naming md:   2 file(s)   sees round276: no — this key is blind to the KP, so its figure is not a reach claim
+
+## union — every probe naming .md as part of a population, under ANY of the six spellings
+   union size: 6
+   NUL-TEST    measure-marker-floor.mjs   [S3 endsWith('.md'), S5 glob / path pattern]
+   no-NUL-test  probe-browse-latency-end-to-end.mts   [S5 glob / path pattern]
+   NUL-TEST    probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts   [S1 regex-literal ext group]
+   NUL-TEST    probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts   [S6 bare regex alternation naming md]
+   NUL-TEST    probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts   [S6 bare regex alternation naming md]
+   no-NUL-test  verify-expand-reachability.mjs   [S5 glob / path pattern]
+
+## the class P5 reported: md-inclusive population AND a raw-NUL test
+   under the widened union: 4
+      measure-marker-floor.mjs   [S3 endsWith('.md'), S5 glob / path pattern]
+      probe-round276-the-address-census-and-the-sentinel-that-hid-its-own-file.mts   [S1 regex-literal ext group]
+      probe-round284-the-census-has-a-reader-and-it-is-the-channel-three-seats-have-never-run.mts   [S6 bare regex alternation naming md]
+      probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts   [S6 bare regex alternation naming md]
+   P5's figure of 1 does NOT survive — 4 members under the union
+
+# posthoc 1 complete
