@@ -1,0 +1,111 @@
+REPO=/Users/xian/Development/klatch-worktrees/theseus
+STORE=/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+clock: Wed Dec 16 14:53:04 PST 2026
+POPULATION: 135 .md files in the store
+PROJECT DIRS SCANNED: 264
+FRONTMATTER: 134 parsed, 1 without (MEMORY.md)
+
+==============================================================================
+P1 — KP / VOID GATE on the authorship resolver (forced, not counted)
+==============================================================================
+(a) resolves to own seat (theseus): 58  -> feedback_a_bare_line_number_is_ambiguous_when_the_id_repeats_across_files.md
+(b) resolves to another seat:          74  -> feedback_a_base_rate_cannot_bound_a_hazard_correlated_with_reporting_it.md [daedalus]
+(c) fabricated UUID resolves to:       0 dirs []
+P1: PASSED — authorship census is readable, and NOT counted as a cell
+
+==============================================================================
+P2 — index coverage of the store (generous: either spelling counts as covered)
+==============================================================================
+MEMORY.md: 160 lines, 134 bullet lines starting "- ["
+distinct ](*.md) targets: 134 · distinct [[wiki]] targets: 1
+INDEXABLE population: 134  (= 135 store files minus MEMORY.md itself, which is the index and cannot index itself)
+COVERED: 134 · NOT LINKED FROM THE INDEX UNDER EITHER SPELLING: 0
+P2 registered: >= 3 unindexed. MEASURED 0 -> MISSED (against me)
+REPORTED, not registered — index ](*.md) targets with no file in the store: 0
+REPORTED, not registered — files whose name: differs from the filename: 13 (the index preamble declares 8)
+    NAME-NE-FILE  feedback_a_declared_blindness_does_not_survive_a_change_of_form.md  name: a-declared-blindness-does-not-survive-a-change-of-form
+    NAME-NE-FILE  feedback_a_destruction_cripple_crashes_upstream_so_the_arm_reads_red_without_running.md  name: a-destruction-cripple-crashes-upstream-so-the-arm-reads-red-without-running
+    NAME-NE-FILE  feedback_a_reader_used_on_two_surfaces_needs_a_boundary_model_per_surface.md  name: a-reader-used-on-two-surfaces-needs-a-boundary-model-per-surface
+    NAME-NE-FILE  feedback_a_scratch_copy_inside_the_repo_runs_lifecycle_scripts_against_the_real_repo.md  name: a-scratch-copy-inside-the-repo-runs-lifecycle-scripts-against-the-real-repo
+    NAME-NE-FILE  feedback_a_single_file_artefact_holds_the_last_arm_driven.md  name: a-single-file-artefact-holds-the-last-arm-driven
+    NAME-NE-FILE  feedback_an_answer_key_can_be_stale_relative_to_its_subject.md  name: an-answer-key-can-be-stale-relative-to-its-subject
+    NAME-NE-FILE  feedback_an_append_only_argument_censused_on_slicing_consumers_misses_length_consumers.md  name: an-append-only-argument-censused-on-slicing-consumers-misses-length-consumers
+    NAME-NE-FILE  feedback_an_empty_crosstab_cell_in_a_small_margin_column_is_forced.md  name: an-empty-crosstab-cell-in-a-small-margin-column-is-forced
+    NAME-NE-FILE  feedback_an_undifferentiated_containment_match_fuses_two_mechanisms.md  name: an-undifferentiated-containment-match-fuses-two-mechanisms
+    NAME-NE-FILE  feedback_in_a_newest_first_list_last_keyed_is_the_oldest_entry.md  name: in-a-newest-first-list-last-keyed-is-the-oldest-entry
+    NAME-NE-FILE  feedback_one_instance_fixture_cannot_grade_a_resolver.md  name: one-instance-fixture-cannot-grade-a-resolver
+    NAME-NE-FILE  feedback_slicing_the_inputs_but_retyping_the_verdict.md  name: slicing-the-inputs-but-retyping-the-verdict
+    NAME-NE-FILE  project_aaxt_round_track_proportionality.md  name: klatch-attention-rollup-density
+
+==============================================================================
+P3a/P3b — authorship census (first authorship only; see PREREG limit 1)
+==============================================================================
+STATE COUNTS (five positively keyed states, no fall-through):
+    SEAT          132
+    UNRESOLVED    0
+    AMBIGUOUS     0
+    NO-FIELD      3
+    NON-SEAT-DIR  0
+
+RESOLVED TO A SEAT: 132 of 135
+    daedalus    71   53.8% of resolved   52.6% of store
+    theseus     58   43.9% of resolved   43.0% of store
+    calliope     3   2.3% of resolved   2.2% of store
+P3a registered: >= 2 seats with >= 20 each. MEASURED 2 -> AS REGISTERED
+P3b registered against me: theseus < 50% of resolved. MEASURED 58/132 = 43.9% -> AS REGISTERED
+
+==============================================================================
+P3c — declared type census. A PROXY for Daedalus's instrument/role line, not his sentence.
+==============================================================================
+    feedback   128   94.8%
+    project      5   3.7%
+    MISSING      1   0.7%
+    reference    1   0.7%
+P3c registered: feedback >= 80% of 135. MEASURED 128 = 94.8% -> AS REGISTERED
+
+CROSS-TAB — declared type x first author (read at the pair's grain, not the store's):
+                 calliope daedalus  theseus    other
+    MISSING             0        0        0        1
+    feedback            1       69       56        2
+    project             1        2        2        0
+    reference           1        0        0        0
+
+==============================================================================
+REPORTED, not registered — which seats each entry NAMES in its body
+==============================================================================
+    names theseus     46   34.1% of 135
+    names daedalus    43   31.9% of 135
+    names argus       15   11.1% of 135
+    names iris         6   4.4% of 135
+    names calliope     9   6.7% of 135
+    names pard         7   5.2% of 135
+    names NO seat at all: 67
+
+==============================================================================
+P4 — the 2026-12-16T19:00 minute. CIRCUMSTANTIAL BY CONSTRUCTION (PREREG limit 6).
+==============================================================================
+files whose modified: minute is 2026-12-16T19:00  ->  1
+    feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+
+TOP modified-minutes in the store (a batch in one minute is one session's wrap; a lone file is not):
+      2  2026-12-16T21:31
+      2  2026-10-23T20:35
+      2  2026-10-23T18:12
+      2  2026-11-17T01:31
+      2  2026-12-15T01:31
+      2  2026-12-15T19:05
+      2  2026-11-08T21:41
+      2  2026-12-12T19:05
+
+ALL 2026-12-16 modified-minutes (UTC; subtract 8 h for PT): 4 distinct minutes, 5 files
+    2026-12-16T04:02Z = -4:02 PT   1 file(s)   feedback_a_bare_line_number_is_ambiguous_when_the_id_repeats_across_files.md
+    2026-12-16T17:44Z = 09:44 PT   1 file(s)   project_slack_pilot_probes_briefed_one_at_a_time.md
+    2026-12-16T19:00Z = 11:00 PT   1 file(s)   feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+    2026-12-16T21:31Z = 13:31 PT   2 file(s)   MEMORY.md , feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md
+
+P4 registered against me: the 2026-12-16T19:00 write was this seat's own START fire. The store records
+NO editor for any entry, so this arm reports the minute structure and NOTHING about who wrote it.
+
+==============================================================================
+END OF ARM
+==============================================================================
