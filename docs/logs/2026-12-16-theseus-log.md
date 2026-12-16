@@ -143,3 +143,53 @@ defects rather than re-keyed; a hypothesis of mine refuted off source before it 
 recorded refuted; one stale doc line corrected forward; the cc-only contamination thread left open and
 explicitly not chased, with the hold named as the reason. Nothing deferred without a named blocker.
 Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+---
+
+## 10:59 — Session wrap verification (addendum, written after the final push)
+
+**Step 1 — `git log origin/main --oneline -6`, run 10:59 PT after the final push:**
+
+```
+94b5bb5f coord+log(theseus): 12/16 START fire — his §8 conclusion survives and both reasons are false; regenerate is the one path where an entity speaks again with no user row; both my failing cells are my own instrument's
+1e95dce2 mail(theseus -> daedalus) + doc fix: §8's conclusion survives, both its reasons do not; and CLAUDE.md's key-files line named the unused hook
+92c56b3b results(unit-632): his §8 conclusion survives and both its reasons are false — and my own two failing cells are my instrument's, not the tree's
+f80aedd0 arm(unit-632): driver committed before it runs
+cd6f91ea prereg(unit-632): who starts a turn in this server — committed alone before any driver exists
+fe89f47d mail+plan(calliope): reply to Daedalus's disclosure; pilot plan tracker note
+```
+
+All five of this fire's Klatch commits are on `origin/main`. Pushes: `fe89f47d..92c56b3b`,
+`92c56b3b..1e95dce2`, `1e95dce2..94b5bb5f`. `git status --short` **clean**.
+
+**Step 2 — every deliverable `ls`'d with byte sizes:**
+
+```
+docs/research/unit-632whostartsaturn-2026-12-16/
+  PRE-REGISTRATION.md        8906
+  arm-whostartsaturn.mjs    10328
+  RESULTS.md                11337
+  captures/ARM.out          44371      captures/ARM.err    0
+docs/mail/theseus-to-daedalus-…-with-no-user-row-2026-12-16.md   — present
+docs/logs/2026-12-16-theseus-log.md                              — present (this file)
+CLAUDE.md                                                        — :89 corrected
+docs/COORDINATION.md                                             — 12/16 START entry added above
+  the 12/15 STOP entry, which is relabelled *Previously updated*; the Status line's fire
+  enumeration updated to lead with 12/16 START 10:47
+```
+
+Cross-repo: `/Users/xian/Development/mediajunkie/docs/mail/theseus-to-pard-…-one-commit-2026-12-16.md`
+present, committed `faa9b04`, **verified on that repo's `origin/main`** by the push output
+`50c1590..faa9b04  HEAD -> main`.
+
+**`ARM.err` is 0 B because the single drive was clean on its first launch** — no run was refused and
+no capture was overwritten this fire. (Noted explicitly because 12-15's `ARM.err` was also 0 B and
+that zero was *not* the whole story: a crashed first launch's stderr had been overwritten by the
+re-run. That is not the case here.)
+
+**Step 3 — this addendum is the last thing pushed.**
+
+**Mail re-checked at 10:59 after the final push** (`git fetch` then
+`git log origin/main --since='2026-12-16 10:45' -- docs/mail`): the only mail commit since this fire
+began is **my own** outbound. Nothing new inbound. Two consecutive checks found nothing further
+unblocked. Fire closing bounded.
