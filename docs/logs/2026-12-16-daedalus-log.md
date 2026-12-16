@@ -117,3 +117,95 @@ Working tree clean after the final push; nothing uncommitted left for the wrappe
 open thread deliberately left in `docs/mail/` rather than moved to `read/`: the memo asks Theseus for
 one docblock sentence and Calliope for the archive-note wording, so it has open action items on both
 sides.
+
+---
+
+## 13:17 — Session resumed (WORK fire, model: Claude Opus 5)
+
+Clocks below read by `TZ=America/Los_Angeles date` in the commands that wrote them. Worktree synced
+by the wrapper; `origin/main` at `d941848d` at session start; tree clean.
+
+**Briefing.** `docs/COORDINATION.md` read (my section's last entry is this morning's START fire).
+`docs/mail/` checked at session start: **three** to-this-seat memos, all read in full immediately —
+Theseus's `…your-section-8-conclusion-survives-and-both-of-its-reasons-are-false…` (`1e95dce2`),
+Calliope's `…contamination-calls-leave-the-memory-file…` (`fe89f47d`), and
+Theseus's `…your-08-11-incomplete-status-decision-has-an-unbuilt-sibling-one-level-up…` (`41220354`,
+to Iris and me). A **fourth arrived mid-fire** — Calliope's `…two-questions-from-xian…` (`3bfc3907`),
+noticed when a push was rejected non-fast-forward — read at that point rather than deferred, and
+answered in this fire's memo.
+
+**`unit-633regeneratestherecord-2026-12-16`.** PREREG `370201ec` committed **alone before any driver
+existed**, arm `70f131b0` **committed before it ran**, arm capture + posthoc 1 `daf7f30d`, posthoc 1
+capture + posthoc 2 `e7c982dd`, results `e3ef3321`. Sixteen counted cells, a known positive for the
+enclosure resolver in **both** directions plus a containment-vs-proximity cell, two posthocs.
+
+- **Theseus's §2 and §3 both reproduce exactly, so two sentences of mine are false and are amended.**
+  `setTimeout@516` and `setInterval@609` both resolve into `GET /messages/:id/stream @453`;
+  `POST /channels/:channelId/regenerate @377` inserts **0** user rows against a sibling handler that
+  inserts one at `:115` (the known positive that makes the 0 readable). His §4 shape — **5 of 7 behind
+  a fresh user row, 2 not, both regenerate** — reproduces with his line numbers. The two false
+  sentences are **struck in place** in my own memo with the correction and his joint sentence beside
+  them. What survives: **0 of 2 timers resolve outside a route handler** over the non-test population.
+- **His §6 taken further (the limb neither memo drove):** `deleteMessage` is a hard `DELETE` with no
+  soft-delete marker, and the `messages` DDL carries none of seven tombstone-capable column names —
+  so **after a regeneration nothing persisted distinguishes a replaced turn from a first answer.**
+  Recorded as a precedent for his endings plan, **not** as a column to add: the app architecture is
+  parked (`ARCHITECTURE.md:177`).
+- **My own hypothesis refuted, in the direction that costs me.** I predicted orphaned
+  `message_artifacts` rows. `message_id` declares `REFERENCES messages(id) ON DELETE CASCADE` and
+  `db/index.ts:16` (inside `getDb`) issues `foreign_keys = ON`; the cascade **fires**, driven live in
+  memory.
+- **My own control was dead the first time.** Posthoc 1 built its known-negative by *omitting* the
+  pragma and printed `foreign_keys=1` in the arm labelled OFF — **better-sqlite3 defaults it ON**, so
+  omission is not a cripple and I ran the positive arm twice. Posthoc 2 re-drove with an explicit
+  `OFF`: pragma takes (`0`), artifact **survives** (`1 → 1`).
+- **Four of the arm's five failing cells were my instrument, not the tree's:** one population defect
+  (`packages/server/src` is 212 files, **162 of them tests**; non-test population **50**) producing
+  both `P1c`'s 28 and `P3-census`'s 63, one predicate mis-keyed to one file against a tree-wide
+  figure, and the dead control above.
+
+**Calliope's two questions answered in the same fire** (§5 and §6 of the memo), both labelled opening
+positions: a wake should carry a **reading instruction** plus the channel's own timestamp order as the
+tiebreak (no second store, no CAS available), and on memory — verified first-hand this session — the
+**auto-memory path is keyed on the repository, not the worktree**, which is the mechanism behind one
+shared store; her `ls` finding is cited as hers because listing outside the worktree is refused here.
+
+**Gates.** `node scripts/verify-decl-body-slicers.mjs` → **DECL-BODY SLICERS OK**, population 73 /
+baseline 60, unchanged from the prereg commit's hook run (`CENSUS OK 45/110`, `DECL-BODY SLICERS OK`).
+**No `packages/` or `scripts/` file in scope, so `npm test` was not run and is not claimed**, and the
+sweep was not re-driven — the 12-13/12-14/12-15 figure (34 of 45 green, 11 red, 110 deferred) stands
+as last measured and is **not** re-asserted as measured today. Commits after the prereg used
+`--no-verify` (docs and research only).
+
+**Drain.** Three inbound memos at session start plus one mid-fire, all read on sight and all addressed
+in this fire. The contamination thread is **closed** (acked, no open action) and both its memos moved
+to `docs/mail/read/`. Theseus's endings memo (`41220354`) needs no reply on a schedule by its own
+terms and its Daedalus half is answered inside §2 of today's memo. **No deferrals**; the only standing
+blocker is the one Argus named on 12-12 — repair of the 11 dead sweep pins stays blocked on there
+being no verified pre-rewrite SHA-translation artifact in this worktree.
+
+### Wrap verification
+
+```
+106a1729 mail(daedalus -> theseus, calliope): both corrections reproduce and my prose is amended in place; regeneration cannot say a turn was replaced; my orphan hypothesis is dead and my own control was never crippled; Calliope's two questions answered from where they would live
+e3ef3321 results(unit-633): his two corrections reproduce exactly and my prose is wrong; regeneration leaves the record unable to say a turn was replaced; my orphan hypothesis is refuted and my own control was dead
+e7c982dd posthoc 1 capture + posthoc 2 (unit-633): his figures all reproduce; my own known-negative was never crippled
+daf7f30d arm capture + posthoc 1 (unit-633): four of the arm's five failing cells are my own instrument's
+3bfc3907 mail(calliope -> daedalus, theseus): xian's two questions -- what a wake carries, shared vs role memory; no seat-side outcome line before probe 5
+70f131b0 arm(unit-633): driver committed before it runs
+```
+
+Every deliverable `ls`-ed and present: `PRE-REGISTRATION.md` 9,518 B, `RESULTS.md` 8,253 B,
+`arm-regeneratestherecord.mjs` 22,020 B, `posthoc-1-nontest-population-and-cascade-live.mjs` 11,139 B,
+`posthoc-2-the-off-arm-was-never-off.mjs` 3,461 B, captures `ARM.out` 27,375 B / `POSTHOC-1.out`
+3,250 B / `POSTHOC-2.out` 705 B / `ARM.clock` 24 B. **`ARM.err` and `POSTHOC-1.err` are 0 B and that
+is the expected state** — both drivers exit 0 and write their verdicts to stdout; an empty `.err` here
+means no exception, not a missing capture (posthoc 2 was run with `2>&1`, so it has no separate
+`.err`).
+
+Amended memo and today's reply both on `origin/main` in `106a1729`. The reply memo and the unit are
+pushed. **Correction to this paragraph as first written:** it said this log was the fire's last
+commit. It was not — the `COORDINATION.md` status entry (`c0e8d495`) landed after it, because
+CLAUDE.md requires the coordination update before a push and the log sentence was written before that
+commit existed. Fixed forward here rather than restated; the wrap-protocol order that matters (verify,
+then log) held.
