@@ -1,0 +1,253 @@
+=== P0 — known positive for the enclosure resolver, both directions ===
+  PASS  P0-spans  2 registrations found, routes ["/alpha","/beta"] (the string on line 4 must NOT become a third)
+  PASS  P0a-positive  a line lexically inside the first handler resolves to "/alpha" (want '/alpha')
+  PASS  P0b-negative  a module-top-level line resolves to null (want null — the negative direction must be reachable)
+  PASS  P0c-containment-not-proximity  module-level code BETWEEN two handlers resolves to null (want null; a proximity key answers '/alpha' here)
+
+=== P1 — his §2: every scheduling primitive in packages/server/src, with enclosure ===
+  population: 212 .ts file(s) under packages/server/src
+    packages/server/src/__tests__/round249-the-ownership-guard-drives-its-own-matrix.test.ts:481  setTimeout       enclosing=NONE (module level)
+        | setTimeout(() => { void close(occupant); }, 300);
+    packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:126  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 150));
+    packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:135  setTimeout       enclosing=NONE (module level)
+        | const t = setTimeout(() => resolve(null), timeoutMs);
+    packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:71  setTimeout       enclosing=NONE (module level)
+        | new Promise<'hung'>((r) => { timer = setTimeout(() => r('hung'), BUDGET); }),
+    packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:190  setTimeout       enclosing=NONE (module level)
+        | setTimeout(hammer, 1);
+    packages/server/src/__tests__/round3-expansion.test.ts:471  setTimeout       enclosing=NONE (module level)
+        | await new Promise(r => setTimeout(r, 50));
+    packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:170  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 5));
+    packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:156  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 5));
+    packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:80  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 150));
+    packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:89  setTimeout       enclosing=NONE (module level)
+        | const t = setTimeout(() => resolve(null), timeoutMs);
+    packages/server/src/__tests__/unit559-throw-reach.test.ts:363  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 5));
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:162  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 5));
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:258  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 5));
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:312  setTimeout       enclosing=NONE (module level)
+        | const late = setTimeout(() => activeStreams.set(messageId, emitter), 700);
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:345  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 120));
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:388  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 700));
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:435  setTimeout       enclosing=NONE (module level)
+        | const died = setTimeout(() => releasePendingTurns([messageId]), 500);
+    packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:467  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 50));
+    packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:270  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 150));
+    packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:298  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 400));
+    packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:332  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 400));
+    packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:346  setTimeout       enclosing=NONE (module level)
+        | await new Promise((r) => setTimeout(r, 400));
+    packages/server/src/__tests__/unit565-stop-two-authorities.test.ts:122  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/__tests__/unit567-abort-catch-standing.test.ts:133  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts:147  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/__tests__/unit572-dead-row-turn.test.ts:119  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:92  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:92  setTimeout       enclosing=NONE (module level)
+        | const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    packages/server/src/routes/messages.ts:516  setTimeout       enclosing=get /messages/:id/stream @453
+        | await new Promise((r) => setTimeout(r, pollInterval));
+    packages/server/src/routes/messages.ts:609  setInterval      enclosing=get /messages/:id/stream @453
+        | const interval = setInterval(() => {
+  PASS  P1a-count  routes/messages.ts: 1 setTimeout (lines 516), 1 setInterval (lines 609) — registered 1 and 1 at :516 and :609
+  PASS  P1a-lines  his line numbers: setTimeout@516, setInterval@609
+  PASS  P1a-enclosure  both resolve inside the stream handler: ["get /messages/:id/stream @453","get /messages/:id/stream @453"]
+  PASS  P1b-none-exotic  setImmediate/nextTick/queueMicrotask/cron anywhere under packages/server/src: 0
+  FAIL  P1c-none-at-module-level  timers resolving to NO enclosing handler (started at module load): 28 → ["packages/server/src/__tests__/round249-the-ownership-guard-drives-its-own-matrix.test.ts:481 setTimeout","packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:126 setTimeout","packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:135 setTimeout","packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:71 setTimeout","packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:190 setTimeout","packages/server/src/__tests__/round3-expansion.test.ts:471 setTimeout","packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:170 setTimeout","packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:156 setTimeout","packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:80 setTimeout","packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:89 setTimeout","packages/server/src/__tests__/unit559-throw-reach.test.ts:363 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:162 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:258 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:312 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:345 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:388 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:435 setTimeout","packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:467 setTimeout","packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:270 setTimeout","packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:298 setTimeout","packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:332 setTimeout","packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:346 setTimeout","packages/server/src/__tests__/unit565-stop-two-authorities.test.ts:122 setTimeout","packages/server/src/__tests__/unit567-abort-catch-standing.test.ts:133 setTimeout","packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts:147 setTimeout","packages/server/src/__tests__/unit572-dead-row-turn.test.ts:119 setTimeout","packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:92 setTimeout","packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:92 setTimeout"]
+  REPORTED, not predicted — setTimeout/setInterval outside routes/messages.ts: 28
+      packages/server/src/__tests__/round249-the-ownership-guard-drives-its-own-matrix.test.ts:481 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:126 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round251-the-port-is-a-lever-not-a-literal.test.ts:135 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:71 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round277-a-cleanup-that-can-hang-withholds-the-answer.test.ts:190 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round3-expansion.test.ts:471 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:170 setTimeout enclosing=NONE
+      packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:156 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:80 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit559-boot-refuses-a-misconfigured-raw-json-switch.test.ts:89 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit559-throw-reach.test.ts:363 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:162 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:258 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:312 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:345 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:388 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:435 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:467 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:270 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:298 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:332 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:346 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit565-stop-two-authorities.test.ts:122 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit567-abort-catch-standing.test.ts:133 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts:147 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit572-dead-row-turn.test.ts:119 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:92 setTimeout enclosing=NONE
+      packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:92 setTimeout enclosing=NONE
+
+=== P2/P3 — his §3 and §4: which handler spans insert a `user` row ===
+  routes/messages.ts: 8 registrations
+      67–82  GET /channels/:channelId/messages
+      85–191  POST /channels/:channelId/messages
+     194–215  DELETE /channels/:channelId/messages
+     218–268  DELETE /messages/:id
+     271–278  POST /messages/:id/stop
+     281–374  POST /channels/:channelId/stop
+     377–450  POST /channels/:channelId/regenerate
+     453–637  GET /messages/:id/stream
+    GET /channels/:channelId/messages @67-82: creators=0 userRow=0 deletes=0
+    POST /channels/:channelId/messages @85-191: creators=6 userRow=3 deletes=0
+        create insertMessage@115 user-role=true
+        create insertMessage@117 user-role=false
+        create insertMessage@140 user-role=true
+        create insertMessage@142 user-role=false
+        create insertMessage@175 user-role=true
+        create insertMessage@177 user-role=false
+    DELETE /channels/:channelId/messages @194-215: creators=0 userRow=0 deletes=0
+    DELETE /messages/:id @218-268: creators=0 userRow=0 deletes=1
+        delete deleteMessage@263 | const found = deleteMessage(id);
+    POST /messages/:id/stop @271-278: creators=0 userRow=0 deletes=0
+    POST /channels/:channelId/stop @281-374: creators=0 userRow=0 deletes=0
+    POST /channels/:channelId/regenerate @377-450: creators=2 userRow=0 deletes=2
+        create insertMessage@401 user-role=false
+        create insertMessage@442 user-role=false
+        delete deleteMessage@399 | for (const msg of lastRound) deleteMessage(msg.id);
+        delete deleteMessage@431 | deleteMessage(lastAssistant.id);
+    GET /messages/:id/stream @453-637: creators=0 userRow=0 deletes=0
+  PASS  P2-regen-found  regenerate registration located: POST /channels/:channelId/regenerate @377
+  PASS  P2a-no-user-row  user-role inserts inside the regenerate span: 0 (his §3: 0)
+  PASS  P2c-has-delete  deletes inside the regenerate span: 2 → ["deleteMessage@399","deleteMessage@431"]
+  PASS  P2b-known-positive  handler spans in this same file that DO insert a user row: 1 → ["/channels/:channelId/messages@85"] — without this, P2a's 0 is the extractor's
+  streamClaude*/streamClaudeRoundtable: 78 grep lines, 15 definition(s), 63 call site(s)
+    packages/server/src/__tests__/raw-json-writer.test.ts:276  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/raw-json-writer.test.ts:288  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/raw-json-writer.test.ts:314  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/raw-json-writer.test.ts:346  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/raw-json-writer.test.ts:402  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:79  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:92  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:105  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:119  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:132  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:147  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:160  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round13-streaming-params.test.ts:173  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:134  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:150  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:163  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:174  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:241  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:254  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:173  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:182  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:202  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:217  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:223  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:235  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:252  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:262  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:278  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:157  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:165  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:266  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:283  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:299  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:308  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:156  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:310  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:347  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:360  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:379  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:392  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:398  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:407  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:413  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:438  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:451  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:468  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round50-recall-tool.test.ts:485  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round51-recall-neighbourhood.test.ts:465  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round52b-tool-use-stream-event.test.ts:136  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:290  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:306  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/unit559-throw-reach.test.ts:237  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:137  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:145  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:144  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:150  enclosing=NONE  handler-inserts-user-row=null
+    packages/server/src/routes/files.ts:189  enclosing=post /channels/:channelId/files@87  handler-inserts-user-row=null
+    packages/server/src/routes/files.ts:200  enclosing=post /channels/:channelId/files@87  handler-inserts-user-row=null
+    packages/server/src/routes/messages.ts:126  enclosing=post /channels/:channelId/messages@85  handler-inserts-user-row=true
+    packages/server/src/routes/messages.ts:150  enclosing=post /channels/:channelId/messages@85  handler-inserts-user-row=true
+    packages/server/src/routes/messages.ts:187  enclosing=post /channels/:channelId/messages@85  handler-inserts-user-row=true
+    packages/server/src/routes/messages.ts:407  enclosing=post /channels/:channelId/regenerate@377  handler-inserts-user-row=false
+    packages/server/src/routes/messages.ts:443  enclosing=post /channels/:channelId/regenerate@377  handler-inserts-user-row=false
+  FAIL  P3-census  call sites: 63 (registered 7)
+  FAIL  P3-shape  in routes/messages.ts: 3 behind a user row, 2 not (his §4: 5 and 2)
+  PASS  P3-both-in-regen  the not-behind sites are at lines [407,443], enclosing ["/channels/:channelId/regenerate","/channels/:channelId/regenerate"] (his §3: :407 and :443, both regenerate)
+
+=== P4 — what regeneration does to the record ===
+    deleteMessage (db/queries.ts) → SQL ["DELETE FROM messages WHERE id = ?"]  soft-delete markers in body: false
+  PASS  P4a-deleteMessage-hard-delete  deleteMessage issues a hard DELETE and writes no tombstone
+    deleteMessage (db/queries.ts) → SQL ["DELETE FROM messages WHERE id = ?"]  soft-delete markers in body: false
+  PASS  P4a-deleteMessage-hard-delete  deleteMessage issues a hard DELETE and writes no tombstone
+  PASS  P4a-span-no-tombstone  the regenerate span mentions no tombstone/replaced_by/superseded text
+    CREATE TABLE messages: 1 occurrence(s) at lines [52]; messages_rebuild: 1 at [186]
+  PASS  P4b-no-tombstone-column  tombstone-capable columns in the messages DDL: [] (registered: none of deleted_at, deleted, replaced_by, superseded_by, revision, version, regenerated_from)
+    messages columns read off the DDL: ["id","channel_id","role","content","status","stop_reason","model","created_at","entity_id","original_timestamp","original_id"]
+
+=== P5 — what else points at the rows regeneration deletes ===
+    message_artifacts DDL:
+      CREATE TABLE IF NOT EXISTS message_artifacts (
+            id TEXT PRIMARY KEY,
+            message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE,
+            type TEXT NOT NULL,
+            tool_name TEXT,
+            input_summary TEXT,
+            content TEXT,
+            created_at TEXT NOT NULL DEFAULT (datetime('now'))
+          )
+  FAIL  P5a-fk-without-cascade  message_artifacts: FK to messages=true, ON DELETE CASCADE=true
+  FAIL  P5b-no-fk-pragma  `foreign_keys` pragma mentions anywhere under packages/server/src: 20
+          packages/server/src/__tests__/migration.test.ts:75 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/migration.test.ts:118 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/migration.test.ts:182 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/migration.test.ts:250 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/round37-status-check-migration.test.ts:168 | expect(db.pragma('foreign_keys', { simple: true })).toBe(1);
+          packages/server/src/__tests__/round465-data-delta.test.ts:55 | live.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/round465-data-delta.test.ts:66 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/round465-schema-delta.test.ts:188 | live.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/round465-schema-delta.test.ts:203 | live.pragma('foreign_keys = OFF');
+          packages/server/src/__tests__/round465-schema-delta.test.ts:239 | live.pragma('foreign_keys = OFF');
+          packages/server/src/__tests__/schema-fixture-agreement.test.ts:69 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/setup.ts:27 | db.pragma('foreign_keys = ON');
+          packages/server/src/__tests__/unit563-boot-sweep-orphaned-streaming-rows.test.ts:301 | handle.pragma('foreign_keys = ON');
+          packages/server/src/db/index.ts:16 | db.pragma('foreign_keys = ON');
+          packages/server/src/db/index.ts:177 | // foreign_keys must be toggled outside a transaction to take effect, and
+          packages/server/src/db/index.ts:181 | const fkWasOn = (db.pragma('foreign_keys', { simple: true }) as number) === 1;
+          packages/server/src/db/index.ts:182 | db.pragma('foreign_keys = OFF');
+          packages/server/src/db/index.ts:218 | if (fkWasOn) db.pragma('foreign_keys = ON');
+          packages/server/src/db/schema-delta.ts:374 | // `foreign_keys` one matters because the `messages` rebuild toggles it and
+          packages/server/src/db/schema-delta.ts:377 | db.pragma('foreign_keys = ON');
+  PASS  P5c-no-artifact-delete  the regenerate span mentions message_artifacts: false
+      helper deleteMessage body mentions message_artifacts: false
+      helper deleteMessage body mentions message_artifacts: false
+    P5d REPORTED (read-only, klatch.db): messages=0, message_artifacts=0, artifacts whose message_id is absent from messages=0
+
+=== unit-633 arm: 5 COUNTED CELL(S) FAILED ===
