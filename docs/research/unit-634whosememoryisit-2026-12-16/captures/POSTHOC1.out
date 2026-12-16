@@ -1,0 +1,52 @@
+clock: Wed Dec 16 14:54:51 PST 2026
+seat project dirs: 5
+
+==============================================================================
+KP / KN — driven before any figure below is read
+==============================================================================
+KP-a — MEMORY.md (index; the 13:31 PT write)
+    path: …/memory/MEMORY.md
+    argus        1 session(s)  fc8dbfda
+    calliope     4 session(s)  91b4d34b 0617e40a 6cad1df1 28d1e1e3
+    daedalus   154 session(s)  a3d08612 63352261 d197cad6 76041a7f fc8ecffe ef14eb93 901ddc51 e3370e83 fbb13bde 8fd60231 5989684c d923ce74 4377cf6a 97c8f816 9eb830d6 d3b9a104 c4c67efd ecba6fee bc5861f0 8f5723e8 603a9994 1a0c0a96 2e8e85f1 29dac28f 118d2434 d2d739f0 4bf84dc5 b4a1ffc8 6a89286a 7c66a118 665c8c3f ff178d0e f803236c 2c76cf34 a1f4e64c a798a11d c9337900 88243802 605d0947 aa6a95b2 f8e96649 6135e3f6 139f0e2e bbcd0a6a 07a7e3a5 49ed03b6 52538723 4e8906ef e880ce26 b81769ee 32cba9ab 4d94b145 e4209d0c 076f6da9 3f256054 6fd7bcb4 a54c365c f9f2ec26 c0d9b381 3c520b57 0ef71a54 172b6f90 ed1b6ebb 0e5a6150 272c53c8 19b8ef1c ec3acecf daf5b03b 44321d71 d1e9dcff c099a211 445e9a61 fa36334e 3ffba66c b76d94b6 de36f6d4 cecb2075 7340e994 dc5ebdd6 827026f3 f9c5e644 d07ec4f8 2651c3cd cf79f22c 08b339b1 eeece2fa ddc0670d f27352d5 aabb7639 74f5ab7e 6b08ab0f 323b335f a19f95b7 750e00d7 e73952b3 49142d02 4d8bb711 a8c7f105 ba4b669e a616a596 ac6f6589 360aaba2 5ed11629 d884e116 ea92ad8a 2ce464fa 2855093e 70392910 1a77079d a8bef66a beae7b07 084106b0 14833d9e 8dce8f15 8cc62694 771e9343 912e9177 41ac4f2e 45bf8643 0cd2a377 558d593d f23bbc15 ca8ba044 05ee2de0 aac257c0 2973cd21 cddaaf5f e78b4509 8330aa96 ff8149ed b8ad9b66 43822847 44bbe638 fbfc7f6c 8d5e2f20 100fe16b e3e1e0e5 124b5de2 764f5030 18ae2f97 cab4c1e8 fb2dc5e6 983698a6 edcded71 2023f2c9 b42247f2 07501397 6f10a0c6 3c5461ad be4e8bbf 740ec48e 13035a90 df6b1d67 c8b787da
+    iris         1 session(s)  8cd55ee0
+    theseus    139 session(s)  d7f139fe 5c2c611c dd8f5f32 cf541a70 ea163179 386d0513 27926e49 88c496c3 8f780c99 f91a6e56 9c4ce352 93d16598 46f0fb8a 32cf7e06 5639542e bbb33948 5c77e7e1 74e62b3b f2fad6af ac3248cf ca063a9f 05b1dfc2 14ec8f13 bc2badea f87ddd3c afa8512a 62fe003f cb5c1dfb 7130c497 c51bd12b 9a066dc4 c4ca3b8e f4bb6b92 9c510ce0 9e1cba67 a5551aba 69be4275 fc793e17 86cbd12e 18951233 91ada598 19193bf7 eaaa3b39 6c681184 8e798efa 98712fc6 e2206e90 e91c0f98 f652bff1 78e6c5df 6c8f34b0 352e2735 c476ebc4 064ee977 e2962931 73e043ed ccb1ec02 7d56a078 da3534ea 5090ed5f 8f655a72 01c5a594 44e76967 47ee353d 993a2961 7647af0e 2684fccf 1f62aafa a05545b2 ac95d618 0c05ee35 085e31fc 4a785cc2 b0a750c4 4b4cdc21 46d56c53 6fecf83e b7f6cc48 a3584098 bead427e 3bf6a405 9148eb65 3a652d98 930073c1 d01b90d8 79cea93e 011c431a d9ea2de6 9f82d095 dad03048 ab66f4a3 53701e6a d062342c 7d8d55eb 2be2857d e4fb0014 9991688d 486df58b 0aa0aff2 46960ff7 477d1c84 dfd06f36 3617484b d1447906 782b02ad 358a8a47 d2f38bb0 ad301b10 2caaee4f c265c240 bb580c26 94dbcaaf b4ca00f8 e3684160 d399738b aba0afb6 7c3e4744 adc7e586 b3643d4f 1b6ef45a 8ba115f5 85107af6 51ce2e6c 87bb13d4 5223c836 94607f10 5db46b11 4a5403a8 81f6d99e b63e91fc d47dca3d 8187f4d2 d0738567 b6c3dbab 295e0b3e 3d39b8a0 4558350c 09e3bae0 ea78da8f
+    TOTAL sessions naming it in a file_path: 299
+KP-b — the other 13:31 PT file
+    path: …/memory/feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md
+    argus        0 session(s)
+    calliope     0 session(s)
+    daedalus     2 session(s)  49ed03b6 d1e9dcff
+    iris         0 session(s)
+    theseus      1 session(s)  7c3e4744
+    TOTAL sessions naming it in a file_path: 3
+KN — fabricated filename, must be ZERO
+    path: …/memory/zzz_no_such_memory_entry_unit634.md
+    argus        0 session(s)
+    calliope     0 session(s)
+    daedalus     0 session(s)
+    iris         0 session(s)
+    theseus      0 session(s)
+    TOTAL sessions naming it in a file_path: 0
+
+KP: 13:31 pair resolves to daedalus -> PASS
+KN: fabricated path resolves to 0 sessions -> PASS
+
+==============================================================================
+P4 AT EDIT GRAIN — who touched the 11:00 PT file
+==============================================================================
+TARGET — the entry Calliope names as this seat's open-prompt confound
+    path: …/memory/feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+    argus        0 session(s)
+    calliope     0 session(s)
+    daedalus     2 session(s)  fc8ecffe 118d2434
+    iris         0 session(s)
+    theseus      5 session(s)  ea163179 f91a6e56 bbb33948 d6f81322 ca063a9f
+    TOTAL sessions naming it in a file_path: 7
+
+NOTE: a session naming a path in a file_path is a session that READ OR WROTE it — the key cannot
+separate Read from Write. It is an UPPER BOUND on editors and a lower bound on nothing.
+
+==============================================================================
+END OF POSTHOC 1
+==============================================================================

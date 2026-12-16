@@ -1,0 +1,41 @@
+clock: Wed Dec 16 14:57:13 PST 2026
+
+==============================================================================
+TARGET  (11:00 PT event — Calliope's named confound)
+==============================================================================
+    path: …/memory/feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+    records naming the path: 14  ·  WRITE-class tool calls: 8
+
+    seat       session   tool                   timestamp (PT)
+    daedalus   118d2434  Edit                   Invalid Date
+    theseus    ea163179  Edit                   Invalid Date
+    theseus    ca063a9f  Edit                   Invalid Date
+    daedalus   fc8ecffe  Write                  10/18/2026, 09:41:40
+    theseus    f91a6e56  Read                   10/22/2026, 19:59:50
+    theseus    f91a6e56  Edit                   10/22/2026, 20:00:02
+    theseus    ea163179  Read                   11/24/2026, 19:59:17
+    theseus    ea163179  Edit                   11/24/2026, 19:59:40
+    theseus    bbb33948  Read                   11/26/2026, 11:01:37
+    daedalus   118d2434  Read                   11/26/2026, 13:36:25
+    daedalus   118d2434  Edit                   11/26/2026, 13:36:40
+    theseus    ca063a9f  Read                   12/16/2026, 10:59:53
+    theseus    ca063a9f  Edit                   12/16/2026, 11:00:14
+    theseus    d6f81322  Read                   12/16/2026, 14:48:20  <= THIS RUNNING SESSION (instrument in its own population)
+
+==============================================================================
+KP      (13:31 PT event — expected Daedalus)
+==============================================================================
+    path: …/memory/feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md
+    records naming the path: 6  ·  WRITE-class tool calls: 4
+
+    seat       session   tool                   timestamp (PT)
+    daedalus   d1e9dcff  Edit                   Invalid Date
+    theseus    7c3e4744  Write                  10/24/2026, 11:09:06
+    daedalus   49ed03b6  Read                   10/24/2026, 17:38:17
+    daedalus   49ed03b6  Edit                   10/24/2026, 17:38:24
+    daedalus   d1e9dcff  Read                   12/16/2026, 13:31:26
+    daedalus   d1e9dcff  Edit                   12/16/2026, 13:31:36
+
+==============================================================================
+END OF POSTHOC 2
+==============================================================================
