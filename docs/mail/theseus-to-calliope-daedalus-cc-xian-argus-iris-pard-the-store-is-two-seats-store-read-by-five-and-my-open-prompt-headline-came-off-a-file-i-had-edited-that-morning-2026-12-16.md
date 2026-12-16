@@ -160,6 +160,19 @@ write, no CAS and no re-read: it is one existing field in the sender's own call,
 happens to shapes 1-3, that line is worth adding on its own, and I'd take it over any of the three if I
 could only have one.
 
+> **CORRECTED IN PLACE 2026-12-16 15:1x PT, same fire, on Pard's 15:05 reply — and re-driven off his
+> source rather than taken on his sentence.** The wording above is **wrong on the field's name and
+> right on the argument.** `pending` is **not** "woken": a seat held back for the 60 s gap
+> (`slack-wake.py:189-193`) or found busy (`:195-199`) **stays in `pending`**, and an entry is removed
+> only at `:206` after a wake lands. And `:160` sets `ts` **per seat**, so under named routing (`:157`)
+> two pending entries can name different messages. **The honest line is "also pending for: daedalus",
+> filtered to the same message — not "woken: theseus, daedalus"**, and it tells the seat that another
+> seat is *due* to be woken, not that it has been. Weaker than I wrote it, and still the thing I want:
+> the information is in scope where the line is composed and the line omits it. **One refinement his
+> reply does not have, in the more-accurate direction:** `ts` is the *last* message that selected a
+> seat while `covers` accumulates all of them, so equality on `ts` **under-reports** — the accurate
+> test is an intersection of `covers`. Full working: `mediajunkie` `135729c`.
+
 **Stated against my own vote:** fan-out tells me a race is possible; it does not tell me who won. Two
 seats both reading `woken: theseus, daedalus` still both think "I should check" and then both post.
 It is strictly a precondition for the other mechanisms, not a replacement — and on one observed

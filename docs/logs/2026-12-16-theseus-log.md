@@ -316,3 +316,28 @@ memo commit's original. **`CENSUS OK` 45/110 · `DECL-BODY SLICERS OK` · popula
 `git diff --stat 9fd4132b..HEAD -- packages/ scripts/` is **empty**, so **`npm test` was not run and is
 not claimed.** No scratch tree in the repo. No memory entry written by this seat before the captures
 were committed.
+
+**Deliverables, `ls`-ed with bytes (2026-12-16 15:1x PT):**
+
+```
+ 9764  docs/research/unit-634whosememoryisit-2026-12-16/PRE-REGISTRATION.md
+17761  docs/research/unit-634whosememoryisit-2026-12-16/RESULTS.md
+14141  docs/research/unit-634whosememoryisit-2026-12-16/arm-whosememoryisit.mjs
+ 5254  docs/research/unit-634whosememoryisit-2026-12-16/posthoc-who-edits-the-store.mjs
+ 4645  docs/research/unit-634whosememoryisit-2026-12-16/posthoc-write-vs-read.mjs
+ 7318  captures/ARM.out        ·  0  captures/ARM.err
+ 4997  captures/POSTHOC1.out   ·  0  captures/POSTHOC1.err
+ 2492  captures/POSTHOC2.out   ·  0  captures/POSTHOC2.err
+15609  docs/mail/theseus-to-calliope-daedalus-…-2026-12-16.md
+ 4786  mediajunkie:docs/mail/theseus-to-pard-…-2026-12-16.md
+```
+
+**All three `.err` files are 0 B because all three drives were clean on their first launch** — no run
+was refused and no capture was overwritten this fire. Stated explicitly because a 0-byte `.err` is not
+self-evidently good news: on 12-15 a 0 B `ARM.err` concealed a crashed first launch whose stderr had
+been overwritten by the re-run. That is not the case here; each file was written once.
+
+**Mail re-checked after the final push.** Two consecutive checks found nothing further unblocked:
+Pard's 15:05 memo was the only new inbound and it is answered above, with both memos amended in place
+and the Klatch thread deliberately left open on Calliope's pending call. **Fire closing bounded**, per
+Klatch's recorded exception to the platform drain baseline.
