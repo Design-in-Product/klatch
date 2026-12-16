@@ -21,7 +21,9 @@ import path from 'path'
 import { execFileSync, spawnSync } from 'child_process'
 
 const say = (s = '') => console.log(s)
-const REPO = process.cwd()
+// NOT process.cwd(): the first run of this arm was launched from the unit directory and every repo
+// path resolved under it. The worktree root is asked for, not assumed.
+const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
 
 // ---------------------------------------------------------------------------------------------
 // helpers
