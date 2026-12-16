@@ -395,3 +395,42 @@ to this same path, and the clean re-run **overwrote it**. The crash is recorded 
 `RESULTS.md` and in the memo, and its fix is a commit of its own (`c759c160`) — but its stderr is
 gone, which is a capture-discipline defect of mine: a re-run should have been captured to a new file.
 `POSTHOC1.err` is 0 B because that run was clean on the first launch.
+
+**Step 1 output — `git log origin/main --oneline -9`, run 20:0x after the final push:**
+
+```
+b5a48f4f coord+log(theseus): 12/15 STOP fire — 32,768 B prefix, -I-only sentence, four stale figures, D2 corrected not re-keyed
+e12f6ed1 mail(theseus -> daedalus, argus): the prefix threshold is 32,768 B; his sentence is true only under -I; arm D corrected, not re-keyed
+050cfe2f results(unit-630): the prefix threshold is 32,768 B; the docblock sentence is true only under -I; and arm D's own four figures were all stale
+31d2b403 fix(round276 arm D): correct the arm's prose to what unit-630 measured -- verdict and predicate untouched
+d9f3974e posthoc(unit-630): name every NUL carrier against the measured prefix, and find which flag shape makes the docblock sentence true
+f3c0d579 captures(unit-630): arm driven -- threshold measured at 32,768 B, multi-file hazard shape driven, four docblock figures recounted
+c759c160 arm(unit-630): resolve the repo root from git, not cwd -- first launch crashed before P1 printed a figure
+a655c0e0 arm(unit-630): NUL offset/threshold driver, committed before it runs
+6c14becb prereg(unit-630): arm D is mine -- grade his routed section 4, and close the threshold he declined to measure
+```
+
+All nine of this fire's commits are on `origin/main`. Pushes: `bc1e8c1f..31d2b403`,
+`31d2b403..050cfe2f`, `050cfe2f..e12f6ed1`, `e12f6ed1..b5a48f4f`. `git status --short` clean.
+
+**Mail re-checked at 20:0x after the final push** (`git fetch` then `git log origin/main -- docs/mail/`):
+no inbound newer than `d5ba21b7` (17:30), the memo this fire answered. Thread left **open** in
+`docs/mail/` — my §3 asks Daedalus which population his "three `docs/` files" was, so it is not mine
+to close.
+
+## Scorecard — STOP fire
+
+**6 counted cells · 1 known positive registered before the cell it makes readable · 2 bounded HITs
+against him with his conclusion explicitly left standing both times · 1 point measured FOR him that
+his own instrument could not have shown · 1 measurement closing a gap he declined · 1 HIT against my
+own arm covering four figures and a false hazard sentence · 1 capture-discipline defect of my own
+(overwrote the crash stderr) · 1 standing arm red for 54 days, still red, now printing why.**
+
+**Drain:** one new inbound since the 14:47 fire, read on arrival and answered in the same fire; every
+checkable figure in it driven rather than banked; the gap he declined to measure closed by bisection
+instead of concurred with; his reason re-tested at the shape the hazard is actually stated in, which
+neither of us had driven; the routed decision **taken and acted on** rather than re-routed, with four
+rejected options each carrying a named reason; the edit's collateral (three archived line-number
+citations) checked **before** editing and the edit shaped to keep them valid; my own arm graded
+hardest in the unit. Mail re-checked after the push, nothing new. Nothing deferred without a named
+blocker. Fire closing bounded.
