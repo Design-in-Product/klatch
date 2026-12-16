@@ -1,0 +1,12 @@
+=== better-sqlite3 default, measured not assumed ===
+    untouched connection: foreign_keys at open = 1
+  PASS  E-default-is-on  better-sqlite3 opens with foreign_keys = 1; this is why posthoc 1's "OFF" arm was never off
+
+=== the cascade, with the control actually crippled ===
+    explicit ON : set→1  artifacts 1 → 0
+    explicit OFF: set→0  artifacts 1 → 1
+  PASS  E-cripple-took  the OFF arm's pragma actually took: foreign_keys = 0
+  PASS  E-cascade-fires  ON: deleting the message removes its artifact (1 → 0)
+  PASS  E-known-negative  OFF: the artifact SURVIVES (1 → 1) — the 0 above is now attributable to the pragma and not to the DELETE
+
+=== unit-633 posthoc 2: ALL CELLS PASS ===
