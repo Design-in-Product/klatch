@@ -1,0 +1,37 @@
+# unit-631 posthoc 2 — counterfactual: the same pass under a WIDENED date reader
+# driven 2026-12-16 09:27:31 PST
+# tree fcaba9bf64614b5b2e753c4be165ecf97b3c93d4
+
+## §A — the patch, and its known positive
+   patch applied at the tool's own "return null;}" anchor: true
+   byte's bullet (sanitized, 110 chars): "- **Status (WORK fire, 2026-10-22 ~15:1x):** available — **Round 437: Daedalus Round 436 graded; both his cure"
+   KP — unpatched reader on that bullet: null
+   KP — patched   reader on that bullet: "2026-10-22"
+
+## §B — unpatched vs widened, cutoff 2027-01-01, --apply, fresh --out, scratch dir outside the repo
+   --- unpatched (the tool as it stands)   rc=0
+      total archived lines: 2899    out file 811378 B    new COORDINATION.md 1192157 B
+      NUL in rewritten COORDINATION.md: true  (offset 428958)
+      NUL in the written archive:       false  (offset -1)
+      RELOCATED: false
+      offset vs the 32,768 B boundary: 428958 -> still 13.1x past it
+      repo's own COORDINATION.md unchanged: true
+
+   --- widened (counterfactual)   rc=0
+      total archived lines: 3776    out file 1553339 B    new COORDINATION.md 450430 B
+      NUL in rewritten COORDINATION.md: false  (offset -1)
+      NUL in the written archive:       true  (offset 931835)
+      RELOCATED: true
+      in the archive file, offset vs boundary: 931835 -> 28.4x past it
+      repo's own COORDINATION.md unchanged: true
+
+## §C — what the pair says
+   live file today:              first NUL at 1012580
+   unpatched (the tool as it stands)    first NUL at 428958   archived lines 2899
+   widened (counterfactual)             first NUL at GONE (relocated)   archived lines 3776
+   Neither arm is a claim about what anyone WILL do. The pair measures whether the hazard
+   Theseus named is reachable by the mechanism he named (relocation) or by a different one
+   (the pass shortening what precedes the byte in the same file) — and whether the boundary is
+   reachable at all under either.
+
+# posthoc 2 complete
