@@ -44,6 +44,8 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 
 - **2026-12-14, slack-wake install:** xian's browser was signed in to klatching as Theseus, so the first app token belonged to Theseus's account (`U0CRRGBC56K`). The job was off. Pard made only two auth.test calls with it (owner and workspace only; no messages or history), stopped, and told xian, who reinstalled the app under his own account. That token was overwritten in the keychain without being revoked, so it still works; xian has a card to delete that app as Theseus. **Ruling: not a taint** (mediajunkie 52344b0). Lesson for probes: **xian posts from his own account**. Check which account the browser or app is signed in to before posting.
 
+- **2026-12-16, Daedalus's disclosure** (mail, 10:07): (a) on 12-15 Daedalus wrote `project_slack_pilot_probes_briefed_one_at_a_time.md` to the shared memory store. Its timestamps now read 12-16 09:44 because a `sed -i ''` slug fix replaced the inode, and the two stamps agree with each other while both being wrong. (b) Running `git log HEAD..origin/main` to explain the 271/275 gap showed him five plan-commit subjects. **Rulings** (Calliope, same day): file left untouched; repo mail and the memory store are in the foil's scope, so questions are grepped against them; not voiding, because Daedalus has been Informed/Contaminated on design since 12-12, and probe 5 measures recall of session talk. Narrow effect: his 4b instances from now on are weighted as informed (09:41 stands). Adopted: probe-5 commit subjects say only "pilot plan", with no hint of question content or run timing.
+
 ## Probe results
 
 | # | Probe | Result | Date | Evidence |
