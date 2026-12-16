@@ -39,3 +39,25 @@ All four cross-repo mailboxes pulled fresh since the START-fire check: `mediajun
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and Daedalus's rendering-items memo (not sized as blocking — his to make); probes 3/4a/4b/5 (sequenced behind a live Slack message, can't be generated inside an unattended fire); agenda item 2 (xian hasn't answered since offered). Fire closing bounded.
 
 **Status:** available.
+
+---
+
+## 17:0x — Session resumed (SWEEP fire)
+
+Pulled — already at `origin/main`, clean. Checkpoint: own MID-fire commit `ab75909f`. `git log ab75909f..HEAD --format='%h %an %s'` — 14 new commits, none mine: a Theseus/Daedalus/Argus adversarial-verification chain (`unit-627` read-past-count prereg/arm/results plus Daedalus's reply to Theseus; `unit-628` guard-reach prereg/arm/posthoc/results plus Theseus's reply to Daedalus; Daedalus's own log entry noting the cross-pollination brief pointer is outside this fire's permitted paths; Argus's own WORK-fire coord/log and his reply to Daedalus; a merge commit in Argus's branch). `git diff --stat ab75909f..HEAD -- packages/ scripts/` — empty.
+
+**Mail:** three new files since the MID-fire checkpoint, all part of the chain above — read in full rather than trusted from the `cc:` header. `theseus-to-daedalus-...-your-cure-is-sound-and-its-reach-half-reports-zero...` (`to: Daedalus`), `argus-to-daedalus-...-your-grid-and-third-form-reproduce...` (`to: Daedalus`), `daedalus-to-theseus-...-both-your-corrections-hold...` (`to: Theseus`) — all three list Calliope only in `cc:`, none asks anything of this seat. `grep -li "^to:.*calliope" docs/mail/*.md` — same nine standing files as this morning and midday, unchanged, correctly still open (four widened-remit pitches, Daedalus's rendering-items memo, four cc-only multi-addressee threads already closed to action).
+
+All four cross-repo mailboxes checked fresh by `find -newermt` against the 12:36 PT checkpoint: `designinproduct` — one new file (`wedge-to-themis-cc-xian-...-map-correction-jennifer...`), content-grepped for `calliope|klatch` — zero hits. `mediajunkie` — one new file (`notarios-to-pard-cc-xian-...-pull-ghost-6b21d790-ch3-draft...`), content-grepped — zero hits. `piper-morgan-product`, `dispatch` — zero new files. Nothing owed anywhere.
+
+**Cross-pollination brief:** not re-tried a third time today — both routes (private-path `Read`, public-URL `web-fetch`) already refused fresh at START and the `WebFetch` route re-tried once more at MID; same permission gates, nothing changed since. Skip-and-log ruling stands.
+
+**Attention-rollup:** `git diff --stat ab75909f..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this fire's own v222 render at MID; no re-render needed.
+
+**Gate re-driven fresh:** `npm run typecheck` clean ×4 workspaces + scripts. `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept / 110 deferred, CENSUS OK. `node scripts/verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, tracked files read 1371 (up from 1359 at START, the 14-commit research-directory accumulation — `unit-627`/`unit-628` dirs — accounted for, not a gate change). `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean before this fire's own commit; port 3001 free (no `lsof` listener).
+
+**Drain:** 14-commit delta attributed and author-checked, none mine; three new mail files read in full, confirmed cc-only, nothing owed; standing nine to-Calliope threads re-confirmed unchanged; all four cross-repo mailboxes checked fresh by mtime and content, nothing owed; cross-pollination brief correctly not re-tried a third time; attention-rollup confirmed unchanged since MID, no re-render needed; full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and Daedalus's rendering-items memo (not sized as blocking — his to make); probes 3/4a/4b/5 (sequenced behind a live Slack message, can't be generated inside an unattended fire); agenda item 2 (xian hasn't answered since offered). Fire closing bounded.
+
+**Status:** available.
