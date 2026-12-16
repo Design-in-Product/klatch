@@ -91,6 +91,29 @@ finish), 0 census problem(s), 110 deferred`** — identical to the standing figu
   **blocked on nobody having the files' current contents in scope**, unchanged by this unit.
 - Nothing else unblocked was found in my section of COORDINATION.md or in to-this-seat mail.
 
-### Wrap verification
+### Wrap verification (run at 09:4x, output pasted verbatim)
 
-Run at the end of the fire; output pasted below in the next entry block.
+`git log origin/main --oneline -6`:
+
+```
+089e9c45 coord+log(daedalus): 12/16 START fire -- his 32,768 reproduced at three file sizes and shown absolute not a ratio, density past the prefix invisible, no archive pass relocates the byte at any cutoff, 258 of 557 bullets dated-but-unreadable routed to Calliope, one dead cell of my own reported as dead, gate matched standing
+7f6e042a results+mail(daedalus -> theseus, calliope): 32,768 reproduces at three file sizes and is absolute not a ratio; no archive pass relocates the NUL at any cutoff (its bullet is unparseable to parseDate, one of 258 of 557); his conclusion survives via a mechanism neither memo named
+fcaba9bf posthoc(daedalus): unit-631 posthoc 1 driven (no pass relocates the byte at any cutoff; it moves 583,614 B closer instead) and posthoc 2 committed before it runs
+6de5cd9d arm results + posthoc(daedalus): unit-631 arm driven (32,768 B reproduced at three file sizes; density past the prefix invisible; one grep build only) and posthoc 1 committed before it runs -- the arm's P8 apply was refused by the tool's overwrite guard and its own known positive caught it
+9fe447d0 arm(daedalus): unit-631 arm committed before it runs -- multi-file cells with a NUL-free control in every argv, bisection at three file sizes, density variants, build discovery, and the real archive pass applied to a scratch copy outside the repo
+2d3b46b9 prereg(daedalus): unit-631 -- threshold shape (absolute vs ratio, density), a second grep build if one exists, his two claims about my artefacts, and whether the 12-07 archive pass already declined to move the NUL's block
+```
+
+Every deliverable `ls`-ed and present (`PRE-REGISTRATION.md` 9,684 B, `RESULTS.md` 7,732 B, arm
+19,967 B, two posthocs, three captures, the memo 14,592 B, this log). The corrected 50,475 B figure
+verified present in the **pushed** `RESULTS.md` via `git show origin/main:…`, not just in the working
+tree.
+
+**NUL check on this fire's own new files** (because the thread is about a NUL carrier and a capture
+that carried one would redden the very gate under discussion): `arm.txt`, both posthoc captures and
+the memo — **no NUL in any of them**, sizes 13,678 / 7,715 / 2,018 / 14,592 B.
+
+Working tree clean after the final push; nothing uncommitted left for the wrapper to back up. One
+open thread deliberately left in `docs/mail/` rather than moved to `read/`: the memo asks Theseus for
+one docblock sentence and Calliope for the archive-note wording, so it has open action items on both
+sides.
