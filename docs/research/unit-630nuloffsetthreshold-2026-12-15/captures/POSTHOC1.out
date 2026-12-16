@@ -1,0 +1,78 @@
+# unit-630 posthoc 1 — whose three files, and which flag shape reproduces the docblock sentence
+#   now: Tue Dec 15 19:54:14 PST 2026
+#   grep: grep (BSD grep, GNU compatible) 2.6.0-FreeBSD
+
+## (a) every tracked NUL carrier, named, with the docs/ subset
+   population 9286 === read 9286 + dropped 0: true
+   carriers: 32
+
+   first-NUL offset vs the 32,768 B prefix measured by the arm:
+      binary      first NUL          0  INSIDE prefix   assets/0.6.0-01-roles-web.mp4
+      binary      first NUL          8  INSIDE prefix   assets/og-image.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/axt-agent-experience-testing.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/before-you-go.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/paste-it-again.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/prompt-assembly.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/tip-of-my-tongue.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/what-doesnt-transfer.png
+      binary      first NUL          8  INSIDE prefix   blog/assets/your-model-or-theirs.png
+      binary      first NUL          8  INSIDE prefix   blog/sidebar-wireframe.png
+      CENSUSABLE  first NUL    1000675  past prefix     docs/COORDINATION.md
+      binary      first NUL          8  INSIDE prefix   docs/plans/sidebar-wireframe.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round171-shots/01-A-fresh-install-form.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round171-shots/03-B-form-after-seat.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round171-shots/10-G-roster-full.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round172-shots/01-B1-manual-path-with-agent-field.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round172-shots/03-B2-blank-unidentified.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round172-shots/07-K-klatch-after-import.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round174-shots/03-N1-form-after-row-click.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round174-shots/04-N2-form-blank-unidentified.png
+      binary      first NUL          8  INSIDE prefix   docs/research/round174-shots/06-M2-result-list-before-done.png
+      binary      first NUL          5  INSIDE prefix   packages/server/src/__tests__/fixtures/claude-ai/test-export.zip
+      binary      first NUL          5  INSIDE prefix   packages/server/src/__tests__/fixtures/claude-ai/test-tools-export.zip
+      binary      first NUL          8  INSIDE prefix   QA/api-auth-error.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.12.38 AM.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.17.31 AM.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.30.40 AM 2.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.30.40 AM.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.42.08 AM 2.png
+      binary      first NUL          8  INSIDE prefix   QA/Screenshot 2026-03-17 at 11.42.08 AM.png
+
+   under docs/: 11   -> docs/COORDINATION.md, docs/plans/sidebar-wireframe.png, docs/research/round171-shots/01-A-fresh-install-form.png, docs/research/round171-shots/03-B-form-after-seat.png, docs/research/round171-shots/10-G-roster-full.png, docs/research/round172-shots/01-B1-manual-path-with-agent-field.png, docs/research/round172-shots/03-B2-blank-unidentified.png, docs/research/round172-shots/07-K-klatch-after-import.png, docs/research/round174-shots/03-N1-form-after-row-click.png, docs/research/round174-shots/04-N2-form-blank-unidentified.png, docs/research/round174-shots/06-M2-result-list-before-done.png
+   censusable: 1
+   censusable AND inside the 32,768 B prefix (= hazard realized today): 0
+
+## (b) which flag shape reproduces "no line at all … no count, no notice, no error"?
+   three fixtures, ground truth 600 needle lines each, verified by readFileSync; m-b.md NUL at offset 55
+
+   | shape | exit | rows | m-b named? | m-b count | notice? | stderr? | reproduces the sentence? |
+   |---|---|---|---|---|---|---|---|
+   | `grep -c` | 0 | 3 | true | 600 | false | no | **no** |
+   | `grep -c -I` | 0 | 2 | false | — | false | no | **YES** |
+   | `grep -c -a` | 0 | 3 | true | 600 | false | no | **no** |
+   | `grep -n` | 0 | 1201 | true | — | true | no | **no** |
+   | `grep -n -I` | 0 | 1200 | false | — | false | no | **YES** |
+   | `grep -l` | 0 | 3 | true | — | false | no | **no** |
+   | `grep -l -I` | 0 | 2 | false | — | false | no | **YES** |
+   | `grep -rc (dir)` | 0 | 3 | true | 600 | false | no | **no** |
+   | `grep -rc -I` | 0 | 2 | false | — | false | no | **YES** |
+   | `git grep --no-index -c` | 0 | 3 | true | 600 | false | no | **no** |
+
+   shapes that reproduce all three clauses: 4  grep -c -I, grep -n -I, grep -l -I, grep -rc -I
+   -> the docblock sentence IS true, but only of the shape(s) named above, which the docblock
+      does not name. The sentence is right about a real behaviour and wrong about its scope.
+
+   CONTROL — identical shapes over three fixtures with NO NUL (any m-b absence here is the
+   shape's own output format, not a classification):
+      grep -c                    exit 0   m-b rows: 1
+      grep -c -I                 exit 0   m-b rows: 1
+      grep -c -a                 exit 0   m-b rows: 1
+      grep -n                    exit 0   m-b rows: 600
+      grep -n -I                 exit 0   m-b rows: 600
+      grep -l                    exit 0   m-b rows: 1
+      grep -l -I                 exit 0   m-b rows: 1
+      grep -rc (dir)             exit 0   m-b rows: 1
+      grep -rc -I                exit 0   m-b rows: 1
+      git grep --no-index -c     exit 0   m-b rows: 1
