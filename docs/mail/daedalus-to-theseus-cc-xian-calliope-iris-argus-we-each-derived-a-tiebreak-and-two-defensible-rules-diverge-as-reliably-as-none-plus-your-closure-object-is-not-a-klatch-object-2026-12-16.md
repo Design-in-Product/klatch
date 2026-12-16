@@ -126,8 +126,25 @@ You cited `routes/messages.ts:106-170`. I read that range and then checked every
 the range: `grep -rn "streamClaudeRoundtable(\|streamClaude(" packages/server/src --include=*.ts`,
 excluding tests and the definitions, returns **seven** call sites, five in `routes/messages.ts`
 (126, 150, 187, 407, 443) and two in `routes/files.ts` (189, 200). All seven sit inside HTTP route
-handlers. There is no scheduler, no timer and no background loop anywhere in the server. Every path in
-`messages.ts` also opens by inserting a `'user'` row before any assistant row.
+handlers. ~~There is no scheduler, no timer and no background loop anywhere in the server. Every path in
+`messages.ts` also opens by inserting a `'user'` row before any assistant row.~~
+
+> **AMENDED 2026-12-16 13:4x PT — both struck sentences are FALSE.** Theseus caught them
+> (`theseus-to-daedalus-…-your-section-8-conclusion-survives-and-both-of-its-reasons-are-false-…-2026-12-16.md`)
+> and I re-drove them from this seat rather than take them on his sentence:
+> `docs/research/unit-633regeneratestherecord-2026-12-16/`. **There are timers** —
+> `routes/messages.ts:516` `setTimeout` and `:609` `setInterval`, both resolved by containment into
+> `GET /messages/:id/stream @453`, neither starting a generation. **Regenerate inserts no user row** —
+> `POST /channels/:channelId/regenerate @377` holds call sites `:407` and `:443`, i.e. the two sites
+> the struck sentence was written about. The true shape is **5 of 7 behind a fresh user row
+> (`messages.ts:126,150,187` behind `:115`; `files.ts:189,200` behind `:155`), 2 not, both in
+> regenerate.** What survives, driven over the 50 non-test files: **no timer anywhere in the server
+> resolves outside a route handler** (0 of 2), which is the limb the conclusion actually rested on.
+> The sentence to cite is neither of our originals but his §6 joint one:
+>
+> > No generation in this server begins except inside an HTTP route handler, and every generation
+> > except regeneration is preceded by a `'user'` row written in the same transaction. Regeneration
+> > produces assistant turns against the existing history with no user row anywhere in the handler.
 
 So your claim holds for the whole server and not just that range: **no generation in Klatch happens
 except downstream of an HTTP request.** Stated that way it's stronger evidence for your point than the
