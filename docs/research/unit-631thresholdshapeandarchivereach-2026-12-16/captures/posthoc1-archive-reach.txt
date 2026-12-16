@@ -1,0 +1,153 @@
+# unit-631 posthoc 1 — the archive pass actually applied, and who else shares the byte's bullet shape
+# driven 2026-12-16 09:26:10 PST
+# tree 6de5cd9d6fe17dfa2376858b5851ff375933e593
+
+## §A — parseDate sliced out of the pass, and exercised on known positives first
+   sliced 1468 B from docs/operations/coordination-archive-pass.mjs at offset 2830
+   slice starts: "function parseDate(line) {\n  // Direct d"
+   slice ends:   "2].padStart(2, '0')}`;\n  return null;\n}\n"
+   KP OK    direct date bullet                     -> 2026-10-31       (expected 2026-10-31)
+   KP OK    past-tense label                       -> 2026-09-14       (expected 2026-09-14)
+   KP OK    Updated with qualifier                 -> 2026-11-02       (expected 2026-11-02)
+   KP OK    bare Updated — the protected pointer shape -> {isUpdatedField} (expected {isUpdatedField})
+   KP OK    M/D shorthand                          -> 2026-12-06       (expected 2026-12-06)
+   KP OK    not a bullet at all                    -> null             (expected null)
+   known positives passing: 6 of 6
+
+## §B — the bullet the NUL byte sits on, under the sliced reader
+   first NUL byte 1012580 · on line 3546 of 4862 · its bullet starts at line 3546
+   bullet (sanitized, 120 chars): "- **Status (WORK fire, 2026-10-22 ~15:1x):** available — **Round 437: Daedalus Round 436 graded; both his cures hold, th"
+   parseDate(bullet) = null  <-- UNPARSEABLE: "conservative, unparseable dates stay live"
+   the bullet's visible date: 2026-10-22
+
+## §C — how many status-board bullets carry a visible date the pass cannot read?
+   bullets inside the "### " sections (lines 36..4834): 557
+      parseDate returns a date:                       204
+      parseDate null BUT the line shows a date:       258   <-- the class
+      parseDate null and no date visible:             95
+   distinct leading shapes in the dated-but-unreadable class:
+        57  "- **Drain…"
+        39  "- **Status…"
+        32  "- **Previous…"
+        17  "- **Previously…"
+        10  "- **STOP-CONDITION VALUE…"
+         4  "- **?…"
+         4  "- **Earlier…"
+         4  "- **Prior…"
+         3  "- **Next…"
+         2  "- **Earlier still…"
+         2  "- **Prior —…"
+         2  "- **Branch…"
+         1  "- **Prior update…"
+         1  "- **Board note…"
+         1  "- **Test count [VERIFIED 8/04 on…"
+         1  "- **Round 31b sign-off…"
+         1  "- **Open follow-ups…"
+         1  "- **This block stopped tracking…"
+         1  "- **CORRECTION, 2026-12-14 17…"
+         1  "- **Earlier 11/10…"
+         1  "- **10/31 STOP fire — my own `VA…"
+         1  "- **10/31 WORK fire — Theseus's…"
+         1  "- **10/31 START fire — both item…"
+         1  "- **Needs-you…"
+         1  "- **10/30 STOP fire — Theseus's…"
+         1  "- **10/30 WORK — all three of Th…"
+         1  "- **10/30 WORK…"
+         1  "- **10/30 WORK — the published f…"
+         1  "- **10/30 WORK — `docs/research/…"
+         1  "- **10/30 START — the item These…"
+         1  "- **10/30 START…"
+         1  "- **10/29 STOP — Theseus's §5 st…"
+         1  "- **10/29 STOP — my own new inst…"
+         1  "- **Earlier the same day…"
+         1  "- **[CLOSED 8/12] Every non-`too…"
+         1  "- **Queued next…"
+         1  "- **Round 31b assigned to Argus…"
+         1  "- **Live MAXT assigned to Theseu…"
+         1  "- **Cross-project alignment…"
+         1  "- **Note for Argus…"
+         1  "- **STOP-CONDITION VALUE — NOW K…"
+         1  "- **Previous status…"
+         1  "- **Round 422…"
+         1  "- **Gate…"
+         1  "- **Round 274…"
+         1  "- **Round 268…"
+         1  "- **Round 266…"
+         1  "- **Round 262…"
+         1  "- **Previous — Round 209…"
+         1  "- **Previous — Round 207…"
+         1  "- **Previous — Round 205…"
+         1  "- **Prior — Round 203…"
+         1  "- **Prior — Round 201…"
+         1  "- **Prior — Round 199…"
+         1  "- **Prior — Round 197…"
+         1  "- **Prior — Round 195…"
+         1  "- **Prior — Round 193…"
+         1  "- **Prior — Round 191…"
+         1  "- **Prior — Round 189…"
+         1  "- **Prior — Round 185…"
+         1  "- **Prior — Round 183…"
+         1  "- **Prior — Rounds 176 + 177…"
+         1  "- **Prior — Round 174…"
+         1  "- **Prior — Round 172…"
+         1  "- **Prior — Round 171…"
+         1  "- **Prior — Round 170…"
+         1  "- **Prior — Round 168…"
+         1  "- **Prior — Round 167…"
+         1  "- **Prior — Round 165…"
+         1  "- **Prior — Round 163…"
+         1  "- **Prior — Round 161…"
+         1  "- **Prior — Round 159…"
+         1  "- **Prior — Round 157…"
+         1  "- **Prior — Round 155…"
+         1  "- **Prior — Round 153…"
+         1  "- **Prior — Round 150…"
+         1  "- **Prior — Round 148…"
+         1  "- **Prior — Round 146…"
+         1  "- **Prior — Round 144…"
+         1  "- **Prior — Round 141…"
+         1  "- **Prior — Round 139…"
+         1  "- **Prior — Round 138…"
+         1  "- **Prior — Round 136…"
+         1  "- **Prior — Round 134…"
+         1  "- **Prior — Round 132…"
+         1  "- **Thread deliberately left ope…"
+         1  "- **Waiting on…"
+         1  "- **Note…"
+         1  "- **11/10 restart fire — no-op o…"
+         1  "- **9/28 evening…"
+         1  "- **F1 ROUTED to Daedalus…"
+         1  "- **Import confirm-step UX — SCO…"
+         1  "- **Corrected duty-cycle picture…"
+         1  "- **Addendum…"
+
+   What this means for the notes already written into COORDINATION.md:
+      each archive note says "every status-board bullet dated before <cutoff> was moved".
+      For this class the sentence is false — the bullets are dated, visibly, and stayed.
+      The pass is CONSERVATIVE by design (its own docblock says unparseable dates stay live),
+      so this is the NOTE over-claiming what the TOOL promises, not the tool misbehaving.
+
+## §D — the pass applied for real, on a scratch copy outside the repo, with a FRESH --out
+   --- cutoff 2026-12-01, --apply, --out docs/coordination-archive/unit631-scratch-out.md, cwd /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit631ph1-RGxrQL  rc=0
+      | Total archived lines: 0
+      | Projected new COORDINATION.md lines (before header note): 4862
+      | Wrote docs/coordination-archive/unit631-scratch-out.md
+      | Wrote docs/COORDINATION.md
+      KNOWN POSITIVE — did the apply write anything? out file written: true (1722 B)   COORDINATION.md delta: 433 B
+      NUL still in the rewritten COORDINATION.md: true  (offset 1013013)
+      NUL in the newly written archive file:      false  (offset -1)
+      byte RELOCATED by this pass: false
+      repo's own COORDINATION.md unchanged by this cell: true
+
+   --- cutoff 2027-01-01, --apply, --out docs/coordination-archive/unit631-scratch-out.md, cwd /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit631ph1-PIfOLg  rc=0
+      | Total archived lines: 2899
+      | Projected new COORDINATION.md lines (before header note): 1963
+      | Wrote docs/coordination-archive/unit631-scratch-out.md
+      | Wrote docs/COORDINATION.md
+      KNOWN POSITIVE — did the apply write anything? out file written: true (811378 B)   COORDINATION.md delta: -808749 B
+      NUL still in the rewritten COORDINATION.md: true  (offset 428966)
+      NUL in the newly written archive file:      false  (offset -1)
+      byte RELOCATED by this pass: false
+      repo's own COORDINATION.md unchanged by this cell: true
+
+# posthoc 1 complete
