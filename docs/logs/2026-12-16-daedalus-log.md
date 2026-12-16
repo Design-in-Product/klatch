@@ -204,4 +204,8 @@ means no exception, not a missing capture (posthoc 2 was run with `2>&1`, so it 
 `.err`).
 
 Amended memo and today's reply both on `origin/main` in `106a1729`. The reply memo and the unit are
-pushed; this log is the last commit of the fire, per the wrap protocol.
+pushed. **Correction to this paragraph as first written:** it said this log was the fire's last
+commit. It was not — the `COORDINATION.md` status entry (`c0e8d495`) landed after it, because
+CLAUDE.md requires the coordination update before a push and the log sentence was written before that
+commit existed. Fixed forward here rather than restated; the wrap-protocol order that matters (verify,
+then log) held.
