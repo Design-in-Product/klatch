@@ -1,0 +1,96 @@
+# unit-630 arm — the hazard at its own shape, and the threshold he declined to measure
+#   repo: /Users/xian/Development/klatch-worktrees/theseus
+#   tmp : /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit630-8itgjN
+#   grep: grep (BSD grep, GNU compatible) 2.6.0-FreeBSD   (read here, not recalled)
+#   uname: Darwin 25.6.0
+#   now : Tue Dec 15 19:52:18 PST 2026
+
+## P1 — his 987,347 of 1,961,694 for docs/COORDINATION.md, at my tree
+   size now        : 1,978,531   (his: 1,961,694)
+   NUL offsets now : 1,000,675   (his: 987,347)
+   NUL count       : 1
+   last commit     : 2026-12-15 19:25:59 -0800
+   size moved: true   offset moved: true
+   P1 (predicted BOTH move): HELD
+   fraction through the file: 50.6%   (his: 50.3%)
+
+## P2a — four instruments vs readFileSync ground truth, on the real NUL carriers
+   censusable population: 5904   read: 5904   dropped: 0
+   NUL carriers: 1
+      docs/COORDINATION.md  (1 NUL, 1,978,531 B)
+
+   needle = "e" (lines containing it), ground truth by readFileSync
+   docs/COORDINATION.md
+      ground truth 4610   grep -c 4610   -a 4610   -I 4610   git grep 4610   ALL AGREE: true
+   P2a (predicted all four agree on every carrier): HELD
+
+## P2b — KNOWN POSITIVE: a low-offset fixture must make at least one instrument deviate
+   (without this cell, P2a is not evidence of anything)
+   NUL at offset 55
+      grep -c 600   -a 600   -I null   git grep --no-index -c 600   (ground truth 600)
+      grep -n rows: 0   notice: true   stderr/stdout head: "Binary file /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit630-8itgjN/kp-low.md matc"
+   no NUL (control)
+      grep -c 600   -a 600   -I 600   git grep --no-index -c 600   (ground truth 600)
+      grep -n rows: 600   notice: false   stderr/stdout head: "13751:NEEDLEMARKUNIT630\n13752:NEEDLEMARKUNIT630\n13753:NEEDLEMARKUNIT630\n13754:NEEDLEMARKUN"
+
+## P4 — the threshold Daedalus declined to measure, by bisection on a filler-only offset range
+   fixture: 1,100,000 B of filler then 600 needle lines; total 1,110,800 B
+   classification read off `grep -n` row emission; `grep -c` asserted at ground truth every probe
+
+   monotonicity scan:
+      offset         0   classified: true    rows   0   grep -c 600   notice true
+      offset         1   classified: true    rows   0   grep -c 600   notice true
+      offset        55   classified: true    rows   0   grep -c 600   notice true
+      offset      1000   classified: true    rows   0   grep -c 600   notice true
+      offset      4096   classified: true    rows   0   grep -c 600   notice true
+      offset      8192   classified: true    rows   0   grep -c 600   notice true
+      offset     16384   classified: true    rows   0   grep -c 600   notice true
+      offset     32768   classified: false   rows 600   grep -c 600   notice false
+      offset     65536   classified: false   rows 600   grep -c 600   notice false
+      offset    131072   classified: false   rows 600   grep -c 600   notice false
+      offset    262144   classified: false   rows 600   grep -c 600   notice false
+      offset    524288   classified: false   rows 600   grep -c 600   notice false
+      offset   1000026   classified: false   rows 600   grep -c 600   notice false
+      offset   1099999   classified: false   rows 600   grep -c 600   notice false
+   monotone in offset (classified prefix then unclassified suffix, no alternation): true
+
+   BISECTION: 14 probes. Last offset still classified: 32,767. First offset NOT classified: 32,768.
+   repeatability — 3 fresh runs at each of the two boundary offsets:
+      offset 32,767: classified [true,true,true]   stable: true
+      offset 32,768: classified [false,false,false]   stable: true
+   P4 (predicted a fixed reproducible boundary < 65,536): boundary = 32,768 -> HELD on the < 65,536 half
+
+## P3 — multi-file grep with a low-offset NUL: the docblock's own shape
+   docblock (probe-round276…:55-59): "with -c/-n over several files grep then emits no line at
+   all for it: no count, no 'Binary file … matches' notice, no error."
+   middle file m-b.md carries its NUL at offset 55; single-file classified: true; fixture intact (grep -c === 600): true
+
+   grep -c NEEDLE m-a.md m-b.md m-c.md   -> exit 0
+      files named in output: m-a.md, m-b.md, m-c.md
+      rows: 3
+         m-a.md:600
+         m-b.md:600
+         m-c.md:600
+      m-b.md row present: true   count: 600   correct (600): true
+      "Binary file … matches" notice anywhere: false
+
+   grep -n NEEDLE m-a.md m-b.md m-c.md   -> exit 0
+      files named in output: m-a.md, m-b.md matches, m-c.md
+      rows: 1201
+      per-file row counts: {"m-a.md":600,"m-b.md matches":1,"m-c.md":600}
+      "Binary file … matches" notice anywhere: true
+
+## P5 — arm D's own docblock figures, recounted (prediction: all four stale)
+   docblock claim: "2587 tracked files, 37 contain NUL, 35 legitimately binary, exactly 2 source files."
+   tracked population: 9283   read: 9283   dropped (counted, named below): 0
+   contain NUL: 32   of those censusable (= "source"): 1   not censusable (= "legitimately binary"): 31
+   the censusable NUL carriers, named:
+      docs/COORDINATION.md
+
+   docblock 2587 tracked   -> now 9283        stale: true
+   docblock 37 contain NUL -> now 32          stale: true
+   docblock 35 binary      -> now 31      stale: true
+   docblock "exactly 2 source files" -> now 1   stale: true
+
+## fixture directory left in place for inspection: /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit630-8itgjN
+## (outside the repo, so it joins no gate population)
