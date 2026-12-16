@@ -86,7 +86,7 @@ Schema in `packages/server/src/db/index.ts`. Nine tables (counted off the live s
 - `packages/server/src/claude/client.ts` — Streaming bridge between Anthropic SDK and SSE
 - `packages/server/src/routes/messages.ts` — API surface (POST + SSE pattern)
 - `packages/server/src/db/queries.ts` — All database operations
-- `packages/client/src/hooks/useStream.ts` — Client-side SSE consumption
+- `packages/client/src/hooks/useStreams.ts` — Client-side SSE consumption (plural; this is the one the app uses — `App.tsx:16,191`. This doc previously named the singular `hooks/useStream.ts`, whose only importer anywhere under `packages/client/src` is its own test, `__tests__/useStream.test.ts:3`; checked off live source 2026-12-16)
 - `packages/client/src/App.tsx` — Main app component
 
 ## Testing
