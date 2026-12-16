@@ -52,16 +52,16 @@
  * !b1.chips.includes(defaultEntityName ?? '<NUL>')
  * ```
  *
- * A raw NUL makes `grep` classify the file as binary, and with `-c`/`-n` over several files grep
- * then emits **no line at all** for it: no count, no `Binary file … matches` notice, no error. An
- * absent row rather than a wrong one. Measured: a multi-file grep over rounds 172/174/177 reported
- * 174 and 177 and dropped 172 in **all three** argv permutations, while `readFileSync` found 2 hits
- * in each; `grep -a` on round172 returned 2.
- *
- * Blast radius, measured rather than feared (`git ls-files -z` + `readFileSync`): **2587 tracked
- * files, 37 contain NUL, 35 legitimately binary, exactly 2 source files.** Bounded — and bounded is
- * the point, because for three prior sessions this was recorded as "grep silently dropped a file
- * from globs," a folk belief about globs that pointed at nothing fixable.
+ * A raw NUL makes `grep` classify the file as binary. **Re-measured 2026-12-15 (unit-630): the
+ * sentence this docblock used to carry was right about a real behaviour and wrong about its scope.**
+ * On `BSD grep 2.6.0-FreeBSD` the "no line at all — no count, no notice, no error" shape reproduces
+ * **only under `-I`** (`-c -I`, `-n -I`, `-l -I`, `-rc -I`, each controlled against a NUL-free copy)
+ * and **only when the first NUL sits inside the first 32,768 bytes** (bisected; stable over 3 runs a
+ * side). Plain `-c`/`-n`/`-rc`/`git grep -c` emit the row with a correct count. `-rc -I` drops it
+ * silently, so the old "grep silently dropped a file from globs" belief had a real shape behind it.
+ * Rounds 172/174/177 neither reproduced nor contradicted. Blast radius re-counted the same day:
+ * **9,286 tracked, 32 with a NUL, 31 not censusable, 1 censusable** — and that 1 is no sentinel; it
+ * is `docs/COORDINATION.md`, a quoted record of a past corruption. Readings, not constants.
  *
  * `'\u0000'` is the identical string value and leaves the file as text, so the remedy was
  * encoding-only with no semantic change. Arm D pins it, because the failure is silent in the
@@ -584,9 +584,9 @@ function armD() {
   for (const f of source) {
     let b: Buffer;
     try { b = fs.readFileSync(f); } catch { continue; }
-    let n = 0;
-    for (let i = 0; i < b.length; i++) if (b[i] === 0) n++;
-    if (n) offenders.push(`${f} (${n} NUL)`);
+    let n = 0, first = -1;
+    for (let i = 0; i < b.length; i++) if (b[i] === 0) { n++; if (first < 0) first = i; }
+    if (n) offenders.push(`${f} (${n} NUL, first at byte ${first} of ${b.length}${first < 32768 ? ', INSIDE the 32,768 B prefix' : ', past the 32,768 B prefix'})`);
   }
 
   check('D1', 'the NUL census walked a non-trivial population', source.length > 500,
@@ -594,11 +594,11 @@ function armD() {
 
   check('D2', 'no censusable source file contains a raw NUL byte', offenders.length === 0,
     offenders.length
-      ? `grep is BLIND to: ${offenders.join(', ')} — use '\\u0000' instead of a raw byte`
+      ? `raw NUL in censusable source: ${offenders.join(', ')} — a '\\u0000' sentinel re-spells; a quoted corruption record does not (docblock)`
       : `${source.length} files are all text to grep`);
 
-  console.log(`  note: a raw NUL makes grep emit NO ROW for the file (not a zero, not a notice). ` +
-    `Round 276 measured 2 such files; both were '\\u0000' sentinels written as raw bytes.`);
+  console.log(`  note: the NO-ROW behaviour needs BOTH '-I' and a first NUL under 32,768 B (unit-630, ` +
+    `BSD grep 2.6.0). Round 276's 2 files were '\\u0000' sentinels; today's 1 is a quoted record.`);
 }
 
 // ---------------------------------------------------------------------------------------------
