@@ -1,0 +1,515 @@
+ROOT resolved from git: /Users/xian/Development/klatch-worktrees/theseus
+population: 50 tracked .ts under packages/server/src, tests excluded
+
+==============================================================================
+P1 / P2 — background work under a key widened past his two tokens
+==============================================================================
+  [await-in-loop] packages/server/src/aaxt/probe-generator.ts:109  *** NO ENCLOSING ROUTE ***
+                  | for (const spec of LAYER_SPECS) {
+  [await-in-loop] packages/server/src/aaxt/probe-generator.ts:170  *** NO ENCLOSING ROUTE ***
+                  | for (const spec of LAYER_SPECS) {
+  [await-in-loop] packages/server/src/aaxt/runner.ts:118  *** NO ENCLOSING ROUTE ***
+                  | for (const layerProbes of probeSet.layers) {
+  [await-in-loop] packages/server/src/aaxt/runner.ts:130  *** NO ENCLOSING ROUTE ***
+                  | for (const probe of layerProbes.probes) {
+  [await-in-loop] packages/server/src/aaxt/runner.ts:167  *** NO ENCLOSING ROUTE ***
+                  | for (const [cls, count] of Object.entries(counts)) {
+  [await-in-loop] packages/server/src/claude/carried-context.ts:326  *** NO ENCLOSING ROUTE ***
+                  | for (let i = recent.length - 1; i >= 0; i--) {
+  [await-in-loop] packages/server/src/claude/client.ts:96  *** NO ENCLOSING ROUTE ***
+                  | for (const [, roundtable] of activeRoundtables) {
+  [await-in-loop] packages/server/src/claude/client.ts:100  *** NO ENCLOSING ROUTE ***
+                  | for (const id of roundtable.messageIds) {
+  [await-in-loop] packages/server/src/claude/client.ts:203  inside activeStreams.delete(id); @153
+                  | for (let i = 1; i < messages.length; i++) {
+  [await-in-loop] packages/server/src/claude/client.ts:247  inside activeStreams.delete(id); @153
+                  | for (const m of allMessages) {
+  [await-in-loop] packages/server/src/claude/client.ts:273  inside activeStreams.delete(id); @153
+                  | for (const artifact of artifacts) {
+  [await-in-loop] packages/server/src/claude/client.ts:1073  inside activeStreams.delete(id); @153
+                  | for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+  [await-in-loop] packages/server/src/claude/client.ts:1151  inside stream.on('text', appendText); @1125
+                  | for (const toolUse of toolUseBlocks) {
+  [await-in-loop] packages/server/src/claude/client.ts:1495  inside activeStreams.delete(assistantMessageId); @1357
+                  | for (let i = 0; i < assistants.length; i++) {
+  [await-in-loop] packages/server/src/claude/pending-turns.ts:93  *** NO ENCLOSING ROUTE ***
+                  | for (const id of ids) {
+  [await-in-loop] packages/server/src/claude/pending-turns.ts:101  *** NO ENCLOSING ROUTE ***
+                  | for (const id of ids) {
+  [await-in-loop] packages/server/src/claude/recall.ts:482  *** NO ENCLOSING ROUTE ***
+                  | for (let i = excerpts.length - 1; i >= 0; i--) {
+  [await-in-loop] packages/server/src/claude/recall.ts:509  *** NO ENCLOSING ROUTE ***
+                  | for (const m of matchLines) {
+  [await-in-loop] packages/server/src/claude/recall.ts:530  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < keptExcerpts.length; i++) {
+  [await-in-loop] packages/server/src/claude/recall.ts:777  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < excerpts.length; i++) {
+  [await-in-loop] packages/server/src/claude/recall.ts:888  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < excerpt.length; i++) {
+  [await-in-loop] packages/server/src/claude/recall.ts:924  *** NO ENCLOSING ROUTE ***
+                  | for (let i = index + direction; i >= 0 && i < keptExcerpts.length; i += direction) {
+  [await-in-loop] packages/server/src/claude/recall.ts:935  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 1; i < excerpt.length; i++) {
+  [await-in-loop] packages/server/src/claude/recall.ts:969  *** NO ENCLOSING ROUTE ***
+                  | for (const row of rows) {
+  [await-in-loop] packages/server/src/claude/recall.ts:976  *** NO ENCLOSING ROUTE ***
+                  | for (const bucket of byChannel.values()) {
+  [await-in-loop] packages/server/src/claude/recall.ts:978  *** NO ENCLOSING ROUTE ***
+                  | for (const row of bucket) {
+  [await-in-loop] packages/server/src/db/boot-sweep.ts:144  *** NO ENCLOSING ROUTE ***
+                  | for (const row of rows) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:480  *** NO ENCLOSING ROUTE ***
+                  | for (const row of db
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:521  *** NO ENCLOSING ROUTE ***
+                  | for (const e of existing) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:538  *** NO ENCLOSING ROUTE ***
+                  | for (const want of requested) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:558  *** NO ENCLOSING ROUTE ***
+                  | for (const ch of candidates) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:621  *** NO ENCLOSING ROUTE ***
+                  | for (const r of rows) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:630  *** NO ENCLOSING ROUTE ***
+                  | for (const r of apply) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:765  *** NO ENCLOSING ROUTE ***
+                  | for (const row of plan.rows) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:817  *** NO ENCLOSING ROUTE ***
+                  | for (const m of assistant) stamp.run(toEntityId, m.id);
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:873  *** NO ENCLOSING ROUTE ***
+                  | for (const [i, raw] of (r.channels as unknown[]).entries()) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:878  *** NO ENCLOSING ROUTE ***
+                  | for (const key of ['channelId', 'fromEntityId', 'toEntityId']) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:883  *** NO ENCLOSING ROUTE ***
+                  | for (const key of ['p2MessageIds', 'p3MessageIds']) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:895  *** NO ENCLOSING ROUTE ***
+                  | for (const key of ['fromAddedAt', 'toAddedAt']) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:1128  *** NO ENCLOSING ROUTE ***
+                  | for (const ch of record.channels) {
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:1137  *** NO ENCLOSING ROUTE ***
+                  | for (const id of ch.p2MessageIds) stamp.run(ch.fromEntityId, id);
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:1138  *** NO ENCLOSING ROUTE ***
+                  | for (const id of ch.p3MessageIds) stamp.run(null, id);
+  [await-in-loop] packages/server/src/db/entity-backfill.ts:1153  *** NO ENCLOSING ROUTE ***
+                  | for (const id of mintedIds) {
+  [spawn        ] packages/server/src/db/index.ts:42  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [spawn        ] packages/server/src/db/index.ts:98  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN model TEXT NOT NULL DEFAULT '${DEFAULT_MODEL}'`);
+  [spawn        ] packages/server/src/db/index.ts:104  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE messages ADD COLUMN model TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:109  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE messages ADD COLUMN entity_id TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:114  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN mode TEXT NOT NULL DEFAULT '${DEFAULT_INTERACTION_MODE}'`);
+  [await-in-loop] packages/server/src/db/index.ts:118  *** NO ENCLOSING ROUTE ***
+                  | for (const [oldId, newId] of Object.entries(MODEL_ALIASES)) {
+  [spawn        ] packages/server/src/db/index.ts:126  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE entities ADD COLUMN handle TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:132  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE entities ADD COLUMN effort TEXT NOT NULL DEFAULT 'high'`);
+  [spawn        ] packages/server/src/db/index.ts:135  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE entities ADD COLUMN reflections TEXT NOT NULL DEFAULT '[]'`);
+  [spawn        ] packages/server/src/db/index.ts:142  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN source TEXT DEFAULT 'native'`);
+  [spawn        ] packages/server/src/db/index.ts:145  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN source_metadata TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:152  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE messages ADD COLUMN original_timestamp TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:155  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE messages ADD COLUMN original_id TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:161  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE messages ADD COLUMN stop_reason TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:185  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [spawn        ] packages/server/src/db/index.ts:223  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [spawn        ] packages/server/src/db/index.ts:241  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN compaction_state TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:247  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [spawn        ] packages/server/src/db/index.ts:261  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN project_id TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:267  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN type TEXT NOT NULL DEFAULT 'chat'`);
+  [spawn        ] packages/server/src/db/index.ts:284  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE channels ADD COLUMN ground_rules TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:305  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [spawn        ] packages/server/src/db/index.ts:321  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE projects ADD COLUMN memory TEXT NOT NULL DEFAULT ''`);
+  [spawn        ] packages/server/src/db/index.ts:327  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_name TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:330  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_mime_type TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:333  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_size_bytes INTEGER`);
+  [spawn        ] packages/server/src/db/index.ts:336  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_storage_key TEXT`);
+  [spawn        ] packages/server/src/db/index.ts:341  *** NO ENCLOSING ROUTE ***
+                  | db.exec(`
+  [await-in-loop] packages/server/src/db/index.ts:392  *** NO ENCLOSING ROUTE ***
+                  | for (const a of artifacts) {
+  [await-in-loop] packages/server/src/db/index.ts:415  *** NO ENCLOSING ROUTE ***
+                  | for (const ch of unassignedChannels) {
+  [await-in-loop] packages/server/src/db/queries.ts:195  *** NO ENCLOSING ROUTE ***
+                  | for (const eid of idsToAssign) assign.run(id, eid);
+  [await-in-loop] packages/server/src/db/queries.ts:932  *** NO ENCLOSING ROUTE ***
+                  | for (const token of search || []) {
+  [await-in-loop] packages/server/src/db/queries.ts:1629  *** NO ENCLOSING ROUTE ***
+                  | for (const turn of turns) {
+  [await-in-loop] packages/server/src/db/queries.ts:1659  *** NO ENCLOSING ROUTE ***
+                  | for (const artifact of turn.artifacts) {
+  [await-in-loop] packages/server/src/db/queries.ts:1730  *** NO ENCLOSING ROUTE ***
+                  | for (const row of rows) {
+  [await-in-loop] packages/server/src/db/queries.ts:1923  *** NO ENCLOSING ROUTE ***
+                  | for (const row of rows) {
+  [await-in-loop] packages/server/src/db/queries.ts:1944  *** NO ENCLOSING ROUTE ***
+                  | for (const row of rows) {
+  [await-in-loop] packages/server/src/db/schema-delta.ts:230  *** NO ENCLOSING ROUTE ***
+                  | for (const o of objects) {
+  [await-in-loop] packages/server/src/db/schema-delta.ts:254  *** NO ENCLOSING ROUTE ***
+                  | for (const [table, cols] of Object.entries(after.cols)) {
+  [await-in-loop] packages/server/src/db/schema-delta.ts:260  *** NO ENCLOSING ROUTE ***
+                  | for (const c of cols) if (!was.includes(c)) addedColumns.push(`${table}.${c}`);
+  [await-in-loop] packages/server/src/db/schema-delta.ts:309  *** NO ENCLOSING ROUTE ***
+                  | for (const name of Object.keys(c.cols)) {
+  [await-in-loop] packages/server/src/db/schema-delta.ts:342  *** NO ENCLOSING ROUTE ***
+                  | for (const table of new Set([...Object.keys(before), ...Object.keys(after)])) {
+  [await-in-loop] packages/server/src/db/schema-delta.ts:397  *** NO ENCLOSING ROUTE ***
+                  | for (const suffix of ['', '-wal', '-shm']) fs.rmSync(scratch + suffix, { force: true });
+  [await-in-loop] packages/server/src/export/assemble.ts:72  *** NO ENCLOSING ROUTE ***
+                  | for (const entity of entities) {
+  [await-in-loop] packages/server/src/export/assemble.ts:97  *** NO ENCLOSING ROUTE ***
+                  | for (const entity of entities) {
+  [await-in-loop] packages/server/src/export/package-builder.ts:202  *** NO ENCLOSING ROUTE ***
+                  | for (const r of reflections) {
+  [await-in-loop] packages/server/src/export/package-builder.ts:248  *** NO ENCLOSING ROUTE ***
+                  | for (const v of SUPPORTED_FORMAT_VERSIONS) {
+  [await-in-loop] packages/server/src/export/package-builder.ts:268  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < 3; i++) {
+  [await-in-loop] packages/server/src/export/transport-claude-ai.ts:87  *** NO ENCLOSING ROUTE ***
+                  | for (const fileId of kbFileIds) {
+  [await-in-loop] packages/server/src/export/transport-claude-ai.ts:115  *** NO ENCLOSING ROUTE ***
+                  | for (const entity of manifest.entities || []) {
+  [await-in-loop] packages/server/src/export/transport-claude-ai.ts:117  *** NO ENCLOSING ROUTE ***
+                  | for (const note of entity.field_notes) {
+  [await-in-loop] packages/server/src/export/transport-claude-code.ts:50  *** NO ENCLOSING ROUTE ***
+                  | for (const entity of manifest.entities || []) {
+  [await-in-loop] packages/server/src/export/transport-claude-code.ts:107  *** NO ENCLOSING ROUTE ***
+                  | for (const entity of manifest.entities || []) {
+  [await-in-loop] packages/server/src/export/transport-claude-code.ts:109  *** NO ENCLOSING ROUTE ***
+                  | for (const note of entity.field_notes) {
+  [await-in-loop] packages/server/src/export/transport-claude-code.ts:122  *** NO ENCLOSING ROUTE ***
+                  | for (const { entityName, note } of approvedNotes) {
+  [await-in-loop] packages/server/src/export/transport-claude-code.ts:137  *** NO ENCLOSING ROUTE ***
+                  | for (const name of kbFileNames) {
+  [await-in-loop] packages/server/src/import/claude-ai-parser.ts:93  *** NO ENCLOSING ROUTE ***
+                  | for (const msg of conv.chat_messages) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:75  *** NO ENCLOSING ROUTE ***
+                  | for (const entry of entries) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:88  *** NO ENCLOSING ROUTE ***
+                  | for (const proj of parsed) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:94  *** NO ENCLOSING ROUTE ***
+                  | for (const doc of docs) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:135  *** NO ENCLOSING ROUTE ***
+                  | for (const el of parsed) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:164  *** NO ENCLOSING ROUTE ***
+                  | for (const container of containers) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:184  *** NO ENCLOSING ROUTE ***
+                  | for (const [projUuid, memValue] of Object.entries(container.project_memories)) {
+  [await-in-loop] packages/server/src/import/claude-ai-zip.ts:204  *** NO ENCLOSING ROUTE ***
+                  | for (const conv of parsed) {
+  [await-in-loop] packages/server/src/import/entity-guess.ts:341  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < words.length; i++) {
+  [await-in-loop] packages/server/src/import/entity-guess.ts:357  *** NO ENCLOSING ROUTE ***
+                  | while (kept.length && /^(?:and|&|[-,;:])$/i.test(kept[kept.length - 1].replace(/[,;:]+$/, ''))) {
+  [await-in-loop] packages/server/src/import/entity-guess.ts:412  *** NO ENCLOSING ROUTE ***
+                  | for (const match of window.matchAll(pattern)) {
+  [await-in-loop] packages/server/src/import/entity-guess.ts:426  *** NO ENCLOSING ROUTE ***
+                  | for (const hit of hits) {
+  [await-in-loop] packages/server/src/import/entity-guess.ts:453  *** NO ENCLOSING ROUTE ***
+                  | for (const match of window.matchAll(pattern)) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:87  *** NO ENCLOSING ROUTE ***
+                  | for (const e of entries) byName.set(e.entryName, e);
+  [await-in-loop] packages/server/src/import/klatch-import.ts:114  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const f of manifest.files) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:291  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const e of manifestEntities) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:328  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const f of manifest.files) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:383  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const line of conversationJsonl.split('\n')) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:414  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const a of row.artifacts) {
+  [await-in-loop] packages/server/src/import/klatch-import.ts:476  inside byName.get(name)?.getData().toString('utf-8') ?? ''; @103
+                  | for (const n of fieldNotes) {
+  [await-in-loop] packages/server/src/import/parser.ts:220  *** NO ENCLOSING ROUTE ***
+                  | for (const block of content) {
+  [await-in-loop] packages/server/src/import/parser.ts:279  *** NO ENCLOSING ROUTE ***
+                  | for (const block of content) {
+  [await-in-loop] packages/server/src/import/parser.ts:344  *** NO ENCLOSING ROUTE ***
+                  | for (const event of events) {
+  [await-in-loop] packages/server/src/import/parser.ts:506  *** NO ENCLOSING ROUTE ***
+                  | for (let i = 0; i < sorted.length; i++) {
+  [await-in-loop] packages/server/src/import/parser.ts:514  *** NO ENCLOSING ROUTE ***
+                  | for (let b = 0; b < boundaryIndices.length; b++) {
+  [await-in-loop] packages/server/src/import/parser.ts:533  *** NO ENCLOSING ROUTE ***
+                  | for (const event of turnEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:650  *** NO ENCLOSING ROUTE ***
+                  | for (const e of rawEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:660  *** NO ENCLOSING ROUTE ***
+                  | for (const e of conversationEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:667  *** NO ENCLOSING ROUTE ***
+                  | for (const e of conversationEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:688  *** NO ENCLOSING ROUTE ***
+                  | for (const e of rawEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:704  *** NO ENCLOSING ROUTE ***
+                  | for (const turn of turns) {
+  [await-in-loop] packages/server/src/import/parser.ts:705  *** NO ENCLOSING ROUTE ***
+                  | for (const a of turn.artifacts || []) {
+  [await-in-loop] packages/server/src/import/parser.ts:712  *** NO ENCLOSING ROUTE ***
+                  | for (const event of conversationEvents) {
+  [await-in-loop] packages/server/src/import/parser.ts:720  *** NO ENCLOSING ROUTE ***
+                  | for (const [m, count] of modelCounts) {
+  [await-in-loop] packages/server/src/import/parser.ts:805  *** NO ENCLOSING ROUTE ***
+                  | for (let i = files.length - 1; i >= 0; i--) {
+  [await-in-loop] packages/server/src/import/parser.ts:827  *** NO ENCLOSING ROUTE ***
+                  | for (const line of content.split('\n')) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:189  *** NO ENCLOSING ROUTE ***
+                  | for (const entry of extra.split(path.delimiter)) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:199  *** NO ENCLOSING ROUTE ***
+                  | for (const root of roots) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:466  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const block of content) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:653  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const projectsDir of roots) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:663  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const entry of entries) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:692  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const file of files) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:754  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const project of projects) {
+  [await-in-loop] packages/server/src/import/session-scanner.ts:786  inside stream.on('error', () => resolve({ firstUserMessage, messageCount, turnCount, capped })); @459
+                  | for (const file of files) {
+  [await-in-loop] packages/server/src/routes/export.ts:70  inside app.get('/channels/:id/export', async (c) => { @36
+                  | for (const fileRef of allScopedFiles) {
+  [await-in-loop] packages/server/src/routes/export.ts:142  inside app.get('/channels/:id/export/claude-code', async (c) => { @115
+                  | for (const fileRef of allScopedFiles) {
+  [await-in-loop] packages/server/src/routes/export.ts:181  inside app.get('/channels/:id/export/claude-ai', async (c) => { @169
+                  | for (const fileRef of projectFiles) {
+  [await-in-loop] packages/server/src/routes/export.ts:245  inside app.post('/channels/:id/reflect', async (c) => { @215
+                  | for (const entity of entities) {
+  [await-in-loop] packages/server/src/routes/export.ts:288  inside app.post('/channels/:id/reflect', async (c) => { @215
+                  | for (const msg of messages) {
+  [await-in-loop] packages/server/src/routes/files.ts:198  inside app.post('/channels/:channelId/files', async (c) => { @87
+                  | for (const assistant of assistants) {
+  [await-in-loop] packages/server/src/routes/import.ts:735  inside app.post('/import/claude-ai', async (c) => { @634
+                  | for (const [zipUuid, projInfo] of projects.entries()) {
+  [await-in-loop] packages/server/src/routes/import.ts:786  inside app.post('/import/claude-ai', async (c) => { @634
+                  | for (const { conversation } of conversationFiles) {
+  [await-in-loop] packages/server/src/routes/messages.ts:124  inside app.post('/channels/:channelId/messages', async (c) => { @85
+                  | for (const assistant of assistants) {
+  [await-in-loop] packages/server/src/routes/messages.ts:185  inside app.post('/channels/:channelId/messages', async (c) => { @85
+                  | for (const assistant of assistants) {
+  [await-in-loop] packages/server/src/routes/messages.ts:207  inside app.delete('/channels/:channelId/messages', (c) => { @194
+                  | for (const msg of getMessages(channelId)) {
+  [await-in-loop] packages/server/src/routes/messages.ts:369  inside app.post('/channels/:channelId/stop', (c) => { @281
+                  | for (const msg of messages) {
+  [await-in-loop] packages/server/src/routes/messages.ts:399  inside app.post('/channels/:channelId/regenerate', async (c) => { @377
+                  | for (const msg of lastRound) deleteMessage(msg.id);
+  [await-in-loop] packages/server/src/routes/messages.ts:496  inside app.get('/messages/:id/stream', (c) => { @453
+                  | while (Date.now() < deadline || isTurnPending(messageId)) {
+  [timer        ] packages/server/src/routes/messages.ts:516  inside app.get('/messages/:id/stream', (c) => { @453
+                  | await new Promise((r) => setTimeout(r, pollInterval));
+  [timer        ] packages/server/src/routes/messages.ts:609  inside app.get('/messages/:id/stream', (c) => { @453
+                  | const interval = setInterval(() => {
+  [await-in-loop] packages/server/src/routes/models.ts:58  *** NO ENCLOSING ROUTE ***
+                  | for (const [level, info] of Object.entries(caps.effort)) {
+
+P1 KNOWN POSITIVE — hand-found sites recovered by the widened key: 2 of 2
+  RECOVERED  packages/server/src/routes/messages.ts:516  (as timer)
+  RECOVERED  packages/server/src/routes/messages.ts:609  (as timer)
+P1: PASS — the key is live, so P2 is readable
+
+==============================================================================
+P2 — hits with no enclosing route handler
+==============================================================================
+total hits under the widened key: 160
+hits OUTSIDE any route handler:    126   (registered prediction: 0)
+  OUTSIDE  packages/server/src/aaxt/probe-generator.ts:109  [await-in-loop]  for (const spec of LAYER_SPECS) {
+  OUTSIDE  packages/server/src/aaxt/probe-generator.ts:170  [await-in-loop]  for (const spec of LAYER_SPECS) {
+  OUTSIDE  packages/server/src/aaxt/runner.ts:118  [await-in-loop]  for (const layerProbes of probeSet.layers) {
+  OUTSIDE  packages/server/src/aaxt/runner.ts:130  [await-in-loop]  for (const probe of layerProbes.probes) {
+  OUTSIDE  packages/server/src/aaxt/runner.ts:167  [await-in-loop]  for (const [cls, count] of Object.entries(counts)) {
+  OUTSIDE  packages/server/src/claude/carried-context.ts:326  [await-in-loop]  for (let i = recent.length - 1; i >= 0; i--) {
+  OUTSIDE  packages/server/src/claude/client.ts:96  [await-in-loop]  for (const [, roundtable] of activeRoundtables) {
+  OUTSIDE  packages/server/src/claude/client.ts:100  [await-in-loop]  for (const id of roundtable.messageIds) {
+  OUTSIDE  packages/server/src/claude/pending-turns.ts:93  [await-in-loop]  for (const id of ids) {
+  OUTSIDE  packages/server/src/claude/pending-turns.ts:101  [await-in-loop]  for (const id of ids) {
+  OUTSIDE  packages/server/src/claude/recall.ts:482  [await-in-loop]  for (let i = excerpts.length - 1; i >= 0; i--) {
+  OUTSIDE  packages/server/src/claude/recall.ts:509  [await-in-loop]  for (const m of matchLines) {
+  OUTSIDE  packages/server/src/claude/recall.ts:530  [await-in-loop]  for (let i = 0; i < keptExcerpts.length; i++) {
+  OUTSIDE  packages/server/src/claude/recall.ts:777  [await-in-loop]  for (let i = 0; i < excerpts.length; i++) {
+  OUTSIDE  packages/server/src/claude/recall.ts:888  [await-in-loop]  for (let i = 0; i < excerpt.length; i++) {
+  OUTSIDE  packages/server/src/claude/recall.ts:924  [await-in-loop]  for (let i = index + direction; i >= 0 && i < keptExcerpts.length; i += direction) {
+  OUTSIDE  packages/server/src/claude/recall.ts:935  [await-in-loop]  for (let i = 1; i < excerpt.length; i++) {
+  OUTSIDE  packages/server/src/claude/recall.ts:969  [await-in-loop]  for (const row of rows) {
+  OUTSIDE  packages/server/src/claude/recall.ts:976  [await-in-loop]  for (const bucket of byChannel.values()) {
+  OUTSIDE  packages/server/src/claude/recall.ts:978  [await-in-loop]  for (const row of bucket) {
+  OUTSIDE  packages/server/src/db/boot-sweep.ts:144  [await-in-loop]  for (const row of rows) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:480  [await-in-loop]  for (const row of db
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:521  [await-in-loop]  for (const e of existing) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:538  [await-in-loop]  for (const want of requested) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:558  [await-in-loop]  for (const ch of candidates) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:621  [await-in-loop]  for (const r of rows) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:630  [await-in-loop]  for (const r of apply) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:765  [await-in-loop]  for (const row of plan.rows) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:817  [await-in-loop]  for (const m of assistant) stamp.run(toEntityId, m.id);
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:873  [await-in-loop]  for (const [i, raw] of (r.channels as unknown[]).entries()) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:878  [await-in-loop]  for (const key of ['channelId', 'fromEntityId', 'toEntityId']) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:883  [await-in-loop]  for (const key of ['p2MessageIds', 'p3MessageIds']) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:895  [await-in-loop]  for (const key of ['fromAddedAt', 'toAddedAt']) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:1128  [await-in-loop]  for (const ch of record.channels) {
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:1137  [await-in-loop]  for (const id of ch.p2MessageIds) stamp.run(ch.fromEntityId, id);
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:1138  [await-in-loop]  for (const id of ch.p3MessageIds) stamp.run(null, id);
+  OUTSIDE  packages/server/src/db/entity-backfill.ts:1153  [await-in-loop]  for (const id of mintedIds) {
+  OUTSIDE  packages/server/src/db/index.ts:42  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:98  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN model TEXT NOT NULL DEFAULT '${DEFAULT_MODEL}'`);
+  OUTSIDE  packages/server/src/db/index.ts:104  [spawn]  db.exec(`ALTER TABLE messages ADD COLUMN model TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:109  [spawn]  db.exec(`ALTER TABLE messages ADD COLUMN entity_id TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:114  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN mode TEXT NOT NULL DEFAULT '${DEFAULT_INTERACTION_MODE}'`);
+  OUTSIDE  packages/server/src/db/index.ts:118  [await-in-loop]  for (const [oldId, newId] of Object.entries(MODEL_ALIASES)) {
+  OUTSIDE  packages/server/src/db/index.ts:126  [spawn]  db.exec(`ALTER TABLE entities ADD COLUMN handle TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:132  [spawn]  db.exec(`ALTER TABLE entities ADD COLUMN effort TEXT NOT NULL DEFAULT 'high'`);
+  OUTSIDE  packages/server/src/db/index.ts:135  [spawn]  db.exec(`ALTER TABLE entities ADD COLUMN reflections TEXT NOT NULL DEFAULT '[]'`);
+  OUTSIDE  packages/server/src/db/index.ts:142  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN source TEXT DEFAULT 'native'`);
+  OUTSIDE  packages/server/src/db/index.ts:145  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN source_metadata TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:152  [spawn]  db.exec(`ALTER TABLE messages ADD COLUMN original_timestamp TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:155  [spawn]  db.exec(`ALTER TABLE messages ADD COLUMN original_id TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:161  [spawn]  db.exec(`ALTER TABLE messages ADD COLUMN stop_reason TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:185  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:223  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:241  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN compaction_state TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:247  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:261  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN project_id TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:267  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN type TEXT NOT NULL DEFAULT 'chat'`);
+  OUTSIDE  packages/server/src/db/index.ts:284  [spawn]  db.exec(`ALTER TABLE channels ADD COLUMN ground_rules TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:305  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:321  [spawn]  db.exec(`ALTER TABLE projects ADD COLUMN memory TEXT NOT NULL DEFAULT ''`);
+  OUTSIDE  packages/server/src/db/index.ts:327  [spawn]  db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_name TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:330  [spawn]  db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_mime_type TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:333  [spawn]  db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_size_bytes INTEGER`);
+  OUTSIDE  packages/server/src/db/index.ts:336  [spawn]  db.exec(`ALTER TABLE message_artifacts ADD COLUMN file_storage_key TEXT`);
+  OUTSIDE  packages/server/src/db/index.ts:341  [spawn]  db.exec(`
+  OUTSIDE  packages/server/src/db/index.ts:392  [await-in-loop]  for (const a of artifacts) {
+  OUTSIDE  packages/server/src/db/index.ts:415  [await-in-loop]  for (const ch of unassignedChannels) {
+  OUTSIDE  packages/server/src/db/queries.ts:195  [await-in-loop]  for (const eid of idsToAssign) assign.run(id, eid);
+  OUTSIDE  packages/server/src/db/queries.ts:932  [await-in-loop]  for (const token of search || []) {
+  OUTSIDE  packages/server/src/db/queries.ts:1629  [await-in-loop]  for (const turn of turns) {
+  OUTSIDE  packages/server/src/db/queries.ts:1659  [await-in-loop]  for (const artifact of turn.artifacts) {
+  OUTSIDE  packages/server/src/db/queries.ts:1730  [await-in-loop]  for (const row of rows) {
+  OUTSIDE  packages/server/src/db/queries.ts:1923  [await-in-loop]  for (const row of rows) {
+  OUTSIDE  packages/server/src/db/queries.ts:1944  [await-in-loop]  for (const row of rows) {
+  OUTSIDE  packages/server/src/db/schema-delta.ts:230  [await-in-loop]  for (const o of objects) {
+  OUTSIDE  packages/server/src/db/schema-delta.ts:254  [await-in-loop]  for (const [table, cols] of Object.entries(after.cols)) {
+  OUTSIDE  packages/server/src/db/schema-delta.ts:260  [await-in-loop]  for (const c of cols) if (!was.includes(c)) addedColumns.push(`${table}.${c}`);
+  OUTSIDE  packages/server/src/db/schema-delta.ts:309  [await-in-loop]  for (const name of Object.keys(c.cols)) {
+  OUTSIDE  packages/server/src/db/schema-delta.ts:342  [await-in-loop]  for (const table of new Set([...Object.keys(before), ...Object.keys(after)])) {
+  OUTSIDE  packages/server/src/db/schema-delta.ts:397  [await-in-loop]  for (const suffix of ['', '-wal', '-shm']) fs.rmSync(scratch + suffix, { force: true });
+  OUTSIDE  packages/server/src/export/assemble.ts:72  [await-in-loop]  for (const entity of entities) {
+  OUTSIDE  packages/server/src/export/assemble.ts:97  [await-in-loop]  for (const entity of entities) {
+  OUTSIDE  packages/server/src/export/package-builder.ts:202  [await-in-loop]  for (const r of reflections) {
+  OUTSIDE  packages/server/src/export/package-builder.ts:248  [await-in-loop]  for (const v of SUPPORTED_FORMAT_VERSIONS) {
+  OUTSIDE  packages/server/src/export/package-builder.ts:268  [await-in-loop]  for (let i = 0; i < 3; i++) {
+  OUTSIDE  packages/server/src/export/transport-claude-ai.ts:87  [await-in-loop]  for (const fileId of kbFileIds) {
+  OUTSIDE  packages/server/src/export/transport-claude-ai.ts:115  [await-in-loop]  for (const entity of manifest.entities || []) {
+  OUTSIDE  packages/server/src/export/transport-claude-ai.ts:117  [await-in-loop]  for (const note of entity.field_notes) {
+  OUTSIDE  packages/server/src/export/transport-claude-code.ts:50  [await-in-loop]  for (const entity of manifest.entities || []) {
+  OUTSIDE  packages/server/src/export/transport-claude-code.ts:107  [await-in-loop]  for (const entity of manifest.entities || []) {
+  OUTSIDE  packages/server/src/export/transport-claude-code.ts:109  [await-in-loop]  for (const note of entity.field_notes) {
+  OUTSIDE  packages/server/src/export/transport-claude-code.ts:122  [await-in-loop]  for (const { entityName, note } of approvedNotes) {
+  OUTSIDE  packages/server/src/export/transport-claude-code.ts:137  [await-in-loop]  for (const name of kbFileNames) {
+  OUTSIDE  packages/server/src/import/claude-ai-parser.ts:93  [await-in-loop]  for (const msg of conv.chat_messages) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:75  [await-in-loop]  for (const entry of entries) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:88  [await-in-loop]  for (const proj of parsed) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:94  [await-in-loop]  for (const doc of docs) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:135  [await-in-loop]  for (const el of parsed) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:164  [await-in-loop]  for (const container of containers) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:184  [await-in-loop]  for (const [projUuid, memValue] of Object.entries(container.project_memories)) {
+  OUTSIDE  packages/server/src/import/claude-ai-zip.ts:204  [await-in-loop]  for (const conv of parsed) {
+  OUTSIDE  packages/server/src/import/entity-guess.ts:341  [await-in-loop]  for (let i = 0; i < words.length; i++) {
+  OUTSIDE  packages/server/src/import/entity-guess.ts:357  [await-in-loop]  while (kept.length && /^(?:and|&|[-,;:])$/i.test(kept[kept.length - 1].replace(/[,;:]+$/, ''))) {
+  OUTSIDE  packages/server/src/import/entity-guess.ts:412  [await-in-loop]  for (const match of window.matchAll(pattern)) {
+  OUTSIDE  packages/server/src/import/entity-guess.ts:426  [await-in-loop]  for (const hit of hits) {
+  OUTSIDE  packages/server/src/import/entity-guess.ts:453  [await-in-loop]  for (const match of window.matchAll(pattern)) {
+  OUTSIDE  packages/server/src/import/klatch-import.ts:87  [await-in-loop]  for (const e of entries) byName.set(e.entryName, e);
+  OUTSIDE  packages/server/src/import/parser.ts:220  [await-in-loop]  for (const block of content) {
+  OUTSIDE  packages/server/src/import/parser.ts:279  [await-in-loop]  for (const block of content) {
+  OUTSIDE  packages/server/src/import/parser.ts:344  [await-in-loop]  for (const event of events) {
+  OUTSIDE  packages/server/src/import/parser.ts:506  [await-in-loop]  for (let i = 0; i < sorted.length; i++) {
+  OUTSIDE  packages/server/src/import/parser.ts:514  [await-in-loop]  for (let b = 0; b < boundaryIndices.length; b++) {
+  OUTSIDE  packages/server/src/import/parser.ts:533  [await-in-loop]  for (const event of turnEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:650  [await-in-loop]  for (const e of rawEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:660  [await-in-loop]  for (const e of conversationEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:667  [await-in-loop]  for (const e of conversationEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:688  [await-in-loop]  for (const e of rawEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:704  [await-in-loop]  for (const turn of turns) {
+  OUTSIDE  packages/server/src/import/parser.ts:705  [await-in-loop]  for (const a of turn.artifacts || []) {
+  OUTSIDE  packages/server/src/import/parser.ts:712  [await-in-loop]  for (const event of conversationEvents) {
+  OUTSIDE  packages/server/src/import/parser.ts:720  [await-in-loop]  for (const [m, count] of modelCounts) {
+  OUTSIDE  packages/server/src/import/parser.ts:805  [await-in-loop]  for (let i = files.length - 1; i >= 0; i--) {
+  OUTSIDE  packages/server/src/import/parser.ts:827  [await-in-loop]  for (const line of content.split('\n')) {
+  OUTSIDE  packages/server/src/import/session-scanner.ts:189  [await-in-loop]  for (const entry of extra.split(path.delimiter)) {
+  OUTSIDE  packages/server/src/import/session-scanner.ts:199  [await-in-loop]  for (const root of roots) {
+  OUTSIDE  packages/server/src/routes/models.ts:58  [await-in-loop]  for (const [level, info] of Object.entries(caps.effort)) {
+P2: REFUTED — see the sites above
+
+==============================================================================
+P3 — the seven streamClaude* call sites, graded on the user-row property
+==============================================================================
+call sites found (definitions excluded): 7   (his figure: 7)
+  packages/server/src/routes/files.ts:189  ->  USER-ROW
+      handler: app.post('/channels/:channelId/files', async (c) => { @87  extent [87, 217)
+      user insert: :155   first assistant insert: :178
+  packages/server/src/routes/files.ts:200  ->  USER-ROW
+      handler: app.post('/channels/:channelId/files', async (c) => { @87  extent [87, 217)
+      user insert: :155   first assistant insert: :178
+  packages/server/src/routes/messages.ts:126  ->  USER-ROW
+      handler: app.post('/channels/:channelId/messages', async (c) => { @85  extent [85, 194)
+      user insert: :115   first assistant insert: :117
+  packages/server/src/routes/messages.ts:150  ->  USER-ROW
+      handler: app.post('/channels/:channelId/messages', async (c) => { @85  extent [85, 194)
+      user insert: :115   first assistant insert: :117
+  packages/server/src/routes/messages.ts:187  ->  USER-ROW
+      handler: app.post('/channels/:channelId/messages', async (c) => { @85  extent [85, 194)
+      user insert: :115   first assistant insert: :117
+  packages/server/src/routes/messages.ts:407  ->  NO-USER-ROW
+      handler: app.post('/channels/:channelId/regenerate', async (c) => { @377  extent [377, 453)
+      user insert: none   first assistant insert: :401
+  packages/server/src/routes/messages.ts:443  ->  NO-USER-ROW
+      handler: app.post('/channels/:channelId/regenerate', async (c) => { @377  extent [377, 453)
+      user insert: none   first assistant insert: :401
+
+P3 split: 5 with a preceding user row, 2 without   (registered: 5 / 2)
+P3: AS REGISTERED — my hand-read reproduces
+
+==============================================================================
+P4 — every insertMessage(..., 'assistant') site in the package
+==============================================================================
+assistant-insert sites: 7
+  packages/server/src/db/queries.ts:418  ->  NO-ROUTE   handler (none)
+  packages/server/src/routes/files.ts:178  ->  USER-ROW   handler @87
+  packages/server/src/routes/messages.ts:117  ->  USER-ROW   handler @85
+  packages/server/src/routes/messages.ts:142  ->  USER-ROW   handler @85
+  packages/server/src/routes/messages.ts:177  ->  USER-ROW   handler @85
+  packages/server/src/routes/messages.ts:401  ->  NO-USER-ROW   handler @377
+  packages/server/src/routes/messages.ts:442  ->  NO-USER-ROW   handler @377
+
+P4 sites with no preceding user row in their handler: 3   (registered: 2)
+  packages/server/src/db/queries.ts:418  [NO-ROUTE]
+  packages/server/src/routes/messages.ts:401  [NO-USER-ROW]
+  packages/server/src/routes/messages.ts:442  [NO-USER-ROW]
+P4: MISSED — see the list above; my sentence to Daedalus would have under-counted
+
+==============================================================================
+END
+==============================================================================
