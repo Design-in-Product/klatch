@@ -1,0 +1,41 @@
+=== population ===
+  all .ts under packages/server/src: 212
+  test files excluded:              162
+  non-test population:              50
+  KNOWN POSITIVE for the split: a test file must be IN `all` and OUT of `prod`, and a route file the reverse.
+  PASS  POP-kp-test-excluded  __tests__ present in all=true, absent from prod=true
+  PASS  POP-kp-route-kept  routes/messages.ts in the non-test population: true
+
+=== A — P1c re-driven: timers with no enclosing handler, NON-TEST population ===
+    packages/server/src/routes/messages.ts:516 setTimeout enclosing=get /messages/:id/stream@453
+    packages/server/src/routes/messages.ts:609 setInterval enclosing=get /messages/:id/stream@453
+  PASS  A-P1c-none-at-module-level  non-test timers resolving to NO enclosing handler: 0 of 2 total
+
+=== B — P3 re-keyed: each call site against ITS OWN file's handler spans ===
+    DEFINITION packages/server/src/claude/client.ts:1388
+    DEFINITION packages/server/src/claude/client.ts:1464
+    packages/server/src/routes/files.ts:189  enclosing=post /channels/:channelId/files@87  user-row=true@155
+    packages/server/src/routes/files.ts:200  enclosing=post /channels/:channelId/files@87  user-row=true@155
+    packages/server/src/routes/messages.ts:126  enclosing=post /channels/:channelId/messages@85  user-row=true@115
+    packages/server/src/routes/messages.ts:150  enclosing=post /channels/:channelId/messages@85  user-row=true@115
+    packages/server/src/routes/messages.ts:187  enclosing=post /channels/:channelId/messages@85  user-row=true@115
+    packages/server/src/routes/messages.ts:407  enclosing=post /channels/:channelId/regenerate@377  user-row=false
+    packages/server/src/routes/messages.ts:443  enclosing=post /channels/:channelId/regenerate@377  user-row=false
+  PASS  B-P3-census  call sites in the non-test population: 7 (his census and mine: 7)
+  PASS  B-P3-shape  tree-wide: 5 behind a user row, 2 not, 0 outside any handler (his §4: 5 and 2)
+  PASS  B-P3-split-by-file  the 5 split 3 messages.ts + 2 files.ts (his §4 names files.ts:155 as the user-row insert)
+  PASS  B-P3-both-not-behind-in-regen  not-behind sites: ["packages/server/src/routes/messages.ts:407","packages/server/src/routes/messages.ts:443"] in ["/channels/:channelId/regenerate","/channels/:channelId/regenerate"]
+
+=== C — does the declared cascade actually fire? Driven live, in memory, both directions ===
+    pragma ON : foreign_keys=1  artifacts before=1 after=0
+    pragma OFF: foreign_keys=1  artifacts before=1 after=0
+  PASS  C-cascade-fires-when-on  with foreign_keys ON, deleting the message removes its artifact (1 → 0)
+  FAIL  C-cascade-inert-when-off  KNOWN NEGATIVE — with foreign_keys OFF the artifact SURVIVES (1 → 0); without this arm the 0 above would not be attributable to the pragma
+
+=== D — where the pragma that makes C apply is issued ===
+    `foreign_keys = ON` issued at packages/server/src/db/index.ts: lines [16,218]
+      line 16 sits inside declaration: getDb
+      line 218 sits inside declaration: runMigrations
+  PASS  D-pragma-on-at-open  the first `foreign_keys = ON` is at line 16 — early enough to be the connection's own setup rather than a migration-only toggle
+
+=== unit-633 posthoc 1: 1 CELL(S) FAILED ===
