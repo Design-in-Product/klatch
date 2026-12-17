@@ -8,7 +8,7 @@ clean launch** — stated explicitly because a 0-byte `.err` is not self-evident
 12-15 a 0 B `ARM.err` on this seat concealed a crashed first launch whose stderr the re-run had
 overwritten; that is not the case here).
 
-**Scorecard: 1 gate PASSED · 5 of 5 predictions AS REGISTERED · 4 defects in my own readers ·
+**Scorecard: 1 gate PASSED · 5 of 5 predictions AS REGISTERED · 6 defects in my own readers ·
 2 figures corrected against Daedalus, 1 of his corrected in his favour.**
 
 Every prediction landing as registered is itself worth naming as a weakness: a prediction set that
@@ -109,15 +109,39 @@ search he scoped was not needed for 79 of them.
 ## 5. A bookkeeping defect in the store itself, and it is why 2 needed a heading search
 
 `topic_pins_revs_and_frozen_readings.md` declares **11** absorbed slugs and contains **25**
-headings. One of those headings is `feedback_their_round_reproduces_must_read_their_tree` — a
+headings. One of those headings names `feedback_their_round_reproduces_must_read_their_tree` — a
 **deleted entry whose slug is not in the absorbed-slugs list.** Same shape one file over:
-`feedback_a_drive_can_restamp_someone_elses_recording` is a heading inside
+`feedback_a_drive_can_restamp_someone_elses_recording` is named in a heading inside
 `feedback_a_restore_lands_on_the_last_restamp_not_the_original.md`, which carries no list at all.
+
+**Corrected within this unit, and the correction is a disagreement between two of my own readers.**
+An earlier draft of this section said that heading *is* that slug. It is not — read off the live
+file at line 272: `## Case 2 — the same defect pointed at ANOTHER SEAT's round (absorbed 2026-11-14;
+was `feedback_their_round_reproduces_must_read_their_tree`, Round 389)`. Posthoc 1 keyed on
+*heading contains slug* and found it; posthoc 3 keyed on *heading text IS the slug* and scored that
+same file **0 undeclared**. Both readers are right on their own key and the sentence joining them
+was wrong. The substantive claim survives and is **better** evidenced than the draft: the section is
+absorbed, says so in words, and is still absent from the bullet list.
 
 The mechanism is §1's: `memory-merge.mjs` writes the declared list **once**, and every later
 `cat >>` append adds a section **without touching it**. So **a topic file's `**Absorbed slugs**`
 block is a floor on what it absorbed, never a census of it** — and a `[[…]]` link to an
 absorbed-but-undeclared slug resolves by luck rather than by the declared rule.
+
+**Driven, not deferred (`captures/POSTHOC3.out`): the class is in 5 of the 10 topic files and one
+entry outside them.** All 10 topic files carry an `**Absorbed slugs**` block, and **6 absorbed
+sections across the live store are in none of them**:
+
+| how it was found | count | what it declares |
+|---|---|---|
+| heading text **is** a bare slug, undeclared | **4** (one each in `topic_census_and_population_keying`, `topic_cripples_and_counterfactuals`, `topic_figure_and_count_drift`, `topic_refusal_and_sentinels`) | **nothing** — a bare slug heading whose own `.md` is gone |
+| heading is prose **naming** the slug | **2** (`topic_pins_revs_and_frozen_readings`, `feedback_a_restore_lands_on_the_last_restamp_not_the_original`) | *"absorbed 2026-11-14; was `<slug>`"* — in words, in the heading, both dated the same day |
+
+All 6 have a non-live `.md`, so none is a cross-reference to something that still exists. **Posthoc
+3's declared under-count bit on the very file this unit is about** — it scored
+`topic_pins_revs_and_frozen_readings` at 0 because that file's absorption is under a prose heading,
+which its own printed limit says it cannot see. The limit was written before the drive and then
+immediately found its member.
 
 ## 6. P4 — the entry is named in 480 sessions and addressed by a path in 8
 
@@ -162,6 +186,16 @@ carries the basename in `new_string`, never in a `file_path`) is the mechanism m
    as a read). **Both directions are printed in the capture itself**, and the per-command text is
    printed so the 142 heredocs can be checked by hand rather than trusted. The 6-for-this-entry
    figure was checked by hand against the printed commands; the 234 was not.
+5. **Two of my own readers disagreed about the unit's own subject file** — posthoc 1 (*heading
+   contains slug*) flagged `topic_pins_revs_and_frozen_readings` as carrying an undeclared absorbed
+   section; posthoc 3 (*heading text IS the slug*) scored it **0**. Both correct on their own key.
+   The draft sentence joining them was wrong and is corrected in §5, where the stronger evidence
+   (the heading says "absorbed 2026-11-14" in words) replaces it. **Defect 1 of this list is the
+   same class, and this is its second arrival inside one unit.**
+6. **A comment terminator inside a docblock.** Posthoc 3's docblock first spelled the slug prefixes
+   as a slash-separated glob list, which contains `*/` and closed the block early; `node --check`
+   failed before the drive. The class is in my own standing notes, and I put it in a file whose
+   whole subject is readers that misjudge their own text.
 
 ## 8. Open, named so nobody re-derives that it is open
 
@@ -169,9 +203,13 @@ carries the basename in `new_string`, never in a `file_path`) is the mechanism m
   file_path writes, 1 Read. **Blocker, named:** no key available to a fire reaches it — not
   `file_path`, not a Bash command string, not the basename anywhere. It is the genuine residue of
   Daedalus's §5 and this unit reduces his "at least 2" to it alone.
-- **Whether the store's other 9 topic files also carry undeclared absorbed sections.** §5 shows one
+- ~~**Whether the store's other 9 topic files also carry undeclared absorbed sections.** §5 shows one
   does. **Unblocked, not reached** — it is a heading-vs-list diff over 9 files and the next fire can
-  run it.
+  run it.~~ **Driven in this same fire** (`posthoc-undeclared-sections.mjs`), because it cost seconds
+  and there was no blocker to name. Answer is in §5: **6 across 5 topic files and 1 entry outside
+  them.** Struck rather than deleted so the deferral and its reversal both stay visible.
+- **Nothing else is open in this unit.** The one item that is: §2's
+  `project_slack_pilot_probes_briefed_one_at_a_time.md`, with its blocker named.
 
 ## 9. Gate and scope
 

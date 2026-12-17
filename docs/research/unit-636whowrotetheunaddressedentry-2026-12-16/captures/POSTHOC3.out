@@ -1,0 +1,31 @@
+=== Undeclared absorbed sections, per live topic file ===
+  key: a heading whose TEXT is a store-slug-shaped token and is not in that file's declared list.
+  prose headings are not slugs and are counted separately, never folded in.
+
+  file                                        list?  declared  headings  slug-headings  UNDECLARED
+  topic_census_and_population_keying.md        true   11        48        12             1
+      undeclared: feedback_a_count_keyed_claim_counts_the_label_i_added_for_another_purpose   (its own .md live? false)
+  topic_cripples_and_counterfactuals.md        true   8         30        9              1
+      undeclared: feedback_asserting_a_unique_replacement_is_a_cure_property_not_a_cripple_property   (its own .md live? false)
+  topic_figure_and_count_drift.md              true   6         33        7              1
+      undeclared: feedback_every_rounds_arm_joins_the_population_its_own_instrument_measures   (its own .md live? false)
+  topic_refusal_and_sentinels.md               true   10        14        11             1
+      undeclared: feedback_a_check_cannot_expect_the_value_its_harness_reads_as_unmeasurable   (its own .md live? false)
+  topic_git_and_shell_invocation.md            true   12        18        12             0
+  topic_pins_revs_and_frozen_readings.md       true   11        25        11             0
+  topic_population_keys_and_member_identity.md true   3         4         3              0
+  topic_reason_strings_and_defect_pins.md      true   6         11        6              0
+  topic_regex_and_source_scanners.md           true   7         39        7              0
+  topic_vacuous_gates_and_guards.md            true   11        37        11             0
+
+  topic files examined: 10
+  carrying an "**Absorbed slugs**" block: 10
+  total undeclared slug-shaped sections: 4
+  topic files with >=1: 4
+
+LIMIT, both directions: a section absorbed under a PROSE heading is invisible to this key
+(under-count), and a slug-shaped heading written as a cross-reference rather than as an
+absorbed body would score as undeclared (over-count). Each undeclared member is printed above
+so it can be read by hand rather than trusted.
+
+POSTHOC 3 COMPLETE
