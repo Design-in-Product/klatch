@@ -1,0 +1,75 @@
+clock: Wed Dec 16 17:31:38 PST 2026
+  argus      transcripts naming a store path:   10
+  calliope   transcripts naming a store path:   20
+  daedalus   transcripts naming a store path:  178
+  iris       transcripts naming a store path:    6
+  theseus    transcripts naming a store path:  167
+
+====================================================================================
+(A) THE 86 NAMED-BUT-ABSENT ENTRIES — write-class records split PER SEAT
+====================================================================================
+entries that no longer exist: 86
+of those, how many each seat WROTE at least once:
+   argus         1
+   calliope      1
+   daedalus     58
+   iris          1
+   theseus      53
+
+THE THREE ROWS THAT PROMPTED THIS, read at seat grain:
+── feedback_argus_push_target_is_head_colon_main.md
+     argus      writes  1 · reads  0 · tools [Write] · first write 10/25/2026, 09:08:00
+     daedalus   writes  0 · reads  2 · tools [Read]
+── feedback_calliope_push_target_is_head_colon_main.md
+     calliope   writes  1 · reads  0 · tools [Write] · first write 10/23/2026, 21:43:09
+     daedalus   writes  0 · reads  2 · tools [Read]
+── feedback_iris_push_target_is_head_colon_main.md
+     daedalus   writes  0 · reads  2 · tools [Read]
+     iris       writes  1 · reads  0 · tools [Write] · first write 10/21/2026, 07:25:24
+
+EVERY ABSENT ENTRY WITH A WRITE BY A SEAT OTHER THAN daedalus/theseus (the two Theseus counts):
+   feedback_argus_push_target_is_head_colon_main.md
+        argus      writes 1 · first 10/25/2026, 09:08:00 · tools [Write]
+   feedback_calliope_push_target_is_head_colon_main.md
+        calliope   writes 1 · first 10/23/2026, 21:43:09 · tools [Write]
+   feedback_iris_push_target_is_head_colon_main.md
+        iris       writes 1 · first 10/21/2026, 07:25:24 · tools [Write]
+   -> 3 such entries
+
+AND THE SAME QUESTION OVER THE LIVE STORE, for contrast:
+   argus      live entries written at least once:    1
+   calliope   live entries written at least once:    4
+   daedalus   live entries written at least once:   96
+   iris       live entries written at least once:    1
+   theseus    live entries written at least once:   78
+
+====================================================================================
+(B) THE 2x2 — originSessionId present/absent AGAINST write-class record present/absent
+====================================================================================
+                               write-class record   no write-class record
+  originSessionId present                 132                       0
+  originSessionId absent                    1                       2
+
+FIELD PRESENT, NO WRITE-CLASS RECORD (0):
+
+FIELD ABSENT, HAS A WRITE-CLASS RECORD (1):
+   MEMORY.md
+        writes[argus:1 calliope:6 daedalus:417 iris:1 theseus:384] reads[argus:2 calliope:5 daedalus:41 iris:1 theseus:42]
+
+FIELD ABSENT, NO WRITE-CLASS RECORD (2):
+   project_slack_pilot_probes_briefed_one_at_a_time.md
+        writes[none] reads[calliope:1]
+   topic_pins_revs_and_frozen_readings.md
+        writes[none] reads[none]
+
+VERDICT: the diagonal is NOT clean — the two properties do not coincide, so "a second write path" is not established by this correlation and the claim is withdrawn to what the per-file evidence supports.
+
+LIMIT, and it is the one that keeps this from being a mechanism proof even when the diagonal is
+clean: a clean diagonal shows the two properties COINCIDE on 135 entries. It does not show WHICH
+writer produced the field-less ones. "Something wrote them that this key cannot see" is what the
+evidence supports; naming that writer is not in reach of a transcript path key, and this unit
+does not name it.
+
+====================================================================================
+END OF POSTHOC 2
+====================================================================================
