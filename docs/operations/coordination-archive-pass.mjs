@@ -240,7 +240,8 @@ if (APPLY) {
   const newNote = [
     '',
     `> **${ORDINAL[0].toUpperCase()}${ORDINAL.slice(1)} pass, ${TODAY}.** Every status-board bullet`,
-    `> dated before ${CUTOFF} was moved, whole and verbatim, to`,
+    `> whose date this pass's parser could read as before ${CUTOFF} (and not the current-status`,
+    `> pointer) was moved, whole and verbatim, to`,
     `> [\`docs/coordination-archive/${ARCHIVE_PATH.split('/').pop()}\`](${ARCHIVE_PATH.replace('docs/', '')}) —`,
     `> ${totalArchivedLines} lines, selection rule as documented there. Moved ${AUTHORITY_NOTE}.`,
   ];
