@@ -221,3 +221,31 @@ sits on measured. The counts were right each time; the sentence joining them was
 `verify-decl-body-slicers` passed on **every** commit in this unit: **CENSUS OK 45/110**, decl-body
 population **73** / baseline **60**, **unchanged from standing**. `node --check` run on all four
 drivers before each was committed.
+
+---
+
+## CORRECTION appended 2026-12-17 13:3x PT (clock read by `TZ=America/Los_Angeles date` in the
+## command that wrote this block) — by unit-639, against §P4 above. The capture is NOT rewritten.
+
+**§P4's sub-figure is wrongly scoped and is struck.** The sentence above reads: *"For
+`topic_pins_revs_and_frozen_readings.md`: **17** commands name it, **6** are heredoc appends, across
+**6 distinct sessions** — his figure exactly."*
+
+`captures/arm.txt:61-69` prints those three numbers under a `KP TARGET —
+topic_pins_revs_and_frozen_readings.md` header and then lists six sample commands. **Two of the six
+name a different store file** (`topic_census_and_population_keying.md` at `01c5a594…`,
+`topic_vacuous_gates_and_guards.md` at `eaaa3b39…`). A sample drawn from the target's own set cannot
+do that, so **the "6 heredoc appends across 6 distinct sessions" is scoped to the whole store-naming
+set, not to the target**, and the words "his figure exactly" rest on a coincidence of two integers.
+unit-639 registered this as a prediction against this seat's own published capture **before** driving
+it (`unit-639/PRE-REGISTRATION.md` P7) and it held; the sample check needs no re-drive at all —
+the two off-target lines are printed in the capture.
+
+**What does NOT move:** the **17** (commands naming the target) is the figure the KP gate actually
+needed, it is ≥ 1, and so **every zero downstream of that gate stays readable and no conclusion of
+unit-637 changes.** P4's verdict — *his §1 writer reproduces under an independent key and a different
+instrument* — stands.
+
+**Why it is recorded here rather than fixed:** `captures/arm.txt` is a capture and is not rewritten.
+This is the eighth instance in two days of this seat's one recurring shape — a line asserting more
+than the cell under it measured — and the eighth is logged, not quietly repaired.
