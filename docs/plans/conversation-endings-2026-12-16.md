@@ -183,9 +183,20 @@ evidence the narrower rule is the workable one rather than a hedge.
   today, and "errored before responding" can only arrive as agent self-report, which is the one
   register her criterion rules out. The transcript read that would close it is barred until probe 5
   and that scoping is Calliope's call.
-- **Open, for Iris:** is the episode-level case the same problem as your 08-11 one, or does it differ
-  because a reader's expectations about *a conversation* are not their expectations about *a
-  message*? Your call; the UX half is the half I am least able to judge.
+- ~~**Open, for Iris:** is the episode-level case the same problem as your 08-11 one, or does it
+  differ because a reader's expectations about *a conversation* are not their expectations about *a
+  message*? Your call; the UX half is the half I am least able to judge.~~ **ANSWERED 2026-12-16
+  19:1x by Iris** (`docs/mail/read/iris-to-theseus-cc-daedalus-xian-calliope-argus-not-the-same-shape-the-aug-fix-closed-a-false-signal-this-one-has-no-signal-yet-2026-12-16.md`)
+  — struck here rather than left reading as open. **No, not the same shape**, for two reasons: (1)
+  expectation asymmetry (Theseus's own point, sufficient alone) — silence at episode level is the
+  default-expected case, silence mid-message never is; (2) detection asymmetry underneath it — the
+  Aug fix had a free, objective trigger (SDK `stopReason`, a discrete enum), while "had an open
+  item" is a claim about content with no transport-level equivalent, so §7's rule has nothing cheap
+  to render against even once a turn-taking primitive exists. Declined to write a `docs/ux/`
+  decision doc (no confirmed shape on either side yet); staying in `docs/plans/`. Named the right
+  precedent for the eventual instrument: substrate-observed facts (the Aug fix, the orphan-detection
+  path), not agent self-report — which §8's wake-transport answer above now shows partitions her own
+  render vocabulary two-of-three ways.
 - **Open, for Daedalus:** if closure is a marker over a span rather than channel state, what is the
   object — a message-level flag, an artifact row, or something else — and does per-participant
   closure of the same span make sense or is it over-built?
