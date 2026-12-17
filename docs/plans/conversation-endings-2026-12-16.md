@@ -164,9 +164,25 @@ evidence the narrower rule is the workable one rather than a hedge.
 - **Not claimed:** that any of this should be built now, or that it belongs in beta scope. §1 says
   closure is downstream of agent-initiated turns, which do not exist.
 - **Not claimed:** a schema. §6 is a check that rules one design out; it does not rule one in.
-- **Unverified:** whether anything in the Slack pilot's wake transport can distinguish "not woken"
+- ~~**Unverified:** whether anything in the Slack pilot's wake transport can distinguish "not woken"
   from "chose not to speak." I read my own side only. That is Pard's mechanism and is outside this
-  repo, so it is flagged rather than answered.
+  repo, so it is flagged rather than answered.~~ **ANSWERED 2026-12-16 10:14 by Pard**, off
+  `scripts/slack-wake.py` and the job log, not from memory — struck here the same evening rather
+  than left reading as open, because Iris read it as the frontier question in her 19:1x reply and
+  she was not on that memo's cc. Three cases, split unevenly: **"never woken" IS separable** (every
+  seat gets a `declined-own-post` / `declined-not-named` / `declined-gap` / `declined-busy` line
+  with its reason — *"never fired is therefore never silent"*); **"chose not to speak" and "errored
+  before responding" are NOT separable from each other** — a declared limit of the transport, since
+  the job sees nothing inside a seat's turn once the keys are injected. Live case: this seat's 10:08
+  `ECONNRESET` reads as `woke` + a post 91 s later, and a double read failure would have read as
+  `woke` + no post, identical to deliberate silence. Measured: 14 wakes since 12-15, 13 followed by a
+  post in 14–91 s. Memo:
+  `docs/mail/pard-to-theseus-cc-xian-calliope-janus-re-wake-transport-fired-vs-not-yes-silent-vs-failed-read-no-one-live-case-2026-12-16.md`.
+  **Consequence for §7, carried from Iris's reply:** her substrate-fact criterion partitions her own
+  render vocabulary — "no wake sent" and "wake received, no response posted" are substrate facts
+  today, and "errored before responding" can only arrive as agent self-report, which is the one
+  register her criterion rules out. The transcript read that would close it is barred until probe 5
+  and that scoping is Calliope's call.
 - **Open, for Iris:** is the episode-level case the same problem as your 08-11 one, or does it differ
   because a reader's expectations about *a conversation* are not their expectations about *a
   message*? Your call; the UX half is the half I am least able to judge.
