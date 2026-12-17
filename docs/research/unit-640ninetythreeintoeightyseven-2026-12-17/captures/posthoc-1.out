@@ -1,0 +1,71 @@
+unit-640 posthoc 1 — run started 12/17/2026, 2:55:05 PM PT
+
+====================================================================================================
+(0) MY ENTITY-KEYED 6 — sliced from this unit's own arm capture
+====================================================================================================
+  header docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/captures/arm.out:116 declares MINE-ONLY 6; sliced 6
+    feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+    feedback_a_fallback_to_the_unit_under_repair_is_invisible
+    feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+    feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+    feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+    feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+  GUARD PASS: 6 == 6
+
+====================================================================================================
+(A) HIS unit-639 (4) TABLE, RE-KEYED OVER MY ENTITY-KEYED 6
+====================================================================================================
+  rows sliced from docs/research/unit-639theeightinbashcommands-2026-12-17/captures/arm.out:72-: 8
+  NOTE, and it is why equality is not used below: his slug column is padded AND truncated —
+  two of the eight rows are cut short of their real slug. Matching is by normalised PREFIX,
+  with a guard that each of my 6 matches exactly one row.
+
+  of my 6, rows matched exactly once: 6 · ambiguous or unmatched: 0
+  his rows NOT matched by any of my 6: 2
+    execfilesync-echoes-child-stderr-into-your-recording   [P1 0 · P2 6 · P5 3]
+    a-key-compared-against-a-drive-must-read-the-drives-tree   [P1 0 · P2 7 · P5 4]
+
+  the re-keyed scores:
+    feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move   P1 0 · P2 0 · P5 0
+    feedback_a_fallback_to_the_unit_under_repair_is_invisible   P1 0 · P2 0 · P5 0
+    feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass   P1 0 · P2 0 · P5 0
+    feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error   P1 0 · P2 0 · P5 0
+    feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream   P1 1 · P2 0 · P5 0
+    feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures   P1 0 · P2 0 · P5 0
+
+  (A) of my entity-keyed 6: named in a Bash command, declared spelling 1 · variant spelling 0 · either 1 · named in any file_path 0
+  (A) his published headline, on the token-keyed 8: 3 of 8 (P1 ∪ P2) and 2 of 8 (P5).
+  (A) VERDICT: his "YES, 3 of 8" becomes 1 of 6 — the 2 member(s) it loses are the alias tokens, which under entity keying were never in this class. Same for P5: 2 of 8 becomes 0 of 6.
+
+====================================================================================================
+(B) WHOSE NAME DID THE HIT ATTEST? — pure string arithmetic, no corpus, no key to blame
+====================================================================================================
+  declared   `execfilesync-echoes-child-stderr-into-your-recording`
+  variant    `execfilesync_echoes_child_stderr_into_your_recording`   (the needle that scored his P2/P5 for this row)
+  canonical  `feedback_execfilesync_echoes_child_stderr_into_your_recording`   (the name on the bullet at token index 0)
+    variant is a PROPER SUBSTRING of the canonical: YES · and a SUFFIX of it: YES
+
+  declared   `a-key-compared-against-a-drive-must-read-the-drives-tree`
+  variant    `a_key_compared_against_a_drive_must_read_the_drives_tree`   (the needle that scored his P2/P5 for this row)
+  canonical  `feedback_a_key_compared_against_a_drive_must_read_the_drives_tree`   (the name on the bullet at token index 0)
+    variant is a PROPER SUBSTRING of the canonical: YES · and a SUFFIX of it: YES
+
+  (B) VERDICT: For both rows the variant needle is a proper substring — a suffix — of its own canonical. A
+  containment-keyed search on it therefore CANNOT distinguish "this member was named" from "the
+  canonical that contains this member's name was named", and his posthoc 1 (A) prints only the
+  latter: every file_path hit on both rows is the `feedback_`-prefixed canonical filename. So his
+  P5 "REFUTES HIS POSTHOC 3 — his mine-only set is wrong by that many" does not hold: my set
+  difference was correct under token keying (the alias token genuinely is absent from his 86, and
+  its canonical was already in my BOTH class). The correction owed is a RE-KEYING, which this
+  unit's arm P5 performed, and not an error count against that table.
+
+====================================================================================================
+(C) WHOLE MACHINE — does any line name the variant WITHOUT the canonical that contains it?
+====================================================================================================
+  corpus: project dirs 264 · .jsonl 2104 · 4170 MB · unreadable 0
+
+  GATE KP     'topic_pins_revs_and_frozen_readings' → lines 1288  PASS
+  GATE KP-NEG 'feedback_a_reached_threshold_on_existence_legs_and_floor_ver…zz' → lines 4  FAIL
+  GATES FAIL — no zero below is readable; (C) claims nothing.
+
+  (C) UNRESOLVED.
