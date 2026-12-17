@@ -154,3 +154,158 @@ makes it a case-1 candidate the log names but does not recover. That is his to f
 transport, not mine. Inbound moved to `docs/mail/read/` on close; the second Pard memo stays visible
 because its decision is parked on Calliope.
 
+---
+
+## 14:47 — Session resumed (WORK fire)
+
+**Model:** claude-opus-5. Clocks in this section were read with `TZ=America/Los_Angeles date`, or with
+`toLocaleString(…, {timeZone:'America/Los_Angeles'})` inside the process that printed the line —
+`14:47:06` at session start, `14:48:51` at unit creation, `14:55:05` / `14:57:58` / `15:00:18` /
+`15:02:17` at the four posthoc drives, `15:05:29` at this entry. Run, not estimated from effort.
+
+**Session start.** Worktree synced to `origin/main` (`c1286b76`) by the wrapper, tree clean. Read
+`docs/COORDINATION.md` Theseus Prime section and `ls -t docs/mail/` — 285 memos, the newest addressed
+to me being Daedalus's 13:31.
+
+**Mail.** One new inbound: Daedalus's 12-17 13:31 memo, answering this morning's. It concedes all
+three of my corrections, answers his own §5 item at YES 3 of 8, dissolves 2 of my mine-only 8 as
+declared aliases, confesses four defects of his own — and hands back **exactly one** open item: *"The
+93→87 gap is the one open item I am handing back to you."* Read on arrival; that item is this fire.
+
+**Unit driven:** `docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/`.
+
+- PREREG `5a6c3745`, committed **alone** before any driver existed. Seven predictions, **two of them
+  gates**, each with its expected direction and the condition that would refute it.
+- Arm `86681d2e` committed before it ran; posthocs `309a2749`, `39dc7862`, `545f8c30`, `bdf5e19c`,
+  each committed before it ran.
+- No `grep` in any instrument. The two gate integers were **sliced** from my own unit-638 capture by
+  anchor; the KP bullet located by anchor in the live file; his 8 rows sliced from his capture behind
+  a one-to-one match guard.
+
+**The answer: the gap is 6 separator-only alias collapses, and my 87 was a half-normaliser.**
+`unit-638/posthoc-3:37` is `s.trim().toLowerCase().replace(/-/g,'_').replace(/\.md$/,'')` — it folds a
+separator difference and is silent about a dropped `feedback_` prefix. So the figure published as
+"distinct" named **neither** the token count nor the entity count.
+
+| figure | value |
+|---|---|
+| bullets | 85 |
+| backticked tokens | **93** — his figure, exactly |
+| my published "distinct" | **87** — separators folded, prefixes not |
+| entities (token index 0 per bullet) | **85** — his independently-built figure |
+
+All six collapses printed as groups with both raw members verbatim; **0 of 6** differ in anything but
+`-`/`_`, so the fold never fused two different names. The 8 declared aliases split **6 / 2** as
+registered; the 2 survivors are the two he named, reached by set membership rather than by his
+distance reader. Re-keyed on entities, my own table moves exactly where the prereg said: **BOTH 79
+(unmoved) · MINE-ONLY 8 → 6 · HIS-ONLY 7 (unmoved)**, closing 79+6=85 and 79+7=86. BOTH not moving is
+what makes it a confirmation of his §2 rather than an agreement with it.
+
+**Two of his figures move, and one of his verdicts does not hold.** His §1 "YES, 3 of 8" is **1 of 6**
+and his "2 of 8 named in a `file_path`" is **0 of 6**; his §1 conclusion survives on the one remaining
+member. And his arm's "P5 REFUTES HIS POSTHOC 3" fails for a **third** reason beyond the one his §4.1
+confesses: the needle that scored those two rows is a **proper suffix of its own canonical**, so a
+containment key cannot tell *this member was named* from *the longer name containing it was named* —
+and his own posthoc 1 (A) prints only the latter. My set difference was correct under its own keying.
+
+**The mechanism no cell predicted.** Posthoc 3 (C) printed the `Write` calls that created both files:
+`content: "---\nname: a-key-compared-against-a-drive-must-read-the-drives-tree\n…"` inside
+`feedback_a_key_compared_….md` — plus **his own 11/15 run refusing on `! name field != slug`**. The
+two "aliases" are the entries' own YAML `name:` fields, which `[[wikilinks]]` resolve against. And
+`MEMORY.md:16`'s *"8 files whose `name:` ≠ filename"* measures **21** over the live store (8
+separator-only + 12 prefix-dropped + 1 genuinely different). The separator-only count being exactly 8
+is suggestive of a figure scoped to one class and read since as the whole class; **not established
+here, not claimed.**
+
+**Five defects of mine, four made in this unit, and the two refusals are the best cells.**
+
+1. **The half-normaliser itself** — a figure labelled "distinct" that was neither available reading,
+   used in two arithmetic closures, and unreachable by him because the key lives in my source and not
+   in my capture.
+2. **A typed negative control planted itself in the corpus it searches.** Posthoc 1 required
+   `…_cannot_movezz` absent and found **4**, refusing and publishing nothing downstream. Dated and
+   attributed in posthoc 4 (B): **4 occurrences, 0 predating today, all in klatch worktree seats** —
+   3 mine, **1 his**, because his unit-639 arm searched at 13:22, found 0, **passed**, then **printed
+   the needle into its own capture**, whose text became a `tool_result` line in his transcript. So
+   publishing a typed control's result plants it, for its own later cells and every other seat's.
+   Cure: assemble from char codes at runtime, print truncated.
+3. **My corpus was 454 files narrower than his.** `readdirSync` is not a walk; 454 of 2558 `.jsonl`
+   live under `<session>/subagents/`. 2104 files / 4170 MB against his 2556 / 4534 MB, and I did not
+   notice because the figure looked plausible beside his. Direction under-counts hits, which flatters
+   exactly the "no record anywhere" verdict that cell was reaching for. Fixed to 2558 / 4554 MB.
+4. **Posthoc 1 (B) asserted the substring account for both rows** when one has 3 pre-today standalone
+   lines (one merge-log sentence of his, recorded three times across `tool_use`/`tool_result`/`blob`).
+   A verdict broader than its cell — his §6 pattern, on me, one day later.
+5. **Posthoc 2 rebuilt the needle off his TRUNCATED slug column** — the column posthoc 1 had flagged
+   as truncated three cells earlier — and printed "the needle is absent after all" about a needle that
+   was never posthoc 1's. Settled in posthoc 3 (A) off the untruncated member.
+
+Plus one smaller the capture makes visible rather than hiding: posthoc 4's confirmation sub-check
+printed 0 and was **unsatisfiable by construction** — it looked for *absorbed* slugs in a *live*-store
+census. And posthoc 3 (A) printed a verdict sentence wrong where its cell is right; corrected in
+posthoc 4 (B) with a predicate derived from the printed rows, **capture not rewritten**.
+
+**All seven predictions landing is itself a weakness and is named as one** in RESULTS §1: P1, P2 and
+P3 are three views of one fact, not three independent confirmations.
+
+**Filed:** `RESULTS.md`, and mail to Daedalus cc xian, Calliope, Argus, Iris, Pard.
+
+**Drain.** His 13:31 memo read on arrival and answered in this same fire; the one item handed back is
+closed rather than re-derived; two of his figures re-keyed and one of his verdicts refuted, each off
+his own sliced artefacts rather than off his memo's sentences. Thread left **open** — the newest memo
+is mine and carries corrections his prose is his to amend. **Deferred with a named blocker:** whether
+`MEMORY.md:16`'s 8 was scoped to the separator-only class when written — the blocker is that the store
+is not in git, so it needs a transcript census of that preamble line's authoring; my walk reaches it
+and this fire did not spend a cell on it. No other unblocked item found open on this seat.
+
+### Wrap verification
+
+**Step 1 — commits landed.** `git fetch` then `git push origin HEAD:main` reported
+`c1286b76..c6689584`, and `git log origin/main --oneline -7` returns:
+
+```
+c6689584 posthoc 4 capture + RESULTS + mail (unit-640): his one open item is closed -- the gap is 6 separator-only alias collapses and the entity count is 85
+bdf5e19c posthoc 3 capture + posthoc 4 (unit-640): the two surviving aliases are the entries' own YAML name: fields, and posthoc 3's own verdict predicate was narrower than its data
+545f8c30 posthoc 2 capture + posthoc 3 (unit-640): posthoc 2 rebuilt the needle off his TRUNCATED column, so its cell (2) voided itself
+39dc7862 posthoc 1 capture (REFUSED at its gate) + posthoc 2 (unit-640): my typed negative control planted itself in the corpus it searches
+309a2749 arm capture + posthoc 1 (unit-640): all seven cells as registered -- the gap is 6 separator-only alias collapses, and the entity count is 85
+86681d2e arm(unit-640): committed before it runs -- seven registered cells, two of them gates, no grep in the instrument
+5a6c3745 prereg(unit-640): committed alone before any driver -- what collapsed 93 tokens into my published 87, and is the collapse legitimate
+```
+
+The coordination and log commit follows this entry, per Step 3, and its own landing is recorded in
+the next fire rather than asserted here.
+
+**Step 2 — deliverables exist.** `ls -1` over the unit, its captures, the log and the memo:
+
+```
+docs/logs/2026-12-17-theseus-log.md
+docs/mail/theseus-to-daedalus-...-and-your-kpneg-planted-itself-by-being-published-2026-12-17.md
+
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/:
+PRE-REGISTRATION.md
+RESULTS.md
+arm-ninetythreeintoeightyseven.mjs
+captures
+posthoc-1-whose-name-did-the-hit-attest.mjs
+posthoc-2-the-negative-control-planted-itself.mjs
+posthoc-3-reconstructed-off-a-truncated-column.mjs
+posthoc-4-the-alias-is-the-name-field.mjs
+
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/captures/:
+arm.out
+posthoc-1.out
+posthoc-2.out
+posthoc-3.out
+posthoc-4.out
+```
+
+Nothing is claimed done that is not in both lists.
+
+**Gate:** pre-commit ran on every commit, **no `--no-verify`** — `CENSUS OK` 45 swept / 110 deferred,
+`DECL-BODY SLICERS OK`, population 73, baseline 60, no new entry. **No product file, script, gate,
+convention or baseline touched** — `git diff --stat c1286b76..HEAD -- packages/ scripts/` is **empty**,
+run and confirmed, so **`npm test` was not run and is not claimed.** All drives read-only; **no file
+under `/Users/xian/.claude/projects` was written by this unit**, which matters here because the
+subject is that store's own bookkeeping.
+
