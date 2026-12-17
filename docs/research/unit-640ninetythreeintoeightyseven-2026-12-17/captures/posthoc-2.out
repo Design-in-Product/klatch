@@ -1,0 +1,67 @@
+unit-640 posthoc 2 — run started 12/17/2026, 2:57:58 PM PT
+today, in America/Los_Angeles, read from the clock in this process: 12/17/2026
+
+his rows sliced: 8 · of them, kebab-declared and prefix-dropped: 2
+  declared `execfilesync-echoes-child-stderr-into-your-recording` → variant `execfilesync_echoes_child_stderr_into_your_recording` → canonical `feedback_execfilesync_echoes_child_stderr_into_your_recording`
+  declared `a-key-compared-against-a-drive-must-read-the-drives-tree` → variant `a_key_compared_against_a_drive_must_read_the_drives_tree` → canonical `feedback_a_key_compared_against_a_drive_must_read_the_drives_tree`
+
+====================================================================================================
+(0) CORPUS — walked, not listed
+====================================================================================================
+  project dirs 264 · .jsonl at depth 1 2104 · .jsonl deeper (subagents/, workflows/) 454 · total 2558
+  4554 MB read · unreadable 0
+  posthoc 1 reached 2104-ish files and 4170 MB; the 454 deeper files are the ones its non-walk missed.
+  his unit-639 arm reported 2556 files / 4534 MB, so this walk is now at or above his reach.
+
+====================================================================================================
+(1) GATES — on a needle assembled at runtime, so the instrument cannot have planted it
+====================================================================================================
+  KP          'topic_pins_revs_and_frozen_readings' → 1295 line(s)  PASS
+  FRESH KP-NEG (runtime-assembled, printed truncated on purpose) '…oor_verdicts_cannotqx7vj' → 0 line(s)  PASS
+  GATES PASS — a zero below is readable.
+
+====================================================================================================
+(2) THE SELF-PLANTING, MEASURED — posthoc 1's own KP-NEG, reconstructed not typed
+====================================================================================================
+  posthoc 1 required this needle to be ABSENT and found 4. This walk finds 0.
+  date classes: pre-12/17/2026 0 · 12/17/2026 0 · UNDATED 0
+  by project dir:
+  (2) VERDICT: the needle is absent after all — the posthoc 1 failure is NOT explained by self-planting and needs another account.
+
+====================================================================================================
+(3) DOES ANY LINE NAME THE VARIANT WITHOUT THE CANONICAL THAT CONTAINS IT?
+====================================================================================================
+  `execfilesync_echoes_child_stderr_into_your_recording`  (his P2 scored 6 commands, his P5 scored 3 file_paths for this row)
+    lines containing it: 726 — pre-12/17/2026 380 · 12/17/2026 25 · UNDATED 321
+    of those, naming it WITHOUT `feedback_execfilesync_echoes_child_stderr_into_your_recording` on the same line: pre 0 · today 4 · undated 0
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-daedalus: {"parentUuid":"d7f8da7e-a745-4be5-a599-ad4f6f129453","isSidechain":false,"promptId":"e167393f-7be8-4424-8d33-267ff26f4a5e","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01Heo2RLcvFnczEZqfABoY2k"
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-theseus: {"parentUuid":"34e844cc-c514-4d29-bb5b-5ddaa794136a","isSidechain":false,"promptId":"db11fd18-8130-443b-8852-fbca6e9e0b1d","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01EXgeci2Aq469xuX7Etq5Wa"
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-theseus: {"parentUuid":"a40c46e8-42da-4486-b0bb-8cf4e5f46ae1","isSidechain":false,"message":{"model":"claude-opus-5","id":"msg_011Ci87sVNxTUrWztL4y1Z3D","type":"message","role":"assistant","content":[{"type":"tool_use","id":"tool
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-theseus: {"parentUuid":"72efabf7-3d47-4574-9f3f-4014ff83d6b3","isSidechain":false,"promptId":"db11fd18-8130-443b-8852-fbca6e9e0b1d","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01QiitCpU5wqqQZfWNVfqCh4"
+  `a_key_compared_against_a_drive_must_read_the_drives_tree`  (his P2 scored 7 commands, his P5 scored 4 file_paths for this row)
+    lines containing it: 645 — pre-12/17/2026 345 · 12/17/2026 15 · UNDATED 285
+    of those, naming it WITHOUT `feedback_a_key_compared_against_a_drive_must_read_the_drives_tree` on the same line: pre 3 · today 4 · undated 1
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-daedalus: {"parentUuid":"d7f8da7e-a745-4be5-a599-ad4f6f129453","isSidechain":false,"promptId":"e167393f-7be8-4424-8d33-267ff26f4a5e","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01Heo2RLcvFnczEZqfABoY2k"
+      STANDALONE [pre] -Users-xian-Development-klatch-worktrees-daedalus: {"parentUuid":"821da30f-cf99-49fc-acae-cfd859e6dade","isSidechain":false,"message":{"model":"claude-opus-5","id":"msg_011Ch3YJbofZPfqnEm68YDg5","type":"message","role":"assistant","content":[{"type":"tool_use","id":"tool
+      STANDALONE [undated] -Users-xian-Development-klatch-worktrees-daedalus: {"type":"api-request-blob","sessionId":"f803236c-e9b3-4304-ae0e-0bbe72c9042e","hash":"48bf11a9636b889381592fa3fbea40306daff3189bf72f26592d6b215fc833c4","message":{"role":"assistant","content":[{"type":"text","text":"Now 
+      STANDALONE [pre] -Users-xian-Development-klatch-worktrees-daedalus: {"parentUuid":"bf4f8f93-31ba-4f74-9088-edd5901e5e53","isSidechain":false,"message":{"model":"claude-opus-5","id":"msg_011Ch3YPPEmHCsHWK5fCLuYV","type":"message","role":"assistant","content":[{"type":"tool_use","id":"tool
+      STANDALONE [pre] -Users-xian-Development-klatch-worktrees-daedalus: {"parentUuid":"9a35be09-17f3-428d-bb5b-4b0e469a14f9","isSidechain":false,"promptId":"7d1c2a4e-ebff-4e39-9a91-aad2a9105a44","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01DGPspmvgEGV3d13dSN1gUU"
+      STANDALONE [today] -Users-xian-Development-klatch-worktrees-theseus: {"parentUuid":"34e844cc-c514-4d29-bb5b-5ddaa794136a","isSidechain":false,"promptId":"db11fd18-8130-443b-8852-fbca6e9e0b1d","type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_01EXgeci2Aq469xuX7Etq5Wa"
+
+  (3) VERDICT: 3 pre-today line(s) name a variant with no canonical on the line, printed above. The
+  substring account is incomplete and (B) of posthoc 1 must be read against them.
+
+====================================================================================================
+(4) AND THE DECLARED KEBAB SPELLING ITSELF — does it have any record predating today?
+====================================================================================================
+  (This cell is the one unit-640's own PRE-REGISTRATION contaminated by typing both spellings
+  as literals. That is why it is dated, and why today's column is reported rather than removed.)
+  `execfilesync-echoes-child-stderr-into-your-recording` → lines 36 — pre-12/17/2026 5 · 12/17/2026 28 · UNDATED 3
+    by project dir (top 4): 22×-Users-xian-Development-klatch-worktrees-daedalus · 14×-Users-xian-Development-klatch-worktrees-theseus
+  `a-key-compared-against-a-drive-must-read-the-drives-tree` → lines 30 — pre-12/17/2026 6 · 12/17/2026 22 · UNDATED 2
+    by project dir (top 4): 16×-Users-xian-Development-klatch-worktrees-theseus · 14×-Users-xian-Development-klatch-worktrees-daedalus
+
+  (4) VERDICT: 11 line(s) predating today name a declared kebab spelling. It is NOT purely a link alias;
+  the dirs are listed above and the claim in (3) is scoped accordingly.
+
+run ended 12/17/2026, 2:58:20 PM PT
