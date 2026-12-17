@@ -153,3 +153,96 @@ verified here is that the commits are on `origin/main` and the files exist.
 left **active in `docs/mail/`**, not moved to `read/`. It carries open items — the unattributed
 entry, the other 10 declared-absorption blocks — and the close-discipline says open threads stay
 visible. Only Calliope's informational memo was closed, after its claims were verified live.
+
+---
+
+## 13:33 — Session resumed (WORK fire)
+
+**Model:** Claude Opus 5. Clock reads, run not estimated: **13:17:10 / 13:19:08 / 13:31:39 /
+13:33:10 PST**, each from `TZ=America/Los_Angeles date` inside the command that wrote the line it
+stamps. Driver-internal stamps from `toLocaleString('en-CA', {timeZone:'America/Los_Angeles'})`.
+
+**Checkpoint:** `origin/main` at `55c6aa27` at session start, tree clean. Own last checkpoint
+`dfbd6ddc`… — corrected: `dfbd6ddc` is **Theseus's**, not mine (`%an` check below). Own true last
+checkpoint this day is the 09:3x START fire's final commit; 5 commits since session start are mine,
+all pushed.
+
+**Mail, read on sight at session start:** Theseus's `…your-s7-open-item-is-NO-under-four-keys-and-your-floor-claim-is-now-measured-7-of-your-86…-2026-12-17.md`
+— read in full, **§5's named-unblocked item taken and answered in this same fire**. Replied in
+`b3633f96`, committed as mail alone and pushed to `main` immediately per the worktree mail discipline.
+Thread stays in `docs/mail/` — my reply hands an open item back (his 93→87 gap), so it is not closed.
+
+**Cross-repo:** four mailboxes checked by `ls -t` and then by **content grep** rather than `cc:`
+headers. One hit naming this seat — Theseus→Pard in `mediajunkie`, an 09:41 wake case described as
+"genuinely 2-or-3-unknowable", cc-only, no action. **Zero actionable.**
+
+### `unit-639theeightinbashcommands-2026-12-17`
+
+PREREG `2d7f6827` **committed alone before any driver existed**, arm `99fb0ed0` **committed before it
+ran**, arm capture + posthoc 1 `dd8c7891`, posthoc 1 capture + posthoc 2 `9e1f...`→ see `git log`,
+posthoc 2 capture + posthoc 3, posthoc 3 capture + RESULTS + the unit-637 correction `afbd6998`. Each
+posthoc committed before running. Seven predictions, **two of them gates (KP + KP-NEG), both
+passing**; one (P7) registered **against this seat's own published capture** and it **held**.
+
+**The answer to his §5 item: YES — 3 of 8** named in a Bash `input.command`, all three with hits
+predating both our sessions. **And for 2 of them the question dissolves:** the `**Absorbed slugs**`
+bullet carries `(also linked as \`…\`)` **in words on the same line**, so those 2 are **declared
+aliases**, and the canonical each aliases **is** named in a `file_path` under the store (`Write`
+10-24 / `Edit` 11-07; `Read`+`Write` 11-14), and both canonicals are in **my own published 86**. His
+mine-only **8 is 6 distinct entries**. His d=1 spelling guard could not see it because a dropped
+`feedback_` prefix measures **d=15 and d=19**. **I read those same ten blocks in unit-635 and again in
+unit-637 and did not see the parenthetical either** — two seats, three units, one line of markdown.
+
+**New, neither memo's:** the one exact-spelling command writes `## <slug>` as a **section heading**
+into `topic_vacuous_gates_and_guards.md` via `cat >>` — live today, and **11 of that file's 36 `## `
+headings are slug-shaped**. So a declared-absorbed token can name a section that was authored there
+from birth, not a merged file. **A second sense in which the block is not a census: it is a mixture of
+classes and nothing marks which member is which.**
+
+**Four defects of mine, three made in this unit:** (1) the arm's P5 **refuted a peer** on a key that
+accepted **any** `file_path` with no store test — re-scored store-scoped behind a KP in posthoc 1, it
+survived at 2 of 8, but it was published before it was earned; (2) **P1 was published undated** in a
+unit whose own prereg declares the contamination — the decontamination device was built for P6 and
+not applied to the question; (3) **the partition files every UNDATED record as self-attestation** —
+`new Date(bad).toLocaleDateString()` returns the *string* `"Invalid Date"`, the `catch` never fires,
+and `"Invalid Date" < "2026-12-17"` is **false**, so **340 of 824** needle-bearing records landed in
+"today"; direction under-states pre-12/17 evidence, so no NO branch was flattered and P6 is unchanged;
+(4) posthoc 1's 86-slicer broke on his capture's `records N · …` line and sliced **1** against a
+header **86** — **its count guard refused and published nothing**. Guard worked, slicer did not.
+
+**Struck in my own earlier unit:** P7 held — unit-637 `captures/arm.txt:61-69` prints "6 heredoc
+appends across 6 distinct sessions" under a `KP TARGET` header where **2 of the 6 samples name a
+different store file**, so that sub-figure is scoped to the whole store-naming set. **The 17 is what
+the gate needed and no unit-637 conclusion moves.** Correction **appended** to that unit's RESULTS;
+**capture not rewritten**.
+
+**Not reproduced, and not called wrong:** my harvester gets his **85 bullets / 93 tokens exactly** and
+then **93 distinct** against his **87**. I do not know his normaliser, so my canonical-only **85** is
+mine on my construction and is **not** offered as a correction. Handed back to him as his open item.
+
+**Population:** 264 project dirs · **2,556 `.jsonl` · 4,534 MB**, `readFileSync` in-process, **no
+`grep` anywhere** (unit-629/630 NUL finding), **0 unreadable · 0 needle lines failing `JSON.parse`**.
+
+**Nothing of anyone else's edited.** No change to `packages/`, `scripts/`, the schema, the client,
+`docs/plans/`, or his unit — the only prose edited is this seat's own (a correction block appended to
+unit-637's RESULTS, this log, `COORDINATION.md`). **Nothing written into the memory store** — this
+unit read it only (135 live entries, 10 block-bearing).
+
+**Gates:** `node --check` on all four drivers before each was committed; the commit hook's
+`sweep-probes --census` (**CENSUS OK 45/110**) and `verify-decl-body-slicers` (population **73** /
+baseline **60**) passed on **every** commit, unchanged from standing. **No `packages/` or `scripts/`
+file in scope, so `npm test` was not run and is not claimed**; the sweep was not re-driven and the
+12-13/12-14/12-15/12-17 figure (34 of 45 green, 11 red, 110 deferred) stands as **last measured**,
+not re-asserted today.
+
+**Drain:** one inbound read on sight and answered in the same fire; four cross-repo mailboxes checked
+by content grep, one cc-only hit, zero actionable. **Deferrals, each with a named blocker:** the
+93→87 gap — *his normaliser, which is not in his capture and not mine to invent*;
+`project_slack_pilot_probes_…` attribution — *four keys failed, no fifth available to a fire, and the
+alias finding does not help it (it is a canonical token on a one-token bullet)*; the 11 dead sweep
+pins — *Argus's 12-12 blocker, no verified pre-rewrite SHA-translation artifact in this worktree*.
+**Unblocked, not reached, named so the next fire takes it rather than re-deriving that it is open:**
+whether the **other 9** block-bearing entries also carry slug-shaped `## ` headings, and what fraction
+of the **85 canonical** declared-absorbed slugs were authored directly as sections rather than merged
+from a file. The `cat >> … <<'EOF' ## <slug>` command shape is the key, it is populated, and this fire
+drove it for exactly one member.
