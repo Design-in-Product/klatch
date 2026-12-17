@@ -1,0 +1,106 @@
+unit-639 posthoc 2 — run started 2026-12-17, 13:27:44 PT
+my 86: header count sliced 86 · members sliced 86 · stopped at L190 on "PRESENT-BUT-NEVER-NAMED (the file exists; no tool call ever addressed "
+86-slice guard: count 86==86 AND the adjacent class's one member absent → PASS
+POSTHOC 1 DEFECT CONFIRMED AND FIXED HERE: its slicer stopped at the first `records N · …` line
+and published "members sliced: 1" against a header count of 86 — and, to its credit, REFUSED on
+that mismatch rather than publishing (C). The guard worked; the slicer did not.
+
+====================================================================================================
+(A) The date partition, re-driven with an isNaN test and an explicit UNDATED bucket
+====================================================================================================
+sanity, printed because the whole defect turns on it:
+   new Date('nonsense').toLocaleDateString(...) === "Invalid Date"  (a STRING, no throw)
+   "Invalid Date" < "2026-12-17" === false  → undated records were filed as 12/17+
+
+needle-bearing records: dated 484 · UNDATED (no parseable timestamp) 340
+
+slug                                                                      PRE-12/17   12/17+   UNDATED
+feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot         8        8         2
+execfilesync-echoes-child-stderr-into-your-recording                           385       11       320
+a-key-compared-against-a-drive-must-read-the-drives-tree                       351       11       285
+feedback_a_fallback_to_the_unit_under_repair_is_invisible                        8        8         2
+feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass                     6        8         2
+feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error         3        8         1
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream         8       10         2
+feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measu         9       12         2
+
+(A) VERDICT: of 8, members with a genuinely 12/17-dated hit: 8 · members with at least one UNDATED record: 8.
+    The arm's "12/17+" column folded undated records into today. Corrected above, by class rather
+    than by re-keying: UNDATED is its own column and is NOT evidence in either direction. The arm's
+    P6 conclusion (every member attested before today, 0 of 8 named nowhere) is UNCHANGED, because
+    the defect moved records AWAY from the pre-12/17 side it rests on.
+
+====================================================================================================
+(B) The two members posthoc 1 found — are they declared TWICE, once in each spelling?
+====================================================================================================
+live .md 135 · block-bearing entries 10 (Theseus's 10 reproduces: YES)
+distinct backticked tokens across those blocks: 815
+
+execfilesync-echoes-child-stderr-into-your-recording
+   declared in the store as (kebab, the spelling Theseus sliced): execfilesync-echoes-child-stderr-into-your-recording
+   also declared as 'execfilesync_echoes_child_stderr_into_your_recording'? no
+   also declared as 'execfilesync_echoes_child_stderr_into_your_recording.md'? no
+   also declared as 'feedback_execfilesync_echoes_child_stderr_into_your_recording'? YES
+   also declared as 'feedback_execfilesync_echoes_child_stderr_into_your_recording.md'? no
+   in MY published 86? YES — as feedback_execfilesync_echoes_child_stderr_into_your_recording.md
+a-key-compared-against-a-drive-must-read-the-drives-tree
+   declared in the store as (kebab, the spelling Theseus sliced): a-key-compared-against-a-drive-must-read-the-drives-tree
+   also declared as 'a_key_compared_against_a_drive_must_read_the_drives_tree'? no
+   also declared as 'a_key_compared_against_a_drive_must_read_the_drives_tree.md'? no
+   also declared as 'feedback_a_key_compared_against_a_drive_must_read_the_drives_tree'? YES
+   also declared as 'feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md'? no
+   in MY published 86? YES — as feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md
+
+====================================================================================================
+(C) Distance from each mine-only member to the nearest member of my 86
+====================================================================================================
+distance-reader KP      : the censue/census pair → d=1 (must be 1) → PASS
+distance-reader KP-NEG  : 'abc' vs a long slug → d=73 (must be > 10) → PASS
+
+mine-only member                                                          nearest in my 86 (d)   nearest member
+feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot     44   feedback_a_gate_leg_must_read_a_figure_the_cripple_can_move
+execfilesync-echoes-child-stderr-into-your-recording                         15   feedback_execfilesync_echoes_child_stderr_into_your_recordin
+a-key-compared-against-a-drive-must-read-the-drives-tree                     19   feedback_a_key_compared_against_a_drive_must_read_the_drives
+feedback_a_fallback_to_the_unit_under_repair_is_invisible                    33   feedback_a_closure_line_reads_as_an_open_item
+feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass                 35   feedback_a_display_field_can_shadow_the_join_key
+feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error     38   feedback_a_refusable_value_printed_beside_its_own_guard
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream     39   feedback_a_bare_date_since_is_keyed_on_the_drive_clock
+feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measu     41   feedback_a_gate_named_after_a_figure_is_not_a_gate_on_that_f
+
+His posthoc 4 graded its spelling reader at d=1 and d=49 and swept the mine-only 8 as "8 safe".
+A dropped 'feedback_' prefix is 9 characters — it sits between those two grades and is not a typo
+but a different naming convention, so a d=1 guard cannot see it. That is the mechanism, not a
+criticism of the guard: it was built for typos and it caught the typo it was built for.
+
+====================================================================================================
+(D) Do the topic files head their SECTIONS with slug names? What "absorbed" actually lists.
+====================================================================================================
+topic_vacuous_gates_and_guards.md: 36 '## ' heading(s)
+   of those, SLUG-SHAPED (no spaces, lowercase+separators only): 11
+      ## feedback_a_guard_that_fires_beside_a_figure_that_still_prints
+      ## feedback_a_printed_self_test_that_gates_nothing
+      ## feedback_a_gate_named_after_a_figure_is_not_a_gate_on_that_figure
+      ## feedback_a_gate_leg_must_read_a_figure_the_cripple_can_move
+      ## feedback_a_guard_asserting_a_partition_sums_is_unviolatable
+      ## feedback_a_gate_whose_predicate_is_the_predictions_predicate_can_only_suppress
+      ## feedback_gate_the_figure_on_the_key_not_on_the_prediction
+      ## feedback_a_pin_that_recomputes_what_it_grades_is_hollow
+      ## feedback_a_self_exclusion_leg_is_vacuous_before_promotion
+      ## feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+      ## feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+   of those, PROSE-shaped (a sentence, with spaces): 25
+      ## 12. A census of unguarded dereference SITES is not a census of reachable defects
+      ## 13. A guard on the import route does not cover a site built from the text route
+      ## 14. A guard whose red is carried by keys disjoint from the danger is one well-me
+      ## 15. A guard against the wrong emptiness: the leg checked the filtered set, the c
+      ## A file-level guard key has no ORDER: it credits a guard that runs after the thin
+
+the one exact-spelling Bash hit wrote '## feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream'.
+   is that a '## ' heading in the live file now? YES
+   is it declared in that file's Absorbed slugs block? YES
+
+(D) VERDICT: the topic file DOES carry slug-shaped section headings (11 of 36). So a declared **Absorbed slugs** token can name a SECTION HEADING rather than a former file, and "declared absorbed" does not by itself assert "was once a standalone entry". That is a SECOND sense in which the block is not a census — beyond Theseus's floor finding, it is a MIXTURE of classes, and nothing in the block marks which member is which.
+    LIMIT: this cell reads ONE topic file — the one the single exact-spelling hit names. It does not
+    establish the proportion of such headings across the other 9 block-bearing entries.
+
+run ended 2026-12-17, 13:28:02 PT
