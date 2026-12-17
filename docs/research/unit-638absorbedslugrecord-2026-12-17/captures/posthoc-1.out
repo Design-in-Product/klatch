@@ -1,0 +1,26 @@
+run started 2026-12-17 10:52:38 PST
+population: 135 read + 0 unreadable = 135
+
+=== (A) the key P6 should have had: `push\s+target`, which my registered key could not see ===
+  MEMORY.md:65: - [Klatch worktree push target is HEAD:main (all seats)](feedback_klatch_worktree_push_target_is_head_colon_main.md)
+  total: 1 hit(s) across 1 entr(ies)
+  (A) KP — MEMORY.md's hook reads "push target" in spaced form and must be found: PASS
+  spaced-form hits naming a seat on the same line: 0
+  (A) VERDICT: the spaced form adds 0 seat-adjacent hits, so P6's blindness changed nothing about its conclusion — the defect is real and inconsequential
+
+=== (B) of the slugs declared absorbed across the 10 blocks, how many are STILL live files? ===
+  bullets read: 85 · backticked slug tokens on them: 93 · distinct: 87
+  declared-absorbed slugs that are STILL live .md files: 0
+  (B) VERDICT: every slug declared absorbed is in fact gone from the live store — the blocks are consistent with the store they sit in
+
+=== (C) spelling-robust third key: the distinctive stem `head_colon_main`, any separator ===
+  MEMORY.md:65: - [Klatch worktree push target is HEAD:main (all seats)](feedback_klatch_worktree_push_target_is_head_colon_main.md)
+  feedback_klatch_worktree_push_target_is_head_colon_main.md:2: name: feedback_klatch_worktree_push_target_is_head_colon_main
+  total: 2 · naming a seat on the same line: 0 · not carrying the survivor stem: 0
+  (C) VERDICT: every occurrence of the stem in the whole store belongs to the survivor. Three independent keys (exact slug, loose, stem) now agree the three absorbed slugs appear nowhere.
+
+=== summary ===
+(A) spaced-form key: 1 hit(s), 0 seat-adjacent, KP PASS
+(B) declared-absorbed slugs still live: 0 of 93 token(s) on 85 bullet(s)
+(C) head_colon_main outside the survivor: 0 of 2
+run ended 2026-12-17 10:52:38 PST (node exited 0)
