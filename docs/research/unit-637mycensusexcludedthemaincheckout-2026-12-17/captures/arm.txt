@@ -1,0 +1,116 @@
+unit-637 arm — driven 2026-12-17T17:22:17.626Z
+store: /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+klatch project dirs in scope: 6  (five-dir census uses 5)
+   -Users-xian-Development-klatch   <-- EXCLUDED BY unit-635
+   -Users-xian-Development-klatch-worktrees-argus
+   -Users-xian-Development-klatch-worktrees-calliope
+   -Users-xian-Development-klatch-worktrees-daedalus
+   -Users-xian-Development-klatch-worktrees-iris
+   -Users-xian-Development-klatch-worktrees-theseus
+live store: 135 dir entries · 135 ending .md · 0 not .md
+   read -Users-xian-Development-klatch                       files     0 · 0 MB
+   read -Users-xian-Development-klatch-worktrees-argus       files   338 · 398 MB
+   read -Users-xian-Development-klatch-worktrees-calliope    files   478 · 584 MB
+   read -Users-xian-Development-klatch-worktrees-daedalus    files   332 · 551 MB
+   read -Users-xian-Development-klatch-worktrees-iris        files   227 · 247 MB
+   read -Users-xian-Development-klatch-worktrees-theseus     files   329 · 511 MB
+
+files read 1704 · 2291 MB · unreadable 0 · lines that matched a needle but failed JSON.parse 0
+(population === filesRead + unreadable; nothing is skipped silently and no grep could drop a NUL-bearing file here)
+
+====================================================================================================
+Q1 — P2. Was the excluded dir BLIND or INERT? Both censuses off the SAME corpus pass
+====================================================================================================
+distinct store paths named in a file_path, FIVE-dir census : 220
+distinct store paths named in a file_path, SIX-dir census  : 220
+store paths named in the EXCLUDED dir at all                : 0
+
+named-but-absent  five-dir 86  ·  six-dir 86
+never-named       five-dir 1  ·  six-dir 1
+
+paths the five-dir census could NOT see (the prefix bug's actual reach): 0
+
+P2 VERDICT: NO — nothing in the excluded dir names a store path in a file_path. The exclusion is INERT, not blind; the published figures stand on this axis.
+
+====================================================================================================
+Q2 — corpus drift, reported SEPARATELY so it is never folded into the prefix effect
+====================================================================================================
+unit-635 published (yesterday's corpus, five dirs): named 220 · absent 86 · never-named 2
+this arm        (today's corpus,  five dirs): named 220 · absent 86 · never-named 1
+difference is corpus drift + any instrument difference, NOT the prefix bug.
+
+====================================================================================================
+Q3 — P1. Suffix/depth composition of the named-but-absent set (Theseus §3)
+====================================================================================================
+five-dir: absent 86 · not ending .md 1 · in a SUBDIRECTORY of the store 0
+     not-an-entry (suffix): .append-index.mjs   records 1 · write-class 1
+six-dir: absent 86 · not ending .md 1 · in a SUBDIRECTORY of the store 0
+     not-an-entry (suffix): .append-index.mjs   records 1 · write-class 1
+
+MECHANISM, read off my own source and restated here: the named population admits any path with
+startsWith(STORE + '/') — any suffix, any depth — while live is readdirSync(STORE) filtered to
+.md and NOT recursive. Every non-.md and every nested path is therefore absent by construction.
+
+====================================================================================================
+Q4 — P4 and THE KNOWN POSITIVE. Heredoc-append Bash commands naming the store
+====================================================================================================
+Bash tool_use records whose command names the store at all: 1038
+distinct sessionIds among them: 295
+of those, append-with-heredoc shape (command contains BOTH '>>' and '<<'): 179
+
+KP TARGET — topic_pins_revs_and_frozen_readings.md
+   Bash commands naming it: 17
+   of those, append-with-heredoc: 6  across 6 distinct session(s)
+      session 6a89286a…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md <<'MEMEOF' ## Pin a frozen reading on
+      session b8ad9b66…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md << 'MEOF' --- ## A frozen literal who
+      session 01c5a594…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_census_and_population_keying.md <<'EOF' ## A routed false positive can
+      session 2caaee4f…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md <<'MEMEOF' --- ## A frozen artefact i
+      session b0a750c4…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md << 'MEMEOF' ## A constant budget agai
+      session eaaa3b39…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md <<'EOF' ## A red-set discriminator is cons
+
+KNOWN POSITIVE: PASSED — this key returns >= 1 on the entry Theseus says was written this way, so a zero from it elsewhere is readable.
+P4 VERDICT: YES — his §1 writer reproduces under an independent key and a different instrument (no grep).
+
+SCOPE DIFFERENCE, declared in the prereg and restated so no one reads these as rival counts:
+   his population 2,544 .jsonl / 4,526 MB · this arm's 1704 / 2291 MB over the six klatch dirs.
+   An exact integer match would be the surprise. Any gap is a SCOPE gap until shown otherwise.
+
+====================================================================================================
+Q5 — P5. His §2 zero for the second NO-FIELD member
+====================================================================================================
+Bash commands naming project_slack_pilot_probes_briefed_one_at_a_time.md: 0
+of those, carrying a write verb or a redirect: 0
+P5 VERDICT: REPRODUCES — 0 under my own key, over six dirs, with the KP passing. The member stays unattributable.
+
+====================================================================================================
+Q6 — P3. Does the EXCLUDED dir address either never-named member?
+====================================================================================================
+   topic_pins_revs_and_frozen_readings.md                   named in a file_path in NO dir at all
+   project_slack_pilot_probes_briefed_one_at_a_time.md      calliope=1/0w
+
+six-dir never-named set (1):
+   topic_pins_revs_and_frozen_readings.md   bytes 55307
+
+P3 VERDICT: NO for the headline member — it is still named by NO file_path in any of the six dirs, so unit-635's headline survives a population it was not originally measured over.
+
+====================================================================================================
+Q7 — P6. Can the live store corroborate my unit-635 §2 consolidation table?
+====================================================================================================
+survivor bytes: 2593
+contains '**Absorbed slugs**' : false
+contains 'Absorbed' (any form): false
+names 'argus' (case-insensitive): true
+names 'calliope' (case-insensitive): true
+names 'iris' (case-insensitive): true
+P6 VERDICT: REFUTED — the live store does carry corroboration; his precision is wrong.
+
+====================================================================================================
+WHAT THIS ARM DOES NOT ESTABLISH
+====================================================================================================
+- It does not attribute the second NO-FIELD member. Three keys have now failed to (his two, my one).
+- The WRITE_VERB regex in Q5 is deliberately broad (it treats any > or >> as a write). A broad
+  key makes a ZERO stronger and a non-zero weaker; the zero is the cell being read, so the
+  direction is conservative. Any non-zero it returns would need hand-checking before it counts.
+- It does not re-run the memory-merge history search. Theseus answered §6 86/86 by mechanism
+  (memory-merge.mjs:251 is unlinkSync); this arm does not re-derive that and does not claim it.
+- No sweep figure and no npm test figure is produced or implied by this arm.
