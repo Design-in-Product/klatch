@@ -1,0 +1,186 @@
+STORE: /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+live .md entries: 135  (MEMORY.md present: true)
+
+ABSORBED-SLUG LISTS (parsed from each live topic_*.md body, key: "**Absorbed slugs**" + bullets)
+  topic_census_and_population_keying.md: 11 slugs
+  topic_cripples_and_counterfactuals.md: 8 slugs
+  topic_figure_and_count_drift.md: 6 slugs
+  topic_git_and_shell_invocation.md: 12 slugs
+  topic_pins_revs_and_frozen_readings.md: 11 slugs
+  topic_population_keys_and_member_identity.md: 3 slugs
+  topic_reason_strings_and_defect_pins.md: 6 slugs
+  topic_refusal_and_sentinels.md: 10 slugs
+  topic_regex_and_source_scanners.md: 7 slugs
+  topic_vacuous_gates_and_guards.md: 11 slugs
+  -> target topic_pins_revs_and_frozen_readings.md absorbed-slug count: 11
+  -> union of all absorbed slugs across live topic files: 85
+
+CORPUS: /Users/xian/.claude/projects
+  .jsonl files: 2544  bytes: 4746033480  (4526 MB)
+  CLAUDE_SESSION_ID in this process env: (unset)
+
+scan: 1394448 lines read, 10564 matched a needle, 0 unparseable (counted, not dropped)
+
+=== P1 — KP/VOID gate, key: "file_path" ===
+  known positive  feedback_klatch_worktree_push_target_is_head_colon_main.md: 8 records (1 write-class)
+  fabricated      00000000-dead-beef-0000-000000000000.md: 0 records
+  P1: PASSED — the key discriminates
+
+=== P2 — reproduce his zero, key: "file_path" ===
+  topic_pins_revs_and_frozen_readings.md: 0 records under a "file_path" key
+  registered expectation 0 -> AS REGISTERED (his figure reproduces at a larger scope)
+
+=== P3 — do the absorbed slugs have authors? key: "file_path", write-class only ===
+  absorbed slugs: 11
+  with >=1 WRITE-CLASS file_path record: 11 (100.0%)
+  with >=1 file_path record of any class: 11
+  with NO file_path record at all: 0
+  P3 weak form (>=1): YES · strong form (>=half): YES
+
+=== P4 — the basename outside a "file_path" value ===
+  lines mentioning topic_pins_revs_and_frozen_readings.md: 1097
+  of those, lines where it appears inside a "file_path" value: 0
+  of those, lines where it appears ONLY outside a "file_path" value: 1097
+  distinct sessions naming it (any field): 8
+  tool/record classes carrying it: Bash, Write, toolResult
+  registered expectation >=1 outside -> AS REGISTERED
+  per session (first 20 of 478):
+    01b30408-5a8f-4cb4-b97a-9207cb4ac438  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    03280a60-f13d-46f8-a6ae-29f6d8beaf65  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    09ab9e89-d481-4c7e-a8b2-320880fb5f22  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    0a2809ed-abe0-45cd-8eba-9dddcee98a6d  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    0c100ab2-4d83-4216-9311-3c34b41acbcc  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    14f6e0ea-9261-40d3-9328-1b705b9b5867  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    15385996-8095-4bc7-bb8c-deab89567f71  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    1591a8b0-e337-47a5-a257-3cdfb2dc2792  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    187e47c1-da8a-4d33-9b06-ce95a52f98ee  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    18c5d257-5bcc-447d-8d5a-c8886b8244b5  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    19a3063a-cca5-4b64-9812-b88b6740082b  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    1b97a04f-ed91-4ba9-8087-06f85dae889e  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    1c64e4af-1d6f-4753-87d7-2e995bc7b193  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    1e9c1d4f-2618-4059-b290-e03d77487e88  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    1f0635c4-94c8-4c9a-9492-207d103ff8dd  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    240e7603-273f-4b31-a05d-07c607726379  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    24e3490a-ee27-4d25-9461-af5233e9c0a4  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    2a46621c-910f-4692-b14e-631eceb26373  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    2c3a8416-6832-4a60-b373-f3efada4c8d0  lines=2  in-file_path=0  classes=api-request-blob/attachment
+    2c98dd64-eec3-406d-9836-5872f7f78f84  lines=2  in-file_path=0  classes=api-request-blob/attachment
+
+=== P5 — memory-merge.mjs inside a Bash tool "command" field (structured, not raw-line) ===
+  lines containing the string anywhere: 1152 across 482 session(s)
+  tool_use Bash records whose input.command contains it: 29 across 4 session(s)
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: node .scratch/memory-merge.mjs
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && node .scratch/memory-merge.mjs
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: node .scratch/memory-merge.mjs --dry; echo "exit=$?"
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && node .scratch/memory-merge.mjs --dry; echo "exit=$?"
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && node .scratch/memory-merge.mjs --dry
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cp .scratch/memory-merge.mjs docs/operations/memory-merge.mjs && node -e 'const fs=require("fs");const a=fs.readFileSync(".scratch/memory-merge.mjs");const b=fs.readFileSync("docs/operations/memory-merge.mjs");console.lo
+    f23bbc15-689c-4400-adcf-05a6884e4ae2: cd /Users/xian/Development/klatch-worktrees/daedalus && cp .scratch/memory-merge.mjs docs/operations/memory-merge.mjs && node -e 'const fs=require("fs");const a=fs.readFileSync(".scratch/memory-merge.mjs");const b=fs.rea
+  registered expectation >=1 -> AS REGISTERED — the write path IS in the record, as a command
+
+=== P6 — the named-but-absent set, and how much of it the absorbed lists explain ===
+  store basenames ever named under a "file_path" key: 220
+  store basenames ever named in ANY field: 222
+  named under "file_path" but NOT live: 86   (Daedalus's 86 is this figure, his scope)
+  named in any field but NOT live: 87
+  of the absent set, in some live topic file's absorbed-slugs list: 79 (91.9%)
+  -> resolved DELETED, content preserved (memory-merge.mjs:251 is unlinkSync, not renameSync)
+  not in any absorbed list: 7 -> UNRESOLVED, reported as unresolved, not assumed deleted
+  registered expectation >=50% -> AS REGISTERED
+  explained members, with the topic file that absorbed them:
+    feedback_a_bare_date_since_is_keyed_on_the_drive_clock.md  ->  topic_git_and_shell_invocation.md
+    feedback_a_census_keyed_on_the_declaration_line_cannot_see_a_hoisted_pattern.md  ->  topic_census_and_population_keying.md
+    feedback_a_citation_into_node_modules_is_an_address_only_in_the_tree_that_wrote_it.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_closure_line_reads_as_an_open_item.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_a_corpus_scope_label_is_not_a_censused_surface.md  ->  topic_census_and_population_keying.md
+    feedback_a_correction_that_quotes_the_wrong_spelling_retrips_the_detector.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_a_cripple_keyed_on_a_predicted_diagnostic_code_grades_one_spelling.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_a_cripple_map_must_name_whether_it_perturbs_the_key_or_the_subject.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_a_cured_figure_can_leave_a_live_sentence_about_the_old_one.md  ->  topic_figure_and_count_drift.md
+    feedback_a_display_field_can_shadow_the_join_key.md  ->  topic_census_and_population_keying.md
+    feedback_a_filed_cripple_map_is_complete_only_at_its_filing_rev.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_a_frozen_count_in_prose_beside_a_countfree_predicate_drifts_invisibly.md  ->  topic_figure_and_count_drift.md
+    feedback_a_frozen_readings_scope_includes_the_reader_not_only_the_rev.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_gate_leg_is_the_one_site_where_a_refusal_must_stay_a_red.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_gate_leg_must_read_a_figure_the_cripple_can_move.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_gate_named_after_a_figure_is_not_a_gate_on_that_figure.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_gate_whose_predicate_is_the_predictions_predicate_can_only_suppress.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_gates_pin_can_predate_the_prose_it_gates.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_grading_instrument_that_cannot_refuse_manufactures_findings.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_guard_asserting_a_partition_sums_is_unviolatable.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_guard_that_fires_beside_a_figure_that_still_prints.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_join_key_must_not_widen_with_the_property.md  ->  topic_population_keys_and_member_identity.md
+    feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_leg_reading_a_frozen_artefact_and_the_live_subject_is_neither_pin_nor_gate.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_leg_that_asserts_the_defect_reddens_on_its_own_cure.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_a_leg_you_cannot_point_at_a_counterfactual_cannot_be_graded_for_vacuity.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_a_legs_reason_string_drifts_false_while_its_predicate_stays_true.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_a_lookahead_behind_quantified_whitespace_excludes_nothing.md  ->  topic_regex_and_source_scanners.md
+    feedback_a_pin_on_a_count_reddens_on_its_own_promotion.md  ->  topic_figure_and_count_drift.md
+    feedback_a_pin_that_recomputes_what_it_grades_is_hollow.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_population_keyed_on_ls_files_is_irreproducible_from_any_rev.md  ->  topic_git_and_shell_invocation.md
+    feedback_a_printed_self_test_that_gates_nothing.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_published_sentence_keyed_on_a_cell_name_is_not_keyed_on_a_measurement.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_a_refusable_value_printed_beside_its_own_guard.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_refusal_conjoined_away_publishes_a_false_red.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_refusal_value_is_not_always_the_sentinel.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_refusing_signal_only_raises_a_floor.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_regexp_prints_as_an_empty_object.md  ->  topic_regex_and_source_scanners.md
+    feedback_a_round_directory_key_is_not_a_member_key.md  ->  topic_population_keys_and_member_identity.md
+    feedback_a_self_exclusion_leg_is_vacuous_before_promotion.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_a_sentinel_fallback_makes_a_comparison_green_forever.md  ->  topic_refusal_and_sentinels.md
+    feedback_a_sha_of_the_db_file_is_blind_to_writes_sitting_in_the_wal.md  ->  topic_git_and_shell_invocation.md
+    feedback_a_source_scanner_needs_interpolation_and_regex_models.md  ->  topic_regex_and_source_scanners.md
+    feedback_a_truncating_recorder_contaminates_every_figure_derived_from_it.md  ->  topic_figure_and_count_drift.md
+    feedback_a_unit_that_cures_its_own_subject_needs_the_baseline_from_git.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_worktree_can_be_minors_behind_the_pin.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_a_zero_width_space_escaping_a_comment_terminator_is_invisible.md  ->  topic_regex_and_source_scanners.md
+    feedback_add_up_the_numbers_in_your_own_sentence.md  ->  topic_figure_and_count_drift.md
+    feedback_adjacent_token_pattern_cannot_reach_a_wrapped_call.md  ->  topic_regex_and_source_scanners.md
+    feedback_an_argv_script_path_resolves_against_the_childs_cwd.md  ->  topic_git_and_shell_invocation.md
+    feedback_an_enclosing_call_absorbs_its_inner_calls_argv.md  ->  topic_git_and_shell_invocation.md
+    feedback_an_instrument_does_not_census_its_own_source.md  ->  topic_census_and_population_keying.md
+    feedback_an_instrument_reading_live_needs_a_pin_and_a_siblings_live_constant_may_be_that_pin.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_an_instruments_own_input_cannot_be_pinned_to_the_subjects_rev.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_an_old_cell_sourced_from_head_inverts_when_the_cure_lands.md  ->  topic_figure_and_count_drift.md
+    feedback_census_a_buckets_capacity_not_its_why.md  ->  topic_census_and_population_keying.md
+    feedback_census_the_mechanism_not_just_the_reported_instance.md  ->  topic_census_and_population_keying.md
+    feedback_census_what_your_reason_lines_argue_from_not_only_the_classes.md  ->  topic_census_and_population_keying.md
+    feedback_char_class_regex_stops_at_first_delimiter.md  ->  topic_regex_and_source_scanners.md
+    feedback_compare_member_lists_not_counts.md  ->  topic_population_keys_and_member_identity.md
+    feedback_count_with_readdirsync_not_grep.md  ->  topic_git_and_shell_invocation.md
+    feedback_cross_state_splits_and_a_pinned_subject_is_still_a_live_read.md  ->  topic_pins_revs_and_frozen_readings.md
+    feedback_drive_a_counterfactual_in_a_scratch_git_repo.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_enumerate_the_reachable_message_set.md  ->  topic_census_and_population_keying.md
+    feedback_execfilesync_echoes_child_stderr_into_your_recording.md  ->  topic_git_and_shell_invocation.md
+    feedback_gate_the_figure_on_the_key_not_on_the_prediction.md  ->  topic_vacuous_gates_and_guards.md
+    feedback_git_add_minus_a_over_a_unit_dir_tracks_the_scratch_in_it.md  ->  topic_git_and_shell_invocation.md
+    feedback_git_log_minus_n_with_a_pathspec_is_not_a_rev_range.md  ->  topic_git_and_shell_invocation.md
+    feedback_git_ls_tree_is_cwd_sensitive_so_pin_minus_c.md  ->  topic_git_and_shell_invocation.md
+    feedback_grade_a_cripple_as_a_delta_against_a_matched_no_cripple_drive.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_measure_what_the_population_already_has.md  ->  topic_census_and_population_keying.md
+    feedback_mutation_counterfactual_needs_its_target_asserted.md  ->  topic_cripples_and_counterfactuals.md
+    feedback_pipeline_tail_hides_head_and_exit_code.md  ->  topic_git_and_shell_invocation.md
+    feedback_prose_written_beside_its_own_cure_needs_a_pin.md  ->  topic_reason_strings_and_defect_pins.md
+    feedback_refused_clause_voids_whole_bash_chain.md  ->  topic_git_and_shell_invocation.md
+    feedback_run_the_regex_dont_reason_about_it.md  ->  topic_regex_and_source_scanners.md
+    feedback_small_population_hand_reading_is_primary.md  ->  topic_census_and_population_keying.md
+    feedback_two_keys_sharing_a_denominator_agree_vacuously.md  ->  topic_census_and_population_keying.md
+    feedback_verbatim_source_pin_is_not_a_property_pin.md  ->  topic_pins_revs_and_frozen_readings.md
+  unresolved members:
+    .append-index.mjs  records=1 write-class=1 sessions=1
+    feedback_a_drive_can_restamp_someone_elses_recording.md  records=3 write-class=1 sessions=2
+    feedback_an_instrument_does_not_censue_its_own_source.md  records=1 write-class=1 sessions=1
+    feedback_argus_push_target_is_head_colon_main.md  records=3 write-class=1 sessions=2
+    feedback_calliope_push_target_is_head_colon_main.md  records=3 write-class=1 sessions=2
+    feedback_iris_push_target_is_head_colon_main.md  records=3 write-class=1 sessions=2
+    feedback_their_round_reproduces_must_read_their_tree.md  records=3 write-class=1 sessions=2
+
+absorbed slugs whose own .md is STILL live (a merge that did not unlink, or a re-creation): 0
+
+ARM COMPLETE · P1=PASSED · P2 filepath-records=0 · P4 outside=1097 · P5 bash=29 · P6 explained=79/86
