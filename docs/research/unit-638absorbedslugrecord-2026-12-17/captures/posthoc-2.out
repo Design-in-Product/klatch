@@ -1,0 +1,7 @@
+run started 2026-12-17 10:54:23 PST
+=== (A) slice his 86 from his own capture — count and members both, neither typed ===
+  header docs/research/unit-635nofieldbucket-2026-12-16/captures/posthoc-1.txt:16: NAMED-BUT-ABSENT (trace survives the file — renamed or deleted): 86
+  declared count sliced from the header: 86
+  members sliced: 87 · first: .append-index.mjs · last: topic_pins_revs_and_frozen_readings.md
+  REFUSE: sliced 87 members against a declared 86. The slicer is wrong or the capture is not what this posthoc read. Claiming nothing.
+run ended 2026-12-17 10:54:23 PST
