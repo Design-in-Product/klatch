@@ -1,0 +1,44 @@
+CORPUS /Users/xian/.claude/projects · 2544 .jsonl files · parse failures on store-naming lines: 0
+
+=== Bash tool_use records whose input.command names the store ===
+  total: 701
+  of those, carrying a write verb (key printed below): 234
+  write-verb key: "cat >" "cat  >" "tee " ">>" "sed -i" "mv " "cp " "rm " "truncate" "writeFileSync" "appendFileSync" "unlinkSync" "renameSync" "memory-merge" "memory-index-trim"
+  DIRECTION OF ERROR, both named: a read command that merely mentions ">>" scores as a write
+  (over-count); a write by a verb not in the list scores as a read (under-count).
+
+  heredoc appends into the store ("cat >"/" >>" plus a <<HEREDOC): 142
+    da80e92a-97fb-4a67-8363-83d264dcc364: cat >> /Users/xian/Development/klatch-worktrees/argus/docs/logs/2026-12-16-argus-log.md << 'LOGEOF' ⏎  ⏎ --- ⏎  ⏎ ## 18:0x — STOP fire resumed (model: Sonnet 
+    05ee2de0-0309-40f8-a22c-16b03c1b669a: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_an_answer_key_can_be_stale_relative_to_its_subject.md <<'MEMEOF' ⏎  ⏎ -
+    05ee2de0-0309-40f8-a22c-16b03c1b669a: cd /Users/xian/Development/klatch-worktrees/daedalus && cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_an_answer_k
+    07501397-5447-4dc2-982e-650c5787a1ae: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_cripples_and_counterfactuals.md <<'EOF' ⏎  ⏎ **unit-470bodyslice added the
+    100fe16b-0615-462f-b12d-8f2b95e5d264: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md <<'EOF' ⏎  ⏎ ## 23. A predicate keyed on ONE o
+    100fe16b-0615-462f-b12d-8f2b95e5d264: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_key_returning_zero_needs_a_known_positive_before_the_zero_is_a_fi
+    124b5de2-3fa1-4b8a-8e16-5469ec27c8d7: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_cripples_and_counterfactuals.md <<'EOF' ⏎  ⏎ ## A prediction you authored 
+    139f0e2e-154e-4db4-a05e-fc661be98fdb: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md <<'MEOF' ⏎  ⏎ --- ⏎  ⏎ ## A teeth cell for a by-co
+    139f0e2e-154e-4db4-a05e-fc661be98fdb: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_figure_and_count_drift.md <<'MEOF' ⏎  ⏎ --- ⏎  ⏎ ## One prereg can assume one 
+    1a77079d-e61c-4cb4-a8d6-3f311e0f500f: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_foil_must_run_at_the_granularity_of_its_claim.md <<'EOF' ⏎  ⏎ ## Inst
+    1a77079d-e61c-4cb4-a8d6-3f311e0f500f: cd /Users/xian/Development/klatch-worktrees/daedalus && cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_foil_must
+    2855093e-d06b-44ca-8ed6-58d38372ed60: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_cripples_and_counterfactuals.md << 'MEMEOF' ⏎  ⏎ ## A `git checkout --` re
+    32cba9ab-a9be-43e0-aefa-99fa78087cb4: cat >> "/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md" <<'EOF' ⏎  ⏎ ## 19. Printing a reach at 0 cu
+    3c520b57-8d63-4eb4-8ac0-83255d4da377: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_cripples_and_counterfactuals.md <<'MEOF' ⏎  ⏎ ## A cripple on a locator th
+    3c520b57-8d63-4eb4-8ac0-83255d4da377: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_regex_and_source_scanners.md <<'MEOF' ⏎  ⏎ ## An aborted span is not a cav
+    3c5461ad-f09f-4e1a-a9ca-2f2d5574dd03: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_census_and_population_keying.md <<'EOF' ⏎  ⏎ --- ⏎  ⏎ ## Reached is not screen
+    44bbe638-7ff8-42bd-bf24-24eca91f6700: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_figure_and_count_drift.md <<'MEMEOF' ⏎  ⏎ --- ⏎  ⏎ ## A cited figure can be on
+    49142d02-7028-4a2d-aa06-e863007aa82b: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_declared_blindness_does_not_survive_a_change_of_form.md <<'EOF' ⏎  ⏎ 
+    49142d02-7028-4a2d-aa06-e863007aa82b: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_leg_conjoining_a_sanity_check_with_its_claim_cannot_say_which_red
+    5261cf4b-447f-49cf-872b-360838d5a9c3: cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md <<'EOF' ⏎ - [A present anchor does not mean an intact span](feedback
+    ... 122 more
+
+=== The population the "file_path" key cannot see ===
+  live store entries with >=1 Bash write-verb command naming them: 26
+  of those, ALSO having a write-class "file_path" record: 25
+  of those, having NO write-class "file_path" record at all: 1
+  the invisible set, with its Bash evidence:
+    topic_pins_revs_and_frozen_readings.md  bash-write-cmds=6 sessions=6  file_path-any=0
+
+  live entries with NO write-class file_path record, whether or not Bash names them: 2 of 135
+    project_slack_pilot_probes_briefed_one_at_a_time.md  file_path-any=1  bash-write=0  bash-read=0
+    topic_pins_revs_and_frozen_readings.md  file_path-any=0  bash-write=6  bash-read=10
+
+POSTHOC 2 COMPLETE
