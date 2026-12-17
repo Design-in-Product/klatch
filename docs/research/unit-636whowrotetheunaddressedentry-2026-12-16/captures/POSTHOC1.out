@@ -1,0 +1,64 @@
+=== (3) THE 7 UNRESOLVED ABSENCES — does the live store carry them anywhere? ===
+  .append-index.mjs
+    live files naming its slug: 0  -> NOT NAMED ANYWHERE IN THE LIVE STORE
+  feedback_a_drive_can_restamp_someone_elses_recording.md
+    live files naming its slug: 1
+      feedback_a_restore_lands_on_the_last_restamp_not_the_original.md [heading]
+  feedback_an_instrument_does_not_censue_its_own_source.md
+    live files naming its slug: 0  -> NOT NAMED ANYWHERE IN THE LIVE STORE
+  feedback_argus_push_target_is_head_colon_main.md
+    live files naming its slug: 0  -> NOT NAMED ANYWHERE IN THE LIVE STORE
+  feedback_calliope_push_target_is_head_colon_main.md
+    live files naming its slug: 0  -> NOT NAMED ANYWHERE IN THE LIVE STORE
+  feedback_iris_push_target_is_head_colon_main.md
+    live files naming its slug: 0  -> NOT NAMED ANYWHERE IN THE LIVE STORE
+  feedback_their_round_reproduces_must_read_their_tree.md
+    live files naming its slug: 1
+      topic_pins_revs_and_frozen_readings.md [heading]
+
+  survivor feedback_klatch_worktree_push_target_is_head_colon_main.md:
+    bytes=2605  carries an "**Absorbed slugs**" declaration: false
+    names argus/calliope/iris per-seat slugs: argus=false calliope=false iris=false
+
+=== (3b) topic_pins_revs_and_frozen_readings.md — is "body preserved verbatim" checkable from the file itself? ===
+    absorbed slugs: 11 · with a heading whose text IS the slug: 11
+    total headings in file: 25
+
+=== (1) THE TWO KEYS, SPLIT — the arm printed both under one heading ===
+  parse failures over matching lines: 0
+  key A, PATH-PREFIXED  "klatch/memory/topic_pins_revs_and_frozen_readings.md":  lines=21  sessions=8
+      tool_use:Bash: 16
+      toolResult: 4
+      tool_use:Write: 1
+  key B, BARE basename only (no directory prefix on that line): lines=1108  sessions=480
+      attachment: 485
+      api-request-blob: 485
+      toolResult: 110
+      tool_use:Edit: 12
+      tool_use:Bash: 8
+      tool_use:Write: 7
+      user: 1
+  union of sessions touching either: 480
+
+=== (2) TOOL CALLS WHOSE OWN INPUT NAMES THE TARGET — quoting vs targeting ===
+  total tool_use records whose input JSON contains the basename: 44
+      Bash [command]: 24
+      Edit [old_string,new_string]: 12
+      Write [content]: 8
+  first 12, with the input head:
+      0c82d94c-4bcd-42bf-85fe-507962fa0a57 Bash ["command"] :: {"command":"M=/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory\ncat >> \"$M/topic_pins_revs_and_frozen_readings.md\" <<'EOF'\n\n## 18. Equality is the wrong test for a ref that is SUPPOSED to move; ancestry is\n\n2026-12-11, rebuilding the Kl
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Bash ["command"] :: {"command":"cd /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory && tail -25 topic_pins_revs_and_frozen_readings.md && echo \"=====SLICING=====\" && cat feedback_slicing_the_inputs_but_retyping_the_verdict.md","description":"Read memory files 
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Bash ["command"] :: {"command":"tail -30 /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md","description":"Read tail of pins topic file"}
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Bash ["command"] :: {"command":"cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md <<'MEMEOF'\n\n## Pin a frozen reading on a blob, not a commit — a rebase re-stamps every commit citation\n\n2026-12-07 (unit-588, STOP 
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Bash ["command"] :: {"command":"grep -n '^#\\{1,2\\} ' /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md | head -30","description":"List headers in pins topic file"}
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Bash ["command"] :: {"command":"grep -n \"^## \" /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md","description":"List section headers in pins topic file"}
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Edit ["old_string","new_string"] :: {"replace_all":false,"file_path":"/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md","old_string":"- [Pins, revs and frozen readings](topic_pins_revs_and_frozen_readings.md) — 15","new_string":"- [Pins, revs and frozen readings](topi
+      6a89286a-b225-4e1d-baaa-fa7bf9c83d9c Edit ["old_string","new_string"] :: {"file_path":"/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md","old_string":"- [Pins, revs and frozen readings](topic_pins_revs_and_frozen_readings.md) — 15","new_string":"- [Pins, revs and frozen readings](topic_pins_revs_and_froz
+      b8ad9b66-7127-4f0b-8c33-9b68e0fa37cd Bash ["command"] :: {"command":"cd /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory && tail -14 topic_pins_revs_and_frozen_readings.md && echo \"=====\" && head -12 topic_census_and_population_keying.md","description":"Read memory topic files"}
+      b8ad9b66-7127-4f0b-8c33-9b68e0fa37cd Bash ["command"] :: {"command":"tail -16 /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md","description":"Read tail of pins topic file"}
+      b8ad9b66-7127-4f0b-8c33-9b68e0fa37cd Bash ["command"] :: {"command":"cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md << 'MEOF'\n\n---\n\n## A frozen literal whose quoted subject was cured stays green until the population drifts\n\n**What happened (2026
+      b8ad9b66-7127-4f0b-8c33-9b68e0fa37cd Edit ["old_string","new_string"] :: {"replace_all":false,"file_path":"/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md","old_string":"- [Pins, revs and frozen readings](topic_pins_revs_and_frozen_readings.md) — 11","new_string":"- [Pins, revs and frozen readings](topi
+  of those, with the basename in a "file_path" input field: 0
+  -> "no agent tool call has ever addressed it" is TRUE under the file_path key; under the input-anywhere key the count is 44.
+
+POSTHOC COMPLETE
