@@ -1,0 +1,131 @@
+population: 135 read + 0 unreadable = 135 .md entries in the store
+
+=== harvest ===
+  entries carrying a declared "Absorbed slugs" block: 10
+    topic_census_and_population_keying.md:14 — 11 bullet(s)
+    topic_cripples_and_counterfactuals.md:14 — 8 bullet(s)
+    topic_figure_and_count_drift.md:14 — 6 bullet(s)
+    topic_git_and_shell_invocation.md:14 — 12 bullet(s)
+    topic_pins_revs_and_frozen_readings.md:13 — 11 bullet(s)
+    topic_population_keys_and_member_identity.md:15 — 3 bullet(s)
+    topic_reason_strings_and_defect_pins.md:14 — 6 bullet(s)
+    topic_refusal_and_sentinels.md:14 — 10 bullet(s)
+    topic_regex_and_source_scanners.md:14 — 7 bullet(s)
+    topic_vacuous_gates_and_guards.md:14 — 11 bullet(s)
+  bullets 85 · backticked tokens 93 · distinct under my fold 87
+
+=== P6 — GATE: reproduction against my own unit-638 capture (integers sliced, not typed) ===
+  sliced from docs/research/unit-638absorbedslugrecord-2026-12-17/captures/posthoc-3.out:12
+    published: bullets 85 · tokens 93 · distinct 87
+    this arm:  bullets 85 · tokens 93 · distinct 87
+  P6 VERDICT: bullets MATCH · tokens MATCH → PASS
+  the published surplus to be explained: 93 − 87 = 6 token(s)
+
+=== P7 — GATE: the alias detector, graded both ways before any alias figure is used ===
+  KP located by anchor at topic_git_and_shell_invocation.md:24
+    - `feedback_execfilesync_echoes_child_stderr_into_your_recording` (also linked as `execfilesync-echoes-child-stderr-into-your-recording`)
+    tokens, in order: [0] feedback_execfilesync_echoes_child_stderr_into_your_recording  [1] execfilesync-echoes-child-stderr-into-your-recording
+  KP — structural detector says alias-bearing: PASS
+  KP — phrase detector says alias-bearing:     PASS
+  KP — canonical at index 0, alias at index 1: PASS
+  KP-NEG located at topic_census_and_population_keying.md:16: - `feedback_census_the_mechanism_not_just_the_reported_instance`
+  KP-NEG — structural says NOT alias-bearing: PASS
+  KP-NEG — phrase says NOT alias-bearing:     PASS
+  NOTE, and it is a weakness of this gate rather than a strength: under the STRUCTURAL
+  definition the KP-NEG is near-tautological — a one-token bullet has no index>=1 token by
+  construction. It grades the phrase detector properly and the structural one barely. The
+  real grading of the structural detector is the two-detector disagreement census below.
+  P7 VERDICT: PASS — both detectors agree on the KP and on the KP-NEG.
+  cross-check over all 85 bullets — structural 8 · phrase 8 · disagreements 0
+  phrase census — every distinct alias wording seen, so a one-wording blindness is visible:
+    "also linked as" × 8
+
+=== P1 — the collapse groups, printed as groups with every raw member verbatim ===
+  distinct keys under the fold: 87 · groups of size > 1: 6 · surplus tokens: 6
+  GROUP feedback_measure_what_the_population_already_has  (size 2)
+    raw: `feedback_measure_what_the_population_already_has`   [topic_census_and_population_keying.md:21, token index 0]
+    raw: `feedback-measure-what-the-population-already-has`   [topic_census_and_population_keying.md:21, token index 1]
+    differ only in -/_ separators: YES
+  GROUP feedback_enumerate_the_reachable_message_set  (size 2)
+    raw: `feedback_enumerate_the_reachable_message_set`   [topic_census_and_population_keying.md:24, token index 0]
+    raw: `feedback-enumerate-the-reachable-message-set`   [topic_census_and_population_keying.md:24, token index 1]
+    differ only in -/_ separators: YES
+  GROUP feedback_refused_clause_voids_whole_bash_chain  (size 2)
+    raw: `feedback_refused_clause_voids_whole_bash_chain`   [topic_git_and_shell_invocation.md:16, token index 0]
+    raw: `feedback-refused-clause-voids-whole-bash-chain`   [topic_git_and_shell_invocation.md:16, token index 1]
+    differ only in -/_ separators: YES
+  GROUP feedback_pipeline_tail_hides_head_and_exit_code  (size 2)
+    raw: `feedback_pipeline_tail_hides_head_and_exit_code`   [topic_git_and_shell_invocation.md:17, token index 0]
+    raw: `feedback-pipeline-tail-hides-head-and-exit-code`   [topic_git_and_shell_invocation.md:17, token index 1]
+    differ only in -/_ separators: YES
+  GROUP feedback_count_with_readdirsync_not_grep  (size 2)
+    raw: `feedback_count_with_readdirsync_not_grep`   [topic_git_and_shell_invocation.md:26, token index 0]
+    raw: `feedback-count-with-readdirsync-not-grep`   [topic_git_and_shell_invocation.md:26, token index 1]
+    differ only in -/_ separators: YES
+  GROUP feedback_prose_written_beside_its_own_cure_needs_a_pin  (size 2)
+    raw: `feedback_prose_written_beside_its_own_cure_needs_a_pin`   [topic_reason_strings_and_defect_pins.md:18, token index 0]
+    raw: `feedback-prose-written-beside-its-own-cure-needs-a-pin`   [topic_reason_strings_and_defect_pins.md:18, token index 1]
+    differ only in -/_ separators: YES
+  groups whose members differ in something other than a separator: 0
+  P1 VERDICT: 6 group(s), 6 surplus token(s), 0 differing in a letter → AS REGISTERED (6 / 6 / 0)
+  Every collapse is a separator-only pair, so the fold did not fuse two different names — it folded
+  two spellings of one name. The 87 is wrong as a token count and right as far as separators go.
+
+=== P2 — same-bullet and phrase-bearing, per group ===
+  feedback_measure_what_the_population_already_has: same bullet YES · alias phrase on the line YES
+  feedback_enumerate_the_reachable_message_set: same bullet YES · alias phrase on the line YES
+  feedback_refused_clause_voids_whole_bash_chain: same bullet YES · alias phrase on the line YES
+  feedback_pipeline_tail_hides_head_and_exit_code: same bullet YES · alias phrase on the line YES
+  feedback_count_with_readdirsync_not_grep: same bullet YES · alias phrase on the line YES
+  feedback_prose_written_beside_its_own_cure_needs_a_pin: same bullet YES · alias phrase on the line YES
+  same-bullet 6 of 6 · phrase-bearing 6 of 6
+  P2 VERDICT: AS REGISTERED — every collapse is one bullet declaring its own alias in words
+
+=== P3 — the alias tokens re-derived from the live blocks, and which survive the fold ===
+  alias tokens (index >= 1 on their bullet): 8
+    `feedback-measure-what-the-population-already-has`  [topic_census_and_population_keying.md:21]  canonical `feedback_measure_what_the_population_already_has`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+    `feedback-enumerate-the-reachable-message-set`  [topic_census_and_population_keying.md:24]  canonical `feedback_enumerate_the_reachable_message_set`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+    `feedback-refused-clause-voids-whole-bash-chain`  [topic_git_and_shell_invocation.md:16]  canonical `feedback_refused_clause_voids_whole_bash_chain`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+    `feedback-pipeline-tail-hides-head-and-exit-code`  [topic_git_and_shell_invocation.md:17]  canonical `feedback_pipeline_tail_hides_head_and_exit_code`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+    `execfilesync-echoes-child-stderr-into-your-recording`  [topic_git_and_shell_invocation.md:24]  canonical `feedback_execfilesync_echoes_child_stderr_into_your_recording`  → SURVIVES as a separate key  · drops the feedback_ prefix: YES
+    `feedback-count-with-readdirsync-not-grep`  [topic_git_and_shell_invocation.md:26]  canonical `feedback_count_with_readdirsync_not_grep`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+    `a-key-compared-against-a-drive-must-read-the-drives-tree`  [topic_pins_revs_and_frozen_readings.md:20]  canonical `feedback_a_key_compared_against_a_drive_must_read_the_drives_tree`  → SURVIVES as a separate key  · drops the feedback_ prefix: YES
+    `feedback-prose-written-beside-its-own-cure-needs-a-pin`  [topic_reason_strings_and_defect_pins.md:18]  canonical `feedback_prose_written_beside_its_own_cure_needs_a_pin`  → COLLAPSES onto its canonical  · drops the feedback_ prefix: no
+  collapsed 6 · survived 2
+  the two survivors registered in the prereg are exactly the two measured: YES
+  P3 VERDICT: 8 total / 6 collapse / 2 survive → AS REGISTERED (8 / 6 / 2, both named)
+
+=== P4 — canonical-only: one key per bullet, the token at index 0 ===
+  bullets 85 · canonical keys 85 · bullets sharing a canonical 0
+  P4 VERDICT: canonical-only = 85 → AS REGISTERED (85), equal to the bullet count and to his independently-built 85
+  the three figures side by side: tokens 93 · my published half-normalised 87 · entities 85
+
+=== P5 — unit-638 posthoc 3 (C) re-keyed on canonical-only entities ===
+  his header docs/research/unit-635nofieldbucket-2026-12-16/captures/posthoc-1.txt:16 declares 86; sliced 86
+  negative control — unit-638 posthoc 2's over-collected 87th must be ABSENT: absent — PASS
+  GUARD PASS: 86 == 86, contaminant excluded by name.
+  TOKEN-KEYED (what unit-638 published): BOTH 79 · MINE-ONLY 8 · HIS-ONLY 7  → closes 87 vs 87 and 86 vs 86
+      MINE-ONLY feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+      MINE-ONLY execfilesync_echoes_child_stderr_into_your_recording
+      MINE-ONLY a_key_compared_against_a_drive_must_read_the_drives_tree
+      MINE-ONLY feedback_a_fallback_to_the_unit_under_repair_is_invisible
+      MINE-ONLY feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+      MINE-ONLY feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+      MINE-ONLY feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+      MINE-ONLY feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+  ENTITY-KEYED (canonical only): BOTH 79 · MINE-ONLY 6 · HIS-ONLY 7  → closes 85 vs 85 and 86 vs 86
+      MINE-ONLY feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+      MINE-ONLY feedback_a_fallback_to_the_unit_under_repair_is_invisible
+      MINE-ONLY feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+      MINE-ONLY feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+      MINE-ONLY feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+      MINE-ONLY feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+  P5 VERDICT: entity-keyed BOTH 79 · MINE-ONLY 6 · HIS-ONLY 7 → AS REGISTERED (79 / 6 / 7)
+
+=== summary ===
+P6 gate PASS · P7 gate PASS
+P1 6 groups / 6 surplus / 0 letter-differing
+P2 same-bullet 6/6 · phrase 6/6
+P3 aliases 8 = 6 collapse + 2 survive
+P4 tokens 93 · half-normalised 87 · entities 85
+P5 entity-keyed 79 / 6 / 7
