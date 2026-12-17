@@ -1,0 +1,46 @@
+unit-637 posthoc 4 — driven 2026-12-17T17:28:32.470Z
+
+====================================================================================================
+KP — does this classifier EVER return MEMORY sense? Run over the whole live store.
+====================================================================================================
+live store files: 135
+verb-bearing lines across the store, by sense: GIT 13 · MEMORY 70 · BOTH 0 · NEITHER 89
+live files carrying a literal '**Absorbed slugs**' block: 10
+MEMORY-sense examples (the KP evidence, verbatim):
+   MEMORY.md:L15 [merg] > **merges** of related entries. Tool: `docs/operations/memory-merge.mjs`, which needs a **new
+   MEMORY.md:L51 [absorb] - [A fall-through terminal bucket absorbs every blindness](feedback_a_terminal_bucket_reached_by_fallthrough_a
+   MEMORY.md:L102 [replac] - [A blanket substitution rewrites its own replacement](feedback_a_blanket_substitution_rewrites_its_own_repla
+   MEMORY.md:L119 [absorb] - [A closed predicate absorbs anchors that aren't the leg's](feedback_a_closed_predicate_absorbs_anchors_that_
+   feedback_a_catch_continue_drops_cases_from_a_matrix.md:L27 [absorb] (cf. [[feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness]]). Then print
+   feedback_a_cripple_on_an_inner_guard_is_dead_when_the_outer_one_excludes_its_states.md:L117 [replac] [[feedback_a_blanket_substitution_rewrites_its_own_replacement_definition]]).
+
+KP: PASSED — the classifier returns MEMORY sense elsewhere in the store, and declared absorption blocks really exist, so a MEMORY count of 0 on the survivor is readable as absence rather than as a dead key.
+
+====================================================================================================
+(I) The survivor file's five verb hits, each classified
+====================================================================================================
+verb-bearing lines: 5
+   L  3  GIT     [merg]  description: "In every Klatch per-agent worktree, a plain push to claude/<agent>-cycle lands on a stray remote branch in
+   L 27  GIT     [merg]  the fix was `git merge origin/main --no-edit` first.
+   L 30  GIT     [merg]  compare against local `HEAD` — if `origin/main` moved ahead, merge first rather than assuming a
+   L 31  GIT     [merg]  fast-forward. If a push is rejected as non-fast-forward, check `git merge-base HEAD origin/main`
+   L 32  GIT     [merg]  before believing in a real conflict: a merge-base equal to your own direct parent means the stray
+
+GIT-sense 5 · MEMORY-or-BOTH 0 · NEITHER 0
+names any of the three absorbed slugs: false
+carries a '**Absorbed slugs**' block: false
+
+(I) VERDICT: CONFIRMED by driving. Every verb hit in the survivor is GIT sense (`git merge origin/main`, `merge-base`, `merge first`). The entry names no absorbed slug, carries no **Absorbed slugs** block, and says nothing about consolidation. So POSTHOC 3's (H) VERDICT IS FALSE and posthoc 2's limits section was RIGHT. Seventh defect in this unit's own instruments, and the cause is /merg/ fusing branch-merging with entry-consolidation behind a verdict that fired on a bare non-zero count.
+
+====================================================================================================
+WHAT THIS LEAVES STANDING, STATED ONCE AND PRECISELY
+====================================================================================================
+Corroboration of the unit-635 §2 consolidation table, after three readers:
+  - the three per-seat DATES  → corroborated by the live store, 3 of 3 (posthoc 3, KP-NEG passed)
+  - the MERGE itself         → NOT recorded in the live store anywhere in this entry (this cell)
+So Theseus's §3 is right that the store cannot corroborate the CONSOLIDATION, and wrong that the
+store is silent about the three seats — it names all three with dates that match the transcript.
+Neither of us had it in that form, and neither half is the other's.
+
+NOT ESTABLISHED: whether any OTHER live entry records this particular consolidation. The KP shows
+declared-absorption blocks exist in 10 file(s); it does not search them for these three slugs.

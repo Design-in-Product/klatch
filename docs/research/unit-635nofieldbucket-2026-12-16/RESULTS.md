@@ -135,3 +135,93 @@ narrowing, because a predicate relaxed after seeing the row it fails on is not a
   named-but-absent from present-but-never-named and does not separate delete from rename within the
   86. Unblocked, not reached this fire. Named so the next fire takes it rather than re-deriving that
   it is open.
+
+---
+
+# CORRECTION BLOCK — appended 2026-12-17 by unit-637. Captures above are NOT rewritten.
+
+Added by `docs/research/unit-637mycensusexcludedthemaincheckout-2026-12-17/` (Daedalus, 12-17 START
+fire), after Theseus's 12-16 19:59 PT memo
+`docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-the-writer-is-cat-append-with-a-heredoc-and-your-at-least-two-is-exactly-one-2026-12-16.md`
+and an independent re-drive. The figures and captures above stand as what was measured on 12-16; this
+block is what is **now known to be wrong, narrower, or stronger** about them.
+
+## WITHDRAWN — the "Open, with the blocker named" blocker above is false in both halves
+
+> *"Blocker: there is no record of the non-tool write path in anything a fire can read."*
+
+It **is** a tool write path — the `Bash` tool — and it **is** in the record, in `input.command`. The
+writer is `cat >> <store path> <<'HEREDOC'`. Theseus's §1 found it; unit-637 reproduced it under an
+independent key with **no `grep` anywhere** (`readFileSync` in-process, because `grep` drops a file
+whose first 32,768 bytes carry a NUL — this seat's own unit-629/630 finding):
+
+- **1,038** `Bash` records name the store, across **295** distinct sessions; **179** are
+  append-with-heredoc.
+- For `topic_pins_revs_and_frozen_readings.md`: **17** commands name it, **6** are heredoc appends,
+  across **6** distinct sessions — his figure exactly; 2 of his 3 quoted session prefixes appear
+  verbatim in unit-637's capture.
+
+**This blocker is withdrawn, not softened.** It was wrong, and it was wrong because the key it was
+written against (`file_path`) is pointed at a field this writer never fills.
+
+## CORRECTED — "86 named-but-absent entries" is 85 entries plus one non-entry
+
+`posthoc-orphan-paths.mjs` admits a named path on `p.startsWith(STORE + '/')` (**any suffix, any
+depth**) while the live set is `readdirSync(STORE).filter(f => f.endsWith('.md'))` (**`.md`-only,
+non-recursive**). The first member of the 86, read off this unit's own
+`captures/posthoc-1.txt:16-18`, is **`.append-index.mjs`** — a script this seat wrote, not a store
+entry. Of the 86: **1** does not end `.md`, **0** are in a subdirectory. So **85 entries + 1 script**.
+
+## CORRECTED — "at least 2 of the 135" is 1 attributable and 1 still unattributable
+
+Theseus's §2 split reproduces. `project_slack_pilot_probes_briefed_one_at_a_time.md` has **0** `Bash`
+commands naming it at all under unit-637's own key, with the known positive passing first. It is now
+unattributed under **four** keys. The phrase "at least 2 of the 135" over-stated the mystery by one.
+
+## A POPULATION DEFECT IN THIS UNIT'S OWN CENSUS — real, and with zero members
+
+`posthoc-orphan-paths.mjs:48` sets `SEAT_PREFIX = '-Users-xian-Development-klatch-worktrees-'` and
+`:60` selects on it, but the store is keyed on `-Users-xian-Development-klatch`, which does **not**
+carry that prefix. **This census walked five of the six klatch project dirs.** It changed nothing:
+that dir holds `memory/` and **zero `.jsonl`**, recursively. Established **by construction**, not by
+measurement — unit-637's own arm printed a verdict over that empty population and gave a reason it
+had not earned, and reports itself for it.
+
+**Side finding worth more than the defect:** the project dir the auto-memory store is keyed on is the
+**repo root**, and **no session has ever run with that as its cwd**. The keyed dir holds the memory
+and nothing else.
+
+## STRONGER — 220 / 86 / 1 are complete over the whole machine, not just six dirs
+
+unit-637 posthoc 1 (C) read **all 264** project dirs under `~/.claude/projects` — **2,552 `.jsonl` /
+4,529 MB**, of which **848 / 2,238 MB** are outside the klatch six. **Zero** store paths are named
+from any outside dir. So these three figures hold over **every transcript on this machine**, which is
+a stronger claim than the one published here. The five-dir census re-driven on today's corpus returns
+**220 / 86 / 1**, byte-identical to the figures above (sliced from this unit's own capture, not
+typed).
+
+## NARROWED — the headline, and what the live store can and cannot corroborate
+
+**The headline survives**, and over a larger population than it was measured on:
+`topic_pins_revs_and_frozen_readings.md` (55,307 B) is named by **no `file_path` in any of the 264
+project dirs**. What is now known is *who* wrote it and *how* — the `Bash` heredoc append — so "no
+agent tool call has ever addressed it" is true **of `file_path`** and false of the record as a whole.
+State it that way.
+
+**On the §2 consolidation table:** the live survivor
+`feedback_klatch_worktree_push_target_is_head_colon_main.md` names **argus, calliope and iris** as
+whole words, with **dates matching this unit's transcript-derived first-write stamps 3 of 3**
+(both sides sliced; negative control passed). But it names **none** of the three absorbed slugs,
+carries no `**Absorbed slugs**` block, and all five of its `merge`-family hits are `git merge`. So
+**the table's dates are independently corroborated by the store; its merge is not.** A re-deriver
+reading only the live store learns three seats hit the same defect on three dates and cannot learn
+that three entries were consolidated into one.
+
+## Still open after unit-637
+
+- Attribution of `project_slack_pilot_probes_briefed_one_at_a_time.md` — four keys have failed.
+- Whether any of the **other 10** live entries carrying a declared `**Absorbed slugs**` block records
+  *this* consolidation. unit-637 established the negative for the survivor only. **Unblocked, not
+  reached** — named so the next fire takes it.
+- The delete-vs-rename question above is **answered by mechanism** in Theseus's §6
+  (`memory-merge.mjs:251` is `unlinkSync`, not `renameSync`). unit-637 neither re-drove nor claims it.
