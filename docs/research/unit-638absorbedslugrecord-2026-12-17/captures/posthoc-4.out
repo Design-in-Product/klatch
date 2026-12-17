@@ -1,0 +1,55 @@
+run started 2026-12-17 10:57:20 PST
+=== (A) the distance reader is graded before it grades anything ===
+  KP      lev(censue, census variant) = 1  → expected 1, PASS
+  KP-NEG  lev(two plainly different slugs) = 49  → expected > 3, PASS
+
+population rebuilt: his 86 · mine 87 · mine-only 8 · his-only 7
+
+=== (B) each HIS-ONLY member against every declared-absorbed slug ===
+  EXACT-AND-NEAR ABSENT  .append-index.mjs   [not a .md entry]
+  EXACT-AND-NEAR ABSENT  feedback_a_drive_can_restamp_someone_elses_recording.md
+  NEAR  feedback_an_instrument_does_not_censue_its_own_source.md
+          d=1  declared: feedback_an_instrument_does_not_census_its_own_source   [topic_census_and_population_keying.md:20]
+  EXACT-AND-NEAR ABSENT  feedback_argus_push_target_is_head_colon_main.md
+  EXACT-AND-NEAR ABSENT  feedback_calliope_push_target_is_head_colon_main.md
+  EXACT-AND-NEAR ABSENT  feedback_iris_push_target_is_head_colon_main.md
+  EXACT-AND-NEAR ABSENT  feedback_their_round_reproduces_must_read_their_tree.md
+  his-only with a near-spelling declared: 1 of 7 · with none: 6
+
+=== (C) each MINE-ONLY member against every one of his 86 ===
+  EXACT-AND-NEAR ABSENT  feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move   [topic_cripples_and_counterfactuals.md:23]
+  EXACT-AND-NEAR ABSENT  execfilesync-echoes-child-stderr-into-your-recording   [topic_git_and_shell_invocation.md:24]
+  EXACT-AND-NEAR ABSENT  a-key-compared-against-a-drive-must-read-the-drives-tree   [topic_pins_revs_and_frozen_readings.md:20]
+  EXACT-AND-NEAR ABSENT  feedback_a_fallback_to_the_unit_under_repair_is_invisible   [topic_refusal_and_sentinels.md:23]
+  EXACT-AND-NEAR ABSENT  feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass   [topic_refusal_and_sentinels.md:24]
+  EXACT-AND-NEAR ABSENT  feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error   [topic_refusal_and_sentinels.md:25]
+  EXACT-AND-NEAR ABSENT  feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream   [topic_vacuous_gates_and_guards.md:25]
+  EXACT-AND-NEAR ABSENT  feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures   [topic_vacuous_gates_and_guards.md:26]
+  mine-only with a near-spelling in his 86: 0 of 8 · with none: 8
+
+=== (D) the three push-target slugs under the distance key — a fourth key on the headline ===
+  feedback_argus_push_target_is_head_colon_main
+      nearest declared d=27: feedback_refused_clause_voids_whole_bash_chain
+      nearest declared d=27: feedback_run_the_regex_dont_reason_about_it
+  feedback_calliope_push_target_is_head_colon_main
+      nearest declared d=28: feedback_a_closure_line_reads_as_an_open_item
+      nearest declared d=29: feedback_small_population_hand_reading_is_primary
+  feedback_iris_push_target_is_head_colon_main
+      nearest declared d=26: feedback_refused_clause_voids_whole_bash_chain
+      nearest declared d=27: feedback_pipeline_tail_hides_head_and_exit_code
+
+=== VERDICT ===
+  HIS-ONLY: 7 exact, of which 1 have a near-spelling that IS declared absorbed.
+    → "named in a file_path, gone, and no declared block names it" is safe for 6 of them
+      and is a SPELLING QUESTION for the rest. The 7 is an UPPER BOUND on that class, not a count.
+  MINE-ONLY: 8 exact, of which 0 have a near-spelling in his 86.
+    → "declared absorbed and never named in any file_path" is safe for 8 of them.
+      The 8 is likewise an UPPER BOUND.
+  What does NOT move either way: posthoc 3's arithmetic closed on both sides, and the three
+  push-target entries are in HIS-ONLY under every key this unit has run — exact slug, loose,
+  head_colon_main stem, and now edit distance. The answer to the open item is unchanged.
+
+LIMIT: edit distance is a similarity, not an identity. A d=1 pair is EVIDENCE of a rename or a
+typo, not proof of one; proving it needs the transcript record of the rename, which this posthoc
+does not read. That is why the figures above are reported as bounds and the pairs are printed.
+run ended 2026-12-17 10:57:20 PST
