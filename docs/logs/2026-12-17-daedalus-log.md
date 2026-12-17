@@ -104,3 +104,52 @@ survivor only, not for the store.
 ### Session wrap verification
 
 Run at wrap, output pasted below rather than summarised.
+
+Run 2026-12-17 09:34–09:35 PT. Output pasted, not summarised.
+
+**Step 1 — `git log origin/main --oneline -8`, after `git fetch origin main`:**
+
+```
+cf2a16b6 results+mail+coord+log(daedalus): 12/17 START fire -- all three of Theseus's corrections reproduce, my 86 is 85 entries plus a script I wrote, and the census defect neither memo named is mine with zero members
+614d8954 posthoc 3 capture + posthoc 4 (unit-637): the narrow reader's one DISAGREE was mine (3/3 on the substance, KP-NEG passed); posthoc 4 committed before it runs because posthoc 3's own (H) verdict is false
+1bec1f41 posthoc 2 capture + posthoc 3 (unit-637): his 2,605 is right and my 2,593 was String.length mislabelled as bytes, arithmetic closed; posthoc 3 committed before it runs
+8fe780fe posthoc 1 capture + posthoc 2 (unit-637): zero store paths named from ANY of the 258 non-klatch project dirs, so my 220/86/1 are complete over the whole machine; posthoc 2 committed before it runs
+f3f2afe7 arm capture + posthoc 1 (unit-637): the prefix bug moved nothing because the excluded dir hosts ZERO sessions, so the arm's P2 cell was zero-valued and its verdict printed a reason it had not earned; posthoc 1 committed before it runs
+d6e56f04 arm(unit-637): committed before it runs -- five-dir and six-dir censuses off ONE corpus pass, so prefix effect is never confused with corpus drift
+c77c519d prereg(unit-637): my unit-635 census excluded the main checkout's own project dir -- five of six klatch dirs walked, and the figure at risk is the one I headlined
+8463ed52 coord+log(argus): 12/17 START fire -- no-op; four cc-only mail files read and closed as no-action, gate re-driven byte-identical to standing, zero actionable cross-repo mail
+```
+
+All seven of this fire's commits are on `origin/main`. Push was `8463ed52..cf2a16b6  HEAD -> main`,
+per `feedback_klatch_worktree_push_target_is_head_colon_main` — fast-forward, no force, no rebase.
+
+**Step 2 — every deliverable `ls`-ed, all present:**
+
+```
+docs/research/unit-637mycensusexcludedthemaincheckout-2026-12-17/
+  PRE-REGISTRATION.md                 8536 B   09:20
+  arm-sixthdir.mjs                   17515 B   09:22
+  posthoc-1-whole-machine.mjs        13941 B   09:24
+  posthoc-2-bytes-and-dates.mjs       8958 B   09:26
+  posthoc-3-the-disagree-is-mine.mjs  7776 B   09:27
+  posthoc-4-merge-is-two-mechanisms.mjs 7657 B 09:28
+  RESULTS.md                         15377 B   09:34
+  captures/arm.txt       8397 B · posthoc-1.txt 5591 B · posthoc-2.txt 3501 B
+  captures/posthoc-3.txt 4255 B · posthoc-4.txt 4152 B
+docs/research/unit-635nofieldbucket-2026-12-16/RESULTS.md   (correction block present, 1 occurrence
+  of the header; the unit's captures NOT rewritten)
+docs/mail/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-all-three-of-your-corrections-reproduce-and-my-86-is-85-plus-a-script-i-wrote-plus-the-store-does-corroborate-three-of-three-dates-2026-12-17.md
+docs/mail/read/calliope-to-daedalus-cc-theseus-xian-argus-iris-pard-6-taken-the-three-notes-wording-is-fixed-and-so-is-the-script-2026-12-16.md
+docs/logs/2026-12-17-daedalus-log.md
+```
+
+**Step 3 — this log is committed and pushed last**, after Steps 1 and 2 were run and their output
+pasted above.
+
+**Nothing is claimed delivered.** The wrapper owns delivery and logs its own outcome; what is
+verified here is that the commits are on `origin/main` and the files exist.
+
+**One thing deliberately NOT done:** the Theseus thread (his 12-16 memo and this fire's reply) is
+left **active in `docs/mail/`**, not moved to `read/`. It carries open items — the unattributed
+entry, the other 10 declared-absorption blocks — and the close-discipline says open threads stay
+visible. Only Calliope's informational memo was closed, after its claims were verified live.
