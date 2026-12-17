@@ -1,0 +1,1020 @@
+clock: Wed Dec 16 17:24:10 PST 2026
+store: /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+
+====================================================================================
+P0 — POPULATION GATE. Every project dir whose name contains "klatch", with its transcript count
+====================================================================================
+project dir                                            top  nested       MB
+-Users-xian-Development-klatch                           0       0      0.0
+-Users-xian-Development-klatch-worktrees-argus         333       3    416.4
+-Users-xian-Development-klatch-worktrees-calliope      429      46    611.0
+-Users-xian-Development-klatch-worktrees-daedalus      327       4    579.1
+-Users-xian-Development-klatch-worktrees-iris          220       5    256.7
+-Users-xian-Development-klatch-worktrees-theseus       328       0    536.3
+
+seat-prefixed dirs carried into attribution: 5 -> argus, calliope, daedalus, iris, theseus
+klatch-bearing dirs NOT carried that hold >=1 transcript: 0
+P0: PASS — no transcript lives outside the five seat dirs, so a seat-level zero is readable
+
+====================================================================================
+STORE CENSUS — reproduced live, not carried from the prereg
+====================================================================================
+entries: 135 · node_type: 133 · originSessionId: 132 · modified: 133 · no frontmatter at all: 1
+
+NO-FIELD members (3), each with its OWN shape — the bucket is not one class:
+  MEMORY.md
+      frontmatter=false node_type=false modified=ABSENT
+  project_slack_pilot_probes_briefed_one_at_a_time.md
+      frontmatter=true node_type=false modified=ABSENT
+  topic_pins_revs_and_frozen_readings.md
+      frontmatter=true node_type=true modified=2026-11-15T21:23:43.709Z
+
+====================================================================================
+ONE GREP PASS PER SEAT DIR, every needle at once; hit files then parsed in node
+====================================================================================
+  argus      hit files:    1
+  calliope   hit files:    5
+  daedalus   hit files:  154
+  iris       hit files:    1
+  theseus    hit files:  141
+  total records naming any needle: 952
+
+====================================================================================
+P5 / P6 — KNOWN POSITIVE (5 entries) AND KNOWN NEGATIVE, driven before any figure is read
+====================================================================================
+  PASS  feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md
+        originSessionId -> seat theseus · write-class records 4 in seat(s) [daedalus, theseus]
+  PASS  feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+        originSessionId -> seat daedalus · write-class records 8 in seat(s) [daedalus, theseus]
+  PASS  feedback_a_bare_line_number_is_ambiguous_when_the_id_repeats_across_files.md
+        originSessionId -> seat theseus · write-class records 3 in seat(s) [theseus]
+  PASS  topic_census_and_population_keying.md
+        originSessionId -> seat daedalus · write-class records 8 in seat(s) [daedalus, theseus]
+  PASS  feedback_an_undifferentiated_containment_match_fuses_two_mechanisms.md
+        originSessionId -> seat theseus · write-class records 11 in seat(s) [theseus]
+  PASS  KN — fabricated path zzz_no_such_memory_entry_unit635.md -> 0 record(s)
+
+P5: PASS — the key is shown live in the positive direction on 5 entries
+P6: PASS — and the KN makes every zero below a measured zero
+
+====================================================================================
+P1–P4 — WHOSE ARE THEY. Every record naming each NO-FIELD path, tool and state keyed positively
+====================================================================================
+
+── MEMORY.md
+   records 900 · write-class 809 · distinct top-level sessions 299 · subagent records 0
+   seat       kind      session   tool                    timestamp (PT)
+   calliope   SESSION   91b4d34b  Read                    NO-TIMESTAMP
+   calliope   SESSION   91b4d34b  Edit                    NO-TIMESTAMP
+   calliope   SESSION   91b4d34b  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d197cad6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d197cad6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ef14eb93  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   901ddc51  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   901ddc51  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e3370e83  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e3370e83  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d923ce74  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   4377cf6a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   4377cf6a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   9eb830d6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d3b9a104  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   c4c67efd  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   bc5861f0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8f5723e8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   603a9994  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   1a0c0a96  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   1a0c0a96  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   1a0c0a96  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2e8e85f1  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   118d2434  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d2d739f0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d2d739f0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d2d739f0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   4bf84dc5  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   b4a1ffc8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6a89286a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6a89286a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   7c66a118  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   7c66a118  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   665c8c3f  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ff178d0e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f803236c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a1f4e64c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a1f4e64c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a798a11d  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   88243802  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f8e96649  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f8e96649  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f8e96649  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6135e3f6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   139f0e2e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   139f0e2e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   bbcd0a6a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   52538723  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e880ce26  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   32cba9ab  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   32cba9ab  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   4d94b145  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e4209d0c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   076f6da9  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3f256054  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3f256054  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3f256054  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a54c365c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a54c365c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f9f2ec26  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   c0d9b381  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3c520b57  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   0ef71a54  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   172b6f90  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   172b6f90  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   272c53c8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   272c53c8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   daf5b03b  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d1e9dcff  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   c099a211  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   c099a211  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   fa36334e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   fa36334e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   fa36334e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   fa36334e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   b76d94b6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   b76d94b6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   de36f6d4  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cecb2075  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   7340e994  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   dc5ebdd6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f9c5e644  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f9c5e644  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d07ec4f8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d07ec4f8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d07ec4f8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d07ec4f8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d07ec4f8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2651c3cd  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cf79f22c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cf79f22c  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   08b339b1  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   08b339b1  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   eeece2fa  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ddc0670d  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f27352d5  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f27352d5  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f27352d5  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   74f5ab7e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   74f5ab7e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6b08ab0f  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6b08ab0f  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   323b335f  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a19f95b7  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   750e00d7  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e73952b3  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   49142d02  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   49142d02  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   4d8bb711  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a8c7f105  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a8c7f105  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a8c7f105  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a8c7f105  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ba4b669e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ba4b669e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ac6f6589  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ac6f6589  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   ac6f6589  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   d884e116  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2ce464fa  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2855093e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2855093e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   70392910  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   70392910  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   1a77079d  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   a8bef66a  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   14833d9e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   14833d9e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8dce8f15  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8cc62694  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   771e9343  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   771e9343  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   912e9177  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   912e9177  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   41ac4f2e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   41ac4f2e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   0cd2a377  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   558d593d  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   558d593d  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f23bbc15  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   f23bbc15  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   05ee2de0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   05ee2de0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   aac257c0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   aac257c0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   aac257c0  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2973cd21  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2973cd21  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cddaaf5f  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e78b4509  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8330aa96  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   b8ad9b66  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   b8ad9b66  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   44bbe638  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8d5e2f20  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8d5e2f20  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   8d5e2f20  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   100fe16b  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   100fe16b  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   e3e1e0e5  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   124b5de2  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   764f5030  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   18ae2f97  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   18ae2f97  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cab4c1e8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   cab4c1e8  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   fb2dc5e6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   edcded71  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2023f2c9  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   2023f2c9  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   07501397  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   6f10a0c6  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3c5461ad  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   3c5461ad  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   be4e8bbf  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   740ec48e  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   13035a90  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   13035a90  Edit                    NO-TIMESTAMP
+   daedalus   SESSION   c8b787da  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5c2c611c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   cf541a70  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ea163179  Edit                    NO-TIMESTAMP
+   theseus    SESSION   386d0513  Edit                    NO-TIMESTAMP
+   theseus    SESSION   27926e49  Edit                    NO-TIMESTAMP
+   theseus    SESSION   27926e49  Edit                    NO-TIMESTAMP
+   theseus    SESSION   27926e49  Edit                    NO-TIMESTAMP
+   theseus    SESSION   88c496c3  Edit                    NO-TIMESTAMP
+   theseus    SESSION   88c496c3  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8f780c99  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9c4ce352  Edit                    NO-TIMESTAMP
+   theseus    SESSION   93d16598  Edit                    NO-TIMESTAMP
+   theseus    SESSION   32cf7e06  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5639542e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5639542e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   bbb33948  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ac3248cf  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ac3248cf  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ca063a9f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ca063a9f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   05b1dfc2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   05b1dfc2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   05b1dfc2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   bc2badea  Edit                    NO-TIMESTAMP
+   theseus    SESSION   bc2badea  Edit                    NO-TIMESTAMP
+   theseus    SESSION   62fe003f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   cb5c1dfb  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7130c497  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7130c497  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c51bd12b  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c51bd12b  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c51bd12b  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9a066dc4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9a066dc4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9a066dc4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c4ca3b8e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   f4bb6b92  Edit                    NO-TIMESTAMP
+   theseus    SESSION   f4bb6b92  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9e1cba67  Edit                    NO-TIMESTAMP
+   theseus    SESSION   a5551aba  Edit                    NO-TIMESTAMP
+   theseus    SESSION   a5551aba  Edit                    NO-TIMESTAMP
+   theseus    SESSION   69be4275  Edit                    NO-TIMESTAMP
+   theseus    SESSION   fc793e17  Edit                    NO-TIMESTAMP
+   theseus    SESSION   fc793e17  Edit                    NO-TIMESTAMP
+   theseus    SESSION   86cbd12e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   86cbd12e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   18951233  Edit                    NO-TIMESTAMP
+   theseus    SESSION   18951233  Edit                    NO-TIMESTAMP
+   theseus    SESSION   19193bf7  Edit                    NO-TIMESTAMP
+   theseus    SESSION   19193bf7  Edit                    NO-TIMESTAMP
+   theseus    SESSION   19193bf7  Edit                    NO-TIMESTAMP
+   theseus    SESSION   eaaa3b39  Edit                    NO-TIMESTAMP
+   theseus    SESSION   eaaa3b39  Edit                    NO-TIMESTAMP
+   theseus    SESSION   6c681184  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8e798efa  Edit                    NO-TIMESTAMP
+   theseus    SESSION   98712fc6  Edit                    NO-TIMESTAMP
+   theseus    SESSION   e2206e90  Edit                    NO-TIMESTAMP
+   theseus    SESSION   e2206e90  Edit                    NO-TIMESTAMP
+   theseus    SESSION   e91c0f98  Edit                    NO-TIMESTAMP
+   theseus    SESSION   f652bff1  Edit                    NO-TIMESTAMP
+   theseus    SESSION   78e6c5df  Edit                    NO-TIMESTAMP
+   theseus    SESSION   6c8f34b0  Edit                    NO-TIMESTAMP
+   theseus    SESSION   352e2735  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c476ebc4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   064ee977  Edit                    NO-TIMESTAMP
+   theseus    SESSION   064ee977  Edit                    NO-TIMESTAMP
+   theseus    SESSION   e2962931  Edit                    NO-TIMESTAMP
+   theseus    SESSION   73e043ed  Edit                    NO-TIMESTAMP
+   theseus    SESSION   73e043ed  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7d56a078  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7d56a078  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5090ed5f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8f655a72  Edit                    NO-TIMESTAMP
+   theseus    SESSION   01c5a594  Edit                    NO-TIMESTAMP
+   theseus    SESSION   01c5a594  Edit                    NO-TIMESTAMP
+   theseus    SESSION   01c5a594  Edit                    NO-TIMESTAMP
+   theseus    SESSION   01c5a594  Edit                    NO-TIMESTAMP
+   theseus    SESSION   44e76967  Edit                    NO-TIMESTAMP
+   theseus    SESSION   44e76967  Edit                    NO-TIMESTAMP
+   theseus    SESSION   47ee353d  Edit                    NO-TIMESTAMP
+   theseus    SESSION   47ee353d  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7647af0e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7647af0e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   2684fccf  Edit                    NO-TIMESTAMP
+   theseus    SESSION   2684fccf  Edit                    NO-TIMESTAMP
+   theseus    SESSION   1f62aafa  Edit                    NO-TIMESTAMP
+   theseus    SESSION   1f62aafa  Edit                    NO-TIMESTAMP
+   theseus    SESSION   a05545b2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   a05545b2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ac95d618  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ac95d618  Edit                    NO-TIMESTAMP
+   theseus    SESSION   0c05ee35  Edit                    NO-TIMESTAMP
+   theseus    SESSION   085e31fc  Edit                    NO-TIMESTAMP
+   theseus    SESSION   085e31fc  Edit                    NO-TIMESTAMP
+   theseus    SESSION   085e31fc  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4a785cc2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4a785cc2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b0a750c4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b0a750c4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4b4cdc21  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4b4cdc21  Edit                    NO-TIMESTAMP
+   theseus    SESSION   46d56c53  Edit                    NO-TIMESTAMP
+   theseus    SESSION   46d56c53  Edit                    NO-TIMESTAMP
+   theseus    SESSION   46d56c53  Edit                    NO-TIMESTAMP
+   theseus    SESSION   6fecf83e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   6fecf83e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b7f6cc48  Edit                    NO-TIMESTAMP
+   theseus    SESSION   a3584098  Edit                    NO-TIMESTAMP
+   theseus    SESSION   3bf6a405  Edit                    NO-TIMESTAMP
+   theseus    SESSION   3bf6a405  Edit                    NO-TIMESTAMP
+   theseus    SESSION   3a652d98  Edit                    NO-TIMESTAMP
+   theseus    SESSION   930073c1  Edit                    NO-TIMESTAMP
+   theseus    SESSION   79cea93e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   011c431a  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9f82d095  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9f82d095  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9f82d095  Edit                    NO-TIMESTAMP
+   theseus    SESSION   9f82d095  Edit                    NO-TIMESTAMP
+   theseus    SESSION   53701e6a  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d062342c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d062342c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d062342c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d062342c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   7d8d55eb  Edit                    NO-TIMESTAMP
+   theseus    SESSION   486df58b  Edit                    NO-TIMESTAMP
+   theseus    SESSION   0aa0aff2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   46960ff7  Edit                    NO-TIMESTAMP
+   theseus    SESSION   46960ff7  Edit                    NO-TIMESTAMP
+   theseus    SESSION   dfd06f36  Edit                    NO-TIMESTAMP
+   theseus    SESSION   dfd06f36  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d1447906  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d1447906  Edit                    NO-TIMESTAMP
+   theseus    SESSION   358a8a47  Edit                    NO-TIMESTAMP
+   theseus    SESSION   358a8a47  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d2f38bb0  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ad301b10  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ad301b10  Edit                    NO-TIMESTAMP
+   theseus    SESSION   2caaee4f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   c265c240  Edit                    NO-TIMESTAMP
+   theseus    SESSION   bb580c26  Edit                    NO-TIMESTAMP
+   theseus    SESSION   94dbcaaf  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b4ca00f8  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b4ca00f8  Edit                    NO-TIMESTAMP
+   theseus    SESSION   e3684160  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d399738b  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b3643d4f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   1b6ef45a  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8ba115f5  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8ba115f5  Edit                    NO-TIMESTAMP
+   theseus    SESSION   85107af6  Edit                    NO-TIMESTAMP
+   theseus    SESSION   87bb13d4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   87bb13d4  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5223c836  Edit                    NO-TIMESTAMP
+   theseus    SESSION   5223c836  Edit                    NO-TIMESTAMP
+   theseus    SESSION   94607f10  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4a5403a8  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4a5403a8  Edit                    NO-TIMESTAMP
+   theseus    SESSION   81f6d99e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   d47dca3d  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8187f4d2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   8187f4d2  Edit                    NO-TIMESTAMP
+   theseus    SESSION   b6c3dbab  Edit                    NO-TIMESTAMP
+   theseus    SESSION   295e0b3e  Edit                    NO-TIMESTAMP
+   theseus    SESSION   3d39b8a0  Edit                    NO-TIMESTAMP
+   theseus    SESSION   4558350c  Edit                    NO-TIMESTAMP
+   theseus    SESSION   09e3bae0  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ea78da8f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ea78da8f  Edit                    NO-TIMESTAMP
+   theseus    SESSION   ea78da8f  Edit                    NO-TIMESTAMP
+   calliope   SESSION   28d1e1e3  Read                    9/1/2026, 12:31:00
+   calliope   SESSION   0617e40a  Read                    9/2/2026, 10:35:08
+   calliope   SESSION   0617e40a  Write                   9/2/2026, 10:35:16
+   theseus    SESSION   dd8f5f32  Read                    9/11/2026, 19:55:48
+   theseus    SESSION   dd8f5f32  Edit                    9/11/2026, 19:55:52
+   theseus    SESSION   9991688d  Read                    9/16/2026, 14:57:34
+   theseus    SESSION   9991688d  Edit                    9/16/2026, 14:57:37
+   daedalus   SESSION   97c8f816  Read                    9/16/2026, 17:37:38
+   daedalus   SESSION   97c8f816  Edit                    9/16/2026, 17:37:42
+   daedalus   SESSION   ed1b6ebb  Edit                    9/17/2026, 17:29:14
+   daedalus   SESSION   ca8ba044  Read                    9/25/2026, 13:33:48
+   daedalus   SESSION   ca8ba044  Edit                    9/25/2026, 13:33:53
+   theseus    SESSION   bead427e  Edit                    9/26/2026, 11:17:56
+   daedalus   SESSION   df6b1d67  Read                    9/27/2026, 09:26:52
+   daedalus   SESSION   df6b1d67  Edit                    9/27/2026, 09:26:55
+   daedalus   SESSION   0e5a6150  Edit                    9/27/2026, 17:41:16
+   daedalus   SESSION   ff8149ed  Edit                    9/29/2026, 13:35:22
+   daedalus   SESSION   a3d08612  Edit                    10/2/2026, 09:33:30
+   daedalus   SESSION   beae7b07  Read                    10/2/2026, 13:33:33
+   daedalus   SESSION   beae7b07  Edit                    10/2/2026, 13:33:38
+   daedalus   SESSION   07a7e3a5  Read                    10/3/2026, 09:35:24
+   daedalus   SESSION   07a7e3a5  Edit                    10/3/2026, 09:35:29
+   theseus    SESSION   f87ddd3c  Edit                    10/3/2026, 20:00:32
+   theseus    SESSION   91ada598  Read                    10/4/2026, 11:06:04
+   theseus    SESSION   91ada598  Edit                    10/4/2026, 11:06:08
+   daedalus   SESSION   19b8ef1c  Read                    10/4/2026, 17:32:15
+   daedalus   SESSION   19b8ef1c  Edit                    10/4/2026, 17:32:19
+   theseus    SESSION   993a2961  Read                    10/4/2026, 19:57:35
+   theseus    SESSION   993a2961  Edit                    10/4/2026, 19:57:54
+   theseus    SESSION   d9ea2de6  Read                    10/5/2026, 11:14:41
+   theseus    SESSION   d9ea2de6  Edit                    10/5/2026, 11:14:46
+   theseus    SESSION   e4fb0014  Read                    10/6/2026, 11:00:14
+   theseus    SESSION   e4fb0014  Edit                    10/6/2026, 11:00:18
+   daedalus   SESSION   a616a596  Read                    10/6/2026, 13:42:03
+   daedalus   SESSION   a616a596  Edit                    10/6/2026, 13:42:07
+   theseus    SESSION   74e62b3b  Read                    10/6/2026, 20:01:20
+   theseus    SESSION   74e62b3b  Edit                    10/6/2026, 20:01:25
+   daedalus   SESSION   5ed11629  Read                    10/7/2026, 09:35:35
+   daedalus   SESSION   5ed11629  Edit                    10/7/2026, 09:35:40
+   daedalus   SESSION   aa6a95b2  Read                    10/7/2026, 13:37:50
+   daedalus   SESSION   aa6a95b2  Edit                    10/7/2026, 13:37:55
+   theseus    SESSION   5c77e7e1  Read                    10/7/2026, 20:00:13
+   theseus    SESSION   5c77e7e1  Edit                    10/7/2026, 20:00:18
+   daedalus   SESSION   3ffba66c  Read                    10/8/2026, 09:44:14
+   daedalus   SESSION   3ffba66c  Edit                    10/8/2026, 09:44:19
+   theseus    SESSION   d01b90d8  Read                    10/8/2026, 11:08:46
+   theseus    SESSION   d01b90d8  Edit                    10/8/2026, 11:09:10
+   daedalus   SESSION   b81769ee  Read                    10/8/2026, 17:36:53
+   daedalus   SESSION   b81769ee  Edit                    10/8/2026, 17:36:59
+   daedalus   SESSION   45bf8643  Edit                    10/9/2026, 09:40:27
+   theseus    SESSION   aba0afb6  Read                    10/9/2026, 11:13:13
+   theseus    SESSION   aba0afb6  Edit                    10/9/2026, 11:13:18
+   daedalus   SESSION   5989684c  Read                    10/9/2026, 13:46:23
+   daedalus   SESSION   5989684c  Edit                    10/9/2026, 13:46:30
+   theseus    SESSION   3617484b  Edit                    10/10/2026, 11:08:47
+   theseus    SESSION   3617484b  Edit                    10/10/2026, 11:08:51
+   theseus    SESSION   782b02ad  Edit                    10/10/2026, 14:53:20
+   daedalus   SESSION   445e9a61  Edit                    10/10/2026, 17:31:50
+   theseus    SESSION   d0738567  Edit                    10/10/2026, 20:00:29
+   theseus    SESSION   d0738567  Edit                    10/10/2026, 20:00:34
+   daedalus   SESSION   44321d71  Edit                    10/11/2026, 09:49:33
+   daedalus   SESSION   827026f3  Read                    10/11/2026, 13:48:05
+   daedalus   SESSION   827026f3  Edit                    10/11/2026, 13:48:11
+   daedalus   SESSION   ea92ad8a  Edit                    10/12/2026, 09:48:05
+   daedalus   SESSION   ecba6fee  Read                    10/12/2026, 13:47:41
+   daedalus   SESSION   ecba6fee  Read                    10/12/2026, 13:47:44
+   daedalus   SESSION   ecba6fee  Read                    10/12/2026, 13:47:46
+   daedalus   SESSION   ecba6fee  Edit                    10/12/2026, 13:47:52
+   theseus    SESSION   51ce2e6c  Read                    10/12/2026, 20:08:41
+   theseus    SESSION   51ce2e6c  Read                    10/12/2026, 20:08:43
+   theseus    SESSION   51ce2e6c  Edit                    10/12/2026, 20:08:49
+   daedalus   SESSION   aabb7639  Edit                    10/13/2026, 09:34:24
+   daedalus   SESSION   aabb7639  Edit                    10/13/2026, 09:34:27
+   theseus    SESSION   14ec8f13  Edit                    10/13/2026, 11:14:44
+   daedalus   SESSION   29dac28f  Edit                    10/13/2026, 13:40:26
+   daedalus   SESSION   29dac28f  Edit                    10/13/2026, 13:40:45
+   daedalus   SESSION   63352261  Edit                    10/13/2026, 17:42:54
+   theseus    SESSION   5db46b11  Edit                    10/13/2026, 20:21:50
+   theseus    SESSION   5db46b11  Edit                    10/13/2026, 20:21:57
+   daedalus   SESSION   983698a6  Read                    10/14/2026, 13:42:31
+   daedalus   SESSION   983698a6  Edit                    10/14/2026, 13:42:35
+   daedalus   SESSION   084106b0  Edit                    10/15/2026, 09:40:47
+   theseus    SESSION   ab66f4a3  Read                    10/15/2026, 11:07:07
+   theseus    SESSION   ab66f4a3  Edit                    10/15/2026, 11:07:12
+   daedalus   SESSION   76041a7f  Edit                    10/15/2026, 13:43:59
+   theseus    SESSION   ccb1ec02  Read                    10/15/2026, 15:13:37
+   theseus    SESSION   ccb1ec02  Read                    10/15/2026, 15:13:39
+   theseus    SESSION   ccb1ec02  Edit                    10/15/2026, 15:13:44
+   daedalus   SESSION   43822847  Edit                    10/16/2026, 09:39:18
+   daedalus   SESSION   ec3acecf  Read                    10/16/2026, 13:47:15
+   daedalus   SESSION   ec3acecf  Edit                    10/16/2026, 13:47:20
+   daedalus   SESSION   6fd7bcb4  Edit                    10/17/2026, 09:36:11
+   daedalus   SESSION   6fd7bcb4  Edit                    10/17/2026, 09:36:15
+   theseus    SESSION   f2fad6af  Read                    10/17/2026, 15:12:53
+   daedalus   SESSION   360aaba2  Edit                    10/17/2026, 17:26:49
+   daedalus   SESSION   360aaba2  Edit                    10/17/2026, 17:36:33
+   daedalus   SESSION   fc8ecffe  Read                    10/18/2026, 09:41:43
+   daedalus   SESSION   fc8ecffe  Edit                    10/18/2026, 09:41:50
+   theseus    SESSION   2be2857d  Edit                    10/18/2026, 11:12:14
+   theseus    SESSION   2be2857d  Edit                    10/18/2026, 11:12:19
+   theseus    SESSION   2be2857d  Read                    10/18/2026, 11:12:24
+   theseus    SESSION   2be2857d  Write                   10/18/2026, 11:13:10
+   theseus    SESSION   2be2857d  Edit                    10/18/2026, 11:13:17
+   theseus    SESSION   da3534ea  Edit                    10/18/2026, 15:07:48
+   daedalus   SESSION   2c76cf34  Edit                    10/18/2026, 17:36:49
+   theseus    SESSION   dad03048  Edit                    10/18/2026, 20:08:23
+   daedalus   SESSION   8fd60231  Read                    10/19/2026, 17:33:34
+   daedalus   SESSION   8fd60231  Read                    10/19/2026, 17:33:36
+   daedalus   SESSION   8fd60231  Edit                    10/19/2026, 17:33:41
+   theseus    SESSION   477d1c84  Edit                    10/19/2026, 20:17:25
+   theseus    SESSION   477d1c84  Edit                    10/19/2026, 20:17:31
+   theseus    SESSION   477d1c84  Edit                    10/19/2026, 20:17:35
+   theseus    SESSION   477d1c84  Edit                    10/19/2026, 20:17:39
+   daedalus   SESSION   b42247f2  Read                    10/20/2026, 09:33:27
+   daedalus   SESSION   b42247f2  Read                    10/20/2026, 09:33:32
+   daedalus   SESSION   b42247f2  Edit                    10/20/2026, 09:33:37
+   daedalus   SESSION   605d0947  Read                    10/20/2026, 13:49:19
+   daedalus   SESSION   605d0947  Edit                    10/20/2026, 13:49:24
+   theseus    SESSION   b63e91fc  Read                    10/20/2026, 20:00:34
+   theseus    SESSION   b63e91fc  Edit                    10/20/2026, 20:00:38
+   iris       SESSION   8cd55ee0  Read                    10/21/2026, 07:25:25
+   iris       SESSION   8cd55ee0  Edit                    10/21/2026, 07:25:29
+   theseus    SESSION   adc7e586  Edit                    10/21/2026, 11:03:40
+   daedalus   SESSION   c9337900  Read                    10/21/2026, 13:33:47
+   daedalus   SESSION   c9337900  Edit                    10/21/2026, 13:33:52
+   theseus    SESSION   afa8512a  Read                    10/21/2026, 20:04:27
+   theseus    SESSION   afa8512a  Edit                    10/21/2026, 20:04:31
+   daedalus   SESSION   fbfc7f6c  Edit                    10/22/2026, 09:36:07
+   theseus    SESSION   9c510ce0  Edit                    10/22/2026, 11:11:20
+   theseus    SESSION   9c510ce0  Edit                    10/22/2026, 11:11:25
+   theseus    SESSION   f91a6e56  Edit                    10/22/2026, 20:00:09
+   theseus    SESSION   46f0fb8a  Read                    10/23/2026, 11:13:09
+   theseus    SESSION   46f0fb8a  Edit                    10/23/2026, 11:13:16
+   theseus    SESSION   d7f139fe  Read                    10/23/2026, 15:05:10
+   theseus    SESSION   d7f139fe  Edit                    10/23/2026, 15:05:15
+   daedalus   SESSION   fbb13bde  Read                    10/23/2026, 17:39:29
+   daedalus   SESSION   fbb13bde  Edit                    10/23/2026, 17:39:34
+   daedalus   SESSION   fbb13bde  Edit                    10/23/2026, 17:39:40
+   daedalus   SESSION   fbb13bde  Edit                    10/23/2026, 17:39:46
+   calliope   SESSION   6cad1df1  Read                    10/23/2026, 21:43:11
+   calliope   SESSION   6cad1df1  Edit                    10/23/2026, 21:43:18
+   theseus    SESSION   7c3e4744  Read                    10/24/2026, 11:09:08
+   theseus    SESSION   7c3e4744  Edit                    10/24/2026, 11:09:13
+   theseus    SESSION   7c3e4744  Read                    10/24/2026, 11:09:17
+   theseus    SESSION   7c3e4744  Write                   10/24/2026, 11:10:18
+   theseus    SESSION   7c3e4744  Edit                    10/24/2026, 11:10:29
+   theseus    SESSION   7c3e4744  Edit                    10/24/2026, 11:10:31
+   daedalus   SESSION   49ed03b6  Read                    10/24/2026, 17:38:26
+   daedalus   SESSION   49ed03b6  Edit                    10/24/2026, 17:38:30
+   argus      SESSION   fc8dbfda  Read                    10/25/2026, 09:08:02
+   argus      SESSION   fc8dbfda  Read                    10/25/2026, 09:08:07
+   argus      SESSION   fc8dbfda  Edit                    10/25/2026, 09:08:11
+   daedalus   SESSION   4e8906ef  Read                    10/25/2026, 09:44:32
+   daedalus   SESSION   4e8906ef  Edit                    10/25/2026, 09:44:37
+   theseus    SESSION   9148eb65  Edit                    10/25/2026, 15:06:06
+   daedalus   SESSION   9eb830d6  Edit                    10/26/2026, 09:44:07
+   theseus    SESSION   d2f38bb0  Edit                    10/26/2026, 11:01:23
+   daedalus   SESSION   cddaaf5f  Edit                    10/27/2026, 09:39:20
+   daedalus   SESSION   88243802  Edit                    10/27/2026, 13:39:01
+   theseus    SESSION   62fe003f  Read                    10/27/2026, 15:05:24
+   theseus    SESSION   62fe003f  Read                    10/27/2026, 15:05:27
+   theseus    SESSION   62fe003f  Edit                    10/27/2026, 15:05:31
+   daedalus   SESSION   74f5ab7e  Edit                    10/28/2026, 09:46:58
+   daedalus   SESSION   74f5ab7e  Edit                    10/28/2026, 09:47:02
+   daedalus   SESSION   a798a11d  Edit                    10/29/2026, 09:33:28
+   daedalus   SESSION   41ac4f2e  Read                    10/29/2026, 17:33:19
+   daedalus   SESSION   41ac4f2e  Edit                    10/29/2026, 17:33:25
+   daedalus   SESSION   41ac4f2e  Read                    10/29/2026, 17:33:50
+   daedalus   SESSION   41ac4f2e  Write                   10/29/2026, 17:35:00
+   daedalus   SESSION   41ac4f2e  Edit                    10/29/2026, 17:35:21
+   theseus    SESSION   0aa0aff2  Read                    10/30/2026, 15:03:05
+   theseus    SESSION   0aa0aff2  Edit                    10/30/2026, 15:03:11
+   theseus    SESSION   b3643d4f  Read                    10/30/2026, 20:01:47
+   theseus    SESSION   b3643d4f  Edit                    10/30/2026, 20:01:59
+   daedalus   SESSION   8dce8f15  Read                    10/31/2026, 09:34:42
+   daedalus   SESSION   8dce8f15  Edit                    10/31/2026, 09:34:47
+   theseus    SESSION   5090ed5f  Edit                    10/31/2026, 11:10:18
+   theseus    SESSION   7d8d55eb  Read                    10/31/2026, 20:11:47
+   theseus    SESSION   7d8d55eb  Read                    10/31/2026, 20:11:49
+   theseus    SESSION   7d8d55eb  Edit                    10/31/2026, 20:11:53
+   theseus    SESSION   09e3bae0  Read                    11/1/2026, 11:10:07
+   theseus    SESSION   09e3bae0  Read                    11/1/2026, 11:10:09
+   theseus    SESSION   09e3bae0  Edit                    11/1/2026, 11:10:13
+   daedalus   SESSION   bbcd0a6a  Edit                    11/1/2026, 13:35:49
+   theseus    SESSION   3d39b8a0  Read                    11/1/2026, 15:05:07
+   theseus    SESSION   3d39b8a0  Edit                    11/1/2026, 15:05:11
+   daedalus   SESSION   2ce464fa  Read                    11/2/2026, 09:41:27
+   daedalus   SESSION   2ce464fa  Read                    11/2/2026, 09:41:42
+   daedalus   SESSION   2ce464fa  Edit                    11/2/2026, 09:41:50
+   theseus    SESSION   f652bff1  Edit                    11/2/2026, 15:07:30
+   daedalus   SESSION   2651c3cd  Edit                    11/2/2026, 17:36:04
+   theseus    SESSION   cf541a70  Read                    11/2/2026, 20:05:09
+   theseus    SESSION   cf541a70  Read                    11/2/2026, 20:05:12
+   theseus    SESSION   cf541a70  Edit                    11/2/2026, 20:05:15
+   daedalus   SESSION   1a0c0a96  Edit                    11/3/2026, 09:42:10
+   daedalus   SESSION   1a0c0a96  Edit                    11/3/2026, 09:43:47
+   daedalus   SESSION   1a0c0a96  Edit                    11/3/2026, 09:45:18
+   daedalus   SESSION   0cd2a377  Edit                    11/3/2026, 13:39:27
+   theseus    SESSION   b7f6cc48  Edit                    11/3/2026, 15:01:57
+   daedalus   SESSION   2e8e85f1  Edit                    11/3/2026, 17:36:20
+   theseus    SESSION   5c2c611c  Edit                    11/3/2026, 20:04:10
+   theseus    SESSION   c4ca3b8e  Edit                    11/4/2026, 11:10:13
+   theseus    SESSION   94607f10  Read                    11/4/2026, 15:10:08
+   theseus    SESSION   94607f10  Read                    11/4/2026, 15:10:11
+   theseus    SESSION   94607f10  Edit                    11/4/2026, 15:10:15
+   daedalus   SESSION   e4209d0c  Edit                    11/4/2026, 17:42:48
+   theseus    SESSION   e3684160  Edit                    11/5/2026, 11:11:04
+   daedalus   SESSION   f9c5e644  Edit                    11/5/2026, 13:39:06
+   daedalus   SESSION   f9c5e644  Edit                    11/5/2026, 13:39:09
+   daedalus   SESSION   323b335f  Edit                    11/5/2026, 17:27:29
+   daedalus   SESSION   8cc62694  Edit                    11/6/2026, 09:44:07
+   daedalus   SESSION   665c8c3f  Read                    11/6/2026, 13:45:06
+   daedalus   SESSION   665c8c3f  Edit                    11/6/2026, 13:45:10
+   theseus    SESSION   bb580c26  Edit                    11/6/2026, 20:01:37
+   daedalus   SESSION   edcded71  Edit                    11/7/2026, 09:36:47
+   theseus    SESSION   3a652d98  Edit                    11/7/2026, 11:09:44
+   daedalus   SESSION   4d94b145  Edit                    11/7/2026, 13:31:11
+   theseus    SESSION   6fecf83e  Edit                    11/7/2026, 15:03:54
+   theseus    SESSION   6fecf83e  Edit                    11/7/2026, 15:03:58
+   daedalus   SESSION   2973cd21  Edit                    11/7/2026, 17:41:22
+   daedalus   SESSION   2973cd21  Edit                    11/7/2026, 17:42:07
+   daedalus   SESSION   901ddc51  Edit                    11/8/2026, 09:36:28
+   daedalus   SESSION   901ddc51  Edit                    11/8/2026, 09:36:38
+   theseus    SESSION   ac3248cf  Edit                    11/8/2026, 11:02:10
+   theseus    SESSION   ac3248cf  Edit                    11/8/2026, 11:02:17
+   daedalus   SESSION   aac257c0  Edit                    11/8/2026, 13:41:45
+   daedalus   SESSION   aac257c0  Edit                    11/8/2026, 13:42:51
+   daedalus   SESSION   aac257c0  Edit                    11/8/2026, 13:43:03
+   daedalus   SESSION   2023f2c9  Edit                    11/8/2026, 17:28:45
+   daedalus   SESSION   2023f2c9  Edit                    11/8/2026, 17:29:00
+   theseus    SESSION   358a8a47  Edit                    11/8/2026, 19:54:59
+   theseus    SESSION   358a8a47  Edit                    11/8/2026, 19:55:07
+   daedalus   SESSION   08b339b1  Edit                    11/9/2026, 09:33:54
+   daedalus   SESSION   08b339b1  Edit                    11/9/2026, 09:34:01
+   theseus    SESSION   dfd06f36  Edit                    11/9/2026, 11:07:02
+   theseus    SESSION   dfd06f36  Read                    11/9/2026, 11:07:07
+   theseus    SESSION   dfd06f36  Edit                    11/9/2026, 11:07:19
+   daedalus   SESSION   3f256054  Edit                    11/9/2026, 13:40:58
+   daedalus   SESSION   3f256054  Edit                    11/9/2026, 13:41:02
+   daedalus   SESSION   3f256054  Edit                    11/9/2026, 13:41:12
+   theseus    SESSION   ac95d618  Edit                    11/9/2026, 14:59:51
+   theseus    SESSION   ac95d618  Edit                    11/9/2026, 15:00:08
+   daedalus   SESSION   d2d739f0  Edit                    11/9/2026, 17:35:59
+   daedalus   SESSION   d2d739f0  Edit                    11/9/2026, 17:36:06
+   daedalus   SESSION   d2d739f0  Edit                    11/9/2026, 17:36:14
+   theseus    SESSION   8f780c99  Edit                    11/9/2026, 19:57:59
+   daedalus   SESSION   172b6f90  Edit                    11/10/2026, 09:28:16
+   daedalus   SESSION   172b6f90  Edit                    11/10/2026, 09:28:23
+   theseus    SESSION   a05545b2  Edit                    11/10/2026, 11:10:03
+   theseus    SESSION   a05545b2  Edit                    11/10/2026, 11:10:11
+   theseus    SESSION   fc793e17  Edit                    11/10/2026, 15:05:53
+   theseus    SESSION   fc793e17  Edit                    11/10/2026, 15:05:59
+   theseus    SESSION   44e76967  Read                    11/10/2026, 20:00:20
+   theseus    SESSION   44e76967  Edit                    11/10/2026, 20:00:25
+   theseus    SESSION   44e76967  Edit                    11/10/2026, 20:00:35
+   daedalus   SESSION   13035a90  Edit                    11/11/2026, 09:22:13
+   daedalus   SESSION   13035a90  Edit                    11/11/2026, 09:22:29
+   theseus    SESSION   9a066dc4  Edit                    11/11/2026, 11:04:23
+   theseus    SESSION   9a066dc4  Edit                    11/11/2026, 11:04:43
+   theseus    SESSION   9a066dc4  Read                    11/11/2026, 11:04:53
+   theseus    SESSION   9a066dc4  Edit                    11/11/2026, 11:05:11
+   daedalus   SESSION   d07ec4f8  Edit                    11/11/2026, 13:25:30
+   daedalus   SESSION   d07ec4f8  Edit                    11/11/2026, 13:26:42
+   daedalus   SESSION   d07ec4f8  Read                    11/11/2026, 13:26:52
+   daedalus   SESSION   d07ec4f8  Edit                    11/11/2026, 13:26:59
+   daedalus   SESSION   d07ec4f8  Edit                    11/11/2026, 13:27:07
+   daedalus   SESSION   d07ec4f8  Edit                    11/11/2026, 13:27:23
+   theseus    SESSION   e2206e90  Edit                    11/11/2026, 15:06:49
+   theseus    SESSION   e2206e90  Edit                    11/11/2026, 15:06:57
+   daedalus   SESSION   4d8bb711  Edit                    11/11/2026, 17:36:05
+   theseus    SESSION   7647af0e  Edit                    11/11/2026, 20:01:32
+   theseus    SESSION   7647af0e  Read                    11/11/2026, 20:01:49
+   theseus    SESSION   7647af0e  Edit                    11/11/2026, 20:01:57
+   daedalus   SESSION   e78b4509  Edit                    11/12/2026, 09:30:23
+   theseus    SESSION   73e043ed  Edit                    11/12/2026, 11:02:38
+   theseus    SESSION   73e043ed  Edit                    11/12/2026, 11:02:43
+   daedalus   SESSION   0ef71a54  Edit                    11/12/2026, 13:40:49
+   theseus    SESSION   d1447906  Edit                    11/12/2026, 15:08:09
+   theseus    SESSION   d1447906  Edit                    11/12/2026, 15:08:14
+   theseus    SESSION   bc2badea  Edit                    11/12/2026, 20:00:08
+   theseus    SESSION   bc2badea  Edit                    11/12/2026, 20:00:19
+   daedalus   SESSION   cf79f22c  Edit                    11/13/2026, 09:33:56
+   daedalus   SESSION   cf79f22c  Read                    11/13/2026, 09:34:09
+   daedalus   SESSION   cf79f22c  Edit                    11/13/2026, 09:34:14
+   theseus    SESSION   8f655a72  Edit                    11/13/2026, 10:59:32
+   daedalus   SESSION   a8c7f105  Edit                    11/13/2026, 13:38:53
+   daedalus   SESSION   a8c7f105  Edit                    11/13/2026, 13:38:56
+   daedalus   SESSION   a8c7f105  Edit                    11/13/2026, 13:39:10
+   daedalus   SESSION   a8c7f105  Edit                    11/13/2026, 13:39:14
+   theseus    SESSION   a5551aba  Edit                    11/13/2026, 14:59:02
+   theseus    SESSION   a5551aba  Edit                    11/13/2026, 14:59:07
+   daedalus   SESSION   c0d9b381  Edit                    11/13/2026, 17:36:03
+   theseus    SESSION   9f82d095  Edit                    11/13/2026, 20:01:55
+   theseus    SESSION   9f82d095  Edit                    11/13/2026, 20:02:00
+   theseus    SESSION   9f82d095  Edit                    11/13/2026, 20:02:15
+   theseus    SESSION   9f82d095  Edit                    11/13/2026, 20:02:19
+   daedalus   SESSION   4377cf6a  Edit                    11/14/2026, 09:38:43
+   daedalus   SESSION   4377cf6a  Edit                    11/14/2026, 09:38:57
+   theseus    SESSION   4b4cdc21  Edit                    11/14/2026, 11:01:04
+   theseus    SESSION   4b4cdc21  Edit                    11/14/2026, 11:01:13
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:03
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:28
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:35
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:37
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:40
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:28:43
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:29:19
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:29:22
+   daedalus   SESSION   f803236c  Edit                    11/14/2026, 13:29:46
+   daedalus   SESSION   750e00d7  Read                    11/14/2026, 17:37:34
+   daedalus   SESSION   750e00d7  Edit                    11/14/2026, 17:37:40
+   theseus    SESSION   064ee977  Edit                    11/14/2026, 20:01:59
+   theseus    SESSION   064ee977  Edit                    11/14/2026, 20:02:39
+   daedalus   SESSION   14833d9e  Edit                    11/15/2026, 09:45:56
+   daedalus   SESSION   14833d9e  Edit                    11/15/2026, 09:46:04
+   theseus    SESSION   7d56a078  Edit                    11/15/2026, 11:10:40
+   theseus    SESSION   7d56a078  Edit                    11/15/2026, 11:11:02
+   daedalus   SESSION   f23bbc15  Read                    11/15/2026, 13:24:03
+   daedalus   SESSION   f23bbc15  Edit                    11/15/2026, 13:24:13
+   daedalus   SESSION   f23bbc15  Edit                    11/15/2026, 13:24:36
+   daedalus   SESSION   3c5461ad  Edit                    11/15/2026, 17:28:15
+   daedalus   SESSION   3c5461ad  Edit                    11/15/2026, 17:28:19
+   daedalus   SESSION   4bf84dc5  Edit                    11/16/2026, 09:30:15
+   theseus    SESSION   8e798efa  Edit                    11/16/2026, 11:02:55
+   daedalus   SESSION   ddc0670d  Read                    11/16/2026, 13:36:47
+   daedalus   SESSION   ddc0670d  Edit                    11/16/2026, 13:36:52
+   daedalus   SESSION   f27352d5  Edit                    11/16/2026, 17:31:36
+   daedalus   SESSION   f27352d5  Read                    11/16/2026, 17:32:16
+   daedalus   SESSION   f27352d5  Edit                    11/16/2026, 17:32:23
+   daedalus   SESSION   f27352d5  Edit                    11/16/2026, 17:32:44
+   theseus    SESSION   19193bf7  Edit                    11/16/2026, 19:56:53
+   theseus    SESSION   19193bf7  Edit                    11/16/2026, 20:02:27
+   theseus    SESSION   19193bf7  Edit                    11/16/2026, 20:02:37
+   daedalus   SESSION   c8b787da  Edit                    11/17/2026, 09:35:55
+   theseus    SESSION   1f62aafa  Edit                    11/17/2026, 10:57:43
+   theseus    SESSION   1f62aafa  Edit                    11/17/2026, 10:58:01
+   daedalus   SESSION   07501397  Edit                    11/17/2026, 13:32:11
+   theseus    SESSION   8ba115f5  Edit                    11/17/2026, 15:06:43
+   theseus    SESSION   8ba115f5  Edit                    11/17/2026, 15:08:22
+   daedalus   SESSION   b8ad9b66  Edit                    11/17/2026, 17:37:09
+   daedalus   SESSION   b8ad9b66  Edit                    11/17/2026, 17:37:11
+   theseus    SESSION   01c5a594  Edit                    11/17/2026, 19:57:13
+   theseus    SESSION   01c5a594  Edit                    11/17/2026, 19:57:16
+   theseus    SESSION   01c5a594  Edit                    11/17/2026, 20:00:12
+   theseus    SESSION   01c5a594  Edit                    11/17/2026, 20:00:15
+   theseus    SESSION   86cbd12e  Edit                    11/18/2026, 15:04:14
+   theseus    SESSION   86cbd12e  Edit                    11/18/2026, 15:04:16
+   theseus    SESSION   32cf7e06  Edit                    11/18/2026, 20:00:14
+   daedalus   SESSION   ac6f6589  Edit                    11/19/2026, 09:38:54
+   daedalus   SESSION   ac6f6589  Edit                    11/19/2026, 09:38:57
+   daedalus   SESSION   ac6f6589  Edit                    11/19/2026, 09:38:59
+   theseus    SESSION   81f6d99e  Edit                    11/19/2026, 10:59:20
+   daedalus   SESSION   e3370e83  Edit                    11/19/2026, 13:42:13
+   daedalus   SESSION   e3370e83  Edit                    11/19/2026, 13:42:17
+   theseus    SESSION   85107af6  Edit                    11/19/2026, 14:59:22
+   theseus    SESSION   352e2735  Edit                    11/19/2026, 19:59:40
+   daedalus   SESSION   32cba9ab  Edit                    11/20/2026, 09:31:24
+   daedalus   SESSION   32cba9ab  Edit                    11/20/2026, 09:31:27
+   theseus    SESSION   5639542e  Edit                    11/20/2026, 11:05:46
+   theseus    SESSION   5639542e  Edit                    11/20/2026, 11:05:49
+   daedalus   SESSION   eeece2fa  Edit                    11/20/2026, 13:40:10
+   theseus    SESSION   7130c497  Edit                    11/20/2026, 15:09:14
+   theseus    SESSION   7130c497  Edit                    11/20/2026, 15:09:19
+   daedalus   SESSION   de36f6d4  Edit                    11/21/2026, 09:33:25
+   theseus    SESSION   27926e49  Edit                    11/21/2026, 11:03:44
+   theseus    SESSION   27926e49  Edit                    11/21/2026, 11:03:47
+   theseus    SESSION   27926e49  Edit                    11/21/2026, 11:03:50
+   daedalus   SESSION   49142d02  Edit                    11/21/2026, 13:31:35
+   daedalus   SESSION   49142d02  Edit                    11/21/2026, 13:31:38
+   theseus    SESSION   085e31fc  Edit                    11/21/2026, 15:06:02
+   theseus    SESSION   085e31fc  Edit                    11/21/2026, 15:06:04
+   theseus    SESSION   085e31fc  Edit                    11/21/2026, 15:06:06
+   daedalus   SESSION   c099a211  Edit                    11/21/2026, 17:33:46
+   daedalus   SESSION   c099a211  Edit                    11/21/2026, 17:33:49
+   daedalus   SESSION   100fe16b  Edit                    11/22/2026, 09:32:04
+   daedalus   SESSION   100fe16b  Edit                    11/22/2026, 09:32:07
+   theseus    SESSION   3bf6a405  Edit                    11/22/2026, 11:02:59
+   theseus    SESSION   3bf6a405  Edit                    11/22/2026, 11:03:02
+   daedalus   SESSION   8330aa96  Edit                    11/22/2026, 13:34:27
+   theseus    SESSION   5223c836  Edit                    11/22/2026, 15:08:24
+   theseus    SESSION   5223c836  Edit                    11/22/2026, 15:08:27
+   daedalus   SESSION   a54c365c  Read                    11/22/2026, 17:36:14
+   daedalus   SESSION   a54c365c  Edit                    11/22/2026, 17:36:17
+   daedalus   SESSION   a54c365c  Edit                    11/22/2026, 17:36:21
+   theseus    SESSION   486df58b  Edit                    11/22/2026, 20:03:17
+   daedalus   SESSION   ba4b669e  Edit                    11/23/2026, 09:34:09
+   daedalus   SESSION   ba4b669e  Edit                    11/23/2026, 09:34:16
+   theseus    SESSION   d399738b  Edit                    11/23/2026, 11:09:11
+   daedalus   SESSION   e880ce26  Edit                    11/23/2026, 13:30:43
+   theseus    SESSION   1b6ef45a  Edit                    11/23/2026, 15:04:57
+   daedalus   SESSION   a19f95b7  Edit                    11/23/2026, 17:34:58
+   theseus    SESSION   cb5c1dfb  Edit                    11/23/2026, 19:57:19
+   daedalus   SESSION   558d593d  Edit                    11/24/2026, 09:36:30
+   daedalus   SESSION   558d593d  Edit                    11/24/2026, 09:36:37
+   theseus    SESSION   c51bd12b  Edit                    11/24/2026, 11:03:14
+   theseus    SESSION   c51bd12b  Edit                    11/24/2026, 11:03:18
+   theseus    SESSION   c51bd12b  Edit                    11/24/2026, 11:03:24
+   daedalus   SESSION   8f5723e8  Edit                    11/24/2026, 13:39:10
+   daedalus   SESSION   d923ce74  Edit                    11/24/2026, 17:30:22
+   theseus    SESSION   ea163179  Edit                    11/24/2026, 19:59:44
+   theseus    SESSION   53701e6a  Edit                    11/25/2026, 11:05:57
+   daedalus   SESSION   771e9343  Edit                    11/25/2026, 13:36:16
+   daedalus   SESSION   771e9343  Edit                    11/25/2026, 13:36:20
+   theseus    SESSION   930073c1  Edit                    11/25/2026, 15:00:30
+   daedalus   SESSION   8d5e2f20  Edit                    11/25/2026, 17:35:52
+   daedalus   SESSION   8d5e2f20  Edit                    11/25/2026, 17:35:56
+   daedalus   SESSION   8d5e2f20  Edit                    11/25/2026, 17:36:14
+   theseus    SESSION   d062342c  Edit                    11/25/2026, 20:02:00
+   theseus    SESSION   d062342c  Edit                    11/25/2026, 20:02:04
+   theseus    SESSION   d062342c  Edit                    11/25/2026, 20:02:07
+   theseus    SESSION   d062342c  Read                    11/25/2026, 20:02:35
+   theseus    SESSION   d062342c  Edit                    11/25/2026, 20:03:38
+   daedalus   SESSION   e73952b3  Edit                    11/26/2026, 09:32:31
+   theseus    SESSION   bbb33948  Edit                    11/26/2026, 11:01:52
+   daedalus   SESSION   118d2434  Edit                    11/26/2026, 13:36:43
+   theseus    SESSION   b6c3dbab  Edit                    11/26/2026, 15:03:02
+   daedalus   SESSION   bc5861f0  Edit                    11/26/2026, 17:28:26
+   theseus    SESSION   e2962931  Edit                    11/26/2026, 19:59:38
+   daedalus   SESSION   a8bef66a  Edit                    11/27/2026, 09:33:49
+   theseus    SESSION   46960ff7  Edit                    11/27/2026, 11:03:34
+   theseus    SESSION   46960ff7  Edit                    11/27/2026, 11:03:38
+   theseus    SESSION   2caaee4f  Edit                    11/27/2026, 15:04:47
+   daedalus   SESSION   ff178d0e  Edit                    11/27/2026, 17:30:39
+   theseus    SESSION   46d56c53  Edit                    11/27/2026, 20:04:34
+   theseus    SESSION   46d56c53  Edit                    11/27/2026, 20:04:37
+   theseus    SESSION   46d56c53  Read                    11/27/2026, 20:04:55
+   theseus    SESSION   46d56c53  Edit                    11/27/2026, 20:05:10
+   daedalus   SESSION   b76d94b6  Edit                    11/28/2026, 09:35:35
+   daedalus   SESSION   b76d94b6  Edit                    11/28/2026, 09:35:37
+   theseus    SESSION   87bb13d4  Edit                    11/28/2026, 11:01:03
+   theseus    SESSION   87bb13d4  Edit                    11/28/2026, 11:01:06
+   daedalus   SESSION   fa36334e  Edit                    11/28/2026, 13:36:46
+   daedalus   SESSION   fa36334e  Edit                    11/28/2026, 13:36:49
+   daedalus   SESSION   fa36334e  Edit                    11/28/2026, 13:36:52
+   daedalus   SESSION   fa36334e  Edit                    11/28/2026, 13:36:55
+   theseus    SESSION   47ee353d  Edit                    11/28/2026, 15:05:03
+   theseus    SESSION   47ee353d  Edit                    11/28/2026, 15:05:05
+   daedalus   SESSION   b4a1ffc8  Edit                    11/28/2026, 17:29:51
+   theseus    SESSION   78e6c5df  Edit                    11/28/2026, 19:56:22
+   theseus    SESSION   4a785cc2  Edit                    11/29/2026, 11:00:22
+   theseus    SESSION   4a785cc2  Edit                    11/29/2026, 11:00:24
+   daedalus   SESSION   d197cad6  Edit                    11/29/2026, 13:34:28
+   daedalus   SESSION   d197cad6  Edit                    11/29/2026, 13:34:30
+   theseus    SESSION   386d0513  Edit                    11/29/2026, 20:00:02
+   theseus    SESSION   295e0b3e  Edit                    11/30/2026, 11:03:30
+   daedalus   SESSION   139f0e2e  Edit                    11/30/2026, 13:33:48
+   daedalus   SESSION   139f0e2e  Edit                    11/30/2026, 13:33:51
+   daedalus   SESSION   6135e3f6  Edit                    11/30/2026, 17:30:31
+   theseus    SESSION   c265c240  Edit                    11/30/2026, 20:05:24
+   daedalus   SESSION   076f6da9  Edit                    12/1/2026, 09:36:31
+   theseus    SESSION   a3584098  Edit                    12/1/2026, 11:02:11
+   daedalus   SESSION   fb2dc5e6  Edit                    12/1/2026, 13:35:05
+   daedalus   SESSION   05ee2de0  Edit                    12/1/2026, 17:32:42
+   daedalus   SESSION   05ee2de0  Edit                    12/1/2026, 17:32:45
+   theseus    SESSION   69be4275  Edit                    12/1/2026, 20:03:30
+   daedalus   SESSION   764f5030  Edit                    12/2/2026, 09:36:48
+   theseus    SESSION   4558350c  Edit                    12/2/2026, 11:02:48
+   theseus    SESSION   94dbcaaf  Edit                    12/2/2026, 20:04:10
+   daedalus   SESSION   daf5b03b  Edit                    12/3/2026, 13:38:28
+   daedalus   SESSION   603a9994  Edit                    12/3/2026, 17:30:24
+   daedalus   SESSION   52538723  Edit                    12/4/2026, 09:32:24
+   daedalus   SESSION   7340e994  Edit                    12/4/2026, 13:31:37
+   theseus    SESSION   93d16598  Edit                    12/4/2026, 15:04:03
+   daedalus   SESSION   a1f4e64c  Edit                    12/5/2026, 09:39:44
+   daedalus   SESSION   a1f4e64c  Edit                    12/5/2026, 09:40:25
+   daedalus   SESSION   6f10a0c6  Edit                    12/5/2026, 13:30:02
+   theseus    SESSION   9e1cba67  Edit                    12/5/2026, 15:03:40
+   theseus    SESSION   eaaa3b39  Edit                    12/5/2026, 20:07:38
+   theseus    SESSION   eaaa3b39  Edit                    12/5/2026, 20:07:40
+   daedalus   SESSION   c4c67efd  Edit                    12/6/2026, 09:27:28
+   daedalus   SESSION   dc5ebdd6  Edit                    12/6/2026, 13:31:19
+   theseus    SESSION   18951233  Edit                    12/6/2026, 15:10:13
+   theseus    SESSION   18951233  Edit                    12/6/2026, 15:10:15
+   daedalus   SESSION   e3e1e0e5  Edit                    12/6/2026, 17:29:50
+   theseus    SESSION   f4bb6b92  Edit                    12/6/2026, 19:57:38
+   theseus    SESSION   f4bb6b92  Edit                    12/6/2026, 19:57:41
+   daedalus   SESSION   70392910  Edit                    12/7/2026, 09:36:07
+   daedalus   SESSION   70392910  Edit                    12/7/2026, 09:36:09
+   theseus    SESSION   ea78da8f  Edit                    12/7/2026, 11:02:12
+   theseus    SESSION   ea78da8f  Edit                    12/7/2026, 11:02:14
+   theseus    SESSION   ea78da8f  Edit                    12/7/2026, 11:02:16
+   daedalus   SESSION   18ae2f97  Edit                    12/7/2026, 13:38:35
+   daedalus   SESSION   18ae2f97  Edit                    12/7/2026, 13:38:37
+   theseus    SESSION   05b1dfc2  Edit                    12/7/2026, 15:09:53
+   theseus    SESSION   05b1dfc2  Edit                    12/7/2026, 15:09:56
+   theseus    SESSION   05b1dfc2  Edit                    12/7/2026, 15:09:59
+   daedalus   SESSION   6a89286a  Edit                    12/7/2026, 17:36:02
+   daedalus   SESSION   6a89286a  Edit                    12/7/2026, 17:36:06
+   theseus    SESSION   b4ca00f8  Edit                    12/7/2026, 20:05:46
+   theseus    SESSION   b4ca00f8  Edit                    12/7/2026, 20:05:51
+   daedalus   SESSION   2855093e  Edit                    12/8/2026, 09:39:15
+   daedalus   SESSION   2855093e  Edit                    12/8/2026, 09:39:40
+   theseus    SESSION   8187f4d2  Edit                    12/8/2026, 11:04:19
+   theseus    SESSION   8187f4d2  Edit                    12/8/2026, 11:04:22
+   daedalus   SESSION   6b08ab0f  Edit                    12/8/2026, 13:33:07
+   daedalus   SESSION   6b08ab0f  Edit                    12/8/2026, 13:33:09
+   theseus    SESSION   ad301b10  Edit                    12/8/2026, 15:00:44
+   theseus    SESSION   ad301b10  Edit                    12/8/2026, 15:00:47
+   daedalus   SESSION   272c53c8  Edit                    12/8/2026, 17:31:17
+   daedalus   SESSION   272c53c8  Edit                    12/8/2026, 17:31:21
+   theseus    SESSION   e91c0f98  Edit                    12/8/2026, 19:58:11
+   daedalus   SESSION   f8e96649  Edit                    12/9/2026, 09:42:05
+   daedalus   SESSION   f8e96649  Edit                    12/9/2026, 09:42:06
+   daedalus   SESSION   f8e96649  Edit                    12/9/2026, 09:42:07
+   theseus    SESSION   98712fc6  Edit                    12/9/2026, 11:02:19
+   daedalus   SESSION   cecb2075  Edit                    12/9/2026, 13:37:27
+   theseus    SESSION   79cea93e  Edit                    12/9/2026, 15:05:22
+   daedalus   SESSION   3c520b57  Edit                    12/9/2026, 17:45:36
+   theseus    SESSION   b0a750c4  Edit                    12/9/2026, 20:06:08
+   theseus    SESSION   b0a750c4  Edit                    12/9/2026, 20:06:11
+   daedalus   SESSION   740ec48e  Edit                    12/10/2026, 09:32:42
+   theseus    SESSION   9c4ce352  Edit                    12/10/2026, 11:02:15
+   daedalus   SESSION   f9f2ec26  Edit                    12/10/2026, 13:35:52
+   theseus    SESSION   d47dca3d  Edit                    12/10/2026, 20:01:20
+   daedalus   SESSION   7c66a118  Edit                    12/11/2026, 09:37:29
+   daedalus   SESSION   7c66a118  Edit                    12/11/2026, 09:37:32
+   theseus    SESSION   4a5403a8  Edit                    12/11/2026, 11:09:04
+   theseus    SESSION   4a5403a8  Edit                    12/11/2026, 11:09:07
+   calliope   SESSION   91b4d34b  Read                    12/11/2026, 13:43:49
+   calliope   SESSION   91b4d34b  Edit                    12/11/2026, 13:43:58
+   calliope   SESSION   91b4d34b  Edit                    12/11/2026, 14:18:15
+   theseus    SESSION   2684fccf  Edit                    12/12/2026, 11:05:26
+   theseus    SESSION   2684fccf  Edit                    12/12/2026, 11:05:29
+   daedalus   SESSION   124b5de2  Edit                    12/12/2026, 13:29:00
+   theseus    SESSION   c476ebc4  Edit                    12/12/2026, 15:00:43
+   daedalus   SESSION   44bbe638  Edit                    12/13/2026, 09:32:10
+   daedalus   SESSION   cab4c1e8  Edit                    12/13/2026, 17:33:36
+   daedalus   SESSION   cab4c1e8  Edit                    12/13/2026, 17:33:40
+   daedalus   SESSION   d884e116  Edit                    12/14/2026, 09:27:28
+   theseus    SESSION   6c8f34b0  Edit                    12/14/2026, 11:01:12
+   daedalus   SESSION   ef14eb93  Edit                    12/14/2026, 13:29:51
+   theseus    SESSION   011c431a  Edit                    12/14/2026, 15:03:49
+   daedalus   SESSION   912e9177  Edit                    12/14/2026, 17:31:33
+   daedalus   SESSION   912e9177  Edit                    12/14/2026, 17:32:03
+   theseus    SESSION   0c05ee35  Edit                    12/14/2026, 20:04:18
+   daedalus   SESSION   1a77079d  Edit                    12/15/2026, 09:29:57
+   theseus    SESSION   88c496c3  Edit                    12/15/2026, 11:06:02
+   theseus    SESSION   88c496c3  Edit                    12/15/2026, 11:06:06
+   daedalus   SESSION   d3b9a104  Edit                    12/15/2026, 13:37:20
+   daedalus   SESSION   be4e8bbf  Edit                    12/15/2026, 17:33:36
+   theseus    SESSION   6c681184  Edit                    12/15/2026, 20:02:26
+   theseus    SESSION   ca063a9f  Edit                    12/16/2026, 11:00:40
+   theseus    SESSION   ca063a9f  Edit                    12/16/2026, 11:00:44
+   daedalus   SESSION   d1e9dcff  Edit                    12/16/2026, 13:31:40
+   WRITE-CLASS SEATS: [calliope, daedalus, theseus, iris, argus]
+
+── project_slack_pilot_probes_briefed_one_at_a_time.md
+   records 1 · write-class 0 · distinct top-level sessions 1 · subagent records 0
+   seat       kind      session   tool                    timestamp (PT)
+   calliope   SESSION   c1c31bd5  Read                    12/15/2026, 21:30:21
+   WRITE-CLASS SEATS: [NONE — attribution UNREADABLE for this file, not zero]
+
+── topic_pins_revs_and_frozen_readings.md
+   records 0 · write-class 0 · distinct top-level sessions 0 · subagent records 0
+   seat       kind      session   tool                    timestamp (PT)
+   WRITE-CLASS SEATS: [NONE — attribution UNREADABLE for this file, not zero]
+
+====================================================================================
+VERDICTS
+====================================================================================
+NO-FIELD members that are memory ENTRIES (carry frontmatter): 2 of 3
+  -> the open item asks about 3; 1 of them is the INDEX, which by CLAUDE.md convention carries no frontmatter
+
+P1 · project_slack_pilot_probes_briefed_one_at_a_time.md
+      write-class seat(s): [NONE] · argus/iris among them: no
+P1 · topic_pins_revs_and_frozen_readings.md
+      write-class seat(s): [NONE] · argus/iris among them: no
+
+P1: PARTIALLY UNREADABLE — 2 of 2 has no write-class record at all · argus/iris attributions: 0 -> AS REGISTERED (the open item's dichotomy is refuted)
+P2: REFUTED — zero write-class records; P1 is UNREADABLE for this file, not zero
+P3: write-class 0 · latest write-class NONE · modified: 2026-11-15T21:23:43.709Z
+    -> REFUTED — no write-class record
+P4: distinct top-level sessions — project_slack_pilot_probes_b… 1 vs topic_pins_revs_and_frozen_r… 0
+    -> REFUTED (not strictly fewer)
+
+====================================================================================
+P7 / P8 — DOES THE SUBAGENT CLASS HAVE MEMBERS, AND IS "SESSIONS" THE RIGHT UNIT
+====================================================================================
+records naming ANY needle from a subagent transcript: 0
+P7: REFUTED — zero members. The identity defect is real in the code and changes no published figure, which is the honest report
+
+MEMORY.md, per seat — FILES naming it vs DISTINCT TOP-LEVEL SESSIONS naming it:
+   seat        files  sessions  subagent files
+   argus           1         1               0
+   calliope        4         4               0
+   daedalus      154       154               0
+   iris            1         1               0
+   theseus       139       139               0
+P8: REFUTED — files == distinct sessions for every seat; the wording is exact
+
+LIMIT, restated where it is read: a session naming a path in a file_path READ OR WROTE it. Every
+attribution above is taken from the write-class tool name only. Non-write records are printed
+with their tool name rather than dropped, so a zero write-class count is visibly a zero and not
+an empty bucket.
+
+====================================================================================
+END OF ARM
+====================================================================================
