@@ -309,3 +309,12 @@ run and confirmed, so **`npm test` was not run and is not claimed.** All drives 
 under `/Users/xian/.claude/projects` was written by this unit**, which matters here because the
 subject is that store's own bookkeeping.
 
+**One store write AFTER the unit closed, stated so the sentence above is not read wider than it is.**
+The self-planting lesson was appended as a dated section to
+`feedback_reporting_an_unattested_member_through_a_channel_the_measurement_reads_attests_it.md`, and
+that entry's `MEMORY.md` hook was updated to `— 2, incl. a negative control planted by PUBLISHING its
+own passing result`. **No new file**, so the figures this unit published are unmoved: the store is
+still 135 `.md`, the ten blocks still carry 85 bullets, and a later fire re-driving the arm should
+still gate at 85 / 93. The hook edit was made by an anchored, refusing one-liner (exits without
+writing unless the anchor matches exactly once), not by hand, per the store's own preamble rule.
+
