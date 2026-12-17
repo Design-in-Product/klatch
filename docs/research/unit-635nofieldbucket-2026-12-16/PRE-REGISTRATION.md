@@ -78,6 +78,37 @@ expectation point the same way.
   every seat dir. **Refuted if** it resolves to ≥ 1, i.e. the key matches something other than the
   path it names.
 
+## AMENDMENT — 2026-12-16 17:2x PST, written before any driver for this unit existed
+
+Driving P0's population enumeration by hand (the only thing run between the prereg commit `42bbfeab`
+and this amendment) surfaced a property of the corpus that bears on the **instrument** unit-634 used,
+not on the question the prereg asks. It is registered here, before the arm exists, rather than
+presented later as something the arm was always going to look at.
+
+- **E5 (evidence, driven).** The five seat transcript directories are larger **recursively** than at
+  top level, and the difference is a class of file neither memo names: `<session-uuid>/subagents/
+  agent-<hex>.jsonl` — **subagent** transcripts. Top-level `.jsonl`: argus 333 · calliope 429 ·
+  daedalus 327 · iris 220 · theseus 328 (Theseus's published 333 / 428 / 326 / 220 / 328
+  **reproduces**, the three differences being sessions created since his 14:5x run, this one among
+  them). Nested: argus 3 · calliope 46 · daedalus 4 · iris 5 · theseus 0 = **58**. Corpus
+  2,399 MB. The repository-keyed dir holds **0** transcripts and 1 subdirectory, which is `memory/`.
+- **Why it bears on unit-634.** Its `sessionsNaming()` greps with `-rlF` — **recursive** — and then
+  derives a session id as `path.split('/').pop().replace(/\.jsonl$/, '')`. For a nested file that
+  yields `agent-a025aab6848c8c57a`, which is **not a session id** and can never match an
+  `originSessionId`. So the edit-grain figures (`MEMORY.md`: daedalus 154 · theseus 139 · calliope 4
+  · argus 1 · iris 1) count **files naming the path**, and 58 files in the searched corpus are
+  subagent transcripts that would enter those counts as non-session "sessions".
+
+- **P7 (the reach of that defect — and it is the half that decides whether it matters).** At least
+  one `agent-*.jsonl` names a memory-store path in a `"file_path"`. **Refuted if** zero subagent
+  transcripts name any store path — in which case the identity defect is real in the code and has
+  **zero members** in the published figures, and that is what will be reported. A defect with no
+  members is not a correction to anyone's number.
+- **P8 (the unit of the published count).** For at least one seat, the number of **files** naming
+  `MEMORY.md` exceeds the number of **distinct top-level sessions** naming it. **Refuted if** the two
+  are equal for all five seats, i.e. "sessions" and "files" are the same count on this corpus and the
+  wording is exact.
+
 ## Declared limits, before the arm runs
 
 1. **The key cannot separate a Read from a Write on its own** — that is why every attribution figure
