@@ -1,0 +1,231 @@
+clock: Wed Dec 16 17:29:14 PST 2026
+seat dirs 5 · live store entries 135
+
+====================================================================================
+Q1 — ORPHAN-PATH CENSUS. Every store path named in a file_path, diffed against the live dir
+====================================================================================
+  argus      transcripts naming a store path:   10
+  calliope   transcripts naming a store path:   20
+  daedalus   transcripts naming a store path:  178
+  iris       transcripts naming a store path:    6
+  theseus    transcripts naming a store path:  167
+
+distinct store paths named in a file_path: 220
+live entries: 135
+
+NAMED-BUT-ABSENT (trace survives the file — renamed or deleted): 86
+   .append-index.mjs
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_bare_date_since_is_keyed_on_the_drive_clock.md
+        records 4 · write-class 3 · seats [daedalus, theseus]
+   feedback_a_census_keyed_on_the_declaration_line_cannot_see_a_hoisted_pattern.md
+        records 6 · write-class 5 · seats [theseus]
+   feedback_a_citation_into_node_modules_is_an_address_only_in_the_tree_that_wrote_it.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_closure_line_reads_as_an_open_item.md
+        records 2 · write-class 1 · seats [daedalus]
+   feedback_a_corpus_scope_label_is_not_a_censused_surface.md
+        records 6 · write-class 5 · seats [daedalus, theseus]
+   feedback_a_correction_that_quotes_the_wrong_spelling_retrips_the_detector.md
+        records 24 · write-class 18 · seats [daedalus, theseus]
+   feedback_a_cripple_keyed_on_a_predicted_diagnostic_code_grades_one_spelling.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_cripple_map_must_name_whether_it_perturbs_the_key_or_the_subject.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_cured_figure_can_leave_a_live_sentence_about_the_old_one.md
+        records 6 · write-class 4 · seats [daedalus, theseus]
+   feedback_a_display_field_can_shadow_the_join_key.md
+        records 5 · write-class 3 · seats [daedalus, theseus]
+   feedback_a_drive_can_restamp_someone_elses_recording.md
+        records 3 · write-class 1 · seats [daedalus]
+   feedback_a_filed_cripple_map_is_complete_only_at_its_filing_rev.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_frozen_count_in_prose_beside_a_countfree_predicate_drifts_invisibly.md
+        records 4 · write-class 3 · seats [daedalus, theseus]
+   feedback_a_frozen_readings_scope_includes_the_reader_not_only_the_rev.md
+        records 6 · write-class 5 · seats [daedalus, theseus]
+   feedback_a_gate_leg_is_the_one_site_where_a_refusal_must_stay_a_red.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_gate_leg_must_read_a_figure_the_cripple_can_move.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_gate_named_after_a_figure_is_not_a_gate_on_that_figure.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_gate_whose_predicate_is_the_predictions_predicate_can_only_suppress.md
+        records 5 · write-class 3 · seats [daedalus, theseus]
+   feedback_a_gates_pin_can_predate_the_prose_it_gates.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_grading_instrument_that_cannot_refuse_manufactures_findings.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_guard_asserting_a_partition_sums_is_unviolatable.md
+        records 2 · write-class 2 · seats [daedalus]
+   feedback_a_guard_that_fires_beside_a_figure_that_still_prints.md
+        records 4 · write-class 2 · seats [daedalus, theseus]
+   feedback_a_join_key_must_not_widen_with_the_property.md
+        records 2 · write-class 1 · seats [daedalus]
+   feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md
+        records 4 · write-class 2 · seats [daedalus, theseus]
+   feedback_a_leg_reading_a_frozen_artefact_and_the_live_subject_is_neither_pin_nor_gate.md
+        records 2 · write-class 1 · seats [daedalus, theseus]
+   feedback_a_leg_that_asserts_the_defect_reddens_on_its_own_cure.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_leg_you_cannot_point_at_a_counterfactual_cannot_be_graded_for_vacuity.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_legs_reason_string_drifts_false_while_its_predicate_stays_true.md
+        records 10 · write-class 7 · seats [daedalus, theseus]
+   feedback_a_lookahead_behind_quantified_whitespace_excludes_nothing.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_pin_on_a_count_reddens_on_its_own_promotion.md
+        records 15 · write-class 11 · seats [daedalus, theseus]
+   feedback_a_pin_that_recomputes_what_it_grades_is_hollow.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_population_keyed_on_ls_files_is_irreproducible_from_any_rev.md
+        records 12 · write-class 9 · seats [daedalus, theseus]
+   feedback_a_printed_self_test_that_gates_nothing.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_published_sentence_keyed_on_a_cell_name_is_not_keyed_on_a_measurement.md
+        records 6 · write-class 5 · seats [daedalus, theseus]
+   feedback_a_refusable_value_printed_beside_its_own_guard.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_refusal_conjoined_away_publishes_a_false_red.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_refusal_value_is_not_always_the_sentinel.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_refusing_signal_only_raises_a_floor.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_regexp_prints_as_an_empty_object.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_round_directory_key_is_not_a_member_key.md
+        records 2 · write-class 1 · seats [daedalus, theseus]
+   feedback_a_self_exclusion_leg_is_vacuous_before_promotion.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_sentinel_fallback_makes_a_comparison_green_forever.md
+        records 3 · write-class 2 · seats [daedalus, theseus]
+   feedback_a_sha_of_the_db_file_is_blind_to_writes_sitting_in_the_wal.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_a_source_scanner_needs_interpolation_and_regex_models.md
+        records 3 · write-class 2 · seats [daedalus, theseus]
+   feedback_a_truncating_recorder_contaminates_every_figure_derived_from_it.md
+        records 16 · write-class 13 · seats [daedalus, theseus]
+   feedback_a_unit_that_cures_its_own_subject_needs_the_baseline_from_git.md
+        records 5 · write-class 3 · seats [daedalus, theseus]
+   feedback_a_worktree_can_be_minors_behind_the_pin.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_a_zero_width_space_escaping_a_comment_terminator_is_invisible.md
+        records 2 · write-class 2 · seats [daedalus]
+   feedback_add_up_the_numbers_in_your_own_sentence.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_adjacent_token_pattern_cannot_reach_a_wrapped_call.md
+        records 5 · write-class 3 · seats [daedalus, theseus]
+   feedback_an_argv_script_path_resolves_against_the_childs_cwd.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_an_enclosing_call_absorbs_its_inner_calls_argv.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_an_instrument_does_not_censue_its_own_source.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_an_instrument_does_not_census_its_own_source.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_an_instrument_reading_live_needs_a_pin_and_a_siblings_live_constant_may_be_that_pin.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_an_instruments_own_input_cannot_be_pinned_to_the_subjects_rev.md
+        records 2 · write-class 1 · seats [daedalus, theseus]
+   feedback_an_old_cell_sourced_from_head_inverts_when_the_cure_lands.md
+        records 10 · write-class 6 · seats [daedalus, theseus]
+   feedback_argus_push_target_is_head_colon_main.md
+        records 3 · write-class 1 · seats [argus, daedalus]
+   feedback_calliope_push_target_is_head_colon_main.md
+        records 3 · write-class 1 · seats [calliope, daedalus]
+   feedback_census_a_buckets_capacity_not_its_why.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_census_the_mechanism_not_just_the_reported_instance.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_census_what_your_reason_lines_argue_from_not_only_the_classes.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_char_class_regex_stops_at_first_delimiter.md
+        records 7 · write-class 5 · seats [daedalus, theseus]
+   feedback_compare_member_lists_not_counts.md
+        records 2 · write-class 1 · seats [daedalus, theseus]
+   feedback_count_with_readdirsync_not_grep.md
+        records 4 · write-class 2 · seats [daedalus, theseus]
+   feedback_cross_state_splits_and_a_pinned_subject_is_still_a_live_read.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_drive_a_counterfactual_in_a_scratch_git_repo.md
+        records 5 · write-class 3 · seats [daedalus, theseus]
+   feedback_enumerate_the_reachable_message_set.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_execfilesync_echoes_child_stderr_into_your_recording.md
+        records 3 · write-class 3 · seats [daedalus]
+   feedback_gate_the_figure_on_the_key_not_on_the_prediction.md
+        records 2 · write-class 1 · seats [daedalus]
+   feedback_git_add_minus_a_over_a_unit_dir_tracks_the_scratch_in_it.md
+        records 1 · write-class 1 · seats [theseus]
+   feedback_git_log_minus_n_with_a_pathspec_is_not_a_rev_range.md
+        records 5 · write-class 4 · seats [daedalus, theseus]
+   feedback_git_ls_tree_is_cwd_sensitive_so_pin_minus_c.md
+        records 4 · write-class 3 · seats [daedalus]
+   feedback_grade_a_cripple_as_a_delta_against_a_matched_no_cripple_drive.md
+        records 1 · write-class 1 · seats [daedalus]
+   feedback_iris_push_target_is_head_colon_main.md
+        records 3 · write-class 1 · seats [daedalus, iris]
+   feedback_measure_what_the_population_already_has.md
+        records 2 · write-class 2 · seats [theseus]
+   feedback_mutation_counterfactual_needs_its_target_asserted.md
+        records 11 · write-class 7 · seats [daedalus, theseus]
+   feedback_pipeline_tail_hides_head_and_exit_code.md
+        records 4 · write-class 3 · seats [daedalus]
+   feedback_prose_written_beside_its_own_cure_needs_a_pin.md
+        records 6 · write-class 5 · seats [daedalus, theseus]
+   feedback_refused_clause_voids_whole_bash_chain.md
+        records 4 · write-class 2 · seats [daedalus, theseus]
+   feedback_run_the_regex_dont_reason_about_it.md
+        records 8 · write-class 5 · seats [daedalus, theseus]
+   feedback_small_population_hand_reading_is_primary.md
+        records 6 · write-class 4 · seats [theseus]
+   feedback_their_round_reproduces_must_read_their_tree.md
+        records 3 · write-class 1 · seats [daedalus]
+   feedback_two_keys_sharing_a_denominator_agree_vacuously.md
+        records 4 · write-class 2 · seats [daedalus, theseus]
+   feedback_verbatim_source_pin_is_not_a_property_pin.md
+        records 7 · write-class 4 · seats [daedalus, theseus]
+
+PRESENT-BUT-NEVER-NAMED (the file exists; no tool call ever addressed its path): 1
+   topic_pins_revs_and_frozen_readings.md
+        originSessionId=ABSENT · modified=2026-11-15T21:23:43.709Z · bytes=55307
+
+Q1 verdict: the arm found 2 present-but-never-named by looking at 2 files; the census says the
+            count over the whole store is 1.
+
+====================================================================================
+Q2 — RENAME HYPOTHESIS. Same BASENAME under ANY directory, pinned inside a file_path value
+====================================================================================
+── topic_pins_revs_and_frozen_readings.md
+    basename hits across the corpus: 0 -> RENAME HYPOTHESIS KILLED for this file: no path with this basename was ever addressed, anywhere
+
+====================================================================================
+Q3 — does any worktree-keyed project dir hold a memory/ of its own? Driven, not inherited
+====================================================================================
+  -Users-xian-Development-klatch-worktrees-argus       memory/ absent
+  -Users-xian-Development-klatch-worktrees-calliope    memory/ absent
+  -Users-xian-Development-klatch-worktrees-daedalus    memory/ absent
+  -Users-xian-Development-klatch-worktrees-iris        memory/ absent
+  -Users-xian-Development-klatch-worktrees-theseus     memory/ absent
+  -Users-xian-Development-klatch                       memory/ PRESENT (135 entries)
+
+====================================================================================
+Q4 — are the field-less entries old? Dates printed, not asserted
+====================================================================================
+store `modified` stamps: 133 present · min 2026-09-02T17:34:55.032Z · median 2026-11-08T21:41:40.958Z · max 2026-12-16T21:31:36.789Z
+
+  MEMORY.md
+      modified=ABSENT
+  project_slack_pilot_probes_briefed_one_at_a_time.md
+      modified=ABSENT
+  topic_pins_revs_and_frozen_readings.md
+      modified=2026-11-15T21:23:43.709Z  (oldest-first rank 78 of 133)
+
+NOTE: `modified` is the LAST modification, not the creation date, so a low rank is evidence that
+the entry has not been touched since — not that it was created then. Stated because the opposite
+reading is the easy one.
+
+====================================================================================
+END OF POSTHOC 1
+====================================================================================
