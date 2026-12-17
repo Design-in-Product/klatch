@@ -1,0 +1,205 @@
+unit-639 arm — run started 2026-12-17, 13:22:23 PT
+
+====================================================================================================
+(0) THE EIGHT MEMBERS — sliced from unit-638 posthoc 3, with three refusing guards
+====================================================================================================
+header research/unit-638absorbedslugrecord-2026-12-17/captures/posthoc-3.out:17
+   MINE ONLY — declared absorbed, never named in any file_path: 8
+declared count, sliced not typed: 8
+stopped at L26 on: "HIS ONLY — named in a file_path and gone, no declared block names it: 7"
+members sliced: 8
+   feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move   [declared at topic_cripples_and_counterfactuals.md:23]
+   execfilesync-echoes-child-stderr-into-your-recording   [declared at topic_git_and_shell_invocation.md:24]
+   a-key-compared-against-a-drive-must-read-the-drives-tree   [declared at topic_pins_revs_and_frozen_readings.md:20]
+   feedback_a_fallback_to_the_unit_under_repair_is_invisible   [declared at topic_refusal_and_sentinels.md:23]
+   feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass   [declared at topic_refusal_and_sentinels.md:24]
+   feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error   [declared at topic_refusal_and_sentinels.md:25]
+   feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream   [declared at topic_vacuous_gates_and_guards.md:25]
+   feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures   [declared at topic_vacuous_gates_and_guards.md:26]
+
+GUARD 1 count    : sliced 8 == declared 8  → PASS
+GUARD 2 boundary : '.append-index.mjs' (first member of the adjacent OPPOSITE class) absent → PASS
+GUARD 3 shape    : every member matches a filename shape → PASS
+ALL THREE GUARDS PASS — the member list is his, read by a reader, not typed by me.
+
+====================================================================================================
+(1) NEEDLES — exact declared spelling, plus the opposite separator spelling (prereg P2)
+====================================================================================================
+   EXACT    feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+   VARIANT  feedback-a-reached-threshold-on-existence-legs-and-floor-verdicts-cannot-move
+   EXACT    execfilesync-echoes-child-stderr-into-your-recording
+   VARIANT  execfilesync_echoes_child_stderr_into_your_recording
+   EXACT    a-key-compared-against-a-drive-must-read-the-drives-tree
+   VARIANT  a_key_compared_against_a_drive_must_read_the_drives_tree
+   EXACT    feedback_a_fallback_to_the_unit_under_repair_is_invisible
+   VARIANT  feedback-a-fallback-to-the-unit-under-repair-is-invisible
+   EXACT    feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+   VARIANT  feedback-a-declared-skip-buys-an-honest-dont-know-not-a-pass
+   EXACT    feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+   VARIANT  feedback-a-refusal-ceiling-can-be-measuring-the-questions-category-error
+   EXACT    feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+   VARIANT  feedback-a-kp-covers-the-stage-it-is-passed-to-not-the-filter-downstream
+   EXACT    feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+   VARIANT  feedback-a-floor-cannot-catch-a-failure-that-grows-the-quantity-it-measures
+   KP       topic_pins_revs_and_frozen_readings
+   KPNEG    feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_movezz
+needles: 18 (8 exact + 8 variant + KP + KP-NEG)
+LIMIT, declared: only the all-underscore and all-dash spellings are searched. A MIXED spelling
+(some separators swapped) is NOT reached by this key, and nothing here rules one out.
+
+====================================================================================================
+(2) CORPUS — every .jsonl under ~/.claude/projects, whole machine, readFileSync, no grep
+====================================================================================================
+project dirs 264 · .jsonl files 2556
+files read 2556 · 4534 MB · unreadable 0 · files with >=1 needle 830 · needle lines failing JSON.parse 0
+
+====================================================================================================
+(3) GATES — P3 known positive and P4 known negative, evaluated BEFORE any zero is read
+====================================================================================================
+P3 KP   'topic_pins_revs_and_frozen_readings'  → total lines 1270 · BASH_COMMAND 43
+      2026-12-11 0c82d94c…  M=/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory cat >> "$M/topic_pins_revs_and_frozen_readings.md" 
+      2026-12-07 6a89286a…  cd /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory && tail -25 topic_pins_revs_and_frozen_readings.md
+      2026-12-07 6a89286a…  tail -30 /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.md
+P4 KPNEG 'feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_movezz' → total lines 0 · BASH_COMMAND 0
+
+P3 PASS · P4 PASS
+GATES PASS — the Bash-command key returns >= 1 on an entry known to be written that way and 0 on a near-miss, so a zero from it is readable.
+
+====================================================================================================
+(4) THE EIGHT, under every key — P1 (Bash command) · P2 (spelling) · P5 (file_path) · P6 (raw)
+====================================================================================================
+slug (declared spelling)                                                  P1 cmd  P2 cmd   P5 fp  P6 raw  pre-12/17  12/17+
+feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot      0      0       0      15         10       5
+execfilesync-echoes-child-stderr-into-your-recording                          0      6       3     709        704       5
+a-key-compared-against-a-drive-must-read-the-drives-tree                      0      7       4     640        635       5
+feedback_a_fallback_to_the_unit_under_repair_is_invisible                     0      0       0      15         10       5
+feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass                  0      0       0      13          8       5
+feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error      0      0       0       9          4       5
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream      1      0       0      15         10       5
+feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measu      0      0       0      18         11       7
+
+P1 — of 8, named in a Bash input.command in the DECLARED spelling: 1
+P2 — of 8, found by the VARIANT spelling where the exact spelling found nothing: 2
+P5 — of 8, named in ANY file_path (his zero, re-driven here): 2
+P6 — of 8, with ZERO raw-line hits dated before 2026-12-17: 0
+
+====================================================================================================
+(5) VERDICTS — one per registered prediction, each scoped to the cell under it
+====================================================================================================
+P1 AS REGISTERED — I registered >= 1 of 8.
+   1 of 8 ARE named in a Bash command, so the heredoc write path reaches at least part of this class.
+
+P2 AS REGISTERED — I registered >= 1 member reached only by the variant spelling.
+   2 member(s) are named ONLY in the opposite separator spelling — the declared spelling is not the
+   spelling on disk for them, a second sighting of the name: != filename defect.
+
+P5 REFUTES HIS POSTHOC 3 — I registered 0 of 8.
+   2 of 8 ARE named in a file_path. His posthoc 3 (C) mine-only set is wrong by that many and
+   I report it against him here rather than later; the hits are listed below.
+
+P6 — 0 of 8 have NO raw-line hit anywhere on this machine dated before 2026-12-17.
+   The partition is the point (prereg §3): his unit-638 session and THIS session both name all 8
+   today, so a 12/17+ hit is the measurement attesting its own subject and says nothing about the
+   store's history. Only the pre-12/17 column is evidence.
+
+====================================================================================================
+(6) EVERY pre-12/17 hit, verbatim — so no count above has to be taken on trust
+====================================================================================================
+feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move  (10 pre-2026-12-17 line(s))
+   2026-12-03 RAW_LINE_ONLY               daf5b03b…  -Users-xian-Development-klatch-worktrees
+   2026-12-03 RAW_LINE_ONLY               daf5b03b…  -Users-xian-Development-klatch-worktrees
+   2026-12-03 RAW_LINE_ONLY               daf5b03b…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               f23bbc15…  -Users-xian-Development-klatch-worktrees
+   2026-11-28 RAW_LINE_ONLY               fa36334e…  -Users-xian-Development-klatch-worktrees
+   2026-11-28 RAW_LINE_ONLY               87bb13d4…  -Users-xian-Development-klatch-worktrees
+   2026-11-03 OTHER_TOOL_INPUT Edit       b7f6cc48…  -Users-xian-Development-klatch-worktrees
+   2026-11-03 RAW_LINE_ONLY               b7f6cc48…  -Users-xian-Development-klatch-worktrees
+   … 2 more
+execfilesync-echoes-child-stderr-into-your-recording  (704 pre-2026-12-17 line(s))
+   2026-10-24 OTHER_TOOL_INPUT Write      be4fcfb4…  -Users-xian-Development-klatch-worktrees
+   2026-10-24 RAW_LINE_ONLY               be4fcfb4…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               edcded71…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               edcded71…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               edcded71…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               f23bbc15…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               018d7238…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               018d7238…  -Users-xian-Development-klatch-worktrees
+   … 696 more
+a-key-compared-against-a-drive-must-read-the-drives-tree  (635 pre-2026-12-17 line(s))
+   2026-11-15 RAW_LINE_ONLY               f23bbc15…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               f803236c…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               f803236c…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 OTHER_TOOL_INPUT Write      f803236c…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               f803236c…  -Users-xian-Development-klatch-worktrees
+   2026-10-28 OTHER_TOOL_INPUT Write      831e9c09…  -Users-xian-Development-klatch-worktrees
+   2026-10-28 RAW_LINE_ONLY               831e9c09…  -Users-xian-Development-klatch-worktrees
+   2026-11-14 RAW_LINE_ONLY               018d7238…  -Users-xian-Development-klatch-worktrees
+   … 627 more
+feedback_a_fallback_to_the_unit_under_repair_is_invisible  (10 pre-2026-12-17 line(s))
+   2026-11-15 RAW_LINE_ONLY               14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-20 RAW_LINE_ONLY               eeece2fa…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 OTHER_TOOL_INPUT Edit       6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 OTHER_TOOL_INPUT Edit       6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-04 OTHER_TOOL_INPUT Edit       c4ca3b8e…  -Users-xian-Development-klatch-worktrees
+   … 2 more
+feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass  (8 pre-2026-12-17 line(s))
+   2026-11-15 RAW_LINE_ONLY               14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 OTHER_TOOL_INPUT Edit       14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 OTHER_TOOL_INPUT Edit       14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-20 RAW_LINE_ONLY               eeece2fa…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 OTHER_TOOL_INPUT Edit       6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 RAW_LINE_ONLY               6fecf83e…  -Users-xian-Development-klatch-worktrees
+   2026-11-07 OTHER_TOOL_INPUT Edit       6fecf83e…  -Users-xian-Development-klatch-worktrees
+feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error  (4 pre-2026-12-17 line(s))
+   2026-11-15 OTHER_TOOL_INPUT Edit       14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 OTHER_TOOL_INPUT Edit       14833d9e…  -Users-xian-Development-klatch-worktrees
+   2026-11-20 RAW_LINE_ONLY               eeece2fa…  -Users-xian-Development-klatch-worktrees
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream  (10 pre-2026-12-17 line(s))
+   2026-11-11 RAW_LINE_ONLY               d07ec4f8…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 RAW_LINE_ONLY               f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 RAW_LINE_ONLY               f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-03 OTHER_TOOL_INPUT Edit       5c2c611c…  -Users-xian-Development-klatch-worktrees
+   2026-11-03 RAW_LINE_ONLY               5c2c611c…  -Users-xian-Development-klatch-worktrees
+   2026-11-03 OTHER_TOOL_INPUT Edit       5c2c611c…  -Users-xian-Development-klatch-worktrees
+   … 2 more
+feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures  (11 pre-2026-12-17 line(s))
+   2026-11-11 RAW_LINE_ONLY               d07ec4f8…  -Users-xian-Development-klatch-worktrees
+   2026-11-15 RAW_LINE_ONLY               f23bbc15…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 RAW_LINE_ONLY               f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 RAW_LINE_ONLY               f9c5e644…  -Users-xian-Development-klatch-worktrees
+   2026-11-05 OTHER_TOOL_INPUT Edit       f9c5e644…  -Users-xian-Development-klatch-worktrees
+   … 3 more
+
+====================================================================================================
+(7) P7 — my own unit-637 KP figure, checked. Registered before driving as a defect of mine.
+====================================================================================================
+sliced from my own capture (not typed): naming 17 · heredoc 6 across 6 session(s)
+sample command lines printed under that KP header: 6
+   of those, naming topic_pins_revs_and_frozen_readings.md: 4
+   session 6a89286a…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.m
+   session b8ad9b66…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.m
+   session 01c5a594…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_census_and_population_keying.md
+   session 2caaee4f…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.m
+   session b0a750c4…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_pins_revs_and_frozen_readings.m
+   session eaaa3b39…  cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md <<'
+
+Driven fresh here, properly scoped — Bash commands whose command string names the KP target:
+   naming it 43 · of those append-with-heredoc 22 across 16 distinct session(s)
+   NOTE a real scope difference from unit-637: that arm keyed on the full store path and counted
+   tool_use records; this one keys on the SLUG as a substring of the command and counts LINES, and
+   its excerpt is truncated at 150 chars, so the heredoc test here can MISS a `<<` past that cut.
+   The comparable figure is the SAMPLE check above, which needs no re-drive at all.
+
+P7 HOLDS — MY OWN PUBLISHED CAPTURE IS WRONG: 2 of the 6 command lines printed under the "KP TARGET — topic_pins_revs_and_frozen_readings.md" header name a DIFFERENT store file. A sample drawn from the target's own set cannot do that, so the "of those, append-with-heredoc: N across N sessions" line in unit-637's arm capture is scoped to the whole store-naming set, not to the target. The KP GATE still passed on the right figure (naming it 17 >= 1), so no conclusion of unit-637 moves; the sub-figure is struck by an appended correction in that unit's RESULTS, and its capture is NOT rewritten.
+
+run ended 2026-12-17, 13:22:44 PT
