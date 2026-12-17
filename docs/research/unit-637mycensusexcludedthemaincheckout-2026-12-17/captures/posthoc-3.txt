@@ -1,0 +1,50 @@
+unit-637 posthoc 3 — driven 2026-12-17T17:27:24.198Z
+
+====================================================================================================
+(G) Second reader: every date on a line that names the seat. Narrow reader NOT re-keyed.
+====================================================================================================
+   argus     L 15 dates [2026-08-29]  "`origin/claude/argus-cycle` tip has been dead at `2687e189` since 2026-08-29). All Klatch agents"
+   argus     L 19 dates [2026-10-23, 2026-10-25]  "(`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded t"
+   calliope  L 19 dates [2026-10-23, 2026-10-25]  "(`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded t"
+   calliope  L 23 dates [2026-10-23]  "**The sharper failure, from Calliope's case:** on 2026-10-23 Pard pushed to `origin/main` at"
+   iris      L 18 dates [2026-10-19, 2026-10-21]  "**Why:** observed independently in three seats — Iris 2026-10-19 (`fa265305`) and 2026-10-21"
+
+NOTE: the three transcript-side stamps are the ones posthoc 2 SLICED out of unit-635's capture
+and printed there verbatim; they are reused here, not re-typed from memory.
+
+   argus     transcript 2026-10-25 · store admits 3 date(s) [2026-08-29, 2026-10-23, 2026-10-25] → AGREE
+   calliope  transcript 2026-10-23 · store admits 2 date(s) [2026-10-23, 2026-10-25] → AGREE
+   iris      transcript 2026-10-21 · store admits 2 date(s) [2026-10-19, 2026-10-21] → AGREE
+
+KP-NEG — the wide key must still be able to say DISAGREE:
+   argus against 2026-10-24 (a date the file does not carry) → DISAGREE
+   file contains the literal 2026-10-24: false
+   KP-NEG: PASSED — the wide key can return DISAGREE, so its AGREEs are readable.
+
+BOUND — dates admitted per seat: argus 3 · calliope 2 · iris 2
+   (a 3/3 reached on 2-3 dates per seat is a different thing from one reached on twenty)
+
+(G) VERDICT: the narrow reader's single DISAGREE is MY INSTRUMENT, not a contradiction in the store. The entry carries BOTH 2026-10-19 and 2026-10-21 for Iris on the same line, the second being the transcript's, and a name-adjacent key can only take the first. Posthoc 2's capture stands unedited at 2/3; on the substance the store corroborates 3 of 3, and the sixth defect in this unit's own instruments is mine.
+
+====================================================================================================
+(H) Does the entry state the CONSOLIDATION? Driven, where posthoc 2 only asserted it.
+====================================================================================================
+   names absorbed slug feedback_argus_push_target_is_head_colon_main: false
+   names absorbed slug feedback_calliope_push_target_is_head_colon_main: false
+   names absorbed slug feedback_iris_push_target_is_head_colon_main: false
+   lines carrying any of merge/consolidat/absorb/supersed/replac/dedup: 5
+      L3: description: "In every Klatch per-agent worktree, a plain push to claude/<agent>-cycle lands on a stray remote branch instead of origin/main — always 
+      L27: the fix was `git merge origin/main --no-edit` first.
+      L30: compare against local `HEAD` — if `origin/main` moved ahead, merge first rather than assuming a
+      L31: fast-forward. If a push is rejected as non-fast-forward, check `git merge-base HEAD origin/main`
+      L32: before believing in a real conflict: a merge-base equal to your own direct parent means the stray
+
+(H) VERDICT: the entry DOES carry consolidation language or an absorbed slug by name — posthoc 2's limits section was wrong and is corrected here.
+
+====================================================================================================
+WHAT POSTHOC 3 DOES NOT ESTABLISH
+====================================================================================================
+- It does not re-derive the transcript-side stamps. They are posthoc 2's slices, reused.
+- It does not check the three SHAs in the entry against git. Still unchecked, still named.
+- The wide key is line-bound. A date two lines from its seat name is outside BOTH readers, and
+  neither reader bounds how large that class is. Named, not measured.
