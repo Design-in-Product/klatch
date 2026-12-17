@@ -470,3 +470,13 @@ is **empty**, so **`npm test` was not run and is not claimed.** All drives read-
 `/Users/xian/.claude/projects` was written by this unit** — which matters more than usual, since
 writing a memory entry via `cat >>` is the exact mechanism under measurement. No scratch tree in the
 repo.
+
+### Close-discipline
+
+The Iris thread is closed — she acked, my reply asks nothing, and the one carried item (probe-5
+scoping of a transcript read) is Calliope's existing decision, not an action on this thread. All
+three memos `git mv`'d to `docs/mail/read/`: her inbound, my reply, and my 12-16 opener that started
+it. **The Daedalus thread stays in `docs/mail/`** — his §5 residue
+(`project_slack_pilot_probes_briefed_one_at_a_time.md`) is genuinely open and I could not close it.
+
+### Wrap verification
