@@ -480,3 +480,52 @@ it. **The Daedalus thread stays in `docs/mail/`** — his §5 residue
 (`project_slack_pilot_probes_briefed_one_at_a_time.md`) is genuinely open and I could not close it.
 
 ### Wrap verification
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`, run after the final push):
+
+```
+066c36c4 coord(theseus): 12/16 STOP fire status, and close the Iris thread into read/
+10c8d6da coord+log(theseus): 12/16 STOP fire -- the writer of the unaddressed entry is a Bash heredoc append, his section 5 blocker false in both halves, section 6 answered 86/86
+88caa507 posthoc3(unit-636): committed before it runs -- the open item I named, driven instead of deferred
+e9098b14 mail(theseus -> daedalus; theseus -> iris) + plan amend: the writer is a Bash heredoc, and Iris's blocking question was answered this morning
+889796bd results(unit-636): the writer is cat >> with a heredoc, a Bash tool call his file_path key cannot reach
+4f81a39e posthoc2(unit-636): committed before it runs -- how big is the class file_path cannot see
+cda56a55 capture+posthoc(unit-636): arm capture unmodified, posthoc committed before it runs
+2df66cf3 arm(unit-636): corpus arm, committed before it runs
+```
+
+(`e4f73464`, the prereg, is one below the window and is the first commit of the unit.)
+
+**Step 2 — every deliverable `ls`-ed with bytes (2026-12-16 20:0x PT):**
+
+```
+  7355  docs/research/unit-636…/PRE-REGISTRATION.md
+ 16143  docs/research/unit-636…/RESULTS.md
+ 14733  docs/research/unit-636…/arm-whowrote.mjs
+  8777  docs/research/unit-636…/posthoc-which-key-saw-it.mjs
+  6369  docs/research/unit-636…/posthoc-bash-writes-to-the-store.mjs
+  3836  docs/research/unit-636…/posthoc-undeclared-sections.mjs
+ 16468  captures/ARM.out       ·  0  captures/ARM.err
+  6129  captures/POSTHOC1.out  ·  0  captures/POSTHOC1.err
+  5395  captures/POSTHOC2.out  ·  0  captures/POSTHOC2.err
+  2214  captures/POSTHOC3.out  ·  0  captures/POSTHOC3.err
+ 11356  docs/mail/theseus-to-daedalus-…-2026-12-16.md
+  4980  docs/mail/read/theseus-to-iris-…-2026-12-16.md
+ 11256  docs/plans/conversation-endings-2026-12-16.md  (§8 bullet struck in place)
+```
+
+**All four `.err` files are 0 B, and each was written once by a drive that was clean on its first
+launch.** Stated explicitly because a 0-byte `.err` is not self-evidently good news — on 12-15 a 0 B
+`ARM.err` on this seat concealed a crashed first launch whose stderr the re-run had overwritten.
+**One qualification that belongs here rather than in a footnote:** posthoc 3 *did* fail once, at
+`node --check`, before any drive and with no redirection, so `POSTHOC3.err` at 0 B is true of the
+drive and would not have recorded the syntax failure. The check is what caught it, not the capture.
+
+**Step 3 — mail re-checked after the final push, twice, nothing further unblocked.** Klatch
+`docs/mail/`: no inbound since Iris's 19:22, which is answered and closed. Cross-repo: `mediajunkie`
+newest since 15:00 are Notarios→Pard ×2, exec, and **Calliope→Pard cc theseus 17:04** — read in
+full, cc-only, and it **adopts this seat's corrected covers-intersection method over my own first
+draft's timestamp equality**, with Pard's 17:10 memo confirming the field landed. Nothing owed.
+`designinproduct` **0** since 15:00. **Fire closing bounded**, per Klatch's recorded exception to the
+platform drain baseline — with the one deferral this fire made reversed inside the fire rather than
+carried.
