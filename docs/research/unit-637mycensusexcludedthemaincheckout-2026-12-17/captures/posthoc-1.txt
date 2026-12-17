@@ -1,0 +1,64 @@
+unit-637 posthoc 1 — driven 2026-12-17T17:24:46.670Z
+
+====================================================================================================
+(A) The arm's P2 cell was ZERO-VALUED. What does the excluded dir actually hold?
+====================================================================================================
+-Users-xian-Development-klatch/ holds 1 entry:
+   DIR  memory               135 entries · 0 .jsonl
+
+.jsonl anywhere under it, recursively: 0
+(A) VERDICT: the dir hosts ZERO sessions. The arm's P2 cell had an EMPTY population, so it could not tell INERT from UNTESTED and should not have printed a reason. What IS established, by construction rather than by measurement: a dir with no transcripts contributes no names, so the SEAT_PREFIX bug moved none of my three figures. Reported as my own arm's defect, not as a pass.
+
+Side finding, and it is the mechanism behind one store shared by five seats: the project dir the
+store is keyed on is the REPO ROOT, and no session has ever run with that as its cwd — every
+seat runs in a worktree. The keyed dir holds the memory and nothing else.
+
+====================================================================================================
+(B) unit-635's three published figures, SLICED from its own capture, not typed
+====================================================================================================
+   published: named                             220   [matched: "distinct store paths named in a file_path: 220"]
+   published: named-but-absent                  86   [matched: "NAMED-BUT-ABSENT (trace survives the file — renamed or deleted): 86"]
+   published: present-but-never-named           1   [matched: "PRESENT-BUT-NEVER-NAMED (the file exists; no tool call ever addressed "]
+
+Today's five-dir drive, sliced from this unit's own arm capture the same way:
+   today: named 220 · absent 86 · never-named 1
+
+(B) VERDICT: all three reproduce BYTE-IDENTICALLY against yesterday's publication. There is NO corpus drift on these figures, and the arm's "2 → 1" drift line is an artefact of my typing a recalled figure instead of slicing it. The arm's Q2 section is wrong and is struck in RESULTS.
+
+====================================================================================================
+(C) Does ANY project dir outside the six klatch dirs name a path under THIS store?
+====================================================================================================
+project dirs on this machine: 264 · klatch-keyed 6 · outside 258
+outside-klatch files read 848 · 2238 MB · unreadable 0 · needle lines failing JSON.parse 0
+whole-machine total this unit has now read: 848 outside + 1704 klatch (arm) = 2552 .jsonl
+  — Theseus's declared population: 2,544 .jsonl / 4,526 MB. The gap to this unit's total is this
+    session's own growth plus any file written between the two drives, NOT a different scope.
+
+distinct store paths named from OUTSIDE the klatch dirs: 0
+
+(C) VERDICT: NO — zero store paths are named from any of the non-klatch project dirs, over the WHOLE machine. My published 220 / 86 / 1 are complete over every transcript on this machine, not merely over the six dirs they were measured on. This is a STRONGER claim than the one unit-635 published, and it is the one cell in this unit that improves a published figure rather than correcting it.
+
+====================================================================================================
+(D) P6 — the survivor entry, with the matching LINES printed and the stale-key check made
+====================================================================================================
+bytes now 2605 (his memo says 2,605) · mtime 2026-11-03T17:43:22.422Z
+memo written 2026-12-16 19:59 PT = 2026-12-17T03:59:00.000Z
+file modified BEFORE his memo — we read the same bytes and the 12-byte gap needs another explanation
+
+'argus': substring hits 4 · word-boundary hits 4
+      L11: In **every** Klatch per-agent worktree (`klatch-worktrees/{argus,calliope,iris,daedalus}`), a bare
+      L14: rejected as non-fast-forward against a stray ref frozen months ago (Argus's
+      L15: `origin/claude/argus-cycle` tip has been dead at `2687e189` since 2026-08-29). All Klatch agents'
+      L19: (`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded the
+'calliope': substring hits 4 · word-boundary hits 4
+      L11: In **every** Klatch per-agent worktree (`klatch-worktrees/{argus,calliope,iris,daedalus}`), a bare
+      L19: (`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded the
+      L23: **The sharper failure, from Calliope's case:** on 2026-10-23 Pard pushed to `origin/main` at
+      L24: 21:36:15 PT, four minutes before that seat's commit landed on `claude/calliope-cycle` at 21:40:13 —
+'iris': substring hits 2 · word-boundary hits 2
+      L11: In **every** Klatch per-agent worktree (`klatch-worktrees/{argus,calliope,iris,daedalus}`), a bare
+      L18: **Why:** observed independently in three seats — Iris 2026-10-19 (`fa265305`) and 2026-10-21
+
+contains '**Absorbed slugs**': false · contains /absorbed/i: false
+
+(D) VERDICT: his §3 precision is REFUTED on the half about seat names — the file names argus, calliope, iris as whole words, lines printed above. His other half (no **Absorbed slugs** block) HOLDS. So the live store DOES corroborate part of my unit-635 §2 table, and the "anyone re-deriving it from the live store alone would find nothing" reading is too strong.
