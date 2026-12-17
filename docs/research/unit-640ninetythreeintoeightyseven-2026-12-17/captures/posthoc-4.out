@@ -1,0 +1,89 @@
+unit-640 posthoc 4 — run started 12/17/2026, 3:02:17 PM PT
+
+====================================================================================================
+(A) EVERY ENTRY WHOSE `name:` DISAGREES WITH ITS FILENAME — the class MEMORY.md declares at 8
+====================================================================================================
+  population: 135 read · 0 unreadable · 1 with no front-matter name: field
+  entries whose name: disagrees with its filename: 21
+
+  SEPARATOR-ONLY (name: is the kebab spelling of its own filename): 8
+    feedback_a_restoration_leg_must_diff_a_pre_action_baseline.md
+      name: feedback-a-restoration-leg-must-diff-a-pre-action-baseline
+    feedback_a_routed_diagnosis_of_your_own_blindness_needs_the_leg_run.md
+      name: feedback-a-routed-diagnosis-of-your-own-blindness-needs-the-leg-run
+    feedback_a_saturated_verdict_hides_a_reason_level_cause.md
+      name: feedback-a-saturated-verdict-hides-a-reason-level-cause
+    feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+      name: feedback-a-terminal-bucket-reached-by-fallthrough-absorbs-every-blindness
+    feedback_check_lib_before_handrolling_a_detector.md
+      name: feedback-check-lib-before-handrolling-a-detector
+    feedback_direct_links_not_mail_only.md
+      name: feedback-direct-links-not-mail-only
+    feedback_one_control_cannot_grade_a_seam_and_a_write_path.md
+      name: feedback-one-control-cannot-grade-a-seam-and-a-write-path
+    project_kill_not_permitted_in_fires.md
+      name: project-kill-not-permitted-in-fires
+
+  PREFIX-DROPPED (name: is a suffix of the filename — the class this unit's 2 survivors sit in): 12
+    feedback_a_declared_blindness_does_not_survive_a_change_of_form.md
+      name: a-declared-blindness-does-not-survive-a-change-of-form   [filename carries a leading "feedback_" the name: does not]
+    feedback_a_destruction_cripple_crashes_upstream_so_the_arm_reads_red_without_running.md
+      name: a-destruction-cripple-crashes-upstream-so-the-arm-reads-red-without-running   [filename carries a leading "feedback_" the name: does not]
+    feedback_a_reader_used_on_two_surfaces_needs_a_boundary_model_per_surface.md
+      name: a-reader-used-on-two-surfaces-needs-a-boundary-model-per-surface   [filename carries a leading "feedback_" the name: does not]
+    feedback_a_scratch_copy_inside_the_repo_runs_lifecycle_scripts_against_the_real_repo.md
+      name: a-scratch-copy-inside-the-repo-runs-lifecycle-scripts-against-the-real-repo   [filename carries a leading "feedback_" the name: does not]
+    feedback_a_single_file_artefact_holds_the_last_arm_driven.md
+      name: a-single-file-artefact-holds-the-last-arm-driven   [filename carries a leading "feedback_" the name: does not]
+    feedback_an_answer_key_can_be_stale_relative_to_its_subject.md
+      name: an-answer-key-can-be-stale-relative-to-its-subject   [filename carries a leading "feedback_" the name: does not]
+    feedback_an_append_only_argument_censused_on_slicing_consumers_misses_length_consumers.md
+      name: an-append-only-argument-censused-on-slicing-consumers-misses-length-consumers   [filename carries a leading "feedback_" the name: does not]
+    feedback_an_empty_crosstab_cell_in_a_small_margin_column_is_forced.md
+      name: an-empty-crosstab-cell-in-a-small-margin-column-is-forced   [filename carries a leading "feedback_" the name: does not]
+    feedback_an_undifferentiated_containment_match_fuses_two_mechanisms.md
+      name: an-undifferentiated-containment-match-fuses-two-mechanisms   [filename carries a leading "feedback_" the name: does not]
+    feedback_in_a_newest_first_list_last_keyed_is_the_oldest_entry.md
+      name: in-a-newest-first-list-last-keyed-is-the-oldest-entry   [filename carries a leading "feedback_" the name: does not]
+    feedback_one_instance_fixture_cannot_grade_a_resolver.md
+      name: one-instance-fixture-cannot-grade-a-resolver   [filename carries a leading "feedback_" the name: does not]
+    feedback_slicing_the_inputs_but_retyping_the_verdict.md
+      name: slicing-the-inputs-but-retyping-the-verdict   [filename carries a leading "feedback_" the name: does not]
+
+  OTHER (a real disagreement, neither separators nor a prefix): 1
+    project_aaxt_round_track_proportionality.md
+      name: klatch-attention-rollup-density
+
+  MEMORY.md's preamble declares this class at 8. Measured here: 21 (8 separator-only + 12 prefix-dropped + 1 other).
+  (A) VERDICT: the declared 8 does NOT reproduce — the live store has 21. Reported as a figure to be corrected in the
+  store's own preamble, not as an error in this unit; the members are printed above so the direction is auditable.
+
+  AND THE POINT FOR THIS UNIT: the two prefix-dropped tokens the arm found surviving the
+  separator fold are not an alias CONVENTION. They are the entry's own `name:` field. The
+  `(also linked as …)` parenthetical on the bullet is recording the name-field spelling, which
+  is what `[[wikilinks]]` elsewhere in the store actually resolve against — so the bullet is
+  right to carry both, and a census keyed on either spelling alone is incomplete by construction.
+  of the 12 prefix-dropped entries, those matching this unit's 2 survivors: 0
+
+====================================================================================================
+(B) POSTHOC 3 (A)'s VERDICT PREDICATE WAS NARROWER THAN ITS OWN DATA
+====================================================================================================
+  sliced from docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/captures/posthoc-3.out:22- : total 4 · pre 0 · today 4 · undated 0
+    3 × -Users-xian-Development-klatch-worktrees-theseus
+    1 × -Users-xian-Development-klatch-worktrees-daedalus
+  dir rows sum to 4 against a total of 4: closes
+  every dir is a klatch worktree seat: YES · pre-today occurrences: 0
+
+  posthoc 3 (A) printed: "the 4 occurrences are not confined to today and this seat (0 pre-today)."
+  THAT SENTENCE IS WRONG, and the cell under it is right. Its predicate required every project
+  dir to contain "theseus"; one of the four is in Daedalus's. But the registered question was
+  whether the needle PRE-EXISTED the instruments that searched for it, and the answer the cell
+  printed is 0 pre-today of 4.
+
+  (B) VERDICT: SELF-PLANTING CONFIRMED, by both instruments rather than one. 4 occurrences, 0 predating today, all in
+  klatch worktree seats. The fourth is in Daedalus's dir because his unit-639 arm PRINTED the needle
+  into its own capture, and that capture text became a tool_result line in his transcript — so his
+  gate passed at 13:22 and then planted the string it had just certified absent. A typed negative
+  control does not merely risk self-planting; publishing its result plants it for every later run.
+
+run ended 12/17/2026, 3:02:17 PM PT
