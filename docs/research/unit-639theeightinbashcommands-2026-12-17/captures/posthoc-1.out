@@ -1,0 +1,89 @@
+unit-639 posthoc 1 — run started 2026-12-17, 13:24:38 PT
+members re-sliced 8 · needles 17 (incl. the gate KP)
+files read 2556 · unreadable 0
+
+====================================================================================================
+GATE — a known positive for the STORE-SCOPED file_path key, before any zero from it counts
+====================================================================================================
+'feedback_argus_push_target_is_head_colon_main' → file_path hits 3 · of those UNDER the store 3
+   2026-10-25 Write    fc8dbfda…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_argus_push_target_is_head_colon_main.md
+   2026-11-03 Read     1a0c0a96…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_argus_push_target_is_head_colon_main.md
+   Invalid Date Read     1a0c0a96…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_argus_push_target_is_head_colon_main.md
+GATE PASS — the store-scoped key returns >= 1 on an entry unit-635 found as a Write, so a zero from it is readable.
+
+====================================================================================================
+(A) EVERY file_path hit on the 8, printed verbatim, with the store test applied
+====================================================================================================
+
+execfilesync-echoes-child-stderr-into-your-recording
+   file_path hits 3 · UNDER THE STORE 3 · elsewhere 0
+   STORE   2026-10-24 Write      be4fcfb4…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_execfilesync_echoes_child_stderr_into_your_recording.md
+   STORE   2026-11-07 Edit       edcded71…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_execfilesync_echoes_child_stderr_into_your_recording.md
+
+a-key-compared-against-a-drive-must-read-the-drives-tree
+   file_path hits 4 · UNDER THE STORE 4 · elsewhere 0
+   STORE   2026-11-14 Read       f803236c…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md
+   STORE   2026-11-14 Write      f803236c…  /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md
+
+members with NO file_path hit of any kind: 6
+   feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+   feedback_a_fallback_to_the_unit_under_repair_is_invisible
+   feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+   feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+   feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+   feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+
+(A) RE-SCORED under the key his claim actually needs — of 8, named in a file_path UNDER THE STORE: 2
+    2 of 8 ARE named in a file_path under the store, so his mine-only set is off by that
+    many and the paths are printed above. The MECHANISM, if the hits are in the opposite
+    separator spelling, is that the DECLARED slug is not the FILENAME — the name: != filename
+    defect MEMORY.md's own preamble records — so his key found 0 for a spelling reason, not an
+    absence. That distinction is the whole finding and it is stated, not left implied.
+
+====================================================================================================
+(B) EVERY Bash input.command hit on the 8, verbatim and DATED — P1 was published undated
+====================================================================================================
+
+execfilesync-echoes-child-stderr-into-your-recording   commands 6 · pre-2026-12-17 4 · 2026-12-17+ 2
+   PRE    2026-10-24 be4fcfb4…
+      cd /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory && node -e ' const fs=require("fs"); const p="MEMORY.md"; const s=fs.readFileSync(p,"utf8"); const a="- [A joined-string comparison cannot see an empty member]"; if(s.spl
+   PRE    2026-10-24 be4fcfb4…
+      node -e ' const fs=require("fs"); const p="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md"; const s=fs.readFileSync(p,"utf8"); const a="- [A joined-string comparison cannot see an empty member]"; if(s.split(a).
+   PRE    2026-11-07 edcded71…
+      cat "/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/feedback_execfilesync_echoes_child_stderr_into_your_recording.md"
+   PRE    2026-11-15 f23bbc15…
+      node -e ' const fs=require("fs");const d="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const clusters={ pins:["feedback_an_instruments_own_input_cannot_be_pinned_to_the_subjects_rev","feedback_a_frozen_readings_scope
+   TODAY  Invalid Date f23bbc15…
+      cd /Users/xian/Development/klatch-worktrees/daedalus && node -e ' const fs=require("fs");const d="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const clusters={ pins:["feedback_an_instruments_own_input_cannot_be_pinne
+
+a-key-compared-against-a-drive-must-read-the-drives-tree   commands 7 · pre-2026-12-17 4 · 2026-12-17+ 3
+   PRE    2026-11-15 f23bbc15…
+      node -e ' const fs=require("fs");const d="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const clusters={ pins:["feedback_an_instruments_own_input_cannot_be_pinned_to_the_subjects_rev","feedback_a_frozen_readings_scope
+   TODAY  Invalid Date f23bbc15…
+      cd /Users/xian/Development/klatch-worktrees/daedalus && node -e ' const fs=require("fs");const d="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const clusters={ pins:["feedback_an_instruments_own_input_cannot_be_pinne
+   PRE    2026-11-14 f803236c…
+      node -e ' const fs=require("fs"),p=require("path"); const D="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const map={ "feedback_their_round_reproduces_must_read_their_tree":"feedback_a_key_compared_against_a_drive_mu
+   TODAY  Invalid Date f803236c…
+      cd /Users/xian/Development/klatch-worktrees/daedalus && node -e ' const fs=require("fs"),p=require("path"); const D="/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory"; const map={ "feedback_their_round_reproduces_must_read
+   PRE    2026-11-14 f803236c…
+      cat >> docs/logs/2026-11-14-daedalus-log.md << 'LOGEOF' --- ## 13:17 — Session resumed (WORK fire) **Model:** Claude Opus 5. `date`-reads: **13:17 / 13:21:18 / 13:26:08 / 13:30:21 PST** — run, not estimated from effort. **Checkpoint:** my o
+   TODAY  Invalid Date f803236c…
+      cd /Users/xian/Development/klatch-worktrees/daedalus && cat >> docs/logs/2026-11-14-daedalus-log.md << 'LOGEOF' --- ## 13:17 — Session resumed (WORK fire) **Model:** Claude Opus 5. `date`-reads: **13:17 / 13:21:18 / 13:26:08 / 13:30:21 PST*
+   PRE    2026-10-28 831e9c09…
+      cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/MEMORY.md <<'EOF' - [A key compared against a drive must read the drive's tree](feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md) — my own uncommi
+
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream   commands 1 · pre-2026-12-17 1 · 2026-12-17+ 0
+   PRE    2026-11-03 5c2c611c…
+      cat >> /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory/topic_vacuous_gates_and_guards.md <<'EOF' --- ## feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream *unit-464inspan (11-03 STOP) — his blocking 
+
+(B) of 8: 3 named in SOME Bash command (either spelling) · 3 named in a command dated BEFORE 2026-12-17
+    At least one command hit predates this fire and Theseus's, so the P1 YES is NOT the measurement
+    attesting its own subject. The arm's P1 verdict stands, now with the date it should have carried.
+
+====================================================================================================
+(C) The two kebab-declared members, placed against this seat's own published 86
+====================================================================================================
+unit-635 published NAMED-BUT-ABSENT header count, sliced: 86 · members sliced from the same capture: 1
+slice guard: FAIL — the 86 member list did not slice cleanly; (C) is reported as UNRESOLVED, not guessed
+
+run ended 2026-12-17, 13:24:56 PT
