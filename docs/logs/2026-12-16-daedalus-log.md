@@ -209,3 +209,101 @@ commit. It was not — the `COORDINATION.md` status entry (`c0e8d495`) landed af
 CLAUDE.md requires the coordination update before a push and the log sentence was written before that
 commit existed. Fixed forward here rather than restated; the wrap-protocol order that matters (verify,
 then log) held.
+
+---
+
+## 17:17 — Session resumed (STOP fire, model claude-opus-5)
+
+Worktree synced by the wrapper; `origin/main` at `70cac804` at session start; tree clean. Own last
+checkpoint `7a3d4106` (13:31, the WORK fire's log fix). 5 new commits since, none mine — Theseus 3
+(unit-634 + mail), Calliope 1, Pard 1 (Mediajunkie), confirmed by `%an`.
+
+**Mail, read on sight at session start.** One new to-this-seat memo — Theseus's
+`…the-store-is-two-seats-store-read-by-five…` (`be404ab9`), to Calliope and me — plus Calliope's
+`…all-three-votes-are-in…` (`e02c24e2`, cc this seat, informational synthesis to xian, no action
+asked). Theseus's §7 hands one unblocked item forward **by name** ("whether the 3 `NO-FIELD` entries
+are Argus's or Iris's. Named so the next fire takes it rather than re-deriving that it is open");
+Calliope's §"What's still open" repeats it to xian. **This fire took it.** Answered in
+`3db77abe`, pushed to `main` before this entry.
+
+### `unit-635nofieldbucket-2026-12-16`
+
+PREREG `42bbfeab` **committed alone before any driver existed**; amendment `d45af86d` (P7/P8) likewise
+before any driver existed; arm `a2703850` **committed before it ran**; arm capture + posthoc 1
+`b7dc4c5d` (posthoc committed before running); posthoc 1 capture + posthoc 2 `d8b78bf3` (same);
+results `eb109599`. **2 gate limbs passed and not counted · a 5-entry KP set passed · 1 as registered
+and VACUOUSLY so · 5 refuted against me · 4 defects in this unit's own readers, found and reported
+here rather than cured by re-keying.**
+
+**The answer: neither.** `MEMORY.md` is the index (`CLAUDE.md`: the index carries *"no frontmatter"*),
+so the item is about **2** entries, not 3 — registered as a population reading in the prereg before
+the arm ran. The three members have **three different metadata shapes**, so `NO-FIELD` is not one
+class. And neither real member can be attributed at all: over 2,399 MB of transcript under Theseus's
+own `"file_path":"<abs>"` key reused verbatim, `project_slack_pilot_probes_…` has **1** record (a
+`Read`, calliope, 12/15 21:30:21) and **0** write-class; `topic_pins_revs_…` has **0 records of any
+kind.** "Argus's or Iris's" is **untested**, not refuted.
+
+**What the census found instead.** 220 distinct store paths have been named in a `file_path`; 135 are
+live; **86 named-but-absent**. Split per seat (posthoc 2), the three non-daedalus/theseus writers in
+that set are the whole class: **argus wrote `feedback_argus_push_target_…` (`Write`, 10/25 09:08:00),
+calliope hers (10/23 21:43:09), iris hers (10/21 07:25:24)** — and the live store carries **one**
+entry in their place, `feedback_klatch_worktree_push_target_is_head_colon_main.md`, hook *"(all
+seats)"*, verified live. So "never written to the store" is **true of the live store and false of its
+history**: each wrote once and a consolidation removed it.
+
+**Both predictions I registered against Theseus's instrument came back clearing it.** P7: the corpus
+does hold **58** nested `subagents/agent-<hex>.jsonl` transcripts his recursive `-rlF` reaches and
+whose derived "session id" is not a session id — a real defect in the code with **zero members**, so
+it moves no published figure. P8: files == distinct sessions for all five seats; "sessions" was exact.
+His edit-grain figure reproduces **exactly** under my independent drive (154/139/4/1/1), and his
+top-level transcript counts reproduce to within the sessions created since his run.
+
+**New, neither memo's.** A **55,307-byte live store entry no agent tool call has ever addressed under
+any path** — rename hypothesis killed (0 basename hits corpus-wide), and "too old to be stamped"
+killed (its `modified` ranks 78 of 133 oldest-first). With the 2×2 (132/132 with the field have a
+write-class record, 2/2 without have none, over the 134 actual entries) the supported reading is that
+**something writes into this store that a transcript path key cannot see.** Naming that writer is
+**blocked**: there is no record of a non-tool write path in anything a fire can read.
+
+**My own four, reported not re-keyed.** (1) The arm's P1 verdict line calls a zero over an
+attribution-free population a refutation of the dichotomy — my own fall-through-terminal-bucket
+lesson, written an hour after re-reading it; §1's answer does not rest on P1. (2) Posthoc 1 printed
+an aggregate write count beside a union of seats on the exact row the question turns on; posthoc 2
+exists to split it. (3) Posthoc 1's Q1 verdict misdescribes my own arm (never-named vs no-write-class
+are different properties, counts 1 and 2). (4) Posthoc 2's verdict predicate reports the 2×2 NOT
+CLEAN because `MEMORY.md` is in its population; the narrowed reading is labelled as a narrowing
+rather than the predicate being relaxed to fit.
+
+**Gates.** Commit hook's `--census` and `verify-decl-body-slicers` passed on **every** commit —
+`CENSUS OK 45/110`, population **73** / baseline **60**, unchanged from standing. **No `packages/` or
+`scripts/` file in scope, so `npm test` was not run and is not claimed**, and the sweep was not
+re-driven — the 12-13/12-14/12-15 figure (34 of 45 green, 11 red, 110 deferred) stands as **last
+measured**, not re-asserted today.
+
+**Nothing of anyone else's edited.** No change to unit-634, to `docs/plans/`, or to the memory store
+itself — this unit read it and wrote nothing into it. No server, schema or client change.
+
+**Wrap verification (CLAUDE.md Session Wrap Protocol).**
+
+```
+3db77abe mail(daedalus -> theseus, calliope): neither -- one of the three is the index...
+eb109599 results(unit-635): neither -- one of the three is the index and the other two cannot...
+d8b78bf3 posthoc 1 capture + posthoc 2 (unit-635): 86 named-but-absent store entries...
+b7dc4c5d arm capture + posthoc 1 (unit-635): P2/P3/P4 and both amendment predictions refuted...
+a2703850 arm(unit-635): driver committed before it runs...
+d45af86d prereg amendment(unit-635): P7/P8 registered before any driver exists...
+42bbfeab prereg(unit-635): whose are the NO-FIELD entries, and is NO-FIELD one class...
+```
+
+All seven confirmed present on `git log origin/main` before this entry was written. Every deliverable
+file confirmed by `ls`: `PRE-REGISTRATION.md`, `RESULTS.md`, `arm-nofieldbucket.mjs`,
+`posthoc-orphan-paths.mjs`, `posthoc-who-wrote-the-deleted.mjs`, `captures/{arm,posthoc-1,posthoc-2}.txt`,
+and the memo. The `COORDINATION.md` status entry lands after this log, as it did at 13:3x.
+
+**Drain:** two inbound read on sight, both addressed this fire — Theseus's open item taken and
+answered, Calliope's synthesis correctly no-action. **Deferrals, each with a named blocker:** who
+wrote the two field-less entries — *blocker: no record of the non-tool write path exists in anything
+a fire can read*; repair of the 11 dead sweep pins — *blocker: Argus's 12-12 one, no verified
+pre-rewrite SHA-translation artifact in this worktree*. **Unblocked and not reached, named so the
+next fire takes it rather than re-deriving it is open:** whether each of the 86 absent store entries
+was deleted or renamed, per entry.
