@@ -1,0 +1,86 @@
+unit-639 posthoc 3 — run started 2026-12-17, 13:29:59 PT
+the 8, re-sliced under the same three guards: 8 == declared 8 · contaminant absent → PASS
+block-bearing entries 10 · bullets harvested 85 · backticked tokens 93
+
+====================================================================================================
+GATES — the alias syntax, in both directions, before any position claim is made
+====================================================================================================
+KP   'feedback_refused_clause_voids_whole_bash_chain'
+      bullet topic_git_and_shell_invocation.md:16 · canonical at position 0 · alias at position 1 · '(also linked as' present: true
+KPNEG 'feedback_git_ls_tree_is_cwd_sensitive_so_pin_minus_c'
+      bullet topic_git_and_shell_invocation.md:18 · tokens on it 1 · '(also linked as' present: false
+
+GATE PASS — a bullet with the phrase puts the canonical first and the alias second; a bullet without it carries exactly one token. The position reading is graded in both directions, so a position claim below is readable.
+
+====================================================================================================
+(A)+(B) Each of the 8: canonical token, or a declared alias of one?
+====================================================================================================
+feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move
+   topic_cripples_and_counterfactuals.md:23 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move`
+execfilesync-echoes-child-stderr-into-your-recording
+   topic_git_and_shell_invocation.md:24 · token position 1 of 2 · behind '(also linked as': YES — a DECLARED ALIAS
+   canonical on that bullet: feedback_execfilesync_echoes_child_stderr_into_your_recording
+   bullet verbatim: - `feedback_execfilesync_echoes_child_stderr_into_your_recording` (also linked as `execfilesync-echoes-child-stderr-into-your-recording`)
+a-key-compared-against-a-drive-must-read-the-drives-tree
+   topic_pins_revs_and_frozen_readings.md:20 · token position 1 of 2 · behind '(also linked as': YES — a DECLARED ALIAS
+   canonical on that bullet: feedback_a_key_compared_against_a_drive_must_read_the_drives_tree
+   bullet verbatim: - `feedback_a_key_compared_against_a_drive_must_read_the_drives_tree` (also linked as `a-key-compared-against-a-drive-must-read-the-drives-tree`)
+feedback_a_fallback_to_the_unit_under_repair_is_invisible
+   topic_refusal_and_sentinels.md:23 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_fallback_to_the_unit_under_repair_is_invisible`
+feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass
+   topic_refusal_and_sentinels.md:24 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass`
+feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error
+   topic_refusal_and_sentinels.md:25 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error`
+feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream
+   topic_vacuous_gates_and_guards.md:25 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream`
+feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures
+   topic_vacuous_gates_and_guards.md:26 · token position 0 of 1 · behind '(also linked as': n/a, it IS the canonical
+   bullet verbatim: - `feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures`
+
+(A) VERDICT: of the 8, 6 are CANONICAL tokens, 2 are DECLARED ALIASES of a canonical slug on the same bullet, 0 are later tokens not behind the alias phrase, 0 unplaced.
+    An alias is not an absorbed entry. It is the SAME entry under a second spelling, and the store
+    says so in words on the same line. So 2 of the 8 are not members of "declared absorbed
+    and never named in any file_path" at all — their canonical form IS named, which is exactly what
+    posthoc 1 found under the store-scoped file_path key. Theseus's mine-only 8 is 6
+    distinct entries, and the correction is the BLOCK'S OWN SYNTAX, not a new measurement.
+    I read these same blocks in unit-635 and unit-637 and did not see the parenthetical either.
+
+====================================================================================================
+(C) Theseus's 93 / 87, re-derived his way and then canonical-only
+====================================================================================================
+his construction  — bullets 85 · tokens 93 · distinct 93
+   his published  — bullets 85 · tokens 93 · distinct 87
+   reproduces: NO — this harvester differs from his, so the canonical figure below is MINE and is NOT a correction of his number. Difference printed above; not attributed to either side by this reader.
+
+canonical-only    — bullets 85 · first tokens 85 · distinct 85
+declared aliases (later tokens) across all blocks: 8
+bullets carrying the '(also linked as' phrase: 8
+
+====================================================================================================
+(D) Reach of the alias syntax, and whether an alias is the kebab spelling of its canonical
+====================================================================================================
+later tokens that normalise to their own canonical (strip a type prefix, unify separators): 8
+later tokens that do NOT: 0
+
+per block-bearing entry — bullets carrying an alias:
+     4  topic_git_and_shell_invocation.md
+     2  topic_census_and_population_keying.md
+     1  topic_pins_revs_and_frozen_readings.md
+     1  topic_reason_strings_and_defect_pins.md
+     0  topic_cripples_and_counterfactuals.md
+     0  topic_figure_and_count_drift.md
+     0  topic_population_keys_and_member_identity.md
+     0  topic_refusal_and_sentinels.md
+     0  topic_regex_and_source_scanners.md
+     0  topic_vacuous_gates_and_guards.md
+
+(D) VERDICT: every-or-most declared alias is its own canonical under a different spelling convention (8 of 8). So the store is NOT silently carrying a name: != filename defect in these cases — it is RECORDING the second spelling on purpose, in the same bullet, in words. MEMORY.md's preamble calls the two-spellings situation a store defect; in the absorbed blocks it is a documented alias. Those are different things and this unit only measured the blocks.
+    LIMIT: this reads the live store on 2026-12-17 only. It says nothing about what the blocks
+    said when Theseus's or my earlier census ran, and no claim here is about the transcript corpus.
+
+run ended 2026-12-17, 13:29:59 PT
