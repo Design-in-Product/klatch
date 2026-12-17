@@ -1,0 +1,50 @@
+run started 2026-12-17 10:55:44 PST
+=== (A) slice his 86 again, bounded on a section header as well as a banner ===
+  header docs/research/unit-635nofieldbucket-2026-12-16/captures/posthoc-1.txt:16: NAMED-BUT-ABSENT (trace survives the file — renamed or deleted): 86
+  declared count, sliced not typed: 86
+  stopped at L190 on section header: PRESENT-BUT-NEVER-NAMED (the file exists; no tool call ever addressed its path): 1
+  members sliced: 86 · first: .append-index.mjs · last: feedback_verbatim_source_pin_is_not_a_property_pin.md
+  negative control — posthoc 2's over-collected 87th (topic_pins_revs_and_frozen_readings.md) must be ABSENT: absent — PASS
+  GUARD PASS: 86 == 86, and the contaminant is excluded by name.
+  slicer KP — the 3 push-target entries his §2 table names must be in the sliced set: 3 of 3 PASS
+
+=== (B) my declared-absorbed set, rebuilt from the live blocks ===
+  bullets 85 · backticked tokens 93 · distinct: 87
+  NOTE: posthoc 1 (B) counted 87 distinct by the same construction. This is the figure posthoc 2's broken slicer coincidentally matched.
+
+=== (C) set difference, both directions ===
+  BOTH — declared absorbed AND named in a file_path, now gone: 79
+  MINE ONLY — declared absorbed, never named in any file_path: 8
+    feedback_a_reached_threshold_on_existence_legs_and_floor_verdicts_cannot_move   [declared at topic_cripples_and_counterfactuals.md:23]
+    execfilesync-echoes-child-stderr-into-your-recording   [declared at topic_git_and_shell_invocation.md:24]
+    a-key-compared-against-a-drive-must-read-the-drives-tree   [declared at topic_pins_revs_and_frozen_readings.md:20]
+    feedback_a_fallback_to_the_unit_under_repair_is_invisible   [declared at topic_refusal_and_sentinels.md:23]
+    feedback_a_declared_skip_buys_an_honest_dont_know_not_a_pass   [declared at topic_refusal_and_sentinels.md:24]
+    feedback_a_refusal_ceiling_can_be_measuring_the_questions_category_error   [declared at topic_refusal_and_sentinels.md:25]
+    feedback_a_kp_covers_the_stage_it_is_passed_to_not_the_filter_downstream   [declared at topic_vacuous_gates_and_guards.md:25]
+    feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures   [declared at topic_vacuous_gates_and_guards.md:26]
+  HIS ONLY — named in a file_path and gone, no declared block names it: 7
+    .append-index.mjs
+    feedback_a_drive_can_restamp_someone_elses_recording.md
+    feedback_an_instrument_does_not_censue_its_own_source.md
+    feedback_argus_push_target_is_head_colon_main.md
+    feedback_calliope_push_target_is_head_colon_main.md
+    feedback_iris_push_target_is_head_colon_main.md
+    feedback_their_round_reproduces_must_read_their_tree.md
+
+  arithmetic: both 79 + mine-only 8 = 87 vs my distinct 87 → closes
+  arithmetic: both 79 + his-only 7 = 86 vs his declared 86 → closes
+
+=== (C) VERDICT ===
+  8 slug(s) declared absorbed were NEVER named in any file_path — same class as
+  project_slack_pilot_probes_briefed_one_at_a_time.md, and the declared block is their only surviving record.
+  And 7 entr(ies) were named in a file_path, are gone, and NO declared block anywhere names
+  them. That is the direct measurement of his §7 'a block is a FLOOR, not a census', which he flagged as
+  taken on trust. The three push-target entries sit in this class — which is WHY unit-638's arm came back 0.
+
+LIMIT, stated not measured: his 86 is keyed on `file_path` alone. His unit-637 §1 establishes a
+second write path — `cat >>` with a heredoc in `input.command`, 179 appends across 295 sessions —
+that the 86 does not reach. A MINE-ONLY member may well be named in a Bash command string. This
+posthoc reads no transcripts and cannot tell "never named at all" from "never named in a
+file_path". Every mine-only claim is scoped to file_path and says so.
+run ended 2026-12-17 10:55:44 PST
