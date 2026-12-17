@@ -1,0 +1,73 @@
+run started 2026-12-17 10:51:16 PST
+=== unit-638 arm — population ===
+store: /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+dir entries: 135 · ending .md: 135 · non-.md: 0
+read: 135 · unreadable: 0   (population = read + unreadable = 135)
+survivor present in population: YES
+each of the 3 absorbed slugs present as a live file: NO · NO · NO
+
+=== P1 — declared-block key: do any of the blocks name any of the 3 absorbed slugs? ===
+block-bearing entries: 10
+survivor among them: NO
+  topic_census_and_population_keying.md
+    anchor L14 · bullets L16-L26 · 11 bullet(s) · block 911 bytes · none
+  topic_cripples_and_counterfactuals.md
+    anchor L14 · bullets L16-L23 · 8 bullet(s) · block 711 bytes · none
+  topic_figure_and_count_drift.md
+    anchor L14 · bullets L16-L21 · 6 bullet(s) · block 535 bytes · none
+  topic_git_and_shell_invocation.md
+    anchor L14 · bullets L16-L27 · 12 bullet(s) · block 1121 bytes · none
+  topic_pins_revs_and_frozen_readings.md
+    anchor L13 · bullets L15-L25 · 11 bullet(s) · block 1002 bytes · none
+  topic_population_keys_and_member_identity.md
+    anchor L15 · bullets L17-L19 · 3 bullet(s) · block 289 bytes · none
+  topic_reason_strings_and_defect_pins.md
+    anchor L14 · bullets L16-L21 · 6 bullet(s) · block 611 bytes · none
+  topic_refusal_and_sentinels.md
+    anchor L14 · bullets L16-L25 · 10 bullet(s) · block 764 bytes · none
+  topic_regex_and_source_scanners.md
+    anchor L14 · bullets L16-L22 · 7 bullet(s) · block 548 bytes · none
+  topic_vacuous_gates_and_guards.md
+    anchor L14 · bullets L16-L26 · 11 bullet(s) · block 860 bytes · none
+  bullets sliced across all blocks: 85 · blocks with 0 bullets (UNTESTED, not NO): 0
+P1 VERDICT: 0 of the 3 absorbed slugs named in any declared block, over 10 block-bearing entries (85 bullets). Expected 0 → AS REGISTERED
+
+=== P2 — change-of-form key: all 135 entries, any position, either separator spelling ===
+  feedback_argus_push_target_is_head_colon_main: 0 occurrence(s)
+  feedback_calliope_push_target_is_head_colon_main: 0 occurrence(s)
+  feedback_iris_push_target_is_head_colon_main: 0 occurrence(s)
+  (filenames bearing an absorbed slug: none)
+P2 VERDICT: 0 occurrence(s) of any absorbed slug anywhere in 135 entries. Expected 0 → AS REGISTERED
+
+=== P3 — seat words as whole words (a DIFFERENT mechanism from the slug key) ===
+  argus: 32 occurrence(s) across 15 entr(ies) — feedback_a_cure_under_a_different_subject_never_closes_the_thread.md×1, feedback_a_declared_blindness_does_not_survive_a_change_of_form.md×1, feedback_an_absence_claim_about_my_own_prior_work_needs_the_same_search.md×4, feedback_anchor_a_shared_file_insert_on_the_section_not_a_string.md×2, feedback_check_commit_author_before_assuming_its_yours.md×2, feedback_klatch_worktree_push_target_is_head_colon_main.md×4, feedback_never_draft_the_slot_for_a_running_measurement.md×1, feedback_verify_on_main_not_in_memo.md×1, +7 more
+  calliope: 17 occurrence(s) across 9 entr(ies) — feedback_an_absence_claim_about_my_own_prior_work_needs_the_same_search.md×1, feedback_klatch_worktree_push_target_is_head_colon_main.md×4, project_aaxt_round_track_proportionality.md×1, project_fire_ls_refused_does_not_mean_open_refused.md×2, project_slack_pilot_probes_briefed_one_at_a_time.md×2, topic_census_and_population_keying.md×2, topic_figure_and_count_drift.md×3, topic_git_and_shell_invocation.md×1, +1 more
+  iris: 13 occurrence(s) across 7 entr(ies) — feedback_an_answer_key_can_be_stale_relative_to_its_subject.md×1, feedback_check_commit_author_before_assuming_its_yours.md×2, feedback_direct_links_not_mail_only.md×1, feedback_klatch_worktree_push_target_is_head_colon_main.md×2, feedback_never_draft_the_slot_for_a_running_measurement.md×1, topic_census_and_population_keying.md×3, topic_figure_and_count_drift.md×3
+  survivor feedback_klatch_worktree_push_target_is_head_colon_main.md: 2605 bytes · seat words at L11/L14/L15/L18/L19/L23/L24 · declares an Absorbed-slugs block: NO
+P3 VERDICT: 3 of 3 seat words present as whole words somewhere in the store. Expected >=1 → AS REGISTERED
+  READ THIS WITH P1/P2: a non-zero here is NOT evidence the consolidation is recorded, and P1/P2 = 0 is NOT evidence the seats are absent. Different mechanisms.
+
+=== P4 — KP: the slug reader fires on a slug read as declared ===
+  feedback_git_ls_tree_is_cwd_sensitive_so_pin_minus_c: topic_git_and_shell_invocation.md×3 (INSIDE its declared block)
+P4 VERDICT: PASS — expected >=1 hit, inside a declared block. P1/P2 zeros are now interpretable.
+
+=== P5 — KP-NEG: the reader does not fire on a string the store cannot carry ===
+  feedback_argus_push_target_is_head_colon_mainxx: 0 occurrence(s)
+P5 VERDICT: PASS — expected 0.
+
+=== P6 — loose key `push[_-]target`, every hit with file, line number and line ===
+  MEMORY.md:65: - [Klatch worktree push target is HEAD:main (all seats)](feedback_klatch_worktree_push_target_is_head_colon_main.md)
+  feedback_klatch_worktree_push_target_is_head_colon_main.md:2: name: feedback_klatch_worktree_push_target_is_head_colon_main
+  total loose hits: 2 across 2 entr(ies)
+  classified — survivor-stem 2 · seat-adjacent 0 · neither 0
+P6 VERDICT: THE 0 IS AN ABSENCE — the store names the push-target family but never the three absorbed members
+
+=== summary ===
+P1 declared-block slug hits: 0 (untested blocks: 0)
+P2 any-form slug hits:       0
+P3 seat words present:       3 of 3
+P4 KP:                       PASS
+P5 KP-NEG:                   PASS
+P6 decision:                 THE 0 IS AN ABSENCE — the store names the push-target family but never the three absorbed members
+population:                  135 read + 0 unreadable
+run ended 2026-12-17 10:51:16 PST (node exited 0)
