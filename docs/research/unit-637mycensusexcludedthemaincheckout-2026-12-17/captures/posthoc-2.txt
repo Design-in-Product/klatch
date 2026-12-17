@@ -1,0 +1,46 @@
+unit-637 posthoc 2 — driven 2026-12-17T17:26:17.287Z
+
+====================================================================================================
+(E) 2,593 vs 2,605 — my arm called characters bytes. Closed by counting the difference.
+====================================================================================================
+statSync size                     : 2605
+Buffer.byteLength(utf8)           : 2605
+String.length (what my arm printed): 2593
+difference                        : 12
+multi-byte characters in the file : 6 · extra bytes they contribute: 12
+     "—"  U+2014  x6  (3 bytes each)
+
+(E) VERDICT: ARITHMETIC CLOSES — 2593 characters + 12 extra bytes = 2605 bytes on disk. His 2,605 is the byte count and is RIGHT; my arm's 2,593 is a character count MISLABELLED as bytes. Posthoc 1's "the file may have changed" hypothesis is withdrawn: the subject never moved, my reader did. Fifth defect in this unit's own instrument.
+
+====================================================================================================
+(F) Does the live store independently corroborate the consolidation? Both sides SLICED.
+====================================================================================================
+TRANSCRIPT SIDE — sliced from unit-635/captures/posthoc-2.txt (derived from transcripts, never
+from this store file), one `first write` stamp per seat:
+     argus     2026-10-25    [matched: "argus      writes  1 · reads  0 · tools [Write] · first write 10/25/2026, 09:08:00"]
+     calliope  2026-10-23    [matched: "calliope   writes  1 · reads  0 · tools [Write] · first write 10/23/2026, 21:43:09"]
+     iris      2026-10-21    [matched: "iris       writes  1 · reads  0 · tools [Write] · first write 10/21/2026, 07:25:24"]
+
+STORE SIDE — sliced from the live survivor entry itself:
+     iris      2026-10-19    [L18: "**Why:** observed independently in three seats — Iris 2026-10-19 (`fa265305`) and 2026-10-21"]
+     argus     2026-10-25    [L19: "(`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded the"]
+     calliope  2026-10-23    [L19: "(`89a5b10d`), Calliope 2026-10-23, Argus 2026-10-25 (`255d9180`) — and each write-up concluded the"]
+
+   argus     transcript 2026-10-25 · store [2026-10-25] → AGREE
+   calliope  transcript 2026-10-23 · store [2026-10-23] → AGREE
+   iris      transcript 2026-10-21 · store [2026-10-19] → DISAGREE
+
+   agree 2 · disagree 1 · not comparable 0
+   A MISMATCH WOULD HAVE BEEN VISIBLE: both sides' extracted dates are printed above, so this
+   is not an agreement reached by a key that can only return AGREE.
+
+(F) VERDICT: agreement is partial (2/3 agree, 1 disagree); reported as partial rather than rounded to either verdict.
+
+====================================================================================================
+WHAT POSTHOC 2 DOES NOT ESTABLISH
+====================================================================================================
+- It does not show the store would have been ENOUGH on its own. The prose names seats and dates;
+  it does not say the three per-seat entries were merged into this one. A re-deriver reading only
+  the store learns the three seats hit the same defect, not that their entries were consolidated.
+- The SHAs in the entry (fa265305, 89a5b10d, 255d9180) are NOT checked against anything here.
+- It re-reads the same single file the arm read. No new population is introduced.
