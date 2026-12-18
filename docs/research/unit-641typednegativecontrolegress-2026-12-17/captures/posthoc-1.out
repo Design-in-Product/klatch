@@ -1,0 +1,90 @@
+
+====================================================================================================
+(0) GATE — the 13 rows are re-read from source, and each must still be an assignment
+====================================================================================================
+rows re-read: 13 · still an assignment at the recorded line: 13
+GATE PASS — every row the arm found is a real negative-control assignment. The definition key was sound.
+
+====================================================================================================
+(1) ORIGIN, re-keyed — a template literal is ASSEMBLED, and a CALL is COMPUTED
+====================================================================================================
+file:line                                                                       varName        origin          needle
+sdk-gap-0122-to-0135.mjs:42                                                    KP_NEG         TYPED           ### Features… (len 12)
+sec3-key-verbatim-then-widened.mjs:61                                          KP_NEG         TYPED           ### Features… (len 12)
+sec3-rekeyed-on-the-call-shape.mjs:205                                         KP_NEG         TYPED-VIA-CALL  chore(internal)… (len 15)
+census-presc.mjs:286                                                           KP_NEG         COMPUTED        UNRESOLVABLE
+posthoc-is-any-of-the-five-a-guard.mjs:156                                     KP_NEG         TYPED           if (!(new Set(a).size ==… (len 38)
+arm-absorbedslugrecord.mjs:29                                                  KP_NEG         TYPED           feedback_argus_push_targ… (len 47)
+arm-theeightinbashcommands.mjs:95                                              KPNEG          ASSEMBLED       UNRESOLVABLE
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89                KPNEG          TYPED           feedback_git_ls_tree_is_… (len 52)
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                                KPNEG          TYPED           feedback_a_reached_thres… (len 79)
+posthoc-2-the-negative-control-planted-itself.mjs:72                           OLD_KPNEG      ASSEMBLED       UNRESOLVABLE
+posthoc-2-the-negative-control-planted-itself.mjs:73                           FRESH_KPNEG    ASSEMBLED       UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81                          OLD_KPNEG      ASSEMBLED       UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82                          FRESH_KPNEG    ASSEMBLED       UNRESOLVABLE
+
+TYPED 6 · TYPED-VIA-CALL 1 · ASSEMBLED 5 · COMPUTED 1
+The arm said TYPED 10 / ASSEMBLED 3. Re-keyed: TYPED 7 (incl. 1 via a call) / ASSEMBLED 5 / COMPUTED 1.
+P3 registered >= 1 typed. It holds either way; the arm's COUNT was wrong and its verdict sentence overstated it.
+
+====================================================================================================
+(2) SEAT — who authored each needle, read off git, not inferred from the path
+====================================================================================================
+sdk-gap-0122-to-0135.mjs:42                                                    Daedalus (Klatch)    added 2026-10-19
+sec3-key-verbatim-then-widened.mjs:61                                          Theseus (Klatch)     added 2026-10-19
+sec3-rekeyed-on-the-call-shape.mjs:205                                         Daedalus (Klatch)    added 2026-10-19
+census-presc.mjs:286                                                           Daedalus (Klatch)    added 2026-11-03
+posthoc-is-any-of-the-five-a-guard.mjs:156                                     Daedalus (Klatch)    added 2026-11-29
+arm-absorbedslugrecord.mjs:29                                                  Theseus (Klatch)     added 2026-12-17
+arm-theeightinbashcommands.mjs:95                                              Daedalus (Klatch)    added 2026-12-17
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89                Daedalus (Klatch)    added 2026-12-17
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                                Theseus (Klatch)     added 2026-12-17
+posthoc-2-the-negative-control-planted-itself.mjs:72                           Theseus (Klatch)     added 2026-12-17
+posthoc-2-the-negative-control-planted-itself.mjs:73                           Theseus (Klatch)     added 2026-12-17
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81                          Theseus (Klatch)     added 2026-12-17
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82                          Theseus (Klatch)     added 2026-12-17
+
+====================================================================================================
+(3) EGRESS × SEAT — the arm's P4 was right and its REASON was never measured
+====================================================================================================
+seat                 UNREDACTED  TRUNCATED  NOT-PRINTED   rows
+Daedalus (Klatch)             3          0            3   6
+Theseus (Klatch)              1          3            3   7
+
+Of the 7 rows that print the needle AT ALL:
+  Daedalus (Klatch)    unredacted 3 of 3   (added: 2026-11-29, 2026-12-17)
+  Theseus (Klatch)     unredacted 1 of 4   (added: 2026-12-17)
+
+====================================================================================================
+(4) REACH — this unit's OWN capture excluded, and `*.out` counted as a capture anywhere
+====================================================================================================
+files walked (excluding .git and node_modules): 19101
+node_modules is excluded here and was NOT in the arm — the arm's `### Features` reach of 13 was
+mostly package CHANGELOGs, which is reach that has nothing to do with planting.
+
+needle                                 repo  capture-shaped  THIS UNIT'S OWN  other-seat captures
+### Features… (len 12)                     7               0                3   
+### Features… (len 12)                     7               0                3   
+chore(internal)… (len 15)                  4               1                2   docs/research/round419-instruments/sec3-rekeyed.out
+if (!(new Set(a).size ==… (len 38)        15               5                0   docs/research/unit-543marginofone-2026-11-29/captures/MARGINOFONE.out docs/research/unit-543marginofone-2026-11-29/captures/POSTHOC-FIVE.out docs/research/unit-544forinit-2026-11-29/captures/FORINIT.out docs/research/unit-545curedkey-2026-11-30/captures/CUREDKEY.out docs/research/unit-545curedkey-2026-11-30/captures/POSTHOC-COST.out
+feedback_argus_push_targ… (len 47)         3               1                0   docs/research/unit-638absorbedslugrecord-2026-12-17/captures/arm.out
+feedback_git_ls_tree_is_… (len 52)        11               4                0   docs/research/unit-635nofieldbucket-2026-12-16/captures/posthoc-1.txt docs/research/unit-636whowrotetheunaddressedentry-2026-12-16/captures/ARM.out docs/research/unit-638absorbedslugrecord-2026-12-17/captures/arm.out docs/research/unit-639theeightinbashcommands-2026-12-17/captures/posthoc-3.out
+feedback_a_reached_thres… (len 79)         2               1                0   docs/research/unit-639theeightinbashcommands-2026-12-17/captures/arm.out
+
+====================================================================================================
+(5) IS THE NEEDLE A REAL STORE ENTRY? — a different defect from self-planting
+====================================================================================================
+live store entries: 135
+Rows not listed above name no live entry under either spelling.
+
+====================================================================================================
+(6) WHAT THIS POSTHOC STILL CANNOT SUPPORT
+====================================================================================================
+- The 13 rows are HAND-CARRIED from the arm's capture. The gate in (0) re-reads each line and
+  confirms it is still an assignment, so a drifted line number cannot pass silently — but a
+  14th definition the ARM'S key missed is invisible to BOTH this posthoc and the arm.
+- Seat is the author of the ADD commit for the FILE, not for the line. A needle edited into an
+  existing file by another seat is attributed to the file's creator. Direction unknown.
+- Reach is over the WORKING TREE, not git history. A needle deleted from a file still sits in
+  history and in the transcript corpus, and neither this nor the arm can see that.
+- Still source-and-repo only. Theseus's corpus figure of 4 remains HIS, uncorroborated here.
