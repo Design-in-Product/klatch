@@ -1,0 +1,42 @@
+
+========================================================================================================
+(0) THE PUBLISHED POPULATION, sliced not typed
+========================================================================================================
+unit-641/posthoc-2 DEFS rows parsed: 13
+unit-643/posthoc-1 published a verdict for each of them (capture lines 51-66).
+
+========================================================================================================
+(1) CANDIDATE ROWS — no class assigned, no needle printed
+========================================================================================================
+file:line                                                                      name          len  uses  trail  shape        pub
+round417-instruments/sdk-gap-0122-to-0135.mjs:42                               KP_NEG         12     1    yes  hdg          IN-13
+round418-instruments/sec3-key-verbatim-then-widened.mjs:61                     KP_NEG         12     2     no  hdg          IN-13
+round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:310                    CTRL_NEG       54     1     no  -            NEW
+unit-464inspan-2026-11-03/grade-inspan.mjs:184                                 KP_INSPAN_NEG 102     2     no  js           NEW
+unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:32                  NEG_CELL_FILE  68     3     no  -            NEW
+unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156      KP_NEG         38     3     no  js           IN-13
+unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29            KP_NEG         47     2     no  slug         IN-13
+unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG          52     2     no  slug         IN-13
+unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG          79     3     no  slug         IN-13
+unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:72 OLD_KPNEG      26     2    yes  js           IN-13
+unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:73 FRESH_KPNEG    29     3    yes  js           IN-13
+unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:81 OLD_KPNEG      17     2     no  js           IN-13
+unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:82 FRESH_KPNEG    58     3     no  js           IN-13
+
+candidates: 13   IN-13: 10   NEW: 3
+
+LIMIT, stated here rather than in the prereg that cites it: the selection rule reaches only
+SINGLE-LINE declarations of a bare string literal with a NEG-spelled name. A needle assembled at
+runtime, built across two lines, or held in an array or object is outside it. unit-642 measured 6
+such runtime-assembled needles in a neighbouring population, so this is a known, sized blindness,
+not an assumed-empty one.
+
+========================================================================================================
+(2) ROWS OF THE 13 THE RULE DID NOT RE-FIND
+========================================================================================================
+  round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205  KP_NEG  (Daedalus)
+  unit-464presc-2026-11-03/census-presc.mjs:286  KP_NEG  (Daedalus)
+  unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95  KPNEG  (Daedalus)
+
+A row of the 13 the rule misses is a defect IN THE RULE, not in the 13: those were enumerated by
+hand over a wider notion of the class. Each is named so the gap is sized rather than silent.
