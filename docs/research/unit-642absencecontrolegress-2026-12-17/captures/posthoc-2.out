@@ -1,0 +1,638 @@
+unit-642 posthoc 2 — run started 12/17/2026, 7:59:04 PM PT
+  posthoc 1 read back: gate 13/13 · sites 16004 · flaggedCode 2179 · walkPop 130
+
+====================================================================================================
+(A) POSTHOC 1 (D) IS REFUTED — the hop that cured reach destroyed precision
+====================================================================================================
+  posthoc 1's resolvable+flagged population: 130
+    of those, values that are PATHS:            49
+    of those, values that are SOURCE FRAGMENTS: 14
+    of those, values that are EMPTY STRINGS:    17
+  site population: arm (direct-use key) 6092 → posthoc 1 (one hop) 16004
+  gate:            arm 3 of 13 → posthoc 1 13 of 13
+
+  P2 VERDICT, CORRECTED: UNRESOLVED. Posthoc 1 (D) published "his 13 is a floor, 2171 invisible to
+  his selector" over a population whose own printed members are locals and paths. The 2,171 is not
+  a count of absence controls and must not be quoted as one. What IS established: one data-flow hop
+  reaches every one of his 13 rows, and the same hop multiplies the site population 2.6x with no
+  precision filter behind it. His NEG-spelled identifier key is doing precision work that neither
+  his design nor mine replaces — the narrow key is the filter, not merely the limitation.
+
+====================================================================================================
+(B0) THE NEEDLE-SHAPE FILTER, GRADED BEFORE IT SELECTS ANYTHING
+====================================================================================================
+  filter KP  (this seat's typed absence control, unit-638/arm:29, sliced): feedback_argus_push_targ… (len 47) → PASSES (correct)
+  filter KP-NEG (a path member from posthoc 1's own list): docs/researc… (len 12) → REJECTED (correct)
+  FILTER: graded both ways, usable for W2.
+
+====================================================================================================
+(B1) NEEDLES — every value sliced from source at runtime, none typed in this file
+====================================================================================================
+  W1  docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG  ### Features… (len 12)  seat=Theseus (Klatch)  born=2026-10-19T11:05:41
+  W1  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG  if (!(new Set(a).size ==… (len 38)  seat=Daedalus (Klatch)  born=2026-11-29T17:27:08
+  W1  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG  feedback_argus_push_targ… (len 47)  seat=Theseus (Klatch)  born=2026-12-17T10:50:58
+  W1  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG  feedback_git_ls_tree_is_… (len 52)  seat=Daedalus (Klatch)  born=2026-12-17T13:29:55
+  W1  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG  feedback_a_reached_thres… (len 79)  seat=Theseus (Klatch)  born=2026-12-17T14:55:00
+  W2  docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:46 HIS_393_PIN  44154365… (len 8)  seat=Theseus (Klatch)  born=2026-10-15T11:02:15
+  W2  docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:54 MOVE_PIN  3b0677e0… (len 8)  seat=Theseus (Klatch)  born=2026-10-15T11:02:15
+  W2  docs/research/round404-instruments/grade-the-three-cures.mjs:37 PRE  7e788af7… (len 8)  seat=Theseus (Klatch)  born=2026-10-16T19:57:26
+  W2  docs/research/round420-instruments/grade-the-418-repair.mjs:41 OLD_REV  f47edd69… (len 8)  seat=Theseus (Klatch)  born=2026-10-19T14:55:52
+  W2  docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs:125 bucket  UNMODELLED… (len 10)  seat=Theseus (Klatch)  born=2026-10-25T19:57:47
+  W2  docs/research/round460-instruments/grade-the-pred-gate-landing.mjs:87 PRE_REV  172b547f81db597542b6c334… (len 40)  seat=Daedalus (Klatch)  born=2026-10-26T13:29:57
+  W2  docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME  zz-control-name-with-no-… (len 28)  seat=Theseus (Klatch)  born=2026-10-27T10:52:54
+  W2  docs/research/unit-464kind-2026-11-05/probe-redundant.mjs:33 PIN  0ae48068… (len 8)  seat=Theseus (Klatch)  born=2026-11-05T11:05:56
+  W2  docs/research/unit-464outside-2026-11-03/census-outside.mjs:23 SELF_DIR  unit-464outside-2026-11-… (len 26)  seat=Theseus (Klatch)  born=2026-11-03T14:53:55
+  W2  docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs:51 PIN  5966f86db3a650b2858448ec… (len 40)  seat=Theseus (Klatch)  born=2026-11-14T14:53:10
+  W2  docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs:39 DOCBLOCK_REV  a42cd40d… (len 8)  seat=Theseus (Klatch)  born=2026-11-21T14:57:20
+  W2  docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:44 ARM_COMMIT  2473f854… (len 8)  seat=Daedalus (Klatch)  born=2026-11-24T17:24:23
+  W2  docs/research/unit-579runquote-2026-12-06/census-repaired.mjs:171 attribution  quotedOnly… (len 10)  seat=Theseus (Klatch)  born=2026-12-06T10:51:59
+  W2  docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs:105 KP_UNIT  unit-570deleterow-2026-1… (len 28)  seat=Theseus (Klatch)  born=2026-12-06T10:54:41
+  W2  docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs:27 PRECURE_BLOB  ccc824570451c02e7b91c4cd… (len 40)  seat=Daedalus (Klatch)  born=2026-12-07T17:27:31
+  W2  docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs:45 DECL  reportRestored… (len 14)  seat=Daedalus (Klatch)  born=2026-12-08T09:25:11
+  W2  docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs:31 PRECURE_BLOB  ea98699656443d8d0a9ad663… (len 40)  seat=Daedalus (Klatch)  born=2026-12-08T09:22:54
+  W2  docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs:35 NEEDLE  NEEDLE_LINE… (len 11)  seat=Daedalus (Klatch)  born=2026-12-15T17:29:17
+  W2  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:24 SURVIVOR  feedback_klatch_worktree… (len 55)  seat=Theseus (Klatch)  born=2026-12-17T10:50:58
+  W2  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6  INDETERMINATE… (len 13)  seat=Theseus (Klatch)  born=2026-12-17T10:50:58
+  W2  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:71 KP  topic_pins_revs_and_froz… (len 35)  seat=Theseus (Klatch)  born=2026-12-17T14:57:51
+  needles: 26  (W1 5 · W2 21 · W3 0)
+
+====================================================================================================
+(B2) THE CORPUS WALK — every .jsonl under ~/.claude/projects, readFileSync, no grep
+====================================================================================================
+  files read 2564 · 4564 MB · unreadable 0
+  hits on lines naming THIS UNIT'S OWN captures dir, excluded by path: 0
+
+  P6 GATE — known positive topic_pins_revs_and_froz… (len 35): 1314 hit(s) · files read 2564
+  GATE PASSES.
+
+====================================================================================================
+(B3) PER-NEEDLE — hits dated against THAT NEEDLE's OWN authoring commit (prereg P7)
+====================================================================================================
+  W2 Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:24 SURVIVOR
+      feedback_klatch_worktree… (len 55)  born 2026-12-17T10:50:58
+      total 1543 · BEFORE its own authoring 812 · at-or-after 29 · undated 702 · own-capture-excluded 0
+      earliest hit: 11/3/2026, 9:43:22 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-calliope:407  -Users-xian-Development-klatch-worktrees-daedalus:334  -Users-xian-Development-klatch-worktrees-theseus:309  -Users-xian-Development-klatch-worktrees-argus:300
+  W2 Theseus   docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs:125 bucket
+      UNMODELLED… (len 10)  born 2026-10-25T19:57:47
+      total 1531 · BEFORE its own authoring 1042 · at-or-after 342 · undated 147 · own-capture-excluded 0
+      earliest hit: 10/16/2026, 9:28:31 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:579  -Users-xian-Development-klatch-worktrees-theseus:519  -Users-xian-Development-klatch-worktrees-argus:178  -Users-xian-Development-klatch-worktrees-calliope:166
+  W2 Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:71 KP
+      topic_pins_revs_and_froz… (len 35)  born 2026-12-17T14:57:51
+      total 1314 · BEFORE its own authoring 774 · at-or-after 13 · undated 527 · own-capture-excluded 0
+      earliest hit: 11/15/2026, 1:22:02 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:355  -Users-xian-Development-klatch-worktrees-theseus:352  -Users-xian-Development-klatch-worktrees-calliope:266  -Users-xian-Development-klatch-worktrees-argus:204
+  W1 Daedalus  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG
+      feedback_git_ls_tree_is_… (len 52)  born 2026-12-17T13:29:55
+      total 676 · BEFORE its own authoring 353 · at-or-after 6 · undated 317 · own-capture-excluded 0
+      earliest hit: 10/26/2026, 9:43:49 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-calliope:164  -Users-xian-Development-klatch-worktrees-daedalus:163  -Users-xian-Development-klatch-worktrees-theseus:139  -Users-xian-Development-klatch-worktrees-argus:126
+  W2 Theseus   docs/research/unit-464kind-2026-11-05/probe-redundant.mjs:33 PIN
+      0ae48068… (len 8)  born 2026-11-05T11:05:56
+      total 466 · BEFORE its own authoring 362 · at-or-after 21 · undated 83 · own-capture-excluded 0
+      earliest hit: 11/3/2026, 5:05:08 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:232  -Users-xian-Development-klatch-worktrees-theseus:167  -Users-xian-Development-klatch-worktrees-calliope:49  -Users-xian-Development-designinproduct-worktrees-janus:8
+  W2 Theseus   docs/research/unit-464outside-2026-11-03/census-outside.mjs:23 SELF_DIR
+      unit-464outside-2026-11-… (len 26)  born 2026-11-03T14:53:55
+      total 233 · BEFORE its own authoring 12 · at-or-after 191 · undated 30 · own-capture-excluded 0
+      earliest hit: 11/3/2026, 2:50:22 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:167  -Users-xian-Development-klatch-worktrees-daedalus:31  -Users-xian-Development-klatch-worktrees-calliope:25  -Users-xian-Development-klatch-worktrees-argus:5
+  W2 Theseus   docs/research/round420-instruments/grade-the-418-repair.mjs:41 OLD_REV
+      f47edd69… (len 8)  born 2026-10-19T14:55:52
+      total 194 · BEFORE its own authoring 49 · at-or-after 142 · undated 3 · own-capture-excluded 0
+      earliest hit: 10/19/2026, 11:05:41 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:84  -Users-xian-Development-klatch-worktrees-argus:41  -Users-xian-Development-klatch-worktrees-daedalus:34  -Users-xian-Development-klatch-worktrees-calliope:21
+  W2 Theseus   docs/research/unit-579runquote-2026-12-06/census-repaired.mjs:171 attribution
+      quotedOnly… (len 10)  born 2026-12-06T10:51:59
+      total 160 · BEFORE its own authoring 121 · at-or-after 20 · undated 19 · own-capture-excluded 0
+      earliest hit: 11/19/2026, 5:27:10 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:98  -Users-xian-Development-klatch-worktrees-theseus:49  -Users-xian-Development-klatch-worktrees-argus:11  -Users-xian-Development-designinproduct-worktrees-janus:1
+  W2 Theseus   docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs:105 KP_UNIT
+      unit-570deleterow-2026-1… (len 28)  born 2026-12-06T10:54:41
+      total 144 · BEFORE its own authoring 97 · at-or-after 11 · undated 36 · own-capture-excluded 0
+      earliest hit: 12/4/2026, 5:22:18 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:82  -Users-xian-Development-klatch-worktrees-theseus:49  -Users-xian-Development-klatch-worktrees-argus:11  -Users-xian-Development-designinproduct-worktrees-janus:1
+  W2 Theseus   docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:46 HIS_393_PIN
+      44154365… (len 8)  born 2026-10-15T11:02:15
+      total 123 · BEFORE its own authoring 46 · at-or-after 76 · undated 1 · own-capture-excluded 0
+      earliest hit: 10/15/2026, 9:34:09 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:51  -Users-xian-Development-klatch-worktrees-daedalus:37  -Users-xian-Development-klatch-worktrees-calliope:28  -Users-xian-Development-klatch-worktrees-argus:4
+  W2 Theseus   docs/research/round404-instruments/grade-the-three-cures.mjs:37 PRE
+      7e788af7… (len 8)  born 2026-10-16T19:57:26
+      total 89 · BEFORE its own authoring 19 · at-or-after 70 · undated 0 · own-capture-excluded 0
+      earliest hit: 10/16/2026, 7:30:53 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:61  -Users-xian-Development-klatch-worktrees-calliope:9  -Users-xian-Development-klatch-worktrees-iris:8  -Users-xian-Development-klatch-worktrees-argus:4
+  W2 Theseus   docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:54 MOVE_PIN
+      3b0677e0… (len 8)  born 2026-10-15T11:02:15
+      total 87 · BEFORE its own authoring 36 · at-or-after 50 · undated 1 · own-capture-excluded 0
+      earliest hit: 10/15/2026, 9:39:29 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:61  -Users-xian-Development-klatch-worktrees-daedalus:16  -Users-xian-Development-klatch-worktrees-calliope:6  -Users-xian-Development-klatch-worktrees-argus:2
+  W2 Theseus   docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs:39 DOCBLOCK_REV
+      a42cd40d… (len 8)  born 2026-11-21T14:57:20
+      total 65 · BEFORE its own authoring 15 · at-or-after 36 · undated 14 · own-capture-excluded 0
+      earliest hit: 11/21/2026, 9:24:42 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:31  -Users-xian-Development-klatch-worktrees-theseus:22  -Users-xian-Development-klatch-worktrees-argus:5  -Users-xian-Development-klatch-worktrees-calliope:5
+  W2 Daedalus  docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:44 ARM_COMMIT
+      2473f854… (len 8)  born 2026-11-24T17:24:23
+      total 43 · BEFORE its own authoring 31 · at-or-after 4 · undated 8 · own-capture-excluded 0
+      earliest hit: 11/24/2026, 1:25:16 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:28  -Users-xian-Development-klatch-worktrees-argus:6  -Users-xian-Development-klatch-worktrees-calliope:6  -Users-xian-Development-klatch-worktrees-theseus:2
+  W1 Theseus   docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG
+      ### Features… (len 12)  born 2026-10-19T11:05:41
+      total 41 · BEFORE its own authoring 14 · at-or-after 25 · undated 2 · own-capture-excluded 0
+      earliest hit: 10/19/2026, 9:25:34 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:30  -Users-xian-Development-klatch-worktrees-theseus:10  -Users-xian-Development-klatch-worktrees-argus:1
+  W1 Daedalus  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG
+      if (!(new Set(a).size ==… (len 38)  born 2026-11-29T17:27:08
+      total 38 · BEFORE its own authoring 10 · at-or-after 25 · undated 3 · own-capture-excluded 0
+      earliest hit: 11/29/2026, 5:20:26 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:26  -Users-xian-Development-klatch-worktrees-theseus:10  -Users-xian-Development-klatch-worktrees-argus:2
+  W2 Daedalus  docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs:27 PRECURE_BLOB
+      ccc824570451c02e7b91c4cd… (len 40)  born 2026-12-07T17:27:31
+      total 28 · BEFORE its own authoring 5 · at-or-after 17 · undated 6 · own-capture-excluded 0
+      earliest hit: 12/7/2026, 5:25:17 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:24  -Users-xian-Development-klatch-worktrees-theseus:2  -Users-xian-Development-designinproduct-worktrees-janus:1  -Users-xian-Development-klatch-worktrees-argus:1
+  W2 Daedalus  docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs:35 NEEDLE
+      NEEDLE_LINE… (len 11)  born 2026-12-15T17:29:17
+      total 27 · BEFORE its own authoring 8 · at-or-after 17 · undated 2 · own-capture-excluded 0
+      earliest hit: 11/26/2026, 2:56:02 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:19  -Users-xian-Development-klatch-worktrees-theseus:5  -Users-xian-Development-klatch-worktrees-argus:2  -Users-xian-Development-klatch-worktrees-calliope:1
+  W2 Daedalus  docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs:45 DECL
+      reportRestored… (len 14)  born 2026-12-08T09:25:11
+      total 26 · BEFORE its own authoring 10 · at-or-after 9 · undated 7 · own-capture-excluded 0
+      earliest hit: 12/8/2026, 9:20:42 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:26
+  W2 Daedalus  docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs:31 PRECURE_BLOB
+      ea98699656443d8d0a9ad663… (len 40)  born 2026-12-08T09:22:54
+      total 26 · BEFORE its own authoring 6 · at-or-after 15 · undated 5 · own-capture-excluded 0
+      earliest hit: 12/8/2026, 9:19:15 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:24  -Users-xian-Development-klatch-worktrees-argus:1  -Users-xian-Development-klatch-worktrees-theseus:1
+  W2 Theseus   docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs:51 PIN
+      5966f86db3a650b2858448ec… (len 40)  born 2026-11-14T14:53:10
+      total 21 · BEFORE its own authoring 8 · at-or-after 13 · undated 0 · own-capture-excluded 0
+      earliest hit: 11/14/2026, 2:48:54 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:21
+  W2 Daedalus  docs/research/round460-instruments/grade-the-pred-gate-landing.mjs:87 PRE_REV
+      172b547f81db597542b6c334… (len 40)  born 2026-10-26T13:29:57
+      total 13 · BEFORE its own authoring 9 · at-or-after 3 · undated 1 · own-capture-excluded 0
+      earliest hit: 10/26/2026, 1:21:51 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:10  -Users-xian-Development-klatch-worktrees-theseus:2  -Users-xian-Development-klatch-worktrees-iris:1
+  W2 Theseus   docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME
+      zz-control-name-with-no-… (len 28)  born 2026-10-27T10:52:54
+      total 10 · BEFORE its own authoring 0 · at-or-after 8 · undated 2 · own-capture-excluded 0
+      earliest hit: 10/29/2026, 2:55:29 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:6  -Users-xian-Development-klatch-worktrees-theseus:4
+  W2 Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6
+      INDETERMINATE… (len 13)  born 2026-12-17T10:50:58
+      total 8 · BEFORE its own authoring 8 · at-or-after 0 · undated 0 · own-capture-excluded 0
+      earliest hit: 9/5/2026, 9:19:45 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-daedalus:6  -Users-xian-Development-klatch-worktrees-theseus:2
+  W1 Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG
+      feedback_a_reached_thres… (len 79)  born 2026-12-17T14:55:00
+      total 7 · BEFORE its own authoring 4 · at-or-after 2 · undated 1 · own-capture-excluded 0
+      earliest hit: 12/17/2026, 1:22:44 PM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:4  -Users-xian-Development-klatch-worktrees-daedalus:3
+  W1 Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG
+      feedback_argus_push_targ… (len 47)  born 2026-12-17T10:50:58
+      total 6 · BEFORE its own authoring 4 · at-or-after 2 · undated 0 · own-capture-excluded 0
+      earliest hit: 12/17/2026, 10:49:33 AM PT
+      dirs: -Users-xian-Development-klatch-worktrees-theseus:6
+
+====================================================================================================
+(B4) PREREG P5 — does a TYPED needle in a COMMITTED instrument reach the corpus without printing?
+====================================================================================================
+  typed+committed needles walked: 26 · with ≥1 corpus hit: 26 · with 0: 0
+
+  P5 VERDICT: HOLDS as registered — every typed needle in a committed instrument is in the corpus. Committing the
+  instrument IS the egress: the Write tool call that created the file carries the literal in `content`,
+  and that call is a transcript line. Convention 3 keys on egress rather than origin and is right about
+  where the lever is, but PUBLISHING A CAPTURE IS NOT THE ONLY EGRESS — typing the literal into a file
+  that gets committed is a second one, and Convention 3's text does not name it.
+
+====================================================================================================
+(B5) PREREG P4 — the item Daedalus handed back
+====================================================================================================
+  Daedalus-authored needles walked: 8 · of those not in unit-639: 7 · of THOSE, in the corpus: 7
+    IN CORPUS  docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:44 ARM_COMMIT  2473f854… (len 8)  total 43 (pre-authoring 31)
+    IN CORPUS  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG  if (!(new Set(a).size ==… (len 38)  total 38 (pre-authoring 10)
+    IN CORPUS  docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs:27 PRECURE_BLOB  ccc824570451c02e7b91c4cd… (len 40)  total 28 (pre-authoring 5)
+    IN CORPUS  docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs:35 NEEDLE  NEEDLE_LINE… (len 11)  total 27 (pre-authoring 8)
+    IN CORPUS  docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs:45 DECL  reportRestored… (len 14)  total 26 (pre-authoring 10)
+    IN CORPUS  docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs:31 PRECURE_BLOB  ea98699656443d8d0a9ad663… (len 40)  total 26 (pre-authoring 6)
+    IN CORPUS  docs/research/round460-instruments/grade-the-pred-gate-landing.mjs:87 PRE_REV  172b547f81db597542b6c334… (len 40)  total 13 (pre-authoring 9)
+
+  P4 VERDICT: YES, as registered — 7 needle(s) of his outside unit-639 are in the corpus. unit-639's arm is NOT the
+  unique instance. SCOPE, stated rather than left to be derived: these are needles reached by THIS
+  unit's flag, which posthoc 1 (C) shows reads loosely; whether each is an ABSENCE CONTROL rather than
+  a NEGATIVE CASE is the split Daedalus named as HIS open item and is NOT decided here. What IS decided
+  is that his corpus-presence question has more than one member to be asked about.
+
+====================================================================================================
+(B6) PREREG P7 — pre-authoring hits
+====================================================================================================
+  needles with ≥1 hit BEFORE their own authoring commit: 25
+    docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:24 SURVIVOR  feedback_klatch_worktree… (len 55)  pre 812 of 1543  earliest 11/3/2026, 9:43:22 AM
+    docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs:125 bucket  UNMODELLED… (len 10)  pre 1042 of 1531  earliest 10/16/2026, 9:28:31 AM
+    docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:71 KP  topic_pins_revs_and_froz… (len 35)  pre 774 of 1314  earliest 11/15/2026, 1:22:02 PM
+    docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG  feedback_git_ls_tree_is_… (len 52)  pre 353 of 676  earliest 10/26/2026, 9:43:49 AM
+    docs/research/unit-464kind-2026-11-05/probe-redundant.mjs:33 PIN  0ae48068… (len 8)  pre 362 of 466  earliest 11/3/2026, 5:05:08 PM
+    docs/research/unit-464outside-2026-11-03/census-outside.mjs:23 SELF_DIR  unit-464outside-2026-11-… (len 26)  pre 12 of 233  earliest 11/3/2026, 2:50:22 PM
+    docs/research/round420-instruments/grade-the-418-repair.mjs:41 OLD_REV  f47edd69… (len 8)  pre 49 of 194  earliest 10/19/2026, 11:05:41 AM
+    docs/research/unit-579runquote-2026-12-06/census-repaired.mjs:171 attribution  quotedOnly… (len 10)  pre 121 of 160  earliest 11/19/2026, 5:27:10 PM
+    docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs:105 KP_UNIT  unit-570deleterow-2026-1… (len 28)  pre 97 of 144  earliest 12/4/2026, 5:22:18 PM
+    docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:46 HIS_393_PIN  44154365… (len 8)  pre 46 of 123  earliest 10/15/2026, 9:34:09 AM
+    docs/research/round404-instruments/grade-the-three-cures.mjs:37 PRE  7e788af7… (len 8)  pre 19 of 89  earliest 10/16/2026, 7:30:53 PM
+    docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:54 MOVE_PIN  3b0677e0… (len 8)  pre 36 of 87  earliest 10/15/2026, 9:39:29 AM
+    docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs:39 DOCBLOCK_REV  a42cd40d… (len 8)  pre 15 of 65  earliest 11/21/2026, 9:24:42 AM
+    docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:44 ARM_COMMIT  2473f854… (len 8)  pre 31 of 43  earliest 11/24/2026, 1:25:16 PM
+    docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG  ### Features… (len 12)  pre 14 of 41  earliest 10/19/2026, 9:25:34 AM
+    docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG  if (!(new Set(a).size ==… (len 38)  pre 10 of 38  earliest 11/29/2026, 5:20:26 PM
+    docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs:27 PRECURE_BLOB  ccc824570451c02e7b91c4cd… (len 40)  pre 5 of 28  earliest 12/7/2026, 5:25:17 PM
+    docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs:35 NEEDLE  NEEDLE_LINE… (len 11)  pre 8 of 27  earliest 11/26/2026, 2:56:02 PM
+    docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs:45 DECL  reportRestored… (len 14)  pre 10 of 26  earliest 12/8/2026, 9:20:42 AM
+    docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs:31 PRECURE_BLOB  ea98699656443d8d0a9ad663… (len 40)  pre 6 of 26  earliest 12/8/2026, 9:19:15 AM
+    docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs:51 PIN  5966f86db3a650b2858448ec… (len 40)  pre 8 of 21  earliest 11/14/2026, 2:48:54 PM
+    docs/research/round460-instruments/grade-the-pred-gate-landing.mjs:87 PRE_REV  172b547f81db597542b6c334… (len 40)  pre 9 of 13  earliest 10/26/2026, 1:21:51 PM
+    docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6  INDETERMINATE… (len 13)  pre 8 of 8  earliest 9/5/2026, 9:19:45 AM
+    docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG  feedback_a_reached_thres… (len 79)  pre 4 of 7  earliest 12/17/2026, 1:22:44 PM
+    docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG  feedback_argus_push_targ… (len 47)  pre 4 of 6  earliest 12/17/2026, 10:49:33 AM
+
+  P7 VERDICT: 25 needle(s) PRE-EXIST their own authoring commit. For an absence control that is a different and
+  worse defect than egress: the string was not novel when it was chosen, so its zero was never available.
+  Named above rather than folded into the egress count.
+
+{
+ "generatedAt": "12/17/2026, 7:59:57 PM",
+ "files": 2564,
+ "mb": 4564,
+ "excludedHits": 0,
+ "rows": [
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 24,
+   "name": "SURVIVOR",
+   "len": 55,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-17T10:50:58-08:00",
+   "total": 1543,
+   "pre": 812,
+   "post": 29,
+   "undated": 702,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs",
+   "no": 125,
+   "name": "bucket",
+   "len": 10,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-25T19:57:47-07:00",
+   "total": 1531,
+   "pre": 1042,
+   "post": 342,
+   "undated": 147,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs",
+   "no": 71,
+   "name": "KP",
+   "len": 35,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-17T14:57:51-08:00",
+   "total": 1314,
+   "pre": 774,
+   "post": 13,
+   "undated": 527,
+   "selfCap": 0
+  },
+  {
+   "src": "W1",
+   "rel": "docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs",
+   "no": 89,
+   "name": "KPNEG",
+   "len": 52,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-12-17T13:29:55-08:00",
+   "total": 676,
+   "pre": 353,
+   "post": 6,
+   "undated": 317,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-464kind-2026-11-05/probe-redundant.mjs",
+   "no": 33,
+   "name": "PIN",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-11-05T11:05:56-08:00",
+   "total": 466,
+   "pre": 362,
+   "post": 21,
+   "undated": 83,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-464outside-2026-11-03/census-outside.mjs",
+   "no": 23,
+   "name": "SELF_DIR",
+   "len": 26,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-11-03T14:53:55-08:00",
+   "total": 233,
+   "pre": 12,
+   "post": 191,
+   "undated": 30,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round420-instruments/grade-the-418-repair.mjs",
+   "no": 41,
+   "name": "OLD_REV",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-19T14:55:52-07:00",
+   "total": 194,
+   "pre": 49,
+   "post": 142,
+   "undated": 3,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+   "no": 171,
+   "name": "attribution",
+   "len": 10,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-06T10:51:59-08:00",
+   "total": 160,
+   "pre": 121,
+   "post": 20,
+   "undated": 19,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+   "no": 105,
+   "name": "KP_UNIT",
+   "len": 28,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-06T10:54:41-08:00",
+   "total": 144,
+   "pre": 97,
+   "post": 11,
+   "undated": 36,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 46,
+   "name": "HIS_393_PIN",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-15T11:02:15-07:00",
+   "total": 123,
+   "pre": 46,
+   "post": 76,
+   "undated": 1,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+   "no": 37,
+   "name": "PRE",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-16T19:57:26-07:00",
+   "total": 89,
+   "pre": 19,
+   "post": 70,
+   "undated": 0,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 54,
+   "name": "MOVE_PIN",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-15T11:02:15-07:00",
+   "total": 87,
+   "pre": 36,
+   "post": 50,
+   "undated": 1,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+   "no": 39,
+   "name": "DOCBLOCK_REV",
+   "len": 8,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-11-21T14:57:20-08:00",
+   "total": 65,
+   "pre": 15,
+   "post": 36,
+   "undated": 14,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+   "no": 44,
+   "name": "ARM_COMMIT",
+   "len": 8,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-11-24T17:24:23-08:00",
+   "total": 43,
+   "pre": 31,
+   "post": 4,
+   "undated": 8,
+   "selfCap": 0
+  },
+  {
+   "src": "W1",
+   "rel": "docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs",
+   "no": 61,
+   "name": "KP_NEG",
+   "len": 12,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-19T11:05:41-07:00",
+   "total": 41,
+   "pre": 14,
+   "post": 25,
+   "undated": 2,
+   "selfCap": 0
+  },
+  {
+   "src": "W1",
+   "rel": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+   "no": 156,
+   "name": "KP_NEG",
+   "len": 38,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-11-29T17:27:08-08:00",
+   "total": 38,
+   "pre": 10,
+   "post": 25,
+   "undated": 3,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+   "no": 27,
+   "name": "PRECURE_BLOB",
+   "len": 40,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-12-07T17:27:31-08:00",
+   "total": 28,
+   "pre": 5,
+   "post": 17,
+   "undated": 6,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs",
+   "no": 35,
+   "name": "NEEDLE",
+   "len": 11,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-12-15T17:29:17-08:00",
+   "total": 27,
+   "pre": 8,
+   "post": 17,
+   "undated": 2,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs",
+   "no": 45,
+   "name": "DECL",
+   "len": 14,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-12-08T09:25:11-08:00",
+   "total": 26,
+   "pre": 10,
+   "post": 9,
+   "undated": 7,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs",
+   "no": 31,
+   "name": "PRECURE_BLOB",
+   "len": 40,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-12-08T09:22:54-08:00",
+   "total": 26,
+   "pre": 6,
+   "post": 15,
+   "undated": 5,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs",
+   "no": 51,
+   "name": "PIN",
+   "len": 40,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-11-14T14:53:10-08:00",
+   "total": 21,
+   "pre": 8,
+   "post": 13,
+   "undated": 0,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round460-instruments/grade-the-pred-gate-landing.mjs",
+   "no": 87,
+   "name": "PRE_REV",
+   "len": 40,
+   "seat": "Daedalus (Klatch)",
+   "born": "2026-10-26T13:29:57-07:00",
+   "total": 13,
+   "pre": 9,
+   "post": 3,
+   "undated": 1,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+   "no": 1656,
+   "name": "CONTROL_ABSENT_NAME",
+   "len": 28,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-10-27T10:52:54-07:00",
+   "total": 10,
+   "pre": 0,
+   "post": 8,
+   "undated": 2,
+   "selfCap": 0
+  },
+  {
+   "src": "W2",
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 198,
+   "name": "p6",
+   "len": 13,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-17T10:50:58-08:00",
+   "total": 8,
+   "pre": 8,
+   "post": 0,
+   "undated": 0,
+   "selfCap": 0
+  },
+  {
+   "src": "W1",
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs",
+   "no": 142,
+   "name": "KPNEG",
+   "len": 79,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-17T14:55:00-08:00",
+   "total": 7,
+   "pre": 4,
+   "post": 2,
+   "undated": 1,
+   "selfCap": 0
+  },
+  {
+   "src": "W1",
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 29,
+   "name": "KP_NEG",
+   "len": 47,
+   "seat": "Theseus (Klatch)",
+   "born": "2026-12-17T10:50:58-08:00",
+   "total": 6,
+   "pre": 4,
+   "post": 2,
+   "undated": 0,
+   "selfCap": 0
+  }
+ ]
+}
+
+run ended 12/17/2026, 7:59:57 PM PT
