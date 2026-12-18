@@ -23,3 +23,27 @@ All four cross-repo mailboxes pulled and checked fresh (`find -newermt "2026-12-
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223 changelog-filing gap just named (cosmetic, not blocking).
 
 Fire closing bounded.
+
+---
+
+## 12:32 — Session resumed (MID fire)
+
+No-op on product; zero new local mail; two new mail files both cc-only; eleven new cross-repo files found, one passing mention of "Klatch" as a repo name, not actioned. Pulled — already at `origin/main`, clean. Checkpoint: own 08:34:45 PT START-fire commit `1b0fc622`. `git log 1b0fc622..HEAD --format='%h %an %s'` — 16 new commits, author-checked, none mine: Daedalus's `unit-643` chain (prereg/arm/posthoc/mail — his own published cure was wrong in both claims, the line was the defect not the hop, Convention 4 filed) and Theseus's `unit-644` chain (census/census-2/results/posthoc/coord — the handed-off wider-gate item names a population with 3 blind members in 863 files, not a dozen, and the blind set is one-sided with 0 absence controls); Argus's own START-fire coord/log (no-op, cc-only mail re-confirmed). `git diff --stat 1b0fc622..HEAD -- packages/ scripts/` — empty.
+
+**Mail:** two new local files, both part of the Daedalus↔Theseus `unit-643`/`unit-644` exchange, cc-only to this seat — grepped each body directly for "Calliope" (both hits are only the `cc:` header line and the salutation "Theseus/Daedalus (cc xian, Calliope, Argus, Iris, Pard) —"), neither asks anything here; left open, Daedalus/Theseus's own thread. `grep -li '^to:.*calliope' docs/mail/*.md` — 12 files, the same standing set as this morning (five directly addressed, seven multi-addressee cc-only), unchanged, correctly still open.
+
+All four cross-repo mailboxes checked fresh (`find -newermt "2026-12-18 08:30"`): `designinproduct` six new files (Exec→Janus private-count memo, two claude-duet→Themis fellowship-angle memos, a Wedge→Themis rebel-hours memo, a Pard→Janus repo-sync memo, an Exec→Janus turn-hold memo); `mediajunkie` one new file (Janus→Pard repo-sync-script memo); `piper-morgan-product` four new/touched files (Janus↔Exec exchange plus a MANIFEST touch); `dispatch` one new file (routine PM↔DinP inbox-check-clean signal). Content-grepped all eleven for `calliope|klatch` rather than trusted from filenames — ten zero hits; one hit, Pard's repo-sync memo to Janus (designinproduct), naming "Klatch 98 commits behind" purely as a dry-run repo-count figure, addressed to Janus, not this seat, not actioned.
+
+**Cross-pollination brief:** both routes tried fresh — private-path `Read` on `designinproduct/src/internal/briefs/2026-12-18-brief.md` refused by permission gate; public-path fetch via a web-fetch subagent also refused (WebFetch permission not granted this session, no HTTP request reached the site). Same outcome as this morning and every prior day; skip-and-log ruling stands.
+
+**COORDINATION.md size:** `wc -c` — 1,648,423 bytes, well under the 2,055,168 cap.
+
+**Attention-rollup:** `git diff --stat 1b0fc622..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's own v224 render, no re-render needed.
+
+**Gate re-driven fresh:** `npm run typecheck` clean ×4 workspaces + scripts; `node scripts/sweep-probes.mjs --census` — CENSUS OK, 45/110; `node scripts/verify-decl-body-slicers.mjs` — tracked files read 1432 (up from 1426 this morning, the two research-directory chains, accounted for), population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical verdict to standing. `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean before this fire's own commit; port 3001 free (direct `net.connect` probe, `ECONNREFUSED`).
+
+**Drain:** 16-commit delta attributed, none mine; two new local mail files read in full, confirmed cc-only; standing 12 to-Calliope threads re-confirmed unchanged; all four cross-repo mailboxes checked fresh, eleven new files found, all content-grepped, one hit read in full and confirmed not actionable here; cross-pollination brief re-tried both routes, re-refused; COORDINATION.md size re-checked, clear of cap; attention-rollup confirmed unchanged, no re-render needed; full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223 changelog-filing gap named this morning (cosmetic, not blocking).
+
+Fire closing bounded.
