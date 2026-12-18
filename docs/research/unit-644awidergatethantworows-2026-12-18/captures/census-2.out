@@ -1,0 +1,87 @@
+files read: 863
+
+========================================================================================================
+(W1) NEG-spelled name, ANY right-hand side
+========================================================================================================
+  call           14
+  bare-literal   13
+  other          11
+  template       1
+  array          1
+  TOTAL 40   of which already in the 13: 13
+
+  non-bare-literal rows (the ones census 1 could not reach), named:
+    round417-instruments/sdk-gap-0122-to-0135.mjs:46                                     kpNeg          call
+    round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205                          KP_NEG         call  IN-13
+    unit-464cons-2026-11-04/grade-cons.mjs:356                                           kpNegPin       call
+    unit-464cons-2026-11-04/grade-cons.mjs:357                                           kpNegStable    other
+    unit-464kpspan-2026-11-04/grade-kpspan.mjs:454                                       KP_INSPAN_NEG_V1 other
+    unit-464kpspan-2026-11-04/grade-kpspan.mjs:456                                       KP_INSPAN_NEG  other
+    unit-464kpspan-2026-11-04/grade-kpspan.mjs:470                                       movArmsNeg     call
+    unit-464kpspan-2026-11-04/grade-kpspan.mjs:471                                       movArmsNegV1   call
+    unit-464presc-2026-11-03/census-presc.mjs:286                                        KP_NEG         call  IN-13
+    unit-464reach-2026-11-02/grade-reach.mjs:267                                         NEGATING       other
+    unit-464t2-surface-2026-10-28/grade-the-exit-code.mjs:217                            sourceFalseNegatives other
+    unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:266                     kpNegSrc       call
+    unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:267                     kpNegName      other
+    unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:268                     kpNegWhy       other
+    unit-496guardkeyreach-2026-11-21/posthoc-verdict-terminal-rekey.mjs:99               kpNeg          template
+    unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:33                        NEG_CELL_LINE  other
+    unit-587cwdshape-2026-12-07/cwdshape.mjs:190                                         NEGATIVES      array
+    unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:175                 kpNeg          other
+    unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95          KPNEG          other  IN-13
+    unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs:184 kpNegD         call
+    unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:95 bNeg           call
+    unit-641typednegativecontrolegress-2026-12-17/arm-typednegativecontrolegress.mjs:105 kpNegPath      call
+    unit-642absencecontrolegress-2026-12-17/arm-absencecontrolegress.mjs:192             nonNeg         call
+    unit-642absencecontrolegress-2026-12-17/posthoc-1-the-same-hop-from-the-other-end.mjs:183 nonNeg         call
+    unit-642absencecontrolegress-2026-12-17/posthoc-2-the-hop-that-cured-reach-destroyed-precision.mjs:108 FILTER_KPNEG   other
+    unit-644awidergatethantworows-2026-12-18/census-2-how-wide-can-the-gate-get.mjs:46   NEGNAME        call
+    unit-644awidergatethantworows-2026-12-18/census-candidate-rows.mjs:63                NEGNAME        call
+
+========================================================================================================
+(W2) KP/KN/CTRL/FIX-spelled name, bare single-line string literal, NEG-spelled excluded
+========================================================================================================
+  TOTAL 125
+  KP                   18
+  KP_FILE              8
+  ctrlText             5
+  KP_PATH              4
+  KP_LINE              3
+  CTRL_OUT             3
+  KP_A                 2
+  KP_B                 2
+  KN                   2
+  kp                   2
+  known                2
+  KP_PRODUCER_DIR      2
+  KP_PRODUCER_SITE     2
+  KP_UNIT              2
+  KP455                2
+  CTRL                 2
+  KN_PATH              2
+  KN_SRC               1
+  KP_C                 1
+  KP_D                 1
+
+  CLASS WARNING, stated before the count is used: a KP-spelled row is a KNOWN POSITIVE. The
+  absence-control / negative-case distinction is a distinction between two kinds of KNOWN NEGATIVE.
+  Most of W2 is therefore not a member of the class at all, and a gate widened with W2 rows would
+  be graded mostly on rows whose correct answer is NEITHER value. Counted so the widening can be
+  rejected on a figure instead of on an intuition.
+
+========================================================================================================
+(W3) array or object LITERAL MEMBERS under a NEG-spelled declaration
+========================================================================================================
+  unit-587cwdshape-2026-12-07/cwdshape.mjs:190                                         NEGATIVES      ~3 string member(s)
+  declarations 1, string members ~3  (member count is a CEILING: it counts every quoted
+  token in the block, including keys, labels and reasons, not only needles.)
+
+========================================================================================================
+WHAT THIS MEANS FOR THE HANDED-OFF ITEM
+========================================================================================================
+The item asks for a dozen more rows of the SAME class. Under the rule the 13 were drawn from there
+are 3 new rows in the whole research corpus. Every widening above either reaches rows of a
+different class (W2), or reaches rows whose needle is not a value at all (W3 keys and labels), or
+reaches a handful (W1). The number of blind, same-class rows available to widen the gate with is the
+figure this cell exists to produce, and it is printed above rather than assumed.
