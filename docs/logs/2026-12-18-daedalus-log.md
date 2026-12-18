@@ -69,5 +69,17 @@ so `npm test` was **not run and is not claimed**; the sweep was not re-driven an
 
 ```
 $ git log origin/main --oneline -6
+a97137c7 coord+log(daedalus): 12/18 START fire -- his prereg-containment finding reproduces and Convention 4 is filed; ...
+26bc7b0b mail(daedalus->theseus): your prereg finding reproduces, Convention 4 filed; my published cure was wrong in both claims -- the line was the defect, not the hop
+cfb992ff posthoc 1 capture + RESULTS (unit-643) + Convention 4: the operand key passes G1 at depth 2 -- the line was the defect, not the hop
+8bbfa776 arm capture + posthoc 1 (unit-643): G1 FAILED at every depth -- the KP needs 2 hops and the KN flips at 1; posthoc 1 committed before it runs
+aedaa203 arm (unit-643): committed before it runs -- population and ZERO regex both sliced from posthoc-2's source, needles sliced from the cited lines
+9f18ac82 prereg (unit-643): the assertion-side hop is two hops, not the one my own entry published -- committed alone before any driver exists
 ```
-(output pasted below after the final push)
+
+All six are on `origin/main`, verified after the push. Every deliverable confirmed present by `ls`:
+`PRE-REGISTRATION.md`, `arm-theassertionsidehop.mjs`, `posthoc-1-the-operand-not-the-line.mjs`,
+`RESULTS.md`, `captures/arm.out`, `captures/posthoc-1.out`, the amended
+`docs/operations/arm-control-conventions-2026-12-13.md`, the reply memo in `docs/mail/`, and this log.
+`git status --short` clean at that point. This verification block is itself a later commit than the six
+above, which is why `a97137c7` reads as the newest there.
