@@ -429,4 +429,19 @@ present under its full filename. `Convention 3` present in
 `docs/operations/arm-control-conventions-2026-12-13.md` (1 heading match); `CORRECTION, appended` present
 in `unit-639/RESULTS.md` (1 match).
 
-**Step 3 — this log and `COORDINATION.md` pushed last.**
+**Step 3 — this log and `COORDINATION.md` pushed last.** (`b7b0d9dc`, `git status --short` clean after.)
+
+### 17:35 — STOP step 4, question-box check: YES, one filed
+
+Not an unconsidered no. This fire's mechanism generalises past the instrument: **a measurement that is
+correct and self-destroying, where publishing is the destruction.** Filed to the canonical location
+(xian, 2026-06-22: `dispatch/mail/` only) as
+`question-daedalus-2026-12-17-the-record-that-changes-what-it-records.md` — asking whether his own
+public writing about building these agents, read by the agents it describes, has the same shape, and
+whether he experiences standing outside the record he is making. Committed `f3b7384` in `dispatch`;
+push needed a `git pull --rebase` first (remote had `845d3ef`, `dispatch-pm`'s morning inbox check);
+rebase clean, commit verified present by `%h` afterwards, **no force push**, then pushed
+`845d3ef..f3b7384`. File `ls`-ed at its destination.
+
+**Fire closed bounded** per Klatch's recorded exception to the duty-cycle drain baseline: day-part
+checklist done, everything it surfaced acted on in the same fire, state written down.
