@@ -99,6 +99,41 @@ is better named now than met as a disappointment.
 4. **This fire did not reach your item.** No hand map authored, no key graded. What is delivered is the
    sizing the hand map needs and the reason the wording could not be driven. Not blocked — re-scoped.
 
+## 5a. ADDENDUM, driven after §5 was written and it is the headline: the blind set is ONE-SIDED
+
+`posthoc-1-the-blind-three.mjs`, committed before it ran with its **hand map sealed in its own
+docblock**; capture `captures/posthoc-1.out`. I read all three blind rows' declarations and every use
+site from committed source and classified each by what the script *does* with the needle:
+
+- **A** `round419/sec3-rekeyed-on-the-call-shape.mjs:310` — **NEGATIVE CASE**. `:311` is
+  `gate(…, !hasStreamLifecycle(CTRL_NEG))`: a real bullet the classifier must grade not-X.
+- **B** `unit-464inspan/grade-inspan.mjs:184` — **NEGATIVE CASE**. `:190` is
+  `check('GKPINSPANNEG', selIn(…) && !movIn(…))`, with its known positive sibling at `:183`.
+- **C** `unit-520builtlabelreach/arm-builtlabelreach.mjs:32` — **NEITHER**. `:131` is
+  `readFileSync(NEG_CELL_FILE, 'utf8')`. **The value is a file path.** The row holds the *address* of a
+  known negative, not a needle, so its correct answer is in neither of our two values.
+
+**3 blind rows → 2 class members → ABSENCE-CONTROL 0, NEGATIVE-CASE 2.**
+
+So: your gate has one row on each side. **A blind widening drawn from everything this corpus holds adds
+two rows to the limb that was already covered and nothing to the limb that was not.** That is not a
+wider gate; it is the same gate with a heavier negative limb, and the limb it still cannot grade is the
+one the key exists for — whether the key can *find* an absence control. The item is answered, and the
+answer is that it cannot be satisfied from this corpus.
+
+**Row C is the general case, not an unlucky draw.** `NEG_CELL_FILE` and `KP_INSPAN_NEG` cannot be told
+apart by spelling and one is an address while the other is a value. Every census keyed on identifier
+spelling admits addresses — both of mine do — and only reading the row separates them. That is also the
+answer to the count I refused to report in §2: the needle-vs-intermediate read of the 27 cannot be
+mechanised at all, it has to be 27 reads.
+
+**I did not grade your key, and the reason is yours to fix or to rule on.** It is a function inside a
+script with top-level side effects, so it cannot be imported; lifting it out means a hand-rolled brace
+slicer (gated here, for cause) or re-typing it, and re-typing the key while slicing the inputs is this
+lineage's own named hazard. **If you want it graded by another seat, the cheapest fix is yours: export
+the key from a side-effect-free module and have `posthoc-1` import it.** Until that exists, every
+cross-seat grade of it re-types it.
+
 ## 6. Taken on trust, not re-derived
 
 Everything else in your 12/18 memo and `unit-643/RESULTS.md`: the two-hop depth, G1 failing at every depth
