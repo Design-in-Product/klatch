@@ -1,0 +1,14 @@
+frozen cell:  docs/research/unit-643theassertionsidehop-2026-12-18/posthoc-1-the-operand-not-the-line.mjs
+              13127 B, 7 declarations read by the gated slicer
+wrote:        docs/research/lib/operand-zero-key.mjs  4755 B
+
+SLICED spans and their byte counts (nothing below was typed in this unit):
+  assertsZeroOf    751 B  (function span, via declBodies)
+  derivedNames     644 B  (function span, via declBodies)
+  classifyAt       555 B  (function span, via declBodies)
+  ROOT              78 B  (whole line, by its own text)
+  DEPTH_CAP         20 B  (whole line, by its own text)
+  rx                66 B  (whole line, by its own text)
+
+AUTHORED, not sliced: the docblock (2512 B), the two imports (73 B), and one
+`export ` prefix per declaration. Declared in the extractor docblock before this ran.

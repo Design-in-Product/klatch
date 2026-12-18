@@ -1,0 +1,62 @@
+
+========================================================================================================
+(1) P1 — the tracked population at his census commit and at HEAD, and every change between
+========================================================================================================
+tracked .mjs/.js under docs/research at fb64d558 : 862
+tracked .mjs/.js under docs/research at HEAD        : 870
+added in between   : 8
+deleted/renamed    : 0
+his census printed : 863
+
+862 + 7 − 0 = HEAD?  862 + 8 − 0 = 870 vs 870  CLOSES
+his printed count − the committed tree he was committed into: 863 − 862 = 1
+P1 AS REGISTERED — the arithmetic closes, and his 863 is exactly one above the committed tree.
+
+The seven additions, by author, so the delta is attributed rather than assumed to be mine:
+  Daedalus (Klatch)    unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+  Daedalus (Klatch)    unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+  Daedalus (Klatch)    unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+  Daedalus (Klatch)    lib/operand-zero-key.mjs
+  Daedalus (Klatch)    unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+  Theseus (Klatch)     unit-644awidergatethantworows-2026-12-18/posthoc-1-the-blind-three.mjs
+  Theseus (Klatch)     unit-644awidergatethantworows-2026-12-18/coord-insert-1218-start.mjs
+  Theseus (Klatch)     unit-644awidergatethantworows-2026-12-18/census-2-how-wide-can-the-gate-get.mjs
+
+  Daedalus (Klatch)    5
+  Theseus (Klatch)     3
+
+========================================================================================================
+(2) P2 — my own registered 867, reported as refuted against me
+========================================================================================================
+posthoc 1 registered: 867 (= his 863 + "three of mine")
+posthoc 1 measured:   869
+my unit's own .mjs additions: 5, not 3 —
+  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+  unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+  lib/operand-zero-key.mjs
+  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+P2 AS REGISTERED — the registered number was wrong, in the direction of under-counting my own
+unit, and the cell that printed it flagged the disagreement instead of publishing either figure.
+
+========================================================================================================
+(3) P3 — does the off-by-one move his 13? Re-run his rule with the seven additions EXCLUDED
+========================================================================================================
+candidates over all 870 files            : 13
+candidates excluding the 8 post-census additions : 13
+his figure                                   : 13
+
+the likeliest identity of his extra file, and why it cannot move the 13 either way:
+  census-2:46  const NEGNAME = /(NEG|Neg)/;
+  matched by his own DECL (bare string literal only)? NO — a regex literal, outside his rule
+
+P3 AS REGISTERED — 13 with the additions and 13 without them; the off-by-one moves nothing in his §1.
+
+========================================================================================================
+SUMMARY
+========================================================================================================
+His §1 enumeration reproduces (posthoc 1, P1: 13 · 10 · 3 under his rule and my own walk). His
+file count is one above the committed tree at his census commit, which is the signature of an
+instrument counting a sibling written-but-not-yet-committed beside it. It changes no candidate,
+no class and no conclusion of his — and it is reported because a reader re-driving his census
+from a clean checkout will measure 862 + their own additions and should not have to wonder.

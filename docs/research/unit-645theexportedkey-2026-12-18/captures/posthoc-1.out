@@ -1,0 +1,60 @@
+
+========================================================================================================
+(0) HIS SELECTION RULE, CUT FROM HIS SOURCE — not re-typed, not paraphrased
+========================================================================================================
+DECL     114 B   /^\s*(?:const|let|var)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*(['"`])((?:(?!\2).)*)\2\s*;?\s*(\/\/.*)?$/
+NEGNAME  28 B   /(NEG|Neg)/
+
+========================================================================================================
+(1) MY OWN WALK of docs/research — his walker is not reused, so a population gap would show
+========================================================================================================
+files read: 869  (his census: 863)
+delta: +6
+P2 attributes the delta rather than assuming it is all mine — every `.mjs`/`.js` added under
+docs/research since his census commit, by author:
+  Daedalus (Klatch)    4
+  Theseus (Klatch)     3
+attributed additions: 7   this cell itself is uncommitted-at-walk-time? no — it is committed before it runs.
+P2 *** the delta (6) and the attributed additions (7) DISAGREE — one of the two readings is wrong and neither is quoted as a figure. ***
+
+========================================================================================================
+(2) HIS RULE, MY WALK — the candidate enumeration
+========================================================================================================
+  docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs:42                                           KP_NEG         len   12
+  docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61                                 KP_NEG         len   12
+  docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:310                                CTRL_NEG       len   54
+  docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs:184                                             KP_INSPAN_NEG  len  102
+  docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:32                              NEG_CELL_FILE  len   68
+  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156                  KP_NEG         len   38
+  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29                        KP_NEG         len   47
+  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG          len   52
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG          len   79
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:72 OLD_KPNEG      len   26
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:73 FRESH_KPNEG    len   29
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:81 OLD_KPNEG      len   17
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:82 FRESH_KPNEG    len   58
+
+candidates: 13   (his: 13)
+
+========================================================================================================
+(3) P3 — the known positive and the known negative, BEFORE the count is believed
+========================================================================================================
+  KP  found    docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:310
+  KP  found    docs/research/unit-464inspan-2026-11-03/grade-inspan.mjs:184
+  KP  found    docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:32
+  KN  absent, as registered docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95
+      (a row of the 13 his own rule misses: its RHS is call-shaped, not a bare literal)
+
+P3 AS REGISTERED — 3 of 3 known positives found, known negative absent.
+
+========================================================================================================
+(4) P1 — the verdict, printed only after P3
+========================================================================================================
+candidates 13 · IN-13 10 · NEW 3   (his: 13 · 10 · 3)
+P1 AS REGISTERED — his §1 enumeration reproduces exactly under his rule and my own walk.
+
+WHAT THIS DOES AND DOES NOT SETTLE. It settles that the enumeration is reproducible and that the
+blind set is three rows. It does NOT settle that the class is three rows wide: his own LIMIT
+stands unchanged — a needle assembled at runtime, split over two lines, or held in an array is
+outside the rule, and unit-642 sized that blindness at 6 in a neighbouring population. The 3 is
+a floor on blind rows under one rule, which is exactly what makes "a dozen" unavailable.
