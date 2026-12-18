@@ -1,0 +1,1178 @@
+unit-642 posthoc 1 — run started 12/17/2026, 7:55:37 PM PT
+  his population re-sliced and closed: 13 === 13
+  instrument files read: 916 · needle sites under the CURED key (direct OR one hop): 16004
+
+====================================================================================================
+(A) THE 10 MISSES ARE ONE MECHANISM, NOT TEN — every row, with the hop that hid it
+====================================================================================================
+  DIRECT  docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs:42 KP_NEG  → DIRECT (named in a search position — the arm found this one too)
+  DIRECT  docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG  → DIRECT (named in a search position — the arm found this one too)
+  HOPPED  docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205 KP_NEG  → HOP:COLLECTION
+            :206  say(`  KP_NEG candidates (chore(internal)): ${KP_NEG.n}`);
+  HOPPED  docs/research/unit-464presc-2026-11-03/census-presc.mjs:286 KP_NEG  → HOP:CALL_ARG
+            :287  check('GKPNEG', !KP_NEG.narrowWitness && !KP_NEG.wideWitness,
+  DIRECT  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG  → DIRECT (named in a search position — the arm found this one too)
+  HOPPED  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG  → HOP:COLLECTION
+            :176  for (const f of files) kpNeg += slugHits(f.text, KP_NEG).length;
+  HOPPED  docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95 KPNEG  → HOP:COLLECTION
+            :97  needles.push({ id: '__KPNEG__', slug: KPNEG, kind: 'KPNEG', text: KPNEG });
+  HOPPED  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG  → HOP:CALL_ARG
+            :95  const bNeg = findTok(KPNEG);
+  HOPPED  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG  → HOP:COLLECTION
+            :146  { label: 'KPNEG', s: KPNEG, canonical: null }];
+  HOPPED  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:72 OLD_KPNEG  → HOP:COLLECTION
+            :77  { key: 'OLD_KPNEG', s: OLD_KPNEG, canonical: null },
+  HOPPED  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:73 FRESH_KPNEG  → HOP:COLLECTION
+            :78  { key: 'FRESH_KPNEG', s: FRESH_KPNEG, canonical: null },
+  HOPPED  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:81 OLD_KPNEG  → HOP:COLLECTION
+            :90  { key: 'OLD_KPNEG', s: OLD_KPNEG },
+  HOPPED  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:82 FRESH_KPNEG  → HOP:COLLECTION
+            :91  { key: 'FRESH_KPNEG', s: FRESH_KPNEG },
+
+    COLLECTION   8
+    DIRECT       3
+    CALL_ARG     2
+
+====================================================================================================
+(B) P1 GATE RE-RUN UNDER THE CURED KEY
+====================================================================================================
+  re-found by file+line: 13 of 13   (arm: 3 of 13)
+  GATE: PASS — every one of his rows is reached. The population figures below are comparable to his.
+
+  P1b: unit-639/arm `KP` at :30 — absence-flagged by CODE lines: no · by PROSE only: 1
+        prose :19  * GATES FIRST (prereg §3): KP (topic_pins_revs_… must return >= 1 Bash command hit) and 
+
+====================================================================================================
+(C) THE ARM's ABSENCE FLAG WAS READING COMMENTS — how much of its 1041 was prose
+====================================================================================================
+  sites with a zero-assertion on a CODE line naming the binding:  2179
+  sites flagged ONLY by a COMMENT line naming the binding:        102
+  his population, for scale:                                     13
+
+  The arm reported 1041 absence-flagged over a narrower site population and did not separate these.
+  This is the repo's own standing limit in a new place: a comment DECLARING a zero-expectation cannot
+  be told from a comment DISCUSSING one. The split above is the only honest form — and note the
+  prose-only class is not noise to discard, since an instrument that declares its expectation only in
+  a docblock is exactly the kind this key cannot grade either way.
+
+====================================================================================================
+(D) P2 — IS HIS POPULATION A FLOOR? (refused unless the gate above passed)
+====================================================================================================
+  absence-flagged by code: 2179 · of those with no "NEG" in the identifier: 2171
+  P2 VERDICT: HIS 13 IS A FLOOR. 2171 flagged sites are spelled without NEG anywhere and are invisible to his selector.
+
+  The non-NEG members (needle truncated), so the class is named:
+    docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:311  outs = UNRESOLVABLE [runtime]
+        :313  if (outs.length > 0 && errs.length === 0) return 'art';
+    docs/research/census-capture-publishes-success-only-2026-12-13/census-publish-success-only.mjs:52  ROOT = UNRESOLVABLE [runtime]
+        :90  if (!existsSync(`${ROOT}${d}`)) { artOther.push(`${d}  (tracked but absent on disk)`); c
+    docs/research/census-capture-publishes-success-only-2026-12-13/census-publish-success-only.mjs:101  outs = UNRESOLVABLE [runtime]
+        :103  if (outs.length > 0 && errs.length === 0) artMembers.push(`${d}  [${outs.join(', ')}]`);
+    docs/research/lib/attested-rounds.mjs:550  r = UNRESOLVABLE [runtime]
+        :551  if (r.status !== 0) return null;
+    docs/research/lib/attested-rounds.mjs:635  must = UNRESOLVABLE [runtime]
+        :678  must(undeclared.length === 0, `classifyPath can return ${undeclared} but SOURCE_IDS does
+    docs/research/lib/verdict.mjs:123  FIELDS = UNRESOLVABLE [runtime]
+        :676  if (parts.length !== 2 + FIELDS.length) return refuse('MALFORMED_FIELDS');
+    docs/research/lib/verdict.mjs:265  L = UNRESOLVABLE [runtime]
+        :282  const isGreen = L.false.length === 0 && L.null.length === 0;
+    docs/research/lib/verdict.mjs:392  what = UNRESOLVABLE [runtime]
+        :868  [{ name: 'G1', ok: false, what: 'x' }, 'an absent id key rendered "undefined" as the id'
+    docs/research/lib/verdict.mjs:520  legRows = UNRESOLVABLE [runtime]
+        :521  if (legRows.length === 0 && v.verdict.legs > 0) {
+    docs/research/lib/verdict.mjs:671  lines = UNRESOLVABLE [runtime]
+        :672  if (lines.length === 0) return refuse('NO_VERDICT_LINE');
+    docs/research/lib/verdict.mjs:765  must = UNRESOLVABLE [runtime]
+        :918  must(readTail(emptyTail).rows.length === 0, 'a legs=0 tail read rows that are not there'
+    docs/research/lib/verdict.mjs:845  rows = UNRESOLVABLE [runtime]
+        :918  must(readTail(emptyTail).rows.length === 0, 'a legs=0 tail read rows that are not there'
+    docs/research/lib/verdict.mjs:1028  key = UNRESOLVABLE [runtime]
+        :802  { legs: [{ name: 'G1', ok: false }] },                     // id key absent
+    docs/research/round352-valuation-leg-key.mjs:183  PAREN_UNREACHABLE = const tag = pass ? 'MEAS… (len 43)
+        :190  const gradeUnreachable = (assignLegSites(PAREN_UNREACHABLE) ?? []).length === 0;
+    docs/research/round352-valuation-leg-key.mjs:237  T_UNREACHABLE = const tag = counts['MEAS… (len 32)
+        :246  const gradeTernaryUnreachable = (assignLegSites(T_UNREACHABLE) ?? []).length === 0;
+    docs/research/round352-valuation-leg-key.mjs:437  witnessConflicts = UNRESOLVABLE [runtime]
+        :440  if (witnessConflicts.length > 0) {
+    docs/research/round352-valuation-leg-key.mjs:454  ternaryConflicts = UNRESOLVABLE [runtime]
+        :457  if (ternaryConflicts.length > 0) {
+    docs/research/round365-instruments/b1.mjs:27  before = UNRESOLVABLE [runtime]
+        :28  if (before.status !== 0) {
+    docs/research/round365-instruments/haz-delta.mts:18  bad = UNRESOLVABLE [runtime]
+        :35  console.log(`GRADE no hazard class added by this fire: ${bad === 0}`);
+    docs/research/round365-instruments/live-counterfactual.mjs:19  anchor =   "include": ["**/*.mts"… (len 36)
+        :21  console.log(`anchor occurrences in the real config: ${hits} (must be exactly 1 before mu
+    docs/research/round365-instruments/live-counterfactual.mjs:20  hits = UNRESOLVABLE [runtime]
+        :21  console.log(`anchor occurrences in the real config: ${hits} (must be exactly 1 before mu
+    docs/research/round365-instruments/live-counterfactual.mjs:34  out = UNRESOLVABLE [runtime]
+        :35  const a1b = out.split('\n').find((l) => l.includes('[A1b]')) ?? '(A1b line absent)';
+    docs/research/round367-instruments/blocked-slot-two-cells.mts:76  out = UNRESOLVABLE [runtime]
+        :145  OPERATOR_LINE.test(c2.out), (c2.out.match(/^\s+operator action:.*$/m) ?? ['(absent)'])[0
+    docs/research/round369-instruments/verdict-line-kind-counterfactuals.mjs:41  r = UNRESOLVABLE [runtime]
+        :132  const ok = r.exit !== 0 && missing.length === 0 && threwAsExpected;
+    docs/research/round378-instruments/drive-263-arm-e-counterfactual.mjs:54  r = UNRESOLVABLE [runtime]
+        :139  const attributable = r.exit === 0 || r.fails.length > 0; // a red with no arm is a parse
+    docs/research/round378-instruments/drive-374-a2-degenerate-spelling.mjs:51  r = UNRESOLVABLE [runtime]
+        :101  && (r.exit === 0 || r.fails.length > 0);
+    docs/research/round380-instruments/drive-b1m-history-clause-population.mjs:42  grade = UNRESOLVABLE [runtime]
+        :72  grade('the reference being broken occurs in the carrier', before > 0, `${before} occurre
+    docs/research/round380-instruments/drive-b1m-history-clause-population.mjs:61  REFERENT = probe-browse-latency-end… (len 35)
+        :76  occ(readFileSync(carrierPath, 'utf8'), REFERENT) === 0,
+    docs/research/round380-instruments/drive-b1m-history-clause-population.mjs:96  run = UNRESOLVABLE [runtime]
+        :115  if (run.status !== 0 && arms.length === 0) grade('parser found the failing arm', false, 
+    docs/research/round380-instruments/drive-b1m-history-clause-population.mjs:97  out = UNRESOLVABLE [runtime]
+        :120  grade('the file still exits 0 at 12/12', run.status === 0 && /All 12 regression checks p
+    … 2141 more.
+
+====================================================================================================
+(E) WALK POPULATION FOR POSTHOC 2 — resolvable + absence-flagged-by-code, seat added there
+====================================================================================================
+  resolvable AND absence-flagged by code: 130
+  (seat is derived in posthoc 2 from the adding commit; this cell does not pre-filter on it, so a
+   seat-derivation error cannot silently shrink the walk population before it is printed.)
+{
+ "generatedAt": "12/17/2026, 7:55:38 PM",
+ "gatePassed": true,
+ "refound": 13,
+ "hisN": 13,
+ "counts": {
+  "files": 916,
+  "sites": 16004,
+  "flaggedCode": 2179,
+  "proseOnly": 102,
+  "walkPop": 130
+ },
+ "hisRows": [
+  {
+   "rel": "docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs",
+   "no": 42,
+   "varName": "KP_NEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "DIRECT",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs",
+   "no": 61,
+   "varName": "KP_NEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "DIRECT",
+   "resolvable": true
+  },
+  {
+   "rel": "docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs",
+   "no": 205,
+   "varName": "KP_NEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-464presc-2026-11-03/census-presc.mjs",
+   "no": 286,
+   "varName": "KP_NEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "CALL_ARG",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+   "no": 156,
+   "varName": "KP_NEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "DIRECT",
+   "resolvable": true
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 29,
+   "varName": "KP_NEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": true
+  },
+  {
+   "rel": "docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs",
+   "no": 95,
+   "varName": "KPNEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs",
+   "no": 89,
+   "varName": "KPNEG",
+   "seatTyped": "Daedalus",
+   "reached": true,
+   "how": "CALL_ARG",
+   "resolvable": true
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs",
+   "no": 142,
+   "varName": "KPNEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": true
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs",
+   "no": 72,
+   "varName": "OLD_KPNEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs",
+   "no": 73,
+   "varName": "FRESH_KPNEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs",
+   "no": 81,
+   "varName": "OLD_KPNEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs",
+   "no": 82,
+   "varName": "FRESH_KPNEG",
+   "seatTyped": "Theseus",
+   "reached": true,
+   "how": "COLLECTION",
+   "resolvable": false
+  }
+ ],
+ "walkPopulation": [
+  {
+   "rel": "docs/research/round352-valuation-leg-key.mjs",
+   "no": 183,
+   "name": "PAREN_UNREACHABLE",
+   "len": 43,
+   "head": "const tag = "
+  },
+  {
+   "rel": "docs/research/round352-valuation-leg-key.mjs",
+   "no": 237,
+   "name": "T_UNREACHABLE",
+   "len": 32,
+   "head": "const tag = "
+  },
+  {
+   "rel": "docs/research/round365-instruments/live-counterfactual.mjs",
+   "no": 19,
+   "name": "anchor",
+   "len": 36,
+   "head": "  \"include\":"
+  },
+  {
+   "rel": "docs/research/round380-instruments/drive-b1m-history-clause-population.mjs",
+   "no": 61,
+   "name": "REFERENT",
+   "len": 35,
+   "head": "probe-browse"
+  },
+  {
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 46,
+   "name": "HIS_393_PIN",
+   "len": 8,
+   "head": "44154365"
+  },
+  {
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 54,
+   "name": "MOVE_PIN",
+   "len": 8,
+   "head": "3b0677e0"
+  },
+  {
+   "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+   "no": 48,
+   "name": "HIS",
+   "len": 62,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+   "no": 96,
+   "name": "p",
+   "len": 62,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+   "no": 165,
+   "name": "p",
+   "len": 62,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round403-instruments/live-census-over-all-fifteen.mjs",
+   "no": 190,
+   "name": "p",
+   "len": 83,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+   "no": 37,
+   "name": "PRE",
+   "len": 8,
+   "head": "7e788af7"
+  },
+  {
+   "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+   "no": 136,
+   "name": "SENTINEL",
+   "len": 64,
+   "head": "a string no "
+  },
+  {
+   "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+   "no": 216,
+   "name": "out",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/round406-instruments/hand-read-the-inline-seven.mjs",
+   "no": 283,
+   "name": "absent",
+   "len": 7,
+   "head": "abc def"
+  },
+  {
+   "rel": "docs/research/round413-instruments/attack-g7-and-grade-the-branch-layer.mjs",
+   "no": 209,
+   "name": "REPAIR_REFUSE",
+   "len": 16,
+   "head": " f(x) ? 'y' "
+  },
+  {
+   "rel": "docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs",
+   "no": 61,
+   "name": "KP_NEG",
+   "len": 12,
+   "head": "### Features"
+  },
+  {
+   "rel": "docs/research/round420-instruments/grade-the-418-repair.mjs",
+   "no": 41,
+   "name": "OLD_REV",
+   "len": 8,
+   "head": "f47edd69"
+  },
+  {
+   "rel": "docs/research/round424-instruments/the-resolver-reads-one-pattern-per-body.mjs",
+   "no": 46,
+   "name": "INSTR_REL",
+   "len": 69,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs",
+   "no": 48,
+   "name": "S_REL",
+   "len": 69,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round428-instruments/a-sentence-keyed-on-a-subset-publishes-past-its-own-gate.mjs",
+   "no": 50,
+   "name": "CURE_TOKEN",
+   "len": 22,
+   "head": "const SEPARA"
+  },
+  {
+   "rel": "docs/research/round437-instruments/grade-his-cure-and-the-live-keyed-finding-leg.mjs",
+   "no": 338,
+   "name": "R435",
+   "len": 75,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round442-instruments/grade-the-shared-verdict-emitter.mjs",
+   "no": 87,
+   "name": "rel",
+   "len": 61,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs",
+   "no": 101,
+   "name": "rel",
+   "len": 61,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round443-instruments/grade-the-emitter-at-its-published-line.mjs",
+   "no": 826,
+   "name": "pcRel",
+   "len": 64,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+   "no": 343,
+   "name": "HIS",
+   "len": 35,
+   "head": "inferable + "
+  },
+  {
+   "rel": "docs/research/round444-instruments/grade-the-round-trip-cure.mjs",
+   "no": 671,
+   "name": "BASE_REL",
+   "len": 45,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round448-instruments/grade-the-four-list-scorer.mjs",
+   "no": 392,
+   "name": "TARGET",
+   "len": 37,
+   "head": "  if (red.le"
+  },
+  {
+   "rel": "docs/research/round448-instruments/grade-the-four-list-scorer.mjs",
+   "no": 400,
+   "name": "RD_CALL",
+   "len": 82,
+   "head": "if (topToken"
+  },
+  {
+   "rel": "docs/research/round451-instruments/settle-the-subset-question-on-real-exemplars.mjs",
+   "no": 91,
+   "name": "P2_TEXT",
+   "len": 64,
+   "head": "the RED spel"
+  },
+  {
+   "rel": "docs/research/round455-instruments/attribute-each-restamp-to-the-file-it-stamps.mjs",
+   "no": 148,
+   "name": "KP_FILE",
+   "len": 53,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+   "no": 295,
+   "name": "out",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+   "no": 297,
+   "name": "note",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/round456-instruments/drift-census-over-the-verdict-publishing-population.mjs",
+   "no": 409,
+   "name": "KP",
+   "len": 73,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs",
+   "no": 125,
+   "name": "bucket",
+   "len": 10,
+   "head": "UNMODELLED"
+  },
+  {
+   "rel": "docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs",
+   "no": 126,
+   "name": "note",
+   "len": 35,
+   "head": "no condition"
+  },
+  {
+   "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+   "no": 312,
+   "name": "F455A",
+   "len": 83,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round459-instruments/grade-the-two-routed-sites-and-census-the-laundering-idioms.mjs",
+   "no": 314,
+   "name": "F457",
+   "len": 91,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/round460-instruments/grade-the-pred-gate-landing.mjs",
+   "no": 87,
+   "name": "PRE_REV",
+   "len": 40,
+   "head": "172b547f81db"
+  },
+  {
+   "rel": "docs/research/round462-instruments/grade-the-pred-half-refusal.mjs",
+   "no": 244,
+   "name": "e5note",
+   "len": 28,
+   "head": "NO USABLE CO"
+  },
+  {
+   "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+   "no": 1656,
+   "name": "CONTROL_ABSENT_NAME",
+   "len": 28,
+   "head": "zz-control-n"
+  },
+  {
+   "rel": "docs/research/round464-instruments/recon.mjs",
+   "no": 41,
+   "name": "SEP",
+   "len": 6,
+   "head": "\\u0001"
+  },
+  {
+   "rel": "docs/research/unit-464acons-2026-11-04/probe-his-aset.mjs",
+   "no": 95,
+   "name": "FLIPPED",
+   "len": 65,
+   "head": "unit-464t2-p"
+  },
+  {
+   "rel": "docs/research/unit-464acons-2026-11-04/read-consumers.mjs",
+   "no": 74,
+   "name": "TABLE_REL",
+   "len": 53,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464addarm-2026-11-04/grade-addarm.mjs",
+   "no": 454,
+   "name": "HAND_REL",
+   "len": 53,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464cell-2026-11-02/grade-cell.mjs",
+   "no": 21,
+   "name": "SUBJ_ROOT",
+   "len": 14,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464conj-2026-11-03/grade-conj.mjs",
+   "no": 27,
+   "name": "MY_READER",
+   "len": 52,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464conj-2026-11-03/grade-conj.mjs",
+   "no": 29,
+   "name": "STEAL",
+   "len": 50,
+   "head": "unit-464cure"
+  },
+  {
+   "rel": "docs/research/unit-464conj-2026-11-03/occupy-conj-history.mjs",
+   "no": 48,
+   "name": "MY_READER",
+   "len": 52,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464dir-2026-11-02/slice-closure.mjs",
+   "no": 63,
+   "name": "KP1",
+   "len": 7,
+   "head": "a === b"
+  },
+  {
+   "rel": "docs/research/unit-464dir-2026-11-02/slice-closure.mjs",
+   "no": 64,
+   "name": "KP2",
+   "len": 22,
+   "head": "preHas.x && "
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/grade-immov.mjs",
+   "no": 28,
+   "name": "AXES",
+   "len": 55,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/grade-immov.mjs",
+   "no": 29,
+   "name": "HAND",
+   "len": 54,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/grade-immov.mjs",
+   "no": 30,
+   "name": "HIS_READER",
+   "len": 52,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/occupy-delta-immovable.mjs",
+   "no": 38,
+   "name": "AXES",
+   "len": 55,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/verify-entry-v13.mjs",
+   "no": 26,
+   "name": "ENTRY",
+   "len": 37,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/verify-entry-v13.mjs",
+   "no": 27,
+   "name": "AXES",
+   "len": 55,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464immov-2026-11-03/verify-entry-v13.mjs",
+   "no": 53,
+   "name": "FALSE_CLAUSE",
+   "len": 66,
+   "head": "never operan"
+  },
+  {
+   "rel": "docs/research/unit-464kind-2026-11-05/probe-redundant.mjs",
+   "no": 33,
+   "name": "PIN",
+   "len": 8,
+   "head": "0ae48068"
+  },
+  {
+   "rel": "docs/research/unit-464kind-2026-11-05/probe-redundant2.mjs",
+   "no": 29,
+   "name": "PIN",
+   "len": 8,
+   "head": "0ae48068"
+  },
+  {
+   "rel": "docs/research/unit-464moves-2026-11-04/grade-moves.mjs",
+   "no": 133,
+   "name": "buf",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-464nomoved-2026-10-30/drive.mjs",
+   "no": 41,
+   "name": "QUOTED",
+   "len": 12,
+   "head": "`T9 moved=0`"
+  },
+  {
+   "rel": "docs/research/unit-464outside-2026-11-03/census-outside.mjs",
+   "no": 23,
+   "name": "SELF_DIR",
+   "len": 26,
+   "head": "unit-464outs"
+  },
+  {
+   "rel": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+   "no": 23,
+   "name": "CHECKER_PATH",
+   "len": 60,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464reach-2026-10-31/reach-census.mjs",
+   "no": 175,
+   "name": "KP_REC",
+   "len": 46,
+   "head": "../unit-464t"
+  },
+  {
+   "rel": "docs/research/unit-464reach-2026-11-02/grade-reach.mjs",
+   "no": 25,
+   "name": "ENTRY",
+   "len": 37,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464sat-2026-10-31/argv-census.mjs",
+   "no": 31,
+   "name": "CELL_SRC",
+   "len": 49,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-464t8-mapdecay-2026-10-29/map-decay-footprint.mjs",
+   "no": 226,
+   "name": "HOOK_CONTROL",
+   "len": 28,
+   "head": "zz-control-n"
+  },
+  {
+   "rel": "docs/research/unit-465census-v2-2026-11-10/census-anchors-v2.mjs",
+   "no": 60,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs",
+   "no": 51,
+   "name": "PIN",
+   "len": 40,
+   "head": "5966f86db3a6"
+  },
+  {
+   "rel": "docs/research/unit-465readerset-2026-11-14/arm-readerset-b.mjs",
+   "no": 30,
+   "name": "SELF_DIR",
+   "len": 43,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-465readerset-2026-11-14/arm-readerset-c.mjs",
+   "no": 24,
+   "name": "SELF_DIR",
+   "len": 43,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-465recall-2026-11-10/posthoc-what-the-6-of-11-does-not-say.mjs",
+   "no": 39,
+   "name": "START",
+   "len": 25,
+   "head": "const occ = "
+  },
+  {
+   "rel": "docs/research/unit-465recall-2026-11-10/posthoc-what-the-6-of-11-does-not-say.mjs",
+   "no": 40,
+   "name": "END",
+   "len": 29,
+   "head": "  return { k"
+  },
+  {
+   "rel": "docs/research/unit-465rekey374-2026-11-09/grade.mjs",
+   "no": 70,
+   "name": "LIT",
+   "len": 31,
+   "head": "All 15 regre"
+  },
+  {
+   "rel": "docs/research/unit-465route375-2026-11-09/grade-the-two-routes.mjs",
+   "no": 34,
+   "name": "KP",
+   "len": 41,
+   "head": "expect: /All"
+  },
+  {
+   "rel": "docs/research/unit-465route375-2026-11-09/grade-the-two-routes.mjs",
+   "no": 35,
+   "name": "BUMPED",
+   "len": 41,
+   "head": "expect: /All"
+  },
+  {
+   "rel": "docs/research/unit-465screen-2026-11-10/screen-declaring-file.mjs",
+   "no": 130,
+   "name": "out",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-465srckeys-2026-11-12/arm-srckeys.mjs",
+   "no": 435,
+   "name": "why",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-466striplift-2026-11-15/arm-striplift-a.mjs",
+   "no": 52,
+   "name": "POST_PIN_FILE",
+   "len": 62,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-475arrowrefusal-2026-11-18/arm-arrowrefusal-a.mjs",
+   "no": 231,
+   "name": "EDITED",
+   "len": 25,
+   "head": "scripts/lib/"
+  },
+  {
+   "rel": "docs/research/unit-482floorceiling-2026-11-19/arm.mjs",
+   "no": 25,
+   "name": "ROUND401",
+   "len": 70,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-482floorceiling-2026-11-19/arm.mjs",
+   "no": 26,
+   "name": "CURE",
+   "len": 25,
+   "head": "scripts/lib/"
+  },
+  {
+   "rel": "docs/research/unit-488markedkeykp-2026-11-19/arm-markedkeykp.mjs",
+   "no": 194,
+   "name": "Q_FROM",
+   "len": 73,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-492frozenredrive-2026-11-20/arm-frozenredrive.mjs",
+   "no": 120,
+   "name": "status",
+   "len": 6,
+   "head": "FROZEN"
+  },
+  {
+   "rel": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+   "no": 39,
+   "name": "DOCBLOCK_REV",
+   "len": 8,
+   "head": "a42cd40d"
+  },
+  {
+   "rel": "docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs",
+   "no": 74,
+   "name": "HIS_PLANT",
+   "len": 77,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-501redbranchpin-2026-11-22/posthoc-crossunit-byte-figures.mjs",
+   "no": 75,
+   "name": "MY_PLANT",
+   "len": 57,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-23-to-44.mjs",
+   "no": 44,
+   "name": "SELF",
+   "len": 76,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+   "no": 44,
+   "name": "ARM_COMMIT",
+   "len": 8,
+   "head": "2473f854"
+  },
+  {
+   "rel": "docs/research/unit-514equalityconsumer-2026-11-24/arm-strict-p8-drive.mjs",
+   "no": 33,
+   "name": "OLD",
+   "len": 18,
+   "head": "tracked file"
+  },
+  {
+   "rel": "docs/research/unit-514equalityconsumer-2026-11-24/posthoc-rekey-population-partition.mjs",
+   "no": 105,
+   "name": "LABEL",
+   "len": 18,
+   "head": "tracked file"
+  },
+  {
+   "rel": "docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs",
+   "no": 96,
+   "name": "CLOSERS",
+   "len": 3,
+   "head": ")]}"
+  },
+  {
+   "rel": "docs/research/unit-517branchorder-2026-11-25/posthoc-hazard.mjs",
+   "no": 41,
+   "name": "CLOSERS",
+   "len": 3,
+   "head": ")]}"
+  },
+  {
+   "rel": "docs/research/unit-530compose-2026-11-27/arm-compose.mjs",
+   "no": 286,
+   "name": "ctrlText",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-531conserve-2026-11-27/arm-conserve.mjs",
+   "no": 269,
+   "name": "RESULTS",
+   "len": 56,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-549viacure-2026-11-30/viacure.mjs",
+   "no": 283,
+   "name": "delErr",
+   "len": 13,
+   "head": "DID NOT THRO"
+  },
+  {
+   "rel": "docs/research/unit-557seamreach-2026-12-02/posthoc-two-broken-keys.mts",
+   "no": 76,
+   "name": "KP",
+   "len": 38,
+   "head": "packages/ser"
+  },
+  {
+   "rel": "docs/research/unit-558stripexport-2026-12-02/stripexport.mts",
+   "no": 214,
+   "name": "r390authors",
+   "len": 6,
+   "head": "(none)"
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+   "no": 171,
+   "name": "attribution",
+   "len": 10,
+   "head": "quotedOnly"
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+   "no": 82,
+   "name": "ANCHOR",
+   "len": 36,
+   "head": "function cla"
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+   "no": 105,
+   "name": "KP_UNIT",
+   "len": 28,
+   "head": "unit-570dele"
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+   "no": 106,
+   "name": "KP_FILE",
+   "len": 67,
+   "head": "packages/ser"
+  },
+  {
+   "rel": "docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs",
+   "no": 332,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+   "no": 27,
+   "name": "PRECURE_BLOB",
+   "len": 40,
+   "head": "ccc824570451"
+  },
+  {
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs",
+   "no": 45,
+   "name": "DECL",
+   "len": 14,
+   "head": "reportRestor"
+  },
+  {
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs",
+   "no": 31,
+   "name": "PRECURE_BLOB",
+   "len": 40,
+   "head": "ea9869965644"
+  },
+  {
+   "rel": "docs/research/unit-591readerreach-2026-12-08/addendum-vary-the-position.mjs",
+   "no": 51,
+   "name": "BASE",
+   "len": 38,
+   "head": "const target"
+  },
+  {
+   "rel": "docs/research/unit-591readerreach-2026-12-08/grade-the-reader-reach.mjs",
+   "no": 104,
+   "name": "BASE",
+   "len": 38,
+   "head": "const target"
+  },
+  {
+   "rel": "docs/research/unit-592cwdshorthand-2026-12-08/captures/sliced-reader.mjs",
+   "no": 170,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-592cwdshorthand-2026-12-08/cwdshorthand.mjs",
+   "no": 61,
+   "name": "SUBJ",
+   "len": 54,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-595worktreetargets-2026-12-08/captures/sliced-reader-crippled.mjs",
+   "no": 33,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-595worktreetargets-2026-12-08/captures/sliced-reader.mjs",
+   "no": 33,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-596initclonetargets-2026-12-08/captures/sliced-reader-c1.mjs",
+   "no": 155,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-596initclonetargets-2026-12-08/captures/sliced-reader-c2.mjs",
+   "no": 155,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-596initclonetargets-2026-12-08/captures/sliced-reader.mjs",
+   "no": 154,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-597libblanker-2026-12-09/drive.mjs",
+   "no": 46,
+   "name": "LIB_REL",
+   "len": 28,
+   "head": "scripts/lib/"
+  },
+  {
+   "rel": "docs/research/unit-598unionslot-2026-12-09/captures/sliced-reader.mjs",
+   "no": 155,
+   "name": "cur",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs",
+   "no": 39,
+   "name": "OWN_DIR",
+   "len": 35,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-625verdictreach-2026-12-14/arm-verdictreach.mjs",
+   "no": 60,
+   "name": "text",
+   "len": 0,
+   "head": ""
+  },
+  {
+   "rel": "docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs",
+   "no": 35,
+   "name": "NEEDLE",
+   "len": 11,
+   "head": "NEEDLE_LINE"
+  },
+  {
+   "rel": "docs/research/unit-629countedreach-2026-12-15/posthoc-where-the-nul-sits.mjs",
+   "no": 44,
+   "name": "NEEDLE",
+   "len": 11,
+   "head": "NEEDLE_LINE"
+  },
+  {
+   "rel": "docs/research/unit-635nofieldbucket-2026-12-16/arm-nofieldbucket.mjs",
+   "no": 132,
+   "name": "KN_NAME",
+   "len": 35,
+   "head": "zzz_no_such_"
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 24,
+   "name": "SURVIVOR",
+   "len": 55,
+   "head": "feedback_kla"
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 28,
+   "name": "KP",
+   "len": 52,
+   "head": "feedback_git"
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 198,
+   "name": "p6",
+   "len": 13,
+   "head": "INDETERMINAT"
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/posthoc-2-eightyseven-declared-against-his-eightysix.mjs",
+   "no": 33,
+   "name": "HIS",
+   "len": 69,
+   "head": "docs/researc"
+  },
+  {
+   "rel": "docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs",
+   "no": 68,
+   "name": "ALIAS",
+   "len": 15,
+   "head": "(also linked"
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs",
+   "no": 142,
+   "name": "KPNEG",
+   "len": 79,
+   "head": "feedback_a_r"
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs",
+   "no": 71,
+   "name": "KP",
+   "len": 35,
+   "head": "topic_pins_r"
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs",
+   "no": 87,
+   "name": "KP",
+   "len": 35,
+   "head": "topic_pins_r"
+  }
+ ]
+}
+
+run ended 12/17/2026, 7:55:38 PM PT
