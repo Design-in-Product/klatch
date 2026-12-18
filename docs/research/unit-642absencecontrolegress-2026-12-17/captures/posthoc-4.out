@@ -1,0 +1,219 @@
+unit-642 posthoc 4 — run started 12/17/2026, 8:06:48 PM PT
+
+====================================================================================================
+(0) TARGETS — the constructed members, re-sliced from source under a length guard
+====================================================================================================
+  Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG  feedback_argus_push_targ… (len 47)  total 6
+  Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG  feedback_a_reached_thres… (len 79)  total 7
+  Theseus   docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME  zz-control-name-with-no-… (len 28)  total 10
+  Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6  INDETERMINATE… (len 13)  total 10
+
+====================================================================================================
+(1) THE WALK
+====================================================================================================
+  files read 2564 · 4565 MB · own-capture hits excluded by path 0 · unparsable lines 0
+
+====================================================================================================
+(2) EVERY HIT ON A CONSTRUCTED NEEDLE, IN TIME ORDER — location only, never content
+====================================================================================================
+
+  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG   feedback_argus_push_targ… (len 47)
+      path first mentioned (posthoc 3's pin): 12/17/2026, 10:50:51 AM PT   ·   hits: 6
+      12/17/2026, 10:49:33 AM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 10:49:33 AM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 10:50:51 AM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 10:50:51 AM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 10:51:16 AM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 7:53:42 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      hits BEFORE the file path was ever named: 2
+          12/17/2026, 10:49:33 AM PT  assistant assistant  message.content[0].input.content
+          12/17/2026, 10:49:33 AM PT  user user  toolUseResult.content
+
+  docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG   feedback_a_reached_thres… (len 79)
+      path first mentioned (posthoc 3's pin): 12/17/2026, 2:54:51 PM PT   ·   hits: 7
+      12/17/2026, 1:22:44 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/b5708a2c-ca0d-419c-af31-35b37a627c51.jsonl
+      12/17/2026, 2:52:29 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/1410dc46-97eb-4a76-827d-15171ac2ba55.jsonl
+      12/17/2026, 2:54:51 PM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-theseus/1410dc46-97eb-4a76-827d-15171ac2ba55.jsonl
+      12/17/2026, 5:17:52 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/dbe73a7f-8f80-4aad-8e63-9946e9580dc2.jsonl
+      UNDATED                PT  api-request-blob user       message.content[1].content
+          -Users-xian-Development-klatch-worktrees-daedalus/dbe73a7f-8f80-4aad-8e63-9946e9580dc2.jsonl
+      12/17/2026, 2:54:51 PM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-theseus/1410dc46-97eb-4a76-827d-15171ac2ba55.jsonl
+      12/17/2026, 7:53:42 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      hits BEFORE the file path was ever named: 2
+          12/17/2026, 1:22:44 PM PT  user user  message.content[0].content
+          12/17/2026, 2:52:29 PM PT  user user  message.content[0].content
+
+  docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME   zz-control-name-with-no-… (len 28)
+      path first mentioned (posthoc 3's pin): 10/27/2026, 10:51:06 AM PT   ·   hits: 10
+      10/29/2026, 5:21:27 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      10/29/2026, 5:25:55 PM PT  assistant    assistant  message.content[0].input.new_string
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      10/29/2026, 5:25:55 PM PT  user         user       toolUseResult.newString
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      UNDATED                PT  api-request-blob assistant  message.content[0].input.new_string
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      10/29/2026, 2:55:29 PM PT  assistant    assistant  message.content[0].input.new_string
+          -Users-xian-Development-klatch-worktrees-theseus/2eacfca6-3d84-4dc8-ab0a-fca8165029b5.jsonl
+      10/29/2026, 2:55:29 PM PT  user         user       toolUseResult.newString
+          -Users-xian-Development-klatch-worktrees-theseus/2eacfca6-3d84-4dc8-ab0a-fca8165029b5.jsonl
+      10/29/2026, 5:26:06 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      10/29/2026, 5:26:42 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/41ac4f2e-038b-496d-8f77-5ab2ffb5bccf.jsonl
+      UNDATED                PT  api-request-blob assistant  message.content[0].input.new_string
+          -Users-xian-Development-klatch-worktrees-theseus/2eacfca6-3d84-4dc8-ab0a-fca8165029b5.jsonl
+      10/30/2026, 10:52:29 AM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/90b89164-b523-47fc-9813-265dc1dc001d.jsonl
+      hits BEFORE the file path was ever named: 0
+
+  docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6   INDETERMINATE… (len 13)
+      path first mentioned (posthoc 3's pin): 12/17/2026, 10:50:51 AM PT   ·   hits: 12
+      9/5/2026, 9:19:45 AM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-daedalus/867104b4-ce8b-444f-a630-e536bb1086d9.jsonl
+      9/5/2026, 9:19:45 AM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-daedalus/867104b4-ce8b-444f-a630-e536bb1086d9.jsonl
+      9/5/2026, 1:18:29 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/c8a85985-0e1e-4deb-8482-178cb99ecd6e.jsonl
+      9/5/2026, 1:21:53 PM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-daedalus/c8a85985-0e1e-4deb-8482-178cb99ecd6e.jsonl
+      9/5/2026, 1:21:53 PM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-daedalus/c8a85985-0e1e-4deb-8482-178cb99ecd6e.jsonl
+      9/5/2026, 5:18:26 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-daedalus/cac5eec6-220a-4730-84df-50a00dda8fa1.jsonl
+      12/17/2026, 10:50:51 AM PT  assistant    assistant  message.content[0].input.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 10:50:51 AM PT  user         user       toolUseResult.content
+          -Users-xian-Development-klatch-worktrees-theseus/d29b5a99-3367-4294-8662-feff9dc6e3d0.jsonl
+      12/17/2026, 8:00:00 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      12/17/2026, 8:00:24 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      12/17/2026, 8:04:51 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      12/17/2026, 8:05:25 PM PT  user         user       message.content[0].content
+          -Users-xian-Development-klatch-worktrees-theseus/b49e5394-d673-430d-b2f2-53e04015d056.jsonl
+      hits BEFORE the file path was ever named: 6
+          9/5/2026, 9:19:45 AM PT  assistant assistant  message.content[0].input.content
+          9/5/2026, 9:19:45 AM PT  user user  toolUseResult.content
+          9/5/2026, 1:18:29 PM PT  user user  message.content[0].content
+          9/5/2026, 1:21:53 PM PT  assistant assistant  message.content[0].input.content
+          9/5/2026, 1:21:53 PM PT  user user  toolUseResult.content
+          9/5/2026, 5:18:26 PM PT  user user  message.content[0].content
+
+====================================================================================================
+(3) VERDICT — what the pre-pin hits are
+====================================================================================================
+  pre-pin hits across all constructed needles: 10
+      4 × message.content[0].content
+      3 × message.content[0].input.content
+      3 × toolUseResult.content
+
+  of those, in a klatch project dir (this fleet's own seats): 10 of 10
+
+  READ THIS CELL FOR WHAT IT PRINTS AND NOT FOR THE HYPOTHESIS THAT PROMPTED IT. The key paths above
+  say where in the record the needle sits. A path under an assistant message's own text or a tool
+  CALL's input is the agent composing or passing the needle; a path under a tool RESULT is the needle
+  coming back from something that already had it. If the pre-pin hits are assistant-side, then the
+  needle entered the corpus in the turn that invented it — before any Write, commit, capture or
+  memo — and NO pin derived from the file can separate pre-existence from composition. If they are
+  result-side, the string came from somewhere else and pre-existence is real for that member.
+  Both readings are available from the rows above; this cell asserts neither beyond them.
+
+{
+ "generatedAt": "12/17/2026, 8:07:02 PM",
+ "files": 2564,
+ "excluded": 0,
+ "unparsed": 0,
+ "perNeedle": [
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 29,
+   "name": "KP_NEG",
+   "len": 47,
+   "hits": 6,
+   "pathPin": "2026-12-17T18:50:51.726Z",
+   "wheres": [
+    "message.content[0].input.content",
+    "toolUseResult.content",
+    "message.content[0].input.content",
+    "toolUseResult.content",
+    "message.content[0].content",
+    "message.content[0].content"
+   ]
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs",
+   "no": 142,
+   "name": "KPNEG",
+   "len": 79,
+   "hits": 7,
+   "pathPin": "2026-12-17T22:54:51.852Z",
+   "wheres": [
+    "message.content[0].content",
+    "message.content[0].content",
+    "message.content[0].input.content",
+    "message.content[0].content",
+    "message.content[1].content",
+    "toolUseResult.content",
+    "message.content[0].content"
+   ]
+  },
+  {
+   "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+   "no": 1656,
+   "name": "CONTROL_ABSENT_NAME",
+   "len": 28,
+   "hits": 10,
+   "pathPin": "2026-10-27T17:51:06.073Z",
+   "wheres": [
+    "message.content[0].content",
+    "message.content[0].input.new_string",
+    "toolUseResult.newString",
+    "message.content[0].input.new_string",
+    "message.content[0].input.new_string",
+    "toolUseResult.newString",
+    "message.content[0].content",
+    "message.content[0].content",
+    "message.content[0].input.new_string",
+    "message.content[0].content"
+   ]
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 198,
+   "name": "p6",
+   "len": 13,
+   "hits": 12,
+   "pathPin": "2026-12-17T18:50:51.726Z",
+   "wheres": [
+    "message.content[0].input.content",
+    "toolUseResult.content",
+    "message.content[0].content",
+    "message.content[0].input.content",
+    "toolUseResult.content",
+    "message.content[0].content",
+    "message.content[0].input.content",
+    "toolUseResult.content",
+    "message.content[0].content",
+    "message.content[0].content",
+    "message.content[0].content",
+    "message.content[0].content"
+   ]
+  }
+ ]
+}
+
+run ended 12/17/2026, 8:07:02 PM PT
