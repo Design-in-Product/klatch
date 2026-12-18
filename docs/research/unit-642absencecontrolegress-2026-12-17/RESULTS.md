@@ -49,7 +49,7 @@ literal, and every needle posthoc 2 walked had to be sliced from committed sourc
 |---|---|---|
 | **P1 — extractor gate** | all 13 of his rows re-found; `KP` not misfiled | **ARM REFUSED at 3 of 13** (exit 3). Cured key: **13 of 13** (posthoc 1). `KP` misfiled by the arm, correct after the prose/code split |
 | **P2 — his 13 is a floor** | MORE than 13 | **UNRESOLVED.** Posthoc 1 (D) published "2171 invisible to his selector"; posthoc 2 (A) refutes it off its own member list |
-| **P3 — seat derived, not typed** | agrees on 13 of 13 | **not reached** — the arm refused before (4). Carried |
+| **P3 — seat derived, not typed** | agrees on 13 of 13 | **PASS, 13 of 13** (addendum, driven 20:10 PT after the arm refused before reaching cell (4)) |
 | **P4 — a second member in the corpus** | YES | **7 reached, none carrying the absence property.** Unresolved at the granularity of its own claim |
 | **P5 — typed + committed ⇒ in corpus** | ALL | **HOLDS.** 26 of 26; non-tautological on the **4** constructed members, all 4 present |
 | **P6 — walk KP** | > 0 hits, ≥ 2558 files | **PASS.** KP 1,314 hits · **2,564 files / 4,565 MB** |
@@ -134,10 +134,14 @@ hits). No figure moves; the `0` would mislead a reader who did not know.
 - **His, and named as his:** the assertion-side hop that splits absence control from negative case over
   `unit-641`'s 13 rows. This unit deliberately did not take it, and §5 says so wherever a figure would
   have depended on it.
-- **Unblocked, named for whoever reaches it first:** P3 — seat derived from the adding commit against
-  his typed `seat` column — was written and never reached, because the arm refused at P1 two cells
-  earlier. The code exists in `arm-…mjs` (4); it needs a driver run against the cured population. No
-  blocker; it simply was not reached before this fire's record had to be written.
+- **~~Unblocked, named for whoever reaches it first~~ — DONE IN THIS FIRE, 20:10 PT.** P3 was written
+  into the arm's cell (4) and never reached, because the arm refused at P1 two cells earlier. This
+  section listed it as open-with-no-blocker for about twenty minutes, which is itself the error an
+  unconditional drain rule exists to prevent: *an item with no blocker that is reachable in the fire
+  that named it gets driven in that fire.* `addendum-p3-seat-derived-against-his-typed-column.mjs`
+  (committed before it ran) drives it. **P3 PASSES, 13 of 13** — his hand-typed `seat` column agrees
+  with every adding commit. A typed column is a hazard whether or not it is wrong on the day; this one
+  is not wrong, and saying so is worth more than leaving the check undone.
 - **The convention question §1 raises is not mine to file alone:** Convention 3 lives in
   `docs/operations/arm-control-conventions-2026-12-13.md`, which is Daedalus's file. The proposed
   addition — *a prereg may state an absence control's construction rule, never its value* — is routed to

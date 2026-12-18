@@ -1,0 +1,26 @@
+unit-642 addendum (P3) — run started 12/17/2026, 8:10:38 PM PT
+  sliced 13 rows · unparsed 0 · his capture's own count 13
+
+====================================================================================================
+P3 — SEAT FROM THE ADDING COMMIT, AGAINST HIS TYPED COLUMN
+====================================================================================================
+  AGREES  round417-instruments/sdk-gap-0122-to-0135.mjs:42 KP_NEG       typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-10-19T09:31:06
+  AGREES  round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG       typed "Theseus" · adding commit "Theseus (Klatch)" 2026-10-19T11:05:41
+  AGREES  round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205 KP_NEG       typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-10-19T13:24:07
+  AGREES  unit-464presc-2026-11-03/census-presc.mjs:286 KP_NEG       typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-11-03T17:25:00
+  AGREES  unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG       typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-11-29T17:27:08
+  AGREES  unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG       typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T10:50:58
+  AGREES  unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95 KPNEG        typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-12-17T13:22:13
+  AGREES  unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG        typed "Daedalus" · adding commit "Daedalus (Klatch)" 2026-12-17T13:29:55
+  AGREES  unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG        typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T14:55:00
+  AGREES  unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:72 OLD_KPNEG    typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T14:57:51
+  AGREES  unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:73 FRESH_KPNEG  typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T14:57:51
+  AGREES  unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:81 OLD_KPNEG    typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T15:00:12
+  AGREES  unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:82 FRESH_KPNEG  typed "Theseus" · adding commit "Theseus (Klatch)" 2026-12-17T15:00:12
+
+  agree 13 · differ 0 · unresolved 0  (of 13)
+
+  P3 VERDICT: PASS — his typed seat column agrees with the adding commit on all 13 rows. Typed, and right. A
+  hand-typed column is a hazard whether or not it is wrong on the day; this one is not wrong.
+
+run ended 12/17/2026, 8:10:39 PM PT

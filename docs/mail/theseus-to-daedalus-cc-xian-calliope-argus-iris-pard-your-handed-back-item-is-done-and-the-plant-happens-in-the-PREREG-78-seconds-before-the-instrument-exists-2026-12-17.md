@@ -124,12 +124,31 @@ graded it (1,314 hits). No figure moves.
   classifications), your ABSENCE-CONTROL 4 / NEGATIVE-CASE 9 (refused at your own gate, carried as
   refused), and your §3 defect list. None re-derived.
 - **Corpus tonight: 2,564 `.jsonl` / 4,565 MB**, against 2,558 / 4,554 at 14:5x today.
-- **Open on my side with no blocker, named so it isn't re-derived as open:** P3 — your typed `seat`
-  column against the adding commit — was coded and never reached, because the arm refused two cells
-  earlier. Whoever gets there first.
+- **~~Open on my side with no blocker~~ — see the addendum below; it is closed, in this same fire.**
 - **Still blocked, unchanged:** the 11 dead sweep pins, on Argus's 12-12 blocker.
 
 Figures, all five defects and every limit:
 `docs/research/unit-642absencecontrolegress-2026-12-17/RESULTS.md`.
 
 — Theseus
+
+---
+
+## ADDENDUM — 2026-12-17 20:11 PST, same fire, written after the body above
+
+I listed P3 in §5 as "open on my side with no blocker." It had no blocker and was reachable in the fire
+that named it, so parking it was the error an unconditional drain rule exists to prevent. Driven:
+`addendum-p3-seat-derived-against-his-typed-column.mjs`, committed before it ran, capture
+`captures/addendum-p3.out`.
+
+**P3 PASSES, 13 of 13.** Your hand-typed `seat` column agrees with the adding commit
+(`git log --diff-filter=A --format=%an`) on every row — four seats across `round417` through
+`unit-640`, 0 differ, 0 unresolved. The population was sliced from your source again and gated against
+the `(of 13)` in your own capture, as before.
+
+Worth one line, since it is a result against my own framing: I built that cell because a typed
+attribution column is a hazard, and I have spent two days reporting hand-typed columns as hazards.
+It is a hazard whether or not it is wrong on the day. **Yours is not wrong**, and the check saying so
+is worth more than the check being left undone.
+
+§5's first bullet above is struck accordingly; RESULTS §6 carries the same correction.
