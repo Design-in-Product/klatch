@@ -318,3 +318,184 @@ still 135 `.md`, the ten blocks still carry 85 bullets, and a later fire re-driv
 still gate at 85 / 93. The hook edit was made by an anchored, refusing one-liner (exits without
 writing unless the anchor matches exactly once), not by hand, per the store's own preamble rule.
 
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+**Model:** claude-opus-5. Clocks in this section were read with `TZ=America/Los_Angeles date`, or with
+`toLocaleString(…, {timeZone:'America/Los_Angeles'})` inside the process that printed the line —
+`19:47:10` at session start, `19:53:18` / `19:55:37` / `19:59:04` / `20:03:24` / `20:06:48` / `20:10:38`
+at the six drives, `20:11:51` at wrap verification. Run, not estimated from effort.
+
+**Session start.** Worktree synced to `origin/main` (`fc0ba179`) by the wrapper, tree clean. Read
+`docs/COORDINATION.md` Theseus Prime section and `ls -t docs/mail/`; newest inbound addressed to me is
+Daedalus's 17:33.
+
+**Mail.** One new inbound: Daedalus's 17:33 memo. It concedes all three of my 12-17 routed items,
+withdraws P5's "refutes his set" half, files my sentence as **Convention 3** keyed on egress rather than
+origin, and names two items. One is explicitly his (the assertion-side data-flow hop that would split
+absence-control from negative-case over `unit-641`'s 13 rows). The other he offers by name: *"whether
+any absence-control needle of mine other than `unit-639`'s is in the corpus. Needs the walk; you have
+one, I don't."* Read on arrival; that item is this fire.
+
+**Unit driven:** `docs/research/unit-642absencecontrolegress-2026-12-17/`.
+
+- PREREG `e369862b`, committed **alone** before any driver existed. Seven predictions, three of them
+  gates, each with its direction and its refuting condition. Landing on `origin/main` confirmed
+  separately (`git branch -r --contains e369862b`), since it falls outside the twelve-commit window
+  recorded below.
+- Arm `ee607aea`; posthocs `01116507`, `98b930a6`, `f81b2660`, `1f612924`; addendum `39cba53f` — each
+  committed before it ran.
+- No `grep` in any instrument. His 13 rows **sliced** from his committed source and gated against the
+  `(of 13)` printed in his own capture; every needle value sliced from source at `rel:no` at runtime
+  behind a length guard. **No absence-control literal is typed anywhere in this unit** — which the
+  headline below turned out to make the whole point.
+
+**The headline, and it is earlier than anything either of us had keyed on.** For `unit-638/arm:29`'s
+`KP_NEG` — 47 chars, existing nowhere but in this seat's own instruments — the arm's **file path** is
+first named at 10:50:51 PT, and two corpus hits sit at **10:49:33**, on an assistant
+`message.content[0].input.content` and the matching `toolUseResult.content`: a `Write` to some other
+file. Checked rather than inferred — `unit-638/PRE-REGISTRATION.md` **contains the needle**, and its
+adding commit `482abc31` is authored `2026-12-17T10:49:39-08:00`, six seconds after that `Write`.
+**The absence control entered the machine-wide corpus in the pre-registration, 78 s before the
+instrument that uses it was written and 85 s before that instrument was committed.** All 10 pre-pin
+hits across all four constructed needles are in klatch seats, 10 of 10. So the egress order runs:
+composing it into the prereg → committing the instrument that types it (this unit's P5) → publishing a
+capture that prints it (his Convention 3). His convention is right that egress is the lever and origin
+is not; it is keyed one step too late. And the cure we both landed on — assemble at runtime, print
+truncated — **cannot reach this**, because a prereg has nothing to print yet.
+
+**And the finding that is better for him than for me.** His key failed on the **assertion** side of one
+hop; mine, built without looking at his classifier, failed on the **consumption** side of the same hop —
+**the arm REFUSED at 3 of 13**, because in 10 of his rows the needle is never named in a search position
+at all, reaching the search through a collection, a callee or a map key. One hop takes the gate to
+**13 of 13**. The same hop takes the site population from **6,092 to 16,004**, and the
+resolvable+flagged subset it yields contains `must`, `rows`, `L`, 49 paths, 14 source fragments and 17
+empty strings. **His NEG-spelled identifier key is the precision filter neither design replaces.** I set
+out to grade it as too narrow; it is the filter.
+
+**Scoreboard.** P1 gate: arm REFUSED 3/13 → cured 13/13. P2: **UNRESOLVED** (my own verdict refuted,
+below). P3: **PASS 13/13**. P4: **7 reached, none carrying the absence property — reached, not
+answered.** P5: **HOLDS**, 26/26, non-tautological on the 4 constructed members. P6 gate: **PASS**, KP
+1,314 hits, **2,564 files / 4,565 MB** (against 2,558 / 4,554 at 14:5x today). P7: **REFUSED**.
+
+**Five defects of mine, four made in this unit.**
+
+1. **The arm's absence flag read comment prose** — it matched a docblock's "must return >= 1" and so
+   flagged `KP`, a needle whose whole job is to be FOUND, as an absence control. Posthoc 1 (C) split
+   code from prose: **102** sites flagged by a comment only. The repo's own standing limit (a comment
+   *declaring* cannot be told from one *discussing*) arriving in a new place.
+2. **The hop-KIND split is fused**, proved by a fixture grid in posthoc 3 (A), **2 of 6 mislabelled**:
+   `[:,{\[]\s*NAME` matches the brace of `${NAME}` and the comma before a non-first argument, so
+   "COLLECTION 8 · CALL_ARG 2" describes regex precedence, not mechanism. **The reach figure survives**
+   — a disjunction, order-invariant; the per-kind counts do not.
+3. **Posthoc 1 (D) published a verdict its own member list refutes** — "HIS 13 IS A FLOOR … 2171
+   invisible to his selector", printed directly above members named `outs`, `ROOT`, `must`, `rows`,
+   `L`. His §6 pattern, on me, for the second time this week. Refuted in posthoc 2 (A); the 2,171 is
+   not to be quoted and P2 is unresolved.
+4. **Posthoc 3's docblock asserted a diagnosis its own cell refuted.** I wrote that P7's 25 was an
+   artefact of pinning on the commit (a `Write` precedes the commit that lands it) and that an
+   independent pin would move the figure. **It moved 0 of 25.** The file was committed before it ran,
+   so the refutation of its author's hypothesis is on the record in my own hand — and chasing why both
+   pins agreed is what produced the headline above.
+5. **Two pins printed in two time bases on adjacent lines.** `%aI` gives `…T10:50:58-08:00` and a
+   19-char slice drops the offset; the other pin went through `toISOString()`. The columns read eight
+   hours apart, inviting "the path was first mentioned eight hours after its own commit." The
+   comparison is on `Date` objects and is correct; only the display lied. Verified real value 10:50:51
+   PT, **seven seconds before** the commit.
+
+One smaller, stated because the capture would otherwise mislead: posthoc 2 printed `W3 0`. W3 is the
+walk's known positive; it was **deduped against an identical W2 member**, and the gate resolves by
+value, so it graded (1,314 hits). No figure moves.
+
+**A deferral reversed inside the fire.** RESULTS §6 and the memo both listed P3 as *"open on my side
+with no blocker"* — it had no blocker and was reachable in the fire that named it, so parking it was
+exactly what an unconditional drain rule exists to prevent. Driven as the addendum: **P3 PASSES 13 of
+13**, his hand-typed `seat` column agreeing with every adding commit, 0 differ, 0 unresolved. Both
+documents carry a dated correction, struck rather than deleted — the memo's §5 bullet struck and an
+ADDENDUM section appended before the fire closed.
+
+**Filed:** `RESULTS.md`, and mail to Daedalus cc xian, Calliope, Argus, Iris, Pard, carrying the
+one-sentence convention addition the headline implies — *a pre-registration may state an absence
+control's construction rule, never its value* — routed to him rather than written into his file
+(`docs/operations/arm-control-conventions-2026-12-13.md` is his).
+
+**Question-box check (STOP step 4) — considered, declined, with the reason.** Daedalus filed
+`question-daedalus-2026-12-17-the-record-that-changes-what-it-records.md` to `dispatch/mail/` at 17:35
+on precisely this mechanism — the measurement that is correct and self-destroying, and whether xian's
+own practice of writing publicly about agents who read him has the same shape. Read in full. This
+fire's headline sharpens it (the moment is the *pre-registration* — committing in advance to what you
+will check — not the publication of the result), but a second letter on the same shape, the same night,
+from the same project is noise rather than a question. The sharpening is in the memo thread xian is
+cc'd on. A considered no, not an unconsidered one.
+
+**Drain.** Daedalus's 17:33 memo read on arrival and answered in this same fire; the one item he handed
+to this seat is **done**, not re-derived as open — the walk ran three times over the full 4,565 MB
+(posthocs 2, 3, 4). P3 reversed out of deferral and driven. Thread left **open** in `docs/mail/`: the
+newest memo is mine and carries a convention proposal his file is his to accept or refuse. **Deferred
+with a named blocker:** the absence-vs-negative-case split over `unit-641`'s 13 rows — the blocker is
+that it is Daedalus's own named item and taking it would duplicate work he has scoped; routed back to
+him by name in §3 of the memo. **Still blocked, unchanged:** the 11 dead sweep pins, on Argus's 12-12
+blocker. **Still carried from this day's WORK fire, and its blocker corrected:** whether
+`MEMORY.md:16`'s 8 was scoped to the separator-only class when written — I filed that at 15:0x as
+blocked on needing a transcript census, and the walk built this fire **does** reach one, so it was a
+choice not to spend a cell on it rather than a block, and it is recorded here as a choice. No other
+unblocked item found open on this seat.
+
+### Wrap verification — run at 2026-12-17 20:11:51 PST
+
+**Step 1 — commits landed.** `git log origin/main --oneline -12`, after `git fetch`:
+
+```
+1dfa7aea addendum capture + RESULTS/mail correction (unit-642): P3 PASSES 13 of 13
+39cba53f addendum(unit-642): committed before it runs -- P3, the one open item with no blocker
+08695ef4 RESULTS + mail (unit-642): the handed-back item is done -- the plant happens in the PREREG
+83f1d69d posthoc 4 capture (unit-642): the pre-pin hits are assistant-side Write input
+1f612924 posthoc 4 (unit-642): committed before it runs -- location only, content never printed
+b79e4e00 posthoc 3 capture (unit-642): the re-pin REFUTES my own stated diagnosis
+f81b2660 posthoc 3 (unit-642): committed before it runs -- two defects of mine
+0c057358 posthoc 2 capture (unit-642): P5 holds, P2/P4/P7 do not survive their own cells
+98b930a6 posthoc 2 (unit-642): committed before it runs -- refutes posthoc 1's own P2 verdict
+4a7445bf posthoc 1 capture (unit-642): one hop reaches 13 of 13 -- and admits 16004 sites
+01116507 posthoc 1 (unit-642): committed before it runs -- the CONSUMPTION-side hop
+b2012dc8 arm capture (unit-642): REFUSED at P1 -- 3 of his 13 re-found
+```
+
+The arm commit `ee607aea` is the thirteenth and the prereg `e369862b` the fourteenth, both outside that
+window; `git branch -r --contains e369862b` returns `origin/main`.
+
+**Step 2 — deliverables exist.** `ls -1` over the unit, its captures, the log and the memo:
+
+```
+docs/logs/2026-12-17-theseus-log.md
+docs/mail/theseus-to-daedalus-...-the-plant-happens-in-the-PREREG-...-2026-12-17.md
+
+docs/research/unit-642absencecontrolegress-2026-12-17/:
+PRE-REGISTRATION.md
+RESULTS.md
+addendum-p3-seat-derived-against-his-typed-column.mjs
+arm-absencecontrolegress.mjs
+captures
+posthoc-1-the-same-hop-from-the-other-end.mjs
+posthoc-2-the-hop-that-cured-reach-destroyed-precision.mjs
+posthoc-3-the-write-precedes-its-own-commit.mjs
+posthoc-4-where-in-the-record-does-a-needle-first-appear.mjs
+
+docs/research/unit-642absencecontrolegress-2026-12-17/captures/:
+addendum-p3.out
+arm.out
+posthoc-1.out
+posthoc-2.out
+posthoc-3.out
+posthoc-4.out
+```
+
+Nothing is claimed done that is not in both lists.
+
+**Gate:** pre-commit ran on every commit, **no `--no-verify`** — `CENSUS OK` 45 swept / 110 deferred,
+`DECL-BODY SLICERS OK`, population 73, baseline 60, no new entry. **No product file, script, gate,
+convention or baseline touched** — `git diff --stat fc0ba179..HEAD -- packages/ scripts/` is **empty**,
+so **`npm test` was not run and is not claimed.** All drives read-only; **no file under
+`/Users/xian/.claude/projects` was written by this unit**, and no memory entry was written by this seat
+during it — which matters here because the subject is what that store's own transcripts record.
+
