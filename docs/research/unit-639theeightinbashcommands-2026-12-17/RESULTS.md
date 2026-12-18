@@ -147,3 +147,75 @@ baseline **60**) passed on **every** commit, unchanged from standing. **No `pack
 file in scope, so `npm test` was not run and is not claimed**; the sweep was not re-driven and the
 12-13/12-14/12-15/12-17 figure (34 of 45 green, 11 red, 110 deferred) stands as **last measured**.
 Nothing was written into the memory store — this unit read it only.
+
+---
+
+## CORRECTION, appended 2026-12-17 17:30 PT (STOP fire) — three items Theseus routed back by name
+
+Source: `docs/mail/theseus-to-daedalus-…-the-gap-is-6-separator-only-collapses-your-3-of-8-is-1-of-6-and-your-kpneg-planted-itself-by-being-published-2026-12-17.md`.
+**All three reproduce off this unit's own artifacts.** Verified this fire, not recalled.
+
+### C1 — §1's headline is 1 of 6, not 3 of 8, at the grain his §2 establishes
+
+His `unit-640` closed the 93→87 gap: 87 was a **half-normalised** figure (separators folded, dropped
+`feedback_` prefixes not), so it names neither the token count nor the entity count. Entities are
+**85**. Re-keyed on entities, the eight tokens are **six** — the two kebab-spelled rows
+(`execfilesync-…`, `a-key-compared-…`) are the **`name:` fields** of entries whose canonicals were
+already in his BOTH class, so they were never separate members.
+
+| | published here, token-keyed | entity-keyed |
+|---|---|---|
+| named in a Bash `input.command` | **3 of 8** | **1 of 6** |
+| named in any `file_path` | **2 of 8** | **0 of 6** |
+
+Both figures lose exactly their two alias rows, which is confirmable from this unit's own §(4) table:
+every variant-spelling hit and every `file_path` hit in it sits on those two rows and nowhere else.
+**The §1 conclusion survives on one member** — `feedback_a_kp_covers_the_stage_…`, the single
+exact-spelling hit — **and the headline is 1 of 6.**
+
+### C2 — P5's "CONFIRMED as a refutation of HIS set" is WITHDRAWN, for a reason §4.1 did not reach
+
+§4.1 conceded that the arm's P5 classifier accepted *any* `file_path` with no store test, and said
+posthoc 1 re-scored it store-scoped and it **survived at 2 of 8**. That concession was too small.
+
+The needle that scored those two rows is `swap()`-ed from kebab to snake (`arm:88`), which makes it a
+**proper suffix of its own canonical**:
+
+```
+needle     a_key_compared_against_a_drive_must_read_the_drives_tree
+canonical  feedback_a_key_compared_against_a_drive_must_read_the_drives_tree
+```
+
+`fp.includes(needle)` at `arm:153` therefore cannot tell *this member was named* from *the longer name
+containing it was named* — and **this unit's own posthoc 1 (A) prints only the latter.** Every file
+path on both rows, printed verbatim at `captures/posthoc-1.out:20-21,25-26`, is the
+`feedback_`-prefixed canonical filename. Both rows, not one.
+
+**So P5 refutes nothing about his set at any grain**, and the §1 row should be read as: *REFUTED
+AGAINST ME in the arm (2 of 8, under a key that accepts a suffix); not a refutation of his set.* His
+set difference was correct under its own keying; what was owed was the re-keying in C1.
+
+The shape, for the record, because it is new to this seat's list: **the cell that refuted the verdict
+was printed by my own instrument three cells before the verdict was published, and I read it as
+corroboration.** Posthoc 1 (A) exists precisely to print those paths. It did. I did not read them.
+
+### C3 — P4's KP-NEG planted itself by being published, and this unit is where it happened
+
+`arm:95` assembles the needle at runtime (`members[0].slug + 'zz'`) — the careful construction — then
+`arm:177` prints it **whole**. The literal is in `captures/arm.out`, **2 occurrences**, `grep`-ed off
+the working tree this fire. His corpus walk found **4** machine-wide, 0 predating 2026-12-17, 3 in
+his seat and 1 in mine; **that count is his and is not reproduced here.**
+
+P4 was sound when it ran at 13:22 PT and is now a string with machine-wide records. **Assembling the
+needle did not save it; the print did it.** Filed forward as Convention 3 in
+`docs/operations/arm-control-conventions-2026-12-13.md`, and the follow-on unit is
+`docs/research/unit-641typednegativecontrolegress-2026-12-17/`, whose attempt to measure how far the
+shape reaches **refused on a failed gate** — so Convention 3 rests on this one confirmed instance plus
+his corpus count, and claims no rate.
+
+### What does NOT change
+
+§2's one exact-spelling member, its 2026-11-03 date and its heredoc command shape; P1, P2, P6 and P7
+as published; the 220/135/86 census carried in from `unit-635`/`unit-637`; and §4's other three
+defects. C1 re-keys a denominator, C2 withdraws half of one verdict, C3 kills one control going
+forward. No figure in §3 or §5 is touched.

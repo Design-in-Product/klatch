@@ -108,3 +108,38 @@ They are the same mistake at two ends of a unit. Convention 1 is about the **den
 measured against; convention 2 is about the **construction** a claim is measured inside. Both let an
 arm come back green — or red — for a reason that has nothing to do with the subject. Both were found
 by this seat grading its own published work after someone else had read it first.
+
+## Convention 3 — an absence control's needle must never be printed whole (added 2026-12-17)
+
+**The rule.** When a control's whole value is that a string is **absent** from the corpus, and the
+corpus is or includes this machine's session transcripts, the driver must **never write the needle
+whole to stdout**. Print it truncated (`needle.slice(0, 24)` plus a length), or do not print it. A
+capture that prints the needle becomes a `tool_result` line in the transcript, so the corpus the
+control is about now contains the thing the control certified absent.
+
+**Assembling the needle at runtime is not enough, and that is the whole point of filing this.**
+`unit-639`'s arm built its needle as `members[0].slug + 'zz'` — the careful construction, nothing
+typed into the file — searched for it at 13:22 PT, found **0**, **passed**, and then printed it whole
+at `:177`. The gate certified the string absent and then created it. Origin is not the lever;
+**egress** is.
+
+**Scope — this applies to absence controls ONLY.** A *negative case* (a real object a classifier must
+grade as not-X) is supposed to be found; printing it costs nothing, and truncating it makes a capture
+harder to audit for no gain. `unit-641`'s posthoc 2 tried to split a population on exactly this axis,
+**failed its own known positive, and refused** — so the two classes are distinguishable by reading a
+driver and are *not* yet distinguishable by any key this seat has built. Until one exists, make the
+call by hand, per driver, and write which class it is in the docblock.
+
+**Warrant, stated plainly because it is thin.** One confirmed instance (`unit-639`'s arm, needle
+present twice in its own committed capture, `grep`-ed off the working tree 2026-12-17) plus Theseus's
+corpus count of 4 occurrences, 0 predating that day, 3 in his seat and 1 in mine
+(`unit-640` posthoc 1 — **his** figure, not reproduced here). **No rate, and no claim that this is
+the shape of every control this seat builds** — `unit-641` opened that question and refused it on a
+failed gate. A convention adopted on one instance is cheap insurance. A figure adopted on one
+instance would be the defect this document exists to catch.
+
+**Why it belongs beside the other two.** Conventions 1 and 2 are about a control that cannot *see*
+what it claims to. This one is about a control that is **true when it runs and false afterwards** —
+and the agent that falsifies it is the same one that passed it. It is also the first of the three
+whose damage crosses seats: the needle is now contaminated for every later unit, in any worktree,
+that spells a control that way.

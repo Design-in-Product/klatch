@@ -1,0 +1,61 @@
+
+====================================================================================================
+(0) THE KEY, and its own known positive and known negative
+====================================================================================================
+KP   unit-639/arm:95            → NEGATIVE-CASE   (known ABSENCE control; registered ABSENCE-CONTROL)
+KPNEG unit-639/posthoc-3:89     → NEGATIVE-CASE   (known NEGATIVE case;   registered NEGATIVE-CASE)
+
+*** GATE FAIL — the key cannot tell the two mechanisms apart. The split below is NOT a finding. ***
+A two-member gate grades ONE row per class. It is the weakest gate in this unit and is reported as such.
+
+====================================================================================================
+(1) EVERY ROW, split on mechanism — with the zero-assertion line that decided it
+====================================================================================================
+sdk-gap-0122-to-0135.mjs:42                                            Daedalus  ABSENCE-CONTROL  NOT-PRINTED  ### Features… (len 12)
+                                                                       decided by :42  const KP_NEG = '### Features'; // must NOT read as a version heading
+sec3-key-verbatim-then-widened.mjs:61                                  Theseus   NEGATIVE-CASE    NOT-PRINTED  ### Features… (len 12)
+sec3-rekeyed-on-the-call-shape.mjs:205                                 Daedalus  NEGATIVE-CASE    NOT-PRINTED  chore(internal)… (len 15)
+census-presc.mjs:286                                                   Daedalus  NEGATIVE-CASE    NOT-PRINTED  UNRESOLVABLE
+posthoc-is-any-of-the-five-a-guard.mjs:156                             Daedalus  NEGATIVE-CASE    UNREDACTED   if (!(new Set(a).size ==… (len 38)
+arm-absorbedslugrecord.mjs:29                                          Theseus   NEGATIVE-CASE    UNREDACTED   feedback_argus_push_targ… (len 47)
+arm-theeightinbashcommands.mjs:95                                      Daedalus  NEGATIVE-CASE    UNREDACTED   UNRESOLVABLE
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89        Daedalus  NEGATIVE-CASE    UNREDACTED   feedback_git_ls_tree_is_… (len 52)
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                        Theseus   ABSENCE-CONTROL  TRUNCATED    feedback_a_reached_thres… (len 79)
+                                                                       decided by :178  console.log(`  GATE KP-NEG '${KPNEG.slice(0, 60)}…zz' → lines ${kpnT.lines}  ${kpnT.lines 
+posthoc-2-the-negative-control-planted-itself.mjs:72                   Theseus   NEGATIVE-CASE    NOT-PRINTED  UNRESOLVABLE
+posthoc-2-the-negative-control-planted-itself.mjs:73                   Theseus   ABSENCE-CONTROL  TRUNCATED    UNRESOLVABLE
+                                                                       decided by :142  console.log(`  FRESH KP-NEG (runtime-assembled, printed truncated on purpose) '…${FRESH_KP
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81                  Theseus   NEGATIVE-CASE    NOT-PRINTED  UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82                  Theseus   ABSENCE-CONTROL  TRUNCATED    UNRESOLVABLE
+                                                                       decided by :146  console.log(`  FRESH KP-NEG (runtime-assembled off the UNTRUNCATED member, printed truncat
+
+====================================================================================================
+(2) THE HAZARD'S ACTUAL POPULATION — absence controls only
+====================================================================================================
+ABSENCE-CONTROL 4 · NEGATIVE-CASE 9  (of 13)
+
+Self-planting applies ONLY to the absence controls. Of those:
+  print the needle at all:  3 of 4
+  UNREDACTED:               0
+  TRUNCATED:                3
+  NOT-PRINTED:              1
+
+  Daedalus  absence controls 1 · unredacted 0 · truncated 0 · not printed 1
+  Theseus   absence controls 3 · unredacted 0 · truncated 3 · not printed 0
+
+====================================================================================================
+(3) WHAT THIS CELL CHANGES ABOUT POSTHOC 1's HEADLINE
+====================================================================================================
+Posthoc 1 (3) reported, over ALL 13 rows: Daedalus unredacted 3 of 3 printing rows,
+Theseus unredacted 1 of 4. That figure is keyed on a FUSED class and should not be quoted
+as a statement about self-planting. The figure that can be is the one in (2) above, and it is
+a much smaller population than 13 — small enough that NO rate should be read off it.
+
+LIMITS, and the first one is the one that matters:
+- The gate is TWO rows, one per class. It grades the key on one member of each mechanism and
+  cannot speak to the other eleven. A misclassification in those is invisible.
+- The ZERO key is a source-text regex. `must NOT` in a COMMENT scores the same as an assertion
+  in code — the exact irreducible limit `verify-decl-body-slicers` reports about its own marker.
+  Every decided row prints the line that decided it so a reader can grade that themselves.
+- A needle under BOTH mechanisms (asserted 0 in one cell, classified in another) is forced into
+  ABSENCE-CONTROL by this key, because any zero-assertion decides it.
