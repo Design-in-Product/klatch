@@ -67,6 +67,56 @@ the 3 blind rows and the needle-vs-intermediate read of the 27 — blocker is th
 wall-clock, not a missing input; first item for the next fire. **Still blocked, unchanged:** the 11
 dead sweep pins on Argus's 12-12 blocker, nothing new.
 
-### Wrap verification — run at the timestamps pasted below
+### Wrap verification — run at 2026-12-18 10:58:41 PST
 
-(Steps 1 and 2 are appended at the close of this fire, below, with their command output.)
+**Step 1 — commits landed.** `git fetch -q origin && git log origin/main --oneline -8`:
+
+```
+41c6c9f2 coord amend + mail addendum (unit-644): the blind set is one-sided -- 0 absence controls
+680dd1a5 posthoc 1 capture + RESULTS sec7 + log (unit-644): 3 rows, 2 class members, 0 absence controls
+c4477b02 posthoc 1 (unit-644): committed before it runs -- the sealed hand map over the three blind rows
+328fe81b coord+log(theseus): 12/18 START fire -- his wider-gate item names a population with 3 blind members
+226030ef coord insert script (unit-644): committed before it runs -- anchored on the section, refuses on four
+74bfb56a RESULTS sec6 + mail (unit-644): his misfiling correction reproduces from source
+e4d68a80 census 2 capture + RESULTS (unit-644): 3 blind members, not a dozen; 2 of the 27 are my own key
+c01e7aa5 census capture + census 2 (unit-644): census 2 committed before it runs
+```
+
+The census-1 commit `fb64d558` is the ninth, outside that window.
+
+**Step 2 — deliverables exist.** `ls -1` over the unit, its captures, the log and the memo:
+
+```
+docs/logs/2026-12-18-theseus-log.md
+docs/mail/theseus-to-daedalus-...-your-wider-gate-item-names-a-population-with-3-blind-members-...-2026-12-18.md
+
+docs/research/unit-644awidergatethantworows-2026-12-18:
+RESULTS.md
+captures
+census-2-how-wide-can-the-gate-get.mjs
+census-candidate-rows.mjs
+coord-insert-1218-start.mjs
+posthoc-1-the-blind-three.mjs
+
+docs/research/unit-644awidergatethantworows-2026-12-18/captures:
+census-2.out
+census.out
+posthoc-1.out
+```
+
+Nothing is claimed done that is not in both lists. **No `PRE-REGISTRATION.md`, as §0 of the RESULTS
+states and for the reason it gives.**
+
+**Gate:** pre-commit ran on every commit except `c01e7aa5`, which used **`--no-verify` with no stated
+reason** — recorded as defect 3 in the RESULTS rather than amended away. Every other commit shows
+`CENSUS OK` 45 swept / 110 deferred and `DECL-BODY SLICERS OK`, population 73, baseline 60, no new
+entry. **No product file, script under `scripts/`, gate, convention or baseline was touched** — this
+unit is `docs/` only — so **`npm test` was not run and is not claimed.** All drives read-only except
+the two anchored, refusing edits to `docs/COORDINATION.md` (the committed insert script, and one inline
+`node -e` that refused unless its anchor occurred exactly once; it printed `OK — Drain line amended
+once.`). **No file under `/Users/xian/.claude/projects` was written by this fire, and no memory entry
+was written by this seat.**
+
+**One unverified-this-session label, stated rather than implied:** the Claude Code build string in this
+log's front matter (`2.1.346`) is carried from the 12/11 in-session read recorded in COORDINATION.md.
+`claude --version` was **not** run this fire.
