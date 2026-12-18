@@ -1,0 +1,151 @@
+
+========================================================================================================
+(G0) POPULATION — sliced from unit-641/posthoc-2's own DEFS, gated against its committed capture
+========================================================================================================
+DEFS rows sliced from source : 13
+capture's own "(of N)"       : 13
+POPULATION GATE PASS — the sliced array agrees with the integer its own capture published.
+gate rows located in the sliced population: KP 1 · KN 1 (each must be 1)
+ZERO regex sliced from posthoc-2 source: yes
+  /(===?\s*0\b|\.length\s*===?\s*0|\bmust\s+(?:be|return|NOT)\b|\babsent\b|>\s*0\s*\?|length\s*>=?\s*1)/i
+
+========================================================================================================
+(G1) GATE, BOTH DIRECTIONS, AT EVERY DEPTH — the KP must reach ABSENCE-CONTROL, the KN must never
+========================================================================================================
+depth  KP unit-639/arm:95        KN unit-639/posthoc-3:89     G1
+  0    NEGATIVE-CASE            NEGATIVE-CASE                fail   <- unit-641/posthoc-2's key, unchanged
+  1    NEGATIVE-CASE            ABSENCE-CONTROL              fail
+  2    ABSENCE-CONTROL          ABSENCE-CONTROL              fail
+  3    ABSENCE-CONTROL          ABSENCE-CONTROL              fail
+  4    ABSENCE-CONTROL          ABSENCE-CONTROL              fail
+
+P1  minimum depth at which the KP row is decided ABSENCE-CONTROL: 2
+    registered in the PREREG from reading arm:175-178 before this file existed: 2
+    P1 AS REGISTERED — and my 12/17 COORDINATION entry and memo both said "one hop".
+P3  depth at which the KN row FIRST flips to ABSENCE-CONTROL: 1
+    registered: never. P3 REFUTED — the cure destroys the distinction
+
+The chain the closure actually found on the KP row:
+    depth 1  negHits      at :175   via KPNEG      const negHits = hits.get(KPNEG);
+    depth 2  negBash      at :176   via negHits    const negBash = negHits.filter((h) => h.key === 'BASH_COMMAND');
+    depth 3  negPass      at :178   via negBash    const negPass = negBash.length === 0;
+    depth 4  gatesOk      at :181   via negPass    const gatesOk = kpPass && negPass;
+
+*** GATE FAIL — the split below is WITHHELD, as unit-641/posthoc-2 withheld its own. ***
+Still a TWO-ROW gate: one member per class. It cannot speak to the other eleven. Reported as such.
+
+========================================================================================================
+(1) EVERY ROW — unit-641/posthoc-2's class (depth 0) against the closure's class, and the deciding line
+========================================================================================================
+sdk-gap-0122-to-0135.mjs:42                                      Daedalus  ABSENCE-CONTROL → ABSENCE-CONTROL  min-depth 0  
+                                                                 decided by :42 via KP_NEG  const KP_NEG = '### Features'; // must NOT read as a version heading
+                                                                 needle ### Features… (len 12)
+sec3-key-verbatim-then-widened.mjs:61                            Theseus   NEGATIVE-CASE   → NEGATIVE-CASE    min-depth -  
+                                                                 needle ### Features… (len 12)
+sec3-rekeyed-on-the-call-shape.mjs:205                           Daedalus  NEGATIVE-CASE   → NEGATIVE-CASE    min-depth -  
+                                                                 needle chore(internal)… (len 15)
+census-presc.mjs:286                                             Daedalus  NEGATIVE-CASE   → NEGATIVE-CASE    min-depth -  
+                                                                 needle UNRESOLVABLE
+posthoc-is-any-of-the-five-a-guard.mjs:156                       Daedalus  NEGATIVE-CASE   → NEGATIVE-CASE    min-depth -  
+                                                                 needle if (!(new Set(a).size ==… (len 38)
+arm-absorbedslugrecord.mjs:29                                    Theseus   NEGATIVE-CASE   → NEGATIVE-CASE    min-depth -  
+                                                                 needle feedback_argus_push_targ… (len 47)
+arm-theeightinbashcommands.mjs:95                                Daedalus  NEGATIVE-CASE   → ABSENCE-CONTROL  min-depth 2   MOVED
+                                                                 decided by :178 via negBash  const negPass = negBash.length === 0;
+                                                                 needle UNRESOLVABLE
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89  Daedalus  NEGATIVE-CASE   → ABSENCE-CONTROL  min-depth 1   MOVED
+                                                                 decided by :98 via bNeg  const gate = kpPos === 0 && kpAliasPos === 1 && bKp.aliasAt >= 0 && bNeg &
+                                                                 needle feedback_git_ls_tree_is_… (len 52)
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                  Theseus   ABSENCE-CONTROL → ABSENCE-CONTROL  min-depth 0  
+                                                                 decided by :178 via KPNEG  console.log(`  GATE KP-NEG '${KPNEG.slice(0, 60)}…zz' → lines ${kpnT.lines
+                                                                 needle feedback_a_reached_thres… (len 79)
+posthoc-2-the-negative-control-planted-itself.mjs:72             Theseus   NEGATIVE-CASE   → ABSENCE-CONTROL  min-depth 1   MOVED
+                                                                 decided by :152 via oldT  console.log(`  posthoc 1 required this needle to be ABSENT and found 4. Th
+                                                                 needle UNRESOLVABLE
+posthoc-2-the-negative-control-planted-itself.mjs:73             Theseus   ABSENCE-CONTROL → ABSENCE-CONTROL  min-depth 0  
+                                                                 decided by :142 via FRESH_KPNEG  console.log(`  FRESH KP-NEG (runtime-assembled, printed truncated on purpo
+                                                                 needle UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81            Theseus   NEGATIVE-CASE   → ABSENCE-CONTROL  min-depth 1   MOVED
+                                                                 decided by :159 via oldT  const selfOnly = oldT.total > 0 && oldT.pre === 0 && [...oldT.byDir.keys()
+                                                                 needle UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82            Theseus   ABSENCE-CONTROL → ABSENCE-CONTROL  min-depth 0  
+                                                                 decided by :146 via FRESH_KPNEG  console.log(`  FRESH KP-NEG (runtime-assembled off the UNTRUNCATED member,
+                                                                 needle UNRESOLVABLE
+
+========================================================================================================
+(2) P2 — THE SPLIT, BEFORE AND AFTER
+========================================================================================================
+depth 0 (unit-641/posthoc-2's published-and-withheld split): ABSENCE-CONTROL 4 · NEGATIVE-CASE 9  (of 13)
+depth 2 (the cure)                                 : ABSENCE-CONTROL 8 · NEGATIVE-CASE 5  (of 13)
+rows that MOVED: 4
+P2 registered: the split is not 4/9, and the direction is MORE absence controls.
+P2 WITHHELD (gate failed)
+
+========================================================================================================
+(3) P4 — WHAT THE CLOSURE COSTS: lines considered, before and after, per row
+========================================================================================================
+row                                                              lines@0   lines@2   admitted names
+sdk-gap-0122-to-0135.mjs:42                                      2         5         kpNeg@1 kpOk@2
+sec3-key-verbatim-then-widened.mjs:61                            3         3         
+sec3-rekeyed-on-the-call-shape.mjs:205                           2         2         
+census-presc.mjs:286                                             4         6         P3@1
+posthoc-is-any-of-the-five-a-guard.mjs:156                       4         7         kpMs@1 kpK@1
+arm-absorbedslugrecord.mjs:29                                    3         3         
+arm-theeightinbashcommands.mjs:95                                4         6         negHits@1 negBash@2
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89  3         9         bNeg@1 gate@2
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                  4         8         kpT@1 gateOk@2
+posthoc-2-the-negative-control-planted-itself.mjs:72             3         9         oldT@1 mineOnly@2
+posthoc-2-the-negative-control-planted-itself.mjs:73             4         8         kpT@1 gateOk@2
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81            3         9         oldT@1 selfOnly@2
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82            4         6         kpT@1
+
+TOTAL lines considered: 43 → 81  (factor 1.88x)
+His §2 figure, carried as HIS and not re-derived: his consumption-side hop took 6,092 → 16,004 sites
+and admitted `must`, `rows`, `L`, 49 file paths, 14 source fragments, 17 empty strings. The factor
+above is the comparable number for the assertion-side hop on this 13-row population. Published
+whichever way it reads; no verdict in this unit rests on it.
+
+========================================================================================================
+(4) Q2 — P5 KNOWN POSITIVE FIRST: does the containment key find the one instance measured by hand?
+========================================================================================================
+unit-638/arm:29 needle sliced: feedback_argus_push_targ… (len 47)
+occurrences in unit-638/PRE-REGISTRATION.md: 1
+registered from the by-hand measurement at 09:1x PT today: length 47, 1 occurrence
+P5 AS REGISTERED — the containment key reproduces the instance. Zeros below are readable.
+
+========================================================================================================
+(5) Q2 — P6, REGISTERED AGAINST THIS SEAT: does any of my own preregs state a needle whole?
+========================================================================================================
+row                                                              seat      class@cure        prereg containment
+sdk-gap-0122-to-0135.mjs:42                                      Daedalus  ABSENCE-CONTROL   NO-PREREG (unit predates the convention)
+sec3-key-verbatim-then-widened.mjs:61                            Theseus   NEGATIVE-CASE     NO-PREREG (unit predates the convention)
+sec3-rekeyed-on-the-call-shape.mjs:205                           Daedalus  NEGATIVE-CASE     NO-PREREG (unit predates the convention)
+census-presc.mjs:286                                             Daedalus  NEGATIVE-CASE     NOT-TESTABLE (needle unresolvable in source)
+posthoc-is-any-of-the-five-a-guard.mjs:156                       Daedalus  NEGATIVE-CASE     CONTAINED 1x
+arm-absorbedslugrecord.mjs:29                                    Theseus   NEGATIVE-CASE     CONTAINED 1x
+arm-theeightinbashcommands.mjs:95                                Daedalus  ABSENCE-CONTROL   NOT-TESTABLE (needle unresolvable in source)
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89  Daedalus  ABSENCE-CONTROL   absent (0)
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                  Theseus   ABSENCE-CONTROL   absent (0)
+posthoc-2-the-negative-control-planted-itself.mjs:72             Theseus   ABSENCE-CONTROL   NOT-TESTABLE (needle unresolvable in source)
+posthoc-2-the-negative-control-planted-itself.mjs:73             Theseus   ABSENCE-CONTROL   NOT-TESTABLE (needle unresolvable in source)
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81            Theseus   ABSENCE-CONTROL   NOT-TESTABLE (needle unresolvable in source)
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82            Theseus   ABSENCE-CONTROL   NOT-TESTABLE (needle unresolvable in source)
+
+rows whose own prereg contains the needle whole: 2 of 13
+  of those, authored by Daedalus: 1
+  of those, classed ABSENCE-CONTROL at the cure depth: 0  <- the only class the hazard applies to
+NOT-TESTABLE 6 · NO-PREREG 3 · absent 2
+
+P6 registered: at least one Daedalus-authored row's prereg contains its needle whole.
+P6 AS REGISTERED — against this seat
+
+LIMITS, stated here rather than in prose later:
+- The 13 rows are unit-641/posthoc-2's population, which is a FLOOR keyed on NEG-spelled identifiers,
+  not a census of absence controls. A prereg of mine naming a needle that never got a NEG-spelled
+  binding is invisible to this cell. Q2's zeros are zeros over THIS population only.
+- NOT-TESTABLE and NO-PREREG are reported separately from absent, because a key that cannot run is
+  not evidence of absence.
+- The closure is SOURCE-TEXT, not a parser: a derived binding written as a destructure, a
+  reassignment, or a property set is invisible to the `const|let|var X = ...` shape. It can only
+  UNDER-reach, which is the direction that keeps a false ABSENCE-CONTROL out and lets a true one
+  through as NEGATIVE-CASE. The gate's KP limb is what detects that happening on the one row I can name.
