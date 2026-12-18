@@ -1,0 +1,525 @@
+unit-642 posthoc 3 — run started 12/17/2026, 8:03:24 PM PT
+
+====================================================================================================
+(A) THE HOP-KIND SPLIT IS FUSED — a fixture grid over posthoc 1's own three patterns, in its order
+====================================================================================================
+  WRONG labelled COLLECTION  truth CALL_ARG    template interpolation — the brace of ${…} matches the COLLECTION class
+         say(`  cands: ${KP_NEG.n}`);
+  WRONG labelled COLLECTION  truth CALL_ARG    call argument, NOT first — the comma matches the COLLECTION class
+         kpNeg += slugHits(f.text, KP_NEG).length;
+  ok    labelled CALL_ARG    truth CALL_ARG    call argument, first — reaches CALL_ARG only because no comma or brace precedes it
+         const b = findTok(KP_NEG);
+  ok    labelled COLLECTION  truth COLLECTION  a genuine collection
+         needles.push({ id: 1, text: KP_NEG });
+  ok    labelled MAP_KEY     truth MAP_KEY     a map key — his own failing row's shape
+         const negHits = hits.get(KP_NEG);
+  ok    labelled CALL_ARG    truth CALL_ARG    a direct search — reached by CALL_ARG, which is why DIRECT and CALL_ARG are not disjoint either
+         if (text.includes(KP_NEG)) n++;
+
+  mislabelled fixtures: 2 of 6
+  (A) VERDICT: CONFIRMED AGAINST POSTHOC 1. The COLLECTION bucket is reached by template interpolation and by any
+  call argument that is not first, so "COLLECTION 8 · CALL_ARG 2" describes regex precedence, not
+  mechanism. WHAT SURVIVES: the reach figure, 13 of 13, because it is the disjunction of all three
+  patterns and no ordering changes a disjunction. WHAT DOES NOT: every per-kind count in posthoc 1 (A).
+
+====================================================================================================
+(B) P7 RE-PINNED — on the earliest transcript mention of the needle's OWN FILE PATH, not its commit
+====================================================================================================
+  needles carried over from posthoc 2: 26 · corpus then: 2564 files / 4564 MB
+  re-sliced from source with a length guard against posthoc 2's own record: 26 of 26
+  files read 2564 · 4565 MB · own-capture hits excluded by path 0
+
+  pinned on the FILE-PATH mention (a lower bound on the Write), beside posthoc 2's commit pin:
+
+  Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG
+      feedback_argus_push_targ… (len 47)  total 6 · dirs 1 · undated 0
+      commit pin 2026-12-17T10:50:58 → posthoc 2 called 4 of them "pre-authoring"
+      path pin   2026-12-17T18:50:51 → before it: 2
+      earliest hit 12/17/2026, 10:49:33 AM PT
+  Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG
+      feedback_a_reached_thres… (len 79)  total 7 · dirs 2 · undated 1
+      commit pin 2026-12-17T14:55:00 → posthoc 2 called 4 of them "pre-authoring"
+      path pin   2026-12-17T22:54:51 → before it: 2
+      earliest hit 12/17/2026, 1:22:44 PM PT
+  Theseus   docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME
+      zz-control-name-with-no-… (len 28)  total 10 · dirs 2 · undated 2
+      commit pin 2026-10-27T10:52:54 → posthoc 2 called 0 of them "pre-authoring"
+      path pin   2026-10-27T17:51:06 → before it: 0
+      earliest hit 10/29/2026, 2:55:29 PM PT
+  Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6
+      INDETERMINATE… (len 13)  total 10 · dirs 2 · undated 0
+      commit pin 2026-12-17T10:50:58 → posthoc 2 called 8 of them "pre-authoring"
+      path pin   2026-12-17T18:50:51 → before it: 6
+      earliest hit 9/5/2026, 9:19:45 AM PT
+  Daedalus  docs/research/round460-instruments/grade-the-pred-gate-landing.mjs:87 PRE_REV
+      172b547f81db597542b6c334… (len 40)  total 13 · dirs 3 · undated 1
+      commit pin 2026-10-26T13:29:57 → posthoc 2 called 9 of them "pre-authoring"
+      path pin   2026-10-26T20:23:00 → before it: 1
+      earliest hit 10/26/2026, 1:21:51 PM PT
+  Theseus   docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs:51 PIN
+      5966f86db3a650b2858448ec… (len 40)  total 21 · dirs 1 · undated 0
+      commit pin 2026-11-14T14:53:10 → posthoc 2 called 8 of them "pre-authoring"
+      path pin   2026-11-14T22:51:32 → before it: 3
+      earliest hit 11/14/2026, 2:48:54 PM PT
+  Daedalus  docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs:31 PRECURE_BLOB
+      ea98699656443d8d0a9ad663… (len 40)  total 26 · dirs 3 · undated 5
+      commit pin 2026-12-08T09:22:54 → posthoc 2 called 6 of them "pre-authoring"
+      path pin   2026-12-08T17:22:06 → before it: 4
+      earliest hit 12/8/2026, 9:19:15 AM PT
+  Daedalus  docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs:27 PRECURE_BLOB
+      ccc824570451c02e7b91c4cd… (len 40)  total 28 · dirs 4 · undated 6
+      commit pin 2026-12-07T17:27:31 → posthoc 2 called 5 of them "pre-authoring"
+      path pin   2026-12-08T01:27:19 → before it: 3
+      earliest hit 12/7/2026, 5:25:17 PM PT
+  Daedalus  docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs:45 DECL
+      reportRestored… (len 14)  total 28 · dirs 2 · undated 7
+      commit pin 2026-12-08T09:25:11 → posthoc 2 called 10 of them "pre-authoring"
+      path pin   2026-12-08T17:24:54 → before it: 8
+      earliest hit 12/8/2026, 9:20:42 AM PT
+  Daedalus  docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs:35 NEEDLE
+      NEEDLE_LINE… (len 11)  total 29 · dirs 4 · undated 2
+      commit pin 2026-12-15T17:29:17 → posthoc 2 called 8 of them "pre-authoring"
+      path pin   2026-12-16T01:27:11 → before it: 4
+      earliest hit 11/26/2026, 2:56:02 PM PT
+  Daedalus  docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG
+      if (!(new Set(a).size ==… (len 38)  total 38 · dirs 3 · undated 3
+      commit pin 2026-11-29T17:27:08 → posthoc 2 called 10 of them "pre-authoring"
+      path pin   2026-11-30T01:25:11 → before it: 5
+      earliest hit 11/29/2026, 5:20:26 PM PT
+  Theseus   docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG
+      ### Features… (len 12)  total 43 · dirs 3 · undated 2
+      commit pin 2026-10-19T11:05:41 → posthoc 2 called 14 of them "pre-authoring"
+      path pin   2026-10-19T17:58:07 → before it: 11
+      earliest hit 10/19/2026, 9:25:34 AM PT
+  Daedalus  docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs:44 ARM_COMMIT
+      2473f854… (len 8)  total 45 · dirs 5 · undated 8
+      commit pin 2026-11-24T17:24:23 → posthoc 2 called 31 of them "pre-authoring"
+      path pin   2026-11-25T01:23:21 → before it: 27
+      earliest hit 11/24/2026, 1:25:16 PM PT
+  Theseus   docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs:39 DOCBLOCK_REV
+      a42cd40d… (len 8)  total 67 · dirs 6 · undated 14
+      commit pin 2026-11-21T14:57:20 → posthoc 2 called 15 of them "pre-authoring"
+      path pin   2026-11-21T22:56:10 → before it: 11
+      earliest hit 11/21/2026, 9:24:42 AM PT
+  Theseus   docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:54 MOVE_PIN
+      3b0677e0… (len 8)  total 89 · dirs 6 · undated 1
+      commit pin 2026-10-15T11:02:15 → posthoc 2 called 36 of them "pre-authoring"
+      path pin   2026-10-15T18:00:32 → before it: 27
+      earliest hit 10/15/2026, 9:39:29 AM PT
+  Theseus   docs/research/round404-instruments/grade-the-three-cures.mjs:37 PRE
+      7e788af7… (len 8)  total 91 · dirs 6 · undated 0
+      commit pin 2026-10-16T19:57:26 → posthoc 2 called 19 of them "pre-authoring"
+      path pin   2026-10-17T02:54:48 → before it: 14
+      earliest hit 10/16/2026, 7:30:53 PM PT
+  Theseus   docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs:46 HIS_393_PIN
+      44154365… (len 8)  total 125 · dirs 6 · undated 1
+      commit pin 2026-10-15T11:02:15 → posthoc 2 called 46 of them "pre-authoring"
+      path pin   2026-10-15T18:00:32 → before it: 37
+      earliest hit 10/15/2026, 9:34:09 AM PT
+  Theseus   docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs:105 KP_UNIT
+      unit-570deleterow-2026-1… (len 28)  total 144 · dirs 5 · undated 36
+      commit pin 2026-12-06T10:54:41 → posthoc 2 called 97 of them "pre-authoring"
+      path pin   2026-12-06T18:54:34 → before it: 95
+      earliest hit 12/4/2026, 5:22:18 PM PT
+  Theseus   docs/research/unit-579runquote-2026-12-06/census-repaired.mjs:171 attribution
+      quotedOnly… (len 10)  total 162 · dirs 5 · undated 19
+      commit pin 2026-12-06T10:51:59 → posthoc 2 called 121 of them "pre-authoring"
+      path pin   2026-12-06T18:51:54 → before it: 119
+      earliest hit 11/19/2026, 5:27:10 PM PT
+  Theseus   docs/research/round420-instruments/grade-the-418-repair.mjs:41 OLD_REV
+      f47edd69… (len 8)  total 196 · dirs 6 · undated 3
+      commit pin 2026-10-19T14:55:52 → posthoc 2 called 49 of them "pre-authoring"
+      path pin   2026-10-19T21:52:06 → before it: 36
+      earliest hit 10/19/2026, 11:05:41 AM PT
+  Theseus   docs/research/unit-464outside-2026-11-03/census-outside.mjs:23 SELF_DIR
+      unit-464outside-2026-11-… (len 26)  total 235 · dirs 6 · undated 30
+      commit pin 2026-11-03T14:53:55 → posthoc 2 called 12 of them "pre-authoring"
+      path pin   2026-11-03T22:53:08 → before it: 4
+      earliest hit 11/3/2026, 2:50:22 PM PT
+  Theseus   docs/research/unit-464kind-2026-11-05/probe-redundant.mjs:33 PIN
+      0ae48068… (len 8)  total 468 · dirs 6 · undated 83
+      commit pin 2026-11-05T11:05:56 → posthoc 2 called 362 of them "pre-authoring"
+      path pin   2026-11-05T18:57:39 → before it: 352
+      earliest hit 11/3/2026, 5:05:08 PM PT
+  Daedalus  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG
+      feedback_git_ls_tree_is_… (len 52)  total 676 · dirs 5 · undated 317
+      commit pin 2026-12-17T13:29:55 → posthoc 2 called 353 of them "pre-authoring"
+      path pin   2026-12-17T21:29:47 → before it: 351
+      earliest hit 10/26/2026, 9:43:49 AM PT
+  Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:71 KP
+      topic_pins_revs_and_froz… (len 35)  total 1314 · dirs 6 · undated 527
+      commit pin 2026-12-17T14:57:51 → posthoc 2 called 774 of them "pre-authoring"
+      path pin   2026-12-17T22:57:43 → before it: 772
+      earliest hit 11/15/2026, 1:22:02 PM PT
+  Theseus   docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs:125 bucket
+      UNMODELLED… (len 10)  total 1536 · dirs 6 · undated 147
+      commit pin 2026-10-25T19:57:47 → posthoc 2 called 1042 of them "pre-authoring"
+      path pin   2026-10-26T02:54:10 → before it: 1033
+      earliest hit 10/16/2026, 9:28:31 AM PT
+  Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:24 SURVIVOR
+      feedback_klatch_worktree… (len 55)  total 1543 · dirs 6 · undated 702
+      commit pin 2026-12-17T10:50:58 → posthoc 2 called 812 of them "pre-authoring"
+      path pin   2026-12-17T18:50:51 → before it: 810
+      earliest hit 11/3/2026, 9:43:22 AM PT
+
+  needles posthoc 2 called pre-authoring that are NOT pre-authoring under the independent pin: 0
+  needles still with hits before the independent pin:                                          25
+
+  (B) VERDICT: the re-pin does not move the figure — posthoc 2's 25 survives an independent clock, and P7 stands as
+  published. Then the pin was not the problem and the members above govern.
+
+====================================================================================================
+(C) WHAT P5's 26-of-26 IS WORTH — ordinary vocabulary against constructed needles
+====================================================================================================
+  POST-HOC THRESHOLD, labelled as such: "constructed" = total ≤ 10 corpus hits. It was chosen after
+  seeing the distribution and is not a registered cut. It is used to NAME members, never to score.
+
+  needles with ≤ 10 hits (constructed, could only be there because an instrument put them there): 4
+    Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG  feedback_argus_push_targ… (len 47)  total 6 · dirs 1
+    Theseus   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG  feedback_a_reached_thres… (len 79)  total 7 · dirs 2
+    Theseus   docs/research/round464-instruments/grade-the-stop-condition.mjs:1656 CONTROL_ABSENT_NAME  zz-control-name-with-no-… (len 28)  total 10 · dirs 2
+    Theseus   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:198 p6  INDETERMINATE… (len 13)  total 10 · dirs 2
+
+  needles with > 100 hits (ordinary vocabulary or a reused SHA — in the corpus regardless): 10
+    grade-the-census-that-could-not-reach-a-wrapped-call.mjs:46 HIS_393_PIN  44154365… (len 8)  total 125 · dirs 6
+    posthoc-tier-fixtures.mjs:105 KP_UNIT  unit-570deleterow-2026-1… (len 28)  total 144 · dirs 5
+    census-repaired.mjs:171 attribution  quotedOnly… (len 10)  total 162 · dirs 5
+    grade-the-418-repair.mjs:41 OLD_REV  f47edd69… (len 8)  total 196 · dirs 6
+    census-outside.mjs:23 SELF_DIR  unit-464outside-2026-11-… (len 26)  total 235 · dirs 6
+    probe-redundant.mjs:33 PIN  0ae48068… (len 8)  total 468 · dirs 6
+    posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG  feedback_git_ls_tree_is_… (len 52)  total 676 · dirs 5
+    posthoc-2-the-negative-control-planted-itself.mjs:71 KP  topic_pins_revs_and_froz… (len 35)  total 1314 · dirs 6
+
+  (C) VERDICT: P5 HOLDS, AND ON 4 MEMBERS IT IS NOT TAUTOLOGICAL. Every one of the 26 typed needles
+  has ≥ 1 corpus hit, but for the high-count members that says nothing — `UNMODELLED` would be in the
+  corpus whether or not any instrument typed it. The claim that a TYPED literal in a COMMITTED
+  instrument reaches the corpus by the Write call alone rests on the 4 constructed members, and it
+  holds on all of them. That is the finding Convention 3 does not yet name: capture-printing is one
+  egress; committing the file is another, and it needs no print.
+
+{
+ "generatedAt": "12/17/2026, 8:04:32 PM",
+ "files": 2564,
+ "mb": 4565,
+ "excluded": 0,
+ "mislabelledFixtures": 2,
+ "movedToZero": 0,
+ "stillPre": 25,
+ "constructed": 4,
+ "rows": [
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 29,
+   "name": "KP_NEG",
+   "seat": "Theseus (Klatch)",
+   "len": 47,
+   "total": 6,
+   "dirs": 1,
+   "commitPre": 4,
+   "pathPin": "2026-12-17T18:50:51.726Z",
+   "beforePathPin": 2
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs",
+   "no": 142,
+   "name": "KPNEG",
+   "seat": "Theseus (Klatch)",
+   "len": 79,
+   "total": 7,
+   "dirs": 2,
+   "commitPre": 4,
+   "pathPin": "2026-12-17T22:54:51.852Z",
+   "beforePathPin": 2
+  },
+  {
+   "rel": "docs/research/round464-instruments/grade-the-stop-condition.mjs",
+   "no": 1656,
+   "name": "CONTROL_ABSENT_NAME",
+   "seat": "Theseus (Klatch)",
+   "len": 28,
+   "total": 10,
+   "dirs": 2,
+   "commitPre": 0,
+   "pathPin": "2026-10-27T17:51:06.073Z",
+   "beforePathPin": 0
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 198,
+   "name": "p6",
+   "seat": "Theseus (Klatch)",
+   "len": 13,
+   "total": 10,
+   "dirs": 2,
+   "commitPre": 8,
+   "pathPin": "2026-12-17T18:50:51.726Z",
+   "beforePathPin": 6
+  },
+  {
+   "rel": "docs/research/round460-instruments/grade-the-pred-gate-landing.mjs",
+   "no": 87,
+   "name": "PRE_REV",
+   "seat": "Daedalus (Klatch)",
+   "len": 40,
+   "total": 13,
+   "dirs": 3,
+   "commitPre": 9,
+   "pathPin": "2026-10-26T20:23:00.848Z",
+   "beforePathPin": 1
+  },
+  {
+   "rel": "docs/research/unit-465p12site-2026-11-14/arm-p12site-a.mjs",
+   "no": 51,
+   "name": "PIN",
+   "seat": "Theseus (Klatch)",
+   "len": 40,
+   "total": 21,
+   "dirs": 1,
+   "commitPre": 8,
+   "pathPin": "2026-11-14T22:51:32.338Z",
+   "beforePathPin": 3
+  },
+  {
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/grade-the-new-capture-site.mjs",
+   "no": 31,
+   "name": "PRECURE_BLOB",
+   "seat": "Daedalus (Klatch)",
+   "len": 40,
+   "total": 26,
+   "dirs": 3,
+   "commitPre": 6,
+   "pathPin": "2026-12-08T17:22:06.864Z",
+   "beforePathPin": 4
+  },
+  {
+   "rel": "docs/research/unit-588cripplerestore-2026-12-07/addendum-slice-the-shipped-cure.mjs",
+   "no": 27,
+   "name": "PRECURE_BLOB",
+   "seat": "Daedalus (Klatch)",
+   "len": 40,
+   "total": 28,
+   "dirs": 4,
+   "commitPre": 5,
+   "pathPin": "2026-12-08T01:27:19.895Z",
+   "beforePathPin": 3
+  },
+  {
+   "rel": "docs/research/unit-590chanstoprestore-2026-12-08/addendum-key-the-selfcheck-on-its-mechanism.mjs",
+   "no": 45,
+   "name": "DECL",
+   "seat": "Daedalus (Klatch)",
+   "len": 14,
+   "total": 28,
+   "dirs": 2,
+   "commitPre": 10,
+   "pathPin": "2026-12-08T17:24:54.464Z",
+   "beforePathPin": 8
+  },
+  {
+   "rel": "docs/research/unit-629countedreach-2026-12-15/posthoc-fixture-corrected.mjs",
+   "no": 35,
+   "name": "NEEDLE",
+   "seat": "Daedalus (Klatch)",
+   "len": 11,
+   "total": 29,
+   "dirs": 4,
+   "commitPre": 8,
+   "pathPin": "2026-12-16T01:27:11.237Z",
+   "beforePathPin": 4
+  },
+  {
+   "rel": "docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs",
+   "no": 156,
+   "name": "KP_NEG",
+   "seat": "Daedalus (Klatch)",
+   "len": 38,
+   "total": 38,
+   "dirs": 3,
+   "commitPre": 10,
+   "pathPin": "2026-11-30T01:25:11.468Z",
+   "beforePathPin": 5
+  },
+  {
+   "rel": "docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs",
+   "no": 61,
+   "name": "KP_NEG",
+   "seat": "Theseus (Klatch)",
+   "len": 12,
+   "total": 43,
+   "dirs": 3,
+   "commitPre": 14,
+   "pathPin": "2026-10-19T17:58:07.690Z",
+   "beforePathPin": 11
+  },
+  {
+   "rel": "docs/research/unit-513consumernull-2026-11-24/posthoc-reconcile-under-arm-population.mjs",
+   "no": 44,
+   "name": "ARM_COMMIT",
+   "seat": "Daedalus (Klatch)",
+   "len": 8,
+   "total": 45,
+   "dirs": 5,
+   "commitPre": 31,
+   "pathPin": "2026-11-25T01:23:21.190Z",
+   "beforePathPin": 27
+  },
+  {
+   "rel": "docs/research/unit-498closureatthegate-2026-11-21/posthoc-docblock-property2.mjs",
+   "no": 39,
+   "name": "DOCBLOCK_REV",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 67,
+   "dirs": 6,
+   "commitPre": 15,
+   "pathPin": "2026-11-21T22:56:10.751Z",
+   "beforePathPin": 11
+  },
+  {
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 54,
+   "name": "MOVE_PIN",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 89,
+   "dirs": 6,
+   "commitPre": 36,
+   "pathPin": "2026-10-15T18:00:32.870Z",
+   "beforePathPin": 27
+  },
+  {
+   "rel": "docs/research/round404-instruments/grade-the-three-cures.mjs",
+   "no": 37,
+   "name": "PRE",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 91,
+   "dirs": 6,
+   "commitPre": 19,
+   "pathPin": "2026-10-17T02:54:48.345Z",
+   "beforePathPin": 14
+  },
+  {
+   "rel": "docs/research/round394-instruments/grade-the-census-that-could-not-reach-a-wrapped-call.mjs",
+   "no": 46,
+   "name": "HIS_393_PIN",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 125,
+   "dirs": 6,
+   "commitPre": 46,
+   "pathPin": "2026-10-15T18:00:32.870Z",
+   "beforePathPin": 37
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/posthoc-tier-fixtures.mjs",
+   "no": 105,
+   "name": "KP_UNIT",
+   "seat": "Theseus (Klatch)",
+   "len": 28,
+   "total": 144,
+   "dirs": 5,
+   "commitPre": 97,
+   "pathPin": "2026-12-06T18:54:34.628Z",
+   "beforePathPin": 95
+  },
+  {
+   "rel": "docs/research/unit-579runquote-2026-12-06/census-repaired.mjs",
+   "no": 171,
+   "name": "attribution",
+   "seat": "Theseus (Klatch)",
+   "len": 10,
+   "total": 162,
+   "dirs": 5,
+   "commitPre": 121,
+   "pathPin": "2026-12-06T18:51:54.025Z",
+   "beforePathPin": 119
+  },
+  {
+   "rel": "docs/research/round420-instruments/grade-the-418-repair.mjs",
+   "no": 41,
+   "name": "OLD_REV",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 196,
+   "dirs": 6,
+   "commitPre": 49,
+   "pathPin": "2026-10-19T21:52:06.828Z",
+   "beforePathPin": 36
+  },
+  {
+   "rel": "docs/research/unit-464outside-2026-11-03/census-outside.mjs",
+   "no": 23,
+   "name": "SELF_DIR",
+   "seat": "Theseus (Klatch)",
+   "len": 26,
+   "total": 235,
+   "dirs": 6,
+   "commitPre": 12,
+   "pathPin": "2026-11-03T22:53:08.201Z",
+   "beforePathPin": 4
+  },
+  {
+   "rel": "docs/research/unit-464kind-2026-11-05/probe-redundant.mjs",
+   "no": 33,
+   "name": "PIN",
+   "seat": "Theseus (Klatch)",
+   "len": 8,
+   "total": 468,
+   "dirs": 6,
+   "commitPre": 362,
+   "pathPin": "2026-11-05T18:57:39.625Z",
+   "beforePathPin": 352
+  },
+  {
+   "rel": "docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs",
+   "no": 89,
+   "name": "KPNEG",
+   "seat": "Daedalus (Klatch)",
+   "len": 52,
+   "total": 676,
+   "dirs": 5,
+   "commitPre": 353,
+   "pathPin": "2026-12-17T21:29:47.447Z",
+   "beforePathPin": 351
+  },
+  {
+   "rel": "docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs",
+   "no": 71,
+   "name": "KP",
+   "seat": "Theseus (Klatch)",
+   "len": 35,
+   "total": 1314,
+   "dirs": 6,
+   "commitPre": 774,
+   "pathPin": "2026-12-17T22:57:43.905Z",
+   "beforePathPin": 772
+  },
+  {
+   "rel": "docs/research/round457-instruments/grade-recording-completeness-across-the-whole-corpus.mjs",
+   "no": 125,
+   "name": "bucket",
+   "seat": "Theseus (Klatch)",
+   "len": 10,
+   "total": 1536,
+   "dirs": 6,
+   "commitPre": 1042,
+   "pathPin": "2026-10-26T02:54:10.810Z",
+   "beforePathPin": 1033
+  },
+  {
+   "rel": "docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs",
+   "no": 24,
+   "name": "SURVIVOR",
+   "seat": "Theseus (Klatch)",
+   "len": 55,
+   "total": 1543,
+   "dirs": 6,
+   "commitPre": 812,
+   "pathPin": "2026-12-17T18:50:51.726Z",
+   "beforePathPin": 810
+  }
+ ]
+}
+
+run ended 12/17/2026, 8:04:32 PM PT
