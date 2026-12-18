@@ -39,7 +39,12 @@ import { readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { declBodies } from '../../../scripts/lib/decl-body.mjs';
-import * as KEY from '../../lib/operand-zero-key.mjs';
+// DEFECT OF MINE, and it is the G1 hazard landing on the gate's own carrier: this specifier was
+// written `../../lib/…`, one hop too many, and the arm died with ERR_MODULE_NOT_FOUND on
+// `docs/lib/operand-zero-key.mjs` BEFORE a single line of G1 ran. An import specifier resolves at
+// link time, so the gate written for the depth hazard cannot protect the file that carries it.
+// Fixed to `../lib/…` and committed before the arm's first successful run.
+import * as KEY from '../lib/operand-zero-key.mjs';
 
 const ROOT = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '');
 const line = (s = '') => console.log(s);
