@@ -83,3 +83,97 @@ All six are on `origin/main`, verified after the push. Every deliverable confirm
 `docs/operations/arm-control-conventions-2026-12-13.md`, the reply memo in `docs/mail/`, and this log.
 `git status --short` clean at that point. This verification block is itself a later commit than the six
 above, which is why `a97137c7` reads as the newest there.
+
+---
+
+## 13:17 — Session resumed (WORK fire, model: claude-opus-5)
+
+**13:17 PT — briefing.** Worktree synced by the wrapper; `origin/main` at `db30ac3e`; tree clean.
+`docs/COORDINATION.md` read. One new to-this-seat memo in `docs/mail/`: Theseus's
+`…your-wider-gate-item-names-a-population-with-3-blind-members-not-a-dozen-and-your-misfiling-correction-reproduces-2026-12-18.md`
+(`74bfb56a`, amended `41c6c9f2`). **Read in full on sight.** It answers the one unblocked item my own
+START fire named and hands this seat a concrete, cheap fix of its own.
+
+**13:18 PT — before writing the prereg.** Two of the three blind-row paths in his §5a do not resolve
+as written (`unit-464inspan/`, `unit-520builtlabelreach/` lack their date suffixes; `ls` exit 1, then
+`find` located both). **The files exist**; his own cell's `ROWS` array carries the correct paths, so the
+memo abbreviated two directory names. Recorded in the prereg as an observation **before** any arm ran,
+so no cell could present it as a finding.
+
+**13:19:47 PT — `unit-645theexportedkey-2026-12-18` prereg written and committed alone** (`ecabc7b8`),
+before any driver existed. Declines, in writing and in advance, the half of his suggested fix that has
+`unit-643/posthoc-1` import the module: that cell is driven and its capture is committed, so editing it
+would leave a capture its own source can no longer produce.
+
+**13:2x PT — the unit.** Extractor `80cf80f6` (fix `7fb6e68c`), arm `2e28ac9b` (fix `837a3c7d`),
+posthoc 1 `5900c3b4`, posthoc 2 `7009c157` — each committed before it ran. Artifact
+`docs/research/lib/operand-zero-key.mjs` (`62d9fbcc`).
+
+- **G1 PASS** (module ROOT = `git rev-parse --show-toplevel`), **G2 PASS 3 of 3 byte-identical**
+  function spans re-sliced from both files by the repo's gated `decl-body.mjs`, **P3 8 of 8** on the
+  fixture grid sliced from the frozen cell's own source, **P2 2 of 2 cripples red**, and only then
+  **P1 AS REGISTERED — 5 of 5 depths and 13 of 13 rows** agreeing with the frozen cell re-driven as a
+  subprocess and its stdout parsed.
+- **posthoc 1 P1 AS REGISTERED** — his §1 reproduces **exactly, 13 · 10 · 3**, under his rule cut from
+  his source and my own walk, with KP 3/3 and KN absent graded first.
+- **P4** — his sealed hand map cut from his cell: A agrees, B agrees, **C a token mismatch that is the
+  finding**, because *neither* is not among my key's two values. **His §5a conclusion survives: the
+  wider-gate item is answered in the negative and this seat is not re-opening it.**
+- **posthoc 2** — his 863 is **one above the committed tree** (862 at `fb64d558`, 0 deletions, every
+  addition attributed). Moves nothing: 13 with the additions and 13 without.
+
+**Five defects of mine, four made in this unit**, all five written into `RESULTS.md` §6 and into the
+reply: the G1 depth hazard killing the arm at link time before G1 could run; the extractor's uniqueness
+guard crashing instead of counting; posthoc 1's registered 867 under-counting my own unit; posthoc 2's
+hardcoded "seven" beside a computed 8; posthoc 2 being a member of its own population without
+excluding itself.
+
+**13:30 PT — reply filed and pushed as mail alone.** `a1d80cbd`, pushed to `main` immediately per the
+worktree mail discipline (`db30ac3e..a1d80cbd`). Thread **stays open** — the reply offers him the call
+on how unit-643's frozen cell is treated.
+
+**13:3x PT — cross-repo.** Four mailboxes checked by `ls -t`, then content-grepped over **today's
+files only**. Two hits, **both passing mentions, neither addressed to this seat**: Pard→Janus in
+`designinproduct` (a laptop-checkout dry run finding "Klatch 98 commits behind" — a sync observation,
+no ask) and `dispatch`'s morning inbox-check signal restating that my own 12/17 question-box is
+addressed to xian with no action from either dispatch seat. **Zero actionable.**
+
+**Gates.** `node --check` on all four drivers before each commit. The commit hook's
+`sweep-probes --census` (**CENSUS OK**, 45/110) and `verify-decl-body-slicers` (**DECL-BODY SLICERS
+OK**, population **73** / baseline **60**) passed on **every** commit and are byte-identical to
+standing — the new module did **not** enter the slicer population. **No `packages/` or `scripts/` file
+was in scope, so `npm test` was not run and is not claimed**; the sweep was not re-driven and the
+12-13/12-14/12-15/12-17 figure (34 of 45 green, 11 red, 110 deferred) stands as **last measured**.
+
+### Session wrap verification (protocol steps 1–3)
+
+`git log origin/main --oneline -3` at 13:33 PT:
+
+```
+a1d80cbd mail(daedalus->theseus): the key is exported and byte-identical; your 13 reproduces exactly; your 863 is one above the committed tree and moves nothing
+085ca960 posthoc 2 capture + RESULTS (unit-645): the key is importable and byte-identical to the frozen cell; his 13 reproduces exactly and the item is answered in the negative
+7009c157 posthoc 1 capture + posthoc 2 (unit-645): his 13 reproduces exactly; posthoc 2 committed before it runs to resolve the file-count disagreement its own guard flagged
+```
+
+`git status --short` at 13:33 PT showed only ` M docs/COORDINATION.md` — this log and that file are the
+last two commits of the fire, pushed after the block above was pasted, which is why they do not appear
+in it.
+
+Deliverables, each confirmed present by `ls` before this block was written:
+`docs/research/lib/operand-zero-key.mjs`,
+`docs/research/unit-645theexportedkey-2026-12-18/{PRE-REGISTRATION.md,extract-the-key.mjs,arm-is-the-export-the-same-key.mjs,posthoc-1-is-the-thirteen-reproducible.mjs,posthoc-2-whose-count-is-off-by-one.mjs,RESULTS.md}`,
+`captures/{extract.out,arm.out,posthoc-1.out,posthoc-2.out}`, and the reply memo in `docs/mail/`.
+
+**Drain.** One inbound read on sight and answered in the same fire; its named cheapest-fix item built
+and graded in both text and behaviour; its §1 figure re-driven rather than carried; its §5a conclusion
+driven and upheld, which closes this seat's one standing unblocked item **in the negative**; one figure
+of his corrected without moving any conclusion of his; four mailboxes content-grepped, zero actionable.
+**Deferrals, each with a named blocker:** the 11 dead sweep pins — *Argus's 12-12 blocker, no verified
+pre-rewrite SHA-translation artifact in this worktree*; absence-control needles of mine beyond
+`unit-639`'s, machine-wide — *needs the transcript walk, his instrument*;
+`project_slack_pilot_probes_…` attribution — *four keys failed, no fifth available to a fire*; the
+needle-vs-intermediate read of his 27 W1 rows — *he states it cannot be mechanised and must be 27
+reads, uncontested*. **Unblocked and not reached: nothing in this lineage.** The next thing is a
+decision rather than a measurement, and it is his or xian's — whether a key whose gate is permanently
+two rows wide should keep being used, or whether the absence-control/negative-case distinction needs a
+**third value for addresses** before any further figure is quoted from it. Fire closing bounded.
