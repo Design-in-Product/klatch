@@ -1,0 +1,210 @@
+
+========================================================================================================
+(R) REFUSAL GATE — the cut must reproduce the capture's own arithmetic, two ways
+========================================================================================================
+  capture:            docs/research/unit-644awidergatethantworows-2026-12-18/captures/census-2.out
+  rows cut:           27
+  R1  TOTAL − bare:   40 − 13 = 27
+  R2  non-bare kinds: call 14 + other 11 + template 1 + array 1 = 27
+  OK — both hold. The 27 below are the capture's own rows, cut, not re-derived.
+
+========================================================================================================
+(1) THE 27 ROWS — declaration read at its own line number, then every line naming the identifier
+========================================================================================================
+
+[1/27] docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs:46   ident=kpNeg   kind=call
+  DECL: const kpNeg = HEAD_RE.exec(KP_NEG)?.[1];
+  CONSUMERS (containment match, 2):
+    49: console.log('KP negative     ->', kpNeg, kpNeg === undefined ? 'OK (refused)' : 'FAIL (over-read)');
+    50: const kpOk = kpLinked === '0.135.0' && kpBare === '0.132.0' && kpNeg === undefined;
+
+[2/27] docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205   ident=KP_NEG   kind=call   IN-13
+  DECL: const KP_NEG = sliceOnce('chore(internal)');
+  CONSUMERS (containment match, 1):
+    206: say(`  KP_NEG candidates (chore(internal)): ${KP_NEG.n}`);
+
+[3/27] docs/research/unit-464cons-2026-11-04/grade-cons.mjs:356   ident=kpNegPin   kind=call
+  DECL: const kpNegPin = oldestOf(POP_PIN, KP_PATH), kpNegHead = oldestOf(HEAD, KP_PATH);
+  CONSUMERS (containment match, 2):
+    357: const kpNegStable = kpNegPin !== null && kpNegPin === kpNegHead;
+    362: `measurement as arm3Only[0], not typed) is ${String(kpNegPin).slice(0, 8)} at both revs ` +
+
+[4/27] docs/research/unit-464cons-2026-11-04/grade-cons.mjs:357   ident=kpNegStable   kind=other
+  DECL: const kpNegStable = kpNegPin !== null && kpNegPin === kpNegHead;
+  CONSUMERS (containment match, 3):
+    358: check('GMOVEDKP', kpMoved && kpNegStable,
+    363: `(stable=${kpNegStable}) — so it does not report differences that are not there`);
+    364: if (!kpMoved || !kpNegStable) die('the differential test failed its own KP or matched negative — every "stable" below would be uninterpretable');
+
+[5/27] docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs:454   ident=KP_INSPAN_NEG_V1   kind=other
+  DECL: const KP_INSPAN_NEG_V1 =   // kept, as the control that FAILED — drive2's text, verbatim
+  CONSUMERS (containment match, 2):
+    465: const negV1Mov = MOVABLE_WIDE.some((r) => r.test(KP_INSPAN_NEG_V1));
+    471: const movArmsNegV1 = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG_V1) ? i : -1)).filter((i) => i >= 0);
+
+[6/27] docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs:456   ident=KP_INSPAN_NEG   kind=other
+  DECL: const KP_INSPAN_NEG =      // P11: every MOVABLE_WIDE arm removed, selector anchor retained
+  CONSUMERS (containment match, 7):
+    454: const KP_INSPAN_NEG_V1 =   // kept, as the control that FAILED — drive2's text, verbatim
+    462: const negSel = SELECTOR_WIDE.some((r) => r.test(KP_INSPAN_NEG));
+    463: const negMov = MOVABLE_WIDE.some((r) => r.test(KP_INSPAN_NEG));
+    464: const negBoth = inSpanFilter(SELECTOR_WIDE, MOVABLE_WIDE, [{ span: KP_INSPAN_NEG }]).length === 1;
+    465: const negV1Mov = MOVABLE_WIDE.some((r) => r.test(KP_INSPAN_NEG_V1));
+    470: const movArmsNeg = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG) ? i : -1)).filter((i) => i >= 0);
+    471: const movArmsNegV1 = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG_V1) ? i : -1)).filter((i) => i >= 0);
+
+[7/27] docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs:470   ident=movArmsNeg   kind=call
+  DECL: const movArmsNeg = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG) ? i : -1)).filter((i) => i >= 0);
+  CONSUMERS (containment match, 7):
+    471: const movArmsNegV1 = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG_V1) ? i : -1)).filter((i) => i >= 0);
+    475: console.log(`    negative V1 (drive2, FAILED)    : mov=${negV1Mov}                     MOVABLE arms firing [${movArmsNegV1}] — \`cell(\` was still there`);
+    476: console.log(`    negative P11 (corrected)        : sel=${negSel}  mov=${negMov}  both=${negBoth}   MOVABLE arms firing [${movArmsNeg}] of ${MOVABLE_WIDE.length}`);
+    479: posBoth === true && negBoth === false && negSel === true && movArmsNeg.length === 0,
+    482: `absent (firing: [${movArmsNeg}]), selector anchor retained (sel=${negSel}) — reads both=${negBoth}. ` +
+    484: check('P11NEGV1', negV1Mov === true && movArmsNegV1.length > 0,
+    485: `drive2's negative is retained as a FAILED control and still fails: MOVABLE arms [${movArmsNegV1}] ` +
+
+[8/27] docs/research/unit-464kpspan-2026-11-04/grade-kpspan.mjs:471   ident=movArmsNegV1   kind=call
+  DECL: const movArmsNegV1 = MOVABLE_WIDE.map((r, i) => (r.test(KP_INSPAN_NEG_V1) ? i : -1)).filter((i) => i >= 0);
+  CONSUMERS (containment match, 3):
+    475: console.log(`    negative V1 (drive2, FAILED)    : mov=${negV1Mov}                     MOVABLE arms firing [${movArmsNegV1}] — \`cell(\` was still there`);
+    484: check('P11NEGV1', negV1Mov === true && movArmsNegV1.length > 0,
+    485: `drive2's negative is retained as a FAILED control and still fails: MOVABLE arms [${movArmsNegV1}] ` +
+
+[9/27] docs/research/unit-464presc-2026-11-03/census-presc.mjs:286   ident=KP_NEG   kind=call   IN-13
+  DECL: const KP_NEG = classifySite(KP_TEXT.split('\n').filter((l) => !/'log', '-1'/.test(l) && !/atRecency/.test(l)).join('\n'));
+  CONSUMERS (containment match, 3):
+    287: check('GKPNEG', !KP_NEG.narrowWitness && !KP_NEG.wideWitness,
+    289: `(narrow=${KP_NEG.narrowWitness} wide=${KP_NEG.wideWitness}), so the arm is not firing on everything`);
+    420: const P3 = KP.narrowWitness && KP.wideWitness && !KP_NEG.narrowWitness && !KP_NEG.wideWitness;
+
+[10/27] docs/research/unit-464reach-2026-11-02/grade-reach.mjs:267   ident=NEGATING   kind=other
+  DECL: const NEGATING = /no frozen|frozen side only|live only|no live|git only|no live-vs-frozen/i;
+  CONSUMERS (containment match, 2):
+    285: // every false positive must be explained by NEGATING prose, not by a tuned threshold: a `why` that
+    288: check('GPROXYNEG', fpRows.length >= 1 && fpRows.every((r) => NEGATING.test(r.why)),
+
+[11/27] docs/research/unit-464t2-surface-2026-10-28/grade-the-exit-code.mjs:217   ident=sourceFalseNegatives   kind=other
+  DECL: const sourceFalseNegatives =
+  CONSUMERS (containment match, 5):
+    223: console.log(`  falseNegatives=${sourceFalseNegatives?.length ?? 'n/a'} → ${sourceFalseNegatives?.map((p) => p.split('/').pop()).join(', ') || '(none)'}`);
+    397: : sourceFalsePositives.length > 0 && sourceFalseNegatives.length === 0,
+    398: `fp=${sourceFalsePositives?.length} → ${sourceFalsePositives?.map((p) => p.split('/').pop()).join(', ') || '(none)'}; fn=${sourceFalseNegatives?.length}`
+    479: `at the pinned pre-repair rev: sourceSilent=${preSourceSilent.length} driveSilent=${preDriveSilent?.length ?? 'UNREADABLE'} fp=${sourceFalsePositives?.length ?? 'n/a'} fn=${sourceFalseN …[345B]
+    480: `fp: ${sourceFalsePositives?.map((p) => p.split('/').pop()).join(',') || '(none)'} | fn: ${sourceFalseNegatives?.map((p) => p.split('/').pop()).join(',') || '(none)'}`
+
+[12/27] docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:266   ident=kpNegSrc   kind=call
+  DECL: const kpNegSrc = readSrc('scripts/lib/strip-source.mjs');
+  CONSUMERS (containment match, 6):
+    268: let kpNegWhy = kpNegSrc === null ? 'subject unreadable' : 'selector matched no plain declaration in this file';
+    269: if (kpNegSrc) {
+    270: const strippedKp = stripSource(kpNegSrc, true);
+    271: for (const d of declBodies(kpNegSrc)) {
+    274: kpNegSrc.slice(d.parenOpen, d.parenClose + 1),
+    275: kpNegSrc.slice(d.parenClose + 1, d.bodyStart),
+
+[13/27] docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:267   ident=kpNegName   kind=other
+  DECL: let kpNegName = null;
+  CONSUMERS (containment match, 2):
+    280: kpNegName = d.name;
+    552: out.push(`  (reported, not a leg) strip-source.mjs plain-declaration selector → ${kpNegName ?? '<no match>'}: ${kpNegWhy}`);
+
+[14/27] docs/research/unit-472publishedfigure-2026-11-17/arm-publishedfigure-a.mjs:268   ident=kpNegWhy   kind=other
+  DECL: let kpNegWhy = kpNegSrc === null ? 'subject unreadable' : 'selector matched no plain declaration in this file';
+  CONSUMERS (containment match, 2):
+    281: kpNegWhy = screenPair('scripts/lib/strip-source.mjs', d.name).state;
+    552: out.push(`  (reported, not a leg) strip-source.mjs plain-declaration selector → ${kpNegName ?? '<no match>'}: ${kpNegWhy}`);
+
+[15/27] docs/research/unit-496guardkeyreach-2026-11-21/posthoc-verdict-terminal-rekey.mjs:99   ident=kpNeg   kind=template
+  DECL: const kpNeg = LABELS.some((v) => '  x  → `GUARDED`'.endsWith(v));
+  CONSUMERS (containment match, 1):
+    100: say(`  KP (negative): the cured form must NOT be label-terminal → ${kpNeg} (must be false)`);
+
+[16/27] docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:33   ident=NEG_CELL_LINE   kind=other
+  DECL: const NEG_CELL_LINE = 160;              // unit-516 P3's first named site, a whole-literal consumer
+  CONSUMERS (containment match, 3):
+    132: const negLine = negSrc.split('\n')[NEG_CELL_LINE - 1] ?? '';
+    135: say(`\n  P4  raw ${negM.raw}  collapsed ${negM.col}  gain ${negM.gain}  ${negOk ? 'PASS' : 'FAIL'}   known negative, SLICED from ${NEG_CELL_FILE}:${NEG_CELL_LINE}`);
+    154: out.kp = { kpPos, neg: { file: NEG_CELL_FILE, line: NEG_CELL_LINE, text: negLine.trim(), ...negM, ok: negOk }, kpBlind, kpAllOk };
+
+[17/27] docs/research/unit-587cwdshape-2026-12-07/cwdshape.mjs:190   ident=NEGATIVES   kind=array
+  DECL: const NEGATIVES = ['F6-config-get-is-a-read', 'F7-status-short', 'F9-comment-only'];
+  CONSUMERS (containment match, 1):
+    191: const negRows = gridRows.filter((r) => NEGATIVES.includes(r.id));
+
+[18/27] docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:175   ident=kpNeg   kind=other
+  DECL: let kpNeg = 0;
+  CONSUMERS (containment match, 4):
+    176: for (const f of files) kpNeg += slugHits(f.text, KP_NEG).length;
+    177: console.log(`  ${KP_NEG}: ${kpNeg} occurrence(s)`);
+    178: console.log(`P5 VERDICT: ${kpNeg === 0 ? 'PASS' : 'FAIL'} — expected 0.`);
+    211: console.log(`P5 KP-NEG:                   ${kpNeg === 0 ? 'PASS' : 'FAIL'}`);
+
+[19/27] docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95   ident=KPNEG   kind=other   IN-13
+  DECL: const KPNEG = members[0].slug + 'zz';
+  CONSUMERS (containment match, 3):
+    97: needles.push({ id: '__KPNEG__', slug: KPNEG, kind: 'KPNEG', text: KPNEG });
+    175: const negHits = hits.get(KPNEG);
+    177: line(`P4 KPNEG '${KPNEG}' → total lines ${negHits.length} · BASH_COMMAND ${negBash.length}`);
+
+[20/27] docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs:184   ident=kpNegD   kind=call
+  DECL: const kpNegD = lev('abc', 'feedback_a_floor_cannot_catch_a_failure_that_grows_the_quantity_it_measures');
+  CONSUMERS (containment match, 2):
+    186: line(`distance-reader KP-NEG  : 'abc' vs a long slug → d=${kpNegD} (must be > 10) → ${kpNegD > 10 ? 'PASS' : 'FAIL'}`);
+    187: if (kpD !== 1 || kpNegD <= 10) line('REFUSE: the distance reader is not graded. (C) publishes nothing.');
+
+[21/27] docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:95   ident=bNeg   kind=call
+  DECL: const bNeg = findTok(KPNEG);
+  CONSUMERS (containment match, 2):
+    97: line(`      bullet ${bNeg?.file}:${bNeg?.lineNo} · tokens on it ${bNeg?.tokens.length} · '(also linked as' present: ${bNeg ? bNeg.aliasAt >= 0 : 'n/a'}`);
+    98: const gate = kpPos === 0 && kpAliasPos === 1 && bKp.aliasAt >= 0 && bNeg && bNeg.tokens.length === 1 && bNeg.aliasAt < 0;
+
+[22/27] docs/research/unit-641typednegativecontrolegress-2026-12-17/arm-typednegativecontrolegress.mjs:105   ident=kpNegPath   kind=call
+  DECL: const kpNegPath = join(ROOT, 'docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-1-is-that-file_path-even-in-the-store.mjs');
+  CONSUMERS (containment match, 1):
+    107: const g2 = definitions(readFileSync(kpNegPath, 'utf8'));
+
+[23/27] docs/research/unit-642absencecontrolegress-2026-12-17/arm-absencecontrolegress.mjs:192   ident=nonNeg   kind=call
+  DECL: const nonNeg = flagged.filter((s) => !/NEG/i.test(s.name));
+  CONSUMERS (containment match, 5):
+    194: line(`  of those, whose binding name does NOT contain "NEG" — i.e. invisible to his selector: ${nonNeg.length}`);
+    197: ? `HIS ${his.length} IS A FLOOR, as registered. ${flagged.length} sites carry a zero-assertion on the binding's own name,\n  and ${nonNeg.length} of them are spelled without NEG anywher …[211B]
+    201: for (const s of nonNeg.slice(0, 40)) {
+    205: if (nonNeg.length > 40) line(`    … ${nonNeg.length - 40} more, all in the JSON block at the foot.`);
+    255: nonNegFlagged: nonNeg.length, refound, hisN: HIS_N,
+
+[24/27] docs/research/unit-642absencecontrolegress-2026-12-17/posthoc-1-the-same-hop-from-the-other-end.mjs:183   ident=nonNeg   kind=call
+  DECL: const nonNeg = flaggedCode.filter((s) => !/NEG/i.test(s.name));
+  CONSUMERS (containment match, 4):
+    184: line(`  absence-flagged by code: ${flaggedCode.length} · of those with no "NEG" in the identifier: ${nonNeg.length}`);
+    186: ? `HIS ${his.length} IS A FLOOR. ${nonNeg.length} flagged sites are spelled without NEG anywhere and are invisible to his selector.`
+    190: for (const s of nonNeg.slice(0, 30)) {
+    194: if (nonNeg.length > 30) line(`    … ${nonNeg.length - 30} more.`);
+
+[25/27] docs/research/unit-642absencecontrolegress-2026-12-17/posthoc-2-the-hop-that-cured-reach-destroyed-precision.mjs:108   ident=FILTER_KPNEG   kind=other
+  DECL: const FILTER_KPNEG = pathish.length ? pathish[0].head : null;
+  CONSUMERS (containment match, 2):
+    110: line(`  filter KP-NEG (a path member from posthoc 1's own list): ${red(FILTER_KPNEG)} → ${FILTER_KPNEG && !shapeOK(FILTER_KPNEG) ? 'REJECTED (correct)' : 'ACCEPTED (filter dead)'}`);
+    111: const FILTER_OK = !!FILTER_KP && shapeOK(FILTER_KP) && !!FILTER_KPNEG && !shapeOK(FILTER_KPNEG);
+
+[26/27] docs/research/unit-644awidergatethantworows-2026-12-18/census-2-how-wide-can-the-gate-get.mjs:46   ident=NEGNAME   kind=call
+  DECL: const NEGNAME = /(NEG|Neg)/;
+  CONSUMERS (containment match, 3):
+    65: if (!m || !NEGNAME.test(m[1])) return null;
+    83: if (!m || !KPNAME.test(m[1]) || NEGNAME.test(m[1])) return null;
+    104: if (!m || !NEGNAME.test(m[1])) return;
+
+[27/27] docs/research/unit-644awidergatethantworows-2026-12-18/census-candidate-rows.mjs:63   ident=NEGNAME   kind=call
+  DECL: const NEGNAME = /(NEG|Neg)/;
+  CONSUMERS (containment match, 1):
+    73: if (!NEGNAME.test(name)) return;
+
+========================================================================================================
+(2) WHAT THIS CELL DOES NOT DO
+========================================================================================================
+  rows with the identifier absent from the named line, or unreadable: 0
+  NO class is assigned here and no needle/intermediate count is printed. That read is authored
+  from this capture and sealed in posthoc 1's docblock before posthoc 1 is committed.
+  The kind column above is census 2's (RHS SHAPE: call/other/template/array). It is NOT the
+  needle-vs-intermediate question — a call-shaped RHS can produce either, which is the whole
+  reason this cell prints the consumers and not just the declarations.

@@ -1,0 +1,11 @@
+
+========================================================================================================
+(R) REFUSAL GATE — the cut must reproduce the capture's own arithmetic, two ways
+========================================================================================================
+  capture:            docs/research/unit-644awidergatethantworows-2026-12-18/captures/census-2.out
+  rows cut:           26
+  R1  TOTAL − bare:   40 − 13 = 27
+  R2  non-bare kinds: call 14 + other 11 + template 1 + array 1 = 27
+  CRIPPLE ACTIVE:     droprow
+  REFUSED — R1 FAILED, R2 FAILED
+REFUSED: cut 26 rows; R1 expects 27; R2 expects 27
