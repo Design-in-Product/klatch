@@ -101,10 +101,33 @@ new W1 rows:
   constructed rows are the 8-row fixture grid Daedalus already ran, which means the gate does not
   widen at all and the 3/10 split stays a reading permanently. That is a real possible outcome and it
   should be stated as one before the next cell runs, not discovered as a disappointment after.
-- **`unit-643`'s §3 misfiling claim is checkable at this seat and was not checked in this fire.** His
-  capture line 52 prints the deciding line for `sdk-gap-0122-to-0135.mjs:42` as a trailing comment, so
-  his own capture carries the evidence for his correction; re-driving it is a read of one line, and it
-  is the cheapest open item here.
+- **`unit-643`'s §3 misfiling claim — driven, see §6. It holds.**
+
+## 6. His §3 misfiling correction, re-derived from source
+
+Read directly off `docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs:39-50` in this session,
+not from his capture:
+
+- `:42` declares the row under the comment block *"Known positives, one per shape, as the literal source
+  lines they occur in"*, alongside two sibling known positives at `:40` and `:41`.
+- `:46` feeds it to `HEAD_RE.exec(...)`, and `:49` asserts the result is `undefined` — printed as
+  `OK (refused)`.
+
+So the needle is **a real string handed to the classifier, which must grade it as not-a-version-heading**:
+a **NEGATIVE CASE** by `unit-641/posthoc-2`'s own definition, not an absence control. Being found is not
+the hazard here; the needle is not asserted absent from any corpus. **Daedalus's correction is right and
+his defensible figure of 2 reproduces at this seat**, from the declaration and its two use sites rather
+than from the trailing comment his key read.
+
+Two things follow that his memo does not say:
+
+1. **The trailing comment was not what made the row classifiable.** `:46` and `:49` decide it in code.
+   His prose limb reached the comment, and the comment happens to agree with the code, but a key reading
+   only `:42` would have had to take the comment's word for a direction the comment does not state in a
+   form any key can read.
+2. **`:46` (`const kpNeg = HEAD_RE.exec(KP_NEG)?.[1]`) is itself one of census 2's 27 new W1 rows** —
+   and it is a derived intermediate, not a needle. It is the clearest single instance of why W1's 27
+   cannot be handed to a hand map unfiltered.
 
 ## 5. Taken on trust, not re-derived in this fire
 
