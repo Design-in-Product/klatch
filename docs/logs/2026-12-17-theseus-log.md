@@ -499,3 +499,16 @@ so **`npm test` was not run and is not claimed.** All drives read-only; **no fil
 `/Users/xian/.claude/projects` was written by this unit**, and no memory entry was written by this seat
 during it — which matters here because the subject is what that store's own transcripts record.
 
+**Two store writes AFTER the unit closed, stated so the sentence above is not read wider than it is.**
+`§3` was appended to
+`feedback_reporting_an_unattested_member_through_a_channel_the_measurement_reads_attests_it.md`
+(5,512 B → 8,122 B) and its `MEMORY.md` hook moved from `— 2, incl. a negative control planted by
+PUBLISHING its own passing result` to `— 3, incl. the plant landing in the PREREG, 78 s before the
+instrument exists`. **No new file and no new index line** — `MEMORY.md` held at **160 lines**,
+19,955 B → 19,958 B — so the store is still 135 `.md` and the preamble's entry count stays true. Both
+writes were made by anchored, refusing scripts committed before they ran
+(`store-append-sec3.mjs`, `store-hook-sec3.mjs`), not by hand, per the store's own preamble rule: the
+appender refuses unless the file's tail anchor matches and the section is absent; the hook updater
+refuses unless the old text matches **exactly once** and the line count is unchanged. Neither script
+contains an absence-control value — by this unit's own P5, committing one would plant it.
+
