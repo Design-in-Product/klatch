@@ -1,0 +1,172 @@
+
+====================================================================================================
+(0) POPULATION — the floor, keyed on three literal spellings
+====================================================================================================
+.mjs files under docs/research/: 849
+of those, naming a negative control by KPNEG / KP-NEG / KP_NEG: 19
+This is a FLOOR. A decoy spelled `decoy`, `sentinel` or `absent` is not in it.
+
+====================================================================================================
+(1) GATES — no count below is a finding until both pass
+====================================================================================================
+G1  KP     unit-639/arm           → definitions found 1  (registered >= 1)  [line 95]
+G2  KP-NEG unit-639/posthoc-1     → definitions found 0  (registered 0)
+
+GATES PASS — the definition key fires on a file known to carry one and stays silent on a file known to carry none.
+
+====================================================================================================
+(2) EVERY MEMBER — origin, egress, and the needle truncated
+====================================================================================================
+file                                                                       origin      egress        needle
+docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs                TYPED       NOT-PRINTED   ### Features… (len 12)
+                                                                           def :42
+docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs      TYPED       NOT-PRINTED   ### Features… (len 12)
+                                                                           def :61
+docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs      TYPED       NOT-PRINTED   chore(internal)… (len 15)
+                                                                           def :205
+docs/research/unit-464presc-2026-11-03/census-presc.mjs                    TYPED       NOT-PRINTED   ).filter((l) => !/… (len 18)
+                                                                           def :286
+docs/research/unit-543marginofone-2026-11-29/marginofone.mjs               NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs TYPED       UNREDACTED    if (!(new Set(a).size ==… (len 38)
+                                                                           def :156   print :159
+docs/research/unit-637mycensusexcludedthemaincheckout-2026-12-17/posthoc-3-the-disagree-is-mine.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-637mycensusexcludedthemaincheckout-2026-12-17/posthoc-4-merge-is-two-mechanisms.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs TYPED       UNREDACTED    feedback_argus_push_targ… (len 47)
+                                                                           def :29   print :177
+docs/research/unit-638absorbedslugrecord-2026-12-17/posthoc-4-are-the-fifteen-really-fifteen.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs ASSEMBLED   UNREDACTED    UNRESOLVABLE
+                                                                           def :95   print :177   sentinel 'zz'
+docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs TYPED       UNREDACTED    feedback_git_ls_tree_is_… (len 52)
+                                                                           def :89   print :96
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/arm-ninetythreeintoeightyseven.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs TYPED       TRUNCATED     feedback_a_reached_thres… (len 79)
+                                                                           def :142   print :178(sliced)
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs ASSEMBLED   NOT-PRINTED   UNRESOLVABLE
+                                                                           def :72
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs ASSEMBLED   TRUNCATED     UNRESOLVABLE
+                                                                           def :73   print :142(sliced)
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs TYPED       NOT-PRINTED   ${firstMine}${ZZ}… (len 17)
+                                                                           def :81
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs TYPED       TRUNCATED     ${firstMine}${String.fro… (len 58)
+                                                                           def :82   print :146(sliced)
+docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-4-the-alias-is-the-name-field.mjs NO-DEF      n/a           mentions the token, defines no needle
+docs/research/unit-641typednegativecontrolegress-2026-12-17/arm-typednegativecontrolegress.mjs NO-DEF      n/a           mentions the token, defines no needle
+
+====================================================================================================
+(3) P5 (descriptive) — for each RESOLVABLE needle, how many files in this repo contain it
+====================================================================================================
+files walked in this repo (excluding .git): 39161
+
+rows whose needle is resolvable from source alone: 10 of 21
+A needle assembled from a runtime value is reported UNRESOLVABLE, never 0 (prereg §5).
+
+### Features… (len 12)  → files 13 · of those under captures/ 1
+      docs/intel/2026-10-19-sdk-bump-assessment.md
+      docs/research/round417-instruments/README.md
+      docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs
+      docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs
+      docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/arm.out
+      node_modules/@anthropic-ai/sdk/CHANGELOG.md
+      node_modules/cliui/CHANGELOG.md
+      node_modules/expect-type/README.md
+      node_modules/get-tsconfig/README.md
+      node_modules/ip-address/README.md
+      node_modules/rxjs/CHANGELOG.md
+      node_modules/y18n/CHANGELOG.md
+      node_modules/yargs-parser/CHANGELOG.md
+### Features… (len 12)  → files 13 · of those under captures/ 1
+      docs/intel/2026-10-19-sdk-bump-assessment.md
+      docs/research/round417-instruments/README.md
+      docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs
+      docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs
+      docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/arm.out
+      node_modules/@anthropic-ai/sdk/CHANGELOG.md
+      node_modules/cliui/CHANGELOG.md
+      node_modules/expect-type/README.md
+      node_modules/get-tsconfig/README.md
+      node_modules/ip-address/README.md
+      node_modules/rxjs/CHANGELOG.md
+      node_modules/y18n/CHANGELOG.md
+      node_modules/yargs-parser/CHANGELOG.md
+chore(internal)… (len 15)  → files 3 · of those under captures/ 1
+      docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs
+      docs/research/round419-instruments/sec3-rekeyed.out
+      docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/arm.out
+).filter((l) => !/… (len 18)  → files 5 · of those under captures/ 1
+      docs/research/round407-instruments/drive2-postcommit.out
+      docs/research/unit-464presc-2026-11-03/census-presc.mjs
+      docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/arm.out
+      scripts/probe-round197-the-verdict-on-a-way-back-and-the-path-that-is-not-the-database.mts
+      scripts/probe-round198-a-way-back-has-tables-in-it-and-the-sidecar-is-not-the-database.mts
+if (!(new Set(a).size ==… (len 38)  → files 15 · of those under captures/ 5
+      docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-your-nine-reproduce-at-69-tails-your-structurally-unreachable-is-false-in-the-for-init-clause-and-the-margin-of-one-is-worse-than-you-said-2026-11-29.md
+      docs/research/unit-543marginofone-2026-11-29/PRE-REGISTRATION.md
+      docs/research/unit-543marginofone-2026-11-29/RESULTS.md
+      docs/research/unit-543marginofone-2026-11-29/captures/MARGINOFONE.out
+      docs/research/unit-543marginofone-2026-11-29/captures/POSTHOC-FIVE.out
+      docs/research/unit-543marginofone-2026-11-29/marginofone.mjs
+      docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs
+      docs/research/unit-544forinit-2026-11-29/PRE-REGISTRATION.md
+      docs/research/unit-544forinit-2026-11-29/captures/FORINIT.out
+      docs/research/unit-544forinit-2026-11-29/forinit.mjs
+      docs/research/unit-545curedkey-2026-11-30/PRE-REGISTRATION.md
+      docs/research/unit-545curedkey-2026-11-30/captures/CUREDKEY.out
+      docs/research/unit-545curedkey-2026-11-30/captures/POSTHOC-COST.out
+      docs/research/unit-545curedkey-2026-11-30/curedkey.mjs
+      docs/research/unit-545curedkey-2026-11-30/posthoc-what-the-cure-costs.mjs
+feedback_argus_push_targ… (len 47)  → files 3 · of those under captures/ 1
+      docs/research/unit-638absorbedslugrecord-2026-12-17/PRE-REGISTRATION.md
+      docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs
+      docs/research/unit-638absorbedslugrecord-2026-12-17/captures/arm.out
+feedback_git_ls_tree_is_… (len 52)  → files 11 · of those under captures/ 4
+      docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-s7-open-item-is-NO-under-four-keys-and-your-floor-claim-is-now-measured-7-of-your-86-left-with-no-declared-block-2026-12-17.md
+      docs/operations/memory-merge.mjs
+      docs/research/unit-466reasontok-2026-11-15/PRE-REGISTRATION-A.md
+      docs/research/unit-635nofieldbucket-2026-12-16/captures/posthoc-1.txt
+      docs/research/unit-636whowrotetheunaddressedentry-2026-12-16/captures/ARM.out
+      docs/research/unit-638absorbedslugrecord-2026-12-17/PRE-REGISTRATION.md
+      docs/research/unit-638absorbedslugrecord-2026-12-17/RESULTS.md
+      docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs
+      docs/research/unit-638absorbedslugrecord-2026-12-17/captures/arm.out
+      docs/research/unit-639theeightinbashcommands-2026-12-17/captures/posthoc-3.out
+      docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs
+feedback_a_reached_thres… (len 79)  → files 2 · of those under captures/ 1
+      docs/research/unit-639theeightinbashcommands-2026-12-17/captures/arm.out
+      docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs
+${firstMine}${ZZ}… (len 17)  → files 2 · of those under captures/ 1
+      docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs
+      docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/arm.out
+${firstMine}${String.fro… (len 58)  → files 1 · of those under captures/ 0
+      docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs
+
+====================================================================================================
+(4) VERDICTS — one per registered prediction, each scoped to the cell under it
+====================================================================================================
+rows with a definition: 13  ·  files with none: 8
+  origin  TYPED 10 · ASSEMBLED 3 · OTHER 0
+  egress  UNREDACTED 4 · TRUNCATED 3 · NOT-PRINTED 6 · UNKNOWN-FIELD 0
+
+P3 AS REGISTERED — I registered >= 1 TYPED full literal.
+   10 of 13 definition rows type the needle whole. A typed literal is in the FILE,
+   so its plant predates its own gate's run — the Write that created the driver carried it.
+
+P4 REFUTED AGAINST ME — I registered unredacted >= truncated-or-unprinted.
+   UNREDACTED 4 vs TRUNCATED+NOT-PRINTED 9. The ORDERING is the claim, not a ratio.
+
+P6 AS REGISTERED — I registered >= 1 driver OTHER than unit-639's arm with its needle in a committed capture.
+   8 such driver(s). unit-639 is an instance of a pattern, not the pattern.
+
+P5 DESCRIPTIVE — reported in (3), no direction was registered, no verdict is claimed.
+
+====================================================================================================
+(5) LIMITS — what this capture cannot support
+====================================================================================================
+- Source and committed captures ONLY. This driver does NOT walk the transcript corpus, so it
+  cannot speak to how many times any needle is in the corpus. Theseus's 4 is HIS figure.
+- The population is a FLOOR keyed on three spellings. A decoy named otherwise is invisible here.
+- `egress` keys on an interpolation inside a print call on ONE line. A needle printed by being
+  pushed into an array that is printed later is NOT seen — direction: UNDER-counts UNREDACTED,
+  which works AGAINST P4, so P4 passing is not an artefact of that blindness.
+- A TYPED row whose literal is a FIXTURE quoting someone else's needle is counted as typed.
+  The (2) table prints every def line so a reader can tell those apart; this driver does not.
