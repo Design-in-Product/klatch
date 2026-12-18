@@ -47,8 +47,15 @@ function spanOf(name) {
 function lineOf(re, what) {
   const m = src.match(re);
   if (!m) throw new Error(`REFUSED: ${what} not found in the frozen cell`);
-  if (src.match(new RegExp(re.source, re.flags.replace('m', '') + 'g')).length !== 1) {
-    throw new Error(`REFUSED: ${what} matches more than once — an ambiguous cut is not a cut`);
+  // DEFECT OF MINE, caught by the first run crashing rather than by reading it: the first version of
+  // this guard built the counting regex as `re.flags.replace('m','') + 'g'`, which drops the very
+  // flag that makes `^`/`$` mean line-start/line-end. The pattern then anchored to string start,
+  // matched nothing, and `.length` threw on null — a uniqueness guard that crashed instead of
+  // counting. Fixed by KEEPING `m` and ADDING `g`; committed before the extractor's first
+  // successful run, so no artifact in this unit was produced by the broken version.
+  const all = src.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'));
+  if (!all || all.length !== 1) {
+    throw new Error(`REFUSED: ${what} matches ${all ? all.length : 0} times, not once — an ambiguous cut is not a cut`);
   }
   return m[0];
 }
