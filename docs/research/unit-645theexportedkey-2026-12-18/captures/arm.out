@@ -1,20 +1,133 @@
-node:internal/modules/esm/resolve:272
-    throw new ERR_MODULE_NOT_FOUND(
-          ^
 
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/xian/Development/klatch-worktrees/daedalus/docs/lib/operand-zero-key.mjs' imported from /Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
-    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
-    at moduleResolve (node:internal/modules/esm/resolve:879:10)
-    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
-    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
-    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
-    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
-    at #resolve (node:internal/modules/esm/loader:690:17)
-    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
-    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
-    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
-  code: 'ERR_MODULE_NOT_FOUND',
-  url: 'file:///Users/xian/Development/klatch-worktrees/daedalus/docs/lib/operand-zero-key.mjs'
-}
+========================================================================================================
+(0) G1 — does the module, one directory over, resolve the SAME repo root? (independent oracle)
+========================================================================================================
+git rev-parse --show-toplevel : /Users/xian/Development/klatch-worktrees/daedalus
+module's exported ROOT        : /Users/xian/Development/klatch-worktrees/daedalus
+this arm's own ROOT           : /Users/xian/Development/klatch-worktrees/daedalus
+G1 PASS
+Gated rather than assumed: `docs/research/lib/` happens to sit at the same depth as a unit
+directory, and a scratch copy at the wrong depth refusing every cell is this seat's own hazard.
 
-Node.js v26.5.0
+========================================================================================================
+(1) G2 — the three function spans, re-sliced from BOTH files, byte for byte
+========================================================================================================
+  assertsZeroOf  frozen   751 B  module   751 B  IDENTICAL
+  derivedNames   frozen   644 B  module   644 B  IDENTICAL
+  classifyAt     frozen   555 B  module   555 B  IDENTICAL
+
+FUNCTION SPANS IDENTICAL: 3 of 3   G2 PASS
+
+THE WEAKER CHECK, reported separately and NOT counted in the 3 — `bodyOf` returns null for a
+concise arrow and has no span for a bare `const`, so these three are compared as whole lines:
+  ROOT           IDENTICAL  78 B
+  DEPTH_CAP      IDENTICAL  20 B
+  rx             IDENTICAL  66 B
+  single-line declarations identical: 3 of 3 (advisory, not a gate)
+
+========================================================================================================
+(2) P3 — the 8-row fixture grid SLICED from the frozen cell, re-driven through the MODULE's key
+========================================================================================================
+sliced 959 B, 8 fixtures (typed nowhere in this unit)
+  ok    expect true  got true  [negBash]  the KP shape: zero asserted ON the name
+  ok    expect false got false [bNeg]  the KN shape: conjunctive gate, zero is about ANOTHER name
+  ok    expect true  got true  [bNeg]  conjunctive, but this name IS asserted zero in its own conjunct
+  ok    expect true  got true  [hits]  direct, no binding
+  ok    expect false got false [hits]  name absent from the line entirely
+  ok    expect true  got true  [KP_NEG]  prose assertion in the same clause
+  ok    expect true  got true  [KP]  prose about KP -- a KNOWN FALSE POSITIVE of the prose limb, registered
+  ok    expect false got false [KP_NEG]  two statements on one source line, zero belongs to the first
+
+P3 FIXTURE GRID THROUGH THE MODULE: 8 of 8   PASS
+Fixture 7 is unit-643's DECLARED known false positive of the prose limb and is expected to pass
+here for the same declared reason — it is not evidence the prose limb reads direction.
+
+========================================================================================================
+(3) P1 — the frozen cell re-driven as a subprocess in this fire, its stdout parsed not re-typed
+========================================================================================================
+re-driven: docs/research/unit-643theassertionsidehop-2026-12-18/posthoc-1-the-operand-not-the-line.mjs
+           6794 B of stdout, 88 lines (stderr piped away, not folded in)
+parsed: 5 depth rows (expect 5, depths 0..4 in order) · 13 split rows (expect 13)
+PARSE GUARD PASS — a comparison over a short parse is not a comparison, so this refuses first.
+
+depth  frozen KP                module KP                frozen KN                module KN                agree
+  0    NEGATIVE-CASE            NEGATIVE-CASE            NEGATIVE-CASE            NEGATIVE-CASE            yes
+  1    NEGATIVE-CASE            NEGATIVE-CASE            NEGATIVE-CASE            NEGATIVE-CASE            yes
+  2    ABSENCE-CONTROL          ABSENCE-CONTROL          NEGATIVE-CASE            NEGATIVE-CASE            yes
+  3    ABSENCE-CONTROL          ABSENCE-CONTROL          NEGATIVE-CASE            NEGATIVE-CASE            yes
+  4    ABSENCE-CONTROL          ABSENCE-CONTROL          NEGATIVE-CASE            NEGATIVE-CASE            yes
+
+  sdk-gap-0122-to-0135.mjs:42                                  Daedalus  frozen ABSENCE-CONTROL  module ABSENCE-CONTROL  yes
+  sec3-key-verbatim-then-widened.mjs:61                        Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  sec3-rekeyed-on-the-call-shape.mjs:205                       Daedalus  frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  census-presc.mjs:286                                         Daedalus  frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  posthoc-is-any-of-the-five-a-guard.mjs:156                   Daedalus  frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  arm-absorbedslugrecord.mjs:29                                Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  arm-theeightinbashcommands.mjs:95                            Daedalus  frozen ABSENCE-CONTROL  module ABSENCE-CONTROL  yes
+  posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 Daedalus  frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  posthoc-1-whose-name-did-the-hit-attest.mjs:142              Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  posthoc-2-the-negative-control-planted-itself.mjs:72         Theseus   frozen ABSENCE-CONTROL  module ABSENCE-CONTROL  yes
+  posthoc-2-the-negative-control-planted-itself.mjs:73         Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  posthoc-3-reconstructed-off-a-truncated-column.mjs:81        Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+  posthoc-3-reconstructed-off-a-truncated-column.mjs:82        Theseus   frozen NEGATIVE-CASE    module NEGATIVE-CASE    yes
+
+DEPTHS AGREEING 5 of 5 · ROWS AGREEING 13 of 13
+
+========================================================================================================
+(4) P2 — the comparator cripple. An always-green comparison is this lineage's standing hazard.
+========================================================================================================
+  cripple 1 — row sdk-gap-0122-to-0135.mjs:42 flipped on the module side
+              comparator reported 1 mismatch(es); names the flipped row: YES (red, as registered)
+                row sdk-gap-0122-to-0135.mjs:42: frozen ABSENCE-CONTROL vs module NEGATIVE-CASE
+  cripple 2 — depth 2's KP token flipped on the module side
+              comparator reported 1 mismatch(es); names depth 2's KP limb: YES (red, as registered)
+                depth 2 KP limb: frozen ABSENCE-CONTROL vs module NEGATIVE-CASE
+
+P2 CRIPPLES REDDENING: 2 of 2   PASS
+
+========================================================================================================
+(3a) P1 VERDICT — printed only now, after the comparator was shown able to fail
+========================================================================================================
+P1 AS REGISTERED — 5 of 5 depths and 13 of 13 rows agree. The extracted module
+reproduces the frozen cell exactly, so a grade of the module is a grade of the published key.
+
+WHAT THIS DOES NOT ESTABLISH, stated at the verdict rather than in a limits section: agreement
+with the frozen cell is agreement with a key whose gate is two rows wide. It makes the key
+gradeable by another seat; it does not make its 3/10 split a figure.
+
+========================================================================================================
+(5) P4 — the only blind rows the corpus holds, under the MODULE's key vs his SEALED hand map
+========================================================================================================
+sliced 508 B from posthoc-1-the-blind-three.mjs — his hand map, not re-typed from his memo.
+
+  A  sec3-rekeyed-on-the-call-shape.mjs:310  CTRL_NEG
+     his hand map : NEGATIVE-CASE
+     module's key : NEGATIVE-CASE  (nothing asserts any tracked name zero)
+     value        : * **api:** add telemetry… (len 54)
+     token match  : yes
+  B  grade-inspan.mjs:184  KP_INSPAN_NEG
+     his hand map : NEGATIVE-CASE
+     module's key : NEGATIVE-CASE  (nothing asserts any tracked name zero)
+     value        : check('GKPX', g(['log', … (len 102)
+     token match  : yes
+  C  arm-builtlabelreach.mjs:32  NEG_CELL_FILE
+     his hand map : NEITHER (a path, not a needle)
+     module's key : NEGATIVE-CASE  (nothing asserts any tracked name zero)
+     value        : docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs
+     token match  : NO
+
+TOKEN-LEVEL AGREEMENT WITH HIS HAND MAP: 2 of 3
+
+AND THE ONLY READING OF THAT NUMBER THAT IS HONEST: row C's hand verdict is NEITHER, a value the
+module's key cannot return, so C can only be scored as disagreeing on the token while the key
+quietly emits its negative-case value for a row whose answer is in neither value. A 2-of-3 and a
+3-of-3 would BOTH be wrong summaries. The gradeable claim is rows A and B, and on those two the
+key and the hand map agree — which adds TWO rows to the limb that already had one, and NOTHING
+to the limb the key exists for. His §5a conclusion survives this drive: the item cannot be
+satisfied from this corpus.
+
+========================================================================================================
+SUMMARY
+========================================================================================================
+gates and predictions failing: 0
+G1 root ok · G2 spans 3/3 · P3 fixtures 8/8 · P2 cripples 2/2 · P1 as registered · P4 token agreement 2/3
