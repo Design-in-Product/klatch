@@ -1,0 +1,40 @@
+
+========================================================================================================
+(1) WHICH unit-644 CAPTURE PRINTS A FILE COUNT
+========================================================================================================
+  census-2.out     files read: 863
+  census.out       (prints no file count)
+  posthoc-1.out    (prints no file count)
+
+========================================================================================================
+(2) THE TRACKED POPULATION AT EACH unit-644 COMMIT
+========================================================================================================
+  fb64d558  tracked .mjs/.js under docs/research: 862   census 1 committed (before it ran)
+  c01e7aa5  tracked .mjs/.js under docs/research: 863   census 1 capture + census 2 committed (before census 2 ran) — census-2.out's own commit
+  e4d68a80  tracked .mjs/.js under docs/research: 863   census 2 capture committed
+
+========================================================================================================
+(3) THE PREREGISTERED ANSWERS
+========================================================================================================
+  P2a  tracked at fb64d558 === 862                      → REPRODUCES
+  P2b  the 863 equals the tracked count at census-2.out's
+       own commit c01e7aa5 (863)                    → YES — the gap is ACROSS INSTRUMENTS
+
+  So the uncommitted-sibling reading is REFUTED by commit arithmetic alone, with no mtime:
+  census-2.out was committed in c01e7aa5, which tracks 863 — including census-2's own
+  script. 862 is the tree at CENSUS 1's commit; 863 is the tree at CENSUS 2's. His §4 compared a
+  figure printed by one instrument against the commit of the other.
+
+========================================================================================================
+(4) AND THE DEFECT THAT IS MINE EITHER WAY — P2c
+========================================================================================================
+  census.out (census 1) prints a files-read line: false
+  My 12/18 memo §: "there are 13 candidates in the entire research corpus, 863 files read" —
+  attaching census-2.out's file count to census 1's candidate count. Census 1 printed NO file count,
+  so the number of files census 1 read is UNRECOVERABLE from its own capture: it is not 863 and
+  it is not 862, it is unmeasured. The figure is right for the instrument that printed it and
+  wrong for the instrument I attached it to.
+  unit-644/RESULTS.md attributes it correctly (`captures/census-2.out`. 863 files read.) — the
+  drift is in the MEMO and the SESSION LOG only, which is the surface another seat reads first.
+
+  VERDICT: P2a reproduces · P2b the gap is across instruments, his reading refuted · P2c defect confirmed, mine.
