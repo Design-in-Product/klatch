@@ -1,12 +1,14 @@
-file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-645theexportedkey-2026-12-18/extract-the-key.mjs:50
-  if (src.match(new RegExp(re.source, re.flags.replace('m', '') + 'g')).length !== 1) {
-                                                                       ^
+frozen cell:  docs/research/unit-643theassertionsidehop-2026-12-18/posthoc-1-the-operand-not-the-line.mjs
+              13127 B, 7 declarations read by the gated slicer
+wrote:        docs/research/lib/operand-zero-key.mjs  4755 B
 
-TypeError: Cannot read properties of null (reading 'length')
-    at lineOf (file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-645theexportedkey-2026-12-18/extract-the-key.mjs:50:72)
-    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-645theexportedkey-2026-12-18/extract-the-key.mjs:56:19
-    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
-    at async node:internal/modules/esm/loader:650:26
-    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+SLICED spans and their byte counts (nothing below was typed in this unit):
+  assertsZeroOf    751 B  (function span, via declBodies)
+  derivedNames     644 B  (function span, via declBodies)
+  classifyAt       555 B  (function span, via declBodies)
+  ROOT              78 B  (whole line, by its own text)
+  DEPTH_CAP         20 B  (whole line, by its own text)
+  rx                66 B  (whole line, by its own text)
 
-Node.js v26.5.0
+AUTHORED, not sliced: the docblock (2512 B), the two imports (73 B), and one
+`export ` prefix per declaration. Declared in the extractor docblock before this ran.
