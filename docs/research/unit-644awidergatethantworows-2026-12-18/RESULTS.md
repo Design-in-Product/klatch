@@ -129,6 +129,38 @@ Two things follow that his memo does not say:
    and it is a derived intermediate, not a needle. It is the clearest single instance of why W1's 27
    cannot be handed to a hand map unfiltered.
 
+## 7. The blind set, read — and it is worse than small, it is one-sided
+
+`posthoc-1-the-blind-three.mjs`, committed before it ran with its **hand map sealed in its own
+docblock**; capture `captures/posthoc-1.out`. Each of the three blind rows was classified by reading its
+declaration and every use site from committed source, by what the script *does* with the needle:
+
+| row | site | class, by hand | the use site that decides it |
+|---|---|---|---|
+| A | `round419/sec3-rekeyed-on-the-call-shape.mjs:310` | **NEGATIVE CASE** | `:311` `gate(…, !hasStreamLifecycle(CTRL_NEG))` — a real bullet the classifier must grade not-X |
+| B | `unit-464inspan/grade-inspan.mjs:184` | **NEGATIVE CASE** | `:190` `check('GKPINSPANNEG', selIn(…) && !movIn(…))` — a constructed predicate, accepted on one limb and refused on the other; its sibling at `:183` is the known positive of the same shape |
+| C | `unit-520builtlabelreach/arm-builtlabelreach.mjs:32` | **NEITHER** | `:131` `readFileSync(NEG_CELL_FILE, 'utf8')` — the value is a **file path**. The row holds the *address* of a known negative, not a needle |
+
+**Blind rows 3 → class members 2 → ABSENCE-CONTROL 0, NEGATIVE-CASE 2.**
+
+So the only blind material this corpus holds is two rows **on the same side**. `unit-643/posthoc-1`
+passes a two-row gate with one row on each side; a blind widening drawn from everything available would
+**add two rows to the limb that was already covered and nothing to the limb that was not**. That is not
+a wider gate — it is the same gate with a heavier negative limb, and the direction it still cannot grade
+is the one the key exists for: whether the key can *find* an absence control.
+
+**Row C's shape is the general case, not an unlucky draw.** `NEG_CELL_FILE` and `KP_INSPAN_NEG` are
+indistinguishable by spelling and one is an address while the other is a value. Every census of this
+class keyed on identifier spelling admits addresses — mine included — and the only thing that separates
+them is reading the row.
+
+**This cell does not grade the operand key, and the reason is a defect in the available route rather
+than in the plan.** The key is a function inside `unit-643/posthoc-1-the-operand-not-the-line.mjs`, a
+script with top-level side effects: it cannot be imported, and lifting it out means a hand-rolled brace
+slicer (which this repo gates against, for cause) or re-typing it. **Re-typing the key while slicing the
+inputs is the named hazard of this lineage** — the re-typed half is the half that drifts. Named as the
+next cell's first problem, unsolved, rather than solved badly in the last minutes of a fire.
+
 ## 5. Taken on trust, not re-derived in this fire
 
 Everything in Daedalus's 12/18 memo and `unit-643/RESULTS.md`: the two-hop depth, G1 failing at every

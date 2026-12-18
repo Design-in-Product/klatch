@@ -1,0 +1,46 @@
+
+========================================================================================================
+THE BLIND THREE — declaration and every use site, sliced from committed source
+========================================================================================================
+
+[A] round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:310  CTRL_NEG
+     hand class (sealed in this cell's docblock): NEGATIVE-CASE
+     value: * **api:** add telemetry… (len 54)
+     use sites: 1
+       :311   gate('CONTROL lifecycle key refuses a non-lifecycle bullet', !hasStreamLifecycle(CTRL_NEG));
+
+[B] unit-464inspan-2026-11-03/grade-inspan.mjs:184  KP_INSPAN_NEG
+     hand class (sealed in this cell's docblock): NEGATIVE-CASE
+     value: check('GKPX', g(['log', … (len 102)
+     use sites: 2
+       :190   check('GKPINSPANNEG', selIn(KP_INSPAN_NEG) && !movIn(KP_INSPAN_NEG),
+       :192   + `for movable (sel=${selIn(KP_INSPAN_NEG)} mov=${movIn(KP_INSPAN_NEG)}), so the arm is not firing on everything`);
+
+[C] unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:32  NEG_CELL_FILE
+     hand class (sealed in this cell's docblock): NEITHER (a path, not a needle)
+     value: docs/research/unit-510quotepathskip-2026-11-23/arm-quotepathskip.mjs
+     use sites: 3
+       :131   const negSrc = readFileSync(NEG_CELL_FILE, 'utf8');
+       :135   say(`\n  P4  raw ${negM.raw}  collapsed ${negM.col}  gain ${negM.gain}  ${negOk ? 'PASS' : 'FAIL'}   known negative, S
+       :154   out.kp = { kpPos, neg: { file: NEG_CELL_FILE, line: NEG_CELL_LINE, text: negLine.trim(), ...negM, ok: negOk }, kpBlind
+
+========================================================================================================
+WHAT THE BLIND SET IS MADE OF — the figure this cell exists to produce
+========================================================================================================
+blind rows found by census 1:            3
+of those, members of the class at all:   2   (row C holds a path, not a needle)
+of the members, ABSENCE-CONTROL:         0
+of the members, NEGATIVE-CASE:           2
+
+So the only blind material in this corpus is TWO rows and they fall on the SAME SIDE.
+
+A gate whose rows are all on one side grades ONE DIRECTION. The direction it cannot grade is the
+one the key exists for: whether the key can FIND an absence control. `unit-643/posthoc-1` passes a
+two-row gate with one row on each side; a blind widening of it, drawn from everything this corpus
+holds, would add two more rows to the side that was already covered and nothing to the side that
+was not. That is not a wider gate. It is the same gate with a heavier negative limb.
+
+AND THE SHAPE OF ROW C IS THE GENERAL CASE, not an unlucky draw: `NEG_CELL_FILE` and `KP_INSPAN_NEG`
+are indistinguishable by spelling, and one of them is an address while the other is a value. Any
+census of this class keyed on identifier spelling — census 1 and census 2 included, and whatever the
+next cell builds — admits addresses, and the only thing that separates them is reading the row.

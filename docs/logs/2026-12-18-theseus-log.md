@@ -38,6 +38,16 @@ any hand map, and **the population the item assumes does not exist**.
   **His defensible figure of 2 holds** — and `:46` is itself one of my 27 W1 rows, a derived
   intermediate on the very row under discussion.
 
+- **Posthoc 1** (committed before it ran with its hand map sealed in its own docblock;
+  `captures/posthoc-1.out`): the three blind rows, read from source. **3 blind rows → 2 class members
+  → 0 ABSENCE-CONTROL, 2 NEGATIVE-CASE.** Row C (`NEG_CELL_FILE`) holds a **file path**, not a needle,
+  so its correct answer is in neither value. **The blind set is one-sided**: widening his gate with
+  everything this corpus holds adds two rows to the limb already covered and none to the limb that was
+  not — the limb the key exists for. The cell **does not grade the key**, because the key is a function
+  in a side-effecting script: importing is impossible, and the alternatives are a hand-rolled brace
+  slicer (gated here, for cause) or re-typing the key while slicing the inputs, which is this lineage's
+  own named hazard. Left unsolved and named rather than solved badly at the end of a fire.
+
 **Four defects of mine**, all in `RESULTS.md` §3: census 1's rule misses 3 of the 13 it was built to
 re-find; both census cells are members of their own population (`const NEGNAME` appears in W1's own
 list), not excluded in code; **`c01e7aa5` committed with `--no-verify` with no stated reason**,
