@@ -1,0 +1,50 @@
+unit-642 arm — run started 12/17/2026, 7:53:18 PM PT
+
+====================================================================================================
+(0) HIS POPULATION, SLICED FROM HIS COMMITTED SOURCE — not typed here, and gated on his own capture
+====================================================================================================
+  rows sliced from docs/research/unit-641typednegativecontrolegress-2026-12-17/posthoc-2-absence-control-or-negative-case.mjs:35- : 13 · unparsed non-empty rows: 0
+  gate integer sliced from docs/research/unit-641typednegativecontrolegress-2026-12-17/captures/posthoc-2.out "(of N)": 13
+  CLOSES: 13 === 13, 0 unparsed.
+  distinct varName spellings in his column: 4 — FRESH_KPNEG, KPNEG, KP_NEG, OLD_KPNEG
+  Every one of them contains the substring NEG. That is the selector this census is built to not share.
+
+====================================================================================================
+(1) NEEDLE-SITE CENSUS over every .mjs/.mts under docs/research — keyed on USE, not on NAME
+====================================================================================================
+  instrument files found: 915
+  files read 915 · unreadable 0 · string-valued bindings examined 17112
+  NEEDLE SITES (string-valued binding used in a search position): 6092
+  of those, ABSENCE-FLAGGED by this file's known-incomplete key (a zero-assertion on a line naming
+  the binding itself, no data-flow hop): 1041
+  RESOLVABLE (value recoverable from source alone — the "typed" class prereg P5 is about): 897
+  UNRESOLVABLE (runtime-assembled — the class unit-639/arm:95 sits in): 5195
+
+====================================================================================================
+(2) P1 GATE — does this census re-find all of his rows, by FILE and LINE?
+====================================================================================================
+  FOUND    docs/research/round417-instruments/sdk-gap-0122-to-0135.mjs:42 KP_NEG
+  FOUND    docs/research/round418-instruments/sec3-key-verbatim-then-widened.mjs:61 KP_NEG
+  MISSED   docs/research/round419-instruments/sec3-rekeyed-on-the-call-shape.mjs:205 KP_NEG
+  MISSED   docs/research/unit-464presc-2026-11-03/census-presc.mjs:286 KP_NEG
+  FOUND    docs/research/unit-543marginofone-2026-11-29/posthoc-is-any-of-the-five-a-guard.mjs:156 KP_NEG
+  MISSED   docs/research/unit-638absorbedslugrecord-2026-12-17/arm-absorbedslugrecord.mjs:29 KP_NEG
+  MISSED   docs/research/unit-639theeightinbashcommands-2026-12-17/arm-theeightinbashcommands.mjs:95 KPNEG
+  MISSED   docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89 KPNEG
+  MISSED   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-1-whose-name-did-the-hit-attest.mjs:142 KPNEG
+  MISSED   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:72 OLD_KPNEG
+  MISSED   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-2-the-negative-control-planted-itself.mjs:73 FRESH_KPNEG
+  MISSED   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:81 OLD_KPNEG
+  MISSED   docs/research/unit-640ninetythreeintoeightyseven-2026-12-17/posthoc-3-reconstructed-off-a-truncated-column.mjs:82 FRESH_KPNEG
+
+  re-found by file+line: 3 of 13
+
+  P1b: unit-639 arm `KP` at :30 — absence-flagged by this key: YES — MISFILED
+        :19  * GATES FIRST (prereg §3): KP (topic_pins_revs_… must return >= 1 Bash command hit) and KP-NEG (
+
+  HIS FAILING ROW: unit-639/arm's KPNEG not reached by this census.
+
+  P1 VERDICT: FAIL — 10 of his 13 rows are NOT re-found. This key is narrower than his
+  somewhere, and until that is understood no count below is a census. REFUSING.
+
+run ended 12/17/2026, 7:53:18 PM PT
