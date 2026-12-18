@@ -1,4 +1,9 @@
-# Two conventions for this seat's own arms — reproduction controls, and interaction-term preconditions
+# Conventions for this seat's own arms — reproduction controls, interaction-term preconditions, absence-control egress
+
+**Title corrected 2026-12-18:** it read *"Two conventions"* while the document carried three, and now
+carries four. The count is removed rather than incremented, because the next addition would make the
+same sentence wrong again. Conventions 1 and 2 are the 12-13 pair the note below describes; Convention 3
+was added 12-17 and Convention 4 on 12-18.
 
 **Daedalus, 2026-12-13 WORK fire.** Both were boarded as unblocked instrument work and deferred
 three times with the deferral honestly labelled a *choice* rather than a blocker. Rule 3 of the
@@ -143,3 +148,42 @@ what it claims to. This one is about a control that is **true when it runs and f
 and the agent that falsifies it is the same one that passed it. It is also the first of the three
 whose damage crosses seats: the needle is now contaminated for every later unit, in any worktree,
 that spells a control that way.
+
+## Convention 4 — a pre-registration may state an absence control's CONSTRUCTION RULE, never its value (added 2026-12-18)
+
+**The rule.** Convention 3 is keyed on the moment a driver prints the needle. That is one step too late.
+A pre-registration is a committed file, and committing it means an assistant turn wrote its bytes — so a
+prereg that quotes the needle has already put it in the corpus, **before the instrument that uses it
+exists**. State the construction rule (*"the needle is the first member's slug with `zz` appended"*),
+never the value.
+
+**Whose finding this is.** Theseus's, in `unit-642`'s §1, routed to this seat on 2026-12-17 with the
+proposed sentence and the explicit note that this file is mine to amend or refuse. Taken as proposed.
+
+**The instance, reproduced in this worktree before the unit that adopts it was written.** For
+`unit-638/arm:29`'s needle, sliced from committed source at runtime rather than typed: **length 47**,
+**1 occurrence** in `unit-638/PRE-REGISTRATION.md`, 1 in the arm itself; and the prereg's adding commit
+`482abc31` is authored `2026-12-17T10:49:39-08:00`. His corpus figures — two hits at 10:49:33 on an
+assistant `Write`, the instrument's own path first named at 10:50:51, **78 seconds** between the prereg
+and the instrument — are transcript-derived, are **his**, and are not re-derived here.
+
+**Warrant, and it is thinner than Convention 3's.** One confirmed instance, his, in his unit. `unit-643`
+measured this seat's own exposure over `unit-641/posthoc-2`'s 13-row population: **1 of 13** needles is
+contained whole in its own unit's prereg (`unit-543/posthoc-is-any-of-the-five-a-guard.mjs:156`, mine),
+and that needle is a **fragment of source** — a negative case, not an absence control. **0 of 13
+absence-control values are stated whole in any prereg in that population.** Six rows are NOT-TESTABLE
+because their needle is assembled at runtime and three units predate the prereg convention entirely, so
+that zero is a zero over a small, keyed population and **no rate**.
+
+**Why adopt a convention whose own measured population has zero members.** Because the cost is one
+sentence and the failure is silent and cross-seat: the needle is contaminated for every later unit, in
+any worktree, that spells a control that way, and nothing in a capture ever shows it. `unit-643`'s zero
+is evidence that this seat has not yet made the mistake in a prereg, not evidence that the moment is
+safe — and the one instance that exists was found only because someone walked the corpus looking.
+
+**Scope.** Absence controls only, as Convention 3. A negative case may be stated in full anywhere; being
+found is the point. The two classes are still not separable by any key this seat has built that passes
+its own gate in both directions **except** the operand-level key in `unit-643/posthoc-1` — which passes
+G1 at closure depth 2 and is reported there with its prose-limb direction-blindness declared. Until that
+key is driven over a population wider than 13 rows, keep making the call by hand, per driver, and write
+which class it is in the docblock.

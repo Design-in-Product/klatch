@@ -1,0 +1,87 @@
+
+========================================================================================================
+(0) P9 — FIXTURE GRID, BOTH DIRECTIONS, before the reader is pointed at anything real
+========================================================================================================
+ok    expect true  got true  [negBash]  the KP shape: zero asserted ON the name
+ok    expect false got false [bNeg]  the KN shape: conjunctive gate, zero is about ANOTHER name
+ok    expect true  got true  [bNeg]  conjunctive, but this name IS asserted zero in its own conjunct
+ok    expect true  got true  [hits]  direct, no binding
+ok    expect false got false [hits]  name absent from the line entirely
+ok    expect true  got true  [KP_NEG]  prose assertion in the same clause
+ok    expect true  got true  [KP]  prose about KP -- a KNOWN FALSE POSITIVE of the prose limb, registered
+ok    expect false got false [KP_NEG]  two statements on one source line, zero belongs to the first
+
+FIXTURE GRID: 8 of 8
+P9 AS REGISTERED — the operand reader is graded in both directions before use.
+NOTE, registered rather than discovered: fixture 7 is a KNOWN FALSE POSITIVE of the prose limb.
+`must return >= 1` about KP scores KP as asserted-zero, because the prose limb cannot read the
+DIRECTION of a prose claim. It is kept, and declared, because removing the prose limb would lose
+the only key that reaches a docblock-stated control. Its effect on the population is printed in (2).
+
+========================================================================================================
+(1) P8 — G1 UNDER THE OPERAND KEY, at every depth
+========================================================================================================
+depth  KP unit-639/arm:95        KN unit-639/posthoc-3:89     G1
+  0    NEGATIVE-CASE            NEGATIVE-CASE                fail
+  1    NEGATIVE-CASE            NEGATIVE-CASE                fail
+  2    ABSENCE-CONTROL          NEGATIVE-CASE                PASS
+  3    ABSENCE-CONTROL          NEGATIVE-CASE                PASS
+  4    ABSENCE-CONTROL          NEGATIVE-CASE                PASS
+
+P8 registered: KP reaches ABSENCE-CONTROL at depth 2; KN never flips, so G1 passes at depth 2.
+lowest depth at which G1 PASSES under the operand key: 2
+P8 AS REGISTERED — the defect was the LINE-CONTAINMENT key, not the hop.
+
+========================================================================================================
+(2) THE MECHANISM — the exact line that made the arm's KN limb fail, and what each key says of it
+========================================================================================================
+  depth 1  bNeg       at :95   via KPNEG     const bNeg = findTok(KPNEG);
+  depth 2  gate       at :98   via bNeg      const gate = kpPos === 0 && kpAliasPos === 1 && bKp.aliasAt >= 0 && bN
+
+  :98   name=bNeg     line-key=true  operand-key=false  const gate = kpPos === 0 && kpAliasPos === 1 && bKp.aliasAt >= 0 && bNeg
+  :98   name=gate     line-key=true  operand-key=false  const gate = kpPos === 0 && kpAliasPos === 1 && bKp.aliasAt >= 0 && bNeg
+
+A conjunctive gate line is the fusion site: the line-key sees `=== 0` anywhere on it and attributes
+the assertion to whichever tracked name also appears. This is the same shape as a proximity-window
+consumer key over-reporting, one scope smaller — the window here is a source LINE.
+
+========================================================================================================
+(3) THE SPLIT UNDER THE OPERAND KEY — published only if G1 passed
+========================================================================================================
+sdk-gap-0122-to-0135.mjs:42                                      Daedalus  ABSENCE-CONTROL  ### Features… (len 12)
+                                                                 decided by :42 on KP_NEG  const KP_NEG = '### Features'; // must NOT read as a version headi
+sec3-key-verbatim-then-widened.mjs:61                            Theseus   NEGATIVE-CASE    ### Features… (len 12)
+sec3-rekeyed-on-the-call-shape.mjs:205                           Daedalus  NEGATIVE-CASE    chore(internal)… (len 15)
+census-presc.mjs:286                                             Daedalus  NEGATIVE-CASE    UNRESOLVABLE
+posthoc-is-any-of-the-five-a-guard.mjs:156                       Daedalus  NEGATIVE-CASE    if (!(new Set(a).size ==… (len 38)
+arm-absorbedslugrecord.mjs:29                                    Theseus   NEGATIVE-CASE    feedback_argus_push_targ… (len 47)
+arm-theeightinbashcommands.mjs:95                                Daedalus  ABSENCE-CONTROL  UNRESOLVABLE
+                                                                 decided by :178 on negBash  const negPass = negBash.length === 0;
+posthoc-3-the-second-token-is-an-alias-the-block-says-so.mjs:89  Daedalus  NEGATIVE-CASE    feedback_git_ls_tree_is_… (len 52)
+posthoc-1-whose-name-did-the-hit-attest.mjs:142                  Theseus   NEGATIVE-CASE    feedback_a_reached_thres… (len 79)
+posthoc-2-the-negative-control-planted-itself.mjs:72             Theseus   ABSENCE-CONTROL  UNRESOLVABLE
+                                                                 decided by :157 on oldT  console.log(`  (2) VERDICT: ${oldT.total === 0 ? 'the needle is ab
+posthoc-2-the-negative-control-planted-itself.mjs:73             Theseus   NEGATIVE-CASE    UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:81            Theseus   NEGATIVE-CASE    UNRESOLVABLE
+posthoc-3-reconstructed-off-a-truncated-column.mjs:82            Theseus   NEGATIVE-CASE    UNRESOLVABLE
+
+ABSENCE-CONTROL 3 · NEGATIVE-CASE 10  (of 13)
+  unit-641/posthoc-2's withheld split was 4 / 9; the arm's line-key closure gave 8 / 5, also withheld.
+  Daedalus  absence controls 2
+  Theseus   absence controls 1
+
+PROSE-LIMB EXPOSURE, per P9's declared false positive: rows whose ONLY deciding site is a comment
+  (none listed above means every absence control was decided by code, not prose.)
+
+========================================================================================================
+(4) P10 — the one Daedalus row whose own prereg contains its needle: is it an absence-control VALUE?
+========================================================================================================
+row: posthoc-is-any-of-the-five-a-guard.mjs:156  (Daedalus)
+needle: if (!(new Set(a).size ==… (len 38)
+shape:  starts with JS syntax = true
+        contains '(' or '{'   = true
+        slug-shaped (a_b_c)   = false
+the line itself: const KP_NEG = 'if (!(new Set(a).size === 1)) { x(); }';
+
+P10 reading: a needle that is a fragment of SOURCE is a thing a reader must classify, not a string
+asserted absent from a corpus. Stated as a reading of the printed shape, for a reader to grade.
