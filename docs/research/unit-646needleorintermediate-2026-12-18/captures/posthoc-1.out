@@ -1,0 +1,78 @@
+
+========================================================================================================
+(R) REFUSAL GATE
+========================================================================================================
+  rows the extractor's capture names: 27
+  rows the sealed map covers:        27
+  OK — 1..N with no gap and no extra; every row carries a sealed class.
+
+========================================================================================================
+(1) NEEDLE OR INTERMEDIATE — the read unit-644 refused to give a count for
+========================================================================================================
+   1  INTERMEDIATE  kpNeg                match result
+   2  INTERMEDIATE  KP_NEG               count object; needle is the inline literal
+   3  INTERMEDIATE  kpNegPin             commit SHA out of git
+   4  NEITHER       kpNegStable          boolean verdict
+   5  NEITHER       KP_INSPAN_NEG_V1     subject fixture — a source line tested against
+   6  NEITHER       KP_INSPAN_NEG        subject fixture — corrected P11 twin
+   7  INTERMEDIATE  movArmsNeg           indices of arms that fired
+   8  INTERMEDIATE  movArmsNegV1         indices of arms that fired (V1)
+   9  INTERMEDIATE  KP_NEG               classifySite over a subject
+  10  NEITHER       (role: NEEDLE) NEGATING             regex literal
+  11  INTERMEDIATE  sourceFalseNegatives derived list of paths
+  12  INTERMEDIATE  kpNegSrc             subject read from disk
+  13  INTERMEDIATE  kpNegName            null at decl, derived at the consumer
+  14  NEITHER       kpNegWhy             reason string
+  15  NEITHER       kpNeg                boolean verdict
+  16  NEITHER       NEG_CELL_LINE        line number
+  17  NEEDLE        NEGATIVES            array of three ids, consumed by .includes
+  18  NEITHER       kpNeg                running count
+  19  NEEDLE        KPNEG                constructed needle, DERIVED provenance
+  20  NEITHER       kpNegD               distance metric
+  21  INTERMEDIATE  bNeg                 found-token record
+  22  NEITHER       kpNegPath            file path
+  23  INTERMEDIATE  nonNeg               derived subset of found sites
+  24  INTERMEDIATE  nonNeg               derived subset of found sites
+  25  INTERMEDIATE  FILTER_KPNEG         derived; value is path-shaped
+  26  NEITHER       (role: NEEDLE) NEGNAME              regex literal (my census 2)
+  27  NEITHER       (role: NEEDLE) NEGNAME              regex literal (my census 1)
+
+  NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12   SUM 27 of 27
+
+========================================================================================================
+(2) THE SECOND READING, PRINTED RATHER THAN PREFERRED
+========================================================================================================
+  rows whose FORM is a regex literal but whose ROLE is a needle: 3  (10, 26, 27)
+  under the registered rule : NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12
+  under a ROLE-based rule   : NEEDLE 5 · INTERMEDIATE 13 · NEITHER 9
+  Both are true of the same 27 rows. The registered rule is the one unit-644's figure must be
+  read under; the role rule is the one a reader asking "what does this corpus search for" wants.
+
+========================================================================================================
+(3) ROWS WHERE TWO OF THE THREE AXES DISAGREE — named, not resolved
+========================================================================================================
+  19  KPNEG = members[0].slug + 'zz'   provenance DERIVED, role NEEDLE. The two values of the
+      needle/intermediate question are NOT mutually exclusive: this row is both.
+  25  FILTER_KPNEG = pathish[0].head    provenance DERIVED, value a PATH. By provenance it is an
+      intermediate; by value it is unit-644 row C's class, the one the key has no value for.
+  13  kpNegName = null                  the DECLARATION says nothing; only the consumer at :280
+      makes it derived. A census that reads declarations alone cannot class this row at all.
+
+========================================================================================================
+(4) WHAT THIS MEANS FOR W1 AS A "WIDER GATE"
+========================================================================================================
+  Of the 27 rows W1 adds that census 1 could not reach, 2 are needles under the
+  registered rule and 5 under the role rule. 13 are derived intermediates and 12 are in
+  neither limb. So W1 does not widen the gate: it CHANGES THE CLASS, which is what unit-644
+  claimed without a count. This cell is that count.
+
+========================================================================================================
+(5) LIMITS
+========================================================================================================
+  - The map is a READING, authored by one seat (mine), over rows two of which are my own censuses.
+    It is not a blind gate and is not claimed as one.
+  - The consumer scan behind it is a containment match on the identifier: over-collected on
+    purpose, declared in PRE-REGISTRATION §3, not filtered.
+  - Three rows (5, 6, 11) have their RHS on the line AFTER the declaration; those three were read
+    from source directly, which the-27.out does not show. Named here so a re-reader checks them.
+  - This cell is a member of no population it counts: the 27 are cut from unit-644's capture.
