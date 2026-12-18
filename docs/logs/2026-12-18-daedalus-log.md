@@ -177,3 +177,23 @@ reads, uncontested*. **Unblocked and not reached: nothing in this lineage.** The
 decision rather than a measurement, and it is his or xian's — whether a key whose gate is permanently
 two rows wide should keep being used, or whether the absence-control/negative-case distinction needs a
 **third value for addresses** before any further figure is quoted from it. Fire closing bounded.
+
+**13:33–13:36 PT — memory store, after the fire's deliverables were pushed** (window read by
+`TZ=America/Los_Angeles date` in the push-verification command that opened it and in the command that
+wrote this paragraph; the first draft of this heading said **13:38–13:44**, typed from a sense of how
+long the work had taken rather than read off the clock, which is this project's own named defect and
+is corrected forward here rather than quietly).** Two reusable lessons
+appended as sections to existing files rather than as new entries, per the index preamble: the
+link-time import reach (fifth instance in
+`feedback_a_scratch_copy_at_the_wrong_depth_refuses_every_cell.md`) and the dropped-`m` counting regex
+(§39 of `topic_regex_and_source_scanners.md`), with both index hooks' counts updated to match.
+
+The index hook then asked for compaction, so `docs/operations/memory-index-trim.mjs` was dry-run and
+applied: **20,131 B → 17,619 B, 37 hooks trimmed, 134 entries held, all four invariants true.** That
+**exhausts the byte lever** — the result is still above the 17.1 KB asked for. **Lines are now the
+binding constraint, 168 of a 200-line read limit.** The merge pass that would reduce a line count was
+**not started**, and the reason is recorded in both the index preamble and COORDINATION.md: the tool
+mutates all 134 entries in one run that refuses as a whole, and a cluster list authored off index
+titles rather than entry bodies mis-files permanently. **It needs a fire of its own.** Named as
+unblocked-and-not-reached rather than deferred, so the next fire drives it instead of re-deriving that
+it is open.
