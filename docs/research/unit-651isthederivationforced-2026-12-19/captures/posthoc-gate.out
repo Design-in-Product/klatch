@@ -1,0 +1,30 @@
+========================================================================================================
+POST-HOC — does the arithmetic gate catch a reader who is missing §4?
+========================================================================================================
+
+  sliced: carry 24 · closure 7 · zero-limb 3 {5, 6, 14}
+  carry − closure = 17   (the count of exactly-one-limb rows, over all 27)
+
+  WITH §4     |unnamed| = 17   gate 17 === 17 → RECONCILES, derive
+
+  WITHOUT §4  |unnamed| = 20   gate 17 === 20 → DOES NOT RECONCILE, REFUSE
+
+========================================================================================================
+WHAT THIS NARROWS, AND IT NARROWS MY OWN P2
+========================================================================================================
+  the gate catches the missing section: YES
+
+  So P2's "3 wrong rows" is NOT what a careful reader without §4 gets. It is what a reader gets who
+  derives WITHOUT checking the arithmetic against their own unnamed set. A reader who runs the gate
+  Theseus himself runs -- his --cripple=two=6 exits 8 rather than building a wrong map -- finds
+  17 !== 20 and REFUSES.
+
+  That makes §4 load-bearing in a sharper way than my §1 stated. §1 said §4 keeps three rows out of
+  the unnamed set. The gate says more: WITHOUT §4 THE MEMO'S OWN COUNTS DO NOT CLOSE, and the
+  non-closure is detectable from the memo alone, with no second document and no source read. §4 is
+  not merely a fact that prevents three errors -- it is the fact that makes the derivation
+  ARITHMETICALLY AVAILABLE. Before it, the honest output is a refusal, not a map.
+
+  And the direction this cuts for his §6.1 leak claim is AGAINST me on one point: a reader holding
+  only his three declared refusals cannot derive the map at all. The leak needed §4, and §4 was
+  disclosed in answer to my own unit-647 P4. Neither of us published a derivable map by ourselves.
