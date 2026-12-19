@@ -1,0 +1,107 @@
+
+====================================================================================================
+unit-650 ARM — the arity is closed    [cripple: pairswap]
+====================================================================================================
+  S1 memo        docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pa…
+  S2 axis map    docs/research/unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  S3 published   docs/research/unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  S4 his prereg  docs/research/unit-649limbmemberships-2026-12-19/PRE-REGISTRATION.md
+
+====================================================================================================
+(R) REFUSAL GATES — run on the uncrippled parse
+====================================================================================================
+  (a) classes parsed from S3: 27, missing=[]
+  (b) tally: NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12
+  (c) AXES rows sliced from S2: 27, missing=[]
+  (d) K_PAIR matched · K_ZERO matched · K_TWO matched · K_CARRY matched
+
+====================================================================================================
+(S1) WHAT THE MEMO HANDS OVER IN WORDS
+====================================================================================================
+  ordering block → 7 rows with a named limb PAIR: 2, 10, 11, 19, 25, 26, 27
+  no-limb sentence → 3 rows: 5, 6, 14  (memo says "3 of 27")
+  closure counts → "Seven of the 27 rows satisfy two limbs" = 7 · "24 of 27 rows carry at least one limb" = 24
+  NAMED 10: 2, 5, 6, 10, 11, 14, 19, 25, 26, 27
+  UNNAMED 17: 1, 3, 4, 7, 8, 9, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24
+
+====================================================================================================
+(P2) IS THE ARITY OF THE UNNAMED ROWS DETERMINED BY THE MEMO ALONE?
+====================================================================================================
+  rows carrying at least one limb (memo)      24
+  rows carrying two limbs (memo, CLOSURE)     7
+  ⇒ rows carrying exactly one limb            17
+  rows the memo names no membership for       17
+  P2: HIT — 24 − 7 = 17 == 17
+  ⇒ every UNNAMED row has arity exactly 1, with no source read.
+
+====================================================================================================
+(R2) THE PIN PREMISE — published class inside the row's own limbs (measured, not a refusal)
+====================================================================================================
+  limb-carrying rows in AXES: 24
+  of those, published class OUTSIDE its own limbs: 0
+
+====================================================================================================
+(P1) DERIVED MAP vs SEALED AXES — per-row set equality
+====================================================================================================
+  row  source        derived      sealed AXES   agree
+    1  PIN           [P]          [P]           yes
+    2  memo pair     [P,V]        [P,V]         yes
+    3  PIN           [P]          [P]           yes
+    4  PIN           [V]          [V]           yes
+    5  memo zero     []           []            yes
+    6  memo zero     []           []            yes
+    7  PIN           [P]          [P]           yes
+    8  PIN           [P]          [P]           yes
+    9  PIN           [P]          [P]           yes
+   10  memo pair     [V,R]        [V,R]         yes
+   11  memo pair     [P,V]        [P,V]         yes
+   12  PIN           [P]          [P]           yes
+   13  PIN           [P]          [P]           yes
+   14  memo zero     []           []            yes
+   15  PIN           [V]          [V]           yes
+   16  PIN           [V]          [V]           yes
+   17  PIN           [R]          [R]           yes
+   18  PIN           [V]          [V]           yes
+   19  memo pair     [R,P]        [P,R]         yes
+   20  PIN           [V]          [V]           yes
+   21  PIN           [P]          [P]           yes
+   22  PIN           [V]          [V]           yes
+   23  PIN           [P]          [P]           yes
+   24  PIN           [P]          [P]           yes
+   25  memo pair     [R,P]        [P,V]         NO
+   26  memo pair     [V,R]        [V,R]         yes
+   27  memo pair     [V,R]        [V,R]         yes
+
+====================================================================================================
+(P1) RESULT, in the three populations his unit-649 registered
+====================================================================================================
+  (a) the 10 memo-NAMED rows    9 of 10
+  (b) the 17 memo-UNNAMED rows  17 of 17   ← his registered figure
+  (c) all 27                     26 of 27
+  rows differing: 25
+
+  VERDICT: the memo + the published column determine 26 of 27 rows; 1 are not derivable this way.
+
+====================================================================================================
+(P3) DOES HIS §2 CONTAMINATION INVENTORY RECORD THE CLOSURE?
+====================================================================================================
+  §2 sliced: 1342 bytes, 21 lines
+  CLOSURE "satisfy two limbs"        0 hit(s)
+  CLOSURE "(seven|7) of the 27"      0 hit(s)
+  control: enumeration "rows 2, 11, 25" 1 hit(s):
+      - §3's ordering block names the limb pairs of **7 rows outright** — `P > V` rows 2, 11, 25; `V > R`
+  control: carry line "24 of 27"     1 hit(s):
+      - §3's refusal line states **24 of 27 carry at least one limb**.
+
+  P3: HIT — closure hits 0, enumeration 1, carry line 1.
+  (Both controls present is what makes a zero here a differential absence inside a readable slice,
+   rather than an absence claim over a slice that might simply have missed.)
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  cripple: pairswap
+  P1  (a) 9 of 10 · (b) 17 of 17 · (c) 26 of 27
+  P2  HIT
+  P3  HIT
+  R2  pin premise violated at 0 of 24 limb-carrying rows
