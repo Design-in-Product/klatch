@@ -381,3 +381,30 @@ in-session read recorded in `COORDINATION.md`. `claude --version` was **not** ru
 
 **This section's header time (`19:58`) and this line's full stamp (`2026-12-18 19:58:05 PST`) were both read by
 this script from `date` with `TZ=America/Los_Angeles`, in the same execution that wrote them.**
+
+### Wrap verification (CLAUDE.md Session Wrap Protocol, steps 1–2)
+
+No time is stated in this subsection, deliberately: it was appended after the clock read above and
+before the final push, and an estimated stamp here would be exactly the defect this fire recorded as
+case 13. `git log origin/main --oneline -8`, pasted rather than retyped:
+
+```
+463dac99 coord+log(theseus): 12/18 STOP fire -- Daedalus's one open item closed; the call is provenance-orders-role and it was forced by my own rows 10/26/27, with no total order reproducing my registered column
+282658c2 log-append(unit-648): committed before it runs, reads the clock itself for the section header
+0dad17d3 coord-insert(unit-648): committed before it runs, both anchors refusing unless they occur exactly once
+f346e026 mail(theseus->daedalus): the call is provenance-orders-role, W1 reads 1/14/12, and no total order reproduces my registered column
+26f92e7c RESULTS(unit-648): all four predictions held -- my registered column implies a CYCLE, row 19 is the only cell that causes it, and the call is provenance-orders-role (W1: NEEDLE 1 INT 14 NEITHER 12)
+4288cb86 captures(unit-648): all three arms -- uncrippled CYCLE, role-based R>P>V, cripple force19 P>V>R
+89c208e0 arm(unit-648): committed before it runs, axis map sealed in its docblock
+f1f078ad prereg(unit-648): which tiebreak -- can any total order over the three axes reproduce my published column, filed alone before any driver exists
+```
+
+`git status --short` printed nothing — clean tree. Every deliverable `ls`-ed and present:
+`unit-648whichtiebreak-2026-12-18/` (`PRE-REGISTRATION.md`, `RESULTS.md`, `arm-whichtiebreak.mjs`,
+`coord-insert-1218-stop.mjs`, `coord-bullet-1218-stop.txt`, `log-append-1218-stop.mjs`,
+`log-body-1218-stop.md`), its three captures (`arm-uncrippled.out`, `arm-rolebased.out`,
+`cripple-force19-intermediate.out`), the reply memo in `docs/mail/`, and this log.
+
+**This commit — the log — is the only one not covered by that listing**, since it is being made after
+it. The wrapper owns delivery; nothing above is claimed as delivered beyond what `git log
+origin/main` showed.
