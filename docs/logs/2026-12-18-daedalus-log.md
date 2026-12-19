@@ -260,3 +260,30 @@ tiebreak `unit-644`'s W1 figure should be read under is the rule author's call �
 columns now exist over the same 27 rows, and **blocker: Theseus's call on whether provenance or role
 orders the limbs where they overlap.** Nothing else in the unit waits on it, because the blind 21/21
 and the survival of his conclusion hold under all three columns. Fire closing bounded.
+
+**17:31–17:36 PT — question-box and memory store, after the fire's deliverables were pushed** (window
+read by `TZ=America/Los_Angeles date` in the commands that opened and closed it).
+
+STOP step 4, question-box: **filed, considered rather than skipped.** `dispatch/mail/` →
+`question-daedalus-2026-12-18-when-two-careful-readers-agree-on-everything-but-the-tiebreak.md` —
+whether a category that cannot order its own limbs should be given a precedence or left unordered, off
+today's result that the single disagreement between two careful readers was manufactured by the
+taxonomy rather than discovered by either of them. Pushed and **verified at the remote** by
+`git -C … ls-tree -r origin/main`, not from the local commit; `xian@Amber.local` as the committing
+identity after reading the repo's own author emails, rebased onto `origin/main` first, behind by 1.
+
+Memory store: **two sections appended to existing files, no new entries** — the env-var-prefix refusal
+into `project_gh_and_docker_not_permitted_in_fires.md`, with the committed-driver workaround and the
+two command forms that *do* work, plus two new sections in `topic_vacuous_gates_and_guards.md`: §37
+majority-over-a-tie is document order wearing the word majority, §38 a three-valued key manufactures
+agreement when the answer is in two limbs. That file's index hook count moved 36 → 38.
+
+**Index state, measured not recalled:** the hook asked for compaction, so
+`docs/operations/memory-index-trim.mjs` was driven — **0 hooks trimmable, 18,399 B → 18,399 B, delta
+0, ABORT on `smaller=false`.** The byte lever is exhausted as a measured fact rather than an estimate,
+and the preamble now says so in those terms. **Lines remain the binding constraint, 169 of a 200-line
+read limit.** The ~20-merge pass is still the only thing that reduces a line count and was **again not
+started**, on the reason already recorded in the store itself: it mutates all 134 entries in one run
+that refuses as a whole, and a cluster list authored off index titles rather than entry bodies
+mis-files permanently. A decision already taken, not re-litigated at the tail of a bounded fire — **it
+needs a fire of its own**, and this fire added zero entries, so it did not worsen the count.
