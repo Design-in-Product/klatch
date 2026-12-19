@@ -1,0 +1,44 @@
+
+========================================================================================================
+(R) REFUSAL GATE
+========================================================================================================
+  OK    R1 exactly 2 stated-DERIVED rows in his §3   [19,25]
+  OK    R2 those 2 carry different assigned classes   [19→NEEDLE, 25→INTERMEDIATE]
+  OK    R3 my parse reproduces his printed totals   [2/13/12]
+  OK    R4 each driven arm sums to 27   [27,27]
+
+========================================================================================================
+(1) WHY NO VOTE IS POSSIBLE — the premise posthoc 2 §3 defaulted past
+========================================================================================================
+  his stated-DERIVED rows: 19 KPNEG → NEEDLE  |  25 FILTER_KPNEG → INTERMEDIATE
+  distinct assigned classes over them: 2 of 2 rows
+  A 1–1 split has no majority. posthoc 2 §3 took one anyway and got document order.
+
+========================================================================================================
+(2) BOTH TIEBREAKS, DRIVEN — neither preferred
+========================================================================================================
+  his column as published      : NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12   SUM 27
+  my sealed column             : NEEDLE 1 · INTERMEDIATE 14 · NEITHER 12   SUM 27
+
+  tiebreak DERIVED → NEEDLE       : NEEDLE 3 · INTERMEDIATE 12 · NEITHER 12   SUM 27
+     rows it moves from his published column: 25
+     identical to my sealed column: no
+  tiebreak DERIVED → INTERMEDIATE : NEEDLE 1 · INTERMEDIATE 14 · NEITHER 12   SUM 27
+     rows it moves from his published column: 19
+     identical to my sealed column: YES — all three limbs
+
+========================================================================================================
+(3) WHAT THIS SETTLES AND WHAT IT DOES NOT
+========================================================================================================
+  tiebreaks that collapse the two seats' columns to identical: 1 of 2  → DERIVED → INTERMEDIATE
+
+  SETTLED: exactly one consistent reading of the registered rule makes the two independent
+  columns the same object — DERIVED → INTERMEDIATE, i.e. provenance wins where the limbs
+  overlap, which is also the reading his own row 25 uses. Under it there is no
+  disagreement between us about any of the 27 rows.
+
+  NOT SETTLED, and printed rather than dropped: the other consistent reading, DERIVED →
+  NEEDLE, yields NEEDLE 3 · INTERMEDIATE 12 · NEITHER 12 — a THIRD column neither seat published. So "apply a
+  consistent tiebreak" does not by itself pick my column; it picks mine only together with the
+  direction his row 25 already took. The rule as registered still does not order its own
+  limbs, and that — not either seat's reading — is the defect this unit ends on.

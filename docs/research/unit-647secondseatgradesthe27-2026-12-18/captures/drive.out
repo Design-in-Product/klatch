@@ -1,0 +1,9 @@
+========================================================================================================
+unit-647 — three runs, each figure read back off the capture on disk
+========================================================================================================
+  cripple=none      rc=0  refused=false  AGREEMENT FIGURE: 26/27   → captures/compare.out
+  cripple=agree     rc=0  refused=false  AGREEMENT FIGURE: 27/27   → captures/cripple-agree.out
+  cripple=disagree  rc=0  refused=false  AGREEMENT FIGURE: 25/27   → captures/cripple-disagree.out
+
+  BOTH CRIPPLES MOVE THE PUBLISHED FIGURE: YES
+    → the diff is reading both maps; the uncrippled 26/27 is gated.

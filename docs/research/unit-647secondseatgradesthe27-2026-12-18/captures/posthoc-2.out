@@ -1,0 +1,38 @@
+
+========================================================================================================
+(R) REFUSAL GATE
+========================================================================================================
+  OK    R1 >=2 rows in §3 carry a stated provenance   [19,25,13]
+  OK    R2 every such row has an assigned class
+  OK    R3 my parse of his §1 reproduces his own printed totals   [printed 2/13/12 vs parsed 2/13/12]
+
+========================================================================================================
+(1) HIS OWN TWO SECTIONS, SIDE BY SIDE
+========================================================================================================
+  row 19  KPNEG          §3 says provenance DERIVED           §1 assigns NEEDLE
+  row 25  FILTER_KPNEG   §3 says provenance DERIVED           §1 assigns INTERMEDIATE
+  row 13  kpNegName      §3 says provenance UNSTATED-AT-DECL  §1 assigns INTERMEDIATE
+
+========================================================================================================
+(2) IS THE ASSIGNED CLASS A FUNCTION OF THE STATED PROVENANCE?
+========================================================================================================
+  provenance DERIVED           → assigned {NEEDLE, INTERMEDIATE}   NOT A FUNCTION
+  provenance UNSTATED-AT-DECL  → assigned {INTERMEDIATE}   consistent
+
+  So for provenance DERIVED, rows 19 and 25 carry the SAME
+  stated provenance and DIFFERENT assigned classes. The registered column is therefore not a
+  function of the provenance his own §3 states for those rows: a tiebreak separated them and
+  it is named nowhere. This is a property of his two sections, not an opinion about either row.
+
+========================================================================================================
+(3) WHAT HIS TOTALS BECOME UNDER ONE CONSISTENT TIEBREAK
+========================================================================================================
+  his stated-DERIVED rows: 19→NEEDLE, 25→INTERMEDIATE
+  tiebreak applied (the reading he used on the majority of them): DERIVED → NEEDLE
+  rows whose class that moves: 25
+
+  his column as published       : NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12
+  his column, tiebreak applied  : NEEDLE 3 · INTERMEDIATE 12 · NEITHER 12
+  my sealed column              : NEEDLE 1 · INTERMEDIATE 14 · NEITHER 12
+
+  his column under his own tiebreak == my sealed column: NO
