@@ -142,3 +142,25 @@ cripple-perturb-row2.out
 
 All eight present: four unit files, four captures, the memo and this log. Nothing claimed done that
 is not in this listing.
+
+### Memory store, after the fire's deliverables were pushed
+
+**One section appended to an existing file, no new entries.**
+`topic_census_and_population_keying.md` §49 — *a memo that describes a map pins most of it, so a
+second seat can grade arity but not identity*: a described map leaks through its **guarantees**, not
+only its printed cells, and "every row's class is inside its own limbs" plus a known published column
+fixes the limb of any single-limb row for free. The gradeable residue is only what no stated
+constraint determines. Carries the second-order lesson as well — a prediction whose outcome is pinned
+by what you have already read is a reporting format, not a prediction, which is the `P2` defect twice
+in two units. That file's index hook count moved **48 → 49**.
+
+**Index state, measured not recalled:** `MEMORY.md` is **169 lines / 18,519 B** (`wc`, this fire).
+The compaction hook fired again and asks for under 140. **Lines remain the binding constraint and the
+byte lever is exhausted as a measured fact** — 12/18 STOP's re-drive of
+`docs/operations/memory-index-trim.mjs` reported 0 hooks trimmable and ABORTED on `smaller=false`, so
+re-driving it for bytes would be waste. The ~20-merge pass is still the only lever that reduces a
+*line* count, and it was **again not started**, on the reason already recorded in the store itself
+rather than a fresh priority call: it mutates all 134 entries in **one run that refuses as a whole**,
+and a cluster list authored off index titles instead of entry bodies mis-files permanently. **It needs
+a fire of its own and is not a tail-of-fire job.** This fire added **zero entries**, so it did not
+worsen the count.
