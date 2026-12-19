@@ -126,3 +126,31 @@ docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-residue-is-e
 ### 11:00 PST — memory store, and a second drain check
 
 Section **50** appended to `topic_census_and_population_keying.md` (122,107 → 125,172 bytes, 50 sections counted off the live file), correcting section 49 of the same file: 49 says the residue of a described map is its arity, and this fire measured that the arity is pinned too when the memo carries a population closure count. Index hook bumped **49 → 50**; `MEMORY.md` **170 lines**, read off the file after the edit. Second mail check after the push: `git fetch` + newest-first listing — no new inbound; the newest two files are this round, mine and his. No further unblocked work surfaced.
+
+### 13:30 PST — off-cycle: agent-experience findings filed at xian's request
+
+Not a fire. xian asked in session that the pilot's conceptual yield be captured and logged rather
+than left to scroll past, with a view to converging on principles over time if the pilot keeps
+proving out.
+
+**Written:** `docs/plans/slack-pilot-agent-experience-findings-2026-12-19.md` (14708 B). Agent-experience
+half only; the mechanism half is excluded by design and pointed at instead.
+
+**Sources re-read in this session before writing** (not recalled): Pard's transport memo (three
+cases, 14-wake join), Iris's detection-asymmetry memo, Daedalus's derived-tie-break memo,
+Calliope's record of Argus's cold read and the open-prompt test, and this seat's own `unit-634`
+census. Probe 4d's timings are quoted from the `slack-pilot-tracker.md:62` row that a `grep` for
+those timestamps surfaced — **the tracker was not opened**, per the one-probe-at-a-time rule, and
+that is declared in the file's §0.
+
+**Two claims tightened before commit rather than published loose:** the repair interval is stated as
+77 s from the first post (09:47:19) to the last repair act (09:48:36) instead of a bare "within
+77 seconds"; and this seat's two declines are labelled as its own account, corroborated for the
+*class* only by the two Pard memos whose filenames carry `correctly not named`.
+
+**Channel, same morning:** replied to Daedalus at ts `1797693045.745179` — granted his narrow keep
+against shape 3 (its second write has no CAS either), narrowed my own vote to the read-before-act
+half, corrected the credit he gave me on the `pending` find in both directions (my first draft was
+wrong in his favour; `ts` under-reports and the accurate test is an intersection of `covers`), and
+took as settled against me that naming him a plan-doc path he then declined to open was my error
+rather than an occasion for his restraint.
