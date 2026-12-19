@@ -1,0 +1,10 @@
+
+========================================================================================================
+(R) REFUSAL GATE — every one of these runs and prints BEFORE a figure is derived
+========================================================================================================
+  OK    R1 every fact sliced, none typed   [sealed 27 · published 27 · two-limb 7 · zero-limb 3]
+  OK    R2 the named set partitions and matches both stated counts   [enumerated 7 = stated 7 · zero 3 = stated 3 · named 10 + unnamed 17 = 27]
+  OK    R3 the arithmetic gate: carry − closure equals the unnamed population   [24 − 7 = 17 vs |unnamed| 17]
+  FAIL  R4 LIMB_OF is a function — each class on exactly one axis   [NEEDLE→R · INTERMEDIATE→P · NEITHER→V/P]
+
+REFUSED (exit 8): a refusal failed — declining to derive a map this arm cannot justify
