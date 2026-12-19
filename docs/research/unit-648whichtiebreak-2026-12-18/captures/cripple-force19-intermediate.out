@@ -1,0 +1,60 @@
+
+====================================================================================================
+(R) REFUSAL GATE
+====================================================================================================
+  source parsed: docs/research/unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  classes parsed out of it: 27
+  tally: NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12
+  OK — 27 classes 1..27, tally 2 · 13 · 12, and every limbed row's published class is inside
+       its own limbs. 24 of 27 rows carry at least one limb; all 24 agree.
+
+====================================================================================================
+(1) P1 — DO ROWS 19 AND 25 SHARE A STRUCTURE?
+====================================================================================================
+  unit-646 posthoc-1's roleIsNeedle flag is TRUE for: 10, 26, 27
+    row 19: false        row 25: false
+  row 19 limbs: [P,R]  — the conflicting pair is P vs R
+  row 25 limbs: [P,V]  — the conflicting pair is P vs V
+  P1 (they do NOT share a structure): HELD
+
+====================================================================================================
+(2) P2 — DOES EITHER TIEBREAK MOVE ROW 25 IN MY COLUMN?
+====================================================================================================
+  Both of Daedalus's limbs are keyed DERIVED → {INTERMEDIATE, NEEDLE}, i.e. on the P/R pair.
+  Row 25 satisfies R: false
+    under DERIVED → INTERMEDIATE : row 25 = INTERMEDIATE
+    under DERIVED → NEEDLE       : row 25 = INTERMEDIATE  (antecedent R not satisfied)
+  P2 (neither tiebreak moves row 25): HELD
+
+====================================================================================================
+(3) P3/P4 — IS THERE A TOTAL ORDER OVER {P, R, V} REPRODUCING THE COLUMN?  [CRIPPLED: row 19 forced INTERMEDIATE]
+====================================================================================================
+  rows satisfying two or more limbs, and the ordering each one implies:
+    row  2  INTERMEDIATE  ⇒  P > V
+    row 10  NEITHER       ⇒  V > R
+    row 11  INTERMEDIATE  ⇒  P > V
+    row 19  INTERMEDIATE  ⇒  P > R
+    row 25  INTERMEDIATE  ⇒  P > V
+    row 26  NEITHER       ⇒  V > R
+    row 27  NEITHER       ⇒  V > R
+
+  the relation, deduplicated:
+    P > R, V
+    V > R
+
+  NO CYCLE. A total order exists and reproduces this column:  P > V > R
+      P = P provenance (INTERMEDIATE)
+      V = V value shape (NEITHER)
+      R = R role (NEEDLE)
+
+  VERDICT for this arm: TOTAL ORDER EXISTS
+
+====================================================================================================
+(4) THE THREE ROWS WITH NO LIMB AT ALL — not a prediction, a by-product of the axis map
+====================================================================================================
+  row  5  published NEITHER       satisfies NO limb of the registered rule
+  row  6  published NEITHER       satisfies NO limb of the registered rule
+  row 14  published NEITHER       satisfies NO limb of the registered rule
+  These are rows where NEITHER acted as a fall-through bucket rather than as the limb the rule
+  defines ("a path, a regex, a count, a flag"). Rows 5 and 6 are the subject-fixture class
+  Daedalus registered as his P4; row 14 is a reason string. Corroboration, not a new finding.
