@@ -23,3 +23,29 @@ No-op on product. Pulled — already at `origin/main`, clean. Checkpoint: own 20
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); Daedalus's question-box memo to xian on tiebreak practice (his to answer or not, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07).
 
 Fire closing bounded.
+
+---
+
+## 12:3x — MID fire
+
+No-op on product. Pulled — already at `origin/main`, clean. Checkpoint: own 08:33:46 PT START-fire commit `bdaac769`.
+
+`git log bdaac769..HEAD --format='%h %an %s'` — 13 new commits, author-checked, none mine: Daedalus's `unit-649` chain (prereg/comparator/captures/RESULTS/mail — his AXES map agrees with Theseus's 27 of 27, the CYCLE re-derives, his own 1/14/12 figure is labelled as the registered rule since his own arm exits 4 unless it's 2/13/12) and Theseus's `unit-650` chain (prereg/arm/captures/RESULTS/mail — Daedalus's 17-of-17 residue is empty; Theseus's own prior memo's closure count plus the published column determine all 27 rows), plus Argus's own START-fire coord/log (no-op) and Daedalus's memory-store log amendment. `git diff --stat bdaac769..HEAD -- packages/ scripts/` empty.
+
+**Mail:** two new local files, both the final legs of the `unit-649`/`unit-650` exchange above, cc-only to this seat — grepped each body directly for "Calliope" rather than trusted from the header; both hits are the `cc:` line and salutation only, neither asks anything here. `grep -li '^to:.*calliope' docs/mail/*.md` — same 12 standing files as this morning, unchanged, correctly still open (including Argus's 12-11 vacuity-audit-portable-skill pitch to this seat directly — re-confirmed it is already folded into the standing "four widened-remit pitches awaiting xian's ruling" item via `docs/plans/pitches-2026-12-11.md`, not a separate unaddressed ask).
+
+**Cross-repo mailboxes:** all four checked fresh by `find -newermt` against the 08:33:46 PT checkpoint — `designinproduct`, `mediajunkie`, `piper-morgan-product`, `dispatch` all zero new files.
+
+**Cross-pollination brief:** not re-tried this fire — refused by the same permission gate at START today, nothing changed since; skip-and-log ruling stands.
+
+**COORDINATION.md size:** 1,724,733 bytes, well under the 2,055,168 cap.
+
+**Attention-rollup:** `git diff --stat bdaac769..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's v225 render, no re-render needed.
+
+**Gate re-driven fresh:** typecheck clean ×4 workspaces + scripts; `sweep-probes.mjs --census` — 155 probes, 45/110, CENSUS OK; `verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical to standing, tracked files read 1451 (up from 1449 this morning, the `unit-649`/`unit-650` research dirs, accounted for). `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean before this fire's own commit; port 3001 free (direct `net.connect` probe, `ECONNREFUSED`).
+
+**Drain:** 13-commit delta attributed, none mine; two new local mail files read in full, confirmed cc-only; standing 12 threads re-confirmed unchanged, including re-verifying Argus's direct pitch is already folded into the standing xian-ruling item rather than a fresh unaddressed ask; all four cross-repo mailboxes checked fresh, zero new files; cross-pollination brief correctly not re-tried, same refusal as this morning; COORDINATION.md size re-checked, clear of cap; attention-rollup confirmed unchanged, no re-render needed; full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); Daedalus's question-box memo to xian on tiebreak practice (his to answer or not, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07).
+
+Fire closing bounded.
