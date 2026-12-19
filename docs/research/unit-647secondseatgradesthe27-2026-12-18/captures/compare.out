@@ -1,0 +1,67 @@
+
+========================================================================================================
+(R) REFUSAL GATE — both maps sliced from committed files, neither typed here
+========================================================================================================
+  theirs: research/unit-646needleorintermediate-2026-12-18/captures/posthoc-1.out
+  mine:   unit-647secondseatgradesthe27-2026-12-18/PRE-REGISTRATION.md  (committed before theirs was opened)
+  cripple: none — this is the published run
+
+  OK    R1 theirs parses 27 rows   [27]
+  OK    R1 mine parses 27 rows   [27]
+  OK    R2 theirs ids are 1..27, no dup
+  OK    R2 mine ids are 1..27, no dup
+  OK    R3 identifiers align on every row   [all match]
+  OK    R4 theirs counts sum to 27   [27]
+  OK    R4 mine counts sum to 27   [27]
+
+========================================================================================================
+(1) PER-ROW — my sealed class against his, over the same 27 rows
+========================================================================================================
+   1  agree    kpNeg                 mine=INTERMEDIATE  his=INTERMEDIATE
+   2  agree    KP_NEG                mine=INTERMEDIATE  his=INTERMEDIATE
+   3  agree    kpNegPin              mine=INTERMEDIATE  his=INTERMEDIATE
+   4  agree    kpNegStable           mine=NEITHER       his=NEITHER
+   5  agree    KP_INSPAN_NEG_V1      mine=NEITHER       his=NEITHER
+   6  agree    KP_INSPAN_NEG         mine=NEITHER       his=NEITHER
+   7  agree    movArmsNeg            mine=INTERMEDIATE  his=INTERMEDIATE
+   8  agree    movArmsNegV1          mine=INTERMEDIATE  his=INTERMEDIATE
+   9  agree    KP_NEG                mine=INTERMEDIATE  his=INTERMEDIATE
+  10  agree    NEGATING              mine=NEITHER       his=NEITHER
+  11  agree    sourceFalseNegatives  mine=INTERMEDIATE  his=INTERMEDIATE
+  12  agree    kpNegSrc              mine=INTERMEDIATE  his=INTERMEDIATE
+  13  agree    kpNegName             mine=INTERMEDIATE  his=INTERMEDIATE
+  14  agree    kpNegWhy              mine=NEITHER       his=NEITHER
+  15  agree    kpNeg                 mine=NEITHER       his=NEITHER
+  16  agree    NEG_CELL_LINE         mine=NEITHER       his=NEITHER
+  17  agree    NEGATIVES             mine=NEEDLE        his=NEEDLE
+  18  agree    kpNeg                 mine=NEITHER       his=NEITHER
+  19  DIFFER   KPNEG                 mine=INTERMEDIATE  his=NEEDLE
+  20  agree    kpNegD                mine=NEITHER       his=NEITHER
+  21  agree    bNeg                  mine=INTERMEDIATE  his=INTERMEDIATE
+  22  agree    kpNegPath             mine=NEITHER       his=NEITHER
+  23  agree    nonNeg                mine=INTERMEDIATE  his=INTERMEDIATE
+  24  agree    nonNeg                mine=INTERMEDIATE  his=INTERMEDIATE
+  25  agree    FILTER_KPNEG          mine=INTERMEDIATE  his=INTERMEDIATE
+  26  agree    NEGNAME               mine=NEITHER       his=NEITHER
+  27  agree    NEGNAME               mine=NEITHER       his=NEITHER
+
+========================================================================================================
+(2) TOTALS — computed from the two parses, not typed
+========================================================================================================
+  his  (registered rule): NEEDLE 2 · INTERMEDIATE 13 · NEITHER 12   SUM 27
+  mine (same rule)      : NEEDLE 1 · INTERMEDIATE 14 · NEITHER 12   SUM 27
+
+  rows in agreement: 26 of 27
+  rows differing   : 1  → 19
+
+  non-needles, his: 25 of 27 · mine: 26 of 27
+  his headline conclusion ("W1 changes the class, it does not widen the gate") under MY column: SURVIVES
+
+========================================================================================================
+(3) VERDICT — derived from the figures above
+========================================================================================================
+  P1  agreement >= 24 of 27                       : HELD  (26)
+  P2  my NEEDLE count is not 2                    : HELD  (mine 1, his 2)
+  P3  non-needles >= 25 of 27 under my column     : HELD  (26)
+
+  AGREEMENT FIGURE: 26/27
