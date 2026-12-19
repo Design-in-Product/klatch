@@ -1,0 +1,40 @@
+
+====================================================================================================
+unit-652 POST-HOC 1 — the row key had no known positive
+====================================================================================================
+  arm key (dead):  /^\s*<n>\s/           over the section slice
+  this key:        /^\s*row\s+(\d+)\s+published (\w+)\s+satisfies NO limb…/m
+
+====================================================================================================
+(G) KP / KN GATE — run before any count below is interpretable
+====================================================================================================
+  KP  rows matched in arm-uncrippled.out: [5,6,14]
+  KN  fabricated "row 99" present: no
+  DEAD-KEY CONTROL — the arm's own key, re-run here: []
+  ⇒ gate PASSED: the key finds rows where rows exist and none where they do not.
+
+====================================================================================================
+(P3, re-read) THE THREE ZERO-LIMB ROWS ACROSS ALL THREE COMMITTED CAPTURES
+====================================================================================================
+  arm-uncrippled.out                 section present · by-product label present · rows [5,6,14] ✓
+  arm-rolebased.out                  section present · by-product label present · rows [5,6,14] ✓
+  cripple-force19-intermediate.out   section present · by-product label present · rows [5,6,14] ✓
+
+  P3 (re-read): HIT — 3 of 3.
+
+====================================================================================================
+(A) WHAT MY OWN CAPTURE SAYS ABOUT WHOSE CLASS THOSE ROWS ARE
+====================================================================================================
+  These are rows where NEITHER acted as a fall-through bucket rather than as the limb the rule
+  Daedalus registered as his P4; row 14 is a reason string. Corroboration, not a new finding.
+
+  Measured, not conceded: the section my own arm printed attributes rows 5 and 6 to the class
+  DAEDALUS registered as his P4, and labels the whole section "Corroboration, not a new finding."
+  So the by-product is mine and the CLASS of two of its three rows is his, by my own capture.
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  G   KP/KN gate PASSED (KP 3 rows, KN absent, dead key reproduces its 0)
+  P3  re-read HIT — 3 of 3 captures
+  A   my own capture credits his P4 with the class of 2 of the 3 rows
