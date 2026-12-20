@@ -1,0 +1,79 @@
+
+====================================================================================================
+(a) KNOWN POSITIVE FOR THE RE-KEY, held before this post-hoc was written
+====================================================================================================
+  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  is mine, driven 2026-12-19, and its exit-6 / exit-8 refusals were PUBLISHED by me this morning.
+  Under the registered clause 3 it scores "no gate". If the re-key below does not pick it up, the
+  re-key is dead too and this post-hoc reports nothing.
+
+====================================================================================================
+(b) RE-KEYED — a refusal gate over >=1 document-derived fact (arity 1 counted, not excluded)
+====================================================================================================
+    —    gates=1 (perFact 1 · fused 0)  idents=1  unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+        @66 arity 1 [all]  if (!all || all.length !== 1) throw new Error(`REFUSED: ${what} matches ${all ? all.length
+  REKEY  gates=2 (perFact 2 · fused 0)  idents=2  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+        @49 arity 1 [m]  if (!m) throw new Error(`REFUSED: ${what} not found in the frozen cell`);
+        @58 arity 1 [all]  throw new Error(`REFUSED: ${what} matches ${all ? all.length : 0} times, not once — an amb
+  REKEY  gates=1 (perFact 1 · fused 0)  idents=2  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+        @45 arity 1 [all]  if (!all || all.length !== 1) throw new Error(`REFUSED: ${what} matches ${all ? all.length
+  REKEY  gates=1 (perFact 1 · fused 0)  idents=2  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+        @87 arity 1 [all]  if (!all || all.length !== 1) throw new Error(`REFUSED: ${what} matches ${all ? all.length
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-646needleorintermediate-2026-12-18/coord-insert-1218-work.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-646needleorintermediate-2026-12-18/posthoc-2-whose-863-and-against-which-tree.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-647secondseatgradesthe27-2026-12-18/drive-the-three-runs.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=1  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-648whichtiebreak-2026-12-18/coord-insert-1218-stop.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=0  unit-648whichtiebreak-2026-12-18/log-append-1218-stop.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=4  unit-649limbmemberships-2026-12-19/compare-the-memberships.mjs
+  REKEY  gates=2 (perFact 1 · fused 1)  idents=8  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+        @91 arity 4 [mPair, mZero, mTwo, mCarry]  if (!mPair || !mZero || !mTwo || !mCarry) { console.error('REFUSED (d): a registered key o
+        @95 arity 1 [mTwo]  if (TWO === undefined) { console.error(`REFUSED (e): K_TWO word "${mTwo[1]}" unknown`); pr
+    —    gates=0 (perFact 0 · fused 0)  idents=5  unit-651isthederivationforced-2026-12-19/derive-forced.mjs
+    —    gates=0 (perFact 0 · fused 0)  idents=3  unit-651isthederivationforced-2026-12-19/posthoc-does-the-gate-catch-it.mjs
+  REKEY  gates=1 (perFact 1 · fused 0)  idents=4  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+        @68 arity 1 [mZero]  if (!mZero) { console.error('REFUSED (R0-pre): S1 carries no no-limb sentence to doctor');
+  REKEY  gates=1 (perFact 1 · fused 0)  idents=3  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+        @45 arity 1 [kpSec]  if (kpRows.length === 0 || kn) { console.error('REFUSED (G): the key has no known positive
+
+====================================================================================================
+(c) THE TWO FIGURES SIDE BY SIDE
+====================================================================================================
+  REGISTERED  FUNCKEY (guard must name >=2 facts) : 1 of 22   [derive-the-map.mjs]
+  RE-KEYED    gate over >=1 fact                  : 6 of 22
+      perFact 2 · fused 0   unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+      perFact 1 · fused 0   unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+      perFact 1 · fused 0   unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+      perFact 1 · fused 1   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+      perFact 1 · fused 0   unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+      perFact 1 · fused 0   unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+
+====================================================================================================
+(d) WHAT THE REGISTERED KEY WAS ACTUALLY SELECTING FOR
+====================================================================================================
+  known positive arm-whichgaterefuses.mjs:
+      gates 1, ALL of arity 1 : true
+      picked up by the re-key : YES
+  subject derive-the-map.mjs:
+      gates 2, fused 1, perFact 1
+
+  VERDICT : CONFIRMED — the registered key selected on FUSION, not on the presence of a refusal gate.
+            The one file in 22 it matched is the one whose gate CANNOT say which fact failed.
+            The arms it scored as gateless refuse per fact and can name the failure.
+
+====================================================================================================
+(e) WHAT THIS POST-HOC DOES NOT DO
+====================================================================================================
+  1. It does NOT replace the registered P3. FUNCKEY 1 of 22 stands as published in RESULTS.md.
+  2. It does NOT show the method has wider reach. A per-fact refusal gate is not a declared KEY
+     LIST — it is N separate guards. Whether a mail-free reader can recover a source fact from
+     N scattered guards as cheaply as from one printed list is NOT measured here and is the
+     question this post-hoc leaves open.
+  3. Its own clause 1 is still `readFileSync` and its idents are still read by regex, so it
+     inherits every source-shape blindness the prereg declared. Unchanged, not cured.

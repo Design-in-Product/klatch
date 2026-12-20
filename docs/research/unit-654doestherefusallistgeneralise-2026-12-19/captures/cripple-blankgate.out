@@ -1,0 +1,112 @@
+
+====================================================================================================
+(a) POPULATION — enumerated live from the filesystem, not typed
+====================================================================================================
+  unit dirs matching /^unit-6(4[5-9]|5[0-2])/: 8
+    unit-645theexportedkey-2026-12-18
+    unit-646needleorintermediate-2026-12-18
+    unit-647secondseatgradesthe27-2026-12-18
+    unit-648whichtiebreak-2026-12-18
+    unit-649limbmemberships-2026-12-19
+    unit-650thearityisclosed-2026-12-19
+    unit-651isthederivationforced-2026-12-19
+    unit-652whichgaterefuses-2026-12-19
+  .mjs files at depth 2: 22
+  live count 22 — matches his registered population exactly
+  subject present, all 3 prereg known-negatives present
+
+  sha256(subject on disk) = 644853dd6cf2c7da… (11558 B)
+  CRIPPLE blankgate applied IN MEMORY: 11558 B -> 11041 B, sha256 52b85e869778ca46…  (disk untouched)
+
+====================================================================================================
+(b) PER-FILE EVIDENCE — printed for all 22 so a second seat can re-grade any cell without re-running
+====================================================================================================
+     —      —   unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+      readsDoc=true  matchIdents=1 [all]
+      gate: none naming >=2 facts
+     —      —   unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+      readsDoc=true  matchIdents=2 [m, all]
+      gate: none naming >=2 facts
+     —      —   unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+      readsDoc=true  matchIdents=2 [all, m]
+      gate: none naming >=2 facts
+     —      —   unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+      readsDoc=true  matchIdents=2 [all, m]
+      gate: none naming >=2 facts
+     —      —   unit-646needleorintermediate-2026-12-18/coord-insert-1218-work.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-646needleorintermediate-2026-12-18/posthoc-2-whose-863-and-against-which-tree.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-647secondseatgradesthe27-2026-12-18/drive-the-three-runs.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+      readsDoc=true  matchIdents=1 [body]
+      gate: none naming >=2 facts
+     —      —   unit-648whichtiebreak-2026-12-18/coord-insert-1218-stop.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-648whichtiebreak-2026-12-18/log-append-1218-stop.mjs
+      readsDoc=true  matchIdents=0 []
+      gate: none naming >=2 facts
+     —      —   unit-649limbmemberships-2026-12-19/compare-the-memberships.mjs
+      readsDoc=true  matchIdents=4 [start, end, hdr, body]
+      gate: none naming >=2 facts
+     —      —   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+      readsDoc=true  matchIdents=8 [body3, lit, mPair, mZero, mTwo, mCarry, i2, sec2]
+      gate: none naming >=2 facts
+      disclosed @90 over [mPair, mZero, mTwo, mCarry]
+     —      —   unit-651isthederivationforced-2026-12-19/derive-forced.mjs
+      readsDoc=true  matchIdents=5 [eq, closureM, carryM, zeroM, m]
+      gate: none naming >=2 facts
+     —      —   unit-651isthederivationforced-2026-12-19/posthoc-does-the-gate-catch-it.mjs
+      readsDoc=true  matchIdents=3 [closure, carry, zeroM]  derivedOver2=[caught]
+      gate: none naming >=2 facts
+      disclosed @44 over [closure, carry]
+     —      —   unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+      readsDoc=true  matchIdents=4 [mZero, named, unnamed, arith]
+      gate: none naming >=2 facts
+     —      —   unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+      readsDoc=true  matchIdents=3 [kpSec, i, sec0]
+      gate: none naming >=2 facts
+
+====================================================================================================
+(c) FIGURES
+====================================================================================================
+  FUNCKEY (functional refusal gate over >=2 document facts) : 0 of 22
+  DISCLOSED (that gate's per-fact status emitted in one call) : 0 of 22
+  HIS K_ NAME key (re-driven)                                : 1 of 22  [derive-the-map.mjs]
+  HIS REFUSAL-LIST key (re-driven)                           : 1 of 22  [derive-the-map.mjs]
+
+====================================================================================================
+(d) PREDICTIONS
+====================================================================================================
+  P1 known positive — subject matches FUNCKEY and DISCLOSED : REFUTED   (FUNCKEY=false, DISCLOSED=false)
+  P2 known negative — >=1 of the 3 named writers is a non-match : HIT   (3 of 3 are non-matches)
+      non-match    coord-insert-1218-work.mjs
+      non-match    coord-insert-1218-stop.mjs
+      non-match    log-append-1218-stop.mjs
+
+  CRIPPLE blankgate — registered expectation:
+      P1 must drop to REFUTED on FUNCKEY.  observed FUNCKEY=false -> CRIPPLE BITES
+  P3/P4/P5 are NOT reported under a cripple — the population is crippled.
