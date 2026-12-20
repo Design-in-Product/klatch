@@ -36,22 +36,34 @@ if (CRIPPLE && !['winf', 'nofacts'].includes(CRIPPLE)) {
 
 // ------------------------------------------------------------------ registered population
 const POP_RE = /^unit-6(4[5-9]|5[0-4])/;
-const EXPECTED_POP = 24;                       // registered in PREREG §1, before driving
+// Registered in PREREG §1 before driving, and WRONG — left at 24 deliberately so the cell reports my
+// own miss rather than laundering it. His 22 covers dirs 645..652 (verified live: 22 .mjs files);
+// mine adds unit-653 (2) AND unit-654 (2) = 26. The prereg quoted his regex correctly as stopping at
+// `5[0-2]` and then did the arithmetic as if it stopped at `5[0-3]`. Not re-keyed.
+const EXPECTED_POP = 24;
 const SELF_DIR = 'unit-655whatdoesthereaderpay-2026-12-20';
 const W_DEFAULT = 20;
 const W_ROW = [0, 5, 10, 20, 50, Infinity];
 const W = CRIPPLE === 'winf' ? Infinity : W_DEFAULT;
 
-// his 6 re-keyed members, copied from his published table in unit-654 RESULTS/memo §3
+// his 6 re-keyed members, copied from his published table in unit-654 RESULTS/memo §3.
+//
+// DEFECT OF MINE, CORRECTED HERE AND REPORTED AS ONE: the first commit of this arm spelled the
+// unit-645 directory `unit-645thekeyisexported-2026-12-18`, which I typed off the subject line of
+// his memo ("the key is exported") instead of reading it off the filesystem. The live directory is
+// `unit-645theexportedkey-2026-12-18`. The first drive REFUSED at exit 5 with all three unit-645
+// members reported absent, which is the refusal doing its job — a reader that had silently dropped
+// them would have graded P2 over 3 of 6 and called it 6. The spelling below is pasted from
+// `ls -1 unit-645*/*.mjs`, not retyped.
 const HIS_SIX = [
-  'unit-645thekeyisexported-2026-12-18/extract-the-key.mjs',
-  'unit-645thekeyisexported-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs',
-  'unit-645thekeyisexported-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs',
+  'unit-645theexportedkey-2026-12-18/extract-the-key.mjs',
+  'unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs',
+  'unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs',
   'unit-650thearityisclosed-2026-12-19/derive-the-map.mjs',
   'unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs',
   'unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs',
 ];
-const P2_NAMED = 'unit-645thekeyisexported-2026-12-18/extract-the-key.mjs';
+const P2_NAMED = 'unit-645theexportedkey-2026-12-18/extract-the-key.mjs';
 const P3_SUBJECT = 'unit-650thearityisclosed-2026-12-19/derive-the-map.mjs';
 const P3_LINE = 91;
 
