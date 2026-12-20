@@ -1,0 +1,29 @@
+
+====================================================================================================
+POST-HOC 1 — the reach figure with this unit's own driver excluded
+====================================================================================================
+  dirs the ARM enumerated          9: unit-645 unit-646 unit-647 unit-648 unit-649 unit-650 unit-651 unit-652 unit-653
+  dirs the PREREG named            8: unit-645 unit-646 unit-647 unit-648 unit-649 unit-650 unit-651 unit-652
+  admitted by the driver, not the prereg: unit-653doesthekeylistrecoverit-2026-12-19
+  AS DRIVEN (arm regex)              files 24 · refusal-list 1 · K_ names 2
+  AS REGISTERED (prereg population)  files 22 · refusal-list 1 · K_ names 1
+  → the K_ NAME figure MOVES when the author is excluded; the refusal-list figure does not.
+
+====================================================================================================
+POST-HOC 2 — whose §4 does the mail-free reader find?
+====================================================================================================
+  memo filenames the driver names: 1
+    docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-the-call-is-provenance-orders-role-and-it-is-forced-by-my-own-rows-10-26-and-27-not-chosen-2026-12-18.md
+
+    line   6  §4  owner-unit=unit-649  possessive=his
+             * QUESTION. Daedalus's unit-649 §4 narrows his own registered figure (P1(b), 17 of 17) to "whe
+    line 169  §2  owner-unit=(none named)  possessive=HIS
+             rule('(P3) DOES HIS §2 CONTAMINATION INVENTORY RECORD THE CLOSURE?');
+    line 173  §2  owner-unit=(none named)  possessive=(none)
+             out(`  §2 sliced: ${sec2.length} bytes, ${sec2.split('\n').length} lines`);
+
+  section markers found            3
+  markers EXPLICITLY bound to another unit by name: 1 → unit-649 §4
+  → a mail-free reader searching this driver for "§4" is handed a §4 belonging to a document
+    that is NOT the one named as the key's source. Section-level attribution is not merely
+    absent here; the one marker that matches the omitted fact's number points elsewhere.
