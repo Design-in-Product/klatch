@@ -1,0 +1,73 @@
+unit-658 ARM — is the second file conjunctive?   [cripple: none]
+
+## A0 — same subject, same gate, same containment
+  census dirs                                        11
+  census .mjs files        live 28  expected 28
+  control fixture          present, and dirs 656-658 are outside the census range
+  lines carrying process.exit(   live 44  expected 48
+  NOTE: exit-line count moved. Printed, not refused — stripSource removes comments, so a
+        commented-out exit counted by the PREREG's raw grep is legitimately absent here.
+  A0 OK.
+
+## A1 — control fixture: does each registered cell land where it was registered?
+  KN-SINGLE    exit 11  arity 1  NONE   NOT-FUSED  design —    OK
+  KP-OR-D3     exit 12  arity 2  OR     FUSED      design D3   OK
+  KP-AND-D3    exit 13  arity 2  AND    FUSED      design D3   OK
+  KN-OR-D1     exit 14  arity 2  OR     FUSED      design D1   OK
+  KP-MIXED     exit 15  arity 3  MIXED  FUSED      design D3   OK
+  KP-BLOCK     exit 16  arity 2  OR     FUSED      design D3   OK
+  KN-NEGPAREN  exit 17  arity 1  NONE   NOT-FUSED  design —    OK
+  KN-NESTED    exit 18  absent — OK, dropped by the if-line gate
+  cells correct 8 / 8
+
+## A2 — his unit-657 figures, re-derived, before any connective is read
+  guards collected (non-zero exit)                   38
+  with a condition                                   33
+  FUSED (fact arity >= 2)        live  13   his 13
+    D1                         live   6   his 6
+    D2                         live   2   his 1
+    D3                         live   5   his 3
+    D3 distinct files            live   2   his 2
+
+## A3 — the connective, over the FUSED population
+  OR 10 · AND 3 · MIXED 0 · NONE 0   (of 13 FUSED)
+
+  design x connective:
+      design   OR  AND  MIX
+      D1        5    1    0
+      D2        1    1    0
+      D3        4    1    0
+
+  every AND member of the FUSED population, in full:
+    unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs:50  if@48  arity 2  ids 3  design D3
+      cond   CRIP && src === rawSubject
+    unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs:171  if@168  arity 2  ids 2  design D2
+      cond   !p1 && !CRIP
+    unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs:34  if@32  arity 2  ids 1  design D1
+      cond   CRIPPLE && !['    ', '       '].includes(CRIPPLE)
+
+  PREREG limit 2 — single top-level negated parenthesis, read as ONE fact:
+    members 0  — the limit has NO members in this corpus
+
+## A4 — consistency with my hand read (NOT a prediction — E1/E2 were established before filing)
+  his five third-design sites reproduce as the live D3 set   YES
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:67
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:70
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:82
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91
+     ok   unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs:50
+  of those, conjunctive: 1  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs:50
+  agrees with E1+E2 (exactly 1, in arm-keylistaudit.mjs)      YES
+
+## A5 — predictions, graded
+  P1  HIT        third design restricted to OR/MIXED: 4 instance(s) in 1 file(s) [unit-650thearityisclosed-2026-12-19/derive-the-map.mjs] — his unit-655 §3 one-file limit STANDS under the restriction
+  P2  HIT        AND members of FUSED: 3 (registered >= 2)
+  P3  HIT        D1 members that are AND: 1 (registered >= 1) — unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs:34
+  P4  REFUTED    MIXED members: 0 (registered >= 1) — a bucket of MINE with no members; reported as the defect it is, not as caution
+  P5 population (fact arity >= 2 over a single identifier): 3
+      unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs:111  OR  tally.NEEDLE !== 2 || tally.INTERMEDIATE !== 13 || tally.NEITHER !== 12
+      unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:70  OR  tally.NEEDLE !== 2 || tally.INTERMEDIATE !== 13 || tally.NEITHER !== 12
+      unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs:34  AND  CRIPPLE && !['    ', '       '].includes(CRIPPLE)
+  P5  REFUTED    1 of 3 are AND
+
+VERDICT LINE  [none]  guards 38 · fused 13 (OR 10 · AND 3 · MIXED 0) · D1 6 · D2 2 · D3 5 in 2 file(s) · D3 restricted to OR/MIXED 4 in 1 file(s)

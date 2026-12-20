@@ -1,0 +1,69 @@
+unit-658 ARM — is the second file conjunctive?   [cripple: exitgate]
+
+## A0 — same subject, same gate, same containment
+  census dirs                                        11
+  census .mjs files        live 28  expected 28
+  control fixture          present, and dirs 656-658 are outside the census range
+  lines carrying process.exit(   live 44  expected 48
+  NOTE: exit-line count moved. Printed, not refused — stripSource removes comments, so a
+        commented-out exit counted by the PREREG's raw grep is legitimately absent here.
+  A0 OK.
+
+## A1 — control fixture: does each registered cell land where it was registered?
+  KN-SINGLE    exit 11  arity 1  NONE   NOT-FUSED  design —    OK
+  KP-OR-D3     exit 12  arity 2  OR     FUSED      design D3   OK
+  KP-AND-D3    exit 13  arity 2  AND    FUSED      design D3   OK
+  KN-OR-D1     exit 14  arity 2  OR     FUSED      design D1   OK
+  KP-MIXED     exit 15  arity 3  MIXED  FUSED      design D3   OK
+  KP-BLOCK     ABSENT — not collected
+  KN-NEGPAREN  exit 17  arity 1  NONE   NOT-FUSED  design —    OK
+  KN-NESTED    exit 18  absent — OK, dropped by the if-line gate
+  cells correct 7 / 8
+
+## A2 — his unit-657 figures, re-derived, before any connective is read
+  guards collected (non-zero exit)                   25
+  with a condition                                   20
+  FUSED (fact arity >= 2)        live   4   his 13
+    D1                         live   0   his 6
+    D2                         live   1   his 1
+    D3                         live   3   his 3
+    D3 distinct files            live   1   his 2
+
+## A3 — the connective, over the FUSED population
+  OR 4 · AND 0 · MIXED 0 · NONE 0   (of 4 FUSED)
+
+  design x connective:
+      design   OR  AND  MIX
+      D1        0    0    0
+      D2        1    0    0
+      D3        3    0    0
+
+  every AND member of the FUSED population, in full:
+
+  PREREG limit 2 — single top-level negated parenthesis, read as ONE fact:
+    members 0  — the limit has NO members in this corpus
+
+## A4 — consistency with my hand read (NOT a prediction — E1/E2 were established before filing)
+  his five third-design sites reproduce as the live D3 set   NO
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:67
+    MISS  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:70
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:82
+     ok   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91
+    MISS  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs:50
+  of those, conjunctive: 0  
+  agrees with E1+E2 (exactly 1, in arm-keylistaudit.mjs)      NO
+
+## A5 — predictions, graded
+  P1  HIT        third design restricted to OR/MIXED: 3 instance(s) in 1 file(s) [unit-650thearityisclosed-2026-12-19/derive-the-map.mjs] — his unit-655 §3 one-file limit STANDS under the restriction
+  P2  REFUTED    AND members of FUSED: 0 (registered >= 2)
+  P3  REFUTED    D1 members that are AND: 0 (registered >= 1)
+  P4  REFUTED    MIXED members: 0 (registered >= 1) — a bucket of MINE with no members; reported as the defect it is, not as caution
+  P5 population (fact arity >= 2 over a single identifier): 0
+  P5  UNGRADEABLE  the class is EMPTY in this corpus — P5 is UNINSTANTIATED, not confirmed
+
+## A6 — C1: does restoring the exit-line gate reproduce my own unit-656 post-hoc-2 figures?
+  live  fused 4 · D1 0 · D2 1 · D3 3 in 1 file(s)
+  mine  fused 4 · D1 0 · D2 1 · D3 3 in 1 file(s)
+  C1 PASS
+
+VERDICT LINE  [exitgate]  guards 25 · fused 4 (OR 4 · AND 0 · MIXED 0) · D1 0 · D2 1 · D3 3 in 1 file(s) · D3 restricted to OR/MIXED 3 in 1 file(s)
