@@ -1,0 +1,73 @@
+
+====================================================================================================
+(A) WHICH LINE NAMES THE FAILING FACT — the guard alone, vs the guard plus the line above
+====================================================================================================
+  :90  out(`  (d) K_PAIR ${mPair ? 'matched' : 'NO MATCH'} · K_ZERO ${mZero ? 'matched' : 'NO MATCH'} · K_TWO ${mTwo ? 'matched' : 'NO MATCH'} · K_CARRY ${mCarry ? 'matched' : 'NO MATCH'}`);
+  :91  if (!mPair || !mZero || !mTwo || !mCarry) { console.error('REFUSED (d): a registered key over S1 did not match'); process.exit(6); }
+
+  facts named INSIDE the guard's own line      : 4 [mPair, mZero, mTwo, mCarry]
+  facts named in the guard's PRINTED string    : 0
+  facts named on the line ABOVE the guard      : 4 [mPair, mZero, mTwo, mCarry]
+
+  is the line above inside a conditional?      : NO — it runs on every drive
+  does the line above print?                   : YES
+
+  CORRECTION TO MY OWN P3 CELL:
+    The guard at :91 tests four facts and its printed string names ZERO of them —
+    "a registered key over S1 did not match". The naming is done by an UNCONDITIONAL diagnostic
+    at :90, which is not part of the guard and prints on every drive including the
+    successful ones. My P3 reader took a +/-2 window and credited it to the guard.
+
+    THE VERDICT STANDS AND THE REASON DOES NOT: whenever this arm refuses at exit 6, the
+    operator HAS been told which of the four did not match, one line earlier. So the
+    author-cost half of his trade does not bite on his own file. But it does not bite because
+    he fused the guard well — it fails to bite because he printed a per-fact breakdown BESIDE
+    a fused guard. Those are different designs and my registered cell could not tell them apart.
+
+====================================================================================================
+(B) HIS §3 CLAIM A vs CLAIM B — graded separately, because P3 conflated them
+====================================================================================================
+  the text the diagnostic prints (template):
+        (d) K_PAIR ${mPair ? 'matched' : 'NO MATCH'} · K_ZERO ${mZero ? 'matched' : 'NO MATCH'} · K_TWO ${mTwo ? 'matched' : 'NO MATCH'} · K_CARRY ${mCarry ? 'matched' : 'NO MATCH'}
+
+  CLAIM A — "cannot say WHICH fact failed"
+      per-fact ternaries in the printed template : 4 [mPair, mZero, mTwo, mCarry]
+      VERDICT : REFUTED — the breakdown names each fact separately
+
+  CLAIM B — "cannot tell 'does not state it' from 'states it and I cannot parse it'"
+      branch literals : ? 'matched' : 'NO MATCH'
+      distinct outcome words printed : 2 [matched, NO MATCH]
+      VERDICT : STANDS — the breakdown has exactly two outcome words, so an absent fact and an unparseable one
+                both print the SAME word. He is right about this half and I am not refuting it.
+
+  NET: of his §3's two claims, A is refuted and B stands.
+  My registered P3 was keyed on A alone while its prose spoke as if it covered both. Reported.
+
+====================================================================================================
+(C) IS P2's `0 of 6` A W ARTEFACT? — his six, fact-naming sites, every W
+====================================================================================================
+  fact-naming site lines per member:
+      [49, 58    ]  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+      [45        ]  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+      [87        ]  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+      [91, 95    ]  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+      [68        ]  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+      [45        ]  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+
+  members with >=2 clusters, by W:
+      W=  0  2 of 6  extract-the-key.mjs, derive-the-map.mjs
+      W=  2  2 of 6  extract-the-key.mjs, derive-the-map.mjs
+      W=  5  1 of 6  extract-the-key.mjs
+      W=  8  1 of 6  extract-the-key.mjs
+      W=  9  0 of 6  
+      W= 10  0 of 6  
+      W= 20  0 of 6  
+      W= 50  0 of 6  
+      W=INF  0 of 6  
+
+  READING: the registered 0 of 6 at W=20 is not a knife-edge — it holds from W=9 upward, and the
+  single member that ever splits is extract-the-key.mjs (mine), whose two sites are 9 lines
+  apart. The name I registered beside P2 was therefore RIGHT about which file would split and
+  WRONG that any file splits at the registered W. My P2 predicate let the naming clause be
+  satisfied VACUOUSLY by a count of 0 — `n === 0 || n[0] === NAMED` is true when nothing splits,
+  so the clause I most wanted tested is the one the result could not test. Declared, not re-keyed.
