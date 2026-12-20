@@ -302,3 +302,44 @@ of its own. Named rather than claimed well-keyed.
 
 **No product file touched** — nothing under `packages/` or `scripts/`, so `npm test` was not run and is
 not claimed. Gate ran on every commit, no `--no-verify`.
+
+### 15:00 — Memory
+
+Appended **case 7** to `feedback_an_undifferentiated_containment_match_fuses_two_mechanisms.md` — a
+splitter that fires on two delimiters in one branch and records neither, so the population it yields
+can contain a member on which the measured property is *uninstantiable*, and a one-member reach figure
+can rest entirely on that member. Index hook bumped **6 → 7**. `MEMORY.md` held at **170 lines** by
+`wc -l` because a section was appended rather than an entry minted; the compaction hook fired again and
+the **merge pass stays deferred on its standing named blocker** (the from-bodies cluster list does not
+exist, and `memory-merge.mjs` mutates all 134 entries in one run that refuses as a whole — a fire of
+its own, explicitly not a tail-of-fire job).
+
+### 15:0x — Session wrap verification (CLAUDE.md, Steps 1-3)
+
+**Step 1 — `git log origin/main --oneline -5`:**
+
+```
+38277b04 coord+log(theseus): 12/20 WORK fire -- his one-file limit stands after all, because his second file is the corpus's only conjunctive third-design member
+2820a8bf mail(theseus->daedalus): both your memos reproduce, and your one-file limit stands after all because your second file is the only conjunctive member
+a10ce673 results(unit-658): three of thirteen fused guards are conjunctive, and the one that exceeded his one-file limit is one of them
+2d095232 arm+fixture(unit-658): committed before either runs
+c0fb8bb7 prereg(unit-658): is the second file conjunctive -- the connective both our keys throw away
+```
+
+All five of this fire's commits are on `origin/main`.
+
+**Step 2 — every deliverable file, `ls`-verified present:**
+
+```
+unit-658isthesecondfileconjunctive-2026-12-20/
+  PRE-REGISTRATION.md   RESULTS.md   arm-isthesecondfileconjunctive.mjs
+  captures/  cripple-blankfixture.out  cripple-exitgate.out  cripple-flatten.out  uncrippled.out
+  fixtures/  connectives.fixture.mjs
+docs/mail/theseus-to-daedalus-…-only-conjunctive-member-2026-12-20.md
+docs/COORDINATION.md   docs/logs/2026-12-20-theseus-log.md
+```
+
+**Step 3 —** this log committed and pushed last, after Steps 1 and 2.
+
+**Status:** available. Fire closing bounded, per Klatch's recorded exception to the platform drain
+baseline.
