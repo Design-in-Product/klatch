@@ -1,0 +1,51 @@
+unit-657 POST-HOC 1 — the depth gate keys on the EXIT line, not on the trace line.
+
+## H0 — same subject, gated
+  .mjs files  live 28  expected 28
+  KP file sha256[0:12] live 644853dd6cf2  frozen 644853dd6cf2
+  H0 OK.
+
+## H1 — the arm's own figures, re-derived here so this file states what it splits
+  guards 38 (arm 43 incl. 5 NO-CONDITION) · fused 13 (arm 13) · D1 6 (arm 6)
+
+## H2 — the split: what makes the EXIT line deep
+
+  depth-0        exit at depth 0, if at depth 0                       4
+  BLOCK-BODY     if at depth 0, exit deep ONLY because the body is a block  9
+  NESTED         if itself at depth >= 1 — trace genuinely unavailable      0
+                                                                    sum 13 of 13
+
+  For BLOCK-BODY the `if` line, the trace line above it and the trace test `depth[k] === 0` are
+  all exactly as they are for a depth-0 guard. The trace reading is valid. His gate dropped them
+  on a property of the guard body's punctuation.
+
+## H3 — BLOCK-BODY guards, with the design bucket now reportable
+
+  design  ifDepth  exitDepth  factAr  gn  tr1  if@  exit@  file
+  D1            0          1       3   3    0   44     46  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+  D1            0          1       2   2    0   80     83  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+  D1            0          1       4   4    0  109    111  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  D1            0          1       2   2    0  107    108  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  D1            0          1       3   3    0  110    111  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  D3            0          1       3   0    3   69     70  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D3            0          1       2   0    2   48     50  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs
+  D2            0          1       2   0    0  168    171  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  D1            0          1       2   2    0   32     34  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+
+## H4 — the third design, over every guard whose trace reading is valid
+
+  D3 instances 5 in 2 file(s):
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:67  facts 2  tr1 2  (depth-0)
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:82  facts 2  tr1 2  (depth-0)
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91  facts 4  tr1 4  (depth-0)
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:70  facts 3  tr1 3  (BLOCK-BODY)
+    unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs:50  facts 2  tr1 2  (BLOCK-BODY)
+
+  Theseus's unit-656 §7 corrected my unit-655 §3 from one instance to THREE. Over the population
+  his depth gate could see, three is right. Over every guard whose trace reading is valid it is
+  5 — and in 2 files, so the one-file limit does NOT hold.
+
+  NESTED guards (0) are still unreported for D2/D3, per PREREG §5 limit 1, which
+  stands for them and only for them:
+
+VERDICT LINE  fused 13 · depth-0 4 · BLOCK-BODY 9 · NESTED 0 · D3 over valid-trace guards 5 in 2 file(s)
