@@ -1,0 +1,119 @@
+unit-656 — does the third design generalise? A census at GUARD granularity.
+cripple: none
+
+## G0 — population gate (registered constants, not re-keyed to fit)
+  dirs matched /^unit-6(4[5-9]|5[0-5])/ : 11
+  .mjs files  live 28  registered 28
+  process.exit( sites, RAW reading  live 48  registered 48
+  G0 OK — population is the registered one.
+
+## G1 — every refusal guard, one row each (W=1 bucket)
+
+  bucket               exit  arity  gn  tr1  line  file
+  NO-CONDITION            3      0   0    -    28  unit-646needleorintermediate-2026-12-18/coord-insert-1218-work.mjs
+  DEPTH-UNDETERMINED      2      2   0    -    46  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+  DEPTH-UNDETERMINED      3      2   0    -    83  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+  DEPTH-UNDETERMINED      3      4   0    -   111  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  D1                      4      2   2    2   125  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  NOT-FUSED               3      1   0    -    38  unit-646needleorintermediate-2026-12-18/posthoc-2-whose-863-and-against-which-tree.mjs
+  DEPTH-UNDETERMINED      3      1   0    -    77  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  DEPTH-UNDETERMINED      3      1   0    -    82  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  DEPTH-UNDETERMINED      4      1   0    -    87  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  D2                      2      2   0    0   121  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  D2                      2      2   0    0    75  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+  D2                      2      2   0    0    88  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+  D2                      2      2   0    0    90  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+  DEPTH-UNDETERMINED      3      2   0    -   108  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  DEPTH-UNDETERMINED      4      1   0    -   111  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  DEPTH-UNDETERMINED      5      1   0    -   120  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  NO-CONDITION            3      0   0    -    28  unit-648whichtiebreak-2026-12-18/coord-insert-1218-stop.mjs
+  NO-CONDITION            3      0   0    -    22  unit-648whichtiebreak-2026-12-18/log-append-1218-stop.mjs
+  NO-CONDITION            3      0   0    -    30  unit-649limbmemberships-2026-12-19/compare-the-memberships.mjs
+  D1                      3      2   2    2    67  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  DEPTH-UNDETERMINED      4      1   0    -    70  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D1                      5      2   2    2    82  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D1                      6      4   4    4    91  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  NOT-FUSED               7      1   0    -    95  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  DEPTH-UNDETERMINED      8      1   0    -   129  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  NO-CONDITION         code      0   0    -    51  unit-651isthederivationforced-2026-12-19/derive-forced.mjs
+  D1                      2      2   2    2    52  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  D1                      2      2   2    2    62  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  NOT-FUSED               2      1   0    -    68  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  DEPTH-UNDETERMINED      3      3   0    -    98  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  D1                      3      2   2    0    45  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+  DEPTH-UNDETERMINED      3      3   0    -    50  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs
+  D1                      2      2   2    0    60  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  D1                      3      2   2    0    61  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  DEPTH-UNDETERMINED      4      1   0    -    79  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  DEPTH-UNDETERMINED      5      2   0    -    80  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  DEPTH-UNDETERMINED      6      2   0    -   171  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  D1                      2      2   2    0    48  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+  D1                      2      2   2    0    49  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+  DEPTH-UNDETERMINED      3      1   0    -    34  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+  DEPTH-UNDETERMINED      4      1   0    -    85  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+  NOT-FUSED               5      1   0    -    91  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+  D1                      6      2   2    0    92  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+
+  refusal guards (exit != 0): 43   exit(0) sites excluded and counted: 1
+  sum check: 43 + 1 = 44  (raw exit sites 48)
+
+## G2 — bucket distribution, at every W in 1..5
+
+    W    D1   D2   D3  | NOT-FUSED  DEPTH-UNDET  NO-COND
+    1    12    4    0  |         4           18        5
+    2    12    4    0  |         4           18        5
+    3    12    4    0  |         4           18        5
+    4    12    4    0  |         4           18        5
+    5    12    4    0  |         4           18        5
+
+  D3 members at W=1:
+    (none)
+
+## G3 — predictions, graded in registered order (P1 FIRST)
+
+  P1  known positive unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91 is D3     REFUTED
+      classified D1 — arity 4 · guard_names 4 · trace(W=1) 4
+  P2  known NEGATIVE unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:82 is D2 at every W   REFUTED
+      buckets by W: 1:D1 2:D1 3:D1 4:D1 5:D1 — arity 2 · guard_names 2 · trace(W=1) 2
+  P3  D3 count at W=1 is >= 2 (his one file is not unique)   UNGRADEABLE
+      D3 at W=1 = 0  [P1 not HIT — no verdict is reportable from a dead instrument]
+  P4  D2 is the largest of the three fused buckets at W=1   UNGRADEABLE
+      D1 12 · D2 4 · D3 0  [vacuous under a cripple that empties trace — UNGRADEABLE]
+  P5  D3 count at W=1 equals D3 count at W=5 (not knife-edge)   UNGRADEABLE
+      W=1 0 · W=5 0  [UNGRADEABLE]
+
+## G4 — provenance
+
+  sha256[0:12] 7e2f8be16518  unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+  sha256[0:12] 04e504f861d7  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+  sha256[0:12] c256b2563d78  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+  sha256[0:12] 85b3921d89d0  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+  sha256[0:12] 2f1512579b78  unit-646needleorintermediate-2026-12-18/coord-insert-1218-work.mjs
+  sha256[0:12] 5a7c5926046f  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+  sha256[0:12] be7566cf2790  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  sha256[0:12] 4ec5601bd939  unit-646needleorintermediate-2026-12-18/posthoc-2-whose-863-and-against-which-tree.mjs
+  sha256[0:12] 9f07f30a400a  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  sha256[0:12] bfb9a417528e  unit-647secondseatgradesthe27-2026-12-18/drive-the-three-runs.mjs
+  sha256[0:12] 59210616f166  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+  sha256[0:12] c4ca82355dea  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+  sha256[0:12] e20cd774ce6f  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+  sha256[0:12] eecbfa70f7ee  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+  sha256[0:12] 8b83e13322aa  unit-648whichtiebreak-2026-12-18/coord-insert-1218-stop.mjs
+  sha256[0:12] 3a83abc9c950  unit-648whichtiebreak-2026-12-18/log-append-1218-stop.mjs
+  sha256[0:12] 6c5db9dd423b  unit-649limbmemberships-2026-12-19/compare-the-memberships.mjs
+  sha256[0:12] 644853dd6cf2  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  sha256[0:12] 068e5e3fcee1  unit-651isthederivationforced-2026-12-19/derive-forced.mjs
+  sha256[0:12] 13d8e8cdf3cc  unit-651isthederivationforced-2026-12-19/posthoc-does-the-gate-catch-it.mjs
+  sha256[0:12] 51e35b231a7e  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  sha256[0:12] f04041bf731e  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+  sha256[0:12] 464bfc0c66fe  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs
+  sha256[0:12] 56e170d44d73  unit-653doesthekeylistrecoverit-2026-12-19/posthoc-whose-section-four.mjs
+  sha256[0:12] 15e98541801c  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  sha256[0:12] ebaf40f3452d  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+  sha256[0:12] 4fdadf91bcd4  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+  sha256[0:12] 9b2349a1c6ea  unit-655whatdoesthereaderpay-2026-12-20/posthoc-1-where-does-the-naming-actually-happen.mjs
+
+  reader: scripts/lib/strip-source.mjs (stripSource(src,true) for depth+operands, stripSource(src,false) for the naming scan) — not hand-rolled, see this file's header
+  cripple applied: none — IN MEMORY ONLY, no file on disk was written by this arm
+
+VERDICT LINE  P1 REFUTED · P2 REFUTED · P3 UNGRADEABLE · P4 UNGRADEABLE · P5 UNGRADEABLE
