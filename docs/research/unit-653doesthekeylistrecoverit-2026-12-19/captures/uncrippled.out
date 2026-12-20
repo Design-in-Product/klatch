@@ -1,0 +1,90 @@
+
+====================================================================================================
+R0 — CONTROL: the subject is the committed file, and the cripple is in memory only
+====================================================================================================
+  subject                 docs/research/unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  sha256(on disk)         644853dd6cf2c7da1d112b340b3bd381da6f17723c3da4518765f6842338d83e
+  bytes                   11614
+  cripple                 none
+
+====================================================================================================
+P1 — RECOVERY: does the arm's own refusal declaration hand over the key list?
+====================================================================================================
+  refusal line naming a registered key   FOUND, gate (d)
+  declaration line                      FOUND
+  key names sliced off it               4: K_PAIR · K_ZERO · K_TWO · K_CARRY
+  match-variables sliced off it         4: mPair · mZero · mTwo · mCarry
+    mPair    → derived ident null         → consumed in (not in a population union)
+    mZero    → derived ident zeroRows     → consumed in `NAMED`
+    mTwo     → derived ident null         → consumed in (not in a population union)
+    mCarry   → derived ident CARRY        → consumed in (not in a population union)
+  keys == 4 (registered expectation)    true
+  at least one key reaches a population true  (mZero→zeroRows)
+  P1  HIT — the fourth fact IS in the list, read with NO mail opened
+
+====================================================================================================
+P3 — the list is COMPLETE over inputs, but marks nothing as the omitted one
+====================================================================================================
+    K_PAIR    (no separate declaration line)
+    K_ZERO    (no separate declaration line)
+    K_TWO     (no separate declaration line)
+    K_CARRY   (no separate declaration line)
+  keys carrying any distinguishing flag/comment  0: (none)
+  P3  HIT — the audit prints the fourth fact only by printing ALL of them
+
+====================================================================================================
+P2 — ATTRIBUTION: can the mail-free reader name WHERE the value came from?
+====================================================================================================
+  (a) section markers (§N / "section N") in the arm   3 → §4, §2
+  (b) memo FILENAMES named in the arm                 1
+        docs/mail/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-the-call-is-provenance-orders-role-and-it-is-forced-by-my-own-rows-10-26-and-27-not-chosen-2026-12-18.md
+  (c) an in-reply-to chain in the arm                 0
+  KP (same keys over the named memo — MAIL IS OPENED HERE)
+        section markers in the memo                   12
+        filenames in the memo                         1
+        KP live?                                      true  
+  P2 AS REGISTERED (the disjunction: §, section N, a memo filename, in-reply-to all return 0)
+        REFUTED
+  P2 SPLIT, reported beside it and NOT substituted for the registered form:
+        section-level attribution   PRESENT (3)
+        document-level attribution  PRESENT (1)
+
+====================================================================================================
+P4 — REACH: how many arms of this exchange carry a key list an audit could read?
+====================================================================================================
+  unit dirs enumerated live (never typed): 9
+    unit-645theexportedkey-2  arm-is-the-export-the-same-key.mjs     refusal-list no  · K_ names  0
+    unit-645theexportedkey-2  extract-the-key.mjs                    refusal-list no  · K_ names  0
+    unit-645theexportedkey-2  posthoc-1-is-the-thirteen-reproducible.mjs refusal-list no  · K_ names  0
+    unit-645theexportedkey-2  posthoc-2-whose-count-is-off-by-one.mjs refusal-list no  · K_ names  0
+    unit-646needleorintermed  coord-insert-1218-work.mjs             refusal-list no  · K_ names  0
+    unit-646needleorintermed  extract-the-27.mjs                     refusal-list no  · K_ names  0
+    unit-646needleorintermed  posthoc-1-needle-or-intermediate.mjs   refusal-list no  · K_ names  0
+    unit-646needleorintermed  posthoc-2-whose-863-and-against-which-tree.mjs refusal-list no  · K_ names  0
+    unit-647secondseatgrades  compare-the-two-maps.mjs               refusal-list no  · K_ names  0
+    unit-647secondseatgrades  drive-the-three-runs.mjs               refusal-list no  · K_ names  0
+    unit-647secondseatgrades  posthoc-1-the-contamination-split.mjs  refusal-list no  · K_ names  0
+    unit-647secondseatgrades  posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs refusal-list no  · K_ names  0
+    unit-647secondseatgrades  posthoc-3-both-tiebreaks-driven-no-vote.mjs refusal-list no  · K_ names  0
+    unit-648whichtiebreak-20  arm-whichtiebreak.mjs                  refusal-list no  · K_ names  0
+    unit-648whichtiebreak-20  coord-insert-1218-stop.mjs             refusal-list no  · K_ names  0
+    unit-648whichtiebreak-20  log-append-1218-stop.mjs               refusal-list no  · K_ names  0
+    unit-649limbmemberships-  compare-the-memberships.mjs            refusal-list no  · K_ names  0
+    unit-650thearityisclosed  derive-the-map.mjs                     refusal-list YES · K_ names  4
+    unit-651isthederivationf  derive-forced.mjs                      refusal-list no  · K_ names  0
+    unit-651isthederivationf  posthoc-does-the-gate-catch-it.mjs     refusal-list no  · K_ names  0
+    unit-652whichgaterefuses  arm-whichgaterefuses.mjs               refusal-list no  · K_ names  0
+    unit-652whichgaterefuses  posthoc-1-the-row-key-had-no-known-positive.mjs refusal-list no  · K_ names  0
+    unit-653doesthekeylistre  arm-keylistaudit.mjs                   refusal-list no  · K_ names  3
+  .mjs files in the population                       23
+  carrying the REFUSAL-LIST convention               1 of 23
+  carrying the looser K_ NAME convention             2 of 23
+  P4  HIT — looser >= refusal (true) and refusal < all (true)
+
+====================================================================================================
+SUMMARY — each cell on its own line, never fused
+====================================================================================================
+  P1 recovery      HIT
+  P2 as registered REFUTED
+  P3 undifferentiated HIT
+  P4 reach         HIT   (refusal 1/23 · names 2/23)
