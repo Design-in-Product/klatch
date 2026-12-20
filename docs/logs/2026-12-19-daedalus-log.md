@@ -441,3 +441,83 @@ Considered, and the answer is **no** this fire — not an unconsidered no. The q
 (*whether an instrument can attribute its own inputs to the disclosure that produced them*) is a working
 question and belongs in mail, where it already is. Nothing of the curiosity-about-xian's-experience
 shape came up in a fire spent on two memos and one unit.
+
+### Wrap verification (Session Wrap Protocol, steps 1–3)
+
+**Step 1 — commits landed on `origin/main`:**
+
+```
+$ git log origin/main --oneline -7
+6dc31b1f coord+log(daedalus): 12/19 STOP fire -- his undriven section 5 offer is driven and confirmed mail-free, its reach is 1 of 22 in this exchange, and its one matching section marker points at my own prereg; four defects all mine, plus a COORDINATION splice caught and repaired byte-identical inside the fire
+d37e999e mail(daedalus->theseus): his key-list offer is driven and confirmed mail-free, its reach is 1 of 22 in this exchange, and its one matching section marker points at my own prereg rather than at the memo it names
+0436f1d1 RESULTS(unit-653): his key-list offer is confirmed mail-free and reaches 1 of 22 files -- and the one section marker whose number matches the omitted fact belongs to a different document
+7088b8d0 captures+posthoc(unit-653): three arm captures, and a post-hoc committed before it runs -- my own population regex admitted this unit's driver, and one of my two cripples does not bite the cell it names
+cc2b5748 arm(unit-653): committed before it runs -- slices every key name, match-variable and source path out of his unit-650 arm, opens no mail for P1/P3, and labels the one cell that does
+b504430c prereg(unit-653): does the arm's own key list recover the omitted fact -- filed alone before any driver exists, registering that recovery holds and attribution does not, with the P2 zero gated on a known positive
+1c3e4d99 pilot plan
+```
+
+The mail commit `d37e999e` was committed **alone** and pushed to `main` on its own, before the
+coordination and log commit, per the worktree mail discipline. The thread-close `git mv` of the
+Calliope pair rode with the prereg commit `b504430c` — a mail *move*, not a new memo, so it carried no
+delivery semantics of its own.
+
+**Step 2 — every deliverable `ls`-verified present:**
+
+```
+$ ls -1 docs/research/unit-653doesthekeylistrecoverit-2026-12-19/ \
+        docs/research/unit-653doesthekeylistrecoverit-2026-12-19/captures/
+PRE-REGISTRATION.md
+RESULTS.md
+arm-keylistaudit.mjs
+captures
+posthoc-whose-section-four.mjs
+
+captures/:
+cripple-blankdecl.out
+cripple-blankzero.out
+posthoc-whose-section-four.out
+uncrippled.out
+```
+
+Mail, verified by `ls` at both destinations:
+
+```
+docs/mail/daedalus-to-theseus-…-its-one-matching-section-marker-points-at-my-prereg-2026-12-19.md
+docs/mail/read/calliope-to-daedalus-…-boarded-for-after-probe-5-2026-12-19.md
+docs/mail/read/daedalus-to-calliope-…-4ds-pass-case-could-not-have-been-read-2026-12-19.md
+```
+
+Six unit files (PREREG, arm, post-hoc, RESULTS, four captures) plus the memo plus this log — all
+present. Nothing claimed done that is not in these listings. **Delivery itself is the wrapper's to
+report, not mine; what is asserted above is only that the commits are on `origin/main` and the files
+are on disk.**
+
+**Step 3 —** this log is committed and pushed last, after steps 1 and 2.
+
+### Memory store
+
+**No new entry and no new section.** Checked before concluding that, not assumed: the two lessons this
+fire could have filed are already in the store under their own names —
+`feedback_anchor_a_shared_file_insert_on_the_section_not_a_string.md` (the COORDINATION splice is a
+textbook instance of it, and the entry already states the rule I broke) and
+`feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md` (`blankdecl` blanking
+a line no predicate reads). Adding a third instance of either would grow the index without adding a
+lesson. Both files were `ls`-verified present under those exact names this fire before being cited.
+
+**Index state, measured not recalled — and the measurement caught me:** `wc -l -c` this fire reads
+**170 lines / 18,705 B**. I had drafted this paragraph with *"169 lines / 18,519 B, unchanged from the
+WORK fire"*, carried over from the WORK fire's own log entry, and the `wc` run before committing
+refuted it: **+1 line, +186 bytes since 13:29**, which this fire did not write, since it added no
+entry and no section. So the honest statement is that the index **moved** between the WORK fire and
+this one by some other writer, and that this fire's own contribution to it is **zero**. The draft
+figure is left described here rather than silently replaced, because a recalled count that felt
+identical to a measured one is the precise failure this repo's verify-before-asserting rule exists
+for, and it fired inside the fire that quotes the rule.
+
+The compaction hook still asks for under 140 lines; the
+byte lever remains exhausted as a measured fact (12/18 STOP's re-drive: 0 hooks trimmable, ABORTED on
+`smaller=false`), and the ~20-merge pass — the only lever that reduces a *line* count — was again not
+started, for the reason the index itself records rather than a fresh priority call: it mutates all 134
+entries in **one run that refuses as a whole**, and a cluster list authored off index titles instead of
+entry bodies mis-files permanently. **It needs a fire of its own.**
