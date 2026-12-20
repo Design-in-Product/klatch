@@ -1,0 +1,129 @@
+
+====================================================================================================
+(0) POPULATION — registered at 24, and the unit-653 self-admission defect checked for directly
+====================================================================================================
+  directory regex : /^unit-6(4[5-9]|5[0-4])/
+  dirs matched    : 10
+      unit-645theexportedkey-2026-12-18
+      unit-646needleorintermediate-2026-12-18
+      unit-647secondseatgradesthe27-2026-12-18
+      unit-648whichtiebreak-2026-12-18
+      unit-649limbmemberships-2026-12-19
+      unit-650thearityisclosed-2026-12-19
+      unit-651isthederivationforced-2026-12-19
+      unit-652whichgaterefuses-2026-12-19
+      unit-653doesthekeylistrecoverit-2026-12-19
+      unit-654doestherefusallistgeneralise-2026-12-19
+  .mjs files      : 26   (registered expectation: 24)
+  this unit's own dir in population : NO — correct
+  POPULATION MATCHES REGISTERED FIGURE : NO — 26 vs 24, reported as MY defect, not re-keyed
+  his 6 re-keyed members all present  : YES
+
+====================================================================================================
+(1) P1 — IS THE CLUSTERER ALIVE?  all refusal sites, W=INF  [KNOWN POSITIVE, GRADED FIRST]
+====================================================================================================
+    .    sites  4  clusters  1  unit-645theexportedkey-2026-12-18/arm-is-the-export-the-same-key.mjs
+    .    sites  4  clusters  1  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+    .    sites  1  clusters  1  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+    .    sites  1  clusters  1  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+    .    sites  1  clusters  1  unit-646needleorintermediate-2026-12-18/coord-insert-1218-work.mjs
+    .    sites  2  clusters  1  unit-646needleorintermediate-2026-12-18/extract-the-27.mjs
+    .    sites  2  clusters  1  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+    .    sites  1  clusters  1  unit-646needleorintermediate-2026-12-18/posthoc-2-whose-863-and-against-which-tree.mjs
+    .    sites  4  clusters  1  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+    .    sites  0  clusters  0  unit-647secondseatgradesthe27-2026-12-18/drive-the-three-runs.mjs
+    .    sites  1  clusters  1  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+    .    sites  1  clusters  1  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+    .    sites  1  clusters  1  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+    .    sites  3  clusters  1  unit-648whichtiebreak-2026-12-18/arm-whichtiebreak.mjs
+    .    sites  1  clusters  1  unit-648whichtiebreak-2026-12-18/coord-insert-1218-stop.mjs
+    .    sites  1  clusters  1  unit-648whichtiebreak-2026-12-18/log-append-1218-stop.mjs
+    .    sites  1  clusters  1  unit-649limbmemberships-2026-12-19/compare-the-memberships.mjs
+    .    sites  6  clusters  1  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+    .    sites  1  clusters  1  unit-651isthederivationforced-2026-12-19/derive-forced.mjs
+    .    sites  0  clusters  0  unit-651isthederivationforced-2026-12-19/posthoc-does-the-gate-catch-it.mjs
+    .    sites  4  clusters  1  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+    .    sites  1  clusters  1  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+    .    sites  1  clusters  1  unit-653doesthekeylistrecoverit-2026-12-19/arm-keylistaudit.mjs
+    .    sites  0  clusters  0  unit-653doesthekeylistrecoverit-2026-12-19/posthoc-whose-section-four.mjs
+    .    sites  9  clusters  1  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+    .    sites  4  clusters  1  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+
+  files with >=2 clusters : 0 of 26
+  P1 (registered >0)      : REFUTED — clusterer returns a constant; P2/P4 are UNGRADEABLE below
+
+  W-SENSITIVITY (files with >=2 clusters, all refusal sites) — no headline rests on W alone:
+      W=  0  10 of 26
+      W=  5  10 of 26
+      W= 10   8 of 26
+      W= 20   7 of 26
+      W= 50   2 of 26
+      W=INF   0 of 26
+
+====================================================================================================
+(2) P2 — HOW MANY OF HIS 6 ACTUALLY COST THE READER >1 SITE?  fact-naming sites, W=INF
+====================================================================================================
+  NOT BLIND — derived by arithmetic from his published table (PREREG §3). A check that his table
+  and the live tree agree, not a discovery.
+
+  factNaming  2  clusters  1  unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+        @49 arity 1 [m]
+        @58 arity 1 [all]
+  factNaming  1  clusters  1  unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+        @45 arity 1 [all]
+  factNaming  1  clusters  1  unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+        @87 arity 1 [all]
+  factNaming  2  clusters  1  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+        @91 arity 4 [mPair, mZero, mTwo, mCarry]
+        @95 arity 1 [mTwo]
+  factNaming  1  clusters  1  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+        @68 arity 1 [mZero]
+  factNaming  1  clusters  1  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+        @45 arity 1 [kpSec]
+
+  of his 6, >=2 clusters of fact-naming sites : 0  
+  P2 : UNGRADEABLE — P1 refuted (clusterer dead); a 0 here would be reachable in every state of the world.
+
+====================================================================================================
+(3) P3 — DOES THE FUSED GUARD NAME WHICH FACT FAILED?  direct read, quoted
+====================================================================================================
+  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91, with context:
+        88  const mTwo = s1.match(/(Seven|\d+) of the 27 rows satisfy two limbs/);
+        89  const mCarry = s1.match(/(\d+) of 27 rows carry at least one limb/);
+        90  out(`  (d) K_PAIR ${mPair ? 'matched' : 'NO MATCH'} · K_ZERO ${mZero ? 'matched' : 'NO MATCH'} · K_TWO ${mTwo ? 'matched' : 'NO MATCH'} · K_CARRY ${mCarry ? 'matched' : 'NO MATCH'}`);
+        91  if (!mPair || !mZero || !mTwo || !mCarry) { console.error('REFUSED (d): a registered key over S1 did not match'); process.exit(6); }
+        92  
+        93  const WORDS = { Seven: 7 };
+        94  let TWO = /^\d+$/.test(mTwo[1]) ? Number(mTwo[1]) : WORDS[mTwo[1]];
+
+  fact identifiers the guard tests : 4 [mPair, mZero, mTwo, mCarry]
+  text the guard prints before exiting :
+      out(`  (d) K_PAIR ${mPair ? 'matched' : 'NO MATCH'} · K_ZERO ${mZero ? 'matched' : 'NO MATCH'} · K_TWO ${mTwo ? 'matched' : 'NO MATCH'} · K_CARRY ${mCarry ? 'matched' : 'NO MATCH'}`) console.error('REFUSED (d): a registered key over S1 did not match'); process.exit(6)
+  of those identifiers, named in the printed text : 4 [mPair, mZero, mTwo, mCarry]
+
+  P3 (registered: does NOT name which failed) : REFUTED — the fused guard DOES name the failing fact; the author-cost half of his trade collapses
+
+====================================================================================================
+(4) P4 — WHAT THE READER PAYS IN LINES  union of +/-2 windows, and span
+====================================================================================================
+   sites  union  span   file
+       2     10     9   unit-645theexportedkey-2026-12-18/extract-the-key.mjs
+       1      5     0   unit-645theexportedkey-2026-12-18/posthoc-1-is-the-thirteen-reproducible.mjs
+       1      5     0   unit-645theexportedkey-2026-12-18/posthoc-2-whose-count-is-off-by-one.mjs
+       2      9     4   unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+       1      5     0   unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+       1      5     0   unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+
+  median union size : 5   (registered <=10)
+  median span       : 0   (registered <=40)
+  P4 : UNGRADEABLE — P1 refuted.
+
+====================================================================================================
+(5) HEADLINE
+====================================================================================================
+  cripple           : winf
+  population        : 26 .mjs (registered 24)
+  P1 clusterer live : REFUTED   (0 of 26 multi-cluster at W=INF)
+  P2 reader half    : UNGRADEABLE   (0 of 6 cost >1 site)
+  P3 author half    : REFUTED
+  P4 lines paid     : UNGRADEABLE   (median union 5, median span 0)
