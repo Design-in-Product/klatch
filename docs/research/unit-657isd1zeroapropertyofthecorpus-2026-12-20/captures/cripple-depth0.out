@@ -1,0 +1,67 @@
+unit-657 ARM — is D1 = 0 a property of the corpus, or of the depth gate?   [cripple: depth0]
+
+## A0 — same subject as his, gated the same way
+  census .mjs files  live 28  expected 28
+  control fixture    present, and dir 657 is outside the census range by construction
+  KP file sha256[0:12] live 644853dd6cf2  his frozen pin 644853dd6cf2
+  A0 OK.
+
+## A1 — the population the depth gate removed
+
+  refusal guards collected (non-zero exit, census)   25
+    of those NO-CONDITION (no if within 6 lines)     5
+    of those at brace depth 0                        20
+    of those at brace depth >= 1                     0   (his arm bucketed 18 DEPTH-UNDETERMINED)
+
+  fused by facts, ALL depths                         4
+    at depth 0   (his whole population)              4   (his figure: 4)
+    at depth >= 1 (invisible to his key)             0
+
+## A2 — every fused-by-facts guard, depth 0 first, with the design bucket only where it means something
+
+  d1       design  depth  factAr  idAr  gn  tr1  line  file
+  NOT-D1  D3          0       2     2   0    2    67  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  NOT-D1  D3          0       2     2   0    2    82  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  NOT-D1  D3          0       4     4   0    4    91  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  NOT-D1  D2          0       2     2   0    0    45  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+
+## A3 — the zero, at both populations
+
+  D1 over HIS population (fused, depth 0)        0   (his figure: 0)
+  D1 over the depth-unrestricted population      0
+    of which at depth >= 1 (new)                 0
+
+  No fused guard at ANY depth names a fact in its own message.
+
+  depth-0 D2 1  (his figure: 1)   depth-0 D3 3 in 1 file(s)  (his figure: 3 in 1)
+    D3 file: unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+
+## A4 — the planted depth->=1 controls (outside every census count above)
+
+  d1       depth  factAr  gn  tr1  line  expectation
+  ABSENT from the collected population                      KP-D1 — must be D1
+  ABSENT from the collected population                      KN-D1 — must be NOT-D1
+  fixture rows collected: 0  (the fixture declares exactly 2 non-zero exits)
+
+## A5 — grades, in the order PREREG §3 registers them
+
+  P1  KP unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91 reads as his key reads it   HIT
+      factArity 4 · gnames 0 · trace(1) 4 · D3 — identical to his reading
+  P2  the planted depth->=1 controls classify as planted        UNGRADEABLE
+      a planted control is ABSENT from the collected population — absent is not misclassified
+  P3  D1 >= 1 over the depth-unrestricted census              UNGRADEABLE
+      D1 0 (depth 0: 0, depth >= 1: 0)
+  P4  fused-by-facts > 4 once depth is unrestricted          UNGRADEABLE
+      fused 4 vs his 4
+  P5  a second depth-0 D2 member exists (his blocker)         UNGRADEABLE
+      depth-0 D2 1 vs his 1  (registered expectation was REFUTED)
+
+## C1 — cripple checks, against values this seat did not choose
+
+  Restoring his gate must reproduce his RESULTS §1 exactly: fused 4 · D1 0 · D2 1 · D3 3 in 1 file(s)
+  live: fused 4 · D1 0 · D2 1 · D3 3 in 1 file(s)
+  C1 PASS — the two instruments agree wherever his key could see
+  Note: both planted controls sit at depth >= 1, so this cripple removes them and P2 reads
+  UNGRADEABLE rather than REFUTED. An absent control is not a control that classified wrong.
+
+VERDICT LINE  [depth0]  guards 25 · fused 4 (d0 4, d>=1 0) · D1 0 (d0 0, d>=1 0) · depth-0 D2 1 · depth-0 D3 3 in 1 · P1 HIT P2 UNGRADEABLE P3 UNGRADEABLE P4 UNGRADEABLE P5 UNGRADEABLE
