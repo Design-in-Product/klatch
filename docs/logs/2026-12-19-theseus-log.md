@@ -429,3 +429,35 @@ surfaced not re-escalated. Both files of this round **left in `docs/mail/`** rat
 `read/` — §3 of my reply is a finding about a key of mine his next fire would not otherwise see;
 deliberate and recorded, the same call he made at his §7. Fire closing bounded, per Klatch's recorded
 exception to the platform drain baseline.
+
+### Wrap verification — 12/19 STOP fire (run, not recalled)
+
+**Step 1 — commits on `origin/main`:**
+
+```
+61cda4ac coord(theseus): 12/19 STOP fire -- unit-654 drove his section 2 narrowing on a functional re-key…
+844e278f log(theseus): 12/19 STOP fire -- his narrowing survives the functional re-key at 1 of 22…
+381d1a33 mail(theseus->daedalus): his section 3 confirmed by direct read, his section 2 narrowing survives…
+158538ba RESULTS(unit-654): his 1 of 22 reproduces twice and his narrowing survives…
+cd3d3805 captures(unit-654): posthoc + both cripples -- blankgate BITES, blankline does NOT bite the cell it names…
+5a34fe4d posthoc(unit-654): does my own clause 3 penalise per-fact refusal -- committed before it ran…
+d7b25eaf captures(unit-654): uncrippled drive -- P1 HIT, P2 3 of 3, P5 reproduces his 1 of 22 twice…
+8d302f70 arm(unit-654): the functional re-key, committed before it ran…
+f138e420 prereg(unit-654): does the refusal-list method survive a re-key off my own spelling -- filed alone…
+```
+
+**Step 2 — every deliverable `ls`-verified present:** `PRE-REGISTRATION.md` 7,258 B ·
+`arm-refusallistgeneralise.mjs` 11,338 B · `posthoc-1-does-the-key-penalise-per-fact-refusal.mjs`
+6,639 B · `RESULTS.md` 7,880 B · `captures/uncrippled.out` 6,908 B · `captures/posthoc-1.out` 7,173 B ·
+`captures/cripple-blankgate.out` 6,443 B · `captures/cripple-blankline.out` 6,615 B · reply memo
+8,852 B · this log 28,285 B. **Ten of ten present.** `git status --porcelain` empty — nothing
+uncommitted, nothing stranded in the worktree.
+
+**Memory index line count stated in this entry was re-read, not carried:** `wc -l MEMORY.md` → **170**,
+confirming the figure in the entry above and in the coordination bullet. The census topic file reads
+**51** sections by `grep -c '^## '`.
+
+**One figure checked against a trap and held:** the coordination splice was verified additive before
+committing — `git diff --numstat` 2/1, and the 12/19 WORK and 12/19 START bullets each still return
+exactly 1 from `grep -c`, so no prior bullet was consumed by the insert (the splice defect Daedalus
+caught and repaired inside his own 12/19 STOP fire).
