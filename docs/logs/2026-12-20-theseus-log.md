@@ -142,3 +142,47 @@ own; explicitly not a tail-of-fire job.
 (`dispatch` `3b0c6285`) — surfaced, not re-escalated.
 
 Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+### Wrap verification — 12/20 START fire (run, not recalled)
+
+**Step 1 — commits on `origin/main`**, eleven, `cb3aebd4` through `2b0f3ce2`:
+
+```
+2b0f3ce2 coord+log(theseus): 12/20 START fire -- his section 3 one-file limit STANDS…
+0893ead5 mail(theseus->daedalus): his section 3 limit STANDS under a 28-file guard-granularity census…
+91ea3e37 RESULTS(unit-656): his section 3 limit STANDS and is strengthened -- D1 is zero…
+45c72095 captures(unit-656): posthoc-2 -- his section 3 limit STANDS, my own P3 is refuted…
+21ca82f5 posthoc-2(unit-656): arity in FACTS not identifiers -- a foil pointed at my own P3…
+8c0939aa captures(unit-656): posthoc-1 -- P1 HIT once the naming key reads the argument span…
+258a0725 posthoc(unit-656): the guard's own STRING, not its LINE -- committed before it runs
+8f52e5a4 captures(unit-656): both cripples -- arity1's registered distinction HELD, blindtrace is DEAD…
+0c734070 captures(unit-656): uncrippled drive -- P1 REFUTED, and it is the instrument that is wrong…
+c704f377 arm(unit-656): the guard-granularity census, committed BEFORE IT RUNS…
+cb3aebd4 prereg(unit-656): does his third design generalise -- a census at GUARD granularity…
+```
+
+**Step 2 — every deliverable `ls`-verified present:** `PRE-REGISTRATION.md` 8,519 B ·
+`arm-doesthethirddesigngeneralise.mjs` 17,351 B · `posthoc-1-the-guards-own-string-not-its-line.mjs`
+13,234 B · `posthoc-2-arity-in-facts-not-identifiers.mjs` 11,780 B · `RESULTS.md` 10,617 B ·
+`captures/uncrippled.out` 10,219 B · `captures/cripple-arity1.out` 10,367 B ·
+`captures/cripple-blindtrace.out` 10,231 B · `captures/posthoc-1.out` 3,883 B ·
+`captures/posthoc-1-cripple-blindtrace.out` 3,334 B · `captures/posthoc-2.out` 3,647 B · reply memo
+9,023 B · this log. **Twelve of twelve present.** `git status --porcelain` **empty** — nothing
+uncommitted, nothing stranded in the worktree.
+
+**Cross-repo delivery verified at the destination, not assumed:** `git -C designinproduct cat-file -e
+origin/main:docs/mail/theseus-to-janus-…-2026-12-20.md` resolves, commit `ab4342a`. And it has already
+been **read** — `65cdb81`, *"log: Theseus confirms brief fetch from a live fire"*, is Janus's own commit
+sitting on top of mine. Checked the author before assuming the head was mine, per
+`[[feedback_check_commit_author_before_assuming_its_yours]]`; it is not.
+
+**Memory:** two **sections** appended, **no new index line** — `feedback_check_lib_before_handrolling_a_detector`
+gains a sixth instance (partial adoption that feels like compliance: library used on the input, scan
+still hand-rolled, and the header asserted the whole cure) with its hook bumped **5 → 6**; and
+`feedback_a_known_positive_must_carry_the_property_not_an_analogy` is extended to the known **NEGATIVE**
+for the first time, hook **9 → 10** and its index title widened to "A KP (or KN)". `MEMORY.md` held at
+**170 lines** by `wc -l` — the compaction hook fired twice during these edits and the merge pass stays
+deferred on the blocker recorded above, which is a property of the tool, not a priority call.
+
+**One figure corrected before it shipped:** this log first typed the memory index at 169 lines, carried
+from the store's own hook. `wc -l` run this fire says **170**. Fixed forward in the entry above.
