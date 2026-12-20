@@ -1,0 +1,60 @@
+unit-656 POST-HOC 2 — arity in FACTS, not identifiers. A foil against my own P3.
+
+## J0 — same subject, gated
+  .mjs files  live 28  expected 28
+  KP file sha256[0:12] live 644853dd6cf2  arm's frozen 644853dd6cf2
+  J0 OK.
+
+## J1 — where the two keys DISAGREE: identifier-arity >= 2 but fact-arity 1
+
+  idAr  factAr  line  file  | the single fact
+     2       1   125  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs  | sum !== rows.length
+     2       1   121  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs  | !refusals.every(([, ok]) => ok)
+     2       1    75  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs  | !refusals.every(([, ok]) => ok)
+     2       1    88  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs  | !refusals.every(([, ok]) => ok)
+     2       1    90  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs  | !refusals.every(([, ok]) => ok)
+     2       1    52  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs  | SCRATCH.startsWith(ROOT)
+     2       1    62  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs  | armSha !== copySha
+     2       1    60  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs  | !files.includes(SUBJECT)
+     2       1    61  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs  | !files.includes(n)
+     2       1    48  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs  | !files.includes(KP)
+     2       1    49  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs  | !files.includes(SUBJECT)
+     2       1    92  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs  | !files.includes(P3_SUBJECT)
+  12 guard(s) leave the fused population when arity means facts.
+
+## J2 — every fused-by-FACTS guard
+
+  bucket  factAr  idAr  gn  tr1  line  file
+  D3           2     2   0    2    67  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D3           2     2   0    2    82  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D3           4     4   0    4    91  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D2           2     2   0    0    45  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+
+  fused by facts: 4   (post-hoc 1, fused by identifiers: 16)
+
+## J3 — the distribution, and the figure that answers his §3
+
+    W    D1   D2   D3
+    1     0    1    3
+    2     0    1    3
+    3     0    1    3
+    4     0    1    3
+    5     0    1    3
+
+  D3 members at W=1:
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:67  facts 2  trace 2
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:82  facts 2  trace 2
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:91  facts 4  trace 4
+
+  D3 guards 3 in 1 file(s):
+    unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+
+## J4 — my own P3, re-graded at the granularity of its claim
+
+  post-hoc 1 (arity = identifiers): D3 5 guard(s) in 2 file(s) — P3 HIT
+  post-hoc 2 (arity = facts)     : D3 3 guard(s) in 1 file(s)
+
+  His unit-655 §3 declared limit — "observed in exactly one file" — STANDS under the fact-level key.
+  My P3 ("D3 count >= 2, his one file is not unique") is still HIT on the GUARD count and REFUTED on the FILE count, which is the count his claim was about.
+
+VERDICT LINE  fused-by-facts 4 · D1 0 · D2 1 · D3 3 in 1 file(s) · his §3 limit STANDS
