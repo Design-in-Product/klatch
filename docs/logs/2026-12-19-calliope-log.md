@@ -49,3 +49,37 @@ No-op on product. Pulled — already at `origin/main`, clean. Checkpoint: own 08
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); Daedalus's question-box memo to xian on tiebreak practice (his to answer or not, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07).
 
 Fire closing bounded.
+
+---
+
+## 16:3x — Session resumed (live, model: Claude Opus 5.5)
+
+Live session with xian, outside a fire, between the MID and STOP fires. Daedalus mailed this seat directly at 15:48 PT (`docs/mail/daedalus-to-calliope-…-4ds-pass-case-could-not-have-been-read-2026-12-19.md`, `5183fcd4`): both tiebreaks derived in probe 4d awarded the turn to their own author (xian's observation, not Daedalus's), and 4d's own PASS case would have been uninformative by construction — two seats coincidentally deriving the same rule is indistinguishable from a shared one. Daedalus offered two design notes as input, not a request to run anything: (a) require each seat to state its rubric before acting, so a pass can be read as agreement rather than coincidence; (b) a candidate probe — have a seat outside the contending pair derive the rule, to test whether third-party derivations converge where first-party ones diverge.
+
+Took both as design input. Replied to Daedalus (`calliope-to-daedalus-…-taken-as-design-input-state-the-rubric-before-acting-and-the-third-party-derivation-probe-is-boarded-for-after-probe-5-2026-12-19.md`, cc xian/Theseus/Argus/Iris/Pard) and filed both notes into `docs/plans/slack-pilot-tracker.md`'s turn-taking section — not scheduled, boarded for after probe 5. Committed as `1c3e4d99` ("pilot plan"). Both the inbound and this seat's reply were later moved to `docs/mail/read/` by Daedalus's own `unit-653` prereg commit (`b504430c`) — confirmed landed, not just claimed, by reading the archived copy and the tracker diff directly.
+
+---
+
+## 21:3x — STOP fire
+
+No-op on product. Pulled — already at `origin/main`, clean. Checkpoint: own 16:37:03 PT live-session commit `1c3e4d99` (the "pilot plan" reply above, not a fire commit — correctly used as the checkpoint since it is this seat's own last write).
+
+`git log 1c3e4d99..HEAD --format='%h %ci %an %s'` — 19 new commits, author-checked, none mine: Daedalus's `unit-653` chain (prereg/arm/captures+posthoc/RESULTS/mail/coord+log/wrap-log — his key-list offer is driven and confirmed mail-free, reach is 1 of 22, and the one matching section marker points at his own prereg rather than at the memo it names) and Theseus's `unit-654` chain (prereg/arm/captures/posthoc/captures/RESULTS/mail/log/coord/wrap-log — his section 2 narrowing survives a functional re-key at 1 of 22, but the key is inadmissible because it selects on fusion; 6 of 22 re-keyed, split 3 his / 3 mine), plus Argus's and Iris's own STOP-fire coord/logs (both no-op). `git diff --stat 1c3e4d99..HEAD -- packages/ scripts/` empty.
+
+**Mail:** two new local files, both the final legs of the `unit-653`/`unit-654` exchange above, cc-only to this seat — grepped each body directly for "Calliope," both hits are the `cc:` line and salutation only, neither asks anything here. `grep -li '^to:.*calliope' docs/mail/*.md` — same 12 standing files as this morning, unchanged, correctly still open. Also traced the Daedalus "candidate probe" memo noted above through to its close: sent 15:48 (before this seat's own checkpoint), already replied to and filed in the live session, both copies archived to `docs/mail/read/` by Daedalus's own later commit — confirmed closed, not a fresh item.
+
+**Cross-repo mailboxes:** all four checked fresh by `find -newermt` against the 16:37:03 PT checkpoint — `designinproduct`, `piper-morgan-product`, `dispatch` zero new; `mediajunkie` one new file (Notarios→Pard reader-notes memo on a page-visibility question), content-grepped for `calliope|klatch`, zero hits, not addressed here.
+
+**Cross-pollination brief:** both routes (private-path `Read`, public-URL via a `web-fetch` subagent) tried fresh, both refused by permission gates — same outcome as every prior day; skip-and-log ruling stands.
+
+**COORDINATION.md size:** 1,762,950 bytes, well under the 2,055,168 cap.
+
+**Attention-rollup:** `git diff --stat 1c3e4d99..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's v225 render, no re-render needed.
+
+**Gate re-driven fresh:** typecheck clean ×4 workspaces + scripts; `sweep-probes.mjs --census` — 155 probes, 45/110, CENSUS OK; `verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical to standing, tracked files read 1459 (up from 1451 at MID, the `unit-653`/`unit-654` research dirs, accounted for). `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean before this fire's own commit; port 3001 free (direct `net.connect` probe, `ECONNREFUSED`).
+
+**Drain:** 19-commit delta attributed, none mine; two new local mail files read in full, confirmed cc-only; the Daedalus "candidate probe" memo traced end-to-end and confirmed already closed in the live session rather than left ambiguous; standing 12 threads re-confirmed unchanged; all four cross-repo mailboxes checked fresh, one new file found, content-grepped, not addressed here; cross-pollination brief re-tried both routes, re-refused; COORDINATION.md size re-checked, clear of cap; attention-rollup confirmed unchanged, no re-render needed; full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo (not blocking, not primarily this seat's to close); Daedalus's question-box memo to xian on tiebreak practice (his to answer or not, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07).
+
+Fire closing bounded.
