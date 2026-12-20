@@ -1,0 +1,59 @@
+unit-656 POST-HOC 1 — the guard's own STRING, not the guard's own LINE.
+cripple: blindtrace
+
+## H0 — same subject as the arm, gated not assumed
+  .mjs files  live 28  arm's 28
+  KP file sha256[0:12] live 644853dd6cf2  arm's frozen G4 644853dd6cf2
+  H0 OK — same 28 files, and the KP file is byte-identical to the arm's reading.
+
+## H1 — the 16 fused, depth-0 guards under the REPAIRED naming key
+
+  bucket  exit  arity  gn  tr1  prints  line  file
+  D1         4      2   2    0       1   125  unit-646needleorintermediate-2026-12-18/posthoc-1-needle-or-intermediate.mjs
+  D2         2      2   0    0       0   121  unit-647secondseatgradesthe27-2026-12-18/compare-the-two-maps.mjs
+  D2         2      2   0    0       0    75  unit-647secondseatgradesthe27-2026-12-18/posthoc-1-the-contamination-split.mjs
+  D2         2      2   0    0       0    88  unit-647secondseatgradesthe27-2026-12-18/posthoc-2-is-his-column-a-function-of-his-own-stated-provenance.mjs
+  D2         2      2   0    0       0    90  unit-647secondseatgradesthe27-2026-12-18/posthoc-3-both-tiebreaks-driven-no-vote.mjs
+  D2         3      2   0    0       1    67  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D2         5      2   0    0       1    82  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D2         6      4   0    0       1    91  unit-650thearityisclosed-2026-12-19/derive-the-map.mjs
+  D2         2      2   0    0       1    52  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  D2         2      2   0    0       1    62  unit-652whichgaterefuses-2026-12-19/arm-whichgaterefuses.mjs
+  D2         3      2   0    0       1    45  unit-652whichgaterefuses-2026-12-19/posthoc-1-the-row-key-had-no-known-positive.mjs
+  D1         2      2   1    0       1    60  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  D1         3      2   1    0       1    61  unit-654doestherefusallistgeneralise-2026-12-19/arm-refusallistgeneralise.mjs
+  D2         2      2   0    0       1    48  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+  D2         2      2   0    0       1    49  unit-654doestherefusallistgeneralise-2026-12-19/posthoc-1-does-the-key-penalise-per-fact-refusal.mjs
+  D1         6      2   1    0       1    92  unit-655whatdoesthereaderpay-2026-12-20/arm-whatdoesthereaderpay.mjs
+
+  fused depth-0 guards: 16
+
+## H2 — distribution at every W, repaired key
+
+    W    D1   D2   D3
+    1     4   12    0
+    2     4   12    0
+    3     4   12    0
+    4     4   12    0
+    5     4   12    0
+
+  D3 members at W=1 — the third design, wherever it occurs:
+    (none)
+
+  D3 members by FILE (his §3 keyed on files; this is the same figure at his granularity):
+    (none)
+
+## H3 — the same five claims, re-graded. POST-HOC, not registered.
+
+  P1  KP 91 is D3   REFUTED
+      classified D2 — arity 4 · gn 0 · tr1 0
+  P2  KN 82 is D2 at every W   HIT
+      D2 at every W — arity 2 · gn 0 · tr1 0
+  P3  D3 count at W=1 >= 2   UNGRADEABLE
+      D3 at W=1 = 0, in 0 file(s)
+  P4  D2 largest of the three fused buckets   UNGRADEABLE
+      D1 4 · D2 12 · D3 0
+  P5  D3 at W=1 == D3 at W=5   UNGRADEABLE
+      W=1 0 · W=5 0
+
+VERDICT LINE  P1 REFUTED · P2 HIT · D3count 0 in 0 file(s) · cripple blindtrace
