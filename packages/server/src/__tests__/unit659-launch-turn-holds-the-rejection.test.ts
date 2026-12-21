@@ -201,6 +201,23 @@ describe('launchTurn — the three properties, read directly', () => {
     expect(getMessage(b.id)?.status).toBe('error');
   });
 
+  it('preserves content a streaming row already had, and only adds the reason to an empty one', async () => {
+    // A row can arrive `streaming` *with* content — an import writes exactly
+    // that (`import/klatch-import.ts`) — and in an app whose premise is that
+    // these conversations are records you keep, a backstop must not destroy the
+    // thing it is protecting. This arm exists because the `--cripple=nopreserve`
+    // row of the drive reddened nothing without it: the `||` was uncovered.
+    const channel = channelWith('panel', 'lt-keep');
+    const imported = insertMessage(channel.id, 'assistant', 'an imported half-reply', 'streaming', DEFAULT_MODEL);
+
+    launchTurn(imported.id, async () => { throw new Error('setup threw'); });
+    await settle();
+
+    const after = getMessage(imported.id);
+    expect(after?.status).toBe('error');
+    expect(after?.content).toBe('an imported half-reply');
+  });
+
   it('falls back to the explanation when the error carries no message', async () => {
     const channel = channelWith('panel', 'lt-blank');
     const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
