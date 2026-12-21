@@ -1,0 +1,45 @@
+unit-660 reach census — CRIPPLE=importlines
+===========================================
+
+CONTROL FIXTURE  7/7 cells correct
+  ok   KP-BARE       want BARE      got BARE
+  ok   KP-WRAPPED    want WRAPPED   got WRAPPED
+  ok   KP-OTHERWRAP  want BARE      got BARE
+  ok   KP-MULTILINE  want WRAPPED   got WRAPPED
+  ok   KP-AFTERSPAN  want BARE      got BARE
+  ok   KN-COMMENT    want EXCLUDED  got EXCLUDED
+  ok   KN-IMPORT     want EXCLUDED  got EXCLUDED
+
+READER 1 — call sites in the two route files
+  WRAPPED  routes/files.ts:194  streamClaudeRoundtable
+  WRAPPED  routes/files.ts:206  streamClaude
+  WRAPPED  routes/messages.ts:133  streamClaude
+  WRAPPED  routes/messages.ts:161  streamClaudeRoundtable
+  WRAPPED  routes/messages.ts:199  streamClaude
+  BARE     routes/messages.ts:419  streamClaudeRoundtable
+  WRAPPED  routes/messages.ts:456  streamClaude
+  TOTAL 7 · WRAPPED 6 · BARE 1 · desync 0
+
+READER 2 — route arms in unit659-…test.ts
+  route=messages    mode=panel       mention=N -> routes/messages.ts:199
+  route=messages    mode=panel       mention=N -> routes/messages.ts:199
+  route=messages    mode=roundtable  mention=N -> routes/messages.ts:161
+  route=messages    mode=null        mention=Y -> routes/messages.ts:133
+  route=regenerate  mode=panel       mention=N -> routes/messages.ts:456
+  arms 5 · sites armed 4 of 7
+  UNARMED (3): routes/files.ts:194 routes/files.ts:206 routes/messages.ts:419
+  UNCURED (1): routes/messages.ts:419
+
+READER 3 — the uncovered path's hazard surface
+  streamClaudeRoundtable pre-try calls: 9 (lines 1476–1496)
+  names: getChannel, getProjectForChannel, getChannelFiles, map, getProjectFiles, map, assistants.map, activeRoundtables.set, claimPendingTurns
+  enclosing try in the regenerate handler: 0
+
+PREDICTIONS
+  P1 (control) AGREE 4/4 — total 7(want 7) wrapped 6(6) bare 1(1) at routes/messages.ts:419(messages.ts:419)
+  P2 HIT — armed 4, want 4
+  P3 HIT — |unarmed|>=2 true · |uncured|==1 true · uncured⊆unarmed true
+  P4 HIT — pre-try calls 9, want >=1
+  P5 HIT — handler try count 0, want 0
+
+VERDICT LINE  [importlines]  controls 7/7 · sites 7 · wrapped 6 · bare 1 · armed 4 · unarmed 3 · uncured 1 · pretry 9 · handlertry 0

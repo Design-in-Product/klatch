@@ -16,8 +16,8 @@
  * failure this unit cannot afford.
  *
  * Usage:
- *   node arm-reachcensus.mjs                 # all three readers, uncrippled
- *   CRIPPLE=nowrapcheck node arm-reachcensus.mjs
+ *   node arm-reachcensus.mjs                       # all three readers, uncrippled
+ *   node arm-reachcensus.mjs --cripple=nowrapcheck  # or CRIPPLE= in the env
  */
 
 import { readFileSync } from 'node:fs';
@@ -25,7 +25,10 @@ import { resolve, relative } from 'node:path';
 
 const REPO = resolve(import.meta.dirname, '../../..');
 const HERE = import.meta.dirname;
-const CRIPPLE = process.env.CRIPPLE || '';
+const CRIPPLE =
+  (process.argv.find((a) => a.startsWith('--cripple=')) || '').split('=')[1] ||
+  process.env.CRIPPLE ||
+  '';
 
 const ROUTE_FILES = [
   'packages/server/src/routes/messages.ts',
