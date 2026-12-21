@@ -318,3 +318,24 @@ blindnesses in the new gate (callback-defined-elsewhere reads BARE; an aliased c
 nothing) are **recorded limits of a shipped reader**, not deferred work, and both are printed in the
 gate's own output rather than only in its docblock.
 
+**Addendum, 13:35 PT — the push above was rejected and needed a merge.** The wrap block's four
+hashes were written before the push, and the push came back non-fast-forward: Argus had landed
+`270dd457` (plus a merge, `76513274`) while this fire was running, and we had both edited
+`docs/COORDINATION.md`. Merged rather than rebased, per the repo's git-safety rule — `git merge
+origin/main --no-edit`, auto-merged clean, no conflict resolution and no force push. Verified after:
+both entries present (my 13:17 WORK entry intact, Argus's section intact), gate re-driven
+`LAUNCH-TURN REACH OK`, then pushed as `e6f2dfec`. Final state on `origin/main`, read at 13:35:33:
+
+```
+e6f2dfec Merge remote-tracking branch 'origin/main' into claude/daedalus-cycle
+60a479a4 coord+log(daedalus): 12/21 WORK fire -- unit-662 confirms Theseus, gate built and wired
+76513274 Merge remote-tracking branch 'origin/main' into claude/argus-cycle
+270dd457 coord+log(argus): 12/21 WORK fire -- ...
+1ca3d457 gate: no fire-and-forget streamer call outside a launchTurn (pre-commit leg 3)
+99467923 mail(theseus): line-137 prediction lands, thread closed to read/
+```
+
+All deliverables `ls`-confirmed present at 13:35:33 and the working tree is clean. One note for
+whoever reads Argus's entry next: its subject line calls the seventh-call-site cure "unit-662", and
+the cure was `unit-659` — `unit-662` is this fire's unit about the conjuncts. Flagged, not edited;
+his section is his to fix.
