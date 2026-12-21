@@ -1,0 +1,98 @@
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 4 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: U661_O1 bare one settle[39m
+[36m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m123:27[22m[39m
+    [90m121| [39m    [35mawait[39m [34minWindow[39m([32m'O1-BARE1'[39m[33m,[39m [32m'U661_O1'[39m[33m,[39m settle[33m,[39m () [33m=>[39m {
+    [90m122| [39m      if (NOREJECT) { void Promise.resolve('U661_O1 noreject'); return…
+    [90m123| [39m      [35mvoid[39m [33mPromise[39m[33m.[39m[34mreject[39m([35mnew[39m [33mError[39m([32m'U661_O1 bare one settle'[39m))[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m124| [39m    })[33m;[39m
+    [90m125| [39m  })[33m;[39m
+[90m [2m❯[22m inWindow ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m73:5[22m[39m
+[90m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m121:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m145:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m915:26[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1243:20[22m[39m
+[90m [2m❯[22m runWithTimeout ../../node_modules/@vitest/runner/dist/index.js:[2m1209:10[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1653:37[22m[39m
+[90m [2m❯[22m Traces.$ ../../node_modules/vitest/dist/chunks/traces.CCmnQaNT.js:[2m142:27[22m[39m
+
+[31mThis error originated in "[1m../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mO1-BARE1 (open, recorded not asserted) — bare Promise.reject, one settle[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: U661_O2 bare two settles[39m
+[36m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m130:27[22m[39m
+    [90m128| [39m    await inWindow('O2-BARE2', 'U661_O2', async () => { await settle()…
+    [90m129| [39m      if (NOREJECT) { void Promise.resolve('U661_O2 noreject'); return…
+    [90m130| [39m      [35mvoid[39m [33mPromise[39m[33m.[39m[34mreject[39m([35mnew[39m [33mError[39m([32m'U661_O2 bare two settles'[39m))[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m131| [39m    })[33m;[39m
+    [90m132| [39m  })[33m;[39m
+[90m [2m❯[22m inWindow ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m73:5[22m[39m
+[90m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m128:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m145:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m915:26[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1243:20[22m[39m
+[90m [2m❯[22m runWithTimeout ../../node_modules/@vitest/runner/dist/index.js:[2m1209:10[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1653:37[22m[39m
+[90m [2m❯[22m Traces.$ ../../node_modules/vitest/dist/chunks/traces.CCmnQaNT.js:[2m142:27[22m[39m
+
+[31mThis error originated in "[1m../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mO2-BARE2 (open, recorded not asserted) — bare Promise.reject, two settles[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: U661_O3 seam shape[39m
+[36m [2m❯[22m fn ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m138:15[22m[39m
+    [90m136| [39m      [35mconst[39m fn [33m=[39m [35masync[39m () [33m=>[39m {
+    [90m137| [39m        [35mif[39m ([33mNOREJECT[39m) [35mreturn[39m [32m'U661_O3 noreject'[39m[33m;[39m
+    [90m138| [39m        [35mthrow[39m [35mnew[39m [33mError[39m([32m'U661_O3 seam shape'[39m)[33m;[39m
+    [90m   | [39m              [31m^[39m
+    [90m139| [39m      }[33m;[39m
+    [90m140| [39m      [35mvoid[39m [34mfn[39m()[33m;[39m
+[90m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m140:12[22m[39m
+[90m [2m❯[22m inWindow ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m73:5[22m[39m
+[90m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m135:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m145:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m915:26[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1243:20[22m[39m
+[90m [2m❯[22m runWithTimeout ../../node_modules/@vitest/runner/dist/index.js:[2m1209:10[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1653:37[22m[39m
+
+[31mThis error originated in "[1m../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mO3-SEAM (open, recorded not asserted) — async fn invoked without await, the bare-route-call shape[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: U661_O4 bare setImmediate[39m
+[36m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m147:27[22m[39m
+    [90m145| [39m    [35mawait[39m [34minWindow[39m([32m'O4-IMMEDIATE'[39m[33m,[39m [32m'U661_O4'[39m[33m,[39m immediate[33m,[39m () [33m=>[39m {
+    [90m146| [39m      if (NOREJECT) { void Promise.resolve('U661_O4 noreject'); return…
+    [90m147| [39m      [35mvoid[39m [33mPromise[39m[33m.[39m[34mreject[39m([35mnew[39m [33mError[39m([32m'U661_O4 bare setImmediate'[39m))[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m148| [39m    })[33m;[39m
+    [90m149| [39m  })[33m;[39m
+[90m [2m❯[22m inWindow ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m73:5[22m[39m
+[90m [2m❯[22m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts:[2m145:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m145:11[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m915:26[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1243:20[22m[39m
+[90m [2m❯[22m runWithTimeout ../../node_modules/@vitest/runner/dist/index.js:[2m1209:10[22m[39m
+[90m [2m❯[22m ../../node_modules/@vitest/runner/dist/index.js:[2m1653:37[22m[39m
+[90m [2m❯[22m Traces.$ ../../node_modules/vitest/dist/chunks/traces.CCmnQaNT.js:[2m142:27[22m[39m
+
+[31mThis error originated in "[1m../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mO4-IMMEDIATE (open, recorded not asserted) — bare Promise.reject, setImmediate[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+

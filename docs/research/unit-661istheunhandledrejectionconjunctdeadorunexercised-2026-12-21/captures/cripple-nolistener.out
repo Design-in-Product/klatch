@@ -1,0 +1,32 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mC1-HANDLED (control) — a rejection with .catch attached must not reach the listener
+[22m[39mU661 CASE C1-HANDLED escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mC2-NOTHING (control) — a window with no rejection at all must read null
+[22m[39mU661 CASE C2-NOTHING escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mO1-BARE1 (open, recorded not asserted) — bare Promise.reject, one settle
+[22m[39mU661 CASE O1-BARE1 escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mO2-BARE2 (open, recorded not asserted) — bare Promise.reject, two settles
+[22m[39mU661 CASE O2-BARE2 escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mO3-SEAM (open, recorded not asserted) — async fn invoked without await, the bare-route-call shape
+[22m[39mU661 CASE O3-SEAM escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts[2m > [22m[2munit-661 — can this listener, in this window, report anything at all?[2m > [22m[2mO4-IMMEDIATE (open, recorded not asserted) — bare Promise.reject, setImmediate
+[22m[39mU661 CASE O4-IMMEDIATE escaped=null tagMatched=null listenerPresent=false count=1->1
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts
+[22m[39mU661 VERDICT LINE  cripple=nolistener · cases 6/6 · controls null 2/2 · open non-null 0/4 [none] · listenerPresent 0/6 · crosstalk 0
+
+ [32m✓[39m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m     Errors [22m [1m[31m4 errors[39m[22m
+[2m   Start at [22m 10:54:32
+[2m   Duration [22m 200ms[2m (transform 45ms, setup 56ms, import 7ms, tests 30ms, environment 0ms)[22m
+

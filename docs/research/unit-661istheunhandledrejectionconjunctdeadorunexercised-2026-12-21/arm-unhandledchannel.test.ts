@@ -20,8 +20,20 @@
  * Cripples: KLATCH_U661_CRIPPLE = nolistener | noreject | nowait
  */
 import { describe, it, expect, afterAll } from 'vitest';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const CRIPPLE = process.env.KLATCH_U661_CRIPPLE ?? '';
+/**
+ * The cripple switch is read from a sentinel FILE beside this arm, not only
+ * from the environment: an env-var-prefixed command is not a permitted
+ * invocation in a duty-cycle fire, so an env-only switch would have left the
+ * three registered cripples undriven. The env var is still honoured and takes
+ * precedence. Added after the uncrippled drive, which read neither — the
+ * sentinel file did not exist then, so that drive's figures are unaffected.
+ */
+const SENTINEL = fileURLToPath(new URL('./CRIPPLE', import.meta.url));
+const fromFile = fs.existsSync(SENTINEL) ? fs.readFileSync(SENTINEL, 'utf8').trim() : '';
+const CRIPPLE = process.env.KLATCH_U661_CRIPPLE ?? fromFile ?? '';
 const NOLISTENER = CRIPPLE === 'nolistener';
 const NOREJECT = CRIPPLE === 'noreject';
 const NOWAIT = CRIPPLE === 'nowait';
