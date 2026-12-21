@@ -29,7 +29,10 @@
  * seat has published a cripple table about and is not going to re-file.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import './setup.js';
 import { createTestApp } from './app.js';
 import {
@@ -418,5 +421,103 @@ describe('the production call sites hold the rejection', () => {
     for (const a of body.assistants) {
       expect(getMessage(a.assistantMessageId)?.status).toBe('streaming');
     }
+  });
+});
+
+// ── The two upload sites: cured from the start, unarmed until now ─────
+
+/**
+ * `routes/files.ts:193` and `:205` — the roundtable and panel branches of
+ * `POST /channels/:channelId/files`.
+ *
+ * **Why these were missing.** Theseus's `unit-660` censused the hazard's
+ * population rather than the cure's reach and reported three unarmed sites of
+ * seven: the bare one (now wrapped, above) and these two, which were wrapped
+ * from the start and had no arm. That is not a defect — but "cured, and nobody
+ * has ever driven it" and "cured, and an arm holds it" are different states,
+ * and the first decays into the second being assumed. The whole lesson of
+ * `unit-660` is that the cure's own call-site list is the wrong thing to count,
+ * so leaving two members of the real population unarmed would be answering the
+ * finding while repeating its shape.
+ *
+ * **These arms were driven against a crippled subject, not only a cured one.**
+ * Both are green at `HEAD`, which on its own says nothing. On 2026-12-21 both
+ * `launchTurn` wrappers were removed from `routes/files.ts` and both arms went
+ * red, then the file was restored with `git checkout --` — safe, because those
+ * wrappers are committed and this unit changed nothing in that file. The
+ * uncrippled row and the crippled row both exist, which is what a cripple table
+ * needs and what green-only evidence cannot supply.
+ *
+ * The upload route writes to disk, so `KLATCH_FILES_DIR` (the env var
+ * `files/storage.ts:36` reads for exactly this) points at a fresh temp
+ * directory that is removed afterwards. Nothing lands in `klatch-files/`.
+ */
+describe('the two upload call sites hold the rejection too', () => {
+  const filesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'klatch-unit659-'));
+  const previousFilesDir = process.env.KLATCH_FILES_DIR;
+
+  beforeEach(() => {
+    process.env.KLATCH_FILES_DIR = filesDir;
+  });
+
+  afterAll(() => {
+    if (previousFilesDir === undefined) delete process.env.KLATCH_FILES_DIR;
+    else process.env.KLATCH_FILES_DIR = previousFilesDir;
+    fs.rmSync(filesDir, { recursive: true, force: true });
+  });
+
+  /** A real multipart upload of a tiny text file, the shape the route parses. */
+  async function upload(channelId: string) {
+    const fd = new FormData();
+    fd.append('file', new File(['the attached note'], 'note.txt', { type: 'text/plain' }));
+    const built = new Request('http://localhost/x', { method: 'POST', body: fd });
+    return app.request(`/api/channels/${channelId}/files`, {
+      method: 'POST',
+      headers: { 'content-type': built.headers.get('content-type')! },
+      body: await built.arrayBuffer(),
+    });
+  }
+
+  it('POST files, roundtable branch — every row in the round is marked', async () => {
+    const channel = channelWith('roundtable', 'lt-files-round', 2);
+
+    const res = await upload(channel.id);
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(body.assistants.length).toBe(2);
+    for (const a of body.assistants) {
+      expect(getMessage(a.assistantMessageId)?.status).toBe('error');
+    }
+  });
+
+  it('POST files, panel branch — the responding row is marked', async () => {
+    const channel = channelWith('panel', 'lt-files-panel');
+
+    const res = await upload(channel.id);
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(body.assistants.length).toBe(1);
+    expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('error');
+  });
+
+  /**
+   * The known negative for both arms above: a resolving upload turn leaves its
+   * row `'streaming'`. Without it, a cure that marked every upload row
+   * `'error'` regardless of outcome would pass both arms.
+   */
+  it('POST files, KNOWN NEGATIVE — a resolving upload turn leaves its row streaming', async () => {
+    streamer.mode = 'resolve';
+    const channel = channelWith('panel', 'lt-files-ok');
+
+    const res = await upload(channel.id);
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('streaming');
   });
 });
