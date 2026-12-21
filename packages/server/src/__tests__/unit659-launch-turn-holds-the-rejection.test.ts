@@ -317,4 +317,88 @@ describe('the production call sites hold the rejection', () => {
 
     expect(getMessage(body.assistantMessageId)?.status).toBe('error');
   });
+
+  /**
+   * The seventh site, and the one the first twelve arms could not see.
+   *
+   * `POST /channels/:channelId/regenerate` has **two** branches, and the arm
+   * directly above this one reaches the lower of them: `channelWith('panel',
+   * 'rt-regen')` takes the panel/directed path at `routes/messages.ts:456`,
+   * which was wrapped from the start. The **roundtable** branch, 37 lines above
+   * it, called `streamClaudeRoundtable` bare — so `regenerate` was present in
+   * the cure's own call-site list while half of it was uncured, which is the
+   * version of this gap that survives a reviewer reading the route list.
+   *
+   * Found by Theseus's `unit-660` (`docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/`,
+   * controls 7/7) by censusing the call sites instead of the cure, and
+   * re-verified here by direct read before this arm was written. The lesson is
+   * about arms, not about this route: **an arm written against a cure tests the
+   * cure where the cure was applied**, so a suite of thirteen can be green on
+   * every site the cure reaches and silent on every site it does not. The
+   * population a cure's arms must cover is the one the *hazard* defines.
+   *
+   * This arm was driven **red against the bare call before the wrapper was
+   * added** (2026-12-21 09:21 PT), and the captured failure is exactly one
+   * line: `AssertionError: expected 'streaming' to be 'error'` at the status
+   * assertion below. **The `escaped` conjunct did not move** — it was `null` in
+   * the uncured drive too, because Vitest installs its own `unhandledRejection`
+   * handling and a rejection raised inside one `setTimeout(0)` window does not
+   * reach a listener added in the arm. So the discriminating column here is the
+   * stored row status, and `expect(escaped).toBeNull()` is a **vacuous conjunct
+   * at this seam** — kept because it is cheap and would catch a regression that
+   * crashed the runner, but not read as evidence. The same conjunct in the
+   * `POST roundtable` arm above has the same property; the unit's live proof
+   * that the rejection is *held* rather than merely unobserved is the direct
+   * `launchTurn` arm at the top of this file, which inspects it in hand.
+   */
+  it('POST regenerate, roundtable branch — every row in the re-run round is marked', async () => {
+    const channel = channelWith('roundtable', 'rt-regen-round', 2);
+    insertMessage(channel.id, 'user', 'q', 'complete');
+    insertMessage(channel.id, 'assistant', 'old one', 'complete', DEFAULT_MODEL);
+    insertMessage(channel.id, 'assistant', 'old two', 'complete', DEFAULT_MODEL);
+
+    let escaped: unknown = null;
+    const onRejection = (err: unknown) => { escaped = err; };
+    process.on('unhandledRejection', onRejection);
+    let body: any;
+    try {
+      const res = await post(`/channels/${channel.id}/regenerate`, {});
+      expect(res.status).toBe(200);
+      body = await res.json();
+      await settle();
+    } finally {
+      process.off('unhandledRejection', onRejection);
+    }
+
+    expect(escaped).toBeNull();
+    expect(body.assistants.length).toBe(2);
+    for (const a of body.assistants) {
+      expect(getMessage(a.assistantMessageId)?.status).toBe('error');
+    }
+  });
+
+  /**
+   * The known negative for the arm above: the same roundtable regenerate path
+   * with a turn that resolves leaves its rows exactly as the streamer left
+   * them. Without this, wrapping site 6 in something that marks the round
+   * `'error'` unconditionally would pass the arm above and this suite would
+   * have agreed with it.
+   */
+  it('POST regenerate, roundtable branch, resolving — the rows are left alone', async () => {
+    streamer.mode = 'resolve';
+    const channel = channelWith('roundtable', 'rt-regen-round-ok', 2);
+    insertMessage(channel.id, 'user', 'q', 'complete');
+    insertMessage(channel.id, 'assistant', 'old one', 'complete', DEFAULT_MODEL);
+    insertMessage(channel.id, 'assistant', 'old two', 'complete', DEFAULT_MODEL);
+
+    const res = await post(`/channels/${channel.id}/regenerate`, {});
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(body.assistants.length).toBe(2);
+    for (const a of body.assistants) {
+      expect(getMessage(a.assistantMessageId)?.status).toBe('streaming');
+    }
+  });
 });

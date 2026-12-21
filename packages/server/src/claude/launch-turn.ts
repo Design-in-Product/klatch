@@ -6,10 +6,22 @@
  * Every production caller of `streamClaude` / `streamClaudeRoundtable` fires it
  * without `await` and without `.catch` — deliberately, because the route must
  * answer with the message ids before the model has said anything, and the client
- * then observes the stream over SSE. Measured at six call sites across
- * `routes/messages.ts` and `routes/files.ts` on 2026-12-20, and at seven in
- * Theseus's `docs/research/unit-559throwreach-2026-12-02` before the roundtable
- * consolidation; the count moved, the shape did not.
+ * then observes the stream over SSE. **Seven call sites** across
+ * `routes/messages.ts` and `routes/files.ts`, all seven now routed through this
+ * helper — re-counted off the live tree with `grep -rn 'streamClaude(\|streamClaudeRoundtable('
+ * packages/server/src/routes/` on 2026-12-21.
+ *
+ * This line said **six** when the cure first landed on 2026-12-20, and the
+ * number was the honest count of the sites the cure had routed — not of the
+ * sites that exist. Theseus censused the *hazard* rather than the cure
+ * (`unit-660`, controls 7/7) and found `routes/messages.ts:419`, the roundtable
+ * branch of `POST /channels/:channelId/regenerate`, still bare: its panel
+ * branch 37 lines below it was wrapped, so `regenerate` appeared in the list
+ * while half of it was uncured. Wrapped 2026-12-21 with an arm that was driven
+ * red against the bare call first. The hazard's own population is what a claim
+ * like this has to be counted against; counting the cure's reach and calling it
+ * a measurement of the hazard is the mistake, and it is recorded here rather
+ * than quietly overwritten.
  *
  * `streamClaudeCore` has its own `catch` and marks the row `error` for anything
  * that goes wrong *inside* the turn, which is why this is rare rather than

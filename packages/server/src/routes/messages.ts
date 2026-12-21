@@ -416,14 +416,21 @@ app.post('/channels/:channelId/regenerate', async (c) => {
     });
     const assistants = txn();
 
-    streamClaudeRoundtable(
-      channelId,
-      assistants.map((a) => ({
-        assistantMessageId: a.assistantMessageId,
-        entity: entities.find((e) => e.id === a.entityId)!,
-      })),
-      channel.systemPrompt
-    );
+    // Same hand-off as the roundtable branch of POST /messages above, and for
+    // the same reason: a setup throw in the orchestrator strands every row in
+    // the round, so the whole round goes to `launchTurn`. This branch was the
+    // one site the original cure missed — `regenerate` was in its call-site
+    // list because the panel branch 37 lines below is wrapped, so the route
+    // read as covered while half of it was bare (Theseus, `unit-660`).
+    launchTurn(assistants.map((a) => a.assistantMessageId), () =>
+      streamClaudeRoundtable(
+        channelId,
+        assistants.map((a) => ({
+          assistantMessageId: a.assistantMessageId,
+          entity: entities.find((e) => e.id === a.entityId)!,
+        })),
+        channel.systemPrompt
+      ));
 
     return c.json({
       assistantMessageId: assistants[0].assistantMessageId,
