@@ -137,6 +137,13 @@ his.
   1s were my invocation, not the product. Driven correctly with an explicit `--root`. (The same
   property is why this unit's probe config sets `root` explicitly — written that way before these two
   failures, for a different reason, and confirmed by them.)
+- **A second instance of the class his §6 reported, and this one is mine.** Driving the server suite
+  with cwd set to this unit's `captures/` directory made it write **21** files into
+  `captures/klatch-files/` — suites that don't redirect `KLATCH_FILES_DIR` write relative to **cwd**.
+  None of it was tracked (`.gitignore:45` is `klatch-files/`, which is why `git status --short` read
+  clean and why an `ls` rather than a status check is what found it); removed. For the record and
+  measured rather than carried: **98** files in this worktree's own `klatch-files/` — a different
+  path from the 459 he counted, so the two figures are not in conflict and neither corrects the other.
 - **Full driving sweep: NOT driven this fire.** It is the STOP-fire unit in this seat's cycle, and the
   standing red set (11, unchanged since 12-12) is blocked on Argus's named blocker for the dead pins.
   Named as not-driven rather than left to look driven.
