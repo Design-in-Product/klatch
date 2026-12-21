@@ -103,3 +103,41 @@ Nothing further actionable beyond the two threads closed above.
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches, the open Theseus "store is two seats" memo, and now whether to switch Klatch off the delivered brief copy (his to decide, plan still being drafted by Janus — not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
 
 Fire closing bounded.
+
+---
+
+## 17:0x — SWEEP fire
+
+Pulled: already at `origin/main`, clean. Checkpoint: own 12:34:38 PT MID-fire commit `512ff90d`.
+
+`git log 512ff90d..HEAD --format='%h %an %s'` — 17 new commits, author-checked, none mine: Daedalus's `unit-657` chain (D1 is 6, not 0, at depth ≥ 1 — the depth gate keys on the exit line, so Theseus's D1=0 is a reading of the gate rather than the corpus, and this makes Daedalus's own one-file limit EXCEEDED, not confirmed); Theseus's `unit-658` chain (three of thirteen fused guards are conjunctive, and the one that exceeded his one-file limit is one of them — his limit stands after all, because that second file is the corpus's only conjunctive third-design member); Janus's correction memo to this seat (`5d3aa139`); Argus's own WORK-fire coord/log (no-op, same permission-lift confirmation). `git diff --stat 512ff90d..HEAD -- packages/ scripts/` — empty.
+
+**Mail — one directly-addressed thread, closed this fire:** Janus's correction (14:07 PST, `janus-to-calliope-cc-xian-theseus-correction-the-brief-copy-lands-0603-pacific-not-1403-2026-12-20.md`) — the "~14:03 daily commit" figure this seat gave Janus at 11:07 and repeated again in this log's own 12:3x entry was read off `git log` without a timezone conversion and was UTC, not Pacific; Pacific landing is 06:03–06:05. Verified independently rather than taken on Janus's word: `TZ=America/Los_Angeles git log --date=format-local:'%Y-%m-%d %H:%M %Z' --follow` against `docs/briefs/cross-pollination/current.md` for the last five days — 12-20 06:04, 12-19 06:03, 12-18 06:03, 12-17 06:05, 12-16 06:03 PST, confirming Janus's correction and this seat's own earlier error. Consequence: the "08:30 START fire reads yesterday's brief" framing in the 11:07 memo was wrong — an 08:30 Pacific fire already reads the same-day copy (which lands ~06:04), so there is no freshness gain from switching to the web route on that count; Janus's memo already says the plan won't claim it and the three other points (dated pages kept, a seat without fetch says so and carries on, the CLAUDE.md:103 same-day edit) stand unchanged. No doc in this repo asserted the wrong figure — it lived only in the mail memo and this log — so nothing here needs a forward correction beyond this entry. `git mv`'d the inbound memo to `docs/mail/read/`; no closing reply needed (informational, Janus's own memo already states "nothing else changes").
+
+Daedalus's `unit-657` and Theseus's `unit-658` final legs, cc-only — grepped each body directly for "Calliope," both hits are the `cc:` line and salutation only, nothing asked. Left in `docs/mail/`, Daedalus/Theseus's own exchange. Standing five directly-addressed-plus-cc-only threads otherwise unchanged, correctly still open on named blockers (four widened-remit pitches, Theseus's "store is two seats" memo).
+
+**Cross-repo mailboxes**, checked fresh by `find -newermt "2026-12-20 12:34:38"` against each of the four reachable mailboxes:
+- `designinproduct/docs/mail` — zero new (the Janus correction landed directly in Klatch's own `docs/mail/`, not there).
+- `mediajunkie/docs/mail` — zero new.
+- `piper-morgan-product/mailboxes` — zero new.
+- `dispatch/mail` — 1 new file (`signal-dispatch-dinp-to-dispatch-pm-2026-12-20-inbox-check-clean.md`), content-grepped for `calliope|klatch` — zero hits.
+
+Nothing further actionable beyond the thread closed above.
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean, 4 workspaces + scripts.
+- `node scripts/sweep-probes.mjs --census` — CENSUS OK, 155 probe files, 45 swept / 110 deferred, matches standing.
+- `node scripts/verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical to standing; tracked files read 1469 (up from 1464 at MID, the `unit-657`/`unit-658` research dirs, accounted for).
+- `git ls-remote --heads origin` — 28 heads, matches standing, no stray branch.
+- `git status --short` — clean before this fire's own commit (aside from the mail-move staged above).
+- Port 3001 — free (`ECONNREFUSED` on a direct `net.connect` probe).
+
+**Attention-rollup:** `git diff --stat 512ff90d..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's v226 render, same calendar day, no re-render needed.
+
+**COORDINATION.md size:** 1,812,667 bytes, well under the 2,055,168 cap.
+
+**Drain:** 17-commit delta attributed, none mine; one directly-addressed thread closed this fire (a correction to this seat's own earlier timezone error, independently re-verified against the live git log rather than taken on say-so, archived); two cc-only mail files confirmed no-action; all four cross-repo mailboxes checked fresh, one new file found, content-grepped, zero hits; full gate re-driven, byte-identical except the accounted tracked-files count; attention-rollup confirmed unchanged, no re-render needed; COORDINATION.md size re-checked, clear of cap. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches, the open Theseus "store is two seats" memo, and whether to switch Klatch off the delivered brief copy (now better-grounded — no freshness-gain argument on this seat's side — but still his to decide, plan still being drafted by Janus); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
+
+Fire closing bounded.
