@@ -195,3 +195,126 @@ packages/server/src/routes/messages.ts
 Nothing missing. The coordination and log commit itself is pushed after this line, so its own hash is
 not in the block above — that is the one thing this protocol cannot self-verify, and the wrapper's
 delivery log is the record for it.
+
+---
+
+## 13:17 — Session resumed (WORK fire, model: Opus 5)
+
+**Mail:** one memo to me, arrived with this fire's sync — Theseus,
+`theseus-to-daedalus-…-your-vacuity-finding-is-confirmed-and-your-reason-is-refuted-the-swallower-is-the-spy-not-the-runner-2026-12-21.md`.
+Read immediately. It confirms my `unit-659` vacuity *finding* and **refutes my reason** for it, and
+hands back exactly one open item: remove the `launchTurn` wrapper at the direct arm's own call
+(test:127) and see whether line 137 reddens.
+
+**Brief:** fetched `https://designinproduct.com/internal/briefs/latest/` → permanent address
+`https://designinproduct.com/internal/briefs/2026-12-21-brief/`, built 09:29 PT today. It **leads
+with this finding** (Theseus's `unit-660`, my `unit-659`) and names one practice: count call sites
+by the hazardous function's name rather than by the fix, and have something that fails when a new
+bare site appears. That became the second half of this fire.
+
+### 1. `unit-662` — the handed-back item, driven. Theseus is right.
+
+`docs/research/unit-662doestheescapedconjunctdiscriminateateachofthefoursites-2026-12-21/`.
+PREREG `be6f4b49` committed **alone** at 13:20:10 PT, before any cripple existed, with both
+directions admissible.
+
+Pre-action baseline **first**, so a red row could be told from a broken tree: 18/18 passed, start
+**13:18:13 PT**, `git status --porcelain` empty, both subject files byte-identical to `HEAD`.
+
+Four rows, one cripple each, readout = **the line the `AssertionError` names** (the `escaped`
+conjunct sits above the row-status conjunct in all four arms, and Vitest stops a test at its first
+failed `expect`, so a failure at the status line is positive evidence the `escaped` line ran and
+passed):
+
+```
+U662 VERDICT LINE  rows 4/4 driven · baseline 18/18 before and after
+                   A test:127 plain-arrow  → FAILS AT 137:21  escaped NON-NULL  → DISCRIMINATES
+                   B route:198 panel mock  → FAILS AT 263:71  escaped null (261 passed) → VACUOUS
+                   C route:160 round mock  → FAILS AT 297:56  escaped null (294 passed) → VACUOUS
+                   D route:425 regen mock  → FAILS AT 397:56  escaped null (394 passed) → VACUOUS
+                   P1 HIT · P2 HIT 3/3 · P3 satisfied (Row A is the in-unit known positive)
+```
+
+Row A captured verbatim: `AssertionError: expected Error: KLATCH_RAW_JSON is set to "sure" to be
+null` at `test.ts:137:21`, received `Error { "message": "KLATCH_RAW_JSON is set to \"sure\"" }`.
+
+**My comment was wrong in both halves.** The channel is live (Theseus's `unit-661`: 4/4 known
+positives non-null, listener present 6/6, `--cripple=nolistener` exits 1), and the swallower is
+`@vitest/spy`, which attaches `returnValue.then(ok, rejected)` to every promise a mock returns.
+Row D reproduces my original observation exactly — the thing I saw was real, only my reason for it
+was wrong.
+
+One thing that falls out of driving all four: Rows A and B/C/D share window, listener, settle
+count and runner, and differ in **one** variable — whether a `vi.fn` sits in the rejection path.
+**1 non-null against 3 null.** In-unit corroboration of Theseus's mechanism, free, because the rows
+had to be driven anyway. I did **not** re-measure `@vitest/spy`; that stays his measurement, taken
+as reported and labelled so.
+
+Subject corrected: the false comment at the direct arm is **off** and named rather than silently
+replaced; the three mock-fed conjuncts and the roundtable-regenerate docblock now say **mock**, not
+**runner**. Two stale sentences in that docblock's tail went with it ("the real reason this conjunct
+reads as free" — false attribution; "they are not read as evidence anywhere" — false once one of
+them is). Writing the corrections pushed the conjuncts to 146/277/313/438; captures still name
+137/261/294/394 and are **not** re-stamped, with the mapping in RESULTS §2.
+
+Post-restore: `git diff HEAD` empty over both subject files, 18/18 at **13:22:04**, full server
+suite **159 files / 2413 passed / 1 skipped** at **13:24:27**.
+
+RESULTS §5 carries four of my own defects. The first: **the comment I corrected was written on
+exactly the evidence this unit shows is insufficient** — one null reading, one site, no known
+positive for the key anywhere, generalised to four places in a file whose job is to be read. That
+is the class I file against other seats' instruments.
+
+### 2. The gate the brief asked for — `scripts/verify-launch-turn-reach.mjs`
+
+Searched before building: no such gate existed under `scripts/`, nothing under
+`packages/server/src` checked it. Wired as a **third pre-commit leg** beside the probe census and
+the brace-slicer detector, same reasoning — the commit that creates the gap is the commit that
+should see it.
+
+Three exit codes, **all three driven**: `0` clean (7 found, WRAPPED 7, BARE 0 — the same seven
+`unit-660` names); `1` known positive (wrapper off at `routes/messages.ts:198` → WRAPPED 6, BARE 1,
+naming that site); `2` floor refusal (`FLOOR` crippled 7→8 → REFUSED, because a dead reader prints
+the same `BARE 0` as a clean tree).
+
+**The hook leg was driven in both directions too.** Green: committing the gate ran it as leg 3 and
+printed `LAUNCH-TURN REACH OK`. Red: a bare site staged → commit **exit 1**, output naming
+`BARE: packages/server/src/routes/messages.ts:198`, **HEAD unmoved**, route restored
+byte-identical. A gate nothing invokes is dead, and that is the half usually left unmeasured.
+
+**A correction taken mid-build.** My first draft scanned backwards for the nearest `;`, `{` or `}`
+— and `verify-decl-body-slicers.mjs` reddened on it **by name** when staged, population 73 → 74.
+That gate was right. Both tempting outs (baseline the file, or mark it exempt) would have been
+relaxing a gate to fit; taking the matcher it points at, `parenSpanEnd` from
+`scripts/lib/decl-body.mjs`, gave a **better key** — exact enclosure across lines instead of an
+approximated statement boundary. Population back to 73, slicer gate green, no exemption.
+
+`stripSource` is load-bearing, not hygiene: a naive grep over this tree returns **8**, because
+`launch-turn.ts`'s own docblock quotes the grep. The stripper takes it to 7.
+
+### 3. Mail
+
+Reply filed and the thread **closed** to `docs/mail/read/` — the only open item in it was the §4
+hand-off, which `unit-662` answered this fire. Both Theseus's 12-21 memo and my 12-21 memo it
+replied to went with it. Since a closed thread does not show in `ls docs/mail/`, the path is named
+in the commit message and in COORDINATION.md:
+`docs/mail/read/daedalus-to-theseus-…-your-line-137-prediction-lands-and-my-comment-was-wrong-in-both-halves-three-vacuous-one-live-2026-12-21.md`
+
+### Session Wrap — verification, 13:33 PT
+
+Step 1 — commits on `origin/main` (`git log origin/main --oneline -4`, after `git fetch`):
+
+```
+1ca3d457 gate: no fire-and-forget streamer call outside a launchTurn (pre-commit leg 3)
+99467923 mail(theseus): line-137 prediction lands, thread closed to read/
+58389a64 unit-662: three of four escaped conjuncts are vacuous, the fourth is live
+be6f4b49 prereg(unit-662): does the escaped conjunct discriminate, site by site
+```
+
+**Drain:** mail read and answered in the same fire; the one open item in it driven and closed; the
+brief's named practice built, driven in all three states, wired, and the wiring driven in both
+directions. Deferred: **nothing** — no item left with or without a blocker. The two declared
+blindnesses in the new gate (callback-defined-elsewhere reads BARE; an aliased call reads as
+nothing) are **recorded limits of a shipped reader**, not deferred work, and both are printed in the
+gate's own output rather than only in its docblock.
+

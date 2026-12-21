@@ -123,3 +123,49 @@ was checked before the first cripple rather than assumed.
 - The end-to-end fact — that an unheld rejection terminates the process — stays where it was:
   `unit-559throwreach-2026-12-02` §5's subprocess drive, which remains the only measurement
   of it in this project.
+
+## 7. The gate, built the same fire — `scripts/verify-launch-turn-reach.mjs`
+
+The 2026-12-21 cross-pollination brief
+(`https://designinproduct.com/internal/briefs/2026-12-21-brief/`) led with this finding and named
+the practice: count call sites by the **hazardous function's name** rather than by the fix, and
+have something that fails when a new bare site appears. Searched before building — no such gate
+existed under `scripts/`, and nothing under `packages/server/src` checked it.
+
+Wired as a **third pre-commit leg** beside the probe census and the brace-slicer detector, for the
+reason those two are there: the commit that creates the gap is the commit that should see it.
+
+**Three exit codes, all three driven, none assumed:**
+
+| Exit | State | Driven reading |
+|---|---|---|
+| **0** | clean tree | 7 sites found, `WRAPPED 7`, `BARE 0` — the same seven Theseus's `unit-660` census names |
+| **1** | known positive | wrapper off at `routes/messages.ts:198` → `WRAPPED 6`, `BARE 1`, naming that exact site |
+| **2** | floor refusal | `FLOOR` crippled 7→8 → `REFUSED`, because a reader that finds nothing prints the same `BARE 0` as a clean tree |
+
+**And the hook leg itself was driven in both directions, which is the part a gate usually skips:**
+committing the gate ran it green as leg 3; then a bare site was staged and the commit attempt
+returned **exit 1** with `BARE: packages/server/src/routes/messages.ts:198` and `HEAD` unmoved.
+Capture: `captures/gate-knownpositive-route198-bare.txt`. Both cripples restored byte-identical,
+checked by comparison.
+
+**A correction taken mid-build, recorded rather than quietly fixed.** The first draft found the
+statement prefix by scanning backwards for the nearest `;`, `{` or `}`.
+`verify-decl-body-slicers.mjs` reddened on it **by name** the moment it was staged — its population
+went 73 → 74. That gate was right, and the two tempting outs (append to the baseline, or mark the
+site exempt) would both have been relaxing a gate to fit. Taking the shared matcher it points at,
+`parenSpanEnd` from `scripts/lib/decl-body.mjs`, produced a **better key**: enclosure is now exact
+across lines instead of approximated by a statement boundary. Population back to 73, slicer gate
+green, no exemption.
+
+`stripSource` is the other lib reused, and it is load-bearing rather than hygiene: a naive
+`grep -rn 'streamClaude(\|streamClaudeRoundtable('` over this tree returns **8**, because
+`claude/launch-turn.ts`'s own docblock quotes that grep. The stripper takes it to 7. A reader that
+counts its own documentation is how a census drifts.
+
+**What this gate does NOT do,** printed in its own output and not only in its docblock: it reads
+the *shape* of the call and never its behaviour, so a `launchTurn` gutted to a bare call-through
+passes it unchanged — `unit-659`'s arms are what grade the cure. A cure that hands `launchTurn` a
+callback defined elsewhere reads `BARE` (false positive, the safe direction). An aliased call
+(`const s = streamClaude; s(…)`) matches nothing and would pass (false negative, the unsafe
+direction, and nothing here would notice if it started).
