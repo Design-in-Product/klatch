@@ -127,7 +127,10 @@ describe('launchTurn — the three properties, read directly', () => {
       process.off('unhandledRejection', onRejection);
     }
 
-    // The rejection was held — this is the property the process's life depends on.
+    // NOT evidence: this conjunct is vacuous under this runner — it is also
+    // null when the rejection is genuinely unheld, measured 2026-12-21. See the
+    // docblock on the roundtable-regenerate arm below. The row status two lines
+    // down is what carries the claim.
     expect(escaped).toBeNull();
 
     const after = getMessage(row.id);
@@ -248,9 +251,10 @@ describe('the production call sites hold the rejection', () => {
       process.off('unhandledRejection', onRejection);
     }
 
-    // The two halves of Theseus's finding, now split: the 200 still arrives
-    // first (that part was never the defect), and the rejection no longer
-    // escapes to the process.
+    // The 200 still arrives first — that part was never the defect. The second
+    // half of Theseus's finding is carried by the row status on the line below,
+    // NOT by this conjunct, which is vacuous under this runner (see the
+    // roundtable-regenerate arm's docblock, measured 2026-12-21).
     expect(escaped).toBeNull();
     expect(streamer.calls.length).toBe(1);
     expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('error');
@@ -340,16 +344,30 @@ describe('the production call sites hold the rejection', () => {
    * This arm was driven **red against the bare call before the wrapper was
    * added** (2026-12-21 09:21 PT), and the captured failure is exactly one
    * line: `AssertionError: expected 'streaming' to be 'error'` at the status
-   * assertion below. **The `escaped` conjunct did not move** — it was `null` in
-   * the uncured drive too, because Vitest installs its own `unhandledRejection`
-   * handling and a rejection raised inside one `setTimeout(0)` window does not
-   * reach a listener added in the arm. So the discriminating column here is the
-   * stored row status, and `expect(escaped).toBeNull()` is a **vacuous conjunct
-   * at this seam** — kept because it is cheap and would catch a regression that
-   * crashed the runner, but not read as evidence. The same conjunct in the
-   * `POST roundtable` arm above has the same property; the unit's live proof
-   * that the rejection is *held* rather than merely unobserved is the direct
-   * `launchTurn` arm at the top of this file, which inspects it in hand.
+   * assertion below.
+   *
+   * **`expect(escaped).toBeNull()` did not move, and that is a finding about
+   * every arm in this file.** It was `null` in the uncured drive too — with the
+   * call bare, the rejection genuinely unheld, and the listener installed. So
+   * the `unhandledRejection` channel is **non-discriminating under this
+   * runner**, and all four of its uses here (lines 134, 258, 291 and below)
+   * are vacuous conjuncts, including the one in the direct `launchTurn` arm at
+   * the top of the file, which uses exactly the same `process.on` pattern and
+   * is not the independent check its own comment claims it is.
+   *
+   * **What does establish that the rejection is held:** the stored row status.
+   * A row that comes back `'error'` carrying the error's own message can only
+   * have been written by `fail()`, and `fail()` can only have run by way of the
+   * `.catch` — so the row is downstream evidence that the rejection was
+   * received, and it is the column that actually moves. The end-to-end fact
+   * that an unheld rejection *terminates the process* is measured outside this
+   * runner, in Theseus's `unit-559throwreach-2026-12-02` §5 subprocess drive;
+   * nothing in a Vitest worker can show it, which is the real reason this
+   * conjunct reads as free.
+   *
+   * The conjuncts are kept — they are cheap and would catch a regression that
+   * killed the worker — but they are not read as evidence anywhere, and this
+   * docblock is the only place that says so.
    */
   it('POST regenerate, roundtable branch — every row in the re-run round is marked', async () => {
     const channel = channelWith('roundtable', 'rt-regen-round', 2);
