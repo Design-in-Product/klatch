@@ -55,4 +55,32 @@ if [ "$slicer_status" -ne 0 ]; then
   exit "$slicer_status"
 fi
 
+# Third leg: no fire-and-forget streamer call outside a `launchTurn`.
+#
+# Same shape as the two above, and here for the same reason — the commit that creates the gap is
+# the commit that should see it. The history is the argument: `unit-659` (Daedalus) wrapped what it
+# believed were all the call sites and shipped thirteen green arms; `unit-660` (Theseus, controls
+# 7/7) censused the HAZARD's population instead of the cure's reach and found a seventh site calling
+# `streamClaudeRoundtable` bare, in the roundtable branch of the regenerate route, while the panel
+# branch 37 lines below it was wrapped. Thirteen arms were green on every site the cure reached and
+# silent on every site it did not, because an arm written against a cure tests the cure where the
+# cure was applied. A fourteenth arm does not close that; counting the hazardous call does.
+#
+# Exit 1 = a bare call site, named with its file and line. Exit 2 = the gate found fewer call sites
+# than its floor, which means a streamer was renamed or a route moved out of scope -- a finding, not
+# an OK, and the reason the floor exists is that a dead reader prints the same `BARE 0` as a clean
+# tree. Lowering the floor is legitimate when a route genuinely goes away; do it with a reason in
+# the commit message. Bypass with --no-verify, same as above.
+node scripts/verify-launch-turn-reach.mjs
+reach_status=$?
+
+if [ "$reach_status" -ne 0 ]; then
+  echo ""
+  echo "pre-commit: the launch-turn reach gate is red (see above). Wrap the call as"
+  echo "launchTurn(<row id or ids>, () => <call>) -- see claude/launch-turn.ts and the"
+  echo "seven existing sites -- or, if the gate REFUSED on its floor, fix the reader or"
+  echo "lower FLOOR with a reason. Bypass with git commit --no-verify."
+  exit "$reach_status"
+fi
+
 exit 0
