@@ -1,0 +1,303 @@
+/**
+ * unit-659 — a turn that fails before its own error handling must not take the
+ * server with it.
+ *
+ * **The subject.** `claude/launch-turn.ts`, and the six production call sites
+ * now routed through it. Before this, every caller of `streamClaude` /
+ * `streamClaudeRoundtable` fired it with no `await` and no `.catch`; a
+ * rejection from the setup region — which runs before `streamClaudeCore`'s own
+ * `try` and reads the database four times — was an unhandled rejection, and
+ * Node's default for one of those is to terminate the process. Theseus measured
+ * that end to end in `docs/research/unit-559throwreach-2026-12-02` §5: the
+ * route answers 200, the rows are committed `streaming`, then the process exits
+ * 1.
+ *
+ * **Why these arms can see a defect rather than only agree with the cure.**
+ * Three of them read the same two channels — the stored row's status and
+ * whether the rejection escaped — and the columns are *not* constant across the
+ * arms:
+ *
+ * - a rejecting launch leaves the row `'error'` and the rejection held;
+ * - a resolving launch (the known negative) leaves the row exactly as the
+ *   streamer left it, so an arm that passed by writing `'error'`
+ *   unconditionally fails here;
+ * - a row already marked `'complete'` by the streamer stays `'complete'`, so a
+ *   cure that clobbers a finished row fails here and nowhere else.
+ *
+ * Without that second and third arm, blanking the `status !== 'streaming'`
+ * guard in the subject would leave every arm green — which is the shape this
+ * seat has published a cripple table about and is not going to re-file.
+ */
+
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import './setup.js';
+import { createTestApp } from './app.js';
+import {
+  createChannel,
+  createEntity,
+  assignEntityToChannel,
+  insertMessage,
+  getMessage,
+  updateMessage,
+  getMessages,
+} from '../db/queries.js';
+import { launchTurn, TURN_FAILED_EXPLANATION } from '../claude/launch-turn.js';
+import { DEFAULT_MODEL, ENTITY_COLORS } from '@klatch/shared';
+
+/**
+ * Mock state for the streamer, hoisted so the `vi.mock` factory can close over
+ * it. `mode` is the regime axis: what the launched turn does.
+ */
+const streamer = vi.hoisted(() => ({
+  mode: 'reject-setup' as 'reject-setup' | 'resolve' | 'complete-then-reject' | 'throw-sync',
+  calls: [] as string[],
+}));
+
+vi.mock('../claude/client.js', () => ({
+  streamClaude: vi.fn(async (_channelId: string, messageId: string) => {
+    streamer.calls.push(messageId);
+    if (streamer.mode === 'throw-sync') throw new Error('KLATCH_RAW_JSON is set to "sure", which is not recognised');
+    if (streamer.mode === 'reject-setup') throw new Error('KLATCH_RAW_JSON is set to "sure", which is not recognised');
+    if (streamer.mode === 'complete-then-reject') {
+      updateMessage(messageId, 'the answer, already stored', 'complete');
+      throw new Error('something after the turn');
+    }
+  }),
+  streamClaudeRoundtable: vi.fn(async (_channelId: string, assistants: { assistantMessageId: string }[]) => {
+    for (const a of assistants) streamer.calls.push(a.assistantMessageId);
+    if (streamer.mode === 'reject-setup') throw new Error('roundtable setup failed');
+  }),
+  activeStreams: new Map(),
+  abortStream: vi.fn(() => false),
+}));
+
+const app = createTestApp();
+
+function post(path: string, body: unknown) {
+  return app.request(`/api${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+/**
+ * A channel whose roster is **exactly** the entities asked for, in the mode
+ * asked for.
+ *
+ * The roster is passed to `createChannel` rather than assigned afterwards, and
+ * that is the difference between a fixture that says what it means and one that
+ * does not: with no explicit list, `createChannel` seeds `DEFAULT_ENTITY_ID`
+ * (`db/queries.ts:183-184`), so a three-entity round would answer with **four**
+ * assistants and the arm's own registered count would be wrong about its
+ * population. Found by this arm failing 4-vs-3 on its first drive; fixed in the
+ * fixture rather than by relaxing the count, because the count is the claim.
+ */
+function channelWith(mode: 'panel' | 'roundtable', name: string, entityCount = 1) {
+  const ids: string[] = [];
+  for (let i = 0; i < entityCount; i++) {
+    const entity = createEntity(`${name}-e${i}`, DEFAULT_MODEL, 'be brief', ENTITY_COLORS[i % ENTITY_COLORS.length]);
+    ids.push(entity.id);
+  }
+  return createChannel(name, 'sys', DEFAULT_MODEL, mode, 'chat', ids);
+}
+
+/** Let the launched promise settle — `launchTurn` holds it off the call stack. */
+const settle = () => new Promise((r) => setTimeout(r, 0));
+
+beforeEach(() => {
+  streamer.mode = 'reject-setup';
+  streamer.calls = [];
+});
+
+// ── The unit itself, away from any route ──────────────────────
+
+describe('launchTurn — the three properties, read directly', () => {
+  it('holds a rejecting turn and marks the streaming row error with the error\'s own text', async () => {
+    const channel = channelWith('panel', 'lt-direct');
+    const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    let escaped: unknown = null;
+    const onRejection = (err: unknown) => { escaped = err; };
+    process.on('unhandledRejection', onRejection);
+    try {
+      launchTurn(row.id, async () => { throw new Error('KLATCH_RAW_JSON is set to "sure"'); });
+      await settle();
+    } finally {
+      process.off('unhandledRejection', onRejection);
+    }
+
+    // The rejection was held — this is the property the process's life depends on.
+    expect(escaped).toBeNull();
+
+    const after = getMessage(row.id);
+    expect(after?.status).toBe('error');
+    // The switch's own name reaches the row, not a generic sentence.
+    expect(after?.content).toContain('KLATCH_RAW_JSON');
+  });
+
+  it('KNOWN NEGATIVE — a resolving turn leaves the row exactly as the streamer left it', async () => {
+    const channel = channelWith('panel', 'lt-resolve');
+    const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    launchTurn(row.id, async () => { /* a turn that simply works */ });
+    await settle();
+
+    // Still `streaming`: the real streamer would have written it, and
+    // `launchTurn` must not write anything on the success path. An arm that
+    // passed the first test by marking unconditionally fails here.
+    expect(getMessage(row.id)?.status).toBe('streaming');
+    expect(getMessage(row.id)?.content).toBe('');
+  });
+
+  it('does not overwrite a row the streamer already finished', async () => {
+    const channel = channelWith('panel', 'lt-finished');
+    const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    launchTurn(row.id, async () => {
+      updateMessage(row.id, 'the answer, already stored', 'complete');
+      throw new Error('a late failure, after the row was written');
+    });
+    await settle();
+
+    const after = getMessage(row.id);
+    expect(after?.status).toBe('complete');
+    expect(after?.content).toBe('the answer, already stored');
+  });
+
+  it('catches a synchronous throw, not only a rejected promise', async () => {
+    const channel = channelWith('panel', 'lt-sync');
+    const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    // No `async` — this throws on the call itself, before any promise exists.
+    expect(() => launchTurn(row.id, (() => { throw new Error('thrown on the call'); }) as () => Promise<unknown>))
+      .not.toThrow();
+    await settle();
+
+    expect(getMessage(row.id)?.status).toBe('error');
+  });
+
+  it('a deleted placeholder is skipped rather than resurrected', async () => {
+    const channel = channelWith('panel', 'lt-gone');
+    const missingId = 'no-such-message-id';
+
+    launchTurn(missingId, async () => { throw new Error('boom'); });
+    await settle();
+
+    expect(getMessage(missingId)).toBeUndefined();
+    // And the channel gained nothing.
+    expect(getMessages(channel.id).length).toBe(0);
+  });
+
+  it('marks every row of a round, because a setup throw strands all of them', async () => {
+    const channel = channelWith('roundtable', 'lt-round');
+    const a = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+    const b = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    launchTurn([a.id, b.id], async () => { throw new Error('roundtable setup failed'); });
+    await settle();
+
+    expect(getMessage(a.id)?.status).toBe('error');
+    expect(getMessage(b.id)?.status).toBe('error');
+  });
+
+  it('falls back to the explanation when the error carries no message', async () => {
+    const channel = channelWith('panel', 'lt-blank');
+    const row = insertMessage(channel.id, 'assistant', '', 'streaming', DEFAULT_MODEL);
+
+    launchTurn(row.id, async () => { throw new Error('   '); });
+    await settle();
+
+    expect(getMessage(row.id)?.content).toBe(TURN_FAILED_EXPLANATION);
+  });
+});
+
+// ── The routes, which is where the hazard actually lived ──────
+
+describe('the production call sites hold the rejection', () => {
+  it('POST panel — route still answers 200, and the row is error rather than a hang', async () => {
+    const channel = channelWith('panel', 'rt-panel');
+
+    let escaped: unknown = null;
+    const onRejection = (err: unknown) => { escaped = err; };
+    process.on('unhandledRejection', onRejection);
+    let body: any;
+    try {
+      const res = await post(`/channels/${channel.id}/messages`, { content: 'hello' });
+      expect(res.status).toBe(200);
+      body = await res.json();
+      await settle();
+    } finally {
+      process.off('unhandledRejection', onRejection);
+    }
+
+    // The two halves of Theseus's finding, now split: the 200 still arrives
+    // first (that part was never the defect), and the rejection no longer
+    // escapes to the process.
+    expect(escaped).toBeNull();
+    expect(streamer.calls.length).toBe(1);
+    expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('error');
+  });
+
+  it('POST panel, KNOWN NEGATIVE — a turn that resolves leaves its row streaming', async () => {
+    streamer.mode = 'resolve';
+    const channel = channelWith('panel', 'rt-panel-ok');
+
+    const res = await post(`/channels/${channel.id}/messages`, { content: 'hello' });
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('streaming');
+  });
+
+  it('POST roundtable — every placeholder in the round is marked, not just the first', async () => {
+    const channel = channelWith('roundtable', 'rt-round', 3);
+
+    let escaped: unknown = null;
+    const onRejection = (err: unknown) => { escaped = err; };
+    process.on('unhandledRejection', onRejection);
+    let body: any;
+    try {
+      const res = await post(`/channels/${channel.id}/messages`, { content: 'hello all' });
+      expect(res.status).toBe(200);
+      body = await res.json();
+      await settle();
+    } finally {
+      process.off('unhandledRejection', onRejection);
+    }
+
+    expect(escaped).toBeNull();
+    expect(body.assistants.length).toBe(3);
+    for (const a of body.assistants) {
+      expect(getMessage(a.assistantMessageId)?.status).toBe('error');
+    }
+  });
+
+  it('POST @mention — the addressed entity\'s row is marked', async () => {
+    const channel = createChannel('rt-mention', 'sys', DEFAULT_MODEL, 'panel');
+    const entity = createEntity('Mentioned', DEFAULT_MODEL, 'be brief', ENTITY_COLORS[0], 'mentioned');
+    assignEntityToChannel(channel.id, entity.id);
+
+    const res = await post(`/channels/${channel.id}/messages`, { content: '@mentioned hello' });
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(body.assistants.length).toBe(1);
+    expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('error');
+  });
+
+  it('POST regenerate — the fresh placeholder is marked', async () => {
+    const channel = channelWith('panel', 'rt-regen');
+    insertMessage(channel.id, 'user', 'q', 'complete');
+    insertMessage(channel.id, 'assistant', 'an old answer', 'complete', DEFAULT_MODEL);
+
+    const res = await post(`/channels/${channel.id}/regenerate`, {});
+    expect(res.status).toBe(200);
+    const body: any = await res.json();
+    await settle();
+
+    expect(getMessage(body.assistantMessageId)?.status).toBe('error');
+  });
+});

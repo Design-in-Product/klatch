@@ -1376,14 +1376,22 @@ async function streamClaudeCore(
  * every one of those reads the database. The SSE route cannot tell that window
  * from an orphan, so this claims the id for the whole call and releases it in a
  * `finally`. A wrapper keeps the claim and its release adjacent and visible
- * instead of thirty lines apart, and leaves the turn body — and all seven
- * fire-and-forget call sites — untouched.
+ * instead of thirty lines apart, and leaves the turn body untouched.
  *
  * The release in the `finally` also *improves* the throw path rather than only
  * preserving it: the setup region below can throw (it is the shape unit-559
- * cured one level down, and nothing protects it here), and when it does, the
- * claim is released with the row still `streaming`, which is exactly the state
- * the route now marks `error`.
+ * cured one level down), and when it does, the claim is released with the row
+ * still `streaming`.
+ *
+ * **Corrected 2026-12-20.** This comment used to end "which is exactly the state
+ * the route now marks `error`", and said the call sites were untouched. Both
+ * were read against the tree and neither was quite right. The row *was*
+ * eventually marked, but only by the SSE observer, only after its two-minute
+ * deadline, and only if somebody was watching — and the rejection itself was
+ * held by nobody, so Node terminated the process first. The call sites are no
+ * longer untouched: all six now go through `claude/launch-turn.ts`, which holds
+ * the rejection and marks the row at once. "Nothing protects it here" is still
+ * true of this function and is now false of its callers.
  */
 export async function streamClaude(
   channelId: string,

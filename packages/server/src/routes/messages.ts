@@ -22,6 +22,12 @@ import { streamClaude, streamClaudeRoundtable, activeStreams, abortStream } from
 // taken from that specifier is `undefined` in all 25 and this branch would throw
 // there instead of curing anything. See `claude/pending-turns.ts`.
 import { isTurnPending } from '../claude/pending-turns.js';
+// Its own module for the same reason, re-counted live rather than inherited:
+// 38 of the 60 test files that mock `../claude/client.js` mock it flat, so a
+// symbol taken from that specifier is `undefined` in all 38. See
+// `claude/launch-turn.ts` for what the wrapper holds and why neither the boot
+// sweep nor the SSE observer reaches this case.
+import { launchTurn } from '../claude/launch-turn.js';
 import type { StreamEvent, Entity, Message } from '@klatch/shared';
 import { resolveMentions } from '@klatch/shared';
 import { getDb } from '../db/index.js';
@@ -123,7 +129,8 @@ app.post('/channels/:channelId/messages', async (c) => {
     // Parallel, panel-like isolation — each addressed entity sees only its own history
     for (const assistant of assistants) {
       const entity = mentioned.find((e) => e.id === assistant.entityId)!;
-      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+      launchTurn(assistant.assistantMessageId, () =>
+        streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
     }
     return c.json({ userMessageId: userMsg.id, assistants });
   }
@@ -146,15 +153,19 @@ app.post('/channels/:channelId/messages', async (c) => {
     });
     const { userMsg, assistants } = txn();
 
-    // Fire sequential roundtable orchestration (don't await — runs in background)
-    streamClaudeRoundtable(
-      channelId,
-      assistants.map((a) => ({
-        assistantMessageId: a.assistantMessageId,
-        entity: entities.find((e) => e.id === a.entityId)!,
-      })),
-      channel.systemPrompt
-    );
+    // Fire sequential roundtable orchestration (don't await — runs in background).
+    // Every row in the round is handed to `launchTurn`: a setup throw in the
+    // orchestrator happens before any entity starts, so all of them are stranded,
+    // not just the first.
+    launchTurn(assistants.map((a) => a.assistantMessageId), () =>
+      streamClaudeRoundtable(
+        channelId,
+        assistants.map((a) => ({
+          assistantMessageId: a.assistantMessageId,
+          entity: entities.find((e) => e.id === a.entityId)!,
+        })),
+        channel.systemPrompt
+      ));
 
     return c.json({ userMessageId: userMsg.id, assistants });
   }
@@ -184,7 +195,8 @@ app.post('/channels/:channelId/messages', async (c) => {
   // Fire off N parallel streams (don't await)
   for (const assistant of assistants) {
     const entity = entities.find((e) => e.id === assistant.entityId)!;
-    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+    launchTurn(assistant.assistantMessageId, () =>
+      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
   }
 
   return c.json({ userMessageId: userMsg.id, assistants });
@@ -440,7 +452,8 @@ app.post('/channels/:channelId/regenerate', async (c) => {
   }
 
   const assistantMsg = insertMessage(channelId, 'assistant', '', 'streaming', entity.model, entity.id);
-  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+  launchTurn(assistantMsg.id, () =>
+    streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt));
 
   return c.json({
     assistantMessageId: assistantMsg.id,

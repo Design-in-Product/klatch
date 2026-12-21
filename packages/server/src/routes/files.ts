@@ -20,6 +20,10 @@ import {
   getProject,
 } from '../db/queries.js';
 import { streamClaude, streamClaudeRoundtable } from '../claude/client.js';
+// Not from `client.js` — see `claude/launch-turn.ts` on why a symbol a route
+// imports from that specifier is `undefined` in the 38 test files that mock it
+// flat, and on what this wrapper holds that no other backstop reaches.
+import { launchTurn } from '../claude/launch-turn.js';
 import { resolveMentions, formatFileSizeLimit } from '@klatch/shared';
 import { getDb } from '../db/index.js';
 import { saveFile, validateFile, getFilePath, MAX_FILE_SIZE_BYTES } from '../files/storage.js';
@@ -186,18 +190,20 @@ app.post('/channels/:channelId/files', async (c) => {
 
   // Trigger streaming — same dispatch as regular messages
   if (channel.mode === 'roundtable') {
-    streamClaudeRoundtable(
-      channelId,
-      assistants.map((a) => ({
-        assistantMessageId: a.assistantMessageId,
-        entity: entities.find((e) => e.id === a.entityId)!,
-      })),
-      channel.systemPrompt
-    );
+    launchTurn(assistants.map((a) => a.assistantMessageId), () =>
+      streamClaudeRoundtable(
+        channelId,
+        assistants.map((a) => ({
+          assistantMessageId: a.assistantMessageId,
+          entity: entities.find((e) => e.id === a.entityId)!,
+        })),
+        channel.systemPrompt
+      ));
   } else {
     for (const assistant of assistants) {
       const entity = respondingEntities.find((e) => e.id === assistant.entityId)!;
-      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+      launchTurn(assistant.assistantMessageId, () =>
+        streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
     }
   }
 
