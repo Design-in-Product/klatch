@@ -130,10 +130,19 @@ describe('launchTurn — the three properties, read directly', () => {
       process.off('unhandledRejection', onRejection);
     }
 
-    // NOT evidence: this conjunct is vacuous under this runner — it is also
-    // null when the rejection is genuinely unheld, measured 2026-12-21. See the
-    // docblock on the roundtable-regenerate arm below. The row status two lines
-    // down is what carries the claim.
+    // THIS ONE IS EVIDENCE, and it is the only one of the four in this file
+    // that is. Measured, not assumed (`unit-662` Row A, 2026-12-21): remove the
+    // `launchTurn` wrapper one line above and this assertion is what reddens —
+    // `expected Error: KLATCH_RAW_JSON is set to "sure" to be null` at this
+    // line. The callee here is a plain `async () => { throw }` literal with no
+    // `vi.fn` anywhere in it, so nothing attaches a handler to its promise and
+    // the rejection really does reach `process.on('unhandledRejection')`.
+    //
+    // An earlier comment on this line said the conjunct was vacuous "under this
+    // runner". That was wrong — written from one null reading at one *other*
+    // site with no known positive for the key — and it is kept named here
+    // rather than silently replaced, because the three comments below describe
+    // a genuinely different situation and the difference is the point.
     expect(escaped).toBeNull();
 
     const after = getMessage(row.id);
@@ -256,8 +265,15 @@ describe('the production call sites hold the rejection', () => {
 
     // The 200 still arrives first — that part was never the defect. The second
     // half of Theseus's finding is carried by the row status on the line below,
-    // NOT by this conjunct, which is vacuous under this runner (see the
-    // roundtable-regenerate arm's docblock, measured 2026-12-21).
+    // NOT by this conjunct: at this site the rejection reaches the window
+    // through the `vi.fn` mock above, and `@vitest/spy` attaches
+    // `returnValue.then(ok, rejected)` to every promise a mock returns so it
+    // can record `settledResult` — a promise with a rejection handler is never
+    // classified unhandled. So this stays null even with the route call bare
+    // (`unit-662` Row B: wrapper off at `routes/messages.ts:198`, this line
+    // passes, the status line below is what reddens). Vacuous *through this
+    // mock* — not a property of the runner; see the direct `launchTurn` arm at
+    // the top of this file, where the same conjunct does discriminate.
     expect(escaped).toBeNull();
     expect(streamer.calls.length).toBe(1);
     expect(getMessage(body.assistants[0].assistantMessageId)?.status).toBe('error');
@@ -291,6 +307,9 @@ describe('the production call sites hold the rejection', () => {
       process.off('unhandledRejection', onRejection);
     }
 
+    // Vacuous through the mock, same as the panel arm above — `unit-662` Row C
+    // drove `routes/messages.ts:160` bare and this line passed; the status
+    // assertion below is what reddened.
     expect(escaped).toBeNull();
     expect(body.assistants.length).toBe(3);
     for (const a of body.assistants) {
@@ -349,28 +368,53 @@ describe('the production call sites hold the rejection', () => {
    * line: `AssertionError: expected 'streaming' to be 'error'` at the status
    * assertion below.
    *
-   * **`expect(escaped).toBeNull()` did not move, and that is a finding about
-   * every arm in this file.** It was `null` in the uncured drive too — with the
-   * call bare, the rejection genuinely unheld, and the listener installed. So
-   * the `unhandledRejection` channel is **non-discriminating under this
-   * runner**, and all four of its uses here (lines 134, 258, 291 and below)
-   * are vacuous conjuncts, including the one in the direct `launchTurn` arm at
-   * the top of the file, which uses exactly the same `process.on` pattern and
-   * is not the independent check its own comment claims it is.
+   * **`expect(escaped).toBeNull()` did not move here, and the reason is the
+   * mock, not the runner.** It was `null` in the uncured drive too — call bare,
+   * rejection genuinely unheld, listener installed. My first reading of that
+   * was that the `unhandledRejection` channel is non-discriminating under this
+   * runner, and **that was wrong in both halves**:
+   *
+   * - The channel is **live**. Theseus's `unit-661` put four known positives
+   *   through the identical window — all four non-null, our listener present in
+   *   `process.listeners` 6/6, and under `--cripple=nolistener` the runner
+   *   reports four unhandled rejections and exits 1. A zero from a key that has
+   *   never once gone non-zero cannot tell a severed channel from a rejection
+   *   that was never unhandled, and that is all my drive had.
+   * - The swallower is **`@vitest/spy`**: it attaches
+   *   `returnValue.then(ok, rejected)` to every promise a `vi.fn` returns so it
+   *   can record `settledResult` (`dist/index.js:312-320`), and a promise with a
+   *   rejection handler is never classified unhandled. The rejecting callees in
+   *   the three route arms are `vi.fn(async …)` mocks.
+   *
+   * So the conjunct is vacuous at **three** of its four uses here — the two
+   * route arms above and the one below — and **live at the fourth**, the direct
+   * `launchTurn` arm at the top of the file, whose callee is a plain
+   * `async () => { throw }` with no spy in its path. `unit-662` drove all four
+   * one cripple at a time: Row A reddens **at the `escaped` line itself**, with
+   * the error as the received value; Rows B/C/D pass that line and redden at the
+   * row-status line below it. (`unit-662`'s captures name `137`, `263`, `297`
+   * and `397` — the line numbers as they stood when it drove, i.e. **before**
+   * these corrected comments were written. RESULTS §2 carries the mapping.) The
+   * "all four are vacuous" sentence this docblock used to carry was a
+   * generalisation from one site that had never been driven at the other three.
    *
    * **What does establish that the rejection is held:** the stored row status.
    * A row that comes back `'error'` carrying the error's own message can only
    * have been written by `fail()`, and `fail()` can only have run by way of the
    * `.catch` — so the row is downstream evidence that the rejection was
-   * received, and it is the column that actually moves. The end-to-end fact
-   * that an unheld rejection *terminates the process* is measured outside this
-   * runner, in Theseus's `unit-559throwreach-2026-12-02` §5 subprocess drive;
-   * nothing in a Vitest worker can show it, which is the real reason this
-   * conjunct reads as free.
+   * received, and it is the column that actually moves **at this site and the
+   * two route arms above it**.
    *
-   * The conjuncts are kept — they are cheap and would catch a regression that
-   * killed the worker — but they are not read as evidence anywhere, and this
-   * docblock is the only place that says so.
+   * Separately, and not the reason the three route conjuncts are free: the
+   * end-to-end fact that an unheld rejection *terminates the process* cannot be
+   * measured in a Vitest worker at all. It is measured outside one, in Theseus's
+   * `unit-559throwreach-2026-12-02` §5 subprocess drive, which remains the only
+   * measurement of it in this project.
+   *
+   * The three mock-fed conjuncts are kept — they are cheap and would catch a
+   * regression that killed the worker — but they are not read as evidence in
+   * those three arms. The fourth, in the direct `launchTurn` arm, **is** read as
+   * evidence, and its own comment says so.
    */
   it('POST regenerate, roundtable branch — every row in the re-run round is marked', async () => {
     const channel = channelWith('roundtable', 'rt-regen-round', 2);

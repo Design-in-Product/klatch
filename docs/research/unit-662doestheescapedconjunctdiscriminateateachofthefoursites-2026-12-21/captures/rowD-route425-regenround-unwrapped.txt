@@ -1,0 +1,201 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/server[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mholds a rejecting turn and marks the streaming row error with the error's own text
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure"
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:127:46
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:127:7
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mdoes not overwrite a row the streamer already finished
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: a late failure, after the row was written
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:165:13
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:163:5
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mcatches a synchronous throw, not only a rejected promise
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: thrown on the call
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:179:52
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:179:18
+    at Proxy.assertThrows [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mchai[24m/index.js:2798:5[90m)[39m
+    at Proxy.methodWrapper [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mchai[24m/index.js:1700:25[90m)[39m
+    at Proxy.<anonymous> [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/expect[24m/dist/index.js:1149:12[90m)[39m
+    at Proxy.overwritingMethodWrapper [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mchai[24m/index.js:1750:33[90m)[39m
+    at Proxy.<anonymous> [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/expect[24m/dist/index.js:1485:16[90m)[39m
+    at Proxy.<anonymous> [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/expect[24m/dist/index.js:1090:14[90m)[39m
+    at Proxy.methodWrapper [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mchai[24m/index.js:1700:25[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2ma deleted placeholder is skipped rather than resurrected
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: boom
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:190:47
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:190:5
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mmarks every row of a round, because a setup throw strands all of them
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:203:50
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:203:5
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mpreserves content a streaming row already had, and only adds the reason to an empty one
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: setup threw
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:219:49
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:219:5
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mlaunchTurn — the three properties, read directly[2m > [22m[2mfalls back to the explanation when the error carries no message
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error:    
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:231:44
+    at Module.launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:231:5
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1209:10[90m)[39m
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1653:37
+    at Traces.$ [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mvitest[24m/dist/chunks/traces.CCmnQaNT.js:142:27[90m)[39m
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe production call sites hold the rejection[2m > [22m[2mPOST panel — route still answers 200, and the row is error rather than a hang
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:199:7
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:198:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:249:19
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe production call sites hold the rejection[2m > [22m[2mPOST roundtable — every placeholder in the round is marked, not just the first
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:71:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:161:7
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:160:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:286:19
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe production call sites hold the rejection[2m > [22m[2mPOST @mention — the addressed entity's row is marked
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:133:9
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:132:7[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:306:17
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe production call sites hold the rejection[2m > [22m[2mPOST regenerate — the fresh placeholder is marked
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:462:5
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/messages.ts:461:3[90m)[39m
+    at Hono.#dispatch [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mhono[24m/dist/hono-base.js:294:38[90m)[39m
+    at Hono.fetch [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mhono[24m/dist/hono-base.js:331:26[90m)[39m
+    at Hono.request [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4mhono[24m/dist/hono-base.js:350:17[90m)[39m
+    at post [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:80:14[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:320:23
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe two upload call sites hold the rejection too[2m > [22m[2mPOST files, roundtable branch — every row in the round is marked
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:71:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/files.ts:194:7
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/files.ts:193:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:484:17
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+[90mstderr[2m | src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22m[2mthe two upload call sites hold the rejection too[2m > [22m[2mPOST files, panel branch — the responding row is marked
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock [90m(file:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:285:34[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/files.ts:206:9
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at Array.<anonymous> [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/routes/files.ts:205:7[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:498:17
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:20
+
+ [31m❯[39m src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 85[2mms[22m[39m
+     [32m✓[39m holds a rejecting turn and marks the streaming row error with the error's own text[32m 15[2mms[22m[39m
+     [32m✓[39m KNOWN NEGATIVE — a resolving turn leaves the row exactly as the streamer left it[32m 2[2mms[22m[39m
+     [32m✓[39m does not overwrite a row the streamer already finished[32m 3[2mms[22m[39m
+     [32m✓[39m catches a synchronous throw, not only a rejected promise[32m 3[2mms[22m[39m
+     [32m✓[39m a deleted placeholder is skipped rather than resurrected[32m 3[2mms[22m[39m
+     [32m✓[39m marks every row of a round, because a setup throw strands all of them[32m 2[2mms[22m[39m
+     [32m✓[39m preserves content a streaming row already had, and only adds the reason to an empty one[32m 2[2mms[22m[39m
+     [32m✓[39m falls back to the explanation when the error carries no message[32m 1[2mms[22m[39m
+     [32m✓[39m POST panel — route still answers 200, and the row is error rather than a hang[32m 20[2mms[22m[39m
+     [32m✓[39m POST panel, KNOWN NEGATIVE — a turn that resolves leaves its row streaming[32m 3[2mms[22m[39m
+     [32m✓[39m POST roundtable — every placeholder in the round is marked, not just the first[32m 3[2mms[22m[39m
+     [32m✓[39m POST @mention — the addressed entity's row is marked[32m 3[2mms[22m[39m
+     [32m✓[39m POST regenerate — the fresh placeholder is marked[32m 3[2mms[22m[39m
+[31m     [31m×[31m POST regenerate, roundtable branch — every row in the re-run round is marked[39m[32m 5[2mms[22m[39m
+     [32m✓[39m POST regenerate, roundtable branch, resolving — the rows are left alone[32m 2[2mms[22m[39m
+     [32m✓[39m POST files, roundtable branch — every row in the round is marked[32m 7[2mms[22m[39m
+     [32m✓[39m POST files, panel branch — the responding row is marked[32m 4[2mms[22m[39m
+     [32m✓[39m POST files, KNOWN NEGATIVE — a resolving upload turn leaves its row streaming[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts[2m > [22mthe production call sites hold the rejection[2m > [22mPOST regenerate, roundtable branch — every row in the re-run round is marked
+[31m[1mAssertionError[22m: expected 'streaming' to be 'error' // Object.is equality[39m
+
+Expected: [32m"error"[39m
+Received: [31m"streaming"[39m
+
+[36m [2m❯[22m src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:[2m397:56[22m[39m
+    [90m395| [39m    [34mexpect[39m(body[33m.[39massistants[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m396| [39m    [35mfor[39m ([35mconst[39m a [35mof[39m body[33m.[39massistants) {
+    [90m397| [39m      [34mexpect[39m([34mgetMessage[39m(a[33m.[39massistantMessageId)[33m?.[39mstatus)[33m.[39m[34mtoBe[39m([32m'error'[39m)[33m;[39m
+    [90m   | [39m                                                       [31m^[39m
+    [90m398| [39m    }
+    [90m399| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 13:21:49
+[2m   Duration [22m 610ms[2m (transform 270ms, setup 57ms, import 361ms, tests 85ms, environment 0ms)[22m
+
