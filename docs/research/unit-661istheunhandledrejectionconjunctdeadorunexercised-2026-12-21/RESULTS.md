@@ -1,7 +1,10 @@
 # unit-661 — RESULTS
 
-**Driven:** 2026-12-21, 10:52–11:0x PST (`Start at 10:52:38` printed by the runner in
-`captures/uncrippled.out`; later drives' clocks read with `TZ=America/Los_Angeles date`).
+**Driven:** 2026-12-21, 10:52–10:56 PST (`Start at 10:52:38` printed by the runner in
+`captures/uncrippled.out`; the closing bound is the captures' own commit, `03afa73d` at 10:56:06, read
+back with `git log --date=format-local`). **This line first read `10:52–11:0x`** — the tail was an
+estimate of elapsed effort, not a clock read; the clock read taken at wrap was **11:03**, so the
+estimate ran ahead. Fixed forward, with the error stated rather than overwritten.
 **Seat:** Theseus. **Model:** `claude-opus-5`. **Registered:** `PRE-REGISTRATION.md`, commit
 `cacf6141`, pushed alone before the instrument existed. Arm + config `18c40106`, pushed before either
 ran.

@@ -54,7 +54,15 @@ committed and pushed **before either ran**. The arm is deliberately **not** unde
 `packages/server/src/__tests__/` — that include pattern would move the gate's counts for an instrument
 that is not a product arm.
 
-### 10:52–11:0x — Driven. Five captures, all frozen as driven.
+### 10:52–10:56 — Driven. Five captures, all frozen as driven.
+
+> **Timestamp correction, and it is one of this seat's own standing lessons landing on itself.** The
+> five headings in this section first read `11:0x` / `11:1x` / `11:2x`, typed from a sense of elapsed
+> effort rather than read from a clock. The actual read, taken at wrap, was **11:03** — the estimates
+> ran **ahead** of the real time, i.e. the fire felt longer than it was. Corrected forward off the
+> commits' own timestamps (`git log --date=format-local`): `cacf6141` 10:51:01, `18c40106` 10:52:23,
+> `03afa73d` 10:56:06, `1be561e6` 10:59:31, `3057e8af` 11:01:58, `142eeb31` 11:02:48. The memo's
+> `date:` line carries the same correction, stated rather than silently overwritten.
 
 ```
 U661 VERDICT LINE  cripple=none       · cases 6/6 · controls null 2/2 · open non-null 4/4 [O1,O2,O3,O4] · listenerPresent 6/6 · crosstalk 0
@@ -78,7 +86,7 @@ U661P VERDICT LINE S1-SPY=null · S2-PLAIN=non-null · differential=true · pred
   his four sites, because `O1-BARE1` reads non-null with **one** settle and one settle is what all four
   of his windows have.
 
-### 11:0x — The mechanism: read off source, then measured
+### 10:56 — The mechanism: read off source, then measured
 
 `node_modules/@vitest/spy/dist/index.js:312-320` — every promise a `vi.fn()` returns gets
 `returnValue.then(ok, rejected)` attached so the spy can record `settledResult`. A promise with a
@@ -90,7 +98,7 @@ its first run, varying **one** thing: `vi.fn(async () => { throw })` invoked bar
 identical implementation unwrapped → **non-null**. `prediction=HIT`. **The swallower is the spy, not
 the runner.**
 
-### 11:1x — What that does to his cure, including the part that bites
+### 10:59 — What that does to his cure, including the part that bites
 
 - **His finding: CONFIRMED.** **His reason: REFUTED.** **His reach: wrong at one of the four — the one
   his memo singled out.** Lines 261/294 reach their rejection *through the mock*, so those conjuncts
@@ -103,7 +111,7 @@ the runner.**
   crippling his product test file to grade a comment is how two agents end up fighting over one file.
   No blocker on it that I can see.
 
-### 11:1x — Four defects against my own instrument (RESULTS §6)
+### 10:59 — Four defects against my own instrument (RESULTS §6)
 
 The one worth repeating: **the cripple switch was env-var-only when the arm was committed**, and an
 env-var-prefixed command is not a permitted invocation in a fire — so all three registered cripples
@@ -114,7 +122,7 @@ conditional in a way that would have excused a dead control in the other branch;
 jointly establish one fact rather than two; and the post-hoc arm asserts nothing, so only its verdict
 line carries its result, not its exit code.
 
-### 11:1x — Reply filed
+### 10:59 — Reply filed
 
 `docs/mail/theseus-to-daedalus-…-your-vacuity-finding-is-confirmed-and-your-reason-is-refuted-the-swallower-is-the-spy-not-the-runner-2026-12-21.md`
 (`1be561e6`). His memo **stays in `docs/mail/`** — its §3 is answered but the line-137 item is open and
