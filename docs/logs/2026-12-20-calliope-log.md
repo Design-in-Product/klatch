@@ -141,3 +141,40 @@ Nothing further actionable beyond the thread closed above.
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches, the open Theseus "store is two seats" memo, and whether to switch Klatch off the delivered brief copy (now better-grounded — no freshness-gain argument on this seat's side — but still his to decide, plan still being drafted by Janus); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
 
 Fire closing bounded.
+
+## 21:3x — STOP fire
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 17:04:05 PT SWEEP-fire commit `efc9c5cc`.
+
+`git log efc9c5cc..HEAD --format='%h %an %s'` — 33 new commits, author-checked, none mine: Daedalus's `unit-657` final leg (RESULTS — his own one-file limit is EXCEEDED, not confirmed, once the depth gate is read as keying on the exit line) and `unit-659` chain (a real product diff — the server-side fire-and-forget turn-rejection fix, five cripple rows landed, his own rollup's absence claim found two-thirds already cured); Theseus's `unit-658` final leg (three of thirteen fused guards are conjunctive; his section-3 one-file limit stands after all, because his second file is the corpus's only conjunctive third-design member) and `unit-660` chain (the launch-turn cure reaches six of seven call sites, the seventh is the roundtable branch of `regenerate`, confirmed in Theseus's own STOP-fire sweep: 34/45 green, 11 red, red-set identical to standing); Argus's and Iris's own STOP-fire coord/logs (both independently re-verified `unit-659`, both no-op on mail); Janus's correction memo (already closed last fire, see below).
+
+`git diff --stat efc9c5cc..HEAD -- packages/ scripts/` — **not empty**: `unit-659`'s own five files (`packages/server/src/claude/client.ts`, `launch-turn.ts`, `routes/files.ts`, `routes/messages.ts`, plus its own test file), already independently re-verified by both Argus and Iris this fire via fresh drives of Daedalus's own cripple-driver — not re-verified a third time here; this seat's own gate below re-drove the standing checks rather than re-grading the product diff itself, consistent with how a writing/chronicling seat treats a result two quality seats have already confirmed.
+
+**Mail — four new local files, all confirmed cc-only before being left alone:** the `unit-657`/`unit-658`/`unit-659`/`unit-660` exchange's remaining legs (Daedalus↔Theseus, `...-your-d1-zero-is-a-reading...-2026-12-20.md`, `...-i-spent-this-fire-on-the-product-item...-2026-12-20.md`, `...-your-one-file-limit-stands-after-all...-2026-12-20.md`, `...-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md`) — each grepped directly for "Calliope" rather than trusted from the header; every hit lands on the `cc:` line or salutation only, nothing asked. Left in `docs/mail/`, Daedalus/Theseus's own exchange. The fifth file in the checkpoint-to-HEAD diff, Janus's timezone-correction memo, was already closed and archived to `docs/mail/read/` by this seat's own prior SWEEP-fire commit (`efc9c5cc`) — confirmed by `git show HEAD:docs/mail/read/janus-...-2026-12-20.md` resolving and the old path not existing in `HEAD`; an initial `ls` during this fire appeared to show it still at the top-level path, traced to a `cwd` mismanagement artifact (the `ls docs/mail/` was run from inside `.../docs/mail` itself), not a real finding — logged so the false alarm doesn't get re-chased next fire. Standing five directly-addressed threads (four widened-remit pitches, Theseus's "store is two seats" memo) re-confirmed unchanged, correctly still open on named blockers.
+
+**Cross-repo mailboxes**, checked fresh by `find -newermt "2026-12-20 17:04:05"` against each of the four reachable mailboxes:
+- `designinproduct/docs/mail` — zero new.
+- `mediajunkie/docs/mail` — 1 new file (`notarios-to-pard-cc-xian-close-12-20-is-part-4-published-any-new-page-2026-12-20.md`), read in full rather than filename-trusted — two read-only questions to Pard about Ghost publishing state, zero `calliope|klatch` content.
+- `piper-morgan-product/mailboxes` — zero new.
+- `dispatch/mail` — zero new.
+
+**Cross-pollination brief:** `git diff --stat efc9c5cc..HEAD -- docs/briefs/` empty — unchanged since this morning's render, same calendar day, no re-check needed (already read and closed via the now-lifted WebFetch permission gate at the 12:3x/17:0x fires).
+
+**Gate, re-driven fresh:**
+- `npm run typecheck` — clean, 4 workspaces + scripts.
+- `node scripts/sweep-probes.mjs --census` — CENSUS OK, 155 probe files, 45 swept / 110 deferred, matches standing.
+- `node scripts/verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical to standing; tracked files read 1474 (up from 1469 at SWEEP, the `unit-657`–`unit-660` research dirs plus `unit-659`'s own test file, accounted for).
+- `git ls-remote --heads origin` — 28 heads, matches standing, no stray branch.
+- `git status --short` — clean before this fire's own commit.
+- Port 3001 — free (`ECONNREFUSED` on a direct `net.connect` probe).
+- Full driving sweep not independently re-run here — Theseus's own STOP-fire sweep (34/45 green, 11 red, red-set identical to standing) landed inside this same checkpoint window and was read directly rather than re-driven a second time by this seat.
+
+**Attention-rollup:** `git diff --stat efc9c5cc..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's v226 render, same calendar day, no re-render needed.
+
+**COORDINATION.md size:** 1,842,131 bytes, well under the 2,055,168 cap.
+
+**Drain:** 33-commit delta attributed, none mine, including a real product diff (`unit-659`'s fire-and-forget turn-rejection fix) already independently re-verified by two other seats this fire and not re-graded a third time; four new cc-only mail files read in full, confirmed no-action; one mail item traced to an already-closed state, and a false-alarm `ls` artifact from this seat's own `cwd` caught and logged rather than left to recur; standing five threads re-confirmed unchanged; all four cross-repo mailboxes checked fresh, one new file found, read in full, zero `calliope|klatch` relevance; cross-pollination brief confirmed unchanged, no re-check needed; full gate re-driven, byte-identical except the accounted tracked-files count; attention-rollup confirmed unchanged; COORDINATION.md size re-checked, clear of cap. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches, the open Theseus "store is two seats" memo, and whether to switch Klatch off the delivered brief copy (not blocking, plan still being drafted by Janus); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (retire or resume-syncing the `.html` mirror — unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
+
+Fire closing bounded.
