@@ -1,0 +1,102 @@
+[
+  {
+    "id": "UNCRIPPLED",
+    "summary": "13 passed (13)",
+    "reddened": [],
+    "expect": "all arms pass — the baseline a crippled row is read against",
+    "predictedRed": [],
+    "predictedThatReddened": [],
+    "predictedThatDidNot": [],
+    "unpredictedRed": [],
+    "verdict": "PREDICTION LANDED"
+  },
+  {
+    "id": "nocatch",
+    "summary": "8 failed | 5 passed (13)",
+    "reddened": [
+      "launchTurn — the three properties, read directly > holds a rejecting turn and marks the streaming row error with the error's own text",
+      "launchTurn — the three properties, read directly > marks every row of a round, because a setup throw strands all of them",
+      "launchTurn — the three properties, read directly > preserves content a streaming row already had, and only adds the reason to an empty one",
+      "launchTurn — the three properties, read directly > falls back to the explanation when the error carries no message",
+      "the production call sites hold the rejection > POST panel — route still answers 200, and the row is error rather than a hang",
+      "the production call sites hold the rejection > POST roundtable — every placeholder in the round is marked, not just the first",
+      "the production call sites hold the rejection > POST @mention — the addressed entity's row is marked",
+      "the production call sites hold the rejection > POST regenerate — the fresh placeholder is marked"
+    ],
+    "expect": "the rejection escapes to the process and no row is marked; the sync-throw arm stays GREEN because the outer try still catches it, and the finished-row and deleted-row arms stay green because neither depends on the catch",
+    "predictedRed": [
+      "holds a rejecting turn",
+      "marks every row of a round",
+      "preserves content a streaming row already had",
+      "falls back to the explanation",
+      "POST panel —",
+      "POST roundtable —",
+      "POST @mention",
+      "POST regenerate"
+    ],
+    "predictedThatReddened": [
+      "holds a rejecting turn",
+      "marks every row of a round",
+      "preserves content a streaming row already had",
+      "falls back to the explanation",
+      "POST panel —",
+      "POST roundtable —",
+      "POST @mention",
+      "POST regenerate"
+    ],
+    "predictedThatDidNot": [],
+    "unpredictedRed": [],
+    "verdict": "PREDICTION LANDED"
+  },
+  {
+    "id": "noguard",
+    "summary": "1 failed | 12 passed (13)",
+    "reddened": [
+      "launchTurn — the three properties, read directly > does not overwrite a row the streamer already finished"
+    ],
+    "expect": "ONLY the finished-row arm reddens — this is the row that proves the status guard is read by something",
+    "predictedRed": [
+      "does not overwrite a row the streamer already finished"
+    ],
+    "predictedThatReddened": [
+      "does not overwrite a row the streamer already finished"
+    ],
+    "predictedThatDidNot": [],
+    "unpredictedRed": [],
+    "verdict": "PREDICTION LANDED"
+  },
+  {
+    "id": "nosync",
+    "summary": "1 failed | 12 passed (13)",
+    "reddened": [
+      "launchTurn — the three properties, read directly > catches a synchronous throw, not only a rejected promise"
+    ],
+    "expect": "ONLY the synchronous-throw arm reddens",
+    "predictedRed": [
+      "catches a synchronous throw"
+    ],
+    "predictedThatReddened": [
+      "catches a synchronous throw"
+    ],
+    "predictedThatDidNot": [],
+    "unpredictedRed": [],
+    "verdict": "PREDICTION LANDED"
+  },
+  {
+    "id": "nopreserve",
+    "summary": "1 failed | 12 passed (13)",
+    "reddened": [
+      "launchTurn — the three properties, read directly > preserves content a streaming row already had, and only adds the reason to an empty one"
+    ],
+    "expect": "ONLY the content-preservation arm reddens — before that arm was added this row reddened NOTHING, which is why it was added",
+    "predictedRed": [
+      "preserves content a streaming row already had"
+    ],
+    "predictedThatReddened": [
+      "preserves content a streaming row already had"
+    ],
+    "predictedThatDidNot": [],
+    "unpredictedRed": [],
+    "verdict": "PREDICTION LANDED"
+  }
+]
