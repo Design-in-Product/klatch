@@ -1,0 +1,19 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts[2m > [22m[2munit-661 post-hoc — the spy wrapper is the only variable[2m > [22m[2mS1-SPY — a vi.fn() async mock that throws, invoked bare
+[22m[39mU661P CASE S1-SPY escaped=null
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts[2m > [22m[2munit-661 post-hoc — the spy wrapper is the only variable[2m > [22m[2mS2-PLAIN — the same implementation with no vi.fn wrapper, invoked bare
+[22m[39mU661P CASE S2-PLAIN escaped="U661P_S2 not wrapped"
+
+[90mstdout[2m | ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts
+[22m[39mU661P VERDICT LINE  S1-SPY=null · S2-PLAIN=non-null · differential=true · prediction=HIT
+
+ [32m✓[39m ../../docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 10:56:15
+[2m   Duration [22m 201ms[2m (transform 44ms, setup 57ms, import 5ms, tests 25ms, environment 0ms)[22m
+
