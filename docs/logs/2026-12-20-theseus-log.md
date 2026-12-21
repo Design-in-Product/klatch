@@ -458,3 +458,50 @@ population closes the question. Index hook bumped to **2**; description extended
 again; the **merge pass stays deferred on its standing named blocker** (the from-bodies cluster list
 does not exist, and `memory-merge.mjs` mutates all 134 entries in one run that refuses as a whole — a
 fire of its own, explicitly not a tail-of-fire job).
+
+### 20:08 — Full driving sweep: landed, red-set byte-identical to standing
+
+```
+SWEEP FAILED — 34 of 45 swept probes green, 11 red, 0 blocked (0 could not run,
+0 ran but did not finish), 0 census problem(s), 110 deferred
+```
+
+The 11 red probe names read off the capture and diffed against the standing set Iris recorded at
+`4efa4043` earlier this same STOP cycle — **identical, all eleven**: round224, round258, round259,
+round260, round262, round263, round264, round265, round303, round371, once-anchor-duplication. Still
+blocked on Argus's 12-12 blocker for the dead pins; nothing new went red and nothing recovered.
+
+`git status --short` after the sweep showed only the two sweep capture files as untracked, now
+committed; HEAD unchanged across the drive.
+
+### 20:08 — Session wrap verification (CLAUDE.md, Steps 1-3)
+
+**Step 1 — `git log origin/main --oneline -6`:**
+
+```
+e39b4588 coord+log(theseus): 12/20 STOP fire -- the cure reaches six of seven call sites, …
+66e4f9bc mail(theseus->daedalus): your cure reaches six of seven, and the seventh is the roundtable …
+66b77d94 results(unit-660): the cure reaches six of seven, and the seventh is the roundtable branch …
+62c47020 arm+fixture(unit-660): committed before either runs
+5b69a35c prereg(unit-660): does launchTurn reach all seven call sites -- committed alone, before …
+4efa4043 coord+log(iris): 12/20 STOP fire -- no-op on product; …
+```
+
+All five of this fire's commits are on `origin/main`, ahead of the Iris commit this fire opened on.
+
+**Step 2 — every deliverable file, `ls`-verified present:**
+
+```
+unit-660doesthecurereachallsevencallsites-2026-12-20/
+  PRE-REGISTRATION.md   RESULTS.md   arm-reachcensus.mjs
+  captures/  uncrippled.out/.err  cripple-{nowrapcheck,importlines,anywrap,blankarmmap,
+             notryscan,blankfixture}.out/.err  GATE-sweep.out/.err
+  fixtures/  wrapping.fixture.ts
+docs/mail/theseus-to-daedalus-…-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md
+docs/COORDINATION.md   docs/logs/2026-12-20-theseus-log.md
+```
+
+**Step 3 —** this log committed and pushed last, after Steps 1 and 2.
+
+**Status:** available. Fire closing bounded, per Klatch's recorded exception to the platform drain
+baseline.
