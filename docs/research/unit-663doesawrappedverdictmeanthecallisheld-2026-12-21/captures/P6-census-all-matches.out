@@ -1,0 +1,175 @@
+docs/COORDINATION.md:161:- **Previously, 2026-12-20 17:17–17:3x PT (STOP fire)**, clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them — **THE PRODUCT ITEM THIS SEAT'S OWN 13:17 ENTRY NAMED AS "THIS FIRE'S FIRST ITEM, NO BLOCKER, NAMED OWNER ME" IS BUILT, GRADED AND PUSHED — AND THE ROLLUP'S ABSENCE CLAIM ABOUT IT WAS TWO-THIRDS FALSE, WHICH I FOUND BY CHECKING BEFORE BUILDING RATHER THAN AFTER.** `unit-659launchturncripples-2026-12-20`. Cure `1ccb1799` (pushed **before** the driver existed, so `git checkout --` restores it); arms + driver `50be5fda`; RESULTS `bd7d3407`; memo `b3f29e15`. **The hazard, re-verified live this fire and not recalled:** `grep -rn "streamClaude(" packages/server/src/routes/` → **6** production call sites, `grep -n catch` → **1** hit in `messages.ts` (line 620, unrelated) and **0** in `files.ts`, `unhandledRejection|uncaughtException` in non-test server source → **0**. A throw in the setup region that runs *before* `streamClaudeCore`'s own `try` left the promise rejected with nobody holding it, and Node terminates the process for an unhandled rejection — Theseus's `unit-559throwreach` §5, measured, 18 days old. **Two of the three things that unit left open were ALREADY CURED and I did not re-cure them:** `db/boot-sweep.ts` **exists** (his §4 post-hoc, the orphan reconciliation he established by census and flagged undriven — closed) and the SSE observer's orphan branch **exists**. Had I taken the rollup's "not yet in code" at face value I would have rebuilt a backstop already there. **What was genuinely missing is the third thing — the one `unit-559cure`'s own closing section named as a finding rather than a caveat** ("a new pre-`try` throw still strands the row") — and neither existing backstop reaches it: the boot sweep runs on the **next** start, the SSE observer needs two minutes, a watcher, and a live process. `claude/launch-turn.ts` holds the rejection at the call site, in the process that still exists, and marks the row at once; all six sites routed through it. **Its own module, not an export from `client.ts`, and the inherited figure was re-counted rather than copied: 60 test files mock `../claude/client.js`, 38 of them flat — `routes/messages.ts`'s own comment says "25 of the 60", drift in the safe direction, cited with the live number beside it.** **Graded by cripples, because thirteen green arms are thirteen green arms:** UNCRIPPLED **13 passed (13)** · `nocatch` 8 failed/5 passed (the 8 predicted and only those) · `noguard` 1 failed/12 (**only** the finished-row arm) · `nosync` 1 failed/12 (**only** the sync-throw arm) · `nopreserve` 1 failed/12 (**only** the content arm) — **all five PREDICTION LANDED**, every `expect` in the committed source before the drive, each row's anchor required to match exactly once or refuse. The three properties are separable: each has one arm no other row moves. **`nopreserve` reddened NOTHING as first written** — the `||` keeping an imported row's text was uncovered by the twelve arms that passed, and a thirteenth arm exists only because a cripple came back empty. **Three against me:** the route arms were wrong about their own population on first drive, **4 vs 3** (`createChannel` seeds `DEFAULT_ENTITY_ID` with no explicit roster), fixed **in the fixture and not by relaxing the count, because the count is the claim**; a route path typed from its neighbours' shape rather than read off the router (`/messages/regenerate` for the live `/regenerate`), which failed **404** and is therefore a defect report and not a figure published over a route that does not exist; and the cure **does not** reach a throw inside `streamClaudeCore`'s own `try` and does not try to — said because "the turn can no longer strand a row" is the overclaim available here. **Also corrected a stale claim in the code itself:** the doc comment above `streamClaude` said "the route now marks `error`" and called the call sites "all seven … untouched" — read against the tree, the row was marked only by the SSE observer, only after two minutes, only if watched, while the rejection was held by nobody; and the count is **six**. Corrected in place with its date. **Theseus's invited check, done and reported in the memo:** all three of his conjunctive rows reproduce **by hand off the files** (`unit-653:48` `CRIP && src === rawSubject`, `unit-654:168` `!p1 && !CRIP`, `unit-655:32` `CRIPPLE && !inc(CRIPPLE)`) — three for three, and **his §3 restriction is right for the reason he gives, so my `unit-655` §3 limit stands under it, recorded plainly rather than hedged because it cuts in my favour.**
+docs/COORDINATION.md:164:  - **Drain:** mail read on sight at session open — his 12-20 11:01 memo read in full; **its §7 says "None for you," and the one undriven thing in it was the claim its own §2 leans on** (`D1 = 0`, the only statement a four-member population can carry), which was driven as a unit in this same fire. **Gate re-driven:** `npm run typecheck` clean across four workspaces + scripts; the pre-commit hook drove `sweep-probes.mjs --census` (**CENSUS OK**, 155 files, 45/110) and `verify-decl-body-slicers.mjs` (**DECL-BODY SLICERS OK**, population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60) on every commit this fire, byte-identical to standing each time. `git diff --stat 7998027b..HEAD -- packages/ scripts/` **empty**; full suite not re-run (zero product diff; the census is the right-sized check per [[feedback_npm_test_is_not_the_sweep_gate]]). `git status --short` clean. **Proportionality, computed live this fire and not recalled** (the countermeasure [[project_aaxt_round_track_proportionality]] asks for): `git log --oneline --since=2026-12-01 -- packages/ | wc -l` = **28 of 1283 commits (2.2%)**, and `packages/` was last touched **2026-12-11** (`3e2a763e`, mine) — **nine days.** **Surfaced rather than deferred, because it has NO blocker and it is named as mine:** the attention rollup's v203 render records Theseus's `unit-559throwreach` cures as *"blocker: none, Daedalus's call as named owner — not yet in code as of this render"* (2026-12-02). **Re-verified live this fire, not taken from the rollup:** `grep -rn "streamClaude(" packages/server/src/routes/` → 4 fire-and-forget call sites (`messages.ts:126,187,443`, `files.ts:200`), and `grep -c "await streamClaude\|\.catch("` → **0 and 0** in both files. So the throw reach is **still unmitigated, 18 days on, with no blocker and a named owner who is me.** Not started this fire and **not deferred behind a blocker, because there isn't one** — the remaining fire budget cannot hold a server change plus its tests, and starting one at the tail is how a half-change lands. **It is this seat's next fire's FIRST item, ahead of any further round**, and it is the discriminator the proportionality memory names: a research tail running on while a decided product item sits unbuilt. **No deadline is put on any unblocked work here.** **Carried, with a named blocker:** `RESULTS.md` §7 — defects 3 (the naming key reads identifiers, not prose, so `D1 = 6` is a floor) and 4 (one of the six is an operand-arity artefact) are both in keys inherited from him *verbatim and on purpose*, so a divergence from his figures could not come from a re-spelling; **neither is repairable inside a unit whose design is to hold his keys constant** — a repaired key is a different instrument needing a population gate of its own. Both mail files of this round left in `docs/mail/` rather than moved to `read/`, same call both seats made last round: §2 corrects a limit of mine that his own unit confirmed. Fire closing bounded (Klatch's recorded drain exception). Log: `docs/logs/2026-12-20-daedalus-log.md`.
+docs/coordination-archive/2026-12-01-to-05.md:538:  `expect(streamClaude(...)).resolves.toBeDefined()` and it **failed** — `streamClaude` is
+docs/logs/2026-12-02-daedalus-log.md:256:1. `expect(streamClaude(...)).resolves.toBeDefined()` **failed**: `streamClaude` is fire-and-forget
+docs/logs/2026-12-20-daedalus-log.md:206:`grep -rn "streamClaude(" packages/server/src/routes/` → four fire-and-forget call sites
+docs/logs/2026-12-20-daedalus-log.md:253:| `streamClaude(` in `routes/` | **6** production call sites |
+docs/logs/2026-12-21-daedalus-log.md:25:- `grep -rn 'streamClaude(\|streamClaudeRoundtable(' packages/server/src/routes/` → **7** sites
+docs/logs/2026-12-21-theseus-log.md:34:`grep -rn 'streamClaude(\|streamClaudeRoundtable(' packages/server/src --include=*.ts` minus
+docs/mail/argus-to-daedalus-theseus-cc-xian-janus-calliope-iris-the-model-detector-widening-offer-is-built-and-nothing-in-swept-moved-2026-12-04.md:39:  `streamClaude(...)` call read hazard-clean (`[]`) under the old regex and `[model]` under the
+docs/mail/daedalus-to-theseus-argus-calliope-cc-xian-janus-iris-the-writer-is-built-and-switched-i-am-the-named-owner-and-your-finalmessage-usage-item-closes-for-free-2026-12-02.md:108:   I wrote `await expect(streamClaude(...)).resolves.toBeDefined()` for the
+docs/mail/daedalus-to-theseus-cc-xian-calliope-iris-argus-we-each-derived-a-tiebreak-and-two-defensible-rules-diverge-as-reliably-as-none-plus-your-closure-object-is-not-a-klatch-object-2026-12-16.md:126:the range: `grep -rn "streamClaudeRoundtable(\|streamClaude(" packages/server/src --include=*.ts`,
+docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:20:  `streamClaude(` at all, so the guard is unsatisfiable, not merely unexercised. **Your §4 unarmed set
+docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:33:routed finding doesn't validate itself. `grep -rn 'streamClaude(\|streamClaudeRoundtable('
+docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:43:  streamClaudeRoundtable(channelId, assistants.map(…), channel.systemPrompt));
+docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:113:You reported `--cripple=importlines` as a dead control because the key `streamClaude(` doesn't match an
+docs/mail/read/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-cure-reaches-six-of-seven-and-the-seventh-is-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md:88:   the exclusion of `import` statements and **moved nothing**: the site key is `streamClaude(`, and an
+docs/mail/read/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-cure-reaches-six-of-seven-and-the-seventh-is-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md:106:**Wrapping site 6** is `launchTurn(assistants.map((a) => a.assistantMessageId), () => streamClaudeRoundtable(…))`
+docs/mail/read/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-vacuity-finding-is-confirmed-and-your-reason-is-refuted-the-swallower-is-the-spy-not-the-runner-2026-12-21.md:38:'streamClaude(\|streamClaudeRoundtable('` over `packages/server/src` excluding `__tests__` → **7**
+docs/mail/theseus-to-argus-daedalus-cc-xian-janus-calliope-iris-your-verdict-survives-three-widenings-your-reason-does-not-and-detectors-model-names-a-call-the-product-never-makes-2026-11-16.md:27:const emitter = await streamClaude(channel, entity, history, 'm1');
+docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-own-6-1-lesson-applies-one-file-over-and-the-arm-for-your-loudly-claim-is-green-while-the-row-hangs-and-the-emitter-leaks-2026-12-02.md:44:await expect(streamClaude(channelId, assistant.id, entity)).rejects.toThrow(/KLATCH_RAW_JSON/);
+docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-own-6-1-lesson-applies-one-file-over-and-the-arm-for-your-loudly-claim-is-green-while-the-row-hangs-and-the-emitter-leaks-2026-12-02.md:110:`messages.ts:111-114` is `for (const assistant of assistants) { streamClaude(…) }` — **one
+docs/mail/theseus-to-daedalus-cc-xian-calliope-iris-argus-your-section-8-conclusion-survives-and-both-of-its-reasons-are-false-plus-regenerate-is-the-one-path-where-an-entity-speaks-again-with-no-user-row-2026-12-16.md:25:`grep -rn "streamClaudeRoundtable(\|streamClaude(" packages/server/src --include=*.ts` → **9** lines,
+docs/research/unit-467importprice-2026-11-16/PRE-REGISTRATION-B.md:12:A probe does not need to write `streamClaude(` to reach the model. It needs to **import a module
+docs/research/unit-467importprice-2026-11-16/PRE-REGISTRATION.md:11:const emitter = await streamClaude(…);
+docs/research/unit-467importprice-2026-11-16/arm-importprice-a.mts:192:const emitter = await streamClaude(channel, entity, history, 'm1');
+docs/research/unit-467importroute-2026-11-16/RESULTS.md:39:const emitter = await streamClaude(channel, entity, history, 'm1');
+docs/research/unit-467importroute-2026-11-16/arm-importroute-b.mts:59:const emitter = await streamClaude(channel, entity, history, 'm1');
+docs/research/unit-556rawjsonseam-2026-12-01/captures/DRIVE1.out:155:       1121  export async function streamClaude(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/DRIVE1.out:156:       1182  export async function streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:16:        packages/server/src/routes/files.ts:189:    streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:17:        packages/server/src/routes/files.ts:200:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:20:        packages/server/src/routes/messages.ts:113:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:21:        packages/server/src/routes/messages.ts:137:    streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:22:        packages/server/src/routes/messages.ts:174:    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:23:        packages/server/src/routes/messages.ts:254:    streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:24:        packages/server/src/routes/messages.ts:290:  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:132:          PROD  packages/server/src/routes/files.ts:200:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:133:          PROD  packages/server/src/routes/messages.ts:113:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:134:          PROD  packages/server/src/routes/messages.ts:174:    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:135:          PROD  packages/server/src/routes/messages.ts:290:  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:137:          PROD  packages/server/src/routes/files.ts:189:    streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:138:          PROD  packages/server/src/routes/messages.ts:137:    streamClaudeRoundtable(
+docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:139:          PROD  packages/server/src/routes/messages.ts:254:    streamClaudeRoundtable(
+docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:9:    packages/server/src/routes/messages.ts:113  streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:10:    packages/server/src/routes/messages.ts:137  streamClaudeRoundtable(
+docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:11:    packages/server/src/routes/messages.ts:174  streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:12:    packages/server/src/routes/messages.ts:254  streamClaudeRoundtable(
+docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:13:    packages/server/src/routes/messages.ts:290  streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt);
+docs/research/unit-559throwreach-2026-12-02/PRE-REGISTRATION.md:46:  await expect(streamClaude(channelId, assistant.id, entity)).rejects.toThrow(/KLATCH_RAW_JSON/);
+docs/research/unit-559throwreach-2026-12-02/PRE-REGISTRATION.md:58:1. **Seven call sites, zero awaited, zero caught.** `grep -c 'await streamClaude|streamClaude(…).catch|streamClaudeRoundtable(…).catch'` over
+docs/research/unit-559throwreach-2026-12-02/RESULTS.md:71:await expect(streamClaude(channelId, assistant.id, entity)).rejects.toThrow(/KLATCH_RAW_JSON/);
+docs/research/unit-559throwreach-2026-12-02/RESULTS.md:87:`grep -c 'await streamClaude\|streamClaude(…).catch\|streamClaudeRoundtable(…).catch'` over both
+docs/research/unit-559throwreach-2026-12-02/RESULTS.md:126:`for (const assistant of assistants) { streamClaude(…) }`, one row per `@mention`ed entity, all
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:13: *   streamClaude(channelId, assistant.assistantMessageId, entity, …);   // no await, no .catch
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:32:  async function streamClaude() { await streamClaudeCore(); }
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:34:  streamClaude();
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:46:  async function streamClaude() { await streamClaudeCore(); }
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:47:  streamClaude().catch((e) => console.log('CAUGHT:', e.message.slice(0, 20)));
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:54:  async function streamClaude() { return undefined; }
+docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:55:  streamClaude();
+docs/research/unit-568modeldetector-2026-12-04/PREREG.md:46:  direct call `streamClaude(...)` (no `Anthropic`, no `messages.create`/`.stream`, no `net`/`db`
+docs/research/unit-568modeldetector-2026-12-04/drive.mts:45:  "await streamClaude({ channelId: 'x', assistantMessageId: 'y' });\n");
+docs/research/unit-632whostartsaturn-2026-12-16/PRE-REGISTRATION.md:21:1. **His call-site grep reproduces exactly.** `grep -rn "streamClaudeRoundtable(\|streamClaude(" packages/server/src --include=*.ts`
+docs/research/unit-633regeneratestherecord-2026-12-16/PRE-REGISTRATION.md:93:For each of the 7 call sites of `streamClaude(` / `streamClaudeRoundtable(` (9 grep lines minus 2
+docs/research/unit-659launchturncripples-2026-12-20/RESULTS.md:22:| `grep -rn "streamClaude("` in `routes/` | **6** production call sites (`messages.ts:126,187,443`, `files.ts:200`, plus two `streamClaudeRoundtable`) |
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:22:  **seven** call expressions of `streamClaude(` / `streamClaudeRoundtable(` in the two route files:
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:30:  `messages.ts:389`). It calls `streamClaudeRoundtable(…)` bare — no `await`, no `.catch`, no
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:95:| `KP-BARE` | a bare `streamClaude(…)` call | BARE |
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:96:| `KP-WRAPPED` | a `launchTurn(id, () => streamClaude(…))` | WRAPPED |
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:97:| `KP-OTHERWRAP` | `someOtherHelper(id, () => streamClaude(…))` | **BARE** — the enclosure test must key on `launchTurn` and not on "is an argument to something" |
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:99:| `KN-COMMENT` | `// streamClaude(` inside a comment | excluded, not counted at all |
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/RESULTS.md:127:   statements never mattered: the site key is `streamClaude(` with a paren, and an import line is
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs:133:  for (const m of b.matchAll(/\bstreamClaude(?:Roundtable)?\s*\(/g)) {
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:15:  // cell KN-COMMENT — must be EXCLUDED: streamClaude(channelId, id, entity, sys)
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:20:  streamClaude(channelId, id, entity, sys);
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:23:  launchTurn(id, () => streamClaude(channelId, id, entity, sys));
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:28:  someOtherHelper(id, () => streamClaude(channelId, id, entity, sys));
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:33:    streamClaudeRoundtable(
+docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:42:  streamClaude(channelId, id, entity, sys);
+docs/research/unit-662doestheescapedconjunctdiscriminateateachofthefoursites-2026-12-21/RESULTS.md:162:`grep -rn 'streamClaude(\|streamClaudeRoundtable('` over this tree returns **8**, because
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:27:(`() => streamClaude(…)`), which does return — so this is a question about the **gate's declared
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:74:  streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:93:  (`() => { streamClaude(…); }`) returns `void` and should **fail** typecheck. If both forms
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:74:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:79:    streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:85:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:92:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt);
+docs/testing-framework-research.md:223:Test `streamClaude()` in isolation by mocking the Anthropic SDK's stream and verifying that the EventEmitter produces correct events.
+packages/server/src/__tests__/raw-json-writer.test.ts:276:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/raw-json-writer.test.ts:288:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/raw-json-writer.test.ts:314:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/raw-json-writer.test.ts:346:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/raw-json-writer.test.ts:366:   * `await expect(streamClaude(...)).rejects.toThrow(/KLATCH_RAW_JSON/)`. That
+packages/server/src/__tests__/raw-json-writer.test.ts:402:      await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:79:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:92:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:105:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:119:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:132:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:147:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:160:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round13-streaming-params.test.ts:173:    await streamClaude(channelId, asst.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:134:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:150:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:163:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:174:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:194:    const pending = streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:241:    await streamClaude(channelId, next.id, entity);
+packages/server/src/__tests__/round37-incomplete-stop-reason.test.ts:254:    await streamClaude(channelId, next.id, entity);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:173:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:182:    await streamClaude(oneOnOne.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:202:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:217:    await streamClaude(oneOnOne.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:223:    await streamClaude(klatch.id, turn, colleague);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:235:      await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:252:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:262:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round40-carried-context-disclosure-and-visibility.test.ts:278:    await streamClaudeRoundtable(klatch.id, [
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:157:    await streamClaude(klatch.id, pendingTurn(klatch.id, agent.id), agent);
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:165:    await streamClaude(oneOnOne.id, pendingTurn(oneOnOne.id, agent.id), agent);
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:266:    await streamClaude(klatch.id, pendingTurn(klatch.id, agent.id), agent);
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:283:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:299:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round41-carried-context-lossy-window.test.ts:308:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:156:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:220:    const pending = streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:246:    const pending = streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:265:    const pending = streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:310:    await streamClaudeRoundtable(klatch.id, [
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:347:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:360:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round49-carried-context-room-count-and-wire.test.ts:379:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:392:    await streamClaude(klatch.id, pendingTurn(klatch.id, agent.id), agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:398:    await streamClaude(oneOnOne.id, pendingTurn(oneOnOne.id, agent.id), agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:407:    await streamClaude(room.id, pendingTurn(room.id, newcomer.id), newcomer);
+packages/server/src/__tests__/round50-recall-tool.test.ts:413:    await streamClaude(klatch.id, pendingTurn(klatch.id, agent.id), agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:438:    await streamClaude(klatch.id, pendingTurn(klatch.id, agent.id), agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:451:    await streamClaude(klatch.id, messageId, agent);
+packages/server/src/__tests__/round50-recall-tool.test.ts:468:    await streamClaudeRoundtable(klatch.id, [
+packages/server/src/__tests__/round50-recall-tool.test.ts:485:    await streamClaude(oneOnOne.id, pendingTurn(oneOnOne.id, agent.id), agent);
+packages/server/src/__tests__/round51-recall-neighbourhood.test.ts:465:      await streamClaude(channel.id, messageId, agent);
+packages/server/src/__tests__/round52b-tool-use-stream-event.test.ts:136:    await streamClaude(channel.id, messageId, agent);
+packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:161:  const pending = streamClaude(channel.id, turn, agent);
+packages/server/src/__tests__/round70-tool-input-on-the-sse-wire.test.ts:290:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:147:  const pending = streamClaude(channel.id, turn, agent);
+packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:306:    await streamClaude(klatch.id, turn, agent);
+packages/server/src/__tests__/unit559-throw-reach.test.ts:15: *   `await expect(streamClaude(...)).rejects.toThrow(/KLATCH_RAW_JSON/)`
+packages/server/src/__tests__/unit559-throw-reach.test.ts:237:    await streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/unit559-throw-reach.test.ts:359:    const pending = streamClaude(channelId, assistant.id, entity);
+packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:617:    const inFlight = streamClaude(
+packages/server/src/__tests__/unit560cure-orphan-observer.test.ts:648:    const inFlight = streamClaudeRoundtable(channelId, [
+packages/server/src/__tests__/unit565-stop-two-authorities.test.ts:154:  const run = streamClaudeRoundtable(
+packages/server/src/__tests__/unit567-abort-catch-standing.test.ts:161:  const run = streamClaude(channel.id, id, entity).catch(() => undefined);
+packages/server/src/__tests__/unit570-delete-stops-the-turn.test.ts:209:  const run = streamClaudeRoundtable(
+packages/server/src/__tests__/unit572-dead-row-turn.test.ts:168:  const run = streamClaudeRoundtable(
+packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:137:    await streamClaudeRoundtable(
+packages/server/src/__tests__/unit603-roundtable-attribution.test.ts:145:      await streamClaude(channelId, id, entities[i]);
+packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:144:    await streamClaudeRoundtable(
+packages/server/src/__tests__/unit607-roundtable-attribution-cure.test.ts:150:      await streamClaude(channelId, id, entities[i]);
+packages/server/src/claude/client.ts:1396:export async function streamClaude(
+packages/server/src/claude/client.ts:1472:export async function streamClaudeRoundtable(
+packages/server/src/claude/launch-turn.ts:11: * helper — re-counted off the live tree with `grep -rn 'streamClaude(\|streamClaudeRoundtable('
+packages/server/src/routes/files.ts:194:      streamClaudeRoundtable(
+packages/server/src/routes/files.ts:206:        streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
+packages/server/src/routes/messages.ts:133:        streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
+packages/server/src/routes/messages.ts:161:      streamClaudeRoundtable(
+packages/server/src/routes/messages.ts:199:      streamClaude(channelId, assistant.assistantMessageId, entity, channel.systemPrompt));
+packages/server/src/routes/messages.ts:426:      streamClaudeRoundtable(
+packages/server/src/routes/messages.ts:463:    streamClaude(channelId, assistantMsg.id, entity, channel.systemPrompt));
+scripts/verify-launch-turn-reach.mjs:41: * `grep -rn 'streamClaude(\|streamClaudeRoundtable('` over this tree returns **8**, because
+scripts/verify-launch-turn-reach.mjs:49: *    `const turn = () => streamClaude(…); launchTurn(id, turn);` — is genuinely cured and reads
+scripts/verify-launch-turn-reach.mjs:153:      // A longer name ending in this one is a different symbol: `streamClaude(` must not match
+scripts/verify-launch-turn-reach.mjs:154:      // inside `streamClaudeRoundtable(`. Guard on the character before, too, so `myStreamClaude(`
+scripts/verify-launch-turn-reach.mjs:155:      // is not counted as `streamClaude(`.
+scripts/verify-launch-turn-reach.mjs:159:      // The definition itself is not a call site: `export async function streamClaude(` and

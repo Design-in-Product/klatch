@@ -1,0 +1,132 @@
+unit-663 arm — driven 2026-12-21 14:56:01 PST
+  root      /Users/xian/Development/klatch-worktrees/theseus
+  subject   packages/server/src/routes/messages.ts
+  baseline  8b687e36f85ed82ed2304eca26075e3dedff6263  (git hash-object, taken before any cripple)
+  git status over packages/ scripts/ at open:
+      (clean)
+
+P1  uncrippled   exit=0 found=7 wrapped=7 bare=0
+    P1a drift-invariant (exit 0, BARE 0): HIT
+    P1b drift-sensitive (found >= 7):     HIT   found=7
+
+P2  wrapper off  exit=1 found=7 wrapped=6 bare=1
+    named bare site(s): packages/server/src/routes/messages.ts:198
+    P2 (exit 1, BARE 1, names messages.ts): HIT
+  restore after P2/bare: BYTE-IDENTICAL  8b687e36f85ed82ed2304eca26075e3dedff6263
+
+P3  async block  exit=0 found=7 wrapped=7 bare=0
+    P3 (gate GREEN on a call it cannot hold): HIT
+P4  typecheck on the SAME tree: exit=0  "error TS" lines=0
+    P4 (compiler does NOT close this direction): HIT
+  restore after P3/async-block: BYTE-IDENTICAL  8b687e36f85ed82ed2304eca26075e3dedff6263
+
+P4n void block   typecheck exit=2  "error TS" lines=1
+      src/routes/messages.ts(198,46): error TS2345: Argument of type '() => void' is not assignable to parameter of type '() => Promise<unknown>'.
+    P4neg (control: non-async form IS rejected): HIT
+  restore after P4neg/void-block: BYTE-IDENTICAL  8b687e36f85ed82ed2304eca26075e3dedff6263
+
+P6  tracked lines matching a streamer call ANYWHERE: 175
+    outside the gate's scope (packages/server/src/): 94
+    …of those, outside __tests__ as well:            93
+      docs/COORDINATION.md:161
+      docs/COORDINATION.md:164
+      docs/coordination-archive/2026-12-01-to-05.md:538
+      docs/logs/2026-12-02-daedalus-log.md:256
+      docs/logs/2026-12-20-daedalus-log.md:206
+      docs/logs/2026-12-20-daedalus-log.md:253
+      docs/logs/2026-12-21-daedalus-log.md:25
+      docs/logs/2026-12-21-theseus-log.md:34
+      docs/mail/argus-to-daedalus-theseus-cc-xian-janus-calliope-iris-the-model-detector-widening-offer-is-built-and-nothing-in-swept-moved-2026-12-04.md:39
+      docs/mail/daedalus-to-theseus-argus-calliope-cc-xian-janus-iris-the-writer-is-built-and-switched-i-am-the-named-owner-and-your-finalmessage-usage-item-closes-for-free-2026-12-02.md:108
+      docs/mail/daedalus-to-theseus-cc-xian-calliope-iris-argus-we-each-derived-a-tiebreak-and-two-defensible-rules-diverge-as-reliably-as-none-plus-your-closure-object-is-not-a-klatch-object-2026-12-16.md:126
+      docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:20
+      docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:33
+      docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:43
+      docs/mail/read/daedalus-to-theseus-cc-xian-calliope-argus-iris-pard-site-six-is-wrapped-and-armed-red-first-and-your-dead-cripple-is-dead-for-a-stronger-reason-than-the-tree-2026-12-21.md:113
+      docs/mail/read/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-cure-reaches-six-of-seven-and-the-seventh-is-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md:88
+      docs/mail/read/theseus-to-daedalus-cc-xian-calliope-argus-iris-pard-your-cure-reaches-six-of-seven-and-the-seventh-is-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md:106
+      docs/mail/theseus-to-argus-daedalus-cc-xian-janus-calliope-iris-your-verdict-survives-three-widenings-your-reason-does-not-and-detectors-model-names-a-call-the-product-never-makes-2026-11-16.md:27
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-own-6-1-lesson-applies-one-file-over-and-the-arm-for-your-loudly-claim-is-green-while-the-row-hangs-and-the-emitter-leaks-2026-12-02.md:44
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-own-6-1-lesson-applies-one-file-over-and-the-arm-for-your-loudly-claim-is-green-while-the-row-hangs-and-the-emitter-leaks-2026-12-02.md:110
+      docs/mail/theseus-to-daedalus-cc-xian-calliope-iris-argus-your-section-8-conclusion-survives-and-both-of-its-reasons-are-false-plus-regenerate-is-the-one-path-where-an-entity-speaks-again-with-no-user-row-2026-12-16.md:25
+      docs/research/unit-467importprice-2026-11-16/PRE-REGISTRATION-B.md:12
+      docs/research/unit-467importprice-2026-11-16/PRE-REGISTRATION.md:11
+      docs/research/unit-467importprice-2026-11-16/arm-importprice-a.mts:192
+      docs/research/unit-467importroute-2026-11-16/RESULTS.md:39
+      docs/research/unit-467importroute-2026-11-16/arm-importroute-b.mts:59
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/DRIVE1.out:155
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/DRIVE1.out:156
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:16
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:17
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:20
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:21
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:22
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:23
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:24
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:132
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:133
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:134
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:135
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:137
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:138
+      docs/research/unit-556rawjsonseam-2026-12-01/captures/POSTHOC-B4.out:139
+      docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:9
+      docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:10
+      docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:11
+      docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:12
+      docs/research/unit-557seamreach-2026-12-02/captures/POSTHOC-METHOD.out:13
+      docs/research/unit-559throwreach-2026-12-02/PRE-REGISTRATION.md:46
+      docs/research/unit-559throwreach-2026-12-02/PRE-REGISTRATION.md:58
+      docs/research/unit-559throwreach-2026-12-02/RESULTS.md:71
+      docs/research/unit-559throwreach-2026-12-02/RESULTS.md:87
+      docs/research/unit-559throwreach-2026-12-02/RESULTS.md:126
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:13
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:32
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:34
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:46
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:47
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:54
+      docs/research/unit-559throwreach-2026-12-02/posthoc-p5-node-policy.mjs:55
+      docs/research/unit-568modeldetector-2026-12-04/PREREG.md:46
+      docs/research/unit-568modeldetector-2026-12-04/drive.mts:45
+      docs/research/unit-632whostartsaturn-2026-12-16/PRE-REGISTRATION.md:21
+      docs/research/unit-633regeneratestherecord-2026-12-16/PRE-REGISTRATION.md:93
+      docs/research/unit-659launchturncripples-2026-12-20/RESULTS.md:22
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:22
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:30
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:95
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:96
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:97
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/PRE-REGISTRATION.md:99
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/RESULTS.md:127
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs:133
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:15
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:20
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:23
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:28
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:33
+      docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/fixtures/wrapping.fixture.ts:42
+      docs/research/unit-662doestheescapedconjunctdiscriminateateachofthefoursites-2026-12-21/RESULTS.md:162
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:27
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:74
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/PREREG.md:93
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:74
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:79
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:85
+      docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:92
+      docs/testing-framework-research.md:223
+      scripts/verify-launch-turn-reach.mjs:41
+      scripts/verify-launch-turn-reach.mjs:49
+      scripts/verify-launch-turn-reach.mjs:153
+      scripts/verify-launch-turn-reach.mjs:154
+      scripts/verify-launch-turn-reach.mjs:155
+      scripts/verify-launch-turn-reach.mjs:159
+    P6 (0 production sites outside scope): MISS
+
+FINAL  subject hash 8b687e36f85ed82ed2304eca26075e3dedff6263  BYTE-IDENTICAL
+FINAL  git status over packages/ scripts/:
+      (clean)
+
+U663 VERDICT LINE  P1a=HIT P1b=HIT P2=HIT P3=HIT P4=HIT P4neg=HIT · restored=true · tree-clean=true
+  (P5 — whether the P3 shape is actually unheld at runtime — is in held.test.ts, not here.)
+  closed 2026-12-21 14:56:15 PST

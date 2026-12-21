@@ -1,0 +1,29 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+[90mstderr[2m | ../../docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts[2m > [22m[2munit-663 P5 — does launchTurn hold a call it lexically encloses?[2m > [22m[2mP5a CONTROL (known positive): the live concise form is held
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: u663 setup region threw
+    at rejectingStreamer [90m(/Users/xian/Development/klatch-worktrees/theseus/[39mdocs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts:57:9[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/theseus/[39mdocs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts:108:32
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/theseus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/theseus/[39mdocs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts:108:7
+    at inWindow [90m(/Users/xian/Development/klatch-worktrees/theseus/[39mdocs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts:88:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/theseus/[39mdocs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts:107:21
+    at [90mfile:///Users/xian/Development/klatch-worktrees/theseus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/theseus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/theseus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+
+[90mstdout[2m | ../../docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts
+[22m[39mU663P5 ROW  P5a-concise        listener=true failRan=true  escaped=null  update=["u663-row","Could not start this reply: u663 setup region threw","error"]
+U663P5 ROW  P5b-async-block    listener=true failRan=false escaped=u663 setup region threw  update=null
+U663P5 ROW  P5c-async-resolve  listener=true failRan=false escaped=null  update=null
+U663P5 VERDICT LINE  P5a=HIT · P5b failRan=false escaped=NON-NULL · P5c=HIT · listeners 3/3
+
+ [32m✓[39m ../../docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 14:55:57
+[2m   Duration [22m 212ms[2m (transform 71ms, setup 52ms, import 37ms, tests 19ms, environment 0ms)[22m
+

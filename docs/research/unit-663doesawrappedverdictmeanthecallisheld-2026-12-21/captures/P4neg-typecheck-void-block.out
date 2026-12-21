@@ -1,0 +1,21 @@
+
+> typecheck
+> npm run typecheck -w packages/shared && npm run typecheck -w packages/server && npm run typecheck -w packages/client && npm run typecheck:scripts
+
+
+> @klatch/shared@0.0.1 typecheck
+> tsc
+
+
+> @klatch/server@0.0.1 typecheck
+> tsc --noEmit
+
+src/routes/messages.ts(198,46): error TS2345: Argument of type '() => void' is not assignable to parameter of type '() => Promise<unknown>'.
+  Type 'void' is not assignable to type 'Promise<unknown>'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /Users/xian/Development/klatch-worktrees/theseus/packages/server
+npm error workspace @klatch/server@0.0.1
+npm error location /Users/xian/Development/klatch-worktrees/theseus/packages/server
+npm error command failed
+npm error command sh -c tsc --noEmit
