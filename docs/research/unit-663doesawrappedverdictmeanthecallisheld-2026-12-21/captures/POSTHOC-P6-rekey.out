@@ -1,0 +1,16 @@
+unit-663 posthoc — P6 re-keyed to production code only
+  tracked files:            9725
+  production code in key:   284  (packages/*/src + scripts/, no __tests__, no docs/, gate's own file excluded)
+  call sites found:         7
+      inside  packages/server/src/  7
+      outside packages/server/src/  0
+
+  P6-rekey (0 production sites outside scope): HIT
+
+  The registered P6 key, for the record:
+      matches outside scope, outside __tests__: 196  (the 93 it graded MISS on)
+      …of which under docs/:                    190
+      …of which in THIS UNIT's own files:       110
+      …of which in the gate's own source:       6
+
+U663 POSTHOC VERDICT LINE  P6-as-registered=MISS (my key) · P6-rekeyed=HIT · outside=0 · old-key-outside=196 · self=110 · gate-own=6

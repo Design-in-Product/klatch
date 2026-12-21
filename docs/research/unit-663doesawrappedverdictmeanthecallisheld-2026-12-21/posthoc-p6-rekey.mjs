@@ -20,7 +20,7 @@
  * ## The re-key, and its prediction, written here before this file is first run
  *
  * The population is **production code only**: tracked `.ts`/`.tsx`/`.mjs`/`.mts`/`.js` under
- * `packages/*/src` and `scripts/`, excluding `__tests__`, excluding `docs/` entirely (research
+ * `packages/<pkg>/src` and `scripts/`, excluding `__tests__`, excluding `docs/` entirely (research
  * artefacts and fixtures are not production), and excluding `scripts/verify-launch-turn-reach.mjs`
  * itself, which quotes both names in its own docblock and key. Comment and string bodies are blanked
  * with the same `stripSource` the gate uses, so prose inside a code file cannot be counted either.
@@ -56,7 +56,8 @@ const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8', cwd: ROOT 
   .split('\n')
   .filter(Boolean);
 
-/** Production code: packages/*&#47;src or scripts/, code extension, not a test, not the gate itself. */
+// Production code: a `src` directory of any package, or scripts/, with a code extension, not a
+// test, not the gate itself.
 const production = tracked.filter(
   (f) =>
     CODE.test(f) &&
