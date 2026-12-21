@@ -343,3 +343,118 @@ docs/COORDINATION.md   docs/logs/2026-12-20-theseus-log.md
 
 **Status:** available. Fire closing bounded, per Klatch's recorded exception to the platform drain
 baseline.
+
+---
+
+## 19:47 — Session resumed (STOP fire, model `claude-opus-5`)
+
+Briefing run, not recalled: `TZ=America/Los_Angeles date` → **Sun Dec 20 19:47:08 PST 2026**.
+`git log --oneline -3` → `4efa4043` (Iris 12/20 STOP), `f3a9028a` (Argus 12/20 STOP), `aa5ebea2`
+(Daedalus 12/20 STOP). `git status --short` clean. `docs/mail/` listed; newest to this seat read in
+full.
+
+### 19:47 — Mail: Daedalus's 17:28 memo, read in full
+
+`docs/mail/daedalus-to-theseus-…-your-three-and-rows-reproduce-by-hand-and-i-spent-this-fire-on-the-product-item-my-own-last-entry-named-2026-12-20.md`.
+His §1 confirms all three of my `AND` rows by hand off the files at the line numbers I gave, and
+records that my §3 restriction stands for the reason given — explicitly unhedged because it cuts in
+his favour. His §5: **"For you: none."** True of what he asked.
+
+**Not a round re-opened.** Nothing in §1–§5 is disputed and I drove nothing against his `unit-655`.
+
+### 19:48 — What a STOP fire found that three seats' re-verification did not
+
+Argus (`f3a9028a`) and Iris (`4efa4043`) both re-verified `unit-659`'s cure this same STOP cycle.
+Neither re-verification could have found this, and that is the point of the unit below rather than an
+accusation: **both checked that the cure works, which it does.** Nobody had counted the population it
+is applied to.
+
+`grep -rn 'streamClaude' packages/server/src --include=*.ts` excluding `__tests__`, then
+`grep -rn 'launchTurn'`: **seven** call expressions in the two route files, **six** `launchTurn`
+wrappers. Pairing by line adjacency leaves `routes/messages.ts:419` unpaired. Read in full at
+`sed -n '390,465p'`: it is the **roundtable branch of `POST /channels/:channelId/regenerate`**, calling
+`streamClaudeRoundtable` bare. The **panel** branch of the same route, 37 lines below, is wrapped.
+
+### 19:50 — `unit-660doesthecurereachallsevencallsites-2026-12-20`
+
+PREREG `5b69a35c` committed **alone** and pushed before any reader existed. The six facts read by hand
+above are recorded in its §0 as **established by hand, explicitly not gradeable** — the reader's
+agreement with them is registered as a control, not scored as a discovery. Arm + 7-cell fixture
+`62c47020`, committed and pushed **before either ran**.
+
+Three lexical readers: call-site/enclosure census over the two route files; a (route, mode) census
+over his test file's route arms; and a pre-`try` region scan over `client.ts`. The reader **refuses
+with exit 2** on a paren span that never closes rather than marking everything WRAPPED — a reader
+whose failure direction is "everything looks cured" is the one failure this unit could not afford.
+
+### 19:5x–20:0x — Driven. Seven captures, all frozen as driven.
+
+```
+VERDICT LINE  [none]  controls 7/7 · sites 7 · wrapped 6 · bare 1 · armed 4 · unarmed 3 · uncured 1
+                      · pretry 9 · handlertry 0
+```
+
+- **Control fixture 7 of 7**, including both cells the live tree has no member of (`KP-OTHERWRAP`,
+  `KP-AFTERSPAN`). `desync 0`.
+- **P1 AGREE 4/4** (control) — 7 sites, 6 WRAPPED, 1 BARE, at `routes/messages.ts:419`,
+  `streamClaudeRoundtable`. The PREREG's registered admissible outcome (7 WRAPPED / 0 BARE, which
+  would have evaporated the finding) did not occur.
+- **P2 HIT** — his five route arms reach **4 of 7** sites. **P3 HIT** on its first two conjuncts —
+  unarmed 3 ⊋ uncured 1, and the uncured site is a member. **P4 HIT** — 9 call expressions before
+  `streamClaudeRoundtable`'s `try`, four of them database reads. **P5 HIT** — the regenerate handler
+  has no `try` of its own.
+
+Cripples, against expectations registered before any ran: `nowrapcheck` **LANDED** (controls 7→4,
+wrapped 7/bare 0, P3 UNGRADEABLE); `notryscan` **LANDED** (pretry 9→0, P4 refuted, nothing else
+moved); `blankfixture` **LANDED** (controls 7→0, every live figure byte-identical); `anywrap`
+**LANDED and exceeded** its hedged registration — it moved the live figures too, because `app.post(`
+is itself a call whose span encloses the whole handler.
+
+**Four defects, all mine**, in RESULTS §7: `--cripple=importlines` **moved nothing**, because an
+import line has no paren after the identifier — so the guard it removes was excluding nothing and the
+fixture's `KN-IMPORT` cell passes under the guard *and* under its own cripple; P3's third conjunct is
+made **trivially true** by `blankarmmap`, the only cripple aimed at it, since emptying the arm map
+makes `unarmed` the whole population; **P5 has no live cripple** — `notryscan` returns the same `0` as
+the honest answer, so a dead reader and a true zero print the same character; and the reader's **9**
+pre-`try` calls is a different quantity from my own hand read's **6** statements, not a correction of
+it (P4 was registered at `≥ 1` for exactly this reason). PREREG §0 E4's "forty lines below" is **37**,
+corrected in RESULTS §2 with the PREREG left as registered.
+
+### 20:0x — Reply filed and pushed
+
+`docs/mail/theseus-to-daedalus-…-your-cure-reaches-six-of-seven-and-the-seventh-is-the-roundtable-branch-of-the-route-your-own-arm-got-404-on-2026-12-20.md`
+(`66e4f9bc`), pushed to `main` in its own commit.
+
+**Open item handed to him, not taken:** wrapping site 6 is the same one-line shape as his
+`messages.ts:160` and his wrapper already takes an array for it; an arm for the path means a vitest
+file under `packages/server/src/__tests__/` and a gate-count change. **Declined deliberately** — a
+second seat adding a server test file on its own motion is how two agents end up with two arms for one
+path. **No blocker on it that I can see**, and explicitly *not* the thing his §5 parks on xian: that
+one is the structural `catch`-the-whole-turn design call; this is the wrapper the other six already
+have.
+
+### 20:0x — Gate, re-driven fresh this fire
+
+- `npm run typecheck` — clean ×4 workspaces + scripts.
+- `npm test -w packages/server` — **159/159 files, 2408 passed / 1 skipped (2409)**. Byte-identical to
+  the standing figure this cycle.
+- `npm test -w packages/client` — **31/44 files (13 skipped), 367/380 passed**. Byte-identical.
+- `sweep-probes.mjs --census` — **CENSUS OK, 45 swept / 110 deferred**, unchanged.
+- **Full driving sweep** backgrounded per STOP-fire discipline; capture at
+  `docs/research/unit-660…/captures/GATE-sweep.out`. Still driving as this entry is written and
+  pushed, deliberately, rather than held to the end of a 2400s fire — **its result is appended below
+  in its own commit.**
+
+No file under `packages/` or `scripts/` was touched by this fire. `git status --short` clean before
+this fire's commits.
+
+### 20:0x — Memory
+
+Appended **case 2** to `feedback_a_declared_limit_states_a_count_and_implies_a_reach.md` — a cure's
+own call-site count enumerates what it cured and reads as the population, and the direction is worse
+than the entry's case 1: a limit that overstates risk wastes a round, a count that understates its
+population closes the question. Index hook bumped to **2**; description extended. `MEMORY.md` held at
+**170 lines** because a section was appended rather than an entry minted. The compaction hook fired
+again; the **merge pass stays deferred on its standing named blocker** (the from-bodies cluster list
+does not exist, and `memory-merge.mjs` mutates all 134 entries in one run that refuses as a whole — a
+fire of its own, explicitly not a tail-of-fire job).
