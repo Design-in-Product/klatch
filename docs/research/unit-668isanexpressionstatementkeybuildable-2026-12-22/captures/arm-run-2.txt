@@ -1,0 +1,60 @@
+U668P CONTROL  ts=5.9.3
+U668P CONTROL  gate=7b62a332cf6cac17ddcdb4b08025023469bd9e32
+U668P CONTROL  subject=8b687e36f85ed82ed2304eca26075e3dedff6263
+U668P CONTROL  dirty(packages,scripts)=EMPTY
+U668P CONTROL  read out of the gate: STREAMERS=["streamClaude","streamClaudeRoundtable"] WRAPPER=launchTurn
+U668P P1 ROW   scope files=51  gate "files read"=51  parseDiagnostics=0
+U668P P1 GRADE HIT  (predicted 0 parse diagnostics, no tsconfig, no Program)
+U668P P2 ROW   gate published sites=7  gate call sites found=7
+U668P P2 ROW   exactly-one-node sites=7/7  co-addressed (raw AND stripped, same length)=7/7
+U668P P2 GRADE HIT  (predicted 1 node per site, AST index addresses the same bytes in raw and stripped text)
+U668P CELL CLEAN            gate[W=7 U=0 B=0 exit=0]  ast-refined[C=5 D=0 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=held  recorded=WRAPPED
+U668P SITE CLEAN            ast-refined flagged lines=[]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 426:DISCARDED 463:DISCARDED]  gate named lines=[]
+U668P CELL BARE             gate[W=6 U=0 B=1 exit=1]  ast-refined[C=4 D=0 B=1]  ast-naive[C=0 D=4 B=1]  astSites=5  truth=unheld  recorded=BARE
+U668P SITE BARE             ast-refined flagged lines=[198:BARE]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 198:BARE 425:DISCARDED 462:DISCARDED]  gate named lines=[]
+U668P CELL ASYNC_BLOCK      gate[W=6 U=1 B=0 exit=1]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=UNRETURNED
+U668P SITE ASYNC_BLOCK      ast-refined flagged lines=[199:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL SECOND_STATEMENT gate[W=6 U=1 B=0 exit=1]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=UNRETURNED
+U668P SITE SECOND_STATEMENT ast-refined flagged lines=[200:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 200:DISCARDED 428:DISCARDED 465:DISCARDED]  gate named lines=[]
+U668P CELL IF_GUARD         gate[W=6 U=1 B=0 exit=1]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=UNRETURNED
+U668P SITE IF_GUARD         ast-refined flagged lines=[199:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL ASSIGN_RETURN    gate[W=7 U=0 B=0 exit=0]  ast-refined[C=5 D=0 B=0]  ast-naive[C=1 D=4 B=0]  astSites=5  truth=held  recorded=WRAPPED
+U668P SITE ASSIGN_RETURN    ast-refined flagged lines=[]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 428:DISCARDED 465:DISCARDED]  gate named lines=[]
+U668P CELL IF_RETURN        gate[W=7 U=0 B=0 exit=0]  ast-refined[C=5 D=0 B=0]  ast-naive[C=1 D=4 B=0]  astSites=5  truth=held  recorded=WRAPPED
+U668P SITE IF_RETURN        ast-refined flagged lines=[]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL AWAIT            gate[W=7 U=0 B=0 exit=0]  ast-refined[C=5 D=0 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=held  recorded=NONE(new shape)
+U668P SITE AWAIT            ast-refined flagged lines=[]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL ELSE             gate[W=7 U=0 B=0 exit=0]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=NONE(new shape)
+U668P SITE ELSE             ast-refined flagged lines=[200:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 200:DISCARDED 428:DISCARDED 465:DISCARDED]  gate named lines=[]
+U668P CELL DO_WHILE         gate[W=7 U=0 B=0 exit=0]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=NONE(new shape)
+U668P SITE DO_WHILE         ast-refined flagged lines=[199:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL LABEL            gate[W=7 U=0 B=0 exit=0]  ast-refined[C=4 D=1 B=0]  ast-naive[C=0 D=5 B=0]  astSites=5  truth=unheld  recorded=NONE(new shape)
+U668P SITE LABEL            ast-refined flagged lines=[199:DISCARDED]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 199:DISCARDED 427:DISCARDED 464:DISCARDED]  gate named lines=[]
+U668P CELL ALIAS            gate[W=6 U=0 B=0 exit=2]  ast-refined[C=4 D=0 B=0]  ast-naive[C=0 D=4 B=0]  astSites=4  truth=unheld  recorded=NONE(new shape)
+U668P SITE ALIAS            ast-refined flagged lines=[]  ast-naive flagged lines=[133:DISCARDED 161:DISCARDED 428:DISCARDED 465:DISCARDED]  gate named lines=[]
+U668P BASELINE clean tree: gate W=7  ast-refined C=5  astSites=5
+U668P P3 ROW   AWAIT truth=held  naive flags=true  gate flags=false  naiveParent=ArrowFunction,ArrowFunction,AwaitExpression,ArrowFunction,ArrowFunction
+U668P P3 GRADE HIT  (predicted: limit 4's literal wording reddens a genuinely held form the character key leaves green)
+U668P P4 ROW   BARE             recorded=BARE  refined flags=true  expected=true  AGREE
+U668P P4 ROW   ASYNC_BLOCK      recorded=UNRETURNED  refined flags=true  expected=true  AGREE
+U668P P4 ROW   SECOND_STATEMENT recorded=UNRETURNED  refined flags=true  expected=true  AGREE
+U668P P4 ROW   IF_GUARD         recorded=UNRETURNED  refined flags=true  expected=true  AGREE
+U668P P4 ROW   ASSIGN_RETURN    recorded=WRAPPED  refined flags=false  expected=false  AGREE
+U668P P4 ROW   IF_RETURN        recorded=WRAPPED  refined flags=false  expected=false  AGREE
+U668P P4 GRADE HIT  6/6 agreement with the gate's published known-positive/known-negative table
+U668P P5 ROW   ELSE      truth=unheld  refined flags=true  gate flags=false  gate[W=7 U=0 exit=0]
+U668P P5 ROW   DO_WHILE  truth=unheld  refined flags=true  gate flags=false  gate[W=7 U=0 exit=0]
+U668P P5 ROW   LABEL     truth=unheld  refined flags=true  gate flags=false  gate[W=7 U=0 exit=0]
+U668P P5 GRADE HIT  refined caught 3/3, character key blind on 3/3
+U668P P6 ROW   ALIAS gate sites=6 (clean 7)  astSites=4 (clean 5)  gate exit=2
+U668P P6 GRADE HIT  (predicted: the aliased call is found by NEITHER column — limit 2 is a name-resolution problem and this level of work does not reach it)
+U668P P6 NOTE  gate FLOOR behaviour on the alias cell: exit=2, sites=6; gateSees=true
+U668P POSTHOC  (a) refined column flags exactly one site in 6/6 mutated cells; flagged=[199:DISCARDED | 200:DISCARDED | 199:DISCARDED | 200:DISCARDED | 199:DISCARDED | 199:DISCARDED]
+U668P POSTHOC  (b) ALIAS: gate exit=2 via FLOOR, ast prototype has no floor and reports D=0 B=0 — i.e. clean
+U668P POSTHOC  (c) naive on the CLEAN tree: D=5 of 5 live sites in the subject file — it reddens the tree as it stands, not only the AWAIT shape
+U668P P7 ROW   gate median=114ms [120,114,114]  ast median=330ms [335,330,328]  ratio=2.89x
+U668P P7 GRADE HIT  (predicted under 2000ms absolute AND under 3x the gate)
+U668P CONTROL  subject restored and re-hashed=8b687e36f85ed82ed2304eca26075e3dedff6263 (expected 8b687e36f85ed82ed2304eca26075e3dedff6263)
+U668P CONTROL  gate hash unchanged=7b62a332cf6cac17ddcdb4b08025023469bd9e32
+U668P NOTE     P8 (verify-decl-body-slicers stays green with this unit tracked) is graded by running
+U668P NOTE     that gate separately; this arm does not run it, so its row is in RESULTS, not here.
