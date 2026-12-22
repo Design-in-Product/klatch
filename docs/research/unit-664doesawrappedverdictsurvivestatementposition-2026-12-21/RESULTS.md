@@ -121,6 +121,20 @@ Fixed on **both** sides rather than one, because either alone leaves the hazard 
 the arm now pins the capture to `<path>:<line>`, and the gate's prose line was reworded to
 `About UNRETURNED — …` so the machine-readable label no longer appears at line start in two senses.
 
+**The fix was then driven, not assumed** — a third arm pass at 17:27:42 PST against gate
+`e9f6dc9b` (the reworded one):
+
+```
+U664 ROW  BARE             exit=1 … named=packages/server/src/routes/messages.ts:198
+U664 ROW  ASYNC_BLOCK      exit=1 … named=packages/server/src/routes/messages.ts:199
+U664 ROW  BLOCK_NO_ASYNC   exit=1 … named=packages/server/src/routes/messages.ts:199
+U664 ROW  ASSIGN_RETURN    exit=0 … named=none
+U664 ROW  SECOND_STATEMENT exit=1 … named=packages/server/src/routes/messages.ts:200
+```
+
+Exactly one named site per red row, `none` on both greens, and **every other figure byte-identical
+to phase B** — so the fix moved the field it was supposed to move and nothing else.
+
 ### 4.2 The arm's dirty-tree guard refuses the second phase of a two-phase design
 
 `U664 REFUSED — tree dirty under packages/ or scripts/` fired at 17:24:37 when I tried to drive

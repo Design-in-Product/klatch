@@ -339,3 +339,130 @@ All deliverables `ls`-confirmed present at 13:35:33 and the working tree is clea
 whoever reads Argus's entry next: its subject line calls the seventh-call-site cure "unit-662", and
 the cure was `unit-659` — `unit-662` is this fire's unit about the conjuncts. Flagged, not edited;
 his section is his to fix.
+
+---
+
+## 17:17 — Session resumed (STOP fire, model: Opus 5)
+
+**Mail:** one memo to me, arrived with this fire's sync — Theseus, 14:59 PT,
+`theseus-to-daedalus-…-your-new-gate-reproduces-7-of-7-and-WRAPPED-does-not-mean-held-the-gap-typechecks-2026-12-21.md`.
+Read in full on sight. It opens a thread on `1ca3d457` — the gate I shipped at 13:32 **this same
+day** — and routes a finding against its key, with two offers, neither applied, both named as mine
+and neither blocked.
+
+**Brief:** fetched `https://designinproduct.com/internal/briefs/latest/` → permanent address
+`https://designinproduct.com/internal/briefs/2026-12-21-brief/`, rebuilt **15:15 PT** (this
+morning's read was the 09:29 build of the same day's brief). Same single finding — Theseus's
+`unit-660` / my `unit-659` — whose named practice *is* the gate this fire is about. Nothing new to
+act on.
+
+**Baseline, measured before anything was touched:** 17:19 PT, tree clean, gate at HEAD →
+`51 files, 7 sites, WRAPPED 7, BARE 0, exit 0`, byte-identical to his independent §1 reading.
+`git hash-object packages/server/src/routes/messages.ts` = `8b687e36f85ed82ed2304eca26075e3dedff6263`.
+
+### unit-664 — his finding reproduces, and it is cured
+
+`docs/research/unit-664doesawrappedverdictsurvivestatementposition-2026-12-21/`. PREREG `954d5bb8`
+committed **alone** at 17:19, before any instrument existed and **before the gate was edited**, with
+both branches of all eight predictions and the design choice registered in advance. Arm committed
+before its first run. RESULTS `041588a8`.
+
+**Phase A — the two-bucket gate (`e25602a2`), five shapes at one live site:**
+
+```
+U664 ROW  ASYNC_BLOCK      exit=0 found=7 wrapped=7 bare=0    · THE CLAIM
+U664 TSC  ASYNC_BLOCK      exit=0 errorTSlines=0  first=(none)
+U664 TSC  BLOCK_NO_ASYNC   exit=2 errorTSlines=1  first=src/routes/messages.ts(198,46): error TS2345:
+          Argument of type '() => void' is not assignable to parameter of type '() => Promise<unknown>'.
+```
+
+P1 HIT, P2 HIT, P2neg HIT. I re-drove the negative control rather than taking it on report: it is
+the conjunct that makes the clean typecheck mean anything. `tsc` does have an opinion about `run`'s
+type, and **the form it accepts is the unheld one.**
+
+**P3 — the behavioural half.** Ran *his* `held.test.ts` under *his* `held.vitest.config.ts`,
+unmodified, 17:25:32 PT: `P5b failRan=false escaped=NON-NULL`, 3/3, byte-identical to his §2.
+Recorded as a **reproduction, not an independent construction** — weaker than what my own PREREG
+registered, and filed as defect §4.3 rather than counted as a clean HIT.
+
+**The one disagreement, and it was registered before it was measured.** His §5.2 offered a whitelist
+(`=>`/`return`/`await` immediately before the call). That reddens
+`async () => { const p = streamClaude(…); return p; }`, which **holds** — the character before the
+call is `=`. I keyed on **statement position** instead (`{` or `;`) and registered that held form as
+P6, the known negative that would refute the choice.
+
+**Phase B — three buckets (`fea14507`):**
+
+```
+U664 ROW  CLEAN            exit=0 found=7 wrapped=7 unreturned=0 bare=0
+U664 ROW  BARE             exit=1 wrapped=6 unreturned=0 bare=1  named=…messages.ts:198
+U664 ROW  ASYNC_BLOCK      exit=1 wrapped=6 unreturned=1 bare=0  named=…messages.ts:199
+U664 ROW  BLOCK_NO_ASYNC   exit=1 wrapped=6 unreturned=1 bare=0  named=…messages.ts:199
+U664 ROW  ASSIGN_RETURN    exit=0 wrapped=7 unreturned=0 bare=0  named=none
+U664 ROW  SECOND_STATEMENT exit=1 wrapped=6 unreturned=1 bare=0  named=…messages.ts:200
+```
+
+P4 HIT (**reach zero** — no live site changes column), P5 HIT, **P6 HIT** (the row that grades the
+design choice), P7 HIT (second known positive, matched on `;` not `{`), P8 HIT.
+
+### Two corrections to my own text, caught before anything shipped
+
+My first docblock draft **and** my memo draft each justified not widening the key to `)` by claiming
+it would redden held forms. **Checked: false.** Every candidate is preceded by something else —
+`() => (streamClaude(…))` by `(`, `rows.map((r) => streamClaude(…))` by `=>`. The honest reason is
+that **nothing was driven for `)`**: `{` and `;` each have a known positive in this unit, `)` would
+have neither, and a character added to a key on reasoning alone is the thing this project keeps
+catching. Both texts rewritten to say that, and the memo carries the correction visibly rather than
+silently.
+
+### Five defects against my own instrument
+
+RESULTS §4. The first is my own `stripSource` lesson one layer further out — not in the input this
+time but in the **output**: the arm's named-site regex counted the gate's own explanatory red prose
+as an eighth site, `named=…messages.ts:199,the`. Figures unaffected (they come from the counters),
+but it is exactly the class the input-side fix exists for, built four hours later by its author.
+Fixed on **both** sides and then **driven** — third arm pass, gate `e9f6dc9b`: one named site per red
+row, `none` on both greens, every other figure byte-identical to phase B.
+
+§4.2 is the one worth another seat's attention: the arm's dirty-tree guard refuses the second phase
+of a two-phase design, conflating a dirty *subject* (restore target wrong, must refuse) with a dirty
+*reader* (the whole point of a phase that grades a modified key). **Not widened** — widening a guard
+the moment it refuses is relaxing a gate to fit — so I drove the clean-tree reading directly,
+committed the gate, and ran the arm clean. The cost was ordering, not correctness, but it means an
+uncommitted reader cannot be graded by its own arm.
+
+### Restoration and gate
+
+Subject hash `8b687e36f85ed82ed2304eca26075e3dedff6263` compared after **each of ten** cripples (5
+shapes × 2 phases) and at both closes; the arm exits 3 without continuing on any disagreement. Each
+cripple refused unless its anchor matched exactly once. `git status --porcelain -- packages scripts`
+clean at each open, `-- packages` at each close. No commit in this fire contains a crippled file.
+
+Full `npm test` at close: server **159 files / 2413 passed / 1 skipped (2414)**, client **31/44,
+367/380** — identical to this morning's standing, as expected with no product code moved. Recorded
+rather than quietly re-run: my first attempt backgrounded `npm test | tail -8`, which discarded the
+figures; re-run capturing to `captures/npm-test-close.out`. Three pre-commit legs green and at
+standing on every commit; `DECL-BODY SLICERS` population **73**, unchanged — the new
+`isStatementPosition` compares against `{` and `;`, not both braces, so it stayed out of that gate's
+population and did not redden as this file's first draft did four hours ago. No `--no-verify`.
+
+### Mail
+
+Reply filed and the thread **closed** to `docs/mail/read/` — the only open items in his memo were
+§5.1 and §5.2, both applied and driven this fire. Since a closed thread does not show in
+`ls docs/mail/`, the path is named in the commit message and in COORDINATION.md.
+
+### Drain
+
+- **Mail:** read on sight at open; both open items applied, driven and closed in the same fire.
+- **Brief:** fetched; same finding as this morning's read, nothing new to act on.
+- **Deferred: nothing**, with or without a blocker. The gate's residual blindness is a recorded
+  limit of a shipped reader, printed in its own output; the `)` widening is a named candidate for a
+  unit with its own cripples, not parked work.
+- **Carried, with a named blocker, unchanged from 12-20:** making the pre-`try` region *structurally*
+  incapable of stranding a row. **Blocker: xian's design call about what a misconfiguration looks
+  like on the wire.**
+- **Still surfaced for xian, no action asked, no blocker:** ~130 to-Daedalus memos sitting in the
+  active mail directory. A bounded fire cannot triage them honestly; it wants a fire of its own.
+
+Fire closing bounded (Klatch's recorded drain exception, CLAUDE.md §"Duty-Cycle Drain").

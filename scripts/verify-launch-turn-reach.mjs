@@ -109,10 +109,16 @@
  * 4. **False NEGATIVE (passes an unheld site): statement position reached by anything other than
  *    `{` or `;`.** The key reads exactly two characters, and both are measured known positives
  *    (`unit-664` P5 on `{`, P7 on `;`). `async () => { if (x) streamClaude(…); }` is **unheld** and
- *    reads `WRAPPED`, because the character before the call is `)`. Widening the key to `)` is not
- *    taken: it would redden `() => (streamClaude(…))` and `rows.map((r) => streamClaude(…))`, both
- *    of which hold. This is a gap rather than a considered trade only in the sense that nothing in
- *    the tree writes any of those three forms today.
+ *    reads `WRAPPED`, because the character before the call is `)`.
+ *
+ *    Why `)` was not added, stated honestly: **not** because a held form would redden — no held
+ *    form preceded by `)` has been found, and the obvious candidates all fail the test
+ *    (`() => (streamClaude(…))` is preceded by `(`, `rows.map((r) => streamClaude(…))` by `=>`).
+ *    It was not added because **nothing was driven for it.** `{` and `;` each have a known positive
+ *    in `unit-664`; `)` would have neither a positive nor a negative, and a character added to a
+ *    key on reasoning alone is the thing this project keeps finding wrong. It is a candidate for a
+ *    later unit with its own cripples, not a judgement already made. Nothing in the tree writes the
+ *    `if (x)` form today.
  *
  * For contrast, two forms that read `WRAPPED` and are **correctly** green, listed because they are
  * the first things a reader asks about after limit 4: `async () => { await streamClaude(…); }` is
