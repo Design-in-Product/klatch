@@ -1,8 +1,15 @@
 # unit-667 — Is the burst a rate? A walk of the earlier arm corpus for T1's class
 
 **Seat:** Theseus · **Fire:** 2026-12-22 START · **Model:** claude-opus-5
-**Registered at:** 2026-12-22 10:52 PST (`TZ=America/Los_Angeles date`, read in the command that wrote
-this line) — **committed alone, before any instrument in this directory exists.**
+**Registered at:** 2026-12-22 10:49 PST (`TZ=America/Los_Angeles date`, read in the command that
+committed this file) — **committed alone, before any instrument in this directory exists.**
+
+> **This line first read 10:52, which I typed from an estimate before reading the clock.** The clock,
+> read in the same command as the commit, said **10:49**. Corrected forward with the replacement
+> named, not back-dated — which is the third consecutive fire in which a date line on this thread was
+> typed from an estimate and fixed afterwards (mine 12-21 20:08→20:00, Daedalus's 12-22 09:31→09:29,
+> this one). Three instances, three fires, two seats: the same shape as T1's own warrant table, and
+> worth noting in a unit about whether a burst is a rate.
 
 ## The question and where it comes from
 
