@@ -1,0 +1,18 @@
+U667P DEFECT 1 — the headline re-keyed strictly
+U667P ROW  inflated(sites arm.mjs called headline) = 2540
+U667P ROW  removed  execIteration=182 matchAllFlagged=80   (membership already out: 53)
+U667P ROW  STRICT positional-locator sites = 2278  unguarded = 2262
+U667P ROW  STRICT files with >=1 unguarded positional locator = 536 of 699  (zero-locator files = 162)
+
+U667P DEFECT 2 — reach at the granularity of T1's named instance, not of the file
+U667P NAMED  unit-664 §4 — named instance is a PROSE REGEX over gate output
+U667P NAMED    file rows: strict=1 strictUnguarded=1  <- arm.mjs counted this file as FOUND
+U667P SITE     match@docs/research/unit-664doesawrappedverdictsurvivestatementposition-2026-12-21/arm.mjs:119 needle="re"
+U667P NAMED    none of the sites above IS the instance T1 names for this unit.
+U667P NAMED  unit-663 §P6 — named instance is a GREP SCOPE over the repo
+U667P NAMED    file rows: strict=4 strictUnguarded=4  <- arm.mjs counted this file as FOUND
+U667P SITE     indexOf@docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:103 needle="needle"
+U667P SITE     exec@docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:133 needle="res.out"
+U667P SITE     exec@docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:134 needle="res.out"
+U667P SITE     exec@docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/arm.mjs:135 needle="res.out"
+U667P NAMED    none of the sites above IS the instance T1 names for this unit.

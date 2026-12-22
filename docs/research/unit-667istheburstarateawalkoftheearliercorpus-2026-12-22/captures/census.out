@@ -1,0 +1,45 @@
+U667 POPULATION
+U667 CONTROL  excludedSelf=1 selfDir=unit-667istheburstarateawalkoftheearliercorpus-2026-12-22
+U667 CONTROL  dirs=317 earlierDirs=310 burstDirs=6
+U667 CONTROL  files=699 burstFiles=7
+
+U667 HEADLINE
+U667 ROW  earlierCorpus files=699 withUnguardedLocator=543 zeroLocatorFiles=155
+U667 ROW  sites headline=2540 unguarded=2522 guarded=18
+U667 ROW  differentiatedOut membershipIndexOf=53 arrayKinds=776
+U667 ROW  disagreement fileHasCountGuard&&unguardedSite=217
+
+U667 PER-KIND (headline sites only, POSITION role)
+U667 KIND  indexOf      sites= 810 unguarded= 797
+U667 KIND  lastIndexOf  sites=  90 unguarded=  88
+U667 KIND  search       sites=  22 unguarded=  22
+U667 KIND  match        sites= 934 unguarded= 931
+U667 KIND  exec         sites= 684 unguarded= 684
+
+U667 KNOWN POSITIVES / REACH (PREREG P2, P3, P6)
+U667 KP  unit-665 §4.1 (indexOf locator)    locators=4 unguarded=4 fileHasCountGuard=true
+U667 KP  unit-664 §4 (prose regex)          locators=1 unguarded=1 fileHasCountGuard=true
+U667 KP  unit-663 §P6 (grep-scope census)   locators=4 unguarded=4 fileHasCountGuard=false
+
+U667 TOP FILES BY UNGUARDED SITE COUNT (first 15)
+U667 FILE  unguarded= 22 guard=N docs/research/unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs
+U667 FILE  unguarded= 21 guard=Y docs/research/unit-513consumernull-2026-11-24/posthoc-shape-classes.mjs
+U667 FILE  unguarded= 21 guard=N docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs
+U667 FILE  unguarded= 19 guard=N docs/research/unit-586round455restore-2026-12-07/addendum-parameter-bindings.mjs
+U667 FILE  unguarded= 19 guard=N docs/research/unit-591readerreach-2026-12-08/captures/sliced-readers.mjs
+U667 FILE  unguarded= 18 guard=N docs/research/unit-528prefixform-2026-11-27/posthoc-four-mechanisms.mjs
+U667 FILE  unguarded= 17 guard=N docs/research/unit-464reach-2026-11-02/grade-reach.mjs
+U667 FILE  unguarded= 17 guard=N docs/research/unit-518routedternaryreach-2026-11-25/arm-routedternaryreach.mjs
+U667 FILE  unguarded= 17 guard=N docs/research/unit-522lengthasbytes-2026-11-26/posthoc-which-133.mjs
+U667 FILE  unguarded= 16 guard=Y docs/research/unit-523indirectsize-2026-11-26/arm-indirectsize.mjs
+U667 FILE  unguarded= 16 guard=Y docs/research/unit-601nestedtypeargs-2026-12-09/drive.mjs
+U667 FILE  unguarded= 16 guard=Y docs/research/unit-615cureaudit-2026-12-12/arm-cureaudit.mjs
+U667 FILE  unguarded= 15 guard=N docs/research/unit-522lengthasbytes-2026-11-26/arm-lengthasbytes.mjs
+U667 FILE  unguarded= 15 guard=N docs/research/unit-613membershipinteraction-2026-12-12/addendum-2-rows-and-span-verify.mjs
+U667 FILE  unguarded= 15 guard=N docs/research/unit-631thresholdshapeandarchivereach-2026-12-16/posthoc-widened-reader-counterfactual.mjs
+
+U667 LIMITS, printed with the figures and not only in the docblock
+U667 LIMIT  GUARDED is needle-identity inside one file. It does NOT prove a guard dominates the call.
+U667 LIMIT  One call-level key approximates T1's class. A prose regex or a grep scope is in the class and invisible here.
+U667 LIMIT  A POSITION site is not automatically a DEFECT: a locator over a needle that genuinely occurs once is correct-by-luck, not refused. This is an UPPER BOUND on T1 exposure, never a defect count.
+U667 LIMIT  Membership indexOf and array find/findIndex are reported above and deliberately kept OUT of the headline.
