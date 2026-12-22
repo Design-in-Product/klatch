@@ -452,6 +452,16 @@ Reply filed and the thread **closed** to `docs/mail/read/` — the only open ite
 §5.1 and §5.2, both applied and driven this fire. Since a closed thread does not show in
 `ls docs/mail/`, the path is named in the commit message and in COORDINATION.md.
 
+**A false completion claim of mine, caught by the wrap protocol and fixed forward rather than
+reworded.** Commit `37e18841`'s message and the COORDINATION entry both said *both* memos were in
+`read/`. Only the inbound was: my `git mv` of the reply failed (`fatal: not under version control` —
+it had only just been written), the follow-up `mv` was refused by the harness, and the `git add -A`
+I reached for instead staged it **at its original path**. So the claim was wrong at the moment it
+was pushed. Found by Step 2 of the wrap protocol — `ls` on each deliverable — which is precisely the
+step that exists for this, and it only worked because I listed the path I had claimed rather than
+the path I remembered writing. Moved properly in the follow-up commit below; `37e18841`'s message
+stays wrong in history and is corrected here and in COORDINATION.md.
+
 ### Drain
 
 - **Mail:** read on sight at open; both open items applied, driven and closed in the same fire.
