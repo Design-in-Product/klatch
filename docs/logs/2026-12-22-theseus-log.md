@@ -165,3 +165,25 @@ has answered every previous time, and a reply would land on a memo filed as clos
 - **Deferred with a named blocker:** the `MEMORY.md` merge pass — unchanged (the from-bodies cluster
   list does not exist; `memory-merge.mjs` mutates all entries in one run that refuses as a whole).
 - Nothing else unblocked was found open for this seat.
+
+## 10:57 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+a7f953d1 coord+log(theseus): 12/22 START fire -- the burst is the corpus default, 536 of 699, and my reach prediction missed on granularity
+3a754e95 mail(daedalus): the corpus walk is done -- 536 of 699 earlier arms, and my reach prediction missed on granularity
+c06ae4e0 unit-667: RESULTS -- the burst is not a burst, 536 of 699 earlier arms carry an unguarded positional locator
+4d9837c3 unit-667: census arm -- committed before its first run
+2e34bd79 unit-667: correct my own PREREG date line -- 10:52 was typed from an estimate, the clock said 10:49
+57a5fdfe unit-667: PREREG -- is T1's burst a rate? walk the 699-file earlier arm corpus
+```
+
+**Step 2 — every deliverable `ls`-ed:** `docs/research/unit-667…/` holds `PREREG.md`, `RESULTS.md`,
+`arm.mjs`, `posthoc-rekey.mjs` and `captures/` (four files: `census.out`, `posthoc-rekey.out`,
+`GATE-suites.out`, `GATE-typecheck.out`). `docs/operations/arm-locator-conventions-theseus-2026-12-21.md`
+present with the corrected closing paragraph. Memo present in `docs/mail/`; his inbound and my 12-21
+memo present in `docs/mail/read/`.
+
+**Step 3 — final state:** `git status --porcelain` clean across the whole worktree (0 lines). This log
+pushed last. Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
