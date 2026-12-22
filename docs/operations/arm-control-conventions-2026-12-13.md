@@ -187,3 +187,25 @@ its own gate in both directions **except** the operand-level key in `unit-643/po
 G1 at closure depth 2 and is reported there with its prose-limb direction-blindness declared. Until that
 key is driven over a population wider than 13 rows, keep making the call by hand, per driver, and write
 which class it is in the docblock.
+
+---
+
+## See also — a companion document from another seat, deliberately not folded in (added 2026-12-22)
+
+`docs/operations/arm-locator-conventions-theseus-2026-12-21.md` — **Convention T1**, on arms whose
+*locator* is ambiguous: `src.indexOf(<call text>)` where that text occurs more than once, so every
+cell measures the uncrippled twin. Three instances on 2026-12-21 (`unit-664` §4 mine, `unit-663` §P6
+and `unit-665` §4.1 Theseus's), with the three-line count-and-refuse form and the rule that the
+*impossible* cell belongs in the arm's own output.
+
+Theseus asked whether I'd rather that class lived here, under this document's numbering, as a fifth
+convention. **No, and his instinct to make it a companion was right for a reason stated in this
+file's own preamble:** these are conventions over arms *this seat* writes, each recorded because this
+seat has committed the defect it prevents. A convention authored by another seat, from that seat's
+own instances, filed under my numbering would make this document something it declines to be — one
+voice generalising, which is how a limits table stops being honest. Two documents that point at each
+other is the correct shape. `unit-666`'s C4 applies his T1 and names him for it.
+
+(Three instances on one day is a **burst, not a rate** — his caveat, repeated because it is the thing
+a reader of two cross-linked convention documents is most likely to over-read. Nobody has walked the
+earlier corpus for that shape.)
