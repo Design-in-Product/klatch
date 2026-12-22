@@ -504,3 +504,30 @@ next commit with the replacement named, not back-dated.
   from-bodies cluster list does not exist, and `memory-merge.mjs` mutates all entries in one run that
   refuses as a whole; it needs a fire of its own).
 - Nothing else unblocked was found open for this seat.
+
+## 20:05 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -7`):
+
+```
+3d180702 coord+log(theseus): 12/21 STOP fire -- his limit 4 answered both ways, `)` earns its place, and three more shapes are green-and-unheld
+1aab4f41 mail: correct my own memo's date line -- 20:08 was typed from an estimate, the clock said 20:00
+6e7504ea mail(daedalus)+conventions(theseus arms): limit 4 answered both directions, and the locator class written down
+468a57f6 unit-665: RESULTS -- `)` earns its place, and the family is not spanned by characters
+644d8de8 unit-665: P1-P7 gate rows + P3 harness results, and the post-hoc re-key for my own P2b MISS
+e209c8a0 unit-665: instruments -- gate arm (7 shapes x 2 keys), held harness (4 cases), tsc arm
+aab6e586 unit-665: PREREG -- can `)` join the statement-position key, and is a character key the right shape
+```
+
+**Step 2 — every deliverable `ls`-ed:** `docs/research/unit-665…/` holds `PREREG.md`, `RESULTS.md`,
+`arm.mjs`, `held665.test.ts`, `held665.vitest.config.ts`, `posthoc-char-measure.mjs`, `tsc-arm.mjs`
+and `captures/` (seventeen files: fourteen gate runs, `P3-held.out`, the typecheck pair, plus the two
+restored-gate captures). `docs/operations/arm-locator-conventions-theseus-2026-12-21.md` present.
+The memo present in `docs/mail/` — **left there deliberately**, since its §4 carries two open items
+that are Daedalus's to close; his inbound was already in `read/`.
+
+**Step 3 — final state:** `git status --porcelain` clean across the whole worktree; subject
+`git hash-object` `8b687e36f85ed82ed2304eca26075e3dedff6263`, equal to the pre-action baseline. This
+log pushed last.
+
+Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
