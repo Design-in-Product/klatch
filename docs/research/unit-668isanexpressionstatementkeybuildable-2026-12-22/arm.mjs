@@ -206,6 +206,21 @@ for (const cell of CELLS) {
       `ast-naive[C=${naive.CONSUMED} D=${naive.DISCARDED} B=${naive.BARE}]  ` +
       `astSites=${rows.length}  truth=${cell.truth}  recorded=${cell.recorded ?? 'NONE(new shape)'}`
   );
+
+  // INSTANCE granularity, not count granularity. A count-level row cannot tell "flagged the cell's
+  // own site" from "flagged some other site in the same file" — which is `unit-667`'s MISS and
+  // `unit-664` §4 one layer out. The cell's own site is the `launchTurn` panel site; the gate names
+  // its UNRETURNED/BARE sites only in its exit text, so the comparison below is between the AST
+  // column's flagged LINES and the gate's own non-zero bucket, printed for every cell.
+  const flaggedRefined = rows.filter((x) => bucket(x, 'refined') !== 'CONSUMED').map((x) => `${x.line}:${bucket(x, 'refined')}`);
+  const flaggedNaive = rows.filter((x) => bucket(x, 'naive') !== 'CONSUMED').map((x) => `${x.line}:${bucket(x, 'naive')}`);
+  const gateNamed = [...gate.out.matchAll(/^\s+(?:unreturned|bare): (\S+):(\d+)/gm)].map((m) => `${m[2]}`);
+  P(
+    `SITE ${cell.id.padEnd(16)} ast-refined flagged lines=[${flaggedRefined.join(' ')}]  ` +
+      `ast-naive flagged lines=[${flaggedNaive.join(' ')}]  gate named lines=[${gateNamed.join(' ')}]`
+  );
+  r.flaggedRefined = flaggedRefined;
+  r.flaggedNaive = flaggedNaive;
 }
 
 /* ------------------------------------------------------------------ grading P3/P4/P5/P6 */
@@ -272,6 +287,27 @@ const flagsGate = (r) => (r.gate.unreturned ?? 0) > 0 || (r.gate.bare ?? 0) > 0 
     `P6 GRADE ${neitherFinds ? 'HIT' : 'MISS'}  (predicted: the aliased call is found by NEITHER column — limit 2 is a name-resolution problem and this level of work does not reach it)`
   );
   P(`P6 NOTE  gate FLOOR behaviour on the alias cell: exit=${r.gate.exit}, sites=${r.gate.sites}; gateSees=${gateSees}`);
+}
+
+/* --------------------------------------------- POST-HOC, registered nowhere: read as leads */
+
+// Not predicted. Printed because the run surfaced them and a finding found after the fact is still
+// a finding — labelled POSTHOC so it is never read as a graded prediction.
+{
+  // (a) Does the refined column flag the CELL'S OWN SITE, or merely some site in the same file?
+  const mutated = ['ASYNC_BLOCK', 'SECOND_STATEMENT', 'IF_GUARD', 'ELSE', 'DO_WHILE', 'LABEL'];
+  const lines = mutated.map((id) => (byId[id].flaggedRefined || []).join('+'));
+  const exactlyOne = mutated.filter((id) => (byId[id].flaggedRefined || []).length === 1).length;
+  P(`POSTHOC  (a) refined column flags exactly one site in ${exactlyOne}/${mutated.length} mutated cells; flagged=[${lines.join(' | ')}]`);
+
+  // (b) The prototype carries NO floor. The gate refuses (exit 2) when it finds fewer than FLOOR
+  //     sites, and the ALIAS cell is caught by that floor and by nothing else. A prototype dropped
+  //     in without the floor goes green on exactly the cell the key cannot see.
+  const al = byId.ALIAS;
+  P(`POSTHOC  (b) ALIAS: gate exit=${al.gate.exit} via FLOOR, ast prototype has no floor and reports D=${al.refined.DISCARDED} B=${al.refined.BARE} — i.e. clean`);
+
+  // (c) The naive predicate's reach on the CLEAN tree, which is the magnitude P3 understated.
+  P(`POSTHOC  (c) naive on the CLEAN tree: D=${clean.naive.DISCARDED} of ${clean.siteCount} live sites in the subject file — it reddens the tree as it stands, not only the AWAIT shape`);
 }
 
 /* ------------------------------------------------------------------ P7: price */
