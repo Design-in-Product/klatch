@@ -57,7 +57,21 @@ import { describe, it, expect, afterAll, vi } from 'vitest';
 const row = { id: 'u669-row', content: '', status: 'streaming' };
 
 const updateMessage = vi.fn();
-const getMessage = vi.fn(() => row);
+/**
+ * The parameter is declared even though nothing reads it.
+ *
+ * `held665.test.ts:48` writes this as `vi.fn(() => row)` and is then called with an id one line
+ * later, which is `TS2554: Expected 0 arguments, but got 1` — measured this fire under the flags in
+ * `captures/tsc-harness.out`, and reproduced against the published 665 harness itself in
+ * `captures/tsc-held665-same-flags.out`. The construction was copied into this file and the error
+ * came with it. Neither harness is inside `packages/server/tsconfig.json`'s `include: ["src"]`, so
+ * `npm run typecheck` has never read either one, which is why a published instrument in this family
+ * carries a type error nobody has seen.
+ *
+ * Fixed here rather than there: `held665.test.ts` is a published frozen reading, and editing it
+ * would rewrite a measurement. Reported to its author instead.
+ */
+const getMessage = vi.fn((_id: string) => row);
 
 vi.mock('../../../packages/server/src/db/queries.js', () => ({
   getMessage: (id: string) => getMessage(id),

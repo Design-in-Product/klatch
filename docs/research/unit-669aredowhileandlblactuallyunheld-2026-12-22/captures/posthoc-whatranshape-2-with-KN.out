@@ -1,0 +1,24 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/theseus/packages/server[39m
+
+[90mstdout[2m | ../../docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/posthoc-whatranshape.test.ts
+[22m[39mU669PH ROW  C4-dowhile         token=do        survived=true
+U669PH SRC  C4-dowhile         async () => { do rejectingStreamer(); while (!t); }
+U669PH ROW  C5-label           token=u669lbl:  survived=true
+U669PH SRC  C5-label           async () => { u669lbl: rejectingStreamer(); }
+U669PH ROW  C6-dowhile-return  token=do        survived=true
+U669PH SRC  C6-dowhile-return  async () => { do { return rejectingStreamer(); } while (!t); }
+U669PH ROW  C7-label-return    token=u669lbl2: survived=true
+U669PH SRC  C7-label-return    async () => { u669lbl2: { return rejectingStreamer(); } }
+U669PH ROW  KN-plain           token=do        survived=false
+U669PH SRC  KN-plain           async () => { rejectingStreamer(); }
+U669PH KN  KN-plain token=do survived=false (must be false) → key reports false when the construct is absent
+U669PH VERDICT LINE  constructs surviving transpilation = 4/4 → held669's C4/C5 measured the shapes they name
+
+ [32m✓[39m ../../docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/posthoc-whatranshape.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 14:54:15
+[2m   Duration [22m 185ms[2m (transform 47ms, setup 55ms, import 7ms, tests 18ms, environment 0ms)[22m
+
