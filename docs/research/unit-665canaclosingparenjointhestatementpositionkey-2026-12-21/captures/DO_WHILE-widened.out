@@ -1,0 +1,27 @@
+verify-launch-turn-reach — fire-and-forget streamer calls in the TRACKED server tree
+  files read: 51  (scope packages/server/src, `__tests__` excluded by construction)
+  call sites found: 7   (floor 7)
+      WRAPPED     7   (enclosed, not at a statement boundary)
+      UNRETURNED  0   (enclosed, value dropped after `{` or `;` — NOT held)
+      BARE        0   (outside every `launchTurn(…)` span)
+        wrapped: packages/server/src/routes/files.ts:206  streamClaude
+        wrapped: packages/server/src/routes/files.ts:194  streamClaudeRoundtable
+        wrapped: packages/server/src/routes/messages.ts:133  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:199  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:465  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:161  streamClaudeRoundtable
+        wrapped: packages/server/src/routes/messages.ts:428  streamClaudeRoundtable
+
+  NOT CHECKED: whether `launchTurn` still holds what it catches. This gate reads the
+  shape of the call, never its behaviour — `unit-659`'s arms are what grade the cure,
+  and a `launchTurn` gutted to a bare call-through would pass here unchanged.
+  NOT CHECKED, and this is the one to read: **`WRAPPED` is not a verdict that the
+  rejection is HELD.** `launchTurn` holds iff `run()` RETURNS the promise. This gate
+  reads enclosure plus two statement-boundary characters, so it still passes an unheld
+  call reached any other way — `async () => { if (x) streamClaude(…); }` reads WRAPPED,
+  is unheld, and typechecks (TS rejects only the form without `async`: unit-664 P2neg).
+  NOT CHECKED: a cure that hands `launchTurn` a callback defined elsewhere reads as
+  BARE (the call must be lexically inside the wrapper's parens), and an aliased call
+  reads as nothing at all. All limits are in this file's docblock.
+
+LAUNCH-TURN REACH OK — all 7 streamer call site(s) are enclosed by a `launchTurn` and none is at a statement boundary.
