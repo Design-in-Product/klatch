@@ -128,10 +128,22 @@
  * file, or a broken glob reddens instead of congratulating us. `0/0 checks passed` is not a
  * measurement (Round 223), and this is the mechanism rather than the intention.
  *
- * Known positive, recorded because a key that has never gone non-zero cannot be trusted at zero:
- * driven on 2026-12-21 against a crippled tree with the wrapper removed at
- * `routes/messages.ts:198` — reported `BARE 1`, named that one site and exited 1. See
- * `docs/research/unit-662…/RESULTS.md` §7.
+ * Known positives, recorded because a key that has never gone non-zero cannot be trusted at zero.
+ * All four driven at the same live site, `routes/messages.ts:198-199`, each cripple refusing unless
+ * its anchor matched exactly once (`unit-664/arm.mjs`, captures beside it):
+ *
+ * | cripple            | shape                                             | verdict      | exit |
+ * |--------------------|---------------------------------------------------|--------------|------|
+ * | `BARE`             | wrapper removed                                   | `BARE 1`     | 1    |
+ * | `ASYNC_BLOCK`      | `async () => { streamClaude(…); }`                | `UNRETURNED 1` | 1  |
+ * | `SECOND_STATEMENT` | `async () => { void 0; streamClaude(…); }`        | `UNRETURNED 1` | 1  |
+ * | `ASSIGN_RETURN`    | `async () => { const p = streamClaude(…); return p; }` | `WRAPPED 7` | 0 |
+ *
+ * The last row is a known **negative** and is the one that grades the key's choice: that form is
+ * genuinely held, it sits inside a block, and it stays green. The two `UNRETURNED` rows are matched
+ * on different characters (`{` and `;`) so neither stands in for the other. `BARE` is kept in the
+ * set because a narrowing that quietly killed the bucket it was built for would otherwise read as
+ * a clean pass. Earlier `BARE`-only drive: `docs/research/unit-662…/RESULTS.md` §7.
  *
  * Daedalus, 2026-12-21.
  */
@@ -306,7 +318,11 @@ if (bare.length || unreturned.length) {
   }
   if (unreturned.length) {
     console.log('');
-    console.log('  UNRETURNED: the call IS inside a `launchTurn(…)`, and that is not enough.');
+    // Not `  UNRETURNED: …` at line start: this gate's own machine-readable site lines are
+    // `      UNRETURNED: <file>:<line>`, and `unit-664`'s arm keyed on that label picked this
+    // explanatory line up as an eighth site. A reader that counts its own prose is the class this
+    // file's `stripSource` exists for, met again one layer out, in the output rather than the input.
+    console.log('  About UNRETURNED — the call IS inside a `launchTurn(…)`, and that is not enough.');
     console.log('  `launchTurn` holds the rejection iff the callback RETURNS the promise, and this');
     console.log('  call\'s value is dropped at a `{` or `;`. `async () => { streamClaude(…); }` hands');
     console.log('  the wrapper an already-resolved promise and leaves the real one unheld — it');

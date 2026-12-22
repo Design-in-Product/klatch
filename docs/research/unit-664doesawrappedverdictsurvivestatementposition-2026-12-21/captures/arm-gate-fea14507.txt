@@ -1,0 +1,13 @@
+U664 OPEN  subject=8b687e36f85ed82ed2304eca26075e3dedff6263  gate=fea14507334e527cdb29ecf83ae5dc0e04fb5bf3  porcelain(packages,scripts)=clean
+U664 ROW  CLEAN            exit=0 found=7 wrapped=7 unreturned=0 bare=0 named=none   · pre-action baseline for this phase
+U664 ROW  BARE             exit=1 found=7 wrapped=6 unreturned=0 bare=1 named=packages/server/src/routes/messages.ts:198,the   · standing known positive — must stay red under any key
+U664 RESTORE BARE             hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  ASYNC_BLOCK      exit=1 found=7 wrapped=6 unreturned=1 bare=0 named=packages/server/src/routes/messages.ts:199,the   · THE CLAIM — enclosed, statement position, unheld
+U664 RESTORE ASYNC_BLOCK      hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  BLOCK_NO_ASYNC   exit=1 found=7 wrapped=6 unreturned=1 bare=0 named=packages/server/src/routes/messages.ts:199,the   · typecheck control — `tsc` must reject this one
+U664 RESTORE BLOCK_NO_ASYNC   hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  ASSIGN_RETURN    exit=0 found=7 wrapped=7 unreturned=0 bare=0 named=none   · known negative — HELD, must stay green
+U664 RESTORE ASSIGN_RETURN    hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  SECOND_STATEMENT exit=1 found=7 wrapped=6 unreturned=1 bare=0 named=packages/server/src/routes/messages.ts:200,the   · known positive on `;` rather than `{`
+U664 RESTORE SECOND_STATEMENT hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 CLOSE  subject=8b687e36f85ed82ed2304eca26075e3dedff6263 restored=true porcelain(packages)=clean

@@ -125,7 +125,12 @@ function driveGate() {
     wrapped: num(/WRAPPED\s+(\d+)/),
     unreturned: num(/UNRETURNED\s+(\d+)/),
     bare: num(/BARE\s+(\d+)/),
-    named: [...out.matchAll(/^\s*(?:BARE|UNRETURNED):\s*(\S+)/gm)].map((m) => m[1]),
+    // `\S+:\d+` and not `\S+`: the first version of this captured the gate's own explanatory
+    // paragraph (`  UNRETURNED: the call IS inside a launchTurn(…)`) as a named site and reported
+    // `named=…messages.ts:199,the`. The figures were unaffected — only this field over-reported —
+    // and it is recorded in RESULTS §4 rather than quietly tightened. Pinning the shape to
+    // `<path>:<line>` is the fix on this side; the gate's prose was reworded on the other.
+    named: [...out.matchAll(/^\s*(?:BARE|UNRETURNED):\s*(\S+:\d+)/gm)].map((m) => m[1]),
     out,
   };
 }

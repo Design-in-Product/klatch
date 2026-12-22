@@ -1,0 +1,25 @@
+$ node scripts/verify-launch-turn-reach.mjs   # cripple=BLOCK_NO_ASYNC gate=e25602a22df36cdd8eef2c0acfb91719bf18687c
+
+verify-launch-turn-reach — fire-and-forget streamer calls in the TRACKED server tree
+  files read: 51  (scope packages/server/src, `__tests__` excluded by construction)
+  call sites found: 7   (floor 7)
+      WRAPPED  7
+      BARE     0
+        wrapped: packages/server/src/routes/files.ts:206  streamClaude
+        wrapped: packages/server/src/routes/files.ts:194  streamClaudeRoundtable
+        wrapped: packages/server/src/routes/messages.ts:133  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:199  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:464  streamClaude
+        wrapped: packages/server/src/routes/messages.ts:161  streamClaudeRoundtable
+        wrapped: packages/server/src/routes/messages.ts:427  streamClaudeRoundtable
+
+  NOT CHECKED: whether `launchTurn` still holds what it catches. This gate reads the
+  shape of the call, never its behaviour — `unit-659`'s arms are what grade the cure,
+  and a `launchTurn` gutted to a bare call-through would pass here unchanged.
+  NOT CHECKED: a cure that hands `launchTurn` a callback defined elsewhere reads as
+  BARE (the call must be lexically inside the wrapper's parens), and an aliased call
+  reads as nothing at all. Both limits are in this file's docblock.
+
+LAUNCH-TURN REACH OK — all 7 streamer call site(s) are inside a `launchTurn` statement.
+
+exit=0

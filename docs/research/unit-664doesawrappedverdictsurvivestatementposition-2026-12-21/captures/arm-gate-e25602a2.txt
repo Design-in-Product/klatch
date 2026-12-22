@@ -1,0 +1,18 @@
+U664 OPEN  subject=8b687e36f85ed82ed2304eca26075e3dedff6263  gate=e25602a22df36cdd8eef2c0acfb91719bf18687c  porcelain(packages,scripts)=clean
+U664 ROW  CLEAN            exit=0 found=7 wrapped=7 unreturned=- bare=0 named=none   · pre-action baseline for this phase
+U664 ROW  BARE             exit=1 found=7 wrapped=6 unreturned=- bare=1 named=packages/server/src/routes/messages.ts:198   · standing known positive — must stay red under any key
+U664 TSC  BARE             exit=0 errorTSlines=0  first=(none)
+U664 RESTORE BARE             hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  ASYNC_BLOCK      exit=0 found=7 wrapped=7 unreturned=- bare=0 named=none   · THE CLAIM — enclosed, statement position, unheld
+U664 TSC  ASYNC_BLOCK      exit=0 errorTSlines=0  first=(none)
+U664 RESTORE ASYNC_BLOCK      hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  BLOCK_NO_ASYNC   exit=0 found=7 wrapped=7 unreturned=- bare=0 named=none   · typecheck control — `tsc` must reject this one
+U664 TSC  BLOCK_NO_ASYNC   exit=2 errorTSlines=1  first=src/routes/messages.ts(198,46): error TS2345: Argument of type '() => void' is not assignable to parameter of type '() => Promise<unknown>'.
+U664 RESTORE BLOCK_NO_ASYNC   hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  ASSIGN_RETURN    exit=0 found=7 wrapped=7 unreturned=- bare=0 named=none   · known negative — HELD, must stay green
+U664 TSC  ASSIGN_RETURN    exit=0 errorTSlines=0  first=(none)
+U664 RESTORE ASSIGN_RETURN    hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 ROW  SECOND_STATEMENT exit=0 found=7 wrapped=7 unreturned=- bare=0 named=none   · known positive on `;` rather than `{`
+U664 TSC  SECOND_STATEMENT exit=0 errorTSlines=0  first=(none)
+U664 RESTORE SECOND_STATEMENT hash=8b687e36f85ed82ed2304eca26075e3dedff6263 MATCHES pristine
+U664 CLOSE  subject=8b687e36f85ed82ed2304eca26075e3dedff6263 restored=true porcelain(packages)=clean
