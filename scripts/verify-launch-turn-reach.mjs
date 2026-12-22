@@ -33,14 +33,64 @@
  *
  * ## The key, stated so it can be disagreed with
  *
- * A call expression is **WRAPPED** iff its index falls strictly inside some `launchTurn(…)`
- * argument span, the spans coming from `parenSpanEnd` in `scripts/lib/decl-body.mjs` — exact
- * enclosure, including the multi-line form all seven sites in this tree use. Comment and string
- * bodies are blanked
+ * Three buckets, not two, and the third one exists because of a finding against the first version
+ * of this file (see "What `WRAPPED` does and does not mean" below):
+ *
+ * - **BARE** — the call is outside every `launchTurn(…)` argument span. Exit 1.
+ * - **UNRETURNED** — the call is *inside* a span but in direct **statement position**: the nearest
+ *   non-whitespace character before it, within that span, is `{` or `;`. Its value is discarded at
+ *   a statement boundary, so `launchTurn` never receives the streamer's promise and `fail` cannot
+ *   run. Exit 1.
+ * - **WRAPPED** — inside a span, not in statement position. Exit 0.
+ *
+ * A span comes from `parenSpanEnd` in `scripts/lib/decl-body.mjs` — exact enclosure, including the
+ * multi-line form all seven sites in this tree use. Comment and string bodies are blanked
  * first by `scripts/lib/strip-source.mjs` — which is load-bearing and not hygiene: a naive
  * `grep -rn 'streamClaude(\|streamClaudeRoundtable('` over this tree returns **8**, because
  * `claude/launch-turn.ts`'s own docblock quotes the grep. The stripper takes that to 7. A reader
  * that counts its own documentation is how a census drifts.
+ *
+ * ## What `WRAPPED` does and does not mean — the finding this file's second version answers
+ *
+ * The first version of this gate had two buckets, and its red text spent `WRAPPED` as a verdict
+ * about **the rejection being held**. Those are different properties and Theseus measured them
+ * coming apart four hours after the gate shipped
+ * (`docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/`, PREREG `464454aa`,
+ * results `93db9af2`; reproduced here under my own hand as `unit-664` P1/P2/P2neg):
+ *
+ * `launchTurn(ids, run)` holds iff **`run()` returns** the streamer's promise. So
+ * `async () => { streamClaude(…); }` is lexically enclosed, is never returned, and leaves the
+ * rejection on `unhandledRejection` — and the first version of this gate called it `WRAPPED`,
+ * `BARE 0`, exit 0.
+ *
+ * **And it typechecks.** Measured, both directions, `unit-664` captures
+ * `ASYNC_BLOCK-typecheck.out` and `BLOCK_NO_ASYNC-typecheck.out`:
+ *
+ * - `async () => { streamClaude(…); }` → `npm run typecheck` exit 0, zero `error TS` lines.
+ * - the same body **without** `async` → `src/routes/messages.ts(198,46): error TS2345: Argument of
+ *   type '() => void' is not assignable to parameter of type '() => Promise<unknown>'.`
+ *
+ * That second line is what makes the first one mean something: `tsc` *does* have an opinion about
+ * `run`'s type, it *does* reject one of the two block-bodied forms, and **the form it accepts is
+ * the unheld one**. "TypeScript would catch that" is right about the shape nobody writes and wrong
+ * about the shape someone writes.
+ *
+ * The `UNRETURNED` bucket is the answer to that specific family. **`WRAPPED` still does not mean
+ * held** — it now means "enclosed, and not discarded at a statement boundary", which is strictly
+ * more than the old verdict and still strictly less than the property. The remaining gap is in the
+ * declared limits below, and the gate's own output says so rather than leaving it to this docblock.
+ *
+ * ### Why statement position (a blacklist) and not `=>`/`return`/`await` (a whitelist)
+ *
+ * Theseus's §5.2 offered the whitelist: require the call to be immediately preceded by `=>`,
+ * `return` or `await`. Registered before measuring (`unit-664` PREREG `954d5bb8`) and the reason it
+ * was not taken: the whitelist reddens forms that genuinely **hold** —
+ * `() => (\n  streamClaude(…))`, `const p = streamClaude(…); return p`,
+ * `Promise.all([streamClaude(…)])` — so it buys the unheld family at the price of false positives
+ * on correct cures. Statement position names the family that *cannot* hold directly: a call whose
+ * value is dropped at a `{` or a `;`. `unit-664` P6 is the known negative that grades this choice —
+ * `async () => { const p = streamClaude(…); return p; }` is held, is inside a block, and stays
+ * `WRAPPED`.
  *
  * ### Declared limits — both directions, because a gate that hides its own is worse than none
  *
@@ -56,6 +106,20 @@
  * 3. **`__tests__` is out of population by construction** — test files mock the streamer and must
  *    be free to call it bare (`unit-659`'s own arms do). So this gate protects production code
  *    and *cannot* protect a test file, which is a limit and not a loophole.
+ * 4. **False NEGATIVE (passes an unheld site): statement position reached by anything other than
+ *    `{` or `;`.** The key reads exactly two characters, and both are measured known positives
+ *    (`unit-664` P5 on `{`, P7 on `;`). `async () => { if (x) streamClaude(…); }` is **unheld** and
+ *    reads `WRAPPED`, because the character before the call is `)`. Widening the key to `)` is not
+ *    taken: it would redden `() => (streamClaude(…))` and `rows.map((r) => streamClaude(…))`, both
+ *    of which hold. This is a gap rather than a considered trade only in the sense that nothing in
+ *    the tree writes any of those three forms today.
+ *
+ * For contrast, two forms that read `WRAPPED` and are **correctly** green, listed because they are
+ * the first things a reader asks about after limit 4: `async () => { await streamClaude(…); }` is
+ * held (the `async` function's own promise rejects, and `launchTurn` holds that one), and the key
+ * leaves it alone because `await` — not `{` or `;` — precedes the call. And
+ * `async () => { try { streamClaude(…); } catch {} }` correctly reddens on the inner `{`: a
+ * synchronous `try` does not catch an async rejection, so that form is unheld.
  *
  * ### The floor — why this cannot go green vacuously
  *
@@ -130,7 +194,23 @@ function wrapperSpans(src) {
   return spans;
 }
 
+/**
+ * Is this call in direct statement position inside the span that encloses it?
+ *
+ * The nearest non-whitespace character before the call, measured from the wrapper's `(` so the
+ * window can never run past the callback into the surrounding route. `{` opens a block body, `;`
+ * ends the previous statement; in either case the call's value is dropped and `launchTurn` is
+ * handed `undefined` or the `async` wrapper's own already-resolved promise. Comments and string
+ * bodies were blanked upstream by `stripSource`, so a `;` inside a comment cannot reach this test.
+ */
+function isStatementPosition(src, spanOpen, at) {
+  const prefix = src.slice(spanOpen + 1, at).replace(/\s+$/, '');
+  const last = prefix.slice(-1);
+  return last === '{' || last === ';';
+}
+
 const wrapped = [];
+const unreturned = [];
 const bare = [];
 let read = 0;
 
@@ -164,30 +244,39 @@ for (const rel of files) {
 
       const line = src.slice(0, at).split('\n').length;
       const site = { file: rel, line, name };
-      // WRAPPED iff the call sits inside some `launchTurn(…)` argument span — exact enclosure
-      // from the shared matcher, including the multi-line form every site in this tree uses.
-      if (spans.some(([open, end]) => at > open && at < end)) wrapped.push(site);
-      else bare.push(site);
+      // Enclosure first — exact, from the shared matcher, including the multi-line form every site
+      // in this tree uses. Then statement position, which is what separates "enclosed" from
+      // "the promise actually reaches `launchTurn`". The two were one bucket until 2026-12-21.
+      const enclosing = spans.find(([open, end]) => at > open && at < end);
+      if (!enclosing) bare.push(site);
+      else if (isStatementPosition(src, enclosing[0], at)) unreturned.push(site);
+      else wrapped.push(site);
     }
   }
 }
 
-const total = wrapped.length + bare.length;
+const total = wrapped.length + unreturned.length + bare.length;
 
 console.log(`verify-launch-turn-reach — fire-and-forget streamer calls in the TRACKED server tree`);
 console.log(`  files read: ${read}  (scope ${SCOPE}, \`__tests__\` excluded by construction)`);
 console.log(`  call sites found: ${total}   (floor ${FLOOR})`);
-console.log(`      WRAPPED  ${wrapped.length}`);
-console.log(`      BARE     ${bare.length}`);
+console.log(`      WRAPPED     ${wrapped.length}   (enclosed, not at a statement boundary)`);
+console.log(`      UNRETURNED  ${unreturned.length}   (enclosed, value dropped after \`{\` or \`;\` — NOT held)`);
+console.log(`      BARE        ${bare.length}   (outside every \`launchTurn(…)\` span)`);
 for (const s of wrapped) console.log(`        wrapped: ${s.file}:${s.line}  ${s.name}`);
 
 console.log('');
 console.log('  NOT CHECKED: whether `launchTurn` still holds what it catches. This gate reads the');
 console.log('  shape of the call, never its behaviour — `unit-659`\'s arms are what grade the cure,');
 console.log('  and a `launchTurn` gutted to a bare call-through would pass here unchanged.');
+console.log('  NOT CHECKED, and this is the one to read: **`WRAPPED` is not a verdict that the');
+console.log('  rejection is HELD.** `launchTurn` holds iff `run()` RETURNS the promise. This gate');
+console.log('  reads enclosure plus two statement-boundary characters, so it still passes an unheld');
+console.log('  call reached any other way — `async () => { if (x) streamClaude(…); }` reads WRAPPED,');
+console.log('  is unheld, and typechecks (TS rejects only the form without `async`: unit-664 P2neg).');
 console.log('  NOT CHECKED: a cure that hands `launchTurn` a callback defined elsewhere reads as');
 console.log('  BARE (the call must be lexically inside the wrapper\'s parens), and an aliased call');
-console.log('  reads as nothing at all. Both limits are in this file\'s docblock.');
+console.log('  reads as nothing at all. All limits are in this file\'s docblock.');
 
 if (total < FLOOR) {
   console.log('');
@@ -198,20 +287,35 @@ if (total < FLOOR) {
   process.exit(2);
 }
 
-if (bare.length) {
+if (bare.length || unreturned.length) {
   console.log('');
-  console.log(`LAUNCH-TURN REACH RED — ${bare.length} streamer call site(s) outside a \`launchTurn\`:`);
+  console.log(
+    `LAUNCH-TURN REACH RED — ${bare.length + unreturned.length} streamer call site(s) whose rejection is not held:`
+  );
   for (const s of bare) console.log(`      BARE: ${s.file}:${s.line}  ${s.name}`);
+  for (const s of unreturned) console.log(`      UNRETURNED: ${s.file}:${s.line}  ${s.name}`);
   console.log('');
-  console.log('  A bare call means a rejection from the streamer\'s setup region — which runs before');
-  console.log('  its own `try` and reads the database four times — is unhandled, and Node\'s default');
-  console.log('  for that is to terminate the process. Measured end to end in');
+  console.log('  An unheld call means a rejection from the streamer\'s setup region — which runs');
+  console.log('  before its own `try` and reads the database four times — is unhandled, and Node\'s');
+  console.log('  default for that is to terminate the process. Measured end to end in');
   console.log('  `docs/research/unit-559throwreach-2026-12-02` §5.');
-  console.log('');
-  console.log('  The cure is one line: wrap the call as `launchTurn(<row id or ids>, () => <call>)`.');
-  console.log('  See `claude/launch-turn.ts` and the seven existing sites.');
+  if (bare.length) {
+    console.log('');
+    console.log('  BARE: the call is outside every `launchTurn(…)`. The cure is one line — wrap it as');
+    console.log('  `launchTurn(<row id or ids>, () => <call>)`. See the seven existing sites.');
+  }
+  if (unreturned.length) {
+    console.log('');
+    console.log('  UNRETURNED: the call IS inside a `launchTurn(…)`, and that is not enough.');
+    console.log('  `launchTurn` holds the rejection iff the callback RETURNS the promise, and this');
+    console.log('  call\'s value is dropped at a `{` or `;`. `async () => { streamClaude(…); }` hands');
+    console.log('  the wrapper an already-resolved promise and leaves the real one unheld — it');
+    console.log('  typechecks, and until 2026-12-21 this gate called it WRAPPED (unit-663/unit-664).');
+    console.log('  The cure is to return it: `async () => { …; return streamClaude(…); }`, or use the');
+    console.log('  concise form `() => streamClaude(…)` the seven live sites use.');
+  }
   process.exit(1);
 }
 
 console.log('');
-console.log(`LAUNCH-TURN REACH OK — all ${total} streamer call site(s) are inside a \`launchTurn\` statement.`);
+console.log(`LAUNCH-TURN REACH OK — all ${total} streamer call site(s) are enclosed by a \`launchTurn\` and none is at a statement boundary.`);
