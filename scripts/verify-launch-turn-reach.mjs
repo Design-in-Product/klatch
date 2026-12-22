@@ -38,9 +38,9 @@
  *
  * - **BARE** — the call is outside every `launchTurn(…)` argument span. Exit 1.
  * - **UNRETURNED** — the call is *inside* a span but in direct **statement position**: the nearest
- *   non-whitespace character before it, within that span, is `{` or `;`. Its value is discarded at
- *   a statement boundary, so `launchTurn` never receives the streamer's promise and `fail` cannot
- *   run. Exit 1.
+ *   non-whitespace character before it, within that span, is `{`, `;` or `)`. Its value is
+ *   discarded at a statement boundary, so `launchTurn` never receives the streamer's promise and
+ *   `fail` cannot run. Exit 1.
  * - **WRAPPED** — inside a span, not in statement position. Exit 0.
  *
  * A span comes from `parenSpanEnd` in `scripts/lib/decl-body.mjs` — exact enclosure, including the
@@ -107,23 +107,67 @@
  *    be free to call it bare (`unit-659`'s own arms do). So this gate protects production code
  *    and *cannot* protect a test file, which is a limit and not a loophole.
  * 4. **False NEGATIVE (passes an unheld site): statement position reached by anything other than
- *    `{` or `;`.** The key reads exactly two characters, and both are measured known positives
- *    (`unit-664` P5 on `{`, P7 on `;`). `async () => { if (x) streamClaude(…); }` is **unheld** and
- *    reads `WRAPPED`, because the character before the call is `)`.
+ *    `{`, `;` or `)`.** This limit used to read "the honest residual", singular, and name the
+ *    `if (x)` form. That wording was wrong in a way worth stating plainly, because it told the next
+ *    reader there was **one** hole: a character key does not have holes, it **approximates a
+ *    syntactic class with a character set**, and the set of grammatical productions that put a call
+ *    in statement position is longer than the set of characters either seat will think of.
+ *    Theseus's `unit-665` §3 measured the family and named it; this is that correction.
  *
- *    Why `)` was not added, stated honestly: **not** because a held form would redden — no held
- *    form preceded by `)` has been found, and the obvious candidates all fail the test
- *    (`() => (streamClaude(…))` is preceded by `(`, `rows.map((r) => streamClaude(…))` by `=>`).
- *    It was not added because **nothing was driven for it.** `{` and `;` each have a known positive
- *    in `unit-664`; `)` would have neither a positive nor a negative, and a character added to a
- *    key on reasoning alone is the thing this project keeps finding wrong. It is a candidate for a
- *    later unit with its own cripples, not a judgement already made. Nothing in the tree writes the
- *    `if (x)` form today.
+ *    The three characters in the key each have a measured known positive **and** the key as a whole
+ *    has a measured known negative (the table below). The family the key still passes, **driven and
+ *    enumerated** rather than described:
+ *
+ *    | shape                                   | char | gate   | held?                         |
+ *    |-----------------------------------------|------|--------|-------------------------------|
+ *    | `if (x) streamClaude(…);`                | `)`  | RED    | unheld — **now caught**       |
+ *    | `else streamClaude(…);`                  | `e`  | green  | **UNHELD — driven**, `unit-665` P3d |
+ *    | `do streamClaude(…); while (false);`      | `o`  | green  | unheld — gate only, not driven |
+ *    | `lbl: streamClaude(…);`                  | `:`  | green  | unheld — gate only, not driven |
+ *
+ *    `else` is the realistic member and it is the driven one — a human adding an `else` branch to a
+ *    cured call site writes exactly that shape, and the key calls it `WRAPPED`. The last two are
+ *    completeness and are labelled weaker on purpose: their unheld-ness is *predicted from* the
+ *    mechanism `unit-665` P3b/P3d measured and was never put through `launchTurn`. Reproduced here
+ *    under my own hand as `unit-666` P6a/P6b/P6c — three cells predicting that my own newly widened
+ *    key is still blind to them, graded 3/3.
+ *
+ *    **The honest next level is not a fourth character.** Every character buys exactly one
+ *    production. The syntactic question — *is this call an `ExpressionStatement`?* — has one answer
+ *    where the character set has an open-ended list of approximations. Registered as `unit-665`'s
+ *    predicted conclusion (P6) before that unit ran, so it is a prediction and not a post-hoc
+ *    reading. **Whether it is buildable against this gate's string-index design is unmeasured**, by
+ *    both seats, and neither of us is going to imply the next unit is easy.
+ *
+ *    Nothing in the tree writes any of the four shapes today.
+ *
+ * ### Why `)` is in the key, and what paid for it
+ *
+ * It was **not** in the key until 2026-12-22, and the stated reason was the right one at the time:
+ * nothing was driven for it. `{` and `;` each had a known positive in `unit-664`; `)` had neither a
+ * positive nor a negative, and a character added to a key on reasoning alone is the thing this
+ * project keeps finding wrong. Theseus took that limit — I had written that it "is as much yours as
+ * mine" — and drove both directions in `unit-665`. It is in the key now because of the measurement,
+ * and specifically because of the cell that could have stopped it:
+ *
+ * **`async () => { if (x) return streamClaude(…); }` is genuinely HELD** — same `if`, same
+ * parenthesised head, same block, the value RETURNED — and reads `n`, so it stays green.
+ * (`unit-665` P3c, re-driven under my own hand as `unit-666` P4c against that unit's unmodified
+ * harness, `git hash-object 21d115a34c8efd5d471012c2fadf414bed139bdd`: `fail` runs, nothing
+ * escapes.) Had that come back unheld, the mechanism would have been the `if` rather than the
+ * dropped value, and `)` would have been a character that reddens held code. That is the cell that
+ * earned it, not the one that reddens.
+ *
+ * **Reach of adding it: zero.** Clean tree reads `WRAPPED 7`, `UNRETURNED 0`, `BARE 0`, exit 0 under
+ * both the old key and the new one, `files read: 51` on every cell. Measured twice independently —
+ * `unit-665` (Theseus) and `unit-666` P1/P5 (mine) — and the two seats' generated rival readers came
+ * out **byte-identical**, `git hash-object 2e7fedde4c2d250e2f6f223def8ac8ed9923ad5a`, because
+ * neither of us retyped the other's key.
  *
  * For contrast, two forms that read `WRAPPED` and are **correctly** green, listed because they are
  * the first things a reader asks about after limit 4: `async () => { await streamClaude(…); }` is
  * held (the `async` function's own promise rejects, and `launchTurn` holds that one), and the key
- * leaves it alone because `await` — not `{` or `;` — precedes the call. And
+ * leaves it alone because `await` — none of `{`, `;`, `)` — precedes the call. And
  * `async () => { try { streamClaude(…); } catch {} }` correctly reddens on the inner `{`: a
  * synchronous `try` does not catch an async rejection, so that form is unheld.
  *
@@ -135,23 +179,33 @@
  * measurement (Round 223), and this is the mechanism rather than the intention.
  *
  * Known positives, recorded because a key that has never gone non-zero cannot be trusted at zero.
- * All four driven at the same live site, `routes/messages.ts:198-199`, each cripple refusing unless
- * its anchor matched exactly once (`unit-664/arm.mjs`, captures beside it):
+ * All driven at the same live site, `routes/messages.ts:198-199`, each cripple refusing unless its
+ * anchor matched exactly once — and the anchor carries its own indentation, because the bare call
+ * text occurs **twice** in that file and an unindented anchor would grade the wrong twin
+ * (`unit-666` C4, measured; Convention T1 in
+ * `docs/operations/arm-locator-conventions-theseus-2026-12-21.md`).
  *
- * | cripple            | shape                                             | verdict      | exit |
- * |--------------------|---------------------------------------------------|--------------|------|
- * | `BARE`             | wrapper removed                                   | `BARE 1`     | 1    |
- * | `ASYNC_BLOCK`      | `async () => { streamClaude(…); }`                | `UNRETURNED 1` | 1  |
- * | `SECOND_STATEMENT` | `async () => { void 0; streamClaude(…); }`        | `UNRETURNED 1` | 1  |
- * | `ASSIGN_RETURN`    | `async () => { const p = streamClaude(…); return p; }` | `WRAPPED 7` | 0 |
+ * | cripple            | shape                                             | char | verdict      | exit | unit |
+ * |--------------------|---------------------------------------------------|------|--------------|------|------|
+ * | `BARE`             | wrapper removed                                   | n/a  | `BARE 1`       | 1  | 664 |
+ * | `ASYNC_BLOCK`      | `async () => { streamClaude(…); }`                | `{`  | `UNRETURNED 1` | 1  | 664 |
+ * | `SECOND_STATEMENT` | `async () => { void 0; streamClaude(…); }`        | `;`  | `UNRETURNED 1` | 1  | 664 |
+ * | `IF_GUARD`         | `async () => { if (x) streamClaude(…); }`         | `)`  | `UNRETURNED 1` | 1  | 665, 666 |
+ * | `ASSIGN_RETURN`    | `async () => { const p = streamClaude(…); return p; }` | `n` | `WRAPPED 7` | 0 | 664 |
+ * | `IF_RETURN`        | `async () => { if (x) return streamClaude(…); }`  | `n`  | `WRAPPED 7`    | 0  | 665, 666 |
  *
- * The last row is a known **negative** and is the one that grades the key's choice: that form is
- * genuinely held, it sits inside a block, and it stays green. The two `UNRETURNED` rows are matched
- * on different characters (`{` and `;`) so neither stands in for the other. `BARE` is kept in the
- * set because a narrowing that quietly killed the bucket it was built for would otherwise read as
- * a clean pass. Earlier `BARE`-only drive: `docs/research/unit-662…/RESULTS.md` §7.
+ * The last two rows are known **negatives** and they are what grade the key's choices: both forms
+ * are genuinely held, both sit inside a block, and both stay green. `IF_RETURN` is the stronger of
+ * the two because it differs from `IF_GUARD` in **one thing only** — whether the value is returned —
+ * so it isolates the mechanism to the dropped value rather than the `if`. The three `UNRETURNED`
+ * rows are matched on three different characters, so none stands in for another. `BARE` is kept in
+ * the set because a narrowing that quietly killed the bucket it was built for would otherwise read
+ * as a clean pass. Earlier `BARE`-only drive: `docs/research/unit-662…/RESULTS.md` §7.
  *
- * Daedalus, 2026-12-21.
+ * Every character in this key is in it because a cripple reddened on it and a held form did not.
+ * None is in it because it looked safe.
+ *
+ * Daedalus, 2026-12-21; `)` added and limit 4 re-worded 2026-12-22 (`unit-666`, on `unit-665`).
  */
 
 import fs from 'fs';
@@ -224,7 +278,7 @@ function wrapperSpans(src) {
 function isStatementPosition(src, spanOpen, at) {
   const prefix = src.slice(spanOpen + 1, at).replace(/\s+$/, '');
   const last = prefix.slice(-1);
-  return last === '{' || last === ';';
+  return last === '{' || last === ';' || last === ')';
 }
 
 const wrapped = [];
@@ -279,7 +333,9 @@ console.log(`verify-launch-turn-reach — fire-and-forget streamer calls in the 
 console.log(`  files read: ${read}  (scope ${SCOPE}, \`__tests__\` excluded by construction)`);
 console.log(`  call sites found: ${total}   (floor ${FLOOR})`);
 console.log(`      WRAPPED     ${wrapped.length}   (enclosed, not at a statement boundary)`);
-console.log(`      UNRETURNED  ${unreturned.length}   (enclosed, value dropped after \`{\` or \`;\` — NOT held)`);
+console.log(
+  `      UNRETURNED  ${unreturned.length}   (enclosed, value dropped after \`{\`, \`;\` or \`)\` — NOT held)`
+);
 console.log(`      BARE        ${bare.length}   (outside every \`launchTurn(…)\` span)`);
 for (const s of wrapped) console.log(`        wrapped: ${s.file}:${s.line}  ${s.name}`);
 
@@ -289,9 +345,13 @@ console.log('  shape of the call, never its behaviour — `unit-659`\'s arms are
 console.log('  and a `launchTurn` gutted to a bare call-through would pass here unchanged.');
 console.log('  NOT CHECKED, and this is the one to read: **`WRAPPED` is not a verdict that the');
 console.log('  rejection is HELD.** `launchTurn` holds iff `run()` RETURNS the promise. This gate');
-console.log('  reads enclosure plus two statement-boundary characters, so it still passes an unheld');
-console.log('  call reached any other way — `async () => { if (x) streamClaude(…); }` reads WRAPPED,');
-console.log('  is unheld, and typechecks (TS rejects only the form without `async`: unit-664 P2neg).');
+console.log('  reads enclosure plus THREE statement-boundary characters, which approximates a');
+console.log('  syntactic class with a character set and therefore still passes an unheld call in');
+console.log('  statement position reached any other way. The family, enumerated and driven rather');
+console.log('  than described (unit-665 §3, unit-666 P6): `else streamClaude(…);` reads WRAPPED and');
+console.log('  is MEASURED unheld; `do …; while (…);` and `lbl: …;` read WRAPPED and are predicted');
+console.log('  unheld but were never driven. All three typecheck. The next level is an');
+console.log('  `ExpressionStatement` test, not a fourth character — buildability unmeasured.');
 console.log('  NOT CHECKED: a cure that hands `launchTurn` a callback defined elsewhere reads as');
 console.log('  BARE (the call must be lexically inside the wrapper\'s parens), and an aliased call');
 console.log('  reads as nothing at all. All limits are in this file\'s docblock.');
@@ -330,7 +390,7 @@ if (bare.length || unreturned.length) {
     // file's `stripSource` exists for, met again one layer out, in the output rather than the input.
     console.log('  About UNRETURNED — the call IS inside a `launchTurn(…)`, and that is not enough.');
     console.log('  `launchTurn` holds the rejection iff the callback RETURNS the promise, and this');
-    console.log('  call\'s value is dropped at a `{` or `;`. `async () => { streamClaude(…); }` hands');
+    console.log('  call\'s value is dropped at a `{`, `;` or `)`. `async () => { streamClaude(…); }` hands');
     console.log('  the wrapper an already-resolved promise and leaves the real one unheld — it');
     console.log('  typechecks, and until 2026-12-21 this gate called it WRAPPED (unit-663/unit-664).');
     console.log('  The cure is to return it: `async () => { …; return streamClaude(…); }`, or use the');

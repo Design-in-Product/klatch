@@ -40,6 +40,17 @@
  *
  * Usage: `node docs/research/unit-666…/arm.mjs` from anywhere in the repo. Writes captures/ beside
  * this file and prints `U666 ROW` / `U666 VERDICT LINE`.
+ *
+ * ## NOTE ADDED AFTER THE RUN (comment only — no reader below this line changed)
+ *
+ * This arm is **single-use against gate `9fff831fd8413f1f8218f56920b302a5ce89cde5`** and refuses
+ * once the key it generates has been applied: `REFUSED: key line matched 0 times in the gate,
+ * expected 1`. Measured, `captures/p9-redrive-after-application.out`. That is correct behaviour and
+ * not a defect — a re-drive after the application would produce two identical columns and read as a
+ * confirmation of a differential it was no longer measuring. The refusal comes from C3's
+ * count-and-refuse, written to stop a hand-typed rival rather than to make this file single-use, so
+ * it is recorded as found rather than designed (RESULTS.md §5). To re-measure the differential,
+ * generate BOTH readers from a pinned gate blob rather than from the working tree.
  */
 import fs from 'fs';
 import path from 'path';

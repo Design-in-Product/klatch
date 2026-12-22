@@ -1,0 +1,205 @@
+{
+  "C1": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+  "appliedHash": "2e7fedde4c2d250e2f6f223def8ac8ed9923ad5a",
+  "rows": [
+    {
+      "cell": "CLEAN",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": ">",
+      "charLine": 199,
+      "note": "P1 baseline"
+    },
+    {
+      "cell": "CLEAN",
+      "key": "applied",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": ">",
+      "charLine": 199,
+      "note": "P5 reach"
+    },
+    {
+      "cell": "IF_GUARD",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": ")",
+      "charLine": 199
+    },
+    {
+      "cell": "IF_GUARD",
+      "key": "applied",
+      "exit": 1,
+      "files": 51,
+      "found": 7,
+      "wrapped": 6,
+      "unreturned": 1,
+      "bare": 0,
+      "named": [
+        "packages/server/src/routes/messages.ts:199"
+      ],
+      "char": ")",
+      "charLine": 199
+    },
+    {
+      "cell": "IF_RETURN",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "n",
+      "charLine": 199
+    },
+    {
+      "cell": "IF_RETURN",
+      "key": "applied",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "n",
+      "charLine": 199
+    },
+    {
+      "cell": "ELSE",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "e",
+      "charLine": 201
+    },
+    {
+      "cell": "ELSE",
+      "key": "applied",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "e",
+      "charLine": 201
+    },
+    {
+      "cell": "DO_WHILE",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "o",
+      "charLine": 199
+    },
+    {
+      "cell": "DO_WHILE",
+      "key": "applied",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": "o",
+      "charLine": 199
+    },
+    {
+      "cell": "LABEL",
+      "key": "current",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": ":",
+      "charLine": 199
+    },
+    {
+      "cell": "LABEL",
+      "key": "applied",
+      "exit": 0,
+      "files": 51,
+      "found": 7,
+      "wrapped": 7,
+      "unreturned": 0,
+      "bare": 0,
+      "named": [],
+      "char": ":",
+      "charLine": 199
+    }
+  ],
+  "restores": [
+    {
+      "cell": "IF_GUARD",
+      "hash": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+      "porcelain": ""
+    },
+    {
+      "cell": "IF_RETURN",
+      "hash": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+      "porcelain": ""
+    },
+    {
+      "cell": "ELSE",
+      "hash": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+      "porcelain": ""
+    },
+    {
+      "cell": "DO_WHILE",
+      "hash": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+      "porcelain": ""
+    },
+    {
+      "cell": "LABEL",
+      "hash": "8b687e36f85ed82ed2304eca26075e3dedff6263",
+      "porcelain": ""
+    }
+  ],
+  "verdicts": {
+    "P1": true,
+    "P2a": true,
+    "P2b": true,
+    "P3": true,
+    "P4a": true,
+    "P4b": true,
+    "P6a": true,
+    "P6b": true,
+    "P6c": true,
+    "P8": true
+  }
+}

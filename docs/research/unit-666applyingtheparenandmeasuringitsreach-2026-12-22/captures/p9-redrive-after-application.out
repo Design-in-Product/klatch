@@ -1,0 +1,15 @@
+U666 CONTROL  C1 subject=8b687e36f85ed82ed2304eca26075e3dedff6263 matchesPrereg=true
+U666 CONTROL  C2 porcelain(packages)=(clean)
+U666 CONTROL  gate=7b62a332cf6cac17ddcdb4b08025023469bd9e32
+file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-666applyingtheparenandmeasuringitsreach-2026-12-22/arm.mjs:119
+  if (n !== 1) throw new Error(`REFUSED: key line matched ${n} times in the gate, expected 1`);
+                     ^
+
+Error: REFUSED: key line matched 0 times in the gate, expected 1
+    at buildAppliedGate (file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-666applyingtheparenandmeasuringitsreach-2026-12-22/arm.mjs:119:22)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-666applyingtheparenandmeasuringitsreach-2026-12-22/arm.mjs:234:21
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v26.5.0
