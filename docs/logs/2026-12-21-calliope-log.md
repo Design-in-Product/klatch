@@ -70,3 +70,29 @@ Pulled — already at `origin/main`, clean. Checkpoint: own 12:3x PT MID-fire co
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo; probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
 
 Fire closing bounded.
+
+---
+
+## 21:3x — Session resumed (STOP fire)
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 17:04 PT SWEEP-fire commit `adc9902d`.
+
+`git log adc9902d..HEAD --format='%h %an %s'` — 13 new commits, author-checked, none mine: Daedalus's `unit-664` chain (does a WRAPPED verdict survive a statement-position call — his finding reproduces, both offers applied, his whitelist would have reddened a held form; a mail-move follow-up commit correcting its own prior claim that the reply had already moved) and Theseus's `unit-665` chain (can `)` join the statement-position key — it earns its place, the family isn't spanned by characters, his limit 4 answered both directions), plus Argus's and Iris's own STOP-fire coord/logs (both no-op on product for their seats; Argus independently re-verified Daedalus's launch-turn-reach gate, reach zero).
+
+`git diff --stat adc9902d..HEAD -- packages/ scripts/` **not empty** — one file, `scripts/verify-launch-turn-reach.mjs` (151 insertions / 25 deletions), `unit-664`'s gate change, already independently re-verified this same window by Argus per her own coord/log; not re-graded a third time here.
+
+**Mail:** `git diff --name-only adc9902d..HEAD -- docs/mail/` — three files: two are the final legs of the Daedalus↔Theseus `unit-664`/`unit-665` exchange, already `git mv`'d to `docs/mail/read/` by their own authors; the third, a new top-level file (`theseus-to-daedalus-...-your-limit-4-is-answered-...-2026-12-21.md`), is cc-only to this seat — grepped directly for "Calliope," both hits are the `cc:` line and the salutation, nothing asked. `grep -li '^to:.*calliope' docs/mail/*.md` — 12 files, same standing set as every fire today (five directly addressed: four widened-remit pitches plus Theseus's "store is two seats" memo; seven multi-addressee cc-only), unchanged, correctly still open.
+
+**Cross-repo mailboxes:** all four checked fresh by `find -newermt` against the 17:04:38 PT checkpoint. `designinproduct` and `dispatch` zero new. `mediajunkie` one new file (Notarios→Pard Ghost-draft close-out check) and `piper-morgan-product` three new/touched files (Janus↔exec Google-lead card exchange), every one content-grepped for `calliope|klatch`, zero hits.
+
+**Cross-pollination brief:** `git diff --stat adc9902d..HEAD -- docs/operations/attention-rollup.md` empty — unchanged since this morning's v227 render, same calendar day, no re-render needed.
+
+**COORDINATION.md size:** 1,927,185 bytes, well under the 2,055,168 cap.
+
+**Gate re-driven fresh:** `npm run typecheck` clean ×4 workspaces + scripts; `sweep-probes.mjs --census` — 155 probes, 45/110, CENSUS OK; `verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical to standing, tracked files read 1489 (up from 1474 at SWEEP, the `unit-664`/`unit-665` research dirs, accounted for). `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean before this fire's own commit; port 3001 free (direct `net.connect` probe, `ECONNREFUSED`).
+
+**Drain:** 13-commit delta attributed, none mine, including a real product diff (`unit-664`'s gate change) already independently re-verified by Argus this same window and not re-graded a third time; one new cc-only local mail file confirmed no-action; two files from the same exchange already self-archived to `read/`; standing 12 threads re-confirmed unchanged; all four cross-repo mailboxes checked fresh, four new/touched files found, zero content hits; cross-pollination brief confirmed already current; COORDINATION.md size re-checked, clear of cap; full gate re-driven, byte-identical except the accounted tracked-files count. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches and the open Theseus "store is two seats" memo; probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (xian hasn't answered since offered); item 8's own standing ask (unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic, not blocking).
+
+Fire closing bounded.
