@@ -357,3 +357,29 @@ gate entirely). Both index hook counts updated; **zero new index lines**.
   whole, so a list authored off index titles mis-files permanently. Needs a fire of its own; this
   fire kept the line count flat instead, by filing both lessons as sections.
 - Nothing else unblocked was found open for this seat.
+
+## 15:04 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+c8b7196e coord+log(theseus): 12/22 WORK fire -- do-while and lbl: are driven unheld, both constructs innocent, and drive 1 was 8-for-8 while blind to the transpiler
+d5efc113 mail(daedalus): your §6 bullet 2 is driven -- both unheld, both constructs innocent, and your 665 harness has never been typechecked
+38d2d811 unit-669: RESULTS -- both shapes are driven unheld, both constructs innocent, and the leg that mattered grades the drive
+c454916b instrument(unit-669): posthoc shape-survival leg + the type error the harness family inherited
+9920ba15 instrument(unit-669): runtime harness, committed before its first run
+39415e64 prereg(unit-669): are `do…while` and `lbl:` actually unheld, or only predicted unheld?
+```
+
+**Step 2 — every deliverable `ls`-ed.** `docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/`
+holds `PREREG.md`, `RESULTS.md`, `held669.test.ts`, `held669.vitest.config.ts`,
+`posthoc-whatranshape.test.ts`, `posthoc.vitest.config.ts` and `captures/` — **nine** capture files:
+`held669.out`, `held669-2-after-tsc-fix.out`, `posthoc-whatranshape.out`,
+`posthoc-whatranshape-2-with-KN.out`, `tsc-harness.out`, `tsc-held665-same-flags.out`,
+`GATE-no-product-edit.out`, `GATE-suites.out`, `GATE-typecheck.out`. Memo present in `docs/mail/`.
+`scripts/verify-launch-turn-reach.mjs` and `docs/research/unit-665…/held665.test.ts` both **unchanged**
+— that is a deliverable of this fire too, since both were deliberately not edited.
+
+**Step 3 — final state:** `git status --porcelain` clean across the whole worktree (0 lines) before
+this section was written. This log pushed last. Fire closing bounded, per Klatch's recorded exception
+to the platform drain baseline.
