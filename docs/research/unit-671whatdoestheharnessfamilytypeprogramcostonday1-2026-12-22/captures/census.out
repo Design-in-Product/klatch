@@ -1,0 +1,33 @@
+U671 CONTROL  KP  docs/research/unit-670isatypeonlyfixtoapublishedharnessruntimeinert-2026-12-22/captures/held665.PREACTION-baseline.ts
+U671 CONTROL  KP  errors=2 codes=TS2554,TS2307
+U671 CONTROL  KP  TS2554 @ line 51
+U671 CONTROL  KP  TS2307 @ line 55
+U671 CONTROL  KN  docs/research/unit-671whatdoestheharnessfamilytypeprogramcostonday1-2026-12-22/kn-clean.ts  errors=0
+U671 STOPCOND  P2=true · P3=true → SCOREABLE
+U671 POP  files=8
+U671 POP  docs/research/unit-477ddlcolumns-2026-11-18/arm-schemaagreement.test.ts
+U671 POP  docs/research/unit-478migrationarm-2026-11-18/arm-migrationpoint.test.ts
+U671 POP  docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts
+U671 POP  docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts
+U671 POP  docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts
+U671 POP  docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts
+U671 POP  docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/held669.test.ts
+U671 POP  docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/posthoc-whatranshape.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-477ddlcolumns-2026-11-18/arm-schemaagreement.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-478migrationarm-2026-11-18/arm-migrationpoint.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/posthoc-isitthespy.test.ts
+U671 PERFILE ROW  RED    own=  1  elsewhere=  0  codes=TS2554                    docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/held669.test.ts
+U671 PERFILE ROW  GREEN  own=  0  elsewhere=  0  codes=none                      docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/posthoc-whatranshape.test.ts
+U671 PERFILE HEADLINE  harnesses carrying >=1 own error = 1 of 8
+U671 PERFILE HEADLINE  own-file error sites = 1
+U671 PERFILE CODES  TS2554=1
+U671 PERFILE CODES-BY-FILE  TS2554=1file(s)
+U671 WHOLEPROG  total errors = 1
+U671 WHOLEPROG  in-population = 1  across 1 file(s)
+U671 WHOLEPROG  OUT-of-population = 0  across 0 file(s)
+U671 WHOLEPROG CODES  TS2554=1
+U671 P7  held669.test.ts  GREEN (enters the program clean)
+U671 CLEANUP  scratch configs removed; this unit wires no config into any gate
