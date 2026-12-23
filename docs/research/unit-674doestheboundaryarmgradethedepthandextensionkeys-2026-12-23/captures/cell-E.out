@@ -1,0 +1,13 @@
+=== unit-674 cell E ===
+HARNESS TYPECHECK population: family 13 · declared out 4 · expected in program 9 · in program 9
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth-1 outside the suffix set 0
+HARNESS TYPECHECK RED: 1 error(s) across 9 harnesses.
+docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/kp.test.ts(5,14): error TS2322: Type 'string' is not assignable to type 'number'.
+
+  Fix the harness at the site. There is no baseline file and no `exclude` list
+  for this gate, deliberately -- see the config comment and unit-672.
+--- exit: 1 ---

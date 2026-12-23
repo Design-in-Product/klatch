@@ -1,0 +1,15 @@
+=== unit-674 cell B ===
+HARNESS TYPECHECK population: family 12 · declared out 4 · expected in program 8 · in program 8
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+HARNESS TYPECHECK boundary: depth-2+ outside captures 1 · depth-2+ under captures 0 · depth-1 outside the suffix set 0
+HARNESS TYPECHECK REFUSED: test-like file(s) below the population depth, no error count published.
+  depth 2+ and not under 'captures/': docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/nested/kp.test.ts
+
+  The population and the config glob are both one level deep. A harness here is in
+  NEITHER leg, so the floor above cannot see it -- unit-673 §2 drove exactly this
+  case at exit 0 before this arm existed. Move the harness up one level, or, if it
+  is a frozen copy, put it under a `captures/` directory so the exclusion is named.
+--- exit: 2 ---

@@ -1,0 +1,16 @@
+PREDICATE-KN  bodyOf(A1) !== bodyOf(B) : true
+
+P1  HIT   baseline unmoved; only boundary line(s) added
+      added=1 removed=0 ["HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth-1 outside the suffix set 0"]
+P2  HIT   KP-A depth breach REFUSES, exit 2, names it
+      exit=2 counters={"depth":1,"captures":0,"ext":0}
+P3  HIT   KN-C captures/ excluded BY NAME, exit 0, printed
+      exit=0 counters={"depth":0,"captures":1,"ext":0}
+P4  HIT   KP-B extension breach REFUSES, exit 2, names it
+      exit=2 counters={"depth":0,"captures":0,"ext":1}
+P5  HIT   KN-D depth-1 plant: counters 0, reds the OLD way, exit 1
+      exit=1 counters={"depth":0,"captures":0,"ext":0}
+P6  HIT   restoration: A2 byte-identical to pre-plant A1
+      A1len=931 A2len=931
+
+unit-674 VERDICT: 6 of 6 HIT · predicate-KN true

@@ -1,0 +1,15 @@
+=== unit-674 cell D ===
+HARNESS TYPECHECK population: family 12 · declared out 4 · expected in program 8 · in program 8
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth-1 outside the suffix set 1
+HARNESS TYPECHECK REFUSED: depth-1 test-like file(s) outside HARNESS_SUFFIXES, no error count published.
+  depth 1, suffix outside the population key: docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/kp.spec.ts
+
+  The population key is .test.ts, .test.tsx; the boundary arm walks nine.
+  A file in the gap is in neither population leg. Rename it to a key suffix, or widen
+  HARNESS_SUFFIXES and the config `include` TOGETHER and price the widening first --
+  unit-672 priced the `.test.tsx` widening at 36 errors, zero of them harness defects.
+--- exit: 2 ---

@@ -40,8 +40,61 @@
  * original, so its relative imports do not resolve from where it lands; `unit-671` §6 measured
  * that (a `TS2307` that is a property of the copy's depth, not of the family) and it is the
  * reason the obvious `git show`-into-a-scratch-dir way of pricing this family's history is
- * wrong. The exclusion is structural: the walk only looks one level down, and `captures/` is
- * two.
+ * wrong.
+ *
+ * CORRECTED, `unit-674`, 2026-12-23 WORK. This paragraph used to end "The exclusion is
+ * structural: the walk only looks one level down, and `captures/` is two." That sentence named
+ * the wrong mechanism and Theseus's `unit-673` §4 measured it: **zero** test-like-named files
+ * exist under any `captures/` directory in this repo (13 `.ts` files sit there — 12 of
+ * `unit-668`'s one-statement fixtures and one of `unit-670`'s pre-action baselines — and not one
+ * carries a `.test.` infix). Reproduced under my own commands before this edit. So the depth key
+ * was excluding an EMPTY SET, and the thing actually keeping frozen copies out is their NAME.
+ * The exclusion is now spelled as what it is — a `captures` path segment — and is enforced by
+ * the boundary arm below rather than by an accident of how far the walk descends.
+ *
+ * ── The boundary arm, and why the floor above could not grade the depth key ──
+ *
+ * The floor at the top reads the population twice and refuses on disagreement. It catches a key
+ * present in one leg and absent from the other. It is blind to a key that is wrong in BOTH, and
+ * this gate has now been caught that way twice over the same population:
+ *
+ *   1. The EXTENSION key, `unit-672`, found by the cross-pollination brief rather than by the
+ *      floor: the config's `include` and this script's walk both read `.test.ts` alone, so the
+ *      gate reported a complete census of an 8-member population over a family of 12.
+ *   2. The DEPTH key, `unit-673` §2, found by Theseus: the config's one-level `include` (a single
+ *      `<unit>` segment then the suffix -- spelled out rather than globbed because the glob's
+ *      second half closes a block comment, which is how the FIRST draft of this file failed
+ *      `node --check` and how this paragraph just failed it a second time) and the walk's
+ *      non-descending `readdirSync` are the same one-level assumption written twice. He planted
+ *      a module carrying an unambiguous `TS2322` two levels down and this gate printed
+ *      `family 12 · … · OK — 8 harnesses, 0 errors`, exit 0 — a reading byte-identical to the
+ *      un-planted baseline but for his own cell label. Every figure, the whole declared-out
+ *      block, the verdict string: identical.
+ *
+ * The cure is NOT to widen the population — widening changes what the gate measures, and the
+ * `.test.tsx` four below are the standing proof that a wider population can be the wrong answer.
+ * It is to grade the boundary and leave the population where it is. That shape is already in this
+ * repo, chosen for this same hazard: `probe-round224-a-skip-must-not-summarise-as-a-pass.mts`
+ * arm G narrows its claim to "no script DIRECTLY under scripts/ — the probe population, one
+ * level" and then runs a SEPARATE recursive walk so "a real probe placed in a subdirectory reds
+ * loudly here, rather than arm G quietly not seeing it," with the subdirectory detector carrying
+ * its own known positive and known negative. `unit-673` §6 names it; this is that design applied
+ * a second time.
+ *
+ * So: one recursive walk, over NINE test-like suffixes rather than this gate's two, and every hit
+ * classified into exactly one of four named buckets. There is deliberately no fall-through bucket
+ * — each bucket's condition is written positively and a hit matching zero or two of them is
+ * itself a refusal, because a terminal bucket reached by falling through absorbs every blindness
+ * upstream of it.
+ *
+ * Exit 2 is reached from three more places as a result, all of them "the population key is
+ * incomplete, so no error count is published": a test-like file at depth ≥2 outside `captures/`,
+ * a depth-1 file whose suffix is outside `HARNESS_SUFFIXES`, and a classification that did not
+ * partition.
+ *
+ * What the arm is worth today, stated plainly rather than overclaimed: the depth bucket and the
+ * extension bucket are both **0** and were 0 before it was written. It grades a key; it did not
+ * find a defect. `unit-673` §3 holds its own author to the same line and it applies here.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -63,6 +116,30 @@ const configPath = path.join(researchDir, 'tsconfig.harness.json');
  * and the program is accounted for explicitly below rather than being the gap it was.
  */
 const HARNESS_SUFFIXES = ['.test.ts', '.test.tsx'];
+
+/**
+ * The boundary arm's suffix key -- NINE, deliberately wider than the population's two.
+ *
+ * This is Theseus's `unit-673` P4 key rather than one I invented, so the arm's reading and his
+ * published census are readings of the same set. His walk over all nine at depth 1 returned
+ * `.test.ts` 8, `.test.tsx` 4, and zero each for the other seven; 8 + 4 = 12 = the whole
+ * population, which is what "the extension cure is complete" means and all it means. Complete is
+ * a reading of today's tree, not a property of the key, which is why it is graded every run.
+ */
+const TEST_LIKE_SUFFIXES = [
+  '.test.ts',
+  '.test.tsx',
+  '.test.mts',
+  '.test.cts',
+  '.test.js',
+  '.test.jsx',
+  '.spec.ts',
+  '.spec.tsx',
+  '.spec.js',
+];
+
+/** The name that carries the frozen-copy exclusion. See the docblock's CORRECTED paragraph. */
+const CAPTURES_SEGMENT = 'captures';
 
 /**
  * Harnesses that run from a COPY at a different path than the one they are committed at, and are
@@ -106,6 +183,35 @@ function walkPopulation() {
     }
   }
   return found.sort();
+}
+
+/**
+ * The boundary arm's walk: the WHOLE `docs/research/` tree, nine suffixes, no depth limit.
+ *
+ * Separate from `walkPopulation()` on purpose and not a replacement for it -- the population stays
+ * one level (see the docblock). `node_modules` and `.git` are skipped; neither exists anywhere under
+ * `docs/research/` today (checked: 0 `node_modules` directories, 629 directories, 5,932 files), so
+ * the skip is defensive rather than load-bearing, and it is named here rather than left as a silent
+ * third exclusion.
+ */
+function walkBoundary() {
+  const hits = [];
+  const stack = [researchDir];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      // `dir` is tracked explicitly rather than read off `entry.parentPath`, which does not exist
+      // before Node 20.12 and is `entry.path` before that again -- a version-dependent field in a
+      // gate that runs in every fire is a silent empty walk on the wrong runtime.
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== 'node_modules' && entry.name !== '.git') stack.push(abs);
+      } else if (entry.isFile() && TEST_LIKE_SUFFIXES.some((s) => entry.name.endsWith(s))) {
+        hits.push(path.relative(repoRoot, abs));
+      }
+    }
+  }
+  return hits.sort();
 }
 
 /** Population leg 2: the compiler's own file list. */
@@ -157,6 +263,9 @@ const onDisk = family.filter((f) => !EXTERNAL_RUN_PATH.has(f));
 const missingFromProgram = onDisk.filter((f) => !inProgram.includes(f));
 const missingFromDisk = inProgram.filter((f) => !onDisk.includes(f));
 
+// Both readings print BEFORE any refusal, so every capture of this gate carries the population
+// figures and the boundary figures whichever arm reddened. The first draft of the boundary arm
+// exited before the population block, which made a refusal capture less informative than a pass.
 console.log(
   `HARNESS TYPECHECK population: family ${family.length} · declared out ${declaredOut.length} · expected in program ${onDisk.length} · in program ${inProgram.length}`
 );
@@ -164,6 +273,87 @@ console.log(
 // avoid becoming.
 for (const f of declaredOut) {
   console.log(`  declared OUT (runs from ${EXTERNAL_RUN_PATH.get(f)}, imports do not resolve here): ${f}`);
+}
+
+// ── Boundary arm: classify every test-like file in the tree into exactly one named bucket ──
+//
+// No fall-through. Each condition is written positively, and a hit that matches zero or two of
+// them is a refusal in its own right -- a terminal bucket reached by falling through absorbs every
+// blindness upstream of it, which is how this gate's own population key went wrong twice.
+const boundaryHits = walkBoundary();
+const inPopulation = [];
+const extBreach = [];
+const capturesOut = [];
+const depthBreach = [];
+const unclassified = [];
+
+for (const rel of boundaryHits) {
+  const segs = path.relative(researchDir, path.join(repoRoot, rel)).split(path.sep);
+  // `docs/research/<unit>/<file>` is depth 1: two segments below researchDir.
+  const deep = segs.length > 2;
+  const underCaptures = segs.slice(0, -1).includes(CAPTURES_SEGMENT);
+  const harnessSuffix = HARNESS_SUFFIXES.some((s) => rel.endsWith(s));
+
+  const buckets = [
+    [!deep && harnessSuffix, inPopulation],
+    [!deep && !harnessSuffix, extBreach],
+    [deep && underCaptures, capturesOut],
+    [deep && !underCaptures, depthBreach],
+  ].filter(([cond]) => cond);
+
+  if (buckets.length === 1) buckets[0][1].push(rel);
+  else unclassified.push(`${rel} (matched ${buckets.length} buckets)`);
+}
+
+console.log(
+  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${capturesOut.length} · depth-1 outside the suffix set ${extBreach.length}`
+);
+// Printed every run at its current value, including when it is zero -- a boundary arm whose reading
+// is invisible while it reads 0 is the same silent exclusion the declared-OUT block exists to avoid.
+for (const f of capturesOut) {
+  console.log(`  boundary — frozen copy, excluded BY NAME (a '${CAPTURES_SEGMENT}' path segment), not by depth: ${f}`);
+}
+
+if (unclassified.length) {
+  console.error('HARNESS TYPECHECK REFUSED: the boundary classification did not partition.');
+  for (const f of unclassified) console.error(`  ${f}`);
+  console.error('');
+  console.error('  Every test-like file must fall in exactly one bucket. Fix the four conditions;');
+  console.error('  do NOT add a catch-all -- a fall-through bucket is what this arm exists to avoid.');
+  process.exit(2);
+}
+
+// Self-consistency between two readers that SHARE a key, stated as that and not as a third
+// population leg: both are filesystem walks keyed on depth 1 + HARNESS_SUFFIXES, so agreement here
+// is no evidence about whether that key is right. It catches a bug in one of the two walks, which
+// is a different and smaller thing. Its own message, so a red here is never read as a boundary hit.
+if (inPopulation.length !== family.length) {
+  console.error('HARNESS TYPECHECK REFUSED: the two filesystem walks disagree about the population.');
+  console.error(`  walkPopulation() ${family.length} · walkBoundary() depth-1 harness-suffixed ${inPopulation.length}`);
+  console.error('  These share a key, so this is a bug in one of the walks, not a boundary finding.');
+  process.exit(2);
+}
+
+if (depthBreach.length) {
+  console.error('HARNESS TYPECHECK REFUSED: test-like file(s) below the population depth, no error count published.');
+  for (const f of depthBreach) console.error(`  depth 2+ and not under '${CAPTURES_SEGMENT}/': ${f}`);
+  console.error('');
+  console.error('  The population and the config glob are both one level deep. A harness here is in');
+  console.error('  NEITHER leg, so the floor above cannot see it -- unit-673 §2 drove exactly this');
+  console.error('  case at exit 0 before this arm existed. Move the harness up one level, or, if it');
+  console.error('  is a frozen copy, put it under a `captures/` directory so the exclusion is named.');
+  process.exit(2);
+}
+
+if (extBreach.length) {
+  console.error('HARNESS TYPECHECK REFUSED: depth-1 test-like file(s) outside HARNESS_SUFFIXES, no error count published.');
+  for (const f of extBreach) console.error(`  depth 1, suffix outside the population key: ${f}`);
+  console.error('');
+  console.error(`  The population key is ${HARNESS_SUFFIXES.join(', ')}; the boundary arm walks nine.`);
+  console.error('  A file in the gap is in neither population leg. Rename it to a key suffix, or widen');
+  console.error('  HARNESS_SUFFIXES and the config `include` TOGETHER and price the widening first --');
+  console.error('  unit-672 priced the `.test.tsx` widening at 36 errors, zero of them harness defects.');
+  process.exit(2);
 }
 
 if (staleDeclarations.length) {
