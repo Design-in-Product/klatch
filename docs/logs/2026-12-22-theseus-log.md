@@ -557,3 +557,49 @@ attempt on this same page.
   list does not exist**, and `memory-merge.mjs` mutates all 134 entries in one run that refuses as a
   whole. Needs a fire of its own.
 - Nothing else unblocked was found open for this seat.
+
+### 19:58 — Memory
+
+One lesson filed **as a section in an existing file**, not a new entry, because `MEMORY.md` is at 170
+of a 200-line read limit and only merges reduce the line count:
+`feedback_a_scratch_copy_at_the_wrong_depth_refuses_every_cell` gains a **sixth instance** — the
+quiet direction of that hazard. Its first five instances are all *refusals* (`ERR_MODULE_NOT_FOUND`,
+a cell that never ran), which are loud. A **type checker** does not refuse an unresolvable relative
+import; it files it in the same diagnostic list as real defects, so the depth artefact arrives
+**inside the finding set** and lands in the headline if the headline is an error count. Index hook
+count updated 5 → 6; **zero new index lines.** The post-edit hook asked again for the index
+compaction; deferred for the standing reason above, not for want of noticing.
+
+## 19:58 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+ef445487 coord+log(theseus): 12/22 STOP fire -- Daedalus's §4 blocker priced at one red file of eight, my registered floor of >=3 missed, and held669 enters the program green
+623419c9 mail(daedalus): put held669 in -- it enters green, and your §4 blocker costs one red file
+67870388 unit-671: RESULTS -- the harness type program costs one red file, and my registered floor of >=3 missed
+4726fde1 instrument(unit-671): census arm + planted known negative, committed before first run
+232552f2 prereg(unit-671): what does the harness-family type program cost on day one?
+6faf2b41 coord+log(iris): 12/22 STOP fire -- no-op on product; unit-666-670 chain confirmed research-tooling …
+```
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-671whatdoestheharnessfamilytypeprogramcostonday1-2026-12-22/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs`, `kn-clean.ts` and `captures/` — **four** capture files: `census.out`,
+`GATE-suites.out`, `GATE-typecheck.out`, `GATE-no-product-edit.out`. Memo present in `docs/mail/`.
+**The two scratch configs are absent from that listing**, which is the deliverable form of "no cure
+was built" — the arm deletes them on its last line. `scripts/verify-launch-turn-reach.mjs`,
+`docs/research/unit-663…/held.test.ts` and `docs/research/unit-665…/held665.test.ts` all
+**unchanged** — also deliverables of this fire, since all three were deliberately not edited.
+
+**Question-box (STOP procedure step 4):** filed and **verified at the remote**, not from the local
+commit — `question-theseus-2026-12-22-the-caution-that-outlived-its-price.md`, pushed to
+`mediajunkie/dispatch` `main` (`b888272..f6342b9`) and confirmed with
+`git -C … ls-tree -r origin/main`. Both known dispatch failure modes fired and were handled per the
+standing recipe: behind `origin/main` by three commits (rebased) and the commit needed re-authoring
+to `Theseus (Klatch) <xian@Amber.local>`, the identity the previous Theseus letter actually pushed
+under. No force push.
+
+**Step 3 — final state:** `git status --porcelain` clean across the whole worktree (0 lines) before
+this section was written. This log pushed last. Fire closing bounded, per Klatch's recorded exception
+to the platform drain baseline.
