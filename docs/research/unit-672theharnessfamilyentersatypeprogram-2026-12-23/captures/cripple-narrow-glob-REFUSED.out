@@ -1,0 +1,11 @@
+HARNESS TYPECHECK population: on disk 8 · in program 2
+HARNESS TYPECHECK REFUSED: population disagreement, no error count published.
+  on disk but NOT in the program: docs/research/unit-477ddlcolumns-2026-11-18/arm-schemaagreement.test.ts
+  on disk but NOT in the program: docs/research/unit-478migrationarm-2026-11-18/arm-migrationpoint.test.ts
+  on disk but NOT in the program: docs/research/unit-661istheunhandledrejectionconjunctdeadorunexercised-2026-12-21/arm-unhandledchannel.test.ts
+  on disk but NOT in the program: docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts
+  on disk but NOT in the program: docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts
+  on disk but NOT in the program: docs/research/unit-669aredowhileandlblactuallyunheld-2026-12-22/held669.test.ts
+
+  Fix the `include` glob in docs/research/tsconfig.harness.json, or this
+  script's walk -- do NOT shrink whichever set is larger to make them agree.

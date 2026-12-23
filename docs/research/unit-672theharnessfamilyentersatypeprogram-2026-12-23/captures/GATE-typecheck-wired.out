@@ -1,0 +1,26 @@
+
+> typecheck
+> npm run typecheck -w packages/shared && npm run typecheck -w packages/server && npm run typecheck -w packages/client && npm run typecheck:scripts && npm run typecheck:harness
+
+
+> @klatch/shared@0.0.1 typecheck
+> tsc
+
+
+> @klatch/server@0.0.1 typecheck
+> tsc --noEmit
+
+
+> @klatch/client@0.0.1 typecheck
+> tsc --noEmit
+
+
+> typecheck:scripts
+> tsc -p scripts/tsconfig.json && tsc -p scripts/tsconfig.lib-mjs.json
+
+
+> typecheck:harness
+> node scripts/verify-harness-typecheck.mjs
+
+HARNESS TYPECHECK population: on disk 8 · in program 8
+HARNESS TYPECHECK OK — 8 harnesses, 0 errors.

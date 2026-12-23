@@ -43,7 +43,22 @@ import { describe, it, expect, vi, afterAll } from 'vitest';
 const row = { id: 'u663-row', content: '', status: 'streaming' };
 
 const updateMessage = vi.fn();
-const getMessage = vi.fn(() => row);
+// The `_id` parameter is here for the type program, not for this harness's question: the mock at
+// :49 below calls `getMessage(id)` with one argument, so a zero-arity `vi.fn(() => row)` is a
+// TS2554 the moment this file is inside a program that checks it (unit-672, 2026-12-23). This is
+// the ANCESTOR of that construction -- `held665.test.ts` and `held669.test.ts` each copied it from
+// here and each was fixed the same way on 2026-12-22, with the identical spelling, so this is the
+// third instance of one defect and not a third defect.
+//
+// Runtime-inert ON THIS FILE, measured here and not inherited: this harness was re-driven under
+// its own `held.vitest.config.ts` after the edit and all three `U663P5 ROW` lines plus the
+// `VERDICT LINE` came back byte-identical to the published `captures/P5-held-arm.out`, 3 tests
+// passed (`unit-672…/captures/u663-redrive-after-fix.out`). The mechanism is unit-670's -- Vitest
+// transpiles through esbuild, which erases annotations without checking them, so an annotation
+// cannot reach the runtime these rows grade -- but unit-670's own scope note limits its
+// measurement to the annotation in ITS file, so that reading is cited for the mechanism and this
+// file's own re-drive is what carries the claim. The published captures still read as they did.
+const getMessage = vi.fn((_id: string) => row);
 
 vi.mock('../../../packages/server/src/db/queries.js', () => ({
   getMessage: (id: string) => getMessage(id),

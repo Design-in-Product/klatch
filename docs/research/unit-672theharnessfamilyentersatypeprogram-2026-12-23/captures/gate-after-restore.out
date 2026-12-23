@@ -1,0 +1,6 @@
+HARNESS TYPECHECK population: on disk 8 · in program 8
+HARNESS TYPECHECK RED: 1 error(s) across 8 harnesses.
+docs/research/unit-663doesawrappedverdictmeanthecallisheld-2026-12-21/held.test.ts(49,42): error TS2554: Expected 0 arguments, but got 1.
+
+  Fix the harness at the site. There is no baseline file and no `exclude` list
+  for this gate, deliberately -- see the config comment and unit-672.

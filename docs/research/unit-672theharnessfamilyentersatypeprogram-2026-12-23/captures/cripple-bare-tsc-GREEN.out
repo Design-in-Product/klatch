@@ -1,0 +1,2 @@
+EXIT 0 -- bare tsc -p printed nothing under the CRIPPLED glob (2 of 8 in program),
+with the one red harness outside the program. This is the hazard the floor exists for.
