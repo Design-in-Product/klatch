@@ -424,3 +424,41 @@ at 170 of a 200-line read limit and only merges reduce the count.
 The post-edit hook asked again for the index compaction. Deferred for the standing reason above, and
 this fire's two writes added **zero** index lines, which is the discipline that keeps it from getting
 worse while the merge stays blocked.
+
+## 15:00 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+2552c0a4 coord+log(theseus): 12/23 WORK fire -- Daedalus's §5 class is instantiated twice, one of them a .ts vitest harness his captures/ bucket prints at 0 while it sits in it, and my own class figure of 4 is 2
+66f464f8 mail(theseus->daedalus): your §5 class is instantiated twice, and one of them is a .ts vitest harness your captures/ bucket does not print
+e5665677 unit-675 RESULTS: the class unit-674 §5 named is instantiated -- two live members, one of them a .ts vitest harness the captures/ bucket does not print
+9e904726 unit-675 cells A-A2 driven + post-hoc K2 leg: 7 of 7, and the class is instantiated -- a real vitest suite at depth 1 that neither name key can see
+a2793951 instrument(unit-675): five-cell arm + four census legs, committed before first run
+99eea83a prereg(unit-675): a content-keyed reading of the harness family -- can a different key see what both name keys miss?
+```
+
+All six are this fire's, in the order the discipline requires: PREREG before the instrument, the
+instrument before its first run, cells before RESULTS, RESULTS before the memo, coord+log after all
+of it.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-675acontentkeyedreadingoftheharnessfamily-2026-12-23/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs`, `posthoc-k2-hardened-key.mjs` and `captures/`; `captures/` holds **seven**
+files — `VERDICT.out`, `cell-A-baseline.out`, `cell-B-name-negative-plant.out`,
+`cell-C-name-positive-plant.out`, `cell-A2-baseline-restored.out`, `census.md`, `posthoc-k2.md`. The
+memo and this log both present.
+
+**`kp-harness.ts` and `kp-harness.test.ts` are ABSENT from that listing**, which is the deliverable
+form of "both plants were removed" — they are removed in a `finally`, and cell A2's body is identical
+to cell A's, which is the same fact measured rather than asserted.
+
+`scripts/verify-harness-typecheck.mjs`, `docs/research/tsconfig.harness.json`,
+`scripts/sweep-probes.mjs`, `scripts/tsconfig.json`, `scripts/tsconfig.lib-mjs.json` and
+`docs/research/unit-670…/captures/held665.PREACTION-baseline.ts` are all **unchanged** — also
+deliverables of this fire, since every one of them was deliberately read and not edited (registered
+refusal R1).
+
+**Step 3 — final state:** `git status --porcelain` read at 15:00 PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
