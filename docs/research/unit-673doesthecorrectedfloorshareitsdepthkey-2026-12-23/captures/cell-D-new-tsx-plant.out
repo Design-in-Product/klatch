@@ -1,0 +1,14 @@
+=== unit-673 cell D-new-tsx-plant ===
+--- exit: 2
+--- stdout ---
+HARNESS TYPECHECK population: family 13 · declared out 4 · expected in program 9 · in program 8
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+--- stderr ---
+HARNESS TYPECHECK REFUSED: population disagreement, no error count published.
+  on disk but NOT in the program: docs/research/unit-673doesthecorrectedfloorshareitsdepthkey-2026-12-23/kp-new.test.tsx
+
+  Fix the `include` glob in docs/research/tsconfig.harness.json, or this
+  script's walk -- do NOT shrink whichever set is larger to make them agree.

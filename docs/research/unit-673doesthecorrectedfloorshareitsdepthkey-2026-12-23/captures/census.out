@@ -1,0 +1,21 @@
+=== unit-673 census legs (filesystem only, no compiler) ===
+total test-like files below docs/research/: 12
+  depth 1, suffix in HARNESS_SUFFIXES (the gate's declared family): 12
+
+P3 — depth >= 2, NOT under captures/ (floor >= 1): 0
+
+P4 — depth 1, suffix OUTSIDE HARNESS_SUFFIXES (floor >= 1): 0
+
+P5 — anything under a captures/ directory (floor >= 1): 0
+
+
+Suffix tally across all hits:
+  .test.ts: 8
+  .test.tsx: 4
+  .test.mts: 0
+  .test.cts: 0
+  .test.js: 0
+  .test.jsx: 0
+  .spec.ts: 0
+  .spec.tsx: 0
+  .spec.js: 0

@@ -66,11 +66,21 @@ function runGate(label) {
   return { code, stdout, stderr, body };
 }
 
-/** Strip the exit line so two captures can be compared on their printed figures alone. */
+/**
+ * Strip the exit line AND the cell-label header so two captures can be compared on their printed
+ * figures alone.
+ *
+ * The first draft stripped only `--- exit:` and left `=== unit-673 cell <label> ===` in — a field
+ * this arm itself writes differently per cell, so EVERY cross-cell comparison came back `false` by
+ * construction and both P1 and the restoration leg published an unreadable `false`
+ * (`captures/VERDICT-wrong-predicate.out`, kept). The fix is this filter; the finding is that a
+ * comparison predicate including a field guaranteed to differ is the same defect as the one under
+ * study here, pointing the other way: a `false` nobody can read instead of an `OK` nobody can read.
+ */
 const figuresOf = (body) =>
   body
     .split('\n')
-    .filter((l) => !l.startsWith('--- exit:'))
+    .filter((l) => !l.startsWith('--- exit:') && !/^=== unit-673 cell /.test(l))
     .join('\n');
 
 // ── Census legs, driven before anything is planted ────────────────────────────
@@ -161,6 +171,15 @@ const cellA2 = runGate('A2-baseline-restored');
 const restored = figuresOf(cellA.body) === figuresOf(cellA2.body);
 const bIdenticalToA = figuresOf(cellB.body) === figuresOf(cellA.body);
 
+/**
+ * Known negative for the comparison predicate itself. After the first draft returned `false` for
+ * every pair, a `true` from this predicate is only readable if the predicate can still say `false`
+ * about two captures that genuinely differ. Cell C differs from cell A in its printed figures
+ * (family 13 vs 12) as well as its exit, so this MUST be false. If it is true, the predicate has
+ * been over-stripped and P1's `true` is unreadable.
+ */
+const predicateCanSayFalse = figuresOf(cellA.body) !== figuresOf(cellC.body);
+
 const verdict = [
   '=== unit-673 VERDICT LINE ===',
   `P1 depth-2 plant invisible to BOTH legs (cell B figures == cell A figures): ${bIdenticalToA} · B exit ${cellB.code} (A exit ${cellA.code})`,
@@ -170,6 +189,7 @@ const verdict = [
   `P5 test-like under captures/: ${p5.length} (floor >= 1 ⇒ ${p5.length >= 1 ? 'HIT' : 'MISS'})`,
   `cell D new .test.tsx at depth 1: exit ${cellD.code} (Daedalus's claim: REFUSED, exit 2 ⇒ ${cellD.code === 2 ? 'reproduces' : 'does NOT reproduce'})`,
   `restoration: baseline re-drive figure-identical to first drive: ${restored}`,
+  `predicate known negative (cell A vs cell C MUST differ): ${predicateCanSayFalse}${predicateCanSayFalse ? '' : '  ← PREDICATE OVER-STRIPPED, P1 UNREADABLE'}`,
   '',
 ].join('\n');
 fs.writeFileSync(path.join(capturesDir, 'VERDICT.out'), verdict);
