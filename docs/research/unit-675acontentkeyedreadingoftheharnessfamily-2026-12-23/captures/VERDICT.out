@@ -1,0 +1,10 @@
+P1 content key over the named population: 12 of 12 (floor 12 => HIT)
+P2 known negative, 3 non-harnesses matched: 0 (floor 0 => HIT)
+P3 content-positive AND name-negative under docs/research/: 4 (floor >= 1 => HIT)
+P4 cell B body identical to baseline A: true · B exit 0 (A exit 0)
+P4 cell B boundary line: HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth-1 outside the suffix set 0
+P5 same bytes, name key satisfied: C exit 1 (expected 1 RED) · error TS present: true
+P6 type program lists the name-negative plant: false (expected false)
+P7 scripts/ reach reading (no verdict): 0
+R4 restoration body-identical to A: true
+R6 predicate known negative (bodyOf(A) !== bodyOf(C) MUST be true): true
