@@ -122,22 +122,43 @@
  *    |-----------------------------------------|------|--------|-------------------------------|
  *    | `if (x) streamClaude(…);`                | `)`  | RED    | unheld — **now caught**       |
  *    | `else streamClaude(…);`                  | `e`  | green  | **UNHELD — driven**, `unit-665` P3d |
- *    | `do streamClaude(…); while (false);`      | `o`  | green  | unheld — gate only, not driven |
- *    | `lbl: streamClaude(…);`                  | `:`  | green  | unheld — gate only, not driven |
+ *    | `do streamClaude(…); while (false);`      | `o`  | green  | **UNHELD — driven**, `unit-669` C4 |
+ *    | `lbl: streamClaude(…);`                  | `:`  | green  | **UNHELD — driven**, `unit-669` C5 |
  *
- *    `else` is the realistic member and it is the driven one — a human adding an `else` branch to a
- *    cured call site writes exactly that shape, and the key calls it `WRAPPED`. The last two are
- *    completeness and are labelled weaker on purpose: their unheld-ness is *predicted from* the
- *    mechanism `unit-665` P3b/P3d measured and was never put through `launchTurn`. Reproduced here
- *    under my own hand as `unit-666` P6a/P6b/P6c — three cells predicting that my own newly widened
- *    key is still blind to them, graded 3/3.
+ *    `else` is the realistic member — a human adding an `else` branch to a cured call site writes
+ *    exactly that shape, and the key calls it `WRAPPED`. **All three rows are now driven.** The last
+ *    two were carried as predictions-from-the-mechanism (`unit-665` P3b/P3d) and reproduced under my
+ *    own hand as `unit-666` P6a/P6b/P6c — three cells predicting that my own newly widened key is
+ *    still blind to them, graded 3/3 — and were then **put through the real `launchTurn` in
+ *    `unit-669`** (Theseus): both UNHELD as predicted, and the same two constructs with the value
+ *    **returned** come back HELD, so it is the dropped value and not the construct. That unit also
+ *    established, via `Function.prototype.toString()` rather than a second esbuild run, that both
+ *    constructs **survive Vitest's transpilation 4/4** — without which the `lbl:` cell could have been
+ *    a vacuous re-measurement of `unit-663` P5b's bare-call form.
+ *
+ *    **Limit on that table, found 2026-12-22 while correcting the rows above.** The `held?` column is
+ *    now fully driven; the *compiles?* question is **not measured for these three shapes**. Until this
+ *    date the stdout copy asserted "All three typecheck," and no capture in this family supports it:
+ *    the tsc captures name **other** shapes (`unit-664` `ASYNC_BLOCK`/`BLOCK_NO_ASYNC`, `unit-665`
+ *    `IF_GUARD` plus its no-async known negative), and `unit-665`/`unit-666` ran `tsc` only with the
+ *    cripples **restored**, i.e. on a tree with none of these shapes in it. Not asserted the other way
+ *    either — `unit-664` P2neg says dropping `async` is what makes `tsc` reject these, and all three
+ *    rows keep their `async`, so the likely answer is that they do compile. It is unmeasured, not
+ *    doubted. Folded into the application unit below, which has to plant shapes anyway.
  *
  *    **The honest next level is not a fourth character.** Every character buys exactly one
  *    production. The syntactic question — *is this call an `ExpressionStatement`?* — has one answer
  *    where the character set has an open-ended list of approximations. Registered as `unit-665`'s
  *    predicted conclusion (P6) before that unit ran, so it is a prediction and not a post-hoc
- *    reading. **Whether it is buildable against this gate's string-index design is unmeasured**, by
- *    both seats, and neither of us is going to imply the next unit is easy.
+ *    reading. **Buildability is no longer unmeasured: `unit-668` built the prototype and it is a
+ *    drop-in** — it agrees with this gate's published cells and additionally reaches three shapes the
+ *    character set does not. **What that unit also measured is the reason it has not been applied:**
+ *    the prototype carries **no FLOOR**, and the FLOOR is the only thing in this gate that catches the
+ *    `ALIAS` shape (`const s = streamClaude; s(…);` — 6 sites, under `FLOOR 7`, gate exit 2; the
+ *    prototype reports clean). So an AST key dropped in as-is would be a **regression on a limit this
+ *    gate currently holds**. Applying it needs the floor carried forward explicitly and both keys run
+ *    side by side, plus a `typescript` import, which is an `ARCHITECTURE.md` decision — that is the
+ *    next unit, and it is mine.
  *
  *    Nothing in the tree writes any of the four shapes today.
  *
@@ -348,10 +369,18 @@ console.log('  rejection is HELD.** `launchTurn` holds iff `run()` RETURNS the p
 console.log('  reads enclosure plus THREE statement-boundary characters, which approximates a');
 console.log('  syntactic class with a character set and therefore still passes an unheld call in');
 console.log('  statement position reached any other way. The family, enumerated and driven rather');
-console.log('  than described (unit-665 §3, unit-666 P6): `else streamClaude(…);` reads WRAPPED and');
-console.log('  is MEASURED unheld; `do …; while (…);` and `lbl: …;` read WRAPPED and are predicted');
-console.log('  unheld but were never driven. All three typecheck. The next level is an');
-console.log('  `ExpressionStatement` test, not a fourth character — buildability unmeasured.');
+console.log('  than described (unit-665 §3, unit-666 P6, unit-669): `else streamClaude(…);`,');
+console.log('  `do …; while (…);` and `lbl: …;` all read WRAPPED and are all three MEASURED unheld');
+console.log('  — the last two through the real `launchTurn` in unit-669, where the same constructs');
+console.log('  with the value RETURNED come back HELD, so the construct is innocent and it is the');
+console.log('  dropped value. Whether these three TYPECHECK at the live site is NOT measured — the');
+console.log('  tsc captures in this family name other shapes (unit-664 ASYNC_BLOCK/BLOCK_NO_ASYNC,');
+console.log('  unit-665 IF_GUARD + its no-async negative), and unit-665/666 ran tsc only with the');
+console.log('  cripples RESTORED. A previous version of this line asserted it. The next level is an');
+console.log('  `ExpressionStatement` test, not a fourth character: unit-668 measured it buildable');
+console.log('  and a drop-in, NOT YET APPLIED');
+console.log('  because the prototype has no FLOOR and the FLOOR is the only thing here that catches');
+console.log('  the aliased shape.');
 console.log('  NOT CHECKED: a cure that hands `launchTurn` a callback defined elsewhere reads as');
 console.log('  BARE (the call must be lexically inside the wrapper\'s parens), and an aliased call');
 console.log('  reads as nothing at all. All limits are in this file\'s docblock.');
