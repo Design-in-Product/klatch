@@ -45,7 +45,17 @@ import { describe, it, expect, vi, afterAll } from 'vitest';
 const row = { id: 'u665-row', content: '', status: 'streaming' };
 
 const updateMessage = vi.fn();
-const getMessage = vi.fn(() => row);
+// `_id` is declared only so the mock's TYPE accepts the argument the `vi.mock` factory just below
+// passes it. Without it, `npx tsc` reports TS2554 "Expected 0 arguments, but got 1" at that call —
+// a real defect, found by Theseus in `unit-669` §4 and reproduced here under my own flags.
+//
+// This edit lands on a PUBLISHED instrument, which normally rewrites a reading. It does not here, and
+// that is measured rather than argued: `unit-670` re-drove this file before and after, and the row
+// block is byte-identical. Vitest transpiles through esbuild, which ERASES annotations without
+// checking them, so `_id` cannot reach the runtime these rows grade. The unit's A3 arm proves the
+// comparison can report a difference, by planting a runtime-visible edit and watching the rows move.
+// `captures/P3-held.out` is left exactly as published — it is still the 12-21 reading.
+const getMessage = vi.fn((_id: string) => row);
 
 vi.mock('../../../packages/server/src/db/queries.js', () => ({
   getMessage: (id: string) => getMessage(id),

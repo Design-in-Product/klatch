@@ -1,0 +1,44 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/xian/Development/klatch-worktrees/daedalus/packages/server[39m
+
+[90mstderr[2m | ../../docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts[2m > [22m[2munit-665 P3 — does statement position behind a control-flow head drop the rejection?[2m > [22m[2mP3a CONTROL (known positive): the live concise form is held
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: u665 setup region threw
+    at rejectingStreamer [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:69:9[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:121:32
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:121:7
+    at inWindow [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:101:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:120:21
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+
+[90mstderr[2m | ../../docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts[2m > [22m[2munit-665 P3 — does statement position behind a control-flow head drop the rejection?[2m > [22m[2mP3c CONTROL (known negative, the discriminator): same `if`, value returned — must be HELD
+[22m[39m[launch-turn] turn failed before or outside its own error handling: Error: u665 setup region threw
+    at rejectingStreamer [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:69:9[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:141:28
+    at launchTurn [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mpackages/server/src/claude/launch-turn.ts:139:26[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:140:7
+    at inWindow [90m(/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:101:5[90m)[39m
+    at [90m/Users/xian/Development/klatch-worktrees/daedalus/[39mdocs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts:139:21
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:145:11
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:915:26
+    at [90mfile:///Users/xian/Development/klatch-worktrees/daedalus/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1243:20
+    at new Promise (<anonymous>)
+
+[90mstdout[2m | ../../docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts
+[22m[39mU665P3 ROW  P3a-concise    listener=true failRan=true  escaped=null  update=["u665-row","Could not start this reply: u665 setup region threw","error"]
+U665P3 ROW  P3b-if-guard   listener=true failRan=false escaped=u665 setup region threw  update=null
+U665P3 ROW  P3c-if-return  listener=true failRan=true  escaped=null  update=["u665-row","Could not start this reply: u665 setup region threw","error"]
+U665P3 ROW  P3d-else       listener=true failRan=false escaped=u665 setup region threw  update=null
+U665P3 VERDICT LINE  P3a=HELD (control, must be HELD) · P3b=UNHELD · P3c=HELD (control, must be HELD) · P3d=UNHELD · listeners 4/4
+U665P3 CLAIMS  P3b failRan=false escaped=NON-NULL · P3d failRan=false escaped=NON-NULL
+
+ [32m✓[39m ../../docs/research/unit-665canaclosingparenjointhestatementpositionkey-2026-12-21/held665.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 17:24:54
+[2m   Duration [22m 212ms[2m (transform 75ms, setup 54ms, import 38ms, tests 20ms, environment 0ms)[22m
+

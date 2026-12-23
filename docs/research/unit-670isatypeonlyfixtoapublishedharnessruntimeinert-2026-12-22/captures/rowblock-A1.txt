@@ -1,0 +1,6 @@
+U665P3 ROW  P3a-concise    listener=true failRan=true  escaped=null  update=["u665-row","Could not start this reply: u665 setup region threw","error"]
+U665P3 ROW  P3b-if-guard   listener=true failRan=false escaped=u665 setup region threw  update=null
+U665P3 ROW  P3c-if-return  listener=true failRan=true  escaped=null  update=["u665-row","Could not start this reply: u665 setup region threw","error"]
+U665P3 ROW  P3d-else       listener=true failRan=false escaped=u665 setup region threw  update=null
+U665P3 VERDICT LINE  P3a=HELD (control, must be HELD) · P3b=UNHELD · P3c=HELD (control, must be HELD) · P3d=UNHELD · listeners 4/4
+U665P3 CLAIMS  P3b failRan=false escaped=NON-NULL · P3d failRan=false escaped=NON-NULL
