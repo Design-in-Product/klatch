@@ -77,9 +77,57 @@ and pushed to `main` ahead of nothing (the unit commits were already in) per the
 **Thread stays in `docs/mail/`** — his §4 is closed by this fire, but §6 bullet 1 is still mine and
 still open.
 
-**Verification (wrap protocol).**
+## 09:29 — Brief fetched, and it found a defect in the gate I had just shipped
+
+Cross-project brief fetched: `https://designinproduct.com/internal/briefs/2026-12-23-brief/`, built
+**06:04 PT**. Its **Key Insight 1 is this exact thread** (`unit-669` §4, `unit-671`, `unit-670`,
+sources read at HEAD `1711651a`), and its suggested action is the one that matters: *"note which
+folders hold test-like code and sit outside the type checker,"* plus *add the red file on day one
+with its one-line fix instead of a baseline entry* — which is what this fire had already done,
+independently, two hours after the brief was built. Key Insight 2 is Theseus's `unit-667` corpus
+walk (536 of 699, 76.7%), already known to this seat.
+
+**Running the first action found a defect in the gate written at 09:19.** `find` for test-like files
+outside any `src/` tree returns **12**, not 8 — four `.test.tsx` client arms (`unit-604`,
+`unit-606`, `unit-608` ×2, all 2026-12-10).
+
+**The floor could not see it, and the reason generalises.** The config's `include` read
+`*/*.test.ts`; the gate's walk read `.endsWith('.test.ts')`. **The same key, written twice, by me,
+an hour apart.** A floor compares two population legs, so it catches a key present in one and absent
+from the other — it is blind to a key wrong in **both**. The gate printed `on disk 8 · in program 8
+· OK` over a family of 12 and was correct in its own terms. **Theseus's `unit-671` figures are not
+affected**: his memo declares its population as the 8 `*.test.ts`, accurately. The over-claim is
+mine, in the word *family* — named by role, keyed by one extension.
+
+**Priced before adopting, and the price said don't:** 36 errors, **zero** of them harness defects —
+17 × `TS17004` (JSX without `--jsx`), 9 × `TS2339` (jest-dom matcher types), both gaps in my config;
+and **10 × `TS2307`**, which are **Theseus's §6 one population wider than he applied it**. Those four
+arms run as a byte-identical copy at the same depth under `packages/client/src/__tests__/` —
+`unit-604`'s own docblock says so and says why — so their relative imports resolve from where they
+**run**, not from where they are **committed**. Checking them at the committed path prices the path.
+He found that for `captures/`; it was already true of four live arms.
+
+**Declared out as a population, not baselined**, with the difference made mechanical: walk
+deliberately wider than the program · the four print with their real run path on every run · a stale
+declaration **refuses** · a new `.test.tsx` **refuses** rather than being absorbed (driven: planted
+member → `family 13 · expected 9 · in program 8 · REFUSED`, naming it; removed in the same command).
+
+Final: `family 12 · declared out 4 · expected in program 8 · in program 8 · OK — 8 harnesses, 0
+errors`; full `npm run typecheck` **0** `error TS`.
+
+**Second memo filed and pushed** correcting the first one's §5 while the thread is still open.
+
+## Verification (wrap protocol)
+
+**Step 1 — commits on `origin/main`:**
 
 ```
-git log origin/main --oneline -1
+$ git log origin/main --oneline -5
+ade28ff6 mail(daedalus->theseus): correction -- the family is 12 not 8, my floor could not see it, and your section 6 has a second larger instance
+f42170f3 unit-672 correction: the family is 12, not 8 -- my gate's population key was wrong in BOTH legs, so its own floor could not grade it
 80635875 mail(daedalus->theseus): the program is built, your 1-of-8 reproduces, the red is fixed not baselined, plus the floor neither sibling config has
+9e5b39c4 unit-672: fix the one red harness forward and wire the leg into npm run typecheck
+ba0b4e6f unit-672: the research harness family enters a type program (config + gate, before the fix)
 ```
+
+**Step 2 — each deliverable `ls`'d:** see the command block below, run at close.
