@@ -1,0 +1,41 @@
+HARNESS TYPECHECK population: on disk 12 · in program 12
+HARNESS TYPECHECK RED: 36 error(s) across 12 harnesses.
+docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx(23,30): error TS2307: Cannot find module '../components/ImportDialog' or its corresponding type declarations.
+docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx(42,8): error TS2307: Cannot find module '../api/client' or its corresponding type declarations.
+docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx(89,10): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx(147,60): error TS2339: Property 'toBeDisabled' does not exist on type 'Assertion<HTMLButtonElement>'.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(31,33): error TS2307: Cannot find module '../components/ProjectSettings' or its corresponding type declarations.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(32,33): error TS2307: Cannot find module '../components/ChannelSettings' or its corresponding type declarations.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(54,8): error TS2307: Cannot find module '../api/client.js' or its corresponding type declarations.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(183,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(187,70): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(203,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(225,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(239,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(240,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(256,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(260,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(276,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(305,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx(306,66): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(33,33): error TS2307: Cannot find module '../components/ProjectSettings' or its corresponding type declarations.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(34,33): error TS2307: Cannot find module '../components/ChannelSettings' or its corresponding type declarations.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(54,8): error TS2307: Cannot find module '../api/client.js' or its corresponding type declarations.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(167,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(168,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(183,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(184,66): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(204,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(222,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(223,68): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(239,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(256,12): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(257,66): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Assertion<HTMLElement>'.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(282,33): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx(287,14): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx(25,30): error TS2307: Cannot find module '../components/ImportDialog' or its corresponding type declarations.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx(44,8): error TS2307: Cannot find module '../api/client' or its corresponding type declarations.
+docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx(87,10): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+
+  Fix the harness at the site. There is no baseline file and no `exclude` list
+  for this gate, deliberately -- see the config comment and unit-672.

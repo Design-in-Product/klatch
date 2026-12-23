@@ -79,5 +79,42 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
+  // ── The `.test.tsx` four, and why they are NOT in this program ──────────────
+  //
+  // This config's first draft was `*/*.test.ts` only, and the gate beside it walked the filesystem
+  // for that same single suffix — so both population legs were blind identically, the floor was
+  // comparing two readers that share a key, and the gate printed "8 harnesses, 0 errors" over a
+  // family with **12** members. Found the same fire, by the cross-pollination brief's own
+  // suggested action ("note which folders hold test-like code and sit outside the type checker")
+  // rather than by the floor, which could not see it.
+  //
+  // Then the widening was PRICED before being adopted, and the price says don't: **36 errors
+  // across the 4 files, and ZERO of them are defects in the harnesses.**
+  // `captures/widened-tsx-price.out`, broken down by code:
+  //
+  //   17 × TS17004  JSX without `--jsx`           — a missing option in THIS config
+  //   10 × TS2307   cannot find '../components/…' — a property of where the file SITS
+  //    9 × TS2339   `toBeInTheDocument` etc.      — jest-dom matcher types, absent from this config
+  //
+  // The TS2307s are the decisive ten, and they are `unit-671` §6's finding one population wider
+  // than Theseus applied it. These four arms are written to run as a **byte-identical copy at the
+  // same directory depth** under `packages/client/src/__tests__/` — `unit-604`'s own docblock says
+  // so and says why ("Same depth is the point: every relative import below resolves identically
+  // from either location"), because the client vitest config is rooted at `packages/client` and
+  // cannot collect a file under `docs/`. So `../components/ImportDialog` resolves from where they
+  // RUN and not from where they are COMMITTED. Checking them here would price the committed path,
+  // which is precisely the inflated historical figure his §6 warned the `git show` route produces.
+  //
+  // So they are declared out of the program **as a population**, with that measurement attached —
+  // which is a different act from a baseline and the distinction is the whole point of this gate.
+  // A baseline says "this file has a defect we are not fixing." This says "this file's imports do
+  // not resolve from the path it lives at, so a reading taken here is a reading of the path." The
+  // four are enumerated in `scripts/verify-harness-typecheck.mjs` (`EXTERNAL_RUN_PATH`), printed
+  // on every run so the exclusion is visible rather than silent, and a NEW `.test.tsx` that is not
+  // on that list makes the gate REFUSE rather than being absorbed quietly.
+  //
+  // Checking them properly is a real item and is named, not buried: it needs a config rooted where
+  // they run (`jsx`, the client's `lib`, and `@testing-library/jest-dom` types), which is a second
+  // program over a second population, not an `include` line here.
   "include": ["*/*.test.ts"]
 }

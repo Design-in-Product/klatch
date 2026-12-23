@@ -185,6 +185,22 @@ This record had not been appended to since March; this entry is added because th
 **Decision**: The API-native route (a custom UI over the API) is parked behind the pilot's result, but stays open as a learning track.
 **Rationale**: xian's two stated barriers, same session: API use costs more than Claude Code (credits offset this for now), and each participating agent would have to run through the API, which none do today, so it would start as a one-role pilot. The 2026-12-11 Managed Agents smoke test showed a hosted agent can push to this repo.
 
+### 2026-12-23: Research harnesses enter a type program, and the one existing defect is fixed rather than baselined
+
+**Decision**: `docs/research/<unit>/*.test.ts` — the research harness family — is checked by a third `tsc -p`, `docs/research/tsconfig.harness.json`, driven through `scripts/verify-harness-typecheck.mjs` as `npm run typecheck:harness` inside `npm run typecheck`. No `exclude` list and no baseline file.
+
+**Rationale**: `packages/server/tsconfig.json` is `include: ["src"]`, and every harness since `unit-477` lives under `docs/research/` on purpose, so a research arm is not mistaken for a shipped test. The price of that placement was that none of them had ever been in a type program: `npm run typecheck` reported 0 for this family by not reading it. **This is the third population in this repo found covered by nothing**, and the previous two are recorded in the comments of the two sibling configs — the probes (Round 279) and `scripts/lib/*.mjs` (Round 466). Both name the same cause in the same words, *"a step that only happens when someone remembers."* The cure chosen both times was to widen the program; this is that cure a third time, not a new idea.
+
+**Why this was carried behind a blocker for a day, and what lifted it**: the deferral said switching the leg on "turns a green leg red for any harness carrying an existing defect, a policy call about published instruments." That sentence is true of a family with one defect and of a family with eight, and those are different questions — the blocker covered more than what was actually missing, which is a shape this project has a standing rule against. What was missing was a number, and Theseus's `unit-671` measured it: **1 of 8 harnesses carried an error**, one `TS2554`, with the whole-program leg reporting **zero** errors outside the population. One row with a known cause is not a policy call.
+
+**Decision**: the one red harness (`unit-663…/held.test.ts`) was fixed forward at the site, with the identical spelling already applied to the two files that copied the construction from it.
+**Rationale**: Theseus's ask in place of an exemption — "a baseline entry written on day one is the one still sitting there in six months." The day-one red was driven and captured against the committed config first, so the red is a reading of the tree rather than a state that never existed. Editing a published harness was checked rather than assumed safe: the file was re-driven under its own vitest config and its graded rows came back byte-identical, because Vitest transpiles through esbuild, which erases annotations without checking them.
+
+**Decision**: this gate carries a floor; the two sibling configs do not.
+**Rationale**: a bare `tsc -p` whose `include` glob stops matching prints nothing and exits 0 — the same hazard `verify-launch-turn-reach.mjs` carries a FLOOR for, in its own words, *"a dead reader prints the same `BARE 0` as a clean tree."* This family is the most exposed of the three, because its population is one hand-made directory per unit. The gate reads the population from the filesystem and from `tsc --listFilesOnly` and **refuses (exit 2) on disagreement rather than publishing an error count**. Driven, not argued: under a deliberately narrowed glob the gate refuses and names the 6 missing files, while a bare `tsc -p` over the same config **exits 0 silently with the only red harness outside the program** (`docs/research/unit-672theharnessfamilyentersatypeprogram-2026-12-23/captures/`).
+
+**Carried, named rather than implied**: the two sibling configs under `scripts/` still have no floor. Whether to give them one is a separate change over a different population and is not claimed here.
+
 ## Data Isolation Note
 
 Klatch, claude.ai, and Claude Code are three completely independent systems:

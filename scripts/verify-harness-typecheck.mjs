@@ -53,6 +53,42 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const researchDir = path.join(repoRoot, 'docs', 'research');
 const configPath = path.join(researchDir, 'tsconfig.harness.json');
 
+/**
+ * The family's extensions, as a FAMILY -- deliberately wider than the config's `include`.
+ *
+ * The first draft of this gate read `.test.ts` alone and so did the config, so both population legs
+ * were blind identically: the gate reported "8 harnesses" over a family with 12 members and the
+ * floor could not see it, because a floor built from two readers that share a key cannot catch that
+ * key being wrong. The walk is now the wider of the two on purpose, and the difference between it
+ * and the program is accounted for explicitly below rather than being the gap it was.
+ */
+const HARNESS_SUFFIXES = ['.test.ts', '.test.tsx'];
+
+/**
+ * Harnesses that run from a COPY at a different path than the one they are committed at, and are
+ * therefore outside this program as a population -- not as a baseline.
+ *
+ * The distinction is the point of this gate. A baseline says "this file has a defect we are not
+ * fixing." This says "this file's relative imports do not resolve from the path it lives at, so any
+ * reading taken here is a reading of the path." That is `unit-671` §6's finding (a copy one
+ * directory off its original gains a TS2307 that belongs to the copy's location) applied one
+ * population wider than it was found in.
+ *
+ * Measured before being declared, rather than assumed: putting these four in cost 36 errors, of
+ * which 17 were JSX-without-`--jsx`, 9 were absent jest-dom matcher types, and 10 were exactly the
+ * unresolvable `../components/…` imports described above. ZERO were defects in the harnesses.
+ * `docs/research/unit-672…/captures/widened-tsx-price.out`.
+ *
+ * Each entry carries the path it actually runs from. Checking them for real needs a second config
+ * rooted there; that item is named in unit-672 §7 and is not claimed by this gate.
+ */
+const EXTERNAL_RUN_PATH = new Map([
+  ['docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx', 'packages/client/src/__tests__/'],
+  ['docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx', 'packages/client/src/__tests__/'],
+  ['docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx', 'packages/client/src/__tests__/'],
+  ['docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx', 'packages/client/src/__tests__/'],
+]);
+
 /** Population leg 1: the filesystem, exactly one level under docs/research/. */
 function walkPopulation() {
   const found = [];
@@ -61,7 +97,10 @@ function walkPopulation() {
     const unitDir = path.join(researchDir, entry.name);
     for (const file of fs.readdirSync(unitDir, { withFileTypes: true })) {
       // Only files, only directly here -- `captures/` is a directory and is never descended into.
-      if (file.isFile() && file.name.endsWith('.test.ts')) {
+      // BOTH extensions: see the config's `include` comment. This walk read `.test.ts` alone in its
+      // first draft, matching the config's first draft, so the two legs were blind identically and
+      // the floor compared two readers sharing one defect.
+      if (file.isFile() && HARNESS_SUFFIXES.some((s) => file.name.endsWith(s))) {
         found.push(path.relative(repoRoot, path.join(unitDir, file.name)));
       }
     }
@@ -83,7 +122,10 @@ function programFiles() {
     // not a type error. Surface its text rather than swallowing it into an empty set, which would
     // read as "the program contains nothing" and refuse for the wrong reason.
     out = `${err.stdout ?? ''}${err.stderr ?? ''}`;
-    if (!out.includes('.test.ts')) {
+    // `.test.ts` is a substring of `.test.tsx`, so this one test covers both suffixes -- stated
+    // rather than left to be noticed, because relying on that silently is how the suffix bug above
+    // would come back.
+    if (!HARNESS_SUFFIXES.some((s) => out.includes(s))) {
       console.error('HARNESS TYPECHECK REFUSED: `tsc --listFilesOnly` failed before listing any');
       console.error('  harness file. Its output follows; this is a config error, not a type error.');
       console.error(out.trim());
@@ -95,17 +137,43 @@ function programFiles() {
     .map((l) => l.trim())
     .filter(Boolean)
     .map((l) => (path.isAbsolute(l) ? path.relative(repoRoot, l) : l))
-    .filter((l) => l.startsWith(path.join('docs', 'research')) && l.endsWith('.test.ts'))
+    .filter(
+      (l) =>
+        l.startsWith(path.join('docs', 'research')) &&
+        HARNESS_SUFFIXES.some((s) => l.endsWith(s))
+    )
     .sort();
 }
 
-const onDisk = walkPopulation();
+const family = walkPopulation();
 const inProgram = programFiles();
+
+// The declared-out set, intersected with what is actually on disk -- so a stale entry (a unit
+// directory deleted or renamed) shows up as a disagreement rather than silently padding the maths.
+const declaredOut = family.filter((f) => EXTERNAL_RUN_PATH.has(f));
+const staleDeclarations = [...EXTERNAL_RUN_PATH.keys()].filter((f) => !family.includes(f));
+const onDisk = family.filter((f) => !EXTERNAL_RUN_PATH.has(f));
 
 const missingFromProgram = onDisk.filter((f) => !inProgram.includes(f));
 const missingFromDisk = inProgram.filter((f) => !onDisk.includes(f));
 
-console.log(`HARNESS TYPECHECK population: on disk ${onDisk.length} · in program ${inProgram.length}`);
+console.log(
+  `HARNESS TYPECHECK population: family ${family.length} · declared out ${declaredOut.length} · expected in program ${onDisk.length} · in program ${inProgram.length}`
+);
+// Printed every run, green or red: an exclusion nobody sees is the baseline this gate exists to
+// avoid becoming.
+for (const f of declaredOut) {
+  console.log(`  declared OUT (runs from ${EXTERNAL_RUN_PATH.get(f)}, imports do not resolve here): ${f}`);
+}
+
+if (staleDeclarations.length) {
+  console.error('HARNESS TYPECHECK REFUSED: a declared-out entry is not on disk.');
+  for (const f of staleDeclarations) console.error(`  declared out but NOT found: ${f}`);
+  console.error('');
+  console.error('  Remove the stale entry from EXTERNAL_RUN_PATH, or restore the file. A declared');
+  console.error('  exclusion over a file that no longer exists is an exclusion nobody is checking.');
+  process.exit(2);
+}
 
 if (missingFromProgram.length || missingFromDisk.length) {
   console.error('HARNESS TYPECHECK REFUSED: population disagreement, no error count published.');
