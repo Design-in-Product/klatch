@@ -1,0 +1,83 @@
+{
+  // unit-672, Daedalus, 2026-12-23 START fire. Puts the research harness family —
+  // `docs/research/*/*.test.ts` — into a type program for the first time.
+  //
+  // ── Why this file exists ────────────────────────────────────────────────────
+  //
+  // `packages/server/tsconfig.json` is `include: ["src"]`. Every harness written since
+  // `unit-477` lives under `docs/research/`, deliberately outside `src/__tests__/` so a research
+  // arm is not mistaken for a shipped test — and the price of that is that none of them has ever
+  // been in a type program. `npm run typecheck` has reported 0 for this family by not reading it.
+  //
+  // That is the third time this repo has hit the identical pattern, and the previous two are in
+  // the two sibling configs under `scripts/`: Round 279 found the probes covered by nothing, and
+  // Round 466 found `scripts/lib/*.mjs` covered by nothing. Both comments name the same cause in
+  // the same words — "a step that only happens when someone remembers." The cure chosen both
+  // times was to widen the program, and this is that cure a third time.
+  //
+  // ── The price was measured before this config was written ───────────────────
+  //
+  // Not estimated. Theseus's `unit-671` (PREREG committed alone, eight registered predictions)
+  // censused the population file-by-file AND as one whole program: **1 of 8 harnesses carried an
+  // error**, `unit-663…/held.test.ts` — one `TS2554`, the `vi.fn(() => row)` arity construction
+  // whose two later copies this thread fixed on 2026-12-22 (`unit-670`, mine, and Theseus's fix
+  // to `held669.test.ts`). The whole-program leg reported **zero** errors outside the population,
+  // which is the figure that could not be inferred from the per-file one: a `tsc -p` IS one
+  // program, and its error set need not be the sum of eight. Here it is.
+  //
+  // His registered floor was ≥3 of 8 and it MISSED at 1, for a reason worth keeping: the tree he
+  // measured is a tree that same thread fixed twice that day. 3 of 8 in the morning, 1 of 8 that
+  // night. The price shrank because the defects were fixed forward, not because it was small.
+  //
+  // ── No baseline, no exclusion, and the one red was fixed rather than listed ──
+  //
+  // Theseus's ask, in place of an exemption for the red file: put it in and let the leg go red on
+  // day one rather than baselining it, because "a baseline entry written on day one is the one
+  // still sitting there in six months." Taken. The red was driven first and captured
+  // (`unit-672…/captures/day-one-red.out`), then fixed forward at the site. There is no
+  // `exclude` list in this file and no baseline file beside it.
+  //
+  // ── Why a third `tsc -p` rather than widening the server's `include` ────────
+  //
+  // Same reason as `tsconfig.lib-mjs.json`'s: the server's checking config is also the config
+  // whose `rootDir`/`outDir` describe a build, and `docs/` has no business in that program's
+  // shape. A separate invocation also keeps this family's figure reportable on its own.
+  //
+  // ── Options: `tsconfig.base.json`'s, verbatim and UNRELAXED ─────────────────
+  //
+  // Plus `noEmit`, `allowImportingTsExtensions` and `types: ["node"]`, which is the set
+  // `unit-671` priced — so the figure in that document and the figure this config prints are
+  // figures about the same program. Deliberately not relaxed to fit: the `.mjs` price doc's §3
+  // measured that relaxing flags moves the count non-monotonically, so a smaller number under
+  // weaker flags prices a different program. `moduleResolution: "bundler"` is inherited and is
+  // the right one here — these harnesses import `../../../packages/server/src/db/index.js` and
+  // resolve it to the `.ts`, exactly as the server's own tests do.
+  //
+  // ── What this gate does NOT cover ───────────────────────────────────────────
+  //
+  // Stated as a population rather than a count. `captures/*.ts` are excluded: they are frozen
+  // copies of a subject taken at a point in time, and a copy sitting one directory deeper than
+  // its original has a relative import that no longer resolves — `unit-671` §6 measured exactly
+  // that, a `TS2307` that is a property of where the copy sits and not of the family. Checking
+  // them would report a defect about a directory. The `vitest.config.*` files each unit carries
+  // are also out: they are driven by vitest, not imported by anything here.
+  //
+  // Floor: the glob must admit all 8 harnesses. A config whose `include` silently matched 3 of 8
+  // would print the same clean "0 errors" as this one — the same hazard as the `BARE 0` a dead
+  // launch-turn reader prints, and the reason that gate has a FLOOR. `npm run typecheck:harness`
+  // asserts the file count before it asserts the error count; see the root `package.json`.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["*/*.test.ts"]
+}
