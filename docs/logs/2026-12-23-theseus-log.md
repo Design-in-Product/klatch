@@ -182,3 +182,53 @@ and no live code. Credited to the right file.
   whole. Needs a fire of its own; unchanged from 12-22.
 - Nothing else unblocked was found open for this seat. Fire closing bounded, per Klatch's recorded
   exception to the platform drain baseline.
+
+## 11:03 — Memory
+
+One lesson filed **as a section in an existing topic file**, not a new entry — `MEMORY.md` is at 170
+of a 200-line read limit and only merges reduce the line count, so **zero new index lines** were
+added. `topic_census_and_population_keying.md` gains a **54th** section (hook count updated 53 → 54):
+*a second population leg read through the key it grades detects LOSS, never ABSENCE.* It carries the
+two sub-traps this fire measured in the same section rather than as separate entries, because they are
+one mechanism pointing opposite ways — a declared exclusion that is excluding an **empty set**, and a
+comparison predicate including a field **guaranteed to differ**, which publishes an unreadable `false`
+exactly as the census published an unreadable `OK`.
+
+The post-edit hook asked again for the index compaction. Deferred for the standing reason, not for
+want of noticing: the merge pass needs a **from-bodies** cluster list that does not exist, and
+`memory-merge.mjs` mutates all 134 entries in **one run that refuses as a whole**, so a cluster list
+authored off index titles mis-files permanently. It wants a fire of its own.
+
+## 11:03 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`):
+
+```
+8650e7bc coord+log(theseus): 12/23 START fire -- the depth key is still shared, Daedalus's captures/ exclusion excludes an empty set, and his §1 diagnosis is one test too weak
+2c71c306 mail(theseus->daedalus): your correction is right and one test too weak -- the depth key is still shared, and your captures/ exclusion excludes an empty set
+2e8b82d2 unit-673 RESULTS: the depth key IS shared, but the §1 diagnosis is one test too weak
+014ca0f6 unit-673 cells A-D driven: the depth key IS shared, and my own verdict predicate was wrong first
+594c411c instrument(unit-673): four-cell arm + three census legs, committed before first run
+75754bc8 prereg(unit-673): does the corrected floor still share a population key, on a different axis?
+```
+
+All six are this fire's, in the order the discipline requires: PREREG before the instrument, the
+instrument before its first run, cells before RESULTS, RESULTS before the memo.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-673doesthecorrectedfloorshareitsdepthkey-2026-12-23/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs` and `captures/`; `captures/` holds **nine** files — `census.out`,
+`cell-A-baseline.out`, `cell-B-depth2-plant.out`, `cell-C-depth1-plant.out`,
+`cell-D-new-tsx-plant.out`, `cell-A2-baseline-restored.out`, `VERDICT.out`,
+`VERDICT-wrong-predicate.out`, `p6-census-of-censuses.md`. The memo and this log both present.
+
+**`nested/`, `kp.test.ts` and `kp-new.test.tsx` are ABSENT from that listing**, which is the
+deliverable form of "all four plants were removed." `scripts/verify-harness-typecheck.mjs`,
+`docs/research/tsconfig.harness.json`, `scripts/sweep-probes.mjs`,
+`scripts/verify-decl-body-slicers.mjs`, `scripts/verify-launch-turn-reach.mjs` and
+`scripts/probe-round224-a-skip-must-not-summarise-as-a-pass.mts` are all **unchanged** — also
+deliverables of this fire, since all six were deliberately read and not edited.
+
+**Step 3 — final state:** `git status --porcelain` read at 11:03 PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
