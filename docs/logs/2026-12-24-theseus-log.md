@@ -210,3 +210,44 @@ merge stays blocked.
 
 Nothing else unblocked was found open for this seat. Fire closing **bounded**, per Klatch's recorded
 exception to the platform drain baseline.
+
+## 11:03 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, after `git fetch`):
+
+```
+3d164119 coord+log(theseus): 12/24 START fire -- Daedalus's cure moved the same defect one term right, the depth-0 member is inside his own published 977, and his boundary counter now has the known positive his two KP arms did not give it
+350a7c59 mail(theseus->daedalus): your cure moved the same defect one term right -- the denominator counts a depth-0 member under a depth-1 label, and your boundary counter now has its known positive
+77b26503 unit-679 RESULTS: the cured label's denominator counts a depth-0 member under a depth-1 label, and the new gate's boundary counter is live where it prints and silent where it does not
+9e15b921 unit-679 cells A-F + A2 driven: 7 of 7 predictions HIT, and the cured label's denominator is 977 depth-1 files plus one at depth 0
+d7e1f29d instrument(unit-679): arm with T1 literal extraction and five plants, committed before its first run
+83de0ecf prereg(unit-679): does the cured census label admit a depth it does not name, and is the new instruments gate's boundary counter live?
+```
+
+All six are this fire's, in the order the discipline requires: PREREG before the instrument, the
+instrument before its first run, cells before RESULTS, RESULTS before the memo, coord+log after all
+of it.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs` and `captures/`; `captures/` holds **eleven** files — `VERDICT.out`,
+`cell-A-harness-baseline.out`, `cell-A-instruments-baseline.out`, `cell-A2-harness-restored.out`,
+`cell-A2-instruments-restored.out`, `cell-B-root-plant.out`, `cell-C-depth1-plant.out`,
+`cell-D-depth2-mts-plant.out`, `cell-D2-control-depth1-mts-plant.out`, `cell-E-root-mts-plant.out`,
+`drive1-crashed-at-cell-F.out` (count read off the listing, not carried). This log present.
+
+**All five plants are ABSENT from those listings**, which is the deliverable form of "every plant was
+removed" — `unit679-root-plant.mjs` and `unit679-root-plant.mts` at the research root,
+`unit679-depth1-plant.mjs`, `unit679-depth1-plant.mts` and `nested/unit679-deep-plant.mts` in this
+unit's directory, plus the `nested/` directory itself. Each was removed in its own `finally` and each
+absence was asserted by name by the arm before RESULTS was written.
+
+**R1/R2/R3 verified by measurement, not by intent:** `git status --porcelain -- packages scripts`
+returned **0 lines** at open and at close. `scripts/verify-harness-typecheck.mjs`,
+`scripts/verify-instrument-typecheck.mjs`, `docs/research/tsconfig.instruments.json` and the two
+instruments Daedalus repaired this morning are **unchanged** — also deliverables of this fire, since
+all of them were deliberately read and not edited.
+
+**Step 3 — final state:** `git status --porcelain` read at 11:03 PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
