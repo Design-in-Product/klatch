@@ -95,6 +95,67 @@
  * What the arm is worth today, stated plainly rather than overclaimed: the depth bucket and the
  * extension bucket are both **0** and were 0 before it was written. It grades a key; it did not
  * find a defect. `unit-673` §3 holds its own author to the same line and it applies here.
+ *
+ * ── CORRECTED, `unit-676`, 2026-12-23 STOP: the buckets above were fed by the key they grade ──
+ *
+ * The paragraph above is now false in the direction that matters, and Theseus's `unit-675` §4 found
+ * it by reading this file under a CONTENT key (does the file import `vitest`, or begin a line with
+ * `describe(`/`it(`/`test(`) rather than a name key. Two live members, both reproduced here before
+ * this paragraph was written:
+ *
+ *   (a) `unit-581suffix-2026-12-06/fixture-matchers.spec.mjs` — a real five-case vitest suite at
+ *       depth 1 whose suffix is `.spec.mjs`, a TENTH spelling. The nine-suffix walk never saw it,
+ *       so `extBreach` printed 0 while a file sat in exactly the condition `extBreach` refuses on.
+ *
+ *   (b) `unit-670…/captures/held665.PREACTION-baseline.ts` — a real TypeScript vitest harness (a
+ *       `describe` with four `it(` cases) under a `captures/` directory. Being OUT of the program
+ *       is correct and `unit-671` §6 is still the reason. The defect is HOW it is out:
+ *       `capturesOut` is fed by `walkBoundary()`, keyed on those same nine suffixes, so this file
+ *       was not in the bucket and not printed. The line read `depth-2+ under captures 0` with a
+ *       real frozen vitest harness sitting under a `captures/` directory. **Invisible, not
+ *       excluded** — which is the exact failure the sentence beside that print exists to forbid.
+ *
+ * The shape is this gate's own `unit-672` finding one layer in: a floor built from two readers that
+ * share a key cannot catch that key being wrong, and the arm written to escape that reproduced it
+ * INSIDE ITSELF by feeding a bucket from the key the bucket exists to grade. Measured, not argued:
+ * a name walk over SIXTEEN spellings returns 0 hits under any `captures/` segment; the content key
+ * returns 1. **No widening of a name key can reach (b).** That is why the repair below is a second
+ * reading and not a longer list.
+ *
+ * Three changes, and the one thing deliberately NOT changed:
+ *
+ *   1. The arm's name key is a regex over sixteen spellings (`test|spec` × eight extensions), not a
+ *      list of nine. (a) is now a boundary hit.
+ *   2. The depth-1-outside-the-population-key condition SPLITS, positively, by extension family.
+ *      TypeScript-family keeps refusing — a program could cover it. JS-family prints and does not
+ *      refuse, because `tsconfig.harness.json` sets neither `allowJs` nor `checkJs` (read off the
+ *      live config, and `tsc --listFilesOnly` does not list (a)), so no rename puts (a) in a
+ *      program and the cure is a priced config decision rather than a rename. Printed every run
+ *      with its members, which is the whole of what this bucket is for.
+ *   3. A SEPARATE content-keyed census at depth ≥ 2, printed with its members. Separate from the
+ *      five-bucket partition rather than a sixth bucket in it, because it reads a different key
+ *      and fusing two keys into one partition is how (b) happened.
+ *
+ *   NOT changed: no refusal is keyed on content, and the reason is measured rather than cautious.
+ *   Under THIS gate's key the depth-1 name-negative count is 1 today, and that one member is a
+ *   FALSE POSITIVE — Theseus's own `unit-675/arm.mjs`, which reproduces a vitest import inside a
+ *   template literal. (His own K1 returned 2 such false positives over the same tree; this key's
+ *   import pattern is end-anchored as well as line-anchored, which drops `unit-579…/
+ *   posthoc-tier-fixtures.mjs` at no recall cost — all 13 name-keyed members stay positive. The
+ *   difference is the anchoring, not the vocabulary, and it is reported to him rather than used to
+ *   claim the shape is closed: a template literal at column 0 still matches, including this unit's
+ *   own arm had it been written one indentation level out.)
+ *   He reports that against himself and measures it as unclosable by any column anchor:
+ *   "separating a vitest import from a template literal that reproduces one needs a parser, not a
+ *   regex." A content-keyed refusal would red this suite on another seat's instrument. Content
+ *   feeds VISIBILITY here and nothing else. Making it refuse needs the AST predicate named in
+ *   `unit-668` §6 — which is the third direction that item has now arrived from.
+ *
+ *   And still NOT closed, said here rather than left for the next reader to assume: a harness using
+ *   neither `vitest` nor those globals — a bare `node:assert` script, an `arm.mjs` printing its own
+ *   verdict line — is invisible to the content key exactly as `.spec.mjs` was to the name key.
+ *   Theseus registers that blindness in his own PREREG before his figures existed; it transfers
+ *   here unchanged. This closes one bucket's vacuity. It does not make the key complete.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -118,25 +179,44 @@ const configPath = path.join(researchDir, 'tsconfig.harness.json');
 const HARNESS_SUFFIXES = ['.test.ts', '.test.tsx'];
 
 /**
- * The boundary arm's suffix key -- NINE, deliberately wider than the population's two.
+ * The boundary arm's name key -- SIXTEEN spellings, deliberately wider than the population's two.
  *
- * This is Theseus's `unit-673` P4 key rather than one I invented, so the arm's reading and his
- * published census are readings of the same set. His walk over all nine at depth 1 returned
- * `.test.ts` 8, `.test.tsx` 4, and zero each for the other seven; 8 + 4 = 12 = the whole
- * population, which is what "the extension cure is complete" means and all it means. Complete is
- * a reading of today's tree, not a property of the key, which is why it is graded every run.
+ * `unit-674` spelled this as a list of NINE, taken from Theseus's `unit-673` P4 census so that the
+ * arm's reading and his published figures were readings of the same set. His `unit-675` §4(a) then
+ * found a real five-case vitest suite at depth 1 whose suffix is `.spec.mjs` -- a tenth spelling
+ * neither of us had written down -- sitting in exactly the condition `extBreach` refuses on while
+ * `extBreach` read 0. A LIST is wrong here for the reason a list is always wrong as a key over an
+ * open vocabulary: its completeness is a reading of the tree on the day it was typed.
+ *
+ * So: `test|spec` × the eight module extensions TypeScript and Node actually resolve. Sixteen
+ * spellings, generated rather than enumerated, which is the only form in which "the extension cure
+ * is complete" can be a property of the key rather than of today's directory listing.
+ *
+ * Its own limit, stated at the site: this is still a NAME key. A harness named without a
+ * `test`/`spec` infix is invisible to it at any width -- that is `unit-675` §4(b), and it is why
+ * the content census below exists rather than a longer regex.
  */
-const TEST_LIKE_SUFFIXES = [
-  '.test.ts',
-  '.test.tsx',
-  '.test.mts',
-  '.test.cts',
-  '.test.js',
-  '.test.jsx',
-  '.spec.ts',
-  '.spec.tsx',
-  '.spec.js',
-];
+const TEST_LIKE_NAME = /\.(test|spec)\.(c|m)?(j|t)sx?$/;
+
+/** The two extension families the depth-1 breach condition splits on. See the docblock, change 2. */
+const TS_FAMILY = /\.(c|m)?tsx?$/;
+const JS_FAMILY = /\.(c|m)?jsx?$/;
+
+/** Module extensions, for the content census's population. Every file it could ever read. */
+const MODULE_EXT = /\.(c|m)?(j|t)sx?$/;
+
+/**
+ * The content key -- `unit-675` §2's, not one I invented, and external to this repository: it is
+ * vitest's published API. Line-anchored on purpose, so a `*`-prefixed docblock line mentioning
+ * `describe(` does not match; the import is end-anchored too, which is what keeps an indented
+ * import inside an emitted fixture string out.
+ *
+ * Its measured cost is in the docblock and is not hidden here: it has a false-positive shape (a
+ * template literal reproducing a vitest import at column 0) that no anchor closes, which is why
+ * nothing keyed on it refuses.
+ */
+const VITEST_IMPORT = /^import[^\n]*from\s+['"]vitest['"];?\s*$/m;
+const SUITE_MARKER = /^(describe|it|test)\s*\(/m;
 
 /** The name that carries the frozen-copy exclusion. See the docblock's CORRECTED paragraph. */
 const CAPTURES_SEGMENT = 'captures';
@@ -186,7 +266,11 @@ function walkPopulation() {
 }
 
 /**
- * The boundary arm's walk: the WHOLE `docs/research/` tree, nine suffixes, no depth limit.
+ * The boundary arm's walk: the WHOLE `docs/research/` tree, no depth limit, under whichever name
+ * key is handed in -- `TEST_LIKE_NAME` (sixteen spellings) for the bucket partition, `MODULE_EXT`
+ * (every module extension) for the content census. Parameterised in `unit-676` rather than left
+ * hard-coded, so the two readings are visibly two keys over one walk instead of one key doing two
+ * jobs, which is the defect `unit-675` §4(b) found.
  *
  * Separate from `walkPopulation()` on purpose and not a replacement for it -- the population stays
  * one level (see the docblock). `node_modules` and `.git` are skipped; neither exists anywhere under
@@ -194,7 +278,7 @@ function walkPopulation() {
  * the skip is defensive rather than load-bearing, and it is named here rather than left as a silent
  * third exclusion.
  */
-function walkBoundary() {
+function walkBoundary(nameKey) {
   const hits = [];
   const stack = [researchDir];
   while (stack.length) {
@@ -206,12 +290,51 @@ function walkBoundary() {
       const abs = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (entry.name !== 'node_modules' && entry.name !== '.git') stack.push(abs);
-      } else if (entry.isFile() && TEST_LIKE_SUFFIXES.some((s) => entry.name.endsWith(s))) {
+      } else if (entry.isFile() && nameKey.test(entry.name)) {
         hits.push(path.relative(repoRoot, abs));
       }
     }
   }
   return hits.sort();
+}
+
+/** Depth, measured from `docs/research/`: `<unit>/<file>` is depth 1, two segments below it. */
+function placeOf(rel) {
+  const segs = path.relative(researchDir, path.join(repoRoot, rel)).split(path.sep);
+  return { deep: segs.length > 2, underCaptures: segs.slice(0, -1).includes(CAPTURES_SEGMENT) };
+}
+
+/**
+ * The content census -- `unit-675` §4(b)'s repair, and the ONLY reading here that is not keyed on a
+ * filename.
+ *
+ * Reads every module-extension file under `docs/research/` and asks whether it is a vitest harness
+ * by content. Deliberately NOT merged into the bucket partition above: that partition is keyed on a
+ * name and a hit in it is a classification; this is a second reading under a second key, and fusing
+ * the two is precisely how the `captures/` bucket came to be fed by the key it exists to grade.
+ *
+ * Reported at two depths, for two different reasons:
+ *   - depth >= 2 WITH MEMBERS NAMED. This is the repair. A real frozen harness under `captures/` is
+ *     now printed by name on every run, and one at depth >= 2 OUTSIDE `captures/` is printed too --
+ *     the second is the genuinely dangerous case (invisible AND not named out), and it is 0 today.
+ *   - depth 1, COUNT ONLY, and the count is not a finding. Every depth-1 name-negative
+ *     content-positive measured so far is an INSTRUMENT that emits harness source as a string,
+ *     not a harness -- 1 of 1 under this key today (`unit-675/arm.mjs`), 2 of 2 under Theseus's
+ *     own wider K1. Naming them every run would train a reader to skip the line that carries the
+ *     real members. The count is here so the key is visibly live rather than silently dead, which
+ *     is the whole lesson of the bucket this census replaces.
+ */
+function contentCensus() {
+  const deep = [];
+  let depthOneNameNegative = 0;
+  for (const rel of walkBoundary(MODULE_EXT)) {
+    const src = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+    if (!VITEST_IMPORT.test(src) && !SUITE_MARKER.test(src)) continue;
+    const place = placeOf(rel);
+    if (place.deep) deep.push({ rel, underCaptures: place.underCaptures });
+    else if (!TEST_LIKE_NAME.test(path.basename(rel))) depthOneNameNegative += 1;
+  }
+  return { deep, depthOneNameNegative };
 }
 
 /** Population leg 2: the compiler's own file list. */
@@ -280,23 +403,27 @@ for (const f of declaredOut) {
 // No fall-through. Each condition is written positively, and a hit that matches zero or two of
 // them is a refusal in its own right -- a terminal bucket reached by falling through absorbs every
 // blindness upstream of it, which is how this gate's own population key went wrong twice.
-const boundaryHits = walkBoundary();
+const boundaryHits = walkBoundary(TEST_LIKE_NAME);
 const inPopulation = [];
 const extBreach = [];
+const jsFamilyOut = [];
 const capturesOut = [];
 const depthBreach = [];
 const unclassified = [];
 
 for (const rel of boundaryHits) {
-  const segs = path.relative(researchDir, path.join(repoRoot, rel)).split(path.sep);
-  // `docs/research/<unit>/<file>` is depth 1: two segments below researchDir.
-  const deep = segs.length > 2;
-  const underCaptures = segs.slice(0, -1).includes(CAPTURES_SEGMENT);
+  const { deep, underCaptures } = placeOf(rel);
   const harnessSuffix = HARNESS_SUFFIXES.some((s) => rel.endsWith(s));
+  // Written as two positive tests rather than one and its negation: a hit whose extension is in
+  // NEITHER family matches zero buckets and refuses below, which is the only way the sixteen-spelling
+  // regex and these two can be caught disagreeing.
+  const tsFamily = TS_FAMILY.test(rel);
+  const jsFamily = JS_FAMILY.test(rel);
 
   const buckets = [
     [!deep && harnessSuffix, inPopulation],
-    [!deep && !harnessSuffix, extBreach],
+    [!deep && !harnessSuffix && tsFamily, extBreach],
+    [!deep && !harnessSuffix && jsFamily, jsFamilyOut],
     [deep && underCaptures, capturesOut],
     [deep && !underCaptures, depthBreach],
   ].filter(([cond]) => cond);
@@ -305,13 +432,46 @@ for (const rel of boundaryHits) {
   else unclassified.push(`${rel} (matched ${buckets.length} buckets)`);
 }
 
+const census = contentCensus();
+const censusOutsideCaptures = census.deep.filter((e) => !e.underCaptures);
+
 console.log(
-  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${capturesOut.length} · depth-1 outside the suffix set ${extBreach.length}`
+  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${capturesOut.length} · depth-1 outside the suffix set ${extBreach.length} · depth-1 JS-family out ${jsFamilyOut.length}`
 );
 // Printed every run at its current value, including when it is zero -- a boundary arm whose reading
 // is invisible while it reads 0 is the same silent exclusion the declared-OUT block exists to avoid.
+// `unit-676`: that sentence was true and this bucket did not honour it, because it was fed by the
+// nine-suffix name key. The census line below is the reading that does.
 for (const f of capturesOut) {
   console.log(`  boundary — frozen copy, excluded BY NAME (a '${CAPTURES_SEGMENT}' path segment), not by depth: ${f}`);
+}
+for (const f of jsFamilyOut) {
+  console.log(
+    `  boundary — depth-1 test-like, JS-family extension: ${f}` +
+      ` (NO type program covers it: tsconfig.harness.json sets neither allowJs nor checkJs — a priced config decision, not a rename)`
+  );
+}
+console.log(
+  `HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ ${census.deep.length}` +
+    ` (under captures ${census.deep.length - censusOutsideCaptures.length} · outside ${censusOutsideCaptures.length})` +
+    ` · depth-1 name-negative ${census.depthOneNameNegative} (instruments; not a finding — see the docblock)`
+);
+for (const e of census.deep) {
+  console.log(
+    `  census — real vitest harness by content, name-negative to EVERY suffix key: ${e.rel}` +
+      (e.underCaptures ? " (under 'captures/': correctly out of the program, now VISIBLY out)" : ' (NOT under captures/: read the next line)')
+  );
+}
+if (censusOutsideCaptures.length) {
+  console.log(
+    '  census — the line above is the dangerous case: a real harness at depth 2+ that is in neither'
+  );
+  console.log(
+    '  population leg AND is not named out. It is NOT a refusal here (no refusal in this gate is keyed'
+  );
+  console.log(
+    '  on content — see the docblock) and it wants the AST predicate from unit-668 §6 to become one.'
+  );
 }
 
 if (unclassified.length) {
@@ -346,13 +506,16 @@ if (depthBreach.length) {
 }
 
 if (extBreach.length) {
-  console.error('HARNESS TYPECHECK REFUSED: depth-1 test-like file(s) outside HARNESS_SUFFIXES, no error count published.');
+  console.error('HARNESS TYPECHECK REFUSED: depth-1 TypeScript-family test-like file(s) outside HARNESS_SUFFIXES, no error count published.');
   for (const f of extBreach) console.error(`  depth 1, suffix outside the population key: ${f}`);
   console.error('');
-  console.error(`  The population key is ${HARNESS_SUFFIXES.join(', ')}; the boundary arm walks nine.`);
-  console.error('  A file in the gap is in neither population leg. Rename it to a key suffix, or widen');
-  console.error('  HARNESS_SUFFIXES and the config `include` TOGETHER and price the widening first --');
-  console.error('  unit-672 priced the `.test.tsx` widening at 36 errors, zero of them harness defects.');
+  console.error(`  The population key is ${HARNESS_SUFFIXES.join(', ')}; the boundary arm's name key is`);
+  console.error(`  ${TEST_LIKE_NAME} -- sixteen spellings, test|spec by eight module extensions.`);
+  console.error('  A file in the gap is in neither population leg, and unlike the JS-family bucket a');
+  console.error('  TypeScript program CAN cover it, so this is a refusal rather than a printed line.');
+  console.error('  Rename it to a key suffix, or widen HARNESS_SUFFIXES and the config `include`');
+  console.error('  TOGETHER and price the widening first -- unit-672 priced the `.test.tsx` widening at');
+  console.error('  36 errors, zero of them harness defects.');
   process.exit(2);
 }
 

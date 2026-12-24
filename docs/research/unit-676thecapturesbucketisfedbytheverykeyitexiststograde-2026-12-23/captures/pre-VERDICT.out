@@ -1,0 +1,23 @@
+=== unit-676 arm · phase pre · 2026-12-24T01:22:41.035Z ===
+
+P1 4(a) .spec.mjs: exists=true deep=false captures=false vitestImport=true suiteMarker=true
+P1 4(b) frozen .ts: exists=true deep=true captures=true vitestImport=true suiteMarker=true
+
+P3 name key (16 spellings): 13 hits · under a captures/ segment: 0
+P3 content key over 1020 module-extension files: 15 positive · under captures/: 1
+   content-positive under captures/: docs/research/unit-670isatypeonlyfixtoapublishedharnessruntimeinert-2026-12-22/captures/held665.PREACTION-baseline.ts
+P3 content-positive at depth >=2 (the census population): 1
+
+P7 module-extension files under captures/ dirs: 28 · content-positive: 1
+
+P8 tsconfig.harness.json allowJs=false checkJs=false
+P8 tsc --listFilesOnly mentions fixture-matchers: false
+
+cell A  (committed tree)                  exit 0 · HARNESS TYPECHECK OK — 8 harnesses, 0 errors. · {"depth":0,"captures":0,"ext":0}
+cell B  (kp.spec.mts, depth 1, TS2322)    exit 0 · HARNESS TYPECHECK OK — 8 harnesses, 0 errors. · {"depth":0,"captures":0,"ext":0}
+cell C  (kp-frozen.ts under captures/)    exit 0 · HARNESS TYPECHECK OK — 8 harnesses, 0 errors. · {"depth":0,"captures":0,"ext":0}
+cell C  printed lines naming either frozen harness: 0
+cell A2 (restored)                        exit 0 · HARNESS TYPECHECK OK — 8 harnesses, 0 errors. · {"depth":0,"captures":0,"ext":0}
+cell A2 byte-identical to cell A: true (922 B / 922 B)
+
+plants removed: kp.spec.mts exists=false kp-frozen.ts exists=false
