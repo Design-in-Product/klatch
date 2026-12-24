@@ -1,0 +1,34 @@
+=== unit-677 keys, EXTRACTED from scripts/verify-harness-typecheck.mjs ===
+K1  TEST_LIKE_NAME = /\.(test|spec)\.(c|m)?(j|t)sx?$/
+    TS_FAMILY      = /\.(c|m)?tsx?$/
+K2  VITEST_IMPORT  = /^import[^\n]*from\s+['"]vitest['"];?\s*$/m
+    SUITE_MARKER   = /^(describe|it|test)\s*\(/m
+
+P1 |D| TS-family files under docs/research/: 98 (floor >= 20 => HIT)
+   of which K1-positive (name key): 12
+   of which K2-positive (content key): 13
+
+=== K3: tsc --listFilesOnly, per config (committed tree) ===
+  packages/shared/tsconfig.json: exit 0, 216 files
+  packages/server/tsconfig.json: exit 0, 796 files
+  packages/server/tsconfig.build.json: exit 0, 580 files
+  packages/client/tsconfig.json: exit 0, 506 files
+  scripts/tsconfig.json: exit 0, 681 files
+  scripts/tsconfig.lib-mjs.json: exit 0, 225 files
+  docs/research/tsconfig.harness.json: exit 0, 266 files
+  RUNNABLE UNION: 1243 files
+  [sensitivity leg] tsconfig.base.json: exit 0, 1352 files (NOT in the primary union)
+
+P3 known negative — gate population members present in the union: 8 of 8 (floor: all => HIT)
+P6 |D and not K3| TS-family under docs/research/ in NO runnable program: 90 (floor >= 13 => HIT)
+P4 THE QUESTION — TS-family, name-negative, content-negative, in no program: 85 (floor >= 1 => HIT)
+
+cell A (committed): exit 0
+cell B (+ name-negative, content-negative plant with one TS2322): exit 0
+P2 known positive — plant ABSENT from the runnable union: true (expected true => HIT)
+   and absent from the harness config specifically: true
+cell C (SAME BYTES, renamed to a .test.ts): exit 1 · error TS present: true
+P7 restoration — gate stdout byte-identical to cell A: true (expected true)
+P8 predicate control — bodyOf(A) !== bodyOf(C) MUST be true: true
+   plants absent after finally: true
+
