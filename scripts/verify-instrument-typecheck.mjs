@@ -35,11 +35,36 @@
  *
  * ── Known limits, stated rather than left for the next reader ────────────────────────────────────
  *
- *   - Depth. The glob is depth-1 by design: a frozen copy under a `captures/` segment has relative
- *     imports that do not resolve where it sits (`unit-671` §6), so checking one reports a defect
- *     about a directory. A `.mts` instrument placed two levels down outside `captures/` would be
- *     invisible here. There are 0 such files today, counted, and the count is printed every run so
+ *   - Depth, DOWNWARD. The glob is depth-1 by design: a frozen copy under a `captures/` segment has
+ *     relative imports that do not resolve where it sits (`unit-671` §6), so checking one reports a
+ *     defect about a directory. A `.mts` instrument placed two levels down outside `captures/` would
+ *     be invisible here. There are 0 such files today, counted, and the count is printed every run so
  *     the reading is visibly live rather than silently dead.
+ *   - Depth, UPWARD -- the direction the sentence above did not cover, and `unit-679` §3 (Theseus)
+ *     found it by driving the case rather than reading the claim. A `.mts` at the `docs/research/`
+ *     ROOT is in NEITHER leg: `floorMembers()` skipped non-directories outright, the config's
+ *     star-slash-star-dot-mts glob (spelled out, so this docblock does not close itself early --
+ *     the same trap this file's first draft fell into, and the one thing `node --check` DOES catch)
+ *     cannot match a file with no directory above it, and `walkDeeper` is only ever entered FROM a unit
+ *     directory. So the gate PRINTED its depth-2+ blindness and was SILENT about its depth-0 one,
+ *     which is the worse of the two -- invisible to both legs *and* absent from the boundary line.
+ *     It is now counted and NAMED on the population line. 0 today.
+ *
+ *     The reach was 0 when the defect was found and is 0 now, so this is a reading rather than a
+ *     live bug -- said in those words because `unit-679` registered that reach BEFORE its drive, and
+ *     a HIT should not collect weight it did not earn. What makes it worth the lines: the SIBLING
+ *     population admits root files as a matter of fact (`docs/research/round352-valuation-leg-key.mjs`
+ *     is one), and this gate's own sibling, `verify-harness-typecheck.mjs`, REFUSES on a depth-0
+ *     member because its `walkBoundary()` starts at `researchDir` while this file's `floorMembers()`
+ *     did not. Two gates by one seat, one week apart, with different depth-0 behaviour, and the one
+ *     that dropped the file silently is the newer. `unit-680` CTRL-H drove both sides.
+ *
+ *     Counted and named, NOT refused (`unit-680` R1): there is no measured rationale that a root
+ *     `.mts` is always wrong, and a refusal on a shape with reach 0 would red another seat's fire
+ *     over a file they may have placed deliberately. Printing it puts the decision where the facts
+ *     are. The counter has a driven known positive (`unit-680` P3) -- a count that only ever prints
+ *     0 is a description of a reading, not a reading, which is `unit-679` §1's lesson applied to
+ *     this seat's own new counter instead of waiting to be told it again.
  *   - Extension. `.mjs` instruments — 903 at depth 1 — are not covered and cannot be: neither
  *     `allowJs` nor `checkJs` is set. That is a priced third population (`unit-677`: 953 errors over
  *     `scripts/**` + `*.mjs`, 826 of one artefact code), not an oversight.
@@ -61,8 +86,17 @@ const CAPTURES_SEGMENT = 'captures';
 function floorMembers() {
   const out = [];
   const deeper = [];
+  const rootLevel = [];
   for (const unit of fs.readdirSync(researchDir, { withFileTypes: true })) {
-    if (!unit.isDirectory()) continue;
+    if (!unit.isDirectory()) {
+      // Depth 0. Counted here and nowhere else, because it is in NEITHER population leg: the glob
+      // `*/*.mts` cannot match a file with no directory above it, and before `unit-680` this
+      // `continue` dropped it without a trace. See the depth-0 entry under "Known limits".
+      if (unit.isFile() && unit.name.endsWith('.mts')) {
+        rootLevel.push(path.relative(repoRoot, path.join(researchDir, unit.name)));
+      }
+      continue;
+    }
     const unitDir = path.join(researchDir, unit.name);
     for (const e of fs.readdirSync(unitDir, { withFileTypes: true })) {
       if (e.isFile() && e.name.endsWith('.mts')) {
@@ -73,7 +107,7 @@ function floorMembers() {
       }
     }
   }
-  return { members: out.sort(), deeper };
+  return { members: out.sort(), deeper, rootLevel: rootLevel.sort() };
 }
 
 function walkDeeper(dir, underCaptures, acc) {
@@ -118,7 +152,7 @@ function programMembers() {
   return members;
 }
 
-const { members: floor, deeper } = floorMembers();
+const { members: floor, deeper, rootLevel } = floorMembers();
 const program = programMembers();
 
 // Compare on the SAME shape both legs can express: depth-1 `.mts` under docs/research/.
@@ -148,12 +182,22 @@ console.log(
   `INSTRUMENT TYPECHECK population: floor ${floor.length} · in program ${programInShape.length}` +
     ` · depth-2+ .mts NOT covered by the glob ${deeper.length}` +
     ` (under captures ${deeper.filter((d) => d.underCaptures).length}` +
-    ` · outside ${deeper.filter((d) => !d.underCaptures).length})`
+    ` · outside ${deeper.filter((d) => !d.underCaptures).length})` +
+    ` · depth-0 .mts at the research root ${rootLevel.length}`
 );
 for (const d of deeper.filter((x) => !x.underCaptures)) {
   console.log(
     `  boundary — a depth-2+ .mts OUTSIDE captures/: ${d.rel}` +
       ' (invisible to this gate AND not named out by a frozen-copy exclusion — read the docblock)'
+  );
+}
+// Named whenever present, with no exclusion class -- unlike depth-2+, where `captures/` members are
+// counted but not named because being out is correct for them. Nothing makes a root `.mts` correct.
+for (const f of rootLevel) {
+  console.log(
+    `  boundary — a depth-0 .mts at the research ROOT: ${f}` +
+      ' (in NEITHER population leg: the glob cannot match it and the floor walk skips non-directories' +
+      ' — move it into a unit directory and both legs will see it)'
   );
 }
 

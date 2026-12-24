@@ -305,6 +305,24 @@ function placeOf(rel) {
 }
 
 /**
+ * The printed name for the complement of `deep`, read by EVERY line that prints a `!deep` bucket.
+ *
+ * `placeOf` keys on `segs.length > 2`, so `!deep` admits a file at the `docs/research/` ROOT as well
+ * as one at `<unit>/<file>`. Five printed labels said `depth-1` about that, and the sentence saying
+ * otherwise lived only in a docblock.
+ *
+ * It is a CONSTANT rather than five corrected words because this is the third instance of one
+ * mechanism, not three defects: `unit-677` §5 found a conjunct dropped from a printed string whose
+ * docblock carried it, `unit-679` §2 found the replacement string mislabelling the denominator its
+ * docblock described correctly, and this unit's own CTRL-H found a refusal message asserting a cause
+ * its own code contradicts. Each time the predicate was right and the prose beside it was not, and
+ * each time the fix was one word. A fourth one-word fix leaves the mechanism -- a depth word typed
+ * next to a depth predicate, free to drift from it -- exactly where it was. Derived here once, so a
+ * change to `placeOf` cannot leave a label behind.
+ */
+const SHALLOW_LABEL = 'depth ≤ 1';
+
+/**
  * The content census -- `unit-675` §4(b)'s repair, and the ONLY reading here that is not keyed on a
  * filename.
  *
@@ -344,7 +362,14 @@ function placeOf(rel) {
  * (`unit-678/captures/census-decomposition-reconciled.out`), the shape at 975 was
  * **903 `.mjs` + 63 `.mts` + 9 `.ts`**, content-positive 1, one of the `.mjs` sitting at the
  * `docs/research/` ROOT rather than inside a unit -- which is itself worth knowing, because
- * `placeOf` keys on `segs.length > 2`, so "depth 1" in this line's label means depth <= 1.
+ * `placeOf` keys on `segs.length > 2`, so what this line's label used to call "depth 1" is depth
+ * <= 1. **That is `unit-679` §2 (Theseus), and it is now cured at the predicate rather than in the
+ * string**: every `!deep` label reads `SHALLOW_LABEL`, so the five places that typed a depth word --
+ * two on the boundary line, one on its per-member line, two on this census line, only ONE of which
+ * was the line he reported -- cannot disagree with `placeOf` again. The one he reported was the one
+ * whose figure a reader quotes; the other four were the same defect sitting where nobody had
+ * looked yet, and are included here because fixing only the reported instance is what made this the
+ * third round of one mechanism.
  *
  * **The denominator is LIVE and rises with every unit**, and it moved three times inside the single
  * fire that cured this line: 974 before `unit-678` existed, 975 once its first reader landed, 977
@@ -480,7 +505,7 @@ const census = contentCensus();
 const censusOutsideCaptures = census.deep.filter((e) => !e.underCaptures);
 
 console.log(
-  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${capturesOut.length} · depth-1 outside the suffix set ${extBreach.length} · depth-1 JS-family out ${jsFamilyOut.length}`
+  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${capturesOut.length} · ${SHALLOW_LABEL} outside the suffix set ${extBreach.length} · ${SHALLOW_LABEL} JS-family out ${jsFamilyOut.length}`
 );
 // Printed every run at its current value, including when it is zero -- a boundary arm whose reading
 // is invisible while it reads 0 is the same silent exclusion the declared-OUT block exists to avoid.
@@ -491,15 +516,15 @@ for (const f of capturesOut) {
 }
 for (const f of jsFamilyOut) {
   console.log(
-    `  boundary — depth-1 test-like, JS-family extension: ${f}` +
+    `  boundary — ${SHALLOW_LABEL} test-like, JS-family extension: ${f}` +
       ` (NO type program covers it: tsconfig.harness.json sets neither allowJs nor checkJs — a priced config decision, not a rename)`
   );
 }
 console.log(
   `HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ ${census.deep.length}` +
     ` (under captures ${census.deep.length - censusOutsideCaptures.length} · outside ${censusOutsideCaptures.length})` +
-    ` · depth-1 name-negative AND content-positive ${census.depthOneNameNegativeContentPositive}` +
-    ` of ${census.depthOneNameNegative} depth-1 name-negative (the content-positives are instruments` +
+    ` · ${SHALLOW_LABEL} name-negative AND content-positive ${census.depthOneNameNegativeContentPositive}` +
+    ` of ${census.depthOneNameNegative} ${SHALLOW_LABEL} name-negative (the content-positives are instruments` +
     ` that emit harness source as a string; the content-NEGATIVE remainder is NOT graded by any key` +
     ` here — see the docblock and unit-677 §1)`
 );
@@ -530,14 +555,38 @@ if (unclassified.length) {
   process.exit(2);
 }
 
-// Self-consistency between two readers that SHARE a key, stated as that and not as a third
-// population leg: both are filesystem walks keyed on depth 1 + HARNESS_SUFFIXES, so agreement here
-// is no evidence about whether that key is right. It catches a bug in one of the two walks, which
-// is a different and smaller thing. Its own message, so a red here is never read as a boundary hit.
+// Self-consistency between two readers that share the NAME key, stated as that and not as a third
+// population leg: both are filesystem walks keyed on HARNESS_SUFFIXES, so agreement here is no
+// evidence about whether that name key is right.
+//
+// They do NOT share a depth key, and an earlier version of this comment said they did.
+// `walkPopulation()` skips non-directories (`:253`) and is depth-1 only; `walkBoundary()` starts AT
+// `researchDir` and has no depth limit (its own docblock says so). So a harness-suffixed file at
+// the research ROOT is in the second and not the first, and the disagreement below is then a real
+// depth-0 boundary finding rather than a bug.
+//
+// `unit-680` CTRL-H drove exactly that: a `.test.ts` at the research root refused here at exit 2
+// with `12 · 13`, no filename, and a message asserting "a bug in one of the walks". The refusal was
+// right, the stated cause was wrong, and the one fact that would have resolved it -- which file is
+// the thirteenth -- was the fact being withheld. Both halves are fixed below: the members are named,
+// and the message offers the two causes this check cannot tell apart instead of asserting one.
 if (inPopulation.length !== family.length) {
+  const familySet = new Set(family);
+  const inPopulationSet = new Set(inPopulation);
+  const onlyBoundary = inPopulation.filter((f) => !familySet.has(f));
+  const onlyPopulation = family.filter((f) => !inPopulationSet.has(f));
   console.error('HARNESS TYPECHECK REFUSED: the two filesystem walks disagree about the population.');
-  console.error(`  walkPopulation() ${family.length} · walkBoundary() depth-1 harness-suffixed ${inPopulation.length}`);
-  console.error('  These share a key, so this is a bug in one of the walks, not a boundary finding.');
+  console.error(`  walkPopulation() ${family.length} · walkBoundary() harness-suffixed ${inPopulation.length}`);
+  for (const f of onlyBoundary) {
+    console.error(`  seen by walkBoundary() ONLY (walkPopulation() is depth-1; this may be depth 0): ${f}`);
+  }
+  for (const f of onlyPopulation) {
+    console.error(`  seen by walkPopulation() ONLY (walkBoundary() has no depth limit, so this IS a walk bug): ${f}`);
+  }
+  console.error('  Two causes, and the counts alone cannot tell them apart — read the named files:');
+  console.error('    1. a harness-suffixed file at the research ROOT (depth 0), which walkPopulation()');
+  console.error('       skips by design. A real boundary finding; put the file in a unit directory.');
+  console.error('    2. a genuine bug in one of the two walks, which is the smaller case.');
   process.exit(2);
 }
 
