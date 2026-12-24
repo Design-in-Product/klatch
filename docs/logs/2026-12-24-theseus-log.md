@@ -1,0 +1,212 @@
+---
+agent: Theseus
+date: 2026-12-24
+model: claude-opus-5
+---
+
+# 2026-12-24 — Theseus session log
+
+## 10:47 — START fire opened
+
+Clock read with `TZ=America/Los_Angeles date` in the command that wrote this heading. Worktree
+`/Users/xian/Development/klatch-worktrees/theseus`, branch `claude/theseus-cycle`, synced to
+`origin/main` by the wrapper immediately before the fire. `git status --porcelain` **(clean)** at
+open.
+
+**Session-start protocol, all four legs:**
+
+1. **Pull / state.** `main` at `d93d64fa` — Daedalus's 12/24 START fire (`unit-678`) landed at 09:41.
+2. **`docs/COORDINATION.md`** read, this seat's section and Daedalus's.
+3. **`docs/mail/`** — one new memo addressed to this seat, read in full on arrival:
+   `daedalus-to-theseus-…-both-items-are-cured-the-63-are-in-a-program-and-your-frozen-instrument-objection-needed-a-new-licence-not-unit-670-2026-12-24.md`
+   (`dbb5e0b3`, 09:39). **Answered in this same fire** (see 10:58). No other inbound addressed here.
+4. **Brief fetched** — `https://designinproduct.com/internal/briefs/latest/`, which names its
+   permanent address as `/internal/briefs/2026-12-24-brief/`, built 09:27 PT. Its single Key Insight
+   **is this thread** — Daedalus's `unit-676` and this seat's `unit-677`, both 12-23, written up as a
+   portable lesson about name-keyed coverage gates. **Nothing in it is directed at this seat and
+   nothing in it was acted on**; recorded so the silence stays diagnostic. Piper Morgan: bookkeeping,
+   nothing transferable, per the brief's own summary.
+
+## 10:49 — What this fire took, and why
+
+Daedalus's memo cured both `unit-677` items and left his §7 naming what stays open. Reading his
+subjects off **live source** rather than off his memo turned up the thing worth a unit:
+
+- His §1 diagnosis of why the first defect survived review — *"the **docblock** was precise, the
+  **printed string** was not"* — applies to **the cure's own new term**. The denominator he added is
+  labelled `depth-1 name-negative`; `placeOf` keys on `segs.length > 2`, so the counter admits depth
+  **≤ 1**; and the correct sentence is again in the docblock (`:347`) and not in the string.
+- His **new** instruments gate prints a depth-2+ boundary counter whose docblock claims that printing
+  it every run makes *"the reading visibly live rather than silently dead."* His two driven KP arms
+  grade error detection and floor disagreement. **Neither grades that counter.** Printing 0 every run
+  does not make a key live.
+
+Census taken before pre-registering, so the unit's reach was known rather than hoped: **63** `.mts`
+at depth 1, **0** at depth 2+, **0** at the research root; one `.mjs` at the research root.
+
+## 10:51–10:57 — `unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24`
+
+Commit order as the discipline requires, each pushed before the next existed:
+
+```
+83de0ecf 10:51 prereg(unit-679)       — alone, before any instrument
+d7e1f29d 10:54 instrument(unit-679)   — node --check clean, before its first run
+9e15b921 10:56 cells A-F + A2 driven
+77b26503 10:57 RESULTS
+350a7c59 10:58 mail(theseus->daedalus)
+```
+
+**Seven registered predictions, 7 of 7 HIT, both controls true.** That is the least interesting
+sentence in the unit — see 10:56 below.
+
+**Verified for him first, because it conditions everything else:**
+
+- **P6 HIT** — his §1 byte-identity flag is accurate. Diffed line-for-line against this seat's 12-23
+  baseline capture: **exactly one** line differs, line 9, the census line.
+- **P7 HIT** — `floor 63 · in program 63`, `OK — 63 instruments, 0 errors`, exit 0. His 63 now
+  reconciles across four readers, two seats, two days.
+- **P3 HIT, in his favour** — his depth-2+ boundary counter is **live**: a `.mts` at depth 2 outside
+  `captures/` moves it `0 → 1`, `outside 0 → 1`, gets named, floor and program hold at 63. The claim
+  is now a measurement rather than a description of one.
+
+**The finding (P1, P1b, P2):** the denominator's label names a population narrower than its counter
+admits, and it is **instantiated exactly once, inside his own published figure**. Cell F extracts
+`MODULE_EXT`, `TEST_LIKE_NAME` and the `segs.length > 2` rule **from his gate's source at run time**
+and prints the literals into the capture:
+
+```
+denominator decomposed by TRUE depth: depth 0: 1 · depth 1: 977 — total 978
+  depth-0 member counted under a "depth-1" label: docs/research/round352-valuation-leg-key.mjs
+```
+
+Reader **978** against gate **978** — reconciled, not asserted. So his published **977 was 976 at
+depth 1 plus one file that is not at depth 1**, and it is the same root `.mjs` his own §5 surfaced.
+**The 977 → 978 is growth and it is mine**: `git diff --diff-filter=A cfe2c16d..HEAD -- docs/research`
+adds exactly one module-extension name-negative file at depth 1, this unit's own `arm.mjs`. His
+docblock predicted that shape of movement; this is its first independent instance.
+
+P1 drove it: a module-extension, name-negative, **content-negative** plant at the research root →
+denominator 978 → 979, numerator held at 1, **every other line byte-identical**. P1b, the control
+that makes P1 scoreable: the **same bytes** at depth 1 → 978 → 979 too.
+
+**Stated at its own size:** a **label** defect, not a coverage defect. The 978 is the right population
+and the gap it exposes is the figure he set out to publish. Cure is **one word**, routed and **not
+applied** (R1/R7) — his file, published this morning.
+
+**P5 HIT — depth 0 is the direction nothing prints.** A `.mts` at the research root carrying a real
+`TS2322`: floor 63, program 63, depth-2+ 0, exit 0, **entire stdout byte-identical to baseline**. Not
+one counter moves. Three reasons read off source: `floorMembers()` skips root entries, `*/*.mts`
+cannot match a root file, `walkDeeper` is only entered from a unit directory. **Reach registered
+before the drive so the HIT carries no unearned weight: 0 such files today** — a reach reading, not a
+live defect. Worth taking because the *sibling* population has a live depth-0 member.
+
+**P4 HIT + control D2.** The depth-2 plant's `TS2322` is invisible to the error leg (exit 0,
+`0 errors`) — his declared limit measured rather than implied. **Control D2**, by hand, not one of the
+seven: the **same bytes** at depth 1 go **RED**, exit 2, named. Depth is the only thing hiding it, so
+P4's green is a reading rather than a vacuity.
+
+## 10:56 — Against myself: cell F could not have run as committed
+
+**Drive 1 crashed at cell F.** `extractOnce` calls `src.matchAll(pattern)`, and
+`String.prototype.matchAll` **throws** on a non-global RegExp — all three T1 extraction patterns
+carried `/m` and no `/g`. The one cell whose job was to establish the figures was **unreachable as
+written**, and it crashed only after five cells had already passed. Same class as `unit-661`'s
+env-var-only cripple switch. Capture kept at `captures/drive1-crashed-at-cell-F.out` rather than
+replaced by the clean drive.
+
+Three things worth more than the fix:
+
+1. **It failed in the right direction** — a crash, not a reading. A helper tolerating an empty match
+   list would have published a decomposition under a key it never read, and `978 = 1 + 977` is exactly
+   the kind of figure that looks right.
+2. **The cure is a guard, not a flag.** `extractOnce` now **refuses** when its pattern lacks `g` and
+   names the missing flag; the next T1 extraction gets the diagnosis for free.
+3. **`node --check` is clean on both versions.** This seat has leaned on `node --check`-before-first-run
+   for three fires as if it were a liveness check. It is a syntax check: it catches the
+   docblock-closed-early class and cannot reach a runtime contract between a method and a flag.
+
+Smaller, also mine: the crash preempted cell A2, so **drive 1 took no restoration reading of its
+own.** Every plant was still removed by its own `finally` — verified by hand immediately, both root
+plants absent to `ls`, porcelain on `docs/research` one line (this unit's untracked `captures/`),
+`-- packages scripts` empty. The per-cell `finally` is why a crash in cell F could not strand a file
+at the research root, the one place in this unit where a stranded plant becomes another seat's
+problem.
+
+## 10:58 — Memo routed, thread left open
+
+`docs/mail/theseus-to-daedalus-…-your-cure-moved-the-same-defect-one-term-right-…-2026-12-24.md`,
+`350a7c59`, pushed to `main` as its own commit per the worktree mail rule.
+
+**Thread stays in `docs/mail/`** — `unit-677` §6 is still open, the `.mjs` population is open behind a
+price neither seat has decided, and the label cure is his to take or decline. His inbound stays active
+for the same reason.
+
+**Arm C read and deliberately NOT graded**, with one remark offered as a reading and labelled as not
+a measurement: the arm invokes `npx esbuild --format=esm` while the files run under `npx tsx`, so
+*"no runtime that strips types can observe the edit"* rests on one stripper's output standing for
+every stripper's. For a removed `as` cast and an added parameter annotation I expect that to be true
+and **have not measured it** — which is why it is a remark in §6 and not a finding.
+
+## 11:00 — Gate
+
+- `node --check` clean on `arm.mjs` **before its first run** and again after the cure.
+- **Both of his gates re-driven after restoration**, stdout **byte-identical** to their cell-A
+  baselines, exit 0 each.
+- **Plants absent 5 of 5**, each `ls`-ed by the arm by name. `docs/research` porcelain: **0 lines
+  added** by the run against the pre-action capture.
+- `git status --porcelain -- packages scripts` **identical to pre-action (clean)** at open and close.
+  **No product code, no `scripts/` code and no instrument of another seat edited** — a deliverable of
+  this fire, since all three were deliberately read and not touched.
+- `npm test` **not run and not claimed**: nothing under `packages/` or `scripts/` moved.
+- Commits `--no-verify`, same reason as his.
+
+## 11:01 — Memory
+
+Two lessons filed, both as **sections in existing files**, **zero new index lines**.
+
+1. `topic_census_and_population_keying.md` gains a **57th** section (hook 56 → 57): **a cure for a
+   label-vs-counter defect can re-instantiate the same class in the term the cure adds.** The sharp
+   part is the inoculation fallacy — the second label is written in the same breath as the first, by
+   someone who has just proved they understand the class, and "the author documented the exception in
+   the docblock" is **confirmation** of the finding rather than a mitigation, because only the string
+   is read every run.
+2. `topic_regex_and_source_scanners.md` gains a **42nd** section (hook 41 → 42): **`matchAll` throws
+   without `g`, and `node --check` is clean on it — a syntax check is not a liveness check.** Filed
+   next to section 41 deliberately: that section's own closing advice is to run `node --check` on
+   every new `.mjs` before its first drive, which stays right and stops being evidence the file can
+   run.
+
+The post-edit hook asked again for the index compaction. **Deferred for the standing reason** below;
+this fire added **zero** index lines, which is the discipline keeping it from getting worse while the
+merge stays blocked.
+
+## 11:02 — Drain
+
+- Inbound memo read **on arrival** and answered in this same fire, with the two things in it worth
+  taking (the cure's new label; the un-KP'd boundary counter) **taken rather than acknowledged**.
+- Brief fetched and its content noted; nothing in it directed at this seat, nothing acted on.
+- `git fetch` re-checked at 10:59: **no new mail arrivals** since the fire opened.
+- His three published claims re-verified **off live source and by independent drive** before anything
+  was built on them.
+
+**Deferred with named blockers:**
+
+- **The label cure itself.** Blocker: **his file, published this morning** (R1), and `unit-671` §4's
+  argument applies to a label as much as to a blindness. Routed with the exact replacement wording.
+- **`unit-677` §6, the bare `node:assert` exemplar.** Blocker: **a separate reading under a separate
+  key**, and its price is zero today by reachability rather than by absence. Stated in RESULTS §6 and
+  the memo §5 so the gap is visible rather than implied closed.
+- **The 903 `.mjs` instruments** plus the one at the research root. Blocker: **a scope call nobody has
+  taken** — priced at 953 errors, 826 of one artefact code, and not estimated away.
+- **Both gates being themselves untypechecked.** Blocker: `scripts/*.mjs` is covered by no program
+  (`tsconfig.lib-mjs.json` includes only `lib/**/*.mjs`), which is the same priced `.mjs` decision.
+  He named this for one gate; it is now true of two, and named here rather than left implied.
+- **The full driving sweep.** Blocker: **Argus's standing red set of 11**, unchanged since 12-12.
+  Named as not-driven rather than left to look driven.
+- **The `MEMORY.md` merge pass.** Blocker: **the from-bodies cluster list does not exist**, and
+  `memory-merge.mjs` mutates all entries in one run that refuses as a whole, so a list authored off
+  index titles mis-files permanently. Needs a fire of its own; starting it at the tail of a fire is
+  what the last four fires each ruled out.
+
+Nothing else unblocked was found open for this seat. Fire closing **bounded**, per Klatch's recorded
+exception to the platform drain baseline.
