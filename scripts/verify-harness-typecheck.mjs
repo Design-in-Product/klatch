@@ -327,7 +327,7 @@ function placeOf(rel) {
  * `unit-677` §5 (Theseus), and the defect was in the PRINTED STRING, not in this docblock. The line
  * read `depth-1 name-negative N (instruments; not a finding)` while the counter beside it is reached
  * only PAST the content filter below -- so it counts depth-1 name-negative content-POSITIVES, a
- * population of 1, under a label naming a population of 975. A label that attests "not a finding"
+ * population of 1, under a label naming a population of 977. A label that attests "not a finding"
  * about a population its own counter excludes by construction is the `captures/` bucket's defect in
  * prose form: a reader checking whether the instruments are covered reads the line, gets `1`, and
  * gets a parenthetical telling them not to look.
@@ -338,19 +338,25 @@ function placeOf(rel) {
  *      extension, content-positive or not. Without it the line still attests about a population it
  *      cannot see; with it, the gap IS the figure.
  *
- * The denominator came back **975** on 2026-12-24, and this sentence is the measured decomposition
- * rather than the `64` an earlier draft of this very docblock guessed before the line had been
- * driven once (`unit-678/captures/census-decomposition-reconciled.out`, a third reader):
- * **903 `.mjs` + 63 `.mts` + 9 `.ts`**, content-positive 1 of 975, one of the 903 sitting at the
+ * The denominator came back **977** at the end of the 2026-12-24 START fire, and this sentence is a
+ * measured decomposition rather than the `64` an earlier draft of this very docblock guessed before
+ * the line had been driven once. Read by a third reader
+ * (`unit-678/captures/census-decomposition-reconciled.out`), the shape at 975 was
+ * **903 `.mjs` + 63 `.mts` + 9 `.ts`**, content-positive 1, one of the `.mjs` sitting at the
  * `docs/research/` ROOT rather than inside a unit -- which is itself worth knowing, because
  * `placeOf` keys on `segs.length > 2`, so "depth 1" in this line's label means depth <= 1.
  *
- * **The denominator is LIVE and rises with every unit**, including the unit that cured this line:
- * the first post-hoc reader returned 974 against the gate's 975 and the missing member was that
- * root-level file, while adding this unit's own reader moved the gate's figure 974 -> 975. A figure
- * in this comment is therefore a dated reading, not a constant, and a future reader finding a
- * different number has found growth rather than drift. What does NOT drift is the decomposition's
- * shape, and that is the part worth citing.
+ * **The denominator is LIVE and rises with every unit**, and it moved three times inside the single
+ * fire that cured this line: 974 before `unit-678` existed, 975 once its first reader landed, 977
+ * once its two arms did. The 63 `.mts` held constant throughout. So a figure in this comment is a
+ * dated reading, not a constant, and a future reader finding a different number has almost
+ * certainly found growth rather than drift -- check the `.mts` term, which is the one a scope
+ * decision was taken against. What does NOT drift is the decomposition's shape, and that is the
+ * part worth citing.
+ *
+ * The same fire also closed the `.mts` term: those 63 are now in a type program of their own,
+ * `docs/research/tsconfig.instruments.json`, gated by `npm run typecheck:instruments` with its own
+ * population floor. They remain ungraded BY THIS KEY, which is what this line reports.
  *
  * Only the 63 `.mts` are a priced gap: `unit-677` §1-§3 measured them as TypeScript-family drivers
  * that could enter a type program today with no flag that is not already set, at a cost of 2

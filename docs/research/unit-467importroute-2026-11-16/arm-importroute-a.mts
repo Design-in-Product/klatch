@@ -115,7 +115,12 @@ for (const f of files) {
   let site = -1;
   for (let i = 0; i < lines.length; i++) {
     if (!SPAWNCALL.test(lines[i])) continue;
-    if (lines.slice(i, i + 4).some((l) => INDEX_TS.test(l))) {
+    // unit-678: `l` was an implicit `any` (TS7006) once this file entered a type program. The cause
+    // is upstream and deliberate -- `stripSource` arrives through `await import(...)` of a `.mjs`,
+    // which is typed `any`, so `stripped` and `lines` are `any` too. Annotating here fixes the one
+    // reported site without re-typing the dynamic import, which would be a wider change to a frozen
+    // instrument. TYPE-ONLY, verified runtime-inert by transpile identity (unit-678 arm C).
+    if (lines.slice(i, i + 4).some((l: string) => INDEX_TS.test(l))) {
       site = i + 1;
       break;
     }

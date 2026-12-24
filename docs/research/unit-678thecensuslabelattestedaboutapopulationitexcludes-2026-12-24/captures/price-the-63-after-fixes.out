@@ -1,0 +1,6 @@
+compilerOptions copied from tsconfig.harness.json: 11 keys
+  {"target":"ES2022","module":"ESNext","moduleResolution":"bundler","esModuleInterop":true,"strict":true,"skipLibCheck":true,"forceConsistentCasingInFileNames":true,"resolveJsonModule":true,"noEmit":true,"allowImportingTsExtensions":true,"types":["node"]}
+FLOOR — depth-1 .mts files the glob admits (filesystem walk): 63
+tsc exit 0 · total `error TS` lines: 0
+files carrying at least one error: 0 of 63
+--- verbatim ---

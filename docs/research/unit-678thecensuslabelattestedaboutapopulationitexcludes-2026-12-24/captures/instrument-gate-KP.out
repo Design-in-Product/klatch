@@ -1,0 +1,12 @@
+INSTRUMENT TYPECHECK population: floor 64 · in program 64 · depth-2+ .mts NOT covered by the glob 0 (under captures 0 · outside 0)
+INSTRUMENT TYPECHECK pulled in by an import, outside the glob: repo 8 · vendored .d.mts 113 (counted, not named) — coverage is over-credited by these, never under-credited
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/tree-fingerprint.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/db-sentinel.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/strip-source.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/sweep-probes.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/promote-probes.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-server-ownership.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-outcome.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/probe-backfill-sidecar-neutrality.mts
+INSTRUMENT TYPECHECK FAILED — 1 error(s), tsc exit 2.
+  docs/research/unit-678thecensuslabelattestedaboutapopulationitexcludes-2026-12-24/kp-planted.mts(9,7): error TS2322: Type 'number' is not assignable to type 'string'.

@@ -59,7 +59,13 @@ for (const rel of files) {
   }
   // No `--bundle`: this transpiles exactly this file and leaves its imports as imports, which is
   // what a type-stripping runner feeds to the runtime.
-  const out = execFileSync('npx', ['esbuild', '--loader=ts', '--format=esm', abs], {
+  //
+  // No `--loader=ts` either: esbuild refuses it for a file argument ("'loader' without extension
+  // only applies when reading from stdin") and infers the loader from the extension instead, which
+  // for `.mts` is the TypeScript loader. The first draft passed it and the arm CRASHED rather than
+  // writing a capture -- the right failure direction, since a reading taken under a refused flag
+  // would have been a reading of nothing.
+  const out = execFileSync('npx', ['esbuild', '--format=esm', abs], {
     cwd: repoRoot,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],

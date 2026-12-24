@@ -134,7 +134,15 @@ const floorSet = new Set(floor);
 const programSet = new Set(programInShape);
 const missingFromProgram = floor.filter((f) => !programSet.has(f));
 const extraInProgram = programInShape.filter((f) => !floorSet.has(f));
+// `.mts` files in the program that the glob did not name: `tsc` followed an `import` to them.
+//
+// Split, because the first run of this gate printed all of them and that was 120+ lines of
+// `node_modules/@anthropic-ai/sdk/**.d.mts` burying eight repo-local files. A line nobody reads is
+// the same defect as a line nobody prints -- this gate's sibling says so in its own docblock about
+// naming depth-1 instruments every run. Vendored declarations are counted; repo files are named.
 const pulledInByImport = program.filter((f) => f.endsWith('.mts') && !isDepthOneMts(f));
+const pulledInRepo = pulledInByImport.filter((f) => !f.split(path.sep).includes('node_modules'));
+const pulledInVendored = pulledInByImport.length - pulledInRepo.length;
 
 console.log(
   `INSTRUMENT TYPECHECK population: floor ${floor.length} · in program ${programInShape.length}` +
@@ -161,11 +169,13 @@ if (missingFromProgram.length || extraInProgram.length) {
   process.exit(2);
 }
 
-for (const f of pulledInByImport) {
-  console.log(
-    `  note — .mts in the program but outside the glob's shape, so it was pulled in by an import:` +
-      ` ${f} (coverage is over-credited by one, never under-credited)`
-  );
+console.log(
+  `INSTRUMENT TYPECHECK pulled in by an import, outside the glob: repo ${pulledInRepo.length}` +
+    ` · vendored .d.mts ${pulledInVendored} (counted, not named)` +
+    ' — coverage is over-credited by these, never under-credited'
+);
+for (const f of pulledInRepo) {
+  console.log(`  note — repo .mts reached through an import, not named by the glob: ${f}`);
 }
 
 let tscOut = '';

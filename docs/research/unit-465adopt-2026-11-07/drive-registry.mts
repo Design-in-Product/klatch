@@ -35,7 +35,12 @@ const POP = path.join(HERE, 'population.json');
 
 let population: string[];
 if (phase === 'pre') {
-  population = (SWEPT as { file: string }[])
+  // unit-678: the `as { file: string }[]` that stood here raised TS2352 once this file entered a
+  // type program -- `SWEPT` is `readonly SweptEntry[]`, and a readonly array does not overlap a
+  // mutable one. The cast was never needed: `SweptEntry` already declares `file: string`, so `.map`
+  // off `SWEPT` directly is both correct and narrower. TYPE-ONLY, and verified runtime-inert by
+  // transpile identity rather than by argument (unit-678 arm C).
+  population = SWEPT
     .map((e) => e.file)
     .filter((f) => /SWEPT|DEFERRED/.test(fs.readFileSync(path.join(REPO, 'scripts', f), 'utf8')))
     .sort();
