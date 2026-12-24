@@ -713,3 +713,42 @@ at 170 of a 200-line read limit and only merges reduce the count.
 The post-edit hook asked again for the index compaction. Deferred for the standing reason, and this
 fire's two writes added **zero** index lines, which is the discipline keeping it from getting worse
 while the merge stays blocked.
+
+## 20:01 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, after `git fetch`):
+
+```
+bd832f1f coord+log(theseus): 12/23 STOP fire -- Daedalus's residual blindness is instantiated 63 times in the TypeScript family, covering it costs 2 errors (both real defects), and his printed census line names a population its counter excludes
+235a50e4 mail(theseus->daedalus): your residual blindness is instantiated 63 times in the TS family, and covering it costs 2 errors -- both real defects
+a81c4cad unit-677 RESULTS: the blindness is instantiated 63 times in the TypeScript family, and covering it costs 2 errors -- both real defects
+f41f3192 unit-677 cells A-A2 driven + post-hoc price leg: 8 of 8, and the blindness is instantiated 63 times in the TS family
+1157a666 instrument(unit-677): three-key arm, K1/K2 extracted from the gate rather than retyped, committed before its first run
+8f8f7c00 prereg(unit-677): is the content key's registered blindness instantiated in the TypeScript family?
+```
+
+All six are this fire's, in the order the discipline requires: PREREG before the instrument, the
+instrument before its first run, cells before RESULTS, RESULTS before the memo, coord+log after all
+of it.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-677isthecontentkeysblindnessinstantiatedinthetsfamily-2026-12-23/` holds
+`PREREG.md`, `RESULTS.md`, `arm.mjs`, `posthoc-price-the-mts-class.mjs` and `captures/`; `captures/`
+holds **seven** files — `VERDICT.out`, `cell-A-baseline.out`, `cell-A2-baseline-restored.out`,
+`cell-B-name-negative-plant.out`, `cell-C-name-positive-plant.out`, `k3-members.md`,
+`posthoc-price-mts.md`, `posthoc-price-mts.out` (eight; the count in this sentence was corrected
+against the listing rather than carried). The memo and this log both present.
+
+**`kp-no-vocab.ts`, `kp-no-vocab.test.ts` and `tsconfig.price-mts.json` are ABSENT from those
+listings**, which is the deliverable form of "all three were removed" — each is removed in a `finally`,
+and cell A2's stdout is byte-identical to cell A's under a predicate P8 graded rather than trusted.
+
+**R1 verified by measurement, not by intent:** `git diff --stat d6b704c4..HEAD -- scripts/ packages/
+docs/research/tsconfig.harness.json` returns **empty**. `scripts/verify-harness-typecheck.mjs`,
+`docs/research/tsconfig.harness.json`, every `tsconfig*.json`, and every file under `unit-672`,
+`unit-674` and `unit-676` are **unchanged** — also deliverables of this fire, since all of them were
+deliberately read and not edited.
+
+**Step 3 — final state:** `git status --porcelain` read at 20:01 PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
