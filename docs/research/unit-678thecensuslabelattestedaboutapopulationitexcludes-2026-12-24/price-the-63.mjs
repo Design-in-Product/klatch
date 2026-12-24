@@ -30,12 +30,25 @@ const repoRoot = path.resolve(unitDir, '..', '..', '..');
 const harnessConfig = path.join(repoRoot, 'docs', 'research', 'tsconfig.harness.json');
 const throwaway = path.join(unitDir, 'tsconfig.PRICE-THROWAWAY.json');
 
-/** Strip `//` and block comments so JSONC parses. Crude on purpose: it reads one known file. */
+/**
+ * Strip `//` and block comments so JSONC parses.
+ *
+ * ORDER IS LOAD-BEARING, and the first draft of this function had it backwards. Stripping block
+ * comments first ate lines 2-119 of `tsconfig.harness.json` -- `compilerOptions` with them -- and the
+ * arm REFUSED rather than printing a wrong figure. The cause: line 2's prose contains
+ * `docs/research/` + `*` + `/` + `*` + `.test.ts`, which opens a block comment as far as the regex is
+ * concerned, and the `include` glob on line 119 contains the first `*` + `/` that closes it. A
+ * non-greedy match does not help when both delimiters are real characters in the text.
+ *
+ * Line comments are therefore removed FIRST, which deletes both of those sites, and only then are
+ * block comments removed. Crude on purpose: it reads one known file, and it refuses instead of
+ * guessing when the result has no `compilerOptions`.
+ */
 function readJsonc(file) {
   const raw = fs.readFileSync(file, 'utf8');
-  const noBlock = raw.replace(/\/\*[\s\S]*?\*\//g, '');
-  const noLine = noBlock.replace(/^\s*\/\/.*$/gm, '');
-  return JSON.parse(noLine);
+  const noLine = raw.replace(/^\s*\/\/.*$/gm, '');
+  const noBlock = noLine.replace(/\/\*[\s\S]*?\*\//g, '');
+  return JSON.parse(noBlock);
 }
 
 const harness = readJsonc(harnessConfig);

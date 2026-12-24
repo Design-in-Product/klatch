@@ -1,0 +1,10 @@
+compilerOptions copied from tsconfig.harness.json: 11 keys
+  {"target":"ES2022","module":"ESNext","moduleResolution":"bundler","esModuleInterop":true,"strict":true,"skipLibCheck":true,"forceConsistentCasingInFileNames":true,"resolveJsonModule":true,"noEmit":true,"allowImportingTsExtensions":true,"types":["node"]}
+FLOOR — depth-1 .mts files the glob admits (filesystem walk): 63
+tsc exit 2 · total `error TS` lines: 2
+      1 x TS2352
+      1 x TS7006
+files carrying at least one error: 2 of 63
+--- verbatim ---
+docs/research/unit-465adopt-2026-11-07/drive-registry.mts(38,17): error TS2352: Conversion of type 'readonly SweptEntry[]' to type '{ file: string; }[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+docs/research/unit-467importroute-2026-11-16/arm-importroute-a.mts(118,37): error TS7006: Parameter 'l' implicitly has an 'any' type.
