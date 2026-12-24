@@ -1,0 +1,10 @@
+HARNESS TYPECHECK population: family 12 · declared out 4 · expected in program 8 · in program 8
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth-1 outside the suffix set 0 · depth-1 JS-family out 1
+  boundary — depth-1 test-like, JS-family extension: docs/research/unit-581suffix-2026-12-06/fixture-matchers.spec.mjs (NO type program covers it: tsconfig.harness.json sets neither allowJs nor checkJs — a priced config decision, not a rename)
+HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ 1 (under captures 1 · outside 0) · depth-1 name-negative AND content-positive 1 of 974 depth-1 name-negative (the content-positives are instruments that emit harness source as a string; the content-NEGATIVE remainder is NOT graded by any key here — see the docblock and unit-677 §1)
+  census — real vitest harness by content, name-negative to EVERY suffix key: docs/research/unit-670isatypeonlyfixtoapublishedharnessruntimeinert-2026-12-22/captures/held665.PREACTION-baseline.ts (under 'captures/': correctly out of the program, now VISIBLY out)
+HARNESS TYPECHECK OK — 8 harnesses, 0 errors.

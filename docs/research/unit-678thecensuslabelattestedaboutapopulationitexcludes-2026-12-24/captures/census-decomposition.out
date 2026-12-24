@@ -1,0 +1,4 @@
+depth-1 name-negative module-extension files: 974 (content-positive 1)
+  .mjs    902  content-positive 1
+  .mts     63  content-positive 0
+  .ts       9  content-positive 0
