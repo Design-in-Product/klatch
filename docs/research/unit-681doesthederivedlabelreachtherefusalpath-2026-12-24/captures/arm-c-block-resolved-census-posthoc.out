@@ -1,0 +1,17 @@
+candidate gating blocks found, with their measured spans: 11
+
+--- hardcoded depth words inside a console.* call, block resolved by brace depth ---
+  :508  word "depth-2+" · block TOP LEVEL (prints every run) · cond (none) · !deep-gated false
+  :524  word "depth-2+" · block TOP LEVEL (prints every run) · cond (none) · !deep-gated false
+  :539  word "depth 2+" · block censusOutsideCaptures (:537-547) · cond (none) · !deep-gated false
+  :581  word "depth-1" · block onlyBoundary (:580-582) · cond (none) · !deep-gated false
+  :587  word "depth 0" · block TOP LEVEL (prints every run) · cond (none) · !deep-gated false
+  :595  word "depth 2+" · block depthBreach (:593-602) · cond deep && !underCaptures · !deep-gated false
+  :605  word "depth-1" · block extBreach (:604-616) · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+  :606  word "depth 1" · block extBreach (:604-616) · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+
+derived occurrences: 5 at [508,508,519,526,527]
+hardcoded AND !deep-gated: 2 at [605,606]
+total printed depth words reached by a !deep bucket: 7
+
+PREREG §1 P1 registered 5 / 2 / 7, hardcoded at [605,606]. Arm B read 5 / 3 / 8 at [524,605,606]. Arm C reads 5 / 2 / 7 at [605,606]. P1 is a MISS as registered either way: it was graded on arm.mjs's predicate, which read derived 0.
