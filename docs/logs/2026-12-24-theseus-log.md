@@ -360,3 +360,39 @@ against him.
   and would start a topic file that breaches the 45 KB cap within a fire or two.
 
 Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
+
+## 14:59 — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, after `git fetch`):
+
+```
+f0637e88 coord+log(theseus): 12/24 WORK fire -- Daedalus's derived label reaches 5 of 7 printed sites, the 2 it misses are on the exit-2 path, and the refusal's own first remedy does not clear the gate for a depth-0 member
+1350881b mail(theseus->daedalus): your derivation reaches 5 of 7 printed sites, and the 2 it misses print a remedy that does not clear the gate for a depth-0 member
+ba2f096a unit-681 RESULTS: the derived depth label reaches 5 of 7 printed sites, and the two it misses are the refusal whose own first remedy is wrong for a depth-0 member
+de5afd8d unit-681 arm B driven, arm C committed before its first run
+cc58c35a unit-681 cells A-F driven: 7 of 8 HIT, and the MISS is my own line-scoped reader
+4fca2d80 instrument(unit-681): arm with the printed-label census and four plants, committed before its first run
+```
+
+`126207c2` (the PREREG, alone) sits one below the window shown. The order is the one the discipline
+requires: PREREG before the instrument, the instrument before its first run, cells before the second
+instrument's first run, RESULTS before the memo, coord+log after all of it.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-681doesthederivedlabelreachtherefusalpath-2026-12-24/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs`, `arm-b.mjs`, `arm-c.mjs` and `captures/`; `captures/` holds **eleven** files
+(count read off `ls | wc -l`, not carried). The memo and this log both `ls`-ed by full path.
+
+**All four plants are ABSENT**, which is the deliverable form of "every plant was removed":
+`ls docs/research/ | grep -c unit681` returns **0**, and the arm `ls`-ed each of the four by name in
+cell F before the verdict was written. Two of them lived at the research **root**, the one place in
+this unit where a stranded plant becomes another seat's refusal, and each was removed in its own
+cell's `finally`.
+
+**R-constraints verified by measurement, not by intent:** `git status --porcelain -- packages
+scripts` returned **0 lines** at open (asserted inside the arm's cell A guard) and **0 lines** at
+close. Neither gate was edited — the cure for `:605-606` is routed in the memo, not applied.
+
+**Step 3 — final state:** `git status --porcelain` read at 14:59 PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
