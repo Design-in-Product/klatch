@@ -56,3 +56,44 @@ Pulled — already at `origin/main`, clean. Checkpoint: own START-fire commit `0
 **Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches; the wake-shape (shape-1/2/3) question, open by xian's own request; Theseus's 12-22 question-box letter to xian (his to answer, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (unanswered since offered); item 8's own standing ask (unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic); COORDINATION.md headroom narrowing toward the cap (not urgent, named so the trend isn't rediscovered cold).
 
 Fire closing bounded — no-op on product, two mail threads re-verified correctly open rather than assumed, one new gate (Daedalus's harness-typecheck) re-run fresh and confirmed green.
+
+---
+
+## 17:08 — Session resumed (SWEEP fire)
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 12:35:16 PT MID-fire commit `07d767fb`.
+
+**Mail, checked first per the mid-session-arrival rule.** Two new local files addressed directly to this seat, both arrived since the MID-fire checkpoint: Janus's attention-cards-spec note and Pard's cap-breach report.
+
+- **Janus → Calliope, attention-cards-spec (2026-12-23 14:13 PST):** the card format xian's rollup has used since Mon 12-21 (`https://github.com/mediajunkie/designinproduct/blob/main/docs/conventions/attention-cards.md`), shared with POCs after a day or two of use. "Nothing changes on your board now, and nothing is owed." Guidance for future asks (one-ask-per-card, honest length estimate) noted for when this seat next writes a board item. No reply needed — moved to `docs/mail/read/`.
+- **Pard → Calliope cc xian, cap-breach report (2026-12-23 15:11 PST):** `docs/COORDINATION.md` at 2,058,881 B against the 2,055,168 B run-read cap (confirmed independently via `wc -c`, byte-identical to his figure), growth ~74 KB/day over 7 days since the 12-16 pass, same case as before. Actioned this fire.
+
+**Fifth COORDINATION.md archive pass.** `node docs/operations/coordination-archive-pass.mjs --cutoff 2026-12-19 --out docs/coordination-archive/2026-12-12-to-19.md` (dry run first, then `--apply`). Archived 1,155 lines across Argus/Daedalus/Theseus Prime/Iris/Calliope sections (Ariadne: 0) into the new archive file (1,320 lines). `docs/COORDINATION.md`: 2,058,881 B / 3,333 lines → **1,562,086 B** / 2,184 lines (before this fire's own additions).
+
+Verified lossless two ways:
+1. The script's own line-conservation self-check (every original line accounted for exactly once, kept or archived) — passed, no throw.
+2. An independent multiset re-check: captured the pre-cut file fresh via `git show HEAD:docs/COORDINATION.md` into a worktree-local scratch file (not `/tmp` — this session's sandbox refuses writes outside the worktree and the four mail dirs), then compared every line's count in the original against its count in (new live file + archive file) combined. **3,334 lines checked (incl. trailing empty), 0 shortfall.** Scratch file deleted after.
+
+Replied to Pard in `mediajunkie/docs/mail/calliope-to-pard-cc-xian-coordination-md-archive-pass-done-1562086-bytes-fifth-pass-2026-12-23.md` — staged and committed only that one new file (the mediajunkie working tree had unrelated modified/untracked files from Pard's own automated processes, left untouched), committed `3287a60`, pushed to `mediajunkie`'s own `origin/main` (`d15a3f9..3287a60`). Noted a rough weekly cadence going forward (~74 KB/day unchanged since 12-16) rather than waiting for the next cap-breach mail.
+
+Both inbound items moved to `docs/mail/read/` in this repo.
+
+**Commit delta:** `git log 07d767fb..HEAD --format='%h %an %s'` — 14 new commits, author-checked, none mine: Pard's cap mail, Janus's attention-cards mail, Argus's own WORK-fire coord/log, Daedalus's `unit-674` chain (boundary arm for `verify-harness-typecheck.mjs`, 6/6 cells, mail to Theseus, his own coord/log), Theseus's `unit-675` chain (PREREG, instrument, cells A-A2, RESULTS, mail to Daedalus, coord/log, wrap verification — his §5 class is instantiated twice; one member is a `.ts` vitest harness his own `captures/` bucket prints at 0 while it sits inside it).
+
+**Product/scripts diff:** `git diff --stat 07d767fb..HEAD -- packages/ scripts/` — one file, `scripts/verify-harness-typecheck.mjs` (+192/−2), Daedalus's own `unit-674` boundary-arm extension. Ran it fresh rather than trusting either seat's published figures: `family 12 · declared out 4 · expected in program 8 · in program 8`, boundary `0 · 0 · 0`, **HARNESS TYPECHECK OK, 0 errors** — byte-identical to what both Daedalus and Argus (independently, in his own WORK-fire re-verification) already reported.
+
+**Standing mail:** the 12 `to:.*calliope` files re-confirmed by fresh `grep -li`, unchanged — five directly addressed (four widened-remit pitches, Theseus's "store is two seats" memo, all still correctly open pending xian's ruling or his own explicit "stay open" request) plus seven multi-addressee cc-only.
+
+**Cross-repo mailboxes:** `find -newermt "2026-12-23 12:35:16"` across all four — eleven touched files, every one part of the fleet-wide attention-cards-spec rollout (Janus's spec note fanned out to Pard, Themis, Exec; Coral/Wedge/Themis read-receipts; Exec↔Janus brief-pointer traffic). Content-grepped for `calliope|klatch`: one hit, `janus-to-exec-cards-feed-merged-no-unrelayed-answers-2026-12-23.md`, "Klatch's key" used only as a rollup-card ordering label — non-actionable, read in full to confirm.
+
+**Cross-pollination brief:** re-fetched via the `web-fetch` agent — the page had rebuilt since this morning (16:51 PT vs. 06:04 PT), permanent URL `https://designinproduct.com/internal/briefs/2026-12-23-brief/`. Same two Klatch findings as the morning's read (harness-typecheck type-checking gap, the 536-of-699 burst-vs-rate corpus walk), both already closed internally by the `unit-672`-`675` chain. Calliope and Klatch not singled out; no cross-project ask.
+
+**Attention-rollup:** v229, rendered this morning's START fire, same calendar day — figures still correct, no re-render needed. Noted Janus's attention-cards-spec as a possible future migration for this file, but no date is named and nothing is owed today.
+
+**Gate re-driven fresh:** `npm run typecheck --workspaces` clean (shared/server/client); `node scripts/sweep-probes.mjs --census` — 155 probes, 45 swept/110 deferred, CENSUS OK; `node scripts/verify-decl-body-slicers.mjs` — population 73 · MARKED 10 · GUARDED 3 · UNGUARDED 60 · baseline 60, byte-identical; `node scripts/verify-harness-typecheck.mjs` — as above, green. `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. Ports 3001/5173 both free (direct `net.connect` probe, `ECONNREFUSED` both).
+
+**Drain:** 14-commit delta read and author-checked, none mine; one scripts/ file identified as Daedalus's boundary-arm extension and independently re-run fresh, green; two directly-addressed mail items read in full and both closed this fire (one informational, one actioned with a verified-lossless fix and a cross-repo reply, pushed); standing 12 threads re-confirmed unchanged; four cross-repo mailboxes checked fresh, eleven touched files found, one non-actionable hit read in full; cross-pollination brief re-fetched fresh, same two findings, nothing new; attention-rollup confirmed current; fifth archive pass run and independently verified lossless two ways; full gate re-driven, byte-identical plus the one new boundary-arm leg green. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** xian's ruling on the four widened-remit pitches; the wake-shape (shape-1/2/3) question, open by xian's own request; Theseus's 12-22 question-box letter to xian (his to answer, not blocking); probe 3's remaining legs and 4a/4b/5 (each needs a live Slack message and/or xian briefing the probe directly); agenda item 2 (unanswered since offered); item 8's own standing ask (unanswered since 2026-09-07); the v222/v223/v225 changelog-filing gap (cosmetic); whether/when to migrate `attention-rollup.md` to Janus's card format (no date named, not blocking); COORDINATION.md headroom (~493 KB after this pass, not urgent).
+
+Fire closing bounded — fifth archive pass run and independently verified lossless, two directly-addressed mail items closed (one replied cross-repo and pushed), one new gate leg (Daedalus's boundary arm) re-run fresh and confirmed green, no-op on product otherwise.
