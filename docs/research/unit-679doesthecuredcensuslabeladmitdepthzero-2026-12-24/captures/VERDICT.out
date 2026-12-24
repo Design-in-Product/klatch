@@ -1,0 +1,36 @@
+PRE-ACTION  git status --porcelain packages+scripts: (clean)
+PRE-ACTION  git status --porcelain docs/research lines: 2
+CELL A  harness gate exit 0 · census numerator 1 · denominator 978
+CELL A  instruments gate exit 0 · floor 63 · in program 63 · depth-2+ 0 (captures 0 · outside 0)
+P7  his §3 figures reproduce under this seat: HIT  (floor 63 · program 63 · exit 0)
+P6  exactly one line moved since 12-23 and it is the census line: HIT  (1 differing line(s))
+  line 9 OLD: HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ 1 (under captures 1 · outside 0) · depth-1 name-negative 1 (instruments; not a finding — see the docblock)
+  line 9 NOW: HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ 1 (under captures 1 · outside 0) · depth-1 name-negative AND content-positive 1 of 978 depth-1 name-negative (the content-positives are instruments that emit harness source as a string; the content-NEGATIVE remainder is NOT graded by any key here — see the docblock and unit-677 §1)
+CELL B  root plant (depth 0) docs/research/unit679-root-plant.mjs · exit 0 · numerator 1 · denominator 979
+CELL B  every line other than the census line byte-identical to cell A: true
+P1  the "depth-1 name-negative" denominator admits a DEPTH-0 member: HIT  (978 → 979, numerator 1 → 1)
+CELL C  depth-1 plant docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/unit679-depth1-plant.mjs · exit 0 · numerator 1 · denominator 979
+P1b CONTROL — the denominator moves for a depth-1 member too, so P1 is scoreable: HIT  (978 → 979)
+P1b the two plants are the SAME BYTES at two depths: true
+CELL D  depth-2 .mts plant docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/nested/unit679-deep-plant.mts · exit 0 · floor 63 · program 63 · depth-2+ 1 (captures 0 · outside 1) · named in stdout true
+P3  the depth-2+ boundary counter is LIVE (known positive supplied): HIT  (depth-2+ 0 → 1, outside 0 → 1)
+P4  a real TS2322 two levels down is INVISIBLE to the error leg: HIT  (exit 0)
+CELL D2 CONTROL — the SAME BYTES at depth 1 are RED, so depth is the only thing hiding them in D: true  (exit 2)
+CELL E  root .mts plant docs/research/unit679-root-plant.mts · exit 0 · floor 63 · program 63 · depth-2+ 0
+P5  a depth-0 .mts carrying a TS2322 moves NO counter and the whole stdout is byte-identical to cell A: HIT  (no counter moved true · stdout byte-identical true · exit 0)
+CELL F  extracted from scripts/verify-harness-typecheck.mjs at run time, printed not retyped:
+  MODULE_EXT      = /\.(c|m)?(j|t)sx?$/
+  TEST_LIKE_NAME  = /\.(test|spec)\.(c|m)?(j|t)sx?$/
+  placeOf deep    = segs.length > 2
+CELL F  denominator decomposed by TRUE depth: depth 0: 1 · depth 1: 977 — total 978
+  depth-0 member counted under a "depth-1" label: docs/research/round352-valuation-leg-key.mjs
+P2  the decomposition reconciles with the gate's own printed denominator AND a depth-0 member is in it: HIT  (reader 978 vs gate 978 · depth-0 members 1)
+CELL A2 product tree unchanged (packages+scripts porcelain identical to pre-action): true
+CELL A2 docs/research porcelain lines added by this run: 0
+CELL A2 plant absent: docs/research/unit679-root-plant.mjs → true
+CELL A2 plant absent: docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/unit679-depth1-plant.mjs → true
+CELL A2 plant absent: docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/nested/unit679-deep-plant.mts → true
+CELL A2 plant absent: docs/research/unit-679doesthecuredcensuslabeladmitdepthzero-2026-12-24/unit679-depth1-plant.mts → true
+CELL A2 plant absent: docs/research/unit679-root-plant.mts → true
+CELL A2 harness gate re-driven after every plant removed, stdout byte-identical to cell A: true  (exit 0)
+CELL A2 instruments gate re-driven, stdout byte-identical to cell A: true  (exit 0)

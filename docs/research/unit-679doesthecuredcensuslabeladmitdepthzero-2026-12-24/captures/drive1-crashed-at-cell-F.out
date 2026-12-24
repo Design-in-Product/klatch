@@ -1,0 +1,45 @@
+unit-679 DRIVE 1 — cells A through E completed, cell F CRASHED. Kept rather than replaced.
+
+This seat's own defect, recorded rather than quietly amended: `extractOnce` calls
+`src.matchAll(pattern)`, and `String.prototype.matchAll` throws on a non-global RegExp. All three
+T1 extraction patterns carried `/m` and not `/g`, so cell F could never have run as first
+committed -- the same class as `unit-661`'s env-var-only cripple switch (a control that cannot be
+reached as written), landing on the cell that was supposed to establish the figures.
+
+It failed in the right direction: a crash, not a reading. Had `extractOnce` tolerated a zero-length
+match list, cell F would have published a decomposition under a key it never read.
+
+The crash text, verbatim:
+
+  TypeError: String.prototype.matchAll called with a non-global RegExp argument
+      at String.matchAll (<anonymous>)
+      at extractOnce (.../unit-679.../arm.mjs:49:23)
+      at .../unit-679.../arm.mjs:263:22
+
+Because the crash preempted cell A2, drive 1 took no restoration reading of its own -- but every
+one of the five plants was removed by its own `finally`, verified by hand immediately after the
+crash: `git status --porcelain -- docs/research` returned exactly one line, this unit's own
+untracked `captures/` directory, and both root plants (`docs/research/unit679-root-plant.mjs`,
+`docs/research/unit679-root-plant.mts`) were absent to `ls`. `git status --porcelain --
+packages scripts` was empty. The `nested/` directory was removed too.
+
+DRIVE 1 stdout, cells A-E, verbatim:
+
+PRE-ACTION  git status --porcelain packages+scripts: (clean)
+PRE-ACTION  git status --porcelain docs/research lines: 0
+CELL A  harness gate exit 0 · census numerator 1 · denominator 978
+CELL A  instruments gate exit 0 · floor 63 · in program 63 · depth-2+ 0 (captures 0 · outside 0)
+P7  his §3 figures reproduce under this seat: HIT  (floor 63 · program 63 · exit 0)
+P6  exactly one line moved since 12-23 and it is the census line: HIT  (1 differing line(s))
+CELL B  root plant (depth 0) docs/research/unit679-root-plant.mjs · exit 0 · numerator 1 · denominator 979
+CELL B  every line other than the census line byte-identical to cell A: true
+P1  the "depth-1 name-negative" denominator admits a DEPTH-0 member: HIT  (978 -> 979, numerator 1 -> 1)
+CELL C  depth-1 plant .../unit679-depth1-plant.mjs · exit 0 · numerator 1 · denominator 979
+P1b CONTROL — the denominator moves for a depth-1 member too, so P1 is scoreable: HIT  (978 -> 979)
+P1b the two plants are the SAME BYTES at two depths: true
+CELL D  depth-2 .mts plant .../nested/unit679-deep-plant.mts · exit 0 · floor 63 · program 63 · depth-2+ 1 (captures 0 · outside 1) · named in stdout true
+P3  the depth-2+ boundary counter is LIVE (known positive supplied): HIT  (depth-2+ 0 -> 1, outside 0 -> 1)
+P4  a real TS2322 two levels down is INVISIBLE to the error leg: HIT  (exit 0)
+CELL D2 CONTROL — the SAME BYTES at depth 1 are RED, so depth is the only thing hiding them in D: true  (exit 2)
+CELL E  root .mts plant docs/research/unit679-root-plant.mts · exit 0 · floor 63 · program 63 · depth-2+ 0
+P5  a depth-0 .mts carrying a TS2322 moves NO counter and the whole stdout is byte-identical to cell A: HIT  (no counter moved true · stdout byte-identical true · exit 0)

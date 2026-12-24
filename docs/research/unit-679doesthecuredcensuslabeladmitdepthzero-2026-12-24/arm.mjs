@@ -44,8 +44,19 @@ function refuse(why) {
   process.exit(2);
 }
 
-/** T1: extract a literal from a subject's source, refusing unless the pattern matches exactly once. */
+/**
+ * T1: extract a literal from a subject's source, refusing unless the pattern matches exactly once.
+ *
+ * Every caller's pattern MUST carry `g`. `String.prototype.matchAll` throws on a non-global RegExp,
+ * and all three call sites were committed with `/m` alone, so cell F could not run as first written
+ * (see `captures/drive1-crashed-at-cell-F.out`). The guard below is the cure: it names the missing
+ * flag instead of letting a reader rediscover it from a TypeError stack.
+ */
 function extractOnce(src, pattern, label) {
+  if (!pattern.flags.includes('g')) {
+    refuse(`extracting ${label}: the pattern lacks the \`g\` flag, so a count of matches cannot be
+  taken at all and no "exactly once" claim is available`);
+  }
   const all = [...src.matchAll(pattern)];
   if (all.length !== 1) {
     refuse(`extracting ${label}: pattern matched ${all.length} times, not exactly 1 — a locator that
@@ -260,9 +271,9 @@ try {
 
 // ── Cell F: the denominator decomposed under the gate's OWN extracted key (P2) ──────────────────
 const gateSrc = fs.readFileSync(HARNESS_GATE, 'utf8');
-const moduleExtSrc = extractOnce(gateSrc, /^const MODULE_EXT = (\/.*\/);$/m, 'MODULE_EXT');
-const testLikeSrc = extractOnce(gateSrc, /^const TEST_LIKE_NAME = (\/.*\/);$/m, 'TEST_LIKE_NAME');
-const deepRuleSrc = extractOnce(gateSrc, /return \{ deep: (segs\.length > \d+), underCaptures:/m, 'placeOf deep rule');
+const moduleExtSrc = extractOnce(gateSrc, /^const MODULE_EXT = (\/.*\/);$/gm, 'MODULE_EXT');
+const testLikeSrc = extractOnce(gateSrc, /^const TEST_LIKE_NAME = (\/.*\/);$/gm, 'TEST_LIKE_NAME');
+const deepRuleSrc = extractOnce(gateSrc, /return \{ deep: (segs\.length > \d+), underCaptures:/gm, 'placeOf deep rule');
 say(`CELL F  extracted from ${path.relative(repoRoot, HARNESS_GATE)} at run time, printed not retyped:`);
 say(`  MODULE_EXT      = ${moduleExtSrc}`);
 say(`  TEST_LIKE_NAME  = ${testLikeSrc}`);
