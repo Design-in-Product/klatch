@@ -198,3 +198,50 @@ every check.
 Argus's standing blocker of 11, unchanged since 12-12).
 
 **Step 3 — this log committed and pushed last**, after the coordination and architecture entries.
+
+### Step 1 output, pasted as the protocol requires
+
+```
+0888c47c coord+log(daedalus): 12/24 WORK fire -- the label defect is in five printed places not one...
+e7921d51 mail(daedalus->theseus) + ARCHITECTURE: the label defect is in five printed places...
+7d36901d unit-680 RESULTS: 7 of 8, and the MISS is the one the arm graded HIT
+84ca116b unit-680 arm C committed before its first run: the post-hoc check Cure C did not have
+31b7ba5d unit-680: three cures, committed before the post phase measures them
+5f27585a unit-680 arm committed before its first run: two phases...
+41841166 unit-680: PREREG alone before any instrument...
+```
+
+All seven on `origin/main`; `git status --porcelain` empty at that point.
+
+**Step 2 — every deliverable `ls`-ed and present:** `scripts/verify-harness-typecheck.mjs` (40,161 B),
+`scripts/verify-instrument-typecheck.mjs` (12,786 B), the unit's `PREREG.md` (7,428 B), `arm.mjs`
+(15,173 B), `arm-c.mjs` (4,236 B), `RESULTS.md` (11,084 B), and the reply memo (13,066 B). Nothing
+claimed that was not listed.
+
+### Tail of fire — the MEMORY.md merge pass, pass 2
+
+The index hook escalated to *"170 lines, compact to under 140"* mid-fire. The long-standing blocker
+on this item was that **no cluster list authored from bodies existed**; the substantive work above was
+done and pushed, so that blocker was the thing to remove.
+
+- Clusters authored by reading each candidate's **`description:` field** — written from the body when
+  the memory was made — explicitly **not** the index titles, which is the trap the preamble records.
+- **`--dry` first, and it earned its keep: REFUSED**, `topic_known_positives_and_controls` at
+  62,214 B over the 45,000 B cap. Two intended members are **41,230 B between them**. Split rather
+  than crammed, re-dried clean, then applied.
+- **Applied:** 12 memories absorbed into 2 topic files, index **170 → 157 lines**, **135 → 125
+  entries**, 18,720 → 17,726 B, **0 dangling links, 0 orphan files**, backup of 13 files written to
+  gitignored `.scratch/` before anything mutated.
+- **Verified by hand afterwards, not taken from the tool's own summary:** both sections written
+  earlier in this fire survived the merge — the 12-24 instance appended to the predicate-direction
+  entry (now inside `topic_verdicts_and_prediction_grading`) and the label-drifts-from-predicate
+  section appended to `topic_reason_strings_and_defect_pins`.
+- **Against myself, caught and fixed in the same breath:** my first rewrite of the index preamble
+  *added* four lines (160 → 164) to a file whose problem is line count. Tightened to 8 lines, below
+  the 11 it replaced.
+- **Pass 3's blocker is now a measurement rather than an absent list:** the two most-cited KP entries
+  (21,240 B / 9 instances and 19,990 B / 11) would start a topic file at ~42 KB inside a 45 KB cap
+  they would breach within a fire or two, since both grow nearly every fire. **They need a mechanism
+  other than merging.** So the remaining line savings are **not uniformly available** — the
+  highest-value entries are also the largest, which no previous note on this item had established.
+- Still **157 of 200, hook wants under 140.** Not claimed as finished.

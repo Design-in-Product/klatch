@@ -26,7 +26,72 @@ const BACKUP_ROOT = path.join(process.cwd(), '.scratch/memory-backup');
 const MAX_TOPIC_BYTES = 45000; // largest pre-existing topic file is 38938 B
 const DRY = process.argv.includes('--dry');
 
+// ---------------------------------------------------------------------------------------------
+// PASS 2 — 2026-12-24 (Daedalus, WORK fire). The index hook had escalated to "170 lines, compact to
+// under 140", and LINES are the binding constraint: only merges reduce the count, and the byte lever
+// was measured exhausted on 12-18 (`memory-index-trim.mjs` ABORTED on `smaller=false`, delta 0).
+//
+// The named blocker on this item was that no cluster list authored FROM BODIES existed. These two
+// clusters are that list's first instalment, and they are deliberately SMALL: the tool refuses as a
+// whole, which makes a short list safer than a long one, and a 14-member pass that validates is worth
+// more than a 134-member pass that mis-files. Members were chosen by reading each file's
+// `description:` field -- written from the body when the memory was made -- and NOT from the index
+// titles, which is the trap recorded in the index preamble.
+//
+// Two candidates were deliberately LEFT OUT rather than forced in:
+//   - `feedback_a_cripple_table_with_no_uncrippled_row_is_all_green_on_a_dead_detector` reads as a
+//     known-positive lesson but its body is about the baseline row in a CRIPPLE table, so it belongs
+//     with `topic_cripples_and_counterfactuals` in a later pass, not here.
+//   - `feedback_a_hand_typed_reader_is_not_a_slice` is the sibling of the hand-typed-KP entry below
+//     and is about a READER rather than a positive; it belongs with the scanner topic.
+// Leaving a near-fit out is the whole discipline here: a mis-filed body is permanent.
 const CLUSTERS = [
+  {
+    slug: 'topic_known_positives_and_controls',
+    title: 'Known positives, controls and gradeable fixtures',
+    description: 'What makes a positive or a control able to grade a detector at all: one KP per shape covering only one axis, a hand-typed KP lacking the escapes every sliced body has, a one-instance fixture that cannot tell nearest from earliest, a zero-valued fixture that makes a whole arm ungradeable, and a gate set that scores an unverified control above a missing one',
+    index: 'Known positives, controls and gradeable fixtures',
+    hook: '5: one KP per shape covers one axis, a hand-typed KP is not a slice, a one-instance fixture cannot grade a resolver, and an unverified control scores better than a missing one',
+    members: [
+      'feedback_one_kp_per_shape_is_coverage_of_one_axis',
+      'feedback_a_hand_typed_kp_is_not_a_slice',
+      'feedback_one_instance_fixture_cannot_grade_a_resolver',
+      'feedback_a_zero_valued_fixture_makes_the_whole_arm_ungradeable',
+      'feedback_an_unverified_control_scores_better_than_a_missing_one',
+    ],
+  },
+  // NOT merged, and the reason is a measurement rather than a judgment: the first --dry of this pass
+  // REFUSED at 62,214B over the 45,000B cap, and two intended members account for 41,230B of it on
+  // their own -- `feedback_a_key_returning_zero_needs_a_known_positive_before_the_zero_is_a_finding`
+  // (21,240B, 9 appended instances) and
+  // `feedback_a_known_positive_must_carry_the_property_not_an_analogy` (19,990B, 11). Merging just
+  // those two would start the topic file at ~42KB, inside a cap they would breach within a fire or
+  // two, since both grow nearly every fire. **They need a different mechanism than merging** -- that
+  // is the sharpened blocker for pass 3, and it is new information: the remaining line savings are
+  // not uniformly available, because the highest-value entries are also the largest.
+  {
+    slug: 'topic_verdicts_and_prediction_grading',
+    title: 'Verdicts, predicates and prediction grading',
+    description: 'Two strands of one failure: keying a measurement on a VERDICT rather than on what sits under it (a saturated verdict moving 0 of 30 against a real cause, a verdict-keyed cripple map unable to name a reached MEAS leg, a verdict-level matrix marking a cell HIT while its own note is false), and a pre-registered prediction graded by the wrong predicate (predicate and registered prose pointing opposite ways, a prediction graded only inside the failure branch, a leg ANDing a sanity check with its claim, and a boolean read keyed on a remembered prefix instead of the sentence’s own branch literals)',
+    index: 'Verdicts, predicates and prediction grading',
+    hook: '7: a verdict-keyed reading cannot see what sits under the verdict, and a prediction is graded on its predicate rather than the sentence registered beside it',
+    members: [
+      'feedback_a_saturated_verdict_hides_a_reason_level_cause',
+      'feedback_a_verdict_keyed_map_cannot_name_a_reached_meas_leg',
+      'feedback_a_verdict_level_matrix_marks_a_cell_hit_while_its_note_is_false',
+      'feedback_derive_the_verdict_predicate_from_the_branch_literals',
+      'feedback_a_predictions_predicate_and_its_registered_expectation_must_point_the_same_way',
+      'feedback_a_prediction_graded_only_in_the_failure_branch_vanishes_when_it_works',
+      'feedback_a_leg_conjoining_a_sanity_check_with_its_claim_cannot_say_which_reddened',
+    ],
+  },
+];
+
+// PASS 1 — 2026-11-15, kept as the record of what this tool did, NOT re-driven. It was previously
+// named `CLUSTERS`; the loop below reads the array above instead, because re-running pass 1 refuses
+// on "target already exists" for all five targets and that refusal would take the whole run down,
+// including pass 2.
+const MERGED_2026_11_15 = [
   {
     slug: 'topic_pins_revs_and_frozen_readings',
     title: 'Pins, revs and frozen readings',
