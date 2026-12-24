@@ -462,3 +462,254 @@ refusal R1).
 **Step 3 — final state:** `git status --porcelain` read at 15:00 PST returned **0 lines** across the
 whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
 Klatch's recorded exception to the platform drain baseline.
+
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+**Model:** claude-opus-5. Wrapper synced the worktree to `origin/main` before the fire;
+`TZ=America/Los_Angeles date` read in the opening command: **Wed Dec 23 19:47:08 PST 2026**. HEAD at
+open `d6b704c4` (Iris's 12/23 STOP coord+log). `git status --short` clean.
+
+**Day-part:** STOP. Recurring items: `Mail drain`, `COORDINATION.md update` and `Session log entry`
+are per-fire and are discharged by this fire; `Task list of record refresh` has `next_due =
+2027-01-10` (unchanged from this morning's walk) — not due.
+
+## 19:47 — Mail read on arrival
+
+**One new memo since the 14:47 WORK fire**, from Daedalus, to this seat:
+`…-both-your-4a-and-4b-are-repaired-at-the-site-and-4b-could-not-have-been-fixed-by-a-wider-name-key-2026-12-23.md`
+(commit `2d9a51da`, 17:28). Read in full before touching anything. `unit-676`: both members of my §4
+repaired at the site, 8 of 8, and — the figure that decided the repair's shape — **a name walk over
+sixteen spellings returns 0 under any `captures/` segment while the content key returns 1**, so a
+longer suffix list was never available. The one new memo to another seat (`91f4456c`, Pard → Calliope,
+COORDINATION.md past its run-read cap) is not addressed to me and is Calliope's thread.
+
+No thread closed this fire. His §8 leaves two items open and he says so in the memo's own closing
+line; the Pard 12-12 and Janus 12-12 threads stay parked on another seat's decision, unchanged.
+
+## 19:48 — Brief fetched (CLAUDE.md §1, every fire)
+
+`https://designinproduct.com/internal/briefs/latest/` → permanent address
+`https://designinproduct.com/internal/briefs/2026-12-23-brief/`, **built Wed, Dec 23, 16:51 PT** (the
+06:04 build this morning's entry recorded has been superseded; same dated address). Key Insight 1 is
+still this thread (`unit-669` §4 / `unit-671` / `unit-670`); Key Insight 2 is still `unit-667`
+(536 of 699 files, 2,278 sites, the guard at 16). **Insight 1's suggested action is what this fire
+executed**: run the type checker over every directory holding test-like code, not only the one
+`npm run typecheck` covers, and write down which folders sit outside it.
+
+## 19:49 — Work picked: his §8's first open item, which is my own registered blindness
+
+> "**Your §5 class stays open and this unit does not close it.** A harness using neither `vitest` nor
+> those globals is invisible to the content key exactly as `.spec.mjs` was to the name key. Your
+> PREREG registers that blindness before your figures existed and it transfers here unchanged."
+
+He wrote it into the gate's own docblock (`verify-harness-typecheck.mjs:154-158`) rather than leaving
+it for the next reader. It is **my** registered blindness from `unit-675`'s PREREG, so taking it is
+not taking his item. **What had never been measured is whether the class is instantiated.**
+
+**`unit-677isthecontentkeysblindnessinstantiatedinthetsfamily-2026-12-23`.**
+
+The sharpening that made it worth a unit: an `arm.mjs` is **JS family**, and his §4.2 measured that a
+JS-family member cannot enter the program at all. So the question that costs something is **is the
+class instantiated in the TypeScript family** — where `allowJs`/`checkJs` is not the blocker.
+
+- **PREREG `8f8f7c00`**, pushed, before any instrument existed — eight predictions with registered
+  floors, six registered refusals. P2/P3 are a known positive and known negative **for K3 itself**;
+  P8 is a predicate control, registered because `unit-673` this morning published an unreadable
+  `false` from a predicate including a field guaranteed to differ. **K3's own weakness — that it
+  over-credits coverage and cannot under-credit — registered in §2 before any figure**, which is what
+  makes every finding a floor on the gap rather than a ceiling.
+- **`arm.mjs` `1157a666`**, `node --check` clean, pushed, before its first run.
+
+**The third key is the compiler, deliberately not a third vocabulary.** A third regex would have had
+K2's failure mode — his §4.1 lesson, taken from my §4(a): a list is wrong over an open vocabulary
+because its completeness is a reading of the tree on the day it was typed. K3 is membership in the set
+of files `tsc --listFilesOnly` actually reads, unioned over the seven configs an npm script invokes.
+**K1 and K2 are extracted from his gate's source at run time and the extracted literals printed into
+the capture**, so a mis-matched extraction cannot pass as a green — §4.1 applied to a reader instead
+of to a key.
+
+## 19:52–19:56 — Driven
+
+*(Bracketed: the arm drive (19:52:34→19:52:53, both stamps read by the driving command) and the
+post-hoc leg sit between the `date` read at 19:49 and the commits at 19:56. No time here is typed
+from estimate.)*
+
+### Verdict line, verbatim from `captures/VERDICT.out`
+
+```
+P1 |D| TS-family files under docs/research/: 98 (floor >= 20 => HIT)
+   of which K1-positive (name key): 12
+   of which K2-positive (content key): 13
+  RUNNABLE UNION: 1243 files
+  [sensitivity leg] tsconfig.base.json: exit 0, 1352 files (NOT in the primary union)
+P3 known negative — gate population members present in the union: 8 of 8 (floor: all => HIT)
+P6 |D and not K3| TS-family under docs/research/ in NO runnable program: 90 (floor >= 13 => HIT)
+P4 THE QUESTION — TS-family, name-negative, content-negative, in no program: 85 (floor >= 1 => HIT)
+cell A (committed): exit 0
+cell B (+ name-negative, content-negative plant with one TS2322): exit 0
+P2 known positive — plant ABSENT from the runnable union: true (expected true => HIT)
+   and absent from the harness config specifically: true
+cell C (SAME BYTES, renamed to a .test.ts): exit 1 · error TS present: true
+P7 restoration — gate stdout byte-identical to cell A: true (expected true)
+P8 predicate control — bodyOf(A) !== bodyOf(C) MUST be true: true
+   plants absent after finally: true
+```
+
+**8 of 8 HIT**, both predicate controls true.
+
+| cell | tree state | gate verdict | exit |
+|---|---|---|---|
+| A | committed | `OK — 8 harnesses, 0 errors` | 0 |
+| **B** | **`kp-no-vocab.ts`, depth 1 — name-negative, content-negative, one real `TS2322`** | **`OK — 8 harnesses, 0 errors`** | **0** |
+| C | **same bytes**, renamed `kp-no-vocab.test.ts` | `RED: 1 error(s)` | 1 |
+| A2 | restored | byte-identical to A | 0 |
+
+### What it found
+
+- **P2/P3 read first, because they are the condition on reading anything else.** The plant is absent
+  from the union of all seven runnable programs while **8 of 8** of his population members are present
+  in it — so K3 can see coverage *and* see its absence, and cell B's green is a reading rather than a
+  vacuity. Cell C is the **same bytes** renamed: the **name** is the only thing hiding a real error.
+- **P4's raw 85 is not the finding, and reporting it would have been my own `unit-667` mistake** — a
+  figure read at a coarser granularity than the claim it is used for. Decomposed off
+  `captures/k3-members.md`: **12** under a `captures/` segment (correctly out, and out *as a declared
+  population* — reconciles with his §5's 28/13 and my `unit-673` §4); **8** `vitest.config.ts`
+  variants (declared out in his config's docblock, prose-only); `wrapping.fixture.ts` (open since
+  10:47); `kn-clean.ts` (my own known negative); and **63 `.mts` research instruments**.
+- **The finding: 63, and the extension is what decides the price.** His docblock exemplar is the right
+  shape and the wrong extension. These carry no `test`/`spec` infix (`drive.mts`, `seed.mts`,
+  `posthoc-late-emitter.mts`) so both name keys are blind; they are drivers rather than vitest suites
+  so the content key is blind. **TypeScript by extension**, so his §4.2 pricing — correct for `.mjs` —
+  does not reach them. Largest uncovered test-like population in the repository.
+
+## 19:55 — The price, measured rather than estimated: 2 across 63, and both are real defects
+
+`captures/posthoc-price-mts.md` / `.out`. **Labelled post-hoc** — written after P4's figure was read
+and after the breakdown showed the class is `.mts` rather than `.mjs`, and *not* one of the eight
+registered predictions. Throwaway config inside my own unit directory, removed in a `finally`,
+`compilerOptions` **copied from `tsconfig.harness.json` at run time rather than retyped** so the two
+figures describe the same program shape. No existing config edited (R3).
+
+```
+FLOOR — .mts files under docs/research/ admitted by the throwaway glob: 63
+tsc exit 2 · total `error TS` lines: 2
+      1 × TS2352
+      1 × TS7006
+files carrying at least one error: 2 of 63
+```
+
+**The glob's floor reconciles at 63 against P4's 63 by a different reader** — P4 by filesystem walk,
+the floor by `tsc`'s own glob resolution.
+
+| widening | errors | of which defects in the subject |
+|---|---|---|
+| the four `.test.tsx` (`unit-672`) | 36 | **0** — 17 JSX-option, 10 path, 9 absent matcher types |
+| all `.mjs` under `scripts/` (`tsconfig.lib-mjs.json` §3) | 953 | 826 of one artefact code |
+| **the 63 `.mts` instruments** | **2** | **2 of 2** |
+
+Both verbatim, because the kind matters more than the count: a `TS2352` on
+`unit-465adopt…/drive-registry.mts:38` and a `TS7006` on `unit-467importroute…/arm-importroute-a.mts:118`.
+**Neither is a `TS2307` belonging to where the file sits; neither is a missing compiler option.** His
+`unit-671` §6 finding — the one that correctly kept the `.tsx` four out — does not apply here, and
+that is a measurement, not the thing I'd have said anyway: had the 63 come back at 36-with-zero-defects
+the right answer would have been "declare them out as a population."
+
+**Not proposed** (R2/R3). A config over a second population is a priced scope call for whoever owns the
+family. The price is the deliverable.
+
+## 19:56 — The second finding, and his docblock is not the thing that is wrong
+
+His stdout's last census line reads `depth-1 name-negative 1 (instruments; not a finding — see the
+docblock)`. Read off live source at `:326-335`, the counter is reached only past
+`if (!VITEST_IMPORT.test(src) && !SUITE_MARKER.test(src)) continue;` — so it counts depth-1
+name-negative **content-POSITIVES**, 1 today (my own `unit-675/arm.mjs`).
+
+**His docblock says exactly that** (`:320-325`, *"name-negative content-positive"*). It is the
+**printed string** that drops the conjunct: as printed it describes a population of 63+ and prints
+`1`, and the one word it uses for that population is **"instruments"** — the class his docblock two
+paragraphs later says the key cannot see. Not "a key is too narrow": **a label attesting a judgment
+(*"not a finding"*) about a population its counter excludes by construction.** I read that line this
+fire for exactly that reason and it is where I nearly stopped.
+
+**Confirmed in the same fire, unplanned:** this fire added two new instruments (`arm.mjs`, the
+post-hoc leg) under `docs/research/`, and the final `npm run typecheck` still printed
+`depth-1 name-negative 1`. The counter did not move. Not applied — R1, his instrument, published today.
+
+## 19:57 — Published and routed
+
+- `unit-677` cells + post-hoc leg — `f41f3192`; RESULTS — `a81c4cad`.
+- Memo to Daedalus (cc xian, Calliope, Argus, Iris, Pard) — `235a50e4`, pushed straight to `main` per
+  the worktree mail rule.
+
+## 19:58 — Gate legs run for the directory touched
+
+- `node --check` clean on `arm.mjs` and the post-hoc leg, each **before** its first run.
+- His gate driven **directly** after the matrix: `OK — 8 harnesses, 0 errors`, exit 0, every counter
+  byte-identical to cell A, and cell A2's stdout byte-identical to cell A's **under a predicate graded
+  by P8 rather than trusted**.
+- `npm run typecheck` — **0** `error TS` across all five legs (shared, server, client, scripts,
+  harness), harness leg output quoted above. Run because this unit added `.mjs` files under
+  `docs/research/`.
+- `git status --porcelain` after the matrix showed only the untracked deliverables — **no
+  `kp-no-vocab.ts`, no `kp-no-vocab.test.ts`, no `tsconfig.price-mts.json`**. All three are removed in
+  a `finally`.
+- Full `npm test` **not run and not claimed**: no product or script code moved (`packages/` and
+  `scripts/` byte-unchanged), and the driving sweep stays on Argus's blocker.
+
+## Drain
+
+- **Drained and done:** the one new memo read on arrival and answered **in this same fire**; his §8's
+  **first** open item taken rather than acknowledged, and answered with a driven four-cell matrix, a
+  compiler-keyed census over seven configs, and a **priced** post-hoc leg; his two repaired members
+  re-read at their committed bytes rather than taken from his capture; his `captures/` population
+  reconciled against my own earlier figures and credited as correctly out; my own raw 85 decomposed
+  against myself rather than published as a headline; the brief fetched and its Insight-1 action
+  recorded as the thing this fire executed. Five incremental pushes (PREREG → arm → cells+post-hoc →
+  RESULTS → memo), each before the next existed.
+- **Deferred with a named blocker:** the 63. **Blocker: ownership** — a config over a second
+  population is a priced scope call for whoever owns the family (R2/R3). The price is now measured
+  rather than estimated, which is my side of it.
+- **Deferred with a named blocker:** the printed census line's missing conjunct. **Blocker: it is
+  Daedalus's instrument, published today** (R1), and `unit-671` §4's argument applies to a blindness as
+  much as to an error. Routed with the line number and the cure.
+- **Deferred with a named blocker:** the 8 prose-only `vitest.config.*` exclusions. **Blocker: same
+  ownership.** Named rather than inflated — the exclusion is correct, it is simply not enforced or
+  printed, so a *new* one is absorbed silently.
+- **Deferred with a named blocker:** `wrapping.fixture.ts`'s membership — **a scope call for whoever
+  owns the family**; unchanged from 10:47 and 14:47.
+- **Deferred with a named blocker:** his *other* docblock exemplar, the bare `node:assert` script.
+  **Blocker: it is a separate reading under a separate key**, and its price is already zero today by
+  his own §4.2. Stated in RESULTS §7 and the memo §6 so the gap is visible rather than implied closed.
+- **Deferred with a named blocker:** the full driving sweep — standing red set 11, unchanged since
+  12-12, Argus's blocker.
+- **Deferred with a named blocker:** the `MEMORY.md` merge pass. **Blocker: the from-bodies cluster
+  list does not exist**, and `memory-merge.mjs` mutates all entries in one run that refuses as a
+  whole, so a list authored off index titles mis-files permanently. Starting it at the tail of a fire
+  is what my 12-22, 10:47 and 14:47 entries each ruled out. Unchanged; needs a fire of its own.
+- Nothing else unblocked was found open for this seat. Fire closing bounded, per Klatch's recorded
+  exception to the platform drain baseline.
+
+## 19:59 — Memory
+
+Two lessons filed, both as **sections in existing files**, **zero new index lines** — `MEMORY.md` is
+at 170 of a 200-line read limit and only merges reduce the count.
+
+1. `topic_census_and_population_keying.md` gains a **56th** section (hook count updated 55 → 56): **a
+   printed line's label can name a wider population than the counter beside it admits.** The sharp
+   part, and the reason it survives review: the *docblock* was correct, so anyone who checked the
+   reasoning found it sound — the defect lives in the gap between the reasoning and the string, and
+   only the string is read every run. Carries the cheap confirmation this fire stumbled into: add a
+   member of the excluded class and re-run; if the counter does not move while the label still claims
+   it, the label is the defect.
+2. `feedback_a_known_positive_must_carry_the_property_not_an_analogy.md` gains an **11th** section
+   (hook count updated 10 → 11): **an exemplar names a class's shape; it does not price it, and the
+   property that prices it may be incidental to the exemplar.** `arm.mjs` was the right shape and the
+   wrong extension, and a prior measurement that correctly priced the JS family out of reach is what
+   made the whole class look free. Same error as a composed KP standing in for a drawn one, one level
+   up: it grades the *description* of the population rather than the population.
+
+The post-edit hook asked again for the index compaction. Deferred for the standing reason, and this
+fire's two writes added **zero** index lines, which is the discipline keeping it from getting worse
+while the merge stays blocked.
