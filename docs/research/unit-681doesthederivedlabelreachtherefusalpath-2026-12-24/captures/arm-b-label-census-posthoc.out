@@ -1,0 +1,24 @@
+whole console.* calls assembled: 59
+
+--- derived sites (every SHALLOW_LABEL occurrence inside a console.* call) ---
+  :508  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${captu
+  :508  `HARNESS TYPECHECK boundary: depth-2+ outside captures ${depthBreach.length} · depth-2+ under captures ${captu
+  :519  `  boundary — ${SHALLOW_LABEL} test-like, JS-family extension: ${f}` +
+  :526  ` · ${SHALLOW_LABEL} name-negative AND content-positive ${census.depthOneNameNegativeContentPositive}` +
+  :527  ` of ${census.depthOneNameNegative} ${SHALLOW_LABEL} name-negative (the content-positives are instruments` +
+
+--- hardcoded depth-word lines inside a console.* call, with the bucket each is gated on ---
+  :508  bucket (none) · cond (not a partition bucket) · !deep-gated false
+  :524  bucket jsFamilyOut · cond !deep && !harnessSuffix && jsFamily · !deep-gated true
+  :539  bucket censusOutsideCaptures · cond (not a partition bucket) · !deep-gated false
+  :581  bucket onlyBoundary · cond (not a partition bucket) · !deep-gated false
+  :587  bucket onlyPopulation · cond (not a partition bucket) · !deep-gated false
+  :595  bucket depthBreach · cond deep && !underCaptures · !deep-gated false
+  :605  bucket extBreach · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+  :606  bucket extBreach · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+
+derived occurrences: 5 at [508,508,519,526,527]
+hardcoded AND !deep-gated: 3 at [524,605,606]
+total printed depth words reached by a !deep bucket: 8
+
+PREREG §1 P1 registered 5 / 2 / 7 at [508,508,519,526,527] and [605,606]. Reproduced here: 5 / 3 / 8. P1 remains a MISS as registered — arm.mjs's predicate is what was graded and it read derived 0.
