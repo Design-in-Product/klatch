@@ -1,0 +1,54 @@
+=== cell A — baseline, both gates, no plant ===
+  harness exit 0, 10 lines
+  instruments exit 0, 11 lines
+
+=== P1 — printed depth-word census over scripts/verify-harness-typecheck.mjs ===
+  partition rows read off source: {
+    "inPopulation": "!deep && harnessSuffix",
+    "extBreach": "!deep && !harnessSuffix && tsFamily",
+    "jsFamilyOut": "!deep && !harnessSuffix && jsFamily",
+    "capturesOut": "deep && underCaptures",
+    "depthBreach": "deep && !underCaptures"
+  }
+  printed sites reading SHALLOW_LABEL (one entry per occurrence): []
+  hardcoded depth word at :581 — bucket onlyBoundary · cond (not a partition bucket) · !deep-gated false
+  hardcoded depth word at :587 — bucket onlyPopulation · cond (not a partition bucket) · !deep-gated false
+  hardcoded depth word at :595 — bucket depthBreach · cond deep && !underCaptures · !deep-gated false
+  hardcoded depth word at :605 — bucket extBreach · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+  hardcoded depth word at :606 — bucket extBreach · cond !deep && !harnessSuffix && tsFamily · !deep-gated true
+MISS P1 — derived 0 (registered 5) · hardcoded-and-!deep-gated 2 at [605,606] (registered 2 at [605,606]) · total 2 (registered 7)
+
+=== cell B — root .spec.ts plant (P2 known positive, P5 derived-label control) ===
+  plant depth by placeOf's own rule: 0
+HIT  P2 — exit 2 (registered 2) · headline literal true · per-member line true · computed depth 0 (registered 0)
+HIT  P5 — boundary line carries the derived label with its count (`depth ≤ 1 outside the suffix set 1`): true
+
+=== cell C — depth-1 .spec.ts plant (P2b control: same message, true depth word) ===
+  plant depth by placeOf's own rule: 1
+HIT  P2b — exit 2 (registered 2) · same headline literal true · member named true · computed depth 1 (registered 1)
+
+=== cell D — root .test.ts plant: the refusal's own first remedy applied (P3, P4) ===
+  plant depth by placeOf's own rule: 0
+HIT  P3 — exit 2 (registered 2) · walk-disagreement headline true · still in extBreach false (registered false)
+HIT  P4 — CTRL-H cure names the member: seen by walkBoundary() ONLY (walkPopulation() is depth-1; this may be depth 0): docs/research/unit681-root-plant.test.ts
+
+=== cell E — depth-1 .test.ts plant: the same remedy where the label is true (P3b) ===
+  plant depth by placeOf's own rule: 1
+HIT  P3b — exit 0 (not graded, see PREREG §1 P3b) · extBreach refusal present false (registered false) · walk-disagreement present false (registered false)
+
+=== cell F — restoration: every plant absent by name, both gates byte-identical ===
+  absent: docs/research/unit681-root-plant.spec.ts
+  absent: docs/research/unit681-root-plant.test.ts
+  absent: docs/research/unit-681doesthederivedlabelreachtherefusalpath-2026-12-24/unit681-depth1-plant.spec.ts
+  absent: docs/research/unit-681doesthederivedlabelreachtherefusalpath-2026-12-24/unit681-depth1-plant.test.ts
+HIT  P6 — all four plants absent true · harness byte-identical true · instruments byte-identical true
+
+=== VERDICT: 7 of 8 predictions HIT ===
+  MISS P1
+  HIT  P2
+  HIT  P5
+  HIT  P2b
+  HIT  P3
+  HIT  P4
+  HIT  P3b
+  HIT  P6
