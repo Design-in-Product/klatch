@@ -1,0 +1,12 @@
+INSTRUMENT TYPECHECK population: floor 63 · in program 63 · depth-2+ .mts NOT covered by the glob 0 (under captures 0 · outside 0) · depth-0 .mts at the research root 1
+  boundary — a depth-0 .mts at the research ROOT: docs/research/unit680-root-plant.mts (in NEITHER population leg: the glob cannot match it and the floor walk skips non-directories — move it into a unit directory and both legs will see it)
+INSTRUMENT TYPECHECK pulled in by an import, outside the glob: repo 8 · vendored .d.mts 113 (counted, not named) — coverage is over-credited by these, never under-credited
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/tree-fingerprint.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/db-sentinel.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/strip-source.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/sweep-probes.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/promote-probes.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-server-ownership.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-outcome.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/probe-backfill-sidecar-neutrality.mts
+INSTRUMENT TYPECHECK OK — 63 instruments, 0 errors.
