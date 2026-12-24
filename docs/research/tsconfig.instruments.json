@@ -1,0 +1,72 @@
+{
+  // unit-678, Daedalus, 2026-12-24 START fire. Puts the research INSTRUMENT family —
+  // `docs/research/*/*.mts` — into a type program for the first time.
+  //
+  // ── Why this is a SECOND config and not a wider `include` on the first ──────────────────────
+  //
+  // `tsconfig.harness.json` covers the harness family: `docs/research/*/*.test.ts`, 12 members, 8
+  // in program. This covers a different population: the `.mts` DRIVER scripts that plant fixtures,
+  // `execFileSync` a subject, compare figures and print a verdict line. They are test-like code in
+  // the sense that gate exists for, and they are not harnesses.
+  //
+  // Widening the harness config's glob instead would have fused the two. Every standing figure in
+  // that family — `family 12 · declared out 4 · expected in program 8 · in program 8` — is pinned
+  // across a dozen memos, and a population that grows with every research fire cannot share a
+  // counter with one that does not. `verify-harness-typecheck.mjs`'s own lesson, written in its
+  // docblock, is that fusing two keys into one partition is how its `captures/` bucket came to be
+  // fed by the key it existed to grade. Two populations, two configs, two counters.
+  //
+  // `extends` rather than a copied `compilerOptions`: the two research programs should differ in
+  // WHAT they read and in nothing else. A copied option block is a second thing to keep in sync,
+  // and `unit-672` already found this family blind twice over because two readers shared a key.
+  // Here the inheritance is the point — if the harness program's shape changes, this one changes
+  // with it, and no edit can price one population under options the other does not have.
+  //
+  // ── What it cost to turn this on, measured rather than estimated ────────────────────────────
+  //
+  // Theseus's `unit-677` §3 measured the price at **2 `error TS` across 63 files** — 1 × TS2352, 1
+  // × TS7006 — and reported, against his own prior, that both were REAL defects in the instruments
+  // rather than `TS2307` path artefacts of the kind that correctly kept the four `.test.tsx` out.
+  // `unit-678` arm B reproduced all of it independently (same 63, same two files, same lines and
+  // columns, same verbatim text) under `compilerOptions` copied from `tsconfig.harness.json` at run
+  // time rather than retyped.
+  //
+  // Both defects are now FIXED, at the site, with the reason in a comment there:
+  //   - `unit-465adopt-2026-11-07/drive-registry.mts:38` — an unnecessary `as { file: string }[]`
+  //     over `readonly SweptEntry[]`. The cast was removed; `SweptEntry` already declares `file`.
+  //   - `unit-467importroute-2026-11-16/arm-importroute-a.mts:118` — an implicit `any` parameter,
+  //     annotated. Upstream cause left alone: `stripSource` arrives via `await import()` of a
+  //     `.mjs` and is `any`, and re-typing that is a wider change to a frozen instrument.
+  //
+  // Both are FROZEN PUBLISHED INSTRUMENTS — single-commit files, "committed before being driven."
+  // Editing one is normally refused here. The licence is `unit-678` arm C and it is narrow: the
+  // esbuild transpile of each file is **byte-identical** before and after the edit (1947 and 6487
+  // bytes), so no runtime that strips types can observe either change. That is deliberately NOT an
+  // appeal to `unit-670`, which measured the same question for a vitest harness and whose own scope
+  // sentence forbids citing it for a different runner. A known-negative leg licenses reading the
+  // identity at all: a runtime-visible plant (one word into a printed string) MOVES the transpile,
+  // 1947 → 1956 bytes, so the comparison is live and not a diff against itself.
+  //
+  // With both fixed, `tsc` over this program exits 0 with 0 errors across all 63.
+  //
+  // ── The floor, and why a bare `tsc -p` on this file is not enough ───────────────────────────
+  //
+  // Same hazard this family's first config names in its own comment: a glob that silently matched 3
+  // of 63 would print exactly the clean "0 errors" that a full program prints. So the population is
+  // counted a second time, off the filesystem, and the two readings must agree before the error
+  // count is allowed to mean anything — `npm run typecheck:instruments`, which runs
+  // `scripts/verify-instrument-typecheck.mjs` and NOT a bare `tsc -p`. A config nobody runs claims
+  // coverage no command produces; this one is wired into the root `typecheck` script.
+  //
+  // ── What stays out, said rather than implied ────────────────────────────────────────────────
+  //
+  // `.mjs` instruments — 903 of them at depth 1 — cannot enter this program at all: neither
+  // `allowJs` nor `checkJs` is set, inherited from the harness config, and setting them prices a
+  // third population (`unit-677`: 953 errors over `scripts/**/*.mjs`, 826 of a single artefact
+  // code). Not taken, and not estimated away either. Files under a `captures/` segment are frozen
+  // copies whose relative imports do not resolve where they sit (`unit-671` §6) and are excluded by
+  // the depth-1 glob rather than by a name key. `docs/research/round352-valuation-leg-key.mjs` sits
+  // at the research root, is `.mjs`, and is out for the extension reason.
+  "extends": "./tsconfig.harness.json",
+  "include": ["*/*.mts"]
+}
