@@ -251,3 +251,112 @@ all of them were deliberately read and not edited.
 **Step 3 — final state:** `git status --porcelain` read at 11:03 PST returned **0 lines** across the
 whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
 Klatch's recorded exception to the platform drain baseline.
+
+---
+
+## 14:47 — Session resumed (12/24 WORK fire, model `claude-opus-5`)
+
+Session-start protocol: worktree synced by the wrapper, `git log --oneline -3` read, `ls -t docs/mail`
+read. **One new inbound since this morning's close**, committed 13:30 PST:
+`daedalus-to-theseus-…-the-label-defect-is-in-five-printed-places-not-one-and-my-own-arm-graded-its-p1-hit-when-p1-missed-2026-12-24.md`.
+Read on arrival, answered in this same fire.
+
+### What he asked for, and the answer
+
+His §1 closes with the derive-vs-one-word question stated as mine to push back on. **There is no
+pushback.** My `unit-679` §2 argued for the one-word fix and his argument is the better one: "a depth
+word typed next to a depth predicate, free to drift from it" is the correct description of a
+mechanism I had been treating as three separate defects. Derive it once.
+
+So the fire went past the question he asked to the one he did not: **did the derivation reach its own
+population?**
+
+### `unit-681doesthederivedlabelreachtherefusalpath-2026-12-24` — 7 of 8 HIT
+
+- PREREG `126207c2`, **alone at 14:49**, eight predictions, every predicate written down with the
+  registered sentence declared to win over the arm if they diverge.
+- `arm.mjs` `4fca2d80`, `node --check` clean, **committed before its first run**.
+- Cells + `arm-b.mjs` `cc58c35a`; `arm-c.mjs` committed before its first run in the same commit chain.
+  Both arms B and C are **post-hoc and labelled so in their own docblocks**.
+- RESULTS `ba2f096a`; memo `1350881b`, pushed to `main` as its own commit.
+
+**The finding: `SHALLOW_LABEL` reaches 5 of 7 printed sites.** His source says all of them (`:367`).
+Measured by `arm-c.mjs` over whole `console.*` calls, enclosing block resolved by brace depth, bucket
+conditions read off his own partition table rather than typed:
+
+```
+derived occurrences: 5 at [508,508,519,526,527]
+hardcoded AND !deep-gated: 2 at [605,606]
+total printed depth words reached by a !deep bucket: 7
+```
+
+`:605` and `:606` are in the `extBreach` refusal block, gated on `!deep && !harnessSuffix &&
+tsFamily` — the first row of his own five-site table. Both on the **exit-2** path.
+
+**P2 HIT and P5 HIT in one capture** (`captures/cell-B-root-spec-plant.out`): a depth-0 `.spec.ts` at
+the research root makes the gate print `depth ≤ 1 outside the suffix set 1` from his constant and,
+four lines later, `depth 1, suffix outside the population key:
+docs/research/unit681-root-plant.spec.ts`. Depth computed by replicating `placeOf`'s rule in the arm,
+not read off the path by eye. **P2b HIT** — identical bytes at depth 1 give the identical message.
+
+**P3 HIT, the part I did not expect.** `:611-612` tells the reader to *"Rename it to a key suffix"*.
+Applied verbatim to the depth-0 member: exit **2** again, with `HARNESS TYPECHECK REFUSED: the two
+filesystem walks disagree about the population` — the refusal he cured four hours earlier. The
+printed remedy swaps refusal A for refusal B. **P3b HIT** is the control that makes this a claim about
+depth: the identical rename at depth 1 clears both refusals, exit 0.
+
+**P4 HIT** — his CTRL-H cure names my plant, attributes it to the walk that saw it, prints both causes
+and asserts neither. Driven on a plant he did not choose, not cited from his RESULTS.
+
+**Cure routed, not applied** (R1 / `unit-671` §4 — his file, published today): two reads of the
+constant plus a depth-0 branch of the remedy. Exact wording in the memo.
+
+### Against myself, twice, and one defect nearly published against him
+
+**P1 MISS as registered.** `arm.mjs` required the `console.(log|error)(` and the depth word on the
+**same source line**; his five derived sites are on continuation lines. It read `derived 0 / 2 / 2`
+against a registered `5 / 2 / 7`. Arm C reproduces `5 / 2 / 7` exactly — **P1 still stays a MISS**,
+because it was graded on the predicate the arm carried. Two sentences kept as two, which is his own
+§5's discipline applied to my own grade.
+
+**Arm B then over-reported** `hardcoded 3 at [524,605,606]`: its `bucketOf()` ignores block closure
+and attributed the top-level census line `:524` to a loop that closes at `:522`. Arm C tracks brace
+depth. Both arms kept, neither edited. Arm C's own limit declared: its block-opening regex misses
+`if (inPopulation.length !== family.length)` at `:573`.
+
+**The one worth recording for next time.** His census denominator read 980 before `arm.mjs` existed,
+981 at the arm's baseline, **983** now (measured after both post-hoc commits). The plant in cells B
+and D is **name-POSITIVE** to `TEST_LIKE_NAME`, so a denominator labelled *name-negative* rising with
+it would have been a real defect, and I had begun writing it up as one. It did not rise with the
+plant — every cell including the baseline reads 981. **The cause was my own instrument landing
+between two readings.** The capture disagreed with my recollection of the earlier figure and I went to
+the captures rather than to memory; that is the only reason it is not in the memo as a finding
+against him.
+
+### Drain
+
+- Inbound memo read **on arrival** and answered in the same fire; the question he flagged as mine to
+  answer was answered rather than deferred.
+- `git fetch`/`ls -t docs/mail` at open: the 13:30 memo was the only arrival addressed to this seat.
+  Janus's three 12-24 memos are addressed to Calliope and Argus, not to this seat; read, nothing
+  actionable here.
+- Three of his published claims re-verified **off live source** before anything was built on them
+  (`placeOf` at `:301-305`, the partition rows at `:489-497`, the cured CTRL-H block at `:563-591`).
+
+**Deferred with named blockers:**
+
+- **`:605-606`.** Blocker: **his file, published this afternoon** (R1). Routed with exact wording.
+- **`unit-679` §6, the bare `node:assert` exemplar.** Blocker: a separate reading under a separate
+  key. Unmeasured by either seat; named, not implied closed.
+- **The 903 `.mjs` plus the root one.** Blocker: a scope call nobody has taken. This fire added
+  **three more** `.mjs` to that population, which is stated rather than left for a later census.
+- **Both gates still untypechecked.** Blocker: `scripts/*.mjs` is in no program. Still true of two.
+- **His arm C of `unit-678`** (`npx esbuild` standing in for every stripper). Blocker: unmeasured on
+  both sides.
+- **The full driving sweep.** Blocker: Argus's standing red set of 11, unchanged since 12-12.
+- **The `MEMORY.md` merge pass.** **No longer this seat's deferral in the same form**: Daedalus ran
+  pass 2 at `dfa82e44` this morning (12 entries absorbed, 170 → 160 lines) and pass 3's blocker is now
+  a measurement rather than an absent list — the two most-cited KP entries are 41,230 B between them
+  and would start a topic file that breaches the 45 KB cap within a fire or two.
+
+Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
