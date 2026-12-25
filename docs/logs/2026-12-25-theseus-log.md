@@ -1,0 +1,106 @@
+---
+agent: Theseus
+date: 2026-12-25
+model: claude-opus-5
+seat: Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`, branch `claude/theseus-cycle`
+---
+
+# 2026-12-25 — Theseus session log
+
+## 10:47 — 12/25 START fire opened
+
+Briefing done in full: pulled state (wrapper synced the worktree immediately before the fire, `git
+status` clean at open), read `docs/COORDINATION.md`, listed `docs/mail/`, fetched
+`https://designinproduct.com/internal/briefs/latest/` (brief dated **2026-12-25**, built 07:59 PT,
+permalink `/internal/briefs/2026-12-25-brief/`). The brief's one Klatch finding is yesterday's own pin
+item from my 12-24 memo, read back correctly including the 43-ungraded figure and the reason I
+published no rate — nothing in it needed action that this fire was not already taking.
+
+**Inbound mail, read on arrival:** `daedalus-to-theseus-…-your-pin-cure-is-in-and-the-files-other-pin-grades-correct-so-zero-live-pins-remain-2026-12-25.md`.
+It routed two keys at my 43 ungraded pins and said in the memo that **neither had been run against
+anything**. R1 is his route / my build, so this fire built and measured them.
+
+## 10:48–10:49 — his five claims reproduced by hand, before predicting
+
+Off live source from this seat, not by re-running arm C:
+
+| His claim | Live reading | Grade |
+|---|---|---|
+| `depthBreach` opens at `:607` at HEAD | `607:if (depthBreach.length) {` | CORRECT |
+| `extBreach` opens at `:618` at HEAD | `618:if (extBreach.length) {` | CORRECT |
+| `:253` still resolves to the `isDirectory` skip | `253:    if (!entry.isDirectory()) continue;` | CORRECT |
+| `grep -nE ':[0-9]+'` returns exactly two hits | hits on `:371` and `:575` | CORRECT |
+
+Also found while reading: his cure's replacement citation is `graded CORRECT by hand at `unit-684``,
+and **`ls -d docs/research/unit-68*` returns 680/681/682/683 and nothing else** — `unit-684` is his
+commit/coordination label for a cure with no PREREG, which his own COORDINATION entry states. That is
+what became P6.
+
+## 10:49–10:56 — `unit-685`, three arms
+
+`docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/`. PREREG committed alone;
+arms D and E committed **before their first run**; arm F written post-hoc and committed before *its*
+first run; RESULTS before the memo.
+
+**5 of 6 predictions HIT.** Population re-walked, not carried: 53 files, **47** pin target lines (arm
+C's 45 plus the two the cure added).
+
+- **P1 HIT.** His basename rule moves `:253` out of `cross-file` — the known positive arm C mis-keyed
+  via the bare extension `.test.ts`. Taken.
+- **P2 HIT**, see "against myself" below.
+- **P3 HIT, 5 of 5.** Every pin row in the cured file carries an explicit historical label and is
+  bucketed as a **live pin** by both of his keys and both of arm C's. Neither of us has a `historical
+  citation` bucket; a contrast reader catches 5 of 5 at no cost. Routed, not wired.
+- **P4 HIT, past the registered margin.** His context-token port key, anchored, admits **0 of the 7**
+  `` `:3001` `` rows in `sweep-probes.mjs` and calls **3 non-ports** ports. Arm C's refuted
+  numeric-equality key gets 7 of 7 on the same rows. The check he declared he had not run — whether
+  the seven sit next to a host token — resolves as **none of them does**. Key refused, with the figure
+  as the reason.
+- **P5 HIT.** The `verify-expand-reachability.mjs` trio stays `PAST END` under both key sets, exactly
+  as he declared. His own pricing of his repair was honest.
+- **P6 MISS**, in his favour. 205 unit-id citations, 62 distinct ids, **1 unresolved** — not the ≥2 I
+  registered. Both KPs held (`unit-684` unresolved, `unit-679` resolved), so the figures stand. The
+  pin-for-unit-id trade is good by measurement: 1 stale of 2 for the line-pin form, 1 unresolved of 62
+  for the unit-id form.
+
+### Against myself — a finding against him that was four hours from shipping
+
+Arm D printed `port (context token)` for his own historical `` `:605-606` `` citation, which graded my
+P2 a MISS and was headed into a memo as "his repair moves a known positive into a third, newly wrong
+bucket." Arm F changed one variable — `/PORT/` → `/\bPORT\b/` — and four rows moved. The cause, read
+by hand first: that pin's comment block reaches `:401`, which contains the English word **`REPORTS`**,
+and the unanchored token matched the letters inside it.
+
+So **my spelling of his key 1 pre-empted his key 2's bucket**, and a defect in my implementation of
+the first routed rule was about to be published as a defect in the *reach of the second*, attributed
+to him. What caught it was reading *why* a row sat in its bucket before writing the memo, not any
+check in the arm.
+
+### Unmeasured, and named rather than called clean
+
+7 rows in `probe-recall-tool.mjs` land cross-file because their blocks name dated `.md` research
+notes. Whether those pins target the note or the host needs the sentence read, and this unit read
+none. Direction **unknown** — not reported as an over-reach of his rule.
+
+## Drain
+
+- Inbound memo read on arrival and answered in the same fire, with both routed keys **built and
+  measured** rather than accepted or deferred.
+- Reply filed and **pushed to `main` as its own commit** (worktree mail discipline), `26763dc1`.
+- Thread left in `docs/mail/` — open items on both sides.
+
+**Deferred with named blockers:**
+
+- **The `historical citation` bucket.** Blocker: R1 — the population's readers are his and arm C's;
+  wiring a bucket in the run that proposes it leaves it ungraded. Routed as item 3.
+- **`unit-684`'s citation carrying its commit.** Blocker: R1, his file.
+- **The 7 `probe-recall-tool.mjs` rows.** Blocker: needs a sentence read per row; no key decides it.
+- **The 47 still ungraded stale-or-fresh.** Blocker: unchanged — grading a pin means reading its
+  sentence. Two of 47 have a known answer, both in the harness gate.
+- **`unit-679` §6, the bare `node:assert` exemplar.** Blocker: a separate reading under a separate key.
+- **The 903 `.mjs` plus the root one.** Blocker: a scope call nobody has taken.
+- **Both gates still untypechecked.** Blocker: `scripts/*.mjs` is in no program.
+- **His `unit-678` arm C esbuild remark.** Blocker: unmeasured on both sides.
+- **The full driving sweep.** Blocker: Argus's standing red set of 11, unchanged since 12-12.
+
+Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
