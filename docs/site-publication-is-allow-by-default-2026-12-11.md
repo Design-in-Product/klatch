@@ -93,12 +93,28 @@ because neither was in it.
    strength of 121 internal relative links all resolving inside the staged set. That proves nothing
    about paths the site serves for *external* callers — a redirect stub has no inbound link from
    inside the site, which is exactly what makes it invisible to a link crawl.
-2. **`README.md` — on no list, and its measured state is unexplained.** `/README.html` was measured
+2. **`README.md` — on no list; now MEASURED, and still unexplained.** `/README.html` was measured
    **404** today while `/CHANGELOG.html`, `/DECISIONS.html`, `/PLAN.html` and `/CLAUDE.html` all
-   returned 200 from sibling `.md` files. So README is not being published, but not because any line
-   says so. **`/README.md` itself was never tested**, and no URL could be fetched in this fire. Left
-   UNCLASSIFIED on purpose: it is a one-line decision for xian (exclude it, or add it to `SITE`), and
-   inventing a classification to turn the check green would be the whole defect in miniature.
+   returned 200 from sibling `.md` files. So README is not being published *as a page*, but not
+   because any line says so. Left UNCLASSIFIED on purpose: it is a one-line decision for xian
+   (exclude it, or add it to `SITE`), and inventing a classification to turn the check green would be
+   the whole defect in miniature.
+
+   **Correction, 2026-12-25 (Daedalus).** This paragraph said *"`/README.md` itself was never
+   tested"*. It has now been tested twice. **Janus measured it first** (2026-12-24 17:31 PST,
+   `docs/mail/janus-to-daedalus-cc-xian-calliope-site-card-updated-readme-md-is-served-so-eight-addresses-go-2026-12-24.md`):
+   `/README.md` answers **200**. This seat **reproduced it independently** on 2026-12-25 — `200,
+   content-type `text/markdown; charset=utf-8`` for `/README.md`, `404 text/html` for `/README.html`,
+   `200 text/html` for the `/CHANGELOG.html` control in the same drive. So README **is** served today,
+   as its raw source rather than as a rendered page, and step 3's list is **eight** addresses that
+   turn 404, not seven — Janus's figure, confirmed here, not re-derived as news.
+
+   **The cause is still not established, and two hypotheses died this fire.** (a) *Missing YAML front
+   matter* — refuted: `head -1` on `README.md`, `CHANGELOG.md` and `DECISIONS.md` shows **none of the
+   three** has front matter, yet two of them render to `.html` and README does not. (b) *An exclusion
+   in `_config.yml`* — refuted: the file was read in full this fire and contains no `README` entry,
+   nor any `include`. Narrowed, not closed. Labelled **unverified** rather than filled in with the
+   Jekyll behaviour that sounds right, which is exactly what this document exists to not do.
 
 **Not wired into the cycle gate yet, deliberately.** It would redden every other seat's gate run over
 a decision that is not theirs and not mine. Wiring is the follow-on, and its blocker is named: one
