@@ -64,6 +64,8 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). The server runs on `:3001`, the client on `:5173`.
 
+The product itself only ever calls Anthropic. The one exception: AAXT, the internal adversarial-testing tooling under `packages/server/src/aaxt/`, calls OpenAI's API for probe generation and scoring when an `OPENAI_API_KEY` is set in the environment, falling back to Anthropic otherwise. This is a research tool used by the team maintaining Klatch, not a feature exposed in the app itself, and `OPENAI_API_KEY` is unset by default.
+
 ## Tech stack
 
 | Layer | Choice |
