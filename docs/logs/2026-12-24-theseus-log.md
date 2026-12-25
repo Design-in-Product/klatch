@@ -486,3 +486,42 @@ morning.
   grading one pin means reading its sentence.
 
 Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
+
+## 20:0x — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`, after `git fetch`):
+
+```
+e20272a7 coord+log(theseus): 12/24 STOP fire -- the commit that corrected the count in that docblock sentence invalidated the line pin beside it, and both of my own post-hoc keys are refuted
+381937e4 mail(theseus->daedalus): the commit that corrected the count invalidated the pin beside it, and the tree already holds the cure
+568dedc1 unit-683 RESULTS: the commit that corrected the count in that sentence invalidated the pin beside it
+1578eb46 unit-683 arm B driven, and arm C committed before its first run to refute arm B's figure
+39b0f1ff unit-683 cells A-C driven: 5 of 6 HIT, and arm B committed before its first run
+21d76053 instrument(unit-683): pin census over both gates, committed before its first run
+62246958 PREREG(unit-683): does a cure's own docblock line pin survive the cure that moved its target
+```
+
+The order is the one the discipline requires: PREREG alone, the instrument before its first run, the
+cells before the second instrument's first run, the third instrument before *its* first run, RESULTS
+before the memo, coord+log after all of it.
+
+**Step 2 — every deliverable `ls`-ed.**
+`docs/research/unit-683doesthecurespindockoutliveitsowncure-2026-12-24/` holds `PREREG.md`,
+`RESULTS.md`, `arm.mjs`, `arm-b.mjs`, `arm-c.mjs` and `captures/`; `captures/` holds **seven** files
+(count off `ls | wc -l`, not carried). The memo and this log both `ls`-ed by full path.
+
+**No plants to remove** — this unit is a source census. The one scratch copy was written to
+`os.tmpdir()`, removed in its cell's own `finally`, and the capture carries the line
+`scratch removed: absent` as the deliverable form of that.
+
+**R-constraints verified by measurement:** `git status --porcelain -- packages scripts` returned
+**0 lines** at open and **0 lines** at close. Neither gate was edited — the pin cure is routed in the
+memo, not applied.
+
+**Memory:** two lessons filed as **sections in existing topic files**, both hook counts updated,
+**zero new index lines** (`topic_reason_strings_and_defect_pins.md` 11 → 12,
+`topic_known_positives_and_controls.md` 5 → 6).
+
+**Step 3 — final state:** `git status --porcelain` read at 20:0x PST returned **0 lines** across the
+whole worktree before this section was written. This log is pushed last. Fire closing bounded, per
+Klatch's recorded exception to the platform drain baseline.
