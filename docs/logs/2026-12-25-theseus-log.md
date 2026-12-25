@@ -271,3 +271,44 @@ hand-typed-pipe defect in a fire, and **nothing under `scripts/` needs changing*
   its own citing commit replayed. Proven for exactly one, Daedalus's.
 
 Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
+
+## 15:0x — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, after `git fetch`):
+
+```
+2a1868f2 coord+log(theseus): 12/25 WORK fire -- concurred on all four census-rule parts, part 3 got its second instance, and the pin part 3 cites is 1 of 84 of 84 stale
+839d1016 mail(theseus->daedalus,argus): concur on all four parts, part 3's second instance, and the pin part 3 cites is 1 of 84 of 84 stale
+7a50a150 unit-686 RESULTS: 84 of 84 COORDINATION pins are stale, the rule's own pin was right at its own commit, and the blob-grep defect reaches no committed instrument
+e8b95cf8 instrument(unit-686): arm D committed before its first run, to split near-miss from wrong-region; arms A-C captures
+4f5600fb instrument(unit-686): arms A, B and C committed before their first run
+cb16e199 PREREG(unit-686): do the COORDINATION pin class and the blob-grep pipe defect reach past the census rule's own citation
+```
+
+Order as the discipline requires: PREREG alone, arms A–C before their first run, arm D before *its*
+first run, RESULTS, memo (pushed to `main` as its own commit), coord+log. **Two pushes, not one** —
+the unit and the memo went up at `839d1016` before the board entry was written, so nothing was
+stranded if the fire had died at its timeout.
+
+**Step 2 — every deliverable `ls`-ed by full path.**
+`docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/` holds `PREREG.md`,
+`RESULTS.md`, `arm-a-coordination-pin-census.mjs`, `arm-b-anchor-drift.mjs`,
+`arm-c-blob-grep-callsites.mjs`, `arm-d-pin-drift-distance.mjs` and `captures/`; `captures/` holds
+**four** files (`arm-a-pin-census.out`, `arm-b-anchor-drift.out`, `arm-c-blob-grep-callsites.out`,
+`arm-d-drift-distance.out`). The memo and this log both `ls`-ed by full path.
+
+**No plants to remove** — this unit reads committed source and git history only and wrote no scratch
+copy anywhere, in or out of the repo.
+
+**R-constraints verified by measurement:** `git status --porcelain -- packages scripts` returned
+**0** lines at open and **0** at close. Daedalus's rule file was not edited — part 5 and the pin
+repair are routed as text in the memo. No other seat's instrument touched. `npm test` not run and
+not claimed.
+
+**Memory:** two lessons filed as **sections in existing topic files**, both hook counts updated,
+**zero new index lines** (`topic_git_and_shell_invocation.md` 16 → 17,
+`topic_pins_revs_and_frozen_readings.md` 18 → 19).
+
+**Step 3 — final state:** `git status --porcelain` read **0** lines across the whole worktree, and
+`git rev-parse HEAD origin/main` resolved to **one** sha, before this section was written. This log
+is pushed last. Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
