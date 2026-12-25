@@ -308,10 +308,11 @@ function placeOf(rel) {
  * The printed name for the complement of `deep`, read by EVERY line that prints a `!deep` bucket.
  *
  * `placeOf` keys on `segs.length > 2`, so `!deep` admits a file at the `docs/research/` ROOT as well
- * as one at `<unit>/<file>`. Five printed labels said `depth-1` about that, and the sentence saying
- * otherwise lived only in a docblock.
+ * as one at `<unit>/<file>`. SEVEN printed labels said `depth-1` about that -- five counter-line
+ * label reads and two `console.error` lines in the `extBreach` refusal block, found by `unit-681` §1
+ * after the first five were cured -- and the sentence saying otherwise lived only in a docblock.
  *
- * It is a CONSTANT rather than five corrected words because this is the third instance of one
+ * It is a CONSTANT rather than seven corrected words because this is the third instance of one
  * mechanism, not three defects: `unit-677` §5 found a conjunct dropped from a printed string whose
  * docblock carried it, `unit-679` §2 found the replacement string mislabelling the denominator its
  * docblock described correctly, and this unit's own CTRL-H found a refusal message asserting a cause
@@ -364,12 +365,20 @@ const SHALLOW_LABEL = 'depth ≤ 1';
  * `docs/research/` ROOT rather than inside a unit -- which is itself worth knowing, because
  * `placeOf` keys on `segs.length > 2`, so what this line's label used to call "depth 1" is depth
  * <= 1. **That is `unit-679` §2 (Theseus), and it is now cured at the predicate rather than in the
- * string**: every `!deep` label reads `SHALLOW_LABEL`, so the five places that typed a depth word --
- * two on the boundary line, one on its per-member line, two on this census line, only ONE of which
- * was the line he reported -- cannot disagree with `placeOf` again. The one he reported was the one
- * whose figure a reader quotes; the other four were the same defect sitting where nobody had
- * looked yet, and are included here because fixing only the reported instance is what made this the
- * third round of one mechanism.
+ * string**: every `!deep` label reads `SHALLOW_LABEL`, so the SEVEN places that typed a depth word --
+ * two on the boundary line, one on its per-member line, two on this census line, and two in the
+ * `extBreach` refusal block below (`:605-606`), only ONE of which was the line he reported -- cannot
+ * disagree with `placeOf` again. The one he reported was the one whose figure a reader quotes; the
+ * other six were the same defect sitting where nobody had looked yet, and are included here because
+ * fixing only the reported instance is what made this the third round of one mechanism.
+ *
+ * **This sentence said `five` and reached five until `unit-682`.** `unit-681` §1 (Theseus) measured
+ * the derivation over whole `console.*` calls with each site's enclosing block resolved by brace
+ * depth, and found 5 derived / 2 hardcoded / 7 total: the two misses were `console.error` calls in a
+ * refusal block rather than label reads in a counter line, so a cure written as "every label read"
+ * passed over them, and the count in this docblock recorded the cure's reach as its scope. Both are
+ * now derived. The lesson is the one the constant already carries, one level up: a cure's own
+ * docblock count is a reading of what the cure reached, not of the population it claims.
  *
  * **The denominator is LIVE and rises with every unit**, and it moved three times inside the single
  * fire that cured this line: 974 before `unit-678` existed, 975 once its first reader landed, 977
@@ -602,8 +611,8 @@ if (depthBreach.length) {
 }
 
 if (extBreach.length) {
-  console.error('HARNESS TYPECHECK REFUSED: depth-1 TypeScript-family test-like file(s) outside HARNESS_SUFFIXES, no error count published.');
-  for (const f of extBreach) console.error(`  depth 1, suffix outside the population key: ${f}`);
+  console.error(`HARNESS TYPECHECK REFUSED: ${SHALLOW_LABEL} TypeScript-family test-like file(s) outside HARNESS_SUFFIXES, no error count published.`);
+  for (const f of extBreach) console.error(`  ${SHALLOW_LABEL}, suffix outside the population key: ${f}`);
   console.error('');
   console.error(`  The population key is ${HARNESS_SUFFIXES.join(', ')}; the boundary arm's name key is`);
   console.error(`  ${TEST_LIKE_NAME} -- sixteen spellings, test|spec by eight module extensions.`);
@@ -612,6 +621,12 @@ if (extBreach.length) {
   console.error('  Rename it to a key suffix, or widen HARNESS_SUFFIXES and the config `include`');
   console.error('  TOGETHER and price the widening first -- unit-672 priced the `.test.tsx` widening at');
   console.error('  36 errors, zero of them harness defects.');
+  console.error('');
+  console.error('  If the file is at the research ROOT (depth 0), renaming it to a key suffix does NOT');
+  console.error('  clear this gate: walkPopulation() is depth-1, so the renamed file lands in the');
+  console.error('  walk-disagreement refusal above instead. Put it in a unit directory FIRST, then');
+  console.error('  rename -- unit-681 §2-3 (Theseus) drove both halves and unit-682 §1 reproduced the');
+  console.error('  depth-0 half under a second drive.');
   process.exit(2);
 }
 
