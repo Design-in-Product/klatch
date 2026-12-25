@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import AdmZip from 'adm-zip';
-import { extractConversationsFromZip } from '../import/claude-ai-zip.js';
+import { extractConversationsFromZip, extractFromZip } from '../import/claude-ai-zip.js';
 
 /** Helper: create a ZIP buffer with the given entries */
 function makeZip(entries: Record<string, string | Buffer>): Buffer {
@@ -194,5 +194,34 @@ describe('extractConversationsFromZip — edge cases', () => {
     });
     const result = extractConversationsFromZip(buf);
     expect(result).toHaveLength(1);
+  });
+});
+
+// ── Decompressed-size cap (outside review K11: zip-bomb guard) ──
+
+describe('extractFromZip — decompressed-size cap', () => {
+  it('rejects an entry whose declared uncompressed size exceeds the per-entry cap', () => {
+    const zip = new AdmZip();
+    zip.addFile('conversations.json', Buffer.from('[]'));
+    const entry = zip.getEntries().find((e) => e.entryName === 'conversations.json')!;
+    // Simulate a zip-bomb entry: tiny on disk, lies about a huge declared size in its
+    // central-directory header (what our guard reads, before calling getData()).
+    entry.header.size = 500 * 1024 * 1024;
+    expect(() => extractFromZip(zip.toBuffer())).toThrow(/decompress/i);
+  });
+
+  it('rejects when declared sizes across entries sum over the total cap', () => {
+    const zip = new AdmZip();
+    zip.addFile('conversations.json', Buffer.from('[]'));
+    zip.addFile('projects.json', Buffer.from('[]'));
+    for (const entry of zip.getEntries()) {
+      entry.header.size = 300 * 1024 * 1024;
+    }
+    expect(() => extractFromZip(zip.toBuffer())).toThrow(/decompress/i);
+  });
+
+  it('accepts a normal small export under both caps', () => {
+    const buf = makeZip({ 'conversations.json': JSON.stringify([makeConversation('c1', 'Fine')]) });
+    expect(() => extractFromZip(buf)).not.toThrow();
   });
 });

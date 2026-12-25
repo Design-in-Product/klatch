@@ -3,6 +3,13 @@
 
 import AdmZip from 'adm-zip';
 
+// Outside review K11: the 50MB cap in routes/import.ts (MAX_IMPORT_SIZE) bounds the
+// compressed upload, not what a malicious entry expands to on decompression — a zip
+// bomb stays under that cap on disk. Each entry's uncompressed size is in the central
+// directory header, readable without decompressing, so it's checked before getData().
+const MAX_DECOMPRESSED_ENTRY_SIZE = 200 * 1024 * 1024; // 200MB per entry
+const MAX_DECOMPRESSED_TOTAL_SIZE = 500 * 1024 * 1024; // 500MB across the whole archive
+
 export interface ConversationFile {
   filename: string;
   conversation: unknown;
@@ -72,11 +79,21 @@ export function extractFromZip(zipBuffer: Buffer): ClaudeAiExport {
   const memories: MemoryItem[] = [];
   const projectMemories = new Map<string, string>();
 
+  let totalDecompressedSize = 0;
   for (const entry of entries) {
     if (entry.isDirectory) continue;
 
     const name = entry.entryName;
     if (!name.endsWith('.json')) continue;
+
+    const uncompressedSize = entry.header.size;
+    if (uncompressedSize > MAX_DECOMPRESSED_ENTRY_SIZE) {
+      throw new Error(`ZIP entry "${name}" would decompress to ${uncompressedSize} bytes, over the ${MAX_DECOMPRESSED_ENTRY_SIZE} byte per-entry limit`);
+    }
+    totalDecompressedSize += uncompressedSize;
+    if (totalDecompressedSize > MAX_DECOMPRESSED_TOTAL_SIZE) {
+      throw new Error(`ZIP would decompress to over ${MAX_DECOMPRESSED_TOTAL_SIZE} bytes total`);
+    }
 
     try {
       const content = entry.getData().toString('utf-8');
