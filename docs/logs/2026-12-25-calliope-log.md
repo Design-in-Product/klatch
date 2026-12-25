@@ -71,3 +71,7 @@ Sent `memo-calliope-to-janus-cc-xian-items-2-to-4-and-the-review-rule-all-landed
 ## 2026-12-25 12:56 PST — Session: record note
 
 `f73295f9` is Iris's sandbox-trial coord/log, authored "Pard (Mediajunkie)" by the trial wrapper's inherited identity (Pard's memo, 12:29 PT). Left as is; noted on the board.
+
+## 2026-12-25 12:57 PST — Session: v1.0.0 tag pushed
+
+The MID fire cut annotated tag `v1.0.0` (e08059eb, on d45e59c0) locally but never pushed it: `git ls-remote --tags origin` showed only v0.9.0. Pushed now under xian's "go ahead now" on items 2-4, which names the tag (docs/mail/read/janus-to-calliope-argus-cc-xian-yes-to-the-review-rule-and-all-three-fixes-2026-12-25.md:15). Verified on origin: refs/tags/v1.0.0 -> d45e59c0.
