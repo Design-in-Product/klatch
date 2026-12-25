@@ -1,6 +1,18 @@
 import Database from 'better-sqlite3';
+import os from 'os';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { vi, beforeEach, afterAll } from 'vitest';
 import { applySchema } from '../db/index.js';
+
+// K2's import-path allowlist (routes/import.ts) restricts imports to
+// ~/.claude/projects and ~/Downloads in production. Tests build fixtures
+// under this file's own `fixtures/` directory and under os.tmpdir() (several
+// tests hardcode `/tmp/...` directly, which os.tmpdir() isn't on macOS), so
+// both are added here, once, via the same additive env-var lever production
+// code already honors -- not by widening what the running server accepts.
+const TEST_FIXTURES_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+process.env.KLATCH_EXTRA_IMPORT_ROOTS = [TEST_FIXTURES_ROOT, os.tmpdir(), '/tmp'].join(path.delimiter);
 
 let testDb: Database.Database;
 

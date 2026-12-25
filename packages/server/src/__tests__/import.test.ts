@@ -48,7 +48,7 @@ describe('POST /api/import/claude-code', () => {
   it('returns 404 for missing file', async () => {
     const res = await app.request(
       '/api/import/claude-code',
-      req('POST', '/api/import/claude-code', { sessionPath: '/nonexistent/file.jsonl' })
+      req('POST', '/api/import/claude-code', { sessionPath: path.join(FIXTURES, 'does-not-exist.jsonl') })
     );
     expect(res.status).toBe(404);
   });

@@ -79,8 +79,39 @@ function expandHome(filePath: string): string {
 }
 
 /**
- * Validate that a resolved path is an absolute path and doesn't escape
- * via directory traversal. Returns the resolved path or null if invalid.
+ * Outside review K2: an absolute, traversal-free path was still unscoped --
+ * any file the server process could read was importable, not just a
+ * conversation export. `~/.claude/projects` (where sessions actually live)
+ * and `~/Downloads` (where a browser puts a claude.ai export or a Klatch
+ * package) are the two places an import legitimately starts from.
+ *
+ * Additive, `path.delimiter`-separated, matching `KLATCH_EXTRA_SESSION_ROOTS`
+ * in session-scanner.ts: a misconfigured extra root adds nothing rather than
+ * locking the user out of their own default roots. Tests use this to point
+ * at fixtures without widening what the running server accepts.
+ */
+function getAllowedImportRoots(): string[] {
+  const roots = [getClaudeProjectsDir(), path.join(os.homedir(), 'Downloads')];
+  const extra = process.env.KLATCH_EXTRA_IMPORT_ROOTS?.trim();
+  if (extra) {
+    for (const entry of extra.split(path.delimiter)) {
+      const trimmed = entry.trim();
+      if (trimmed) roots.push(trimmed);
+    }
+  }
+  return roots;
+}
+
+function isUnderRoot(resolved: string, root: string): boolean {
+  const resolvedRoot = path.resolve(root);
+  const relative = path.relative(resolvedRoot, resolved);
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
+}
+
+/**
+ * Validate that a resolved path is an absolute path, doesn't escape via
+ * directory traversal, and sits under one of `getAllowedImportRoots()`.
+ * Returns the resolved path or null if invalid.
  */
 function validateImportPath(filePath: string): string | null {
   const resolved = path.resolve(filePath);
@@ -88,6 +119,7 @@ function validateImportPath(filePath: string): string | null {
   if (!path.isAbsolute(resolved)) return null;
   // Block obvious traversal patterns in the original input
   if (filePath.includes('..')) return null;
+  if (!getAllowedImportRoots().some((root) => isUnderRoot(resolved, root))) return null;
   return resolved;
 }
 

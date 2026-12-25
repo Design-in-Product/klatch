@@ -166,7 +166,7 @@ describe('POST /api/import/claude-ai/preview', () => {
   });
 
   it('returns 404 for missing file', async () => {
-    const res = await app.request('/api/import/claude-ai/preview', jsonReq({ zipPath: '/nonexistent/file.zip' }));
+    const res = await app.request('/api/import/claude-ai/preview', jsonReq({ zipPath: path.join(FIXTURES, 'does-not-exist.zip') }));
     expect(res.status).toBe(404);
   });
 

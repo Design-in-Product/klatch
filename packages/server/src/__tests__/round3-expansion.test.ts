@@ -8,6 +8,8 @@
  * 4. Streaming route tests (SSE lifecycle, abort, race conditions)
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import os from 'os';
+import path from 'path';
 import './setup.js';
 import { createTestApp } from './app.js';
 import {
@@ -78,7 +80,7 @@ describe('POST /api/import/claude-code — HTTP integration', () => {
 
   it('returns 404 for non-existent file', async () => {
     const res = await app.request('/api/import/claude-code', jsonReq({
-      sessionPath: '/tmp/nonexistent-session-abc123.jsonl',
+      sessionPath: path.join(os.tmpdir(), 'nonexistent-session-abc123.jsonl'),
     }));
     expect(res.status).toBe(404);
     const body = await res.json();
