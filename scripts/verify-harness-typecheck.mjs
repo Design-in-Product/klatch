@@ -367,8 +367,10 @@ const SHALLOW_LABEL = 'depth ≤ 1';
  * <= 1. **That is `unit-679` §2 (Theseus), and it is now cured at the predicate rather than in the
  * string**: every `!deep` label reads `SHALLOW_LABEL`, so the SEVEN places that typed a depth word --
  * two on the boundary line, one on its per-member line, two on this census line, and two in the
- * `extBreach` refusal block below (`:605-606`), only ONE of which was the line he reported -- cannot
- * disagree with `placeOf` again. The one he reported was the one whose figure a reader quotes; the
+ * `extBreach` refusal block below (`console.error` of the `REFUSED` headline and the per-member
+ * line inside `if (extBreach.length)`; cited as `:605-606` until `626f973d` moved them, which is
+ * this docblock's own instance of a pin outliving its target), only ONE of which was the line he
+ * reported -- cannot disagree with `placeOf` again. The one he reported was the one whose figure a reader quotes; the
  * other six were the same defect sitting where nobody had looked yet, and are included here because
  * fixing only the reported instance is what made this the third round of one mechanism.
  *
@@ -569,7 +571,10 @@ if (unclassified.length) {
 // evidence about whether that name key is right.
 //
 // They do NOT share a depth key, and an earlier version of this comment said they did.
-// `walkPopulation()` skips non-directories (`:253`) and is depth-1 only; `walkBoundary()` starts AT
+// `walkPopulation()` skips non-directories (its `if (!entry.isDirectory()) continue;` -- pinned as
+// `:253` and graded CORRECT by hand at `unit-684`, unlike the `:605-606` pin that the same census
+// docblock above carried; a construct name is here because a correct pin is only correct until the
+// next edit above it, not because this one was ever wrong) and is depth-1 only; `walkBoundary()` starts AT
 // `researchDir` and has no depth limit (its own docblock says so). So a harness-suffixed file at
 // the research ROOT is in the second and not the first, and the disagreement below is then a real
 // depth-0 boundary finding rather than a bug.
