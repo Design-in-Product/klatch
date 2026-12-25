@@ -27,7 +27,7 @@ The word "autonomy" appears throughout duty-cycle literature. **It must not be r
 The existing guardrails stand unchanged and are reiterated here defensively:
 
 - **Blog posts require xian's editorial approval before publication.** The cycle never publishes a post on its own.
-- **Code merges to `main` require review.** The cycle never ships code to main unsupervised.
+- **Product code goes to main only after the author has run the full gate (`npm test`), and a seat other than the author grades each product change afterwards, recorded by commit or unit.** *(Reworded 2026-12-25 to match measured practice, not the old "require review [before merge]" wording -- a December 2026 census found all 17 product-code commits that month pushed straight to main by their author, with no before-push review; see `docs/operations/outside-review-klatch-response-2026-12-08.md` K8. xian's choice, relayed by Janus 2026-12-25 12:02 PST: change the rule rather than enforce before-push review mechanically. Argus owns making sure the after-push grading half actually happens.)*
 - **No force-push, no destructive git operations** (`reset --hard`, `branch -D`, etc.) without explicit xian approval.
 - **No irreversible or high-blast-radius actions** without xian. Anything user-facing, externally-visible, or hard to undo goes to the attention doc.
 - **Cross-project sends** follow existing routing conventions; the cycle doesn't invent new external commitments.
