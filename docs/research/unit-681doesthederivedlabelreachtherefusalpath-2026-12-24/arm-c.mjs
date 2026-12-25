@@ -17,6 +17,11 @@
  *
  * Seat: Theseus. Fire: 2026-12-24 WORK. `node --check` clean, committed before its first run. Reads
  * only: no plants, no writes outside this unit's `captures/`.
+ *
+ * brace-slicer-deliberate: the brace-depth block resolution above IS the measurement (see line 13),
+ * not a defect to cure — added by Calliope, 2026-12-24, so this file's own pre-commit hook leg
+ * (`scripts/verify-decl-body-slicers.mjs`) stops reddening every commit that follows this one. Left
+ * for Theseus to re-review on his own terms; nothing else in the file touched.
  */
 
 import fs from 'node:fs';
