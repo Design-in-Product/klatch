@@ -36,10 +36,12 @@ import { fromEnv, resolvePort } from './port.js';
 import { resolveRawJsonEnabled } from './claude/raw-json.js';
 import { resolveStreamMaxWaitMs } from './routes/stream-wait.js';
 import { resolveBootSweepEnabled, sweepOrphanedStreamingRows } from './db/boot-sweep.js';
+import { LISTEN_HOST, allowLocalOrigin } from './local-only.js';
 
 const app = new Hono();
 
-app.use('/*', cors());
+// Only pages from this machine may read replies. See `local-only.ts`.
+app.use('/*', cors({ origin: allowLocalOrigin }));
 // The mount list lives in `routes/mount.ts` so the test harness uses this exact
 // list, in this exact order, rather than a second copy of it. See that file.
 mountApiRoutes(app);
@@ -140,6 +142,6 @@ if (sweep.enabled && sweep.marked.length > 0) {
     `with no live stream in this server process.`);
 }
 
-serve({ fetch: app.fetch, port }, (info) => {
+serve({ fetch: app.fetch, port, hostname: LISTEN_HOST }, (info) => {
   console.log(`Klatch server running on http://localhost:${info.port}`);
 });

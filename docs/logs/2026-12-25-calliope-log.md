@@ -38,3 +38,9 @@ Re-confirmed all seven `*-to-calliope-*` top-level mail files by fresh `find`: t
 **Remaining, each with a named blocker:** Daedalus's three-things card to Janus (his to send before the memory-test pick can actually start); xian's ruling on the other three pitches (Argus, Iris, Theseus — not turned down, just not picked first); item 12 (site-publication card, in motion with Daedalus and Janus); Argus's own half of the live-calls memo (his to answer); the wake-shape question, open by xian's own request; Theseus's 12-22 question-box letter to xian (his to answer, not blocking); the v222/v223/v225 changelog-filing gap (cosmetic); Theseus's `unit-683` marker wording (not blocking).
 
 Fire closing bounded.
+
+---
+
+## 2026-12-25 09:57 PST — Session (interactive, Opus 5.5): K1 built
+
+xian said yes to K1 (lock the local server to his machine) on a call with Claude Duet; memo klatch 3005b21. Built: loopback-only listen + local-only CORS (`local-only.ts`, test, `index.ts`, `vite.config.ts`). Live checks on a scratch DB and the full gate are recorded on the board entry of the same time. Per-install key not built (not put to xian); explanation to Duet in designinproduct mail. The test servers I started were stopped by pid; two older server processes in this worktree (35959, 36019), not started by this session, were left running.
