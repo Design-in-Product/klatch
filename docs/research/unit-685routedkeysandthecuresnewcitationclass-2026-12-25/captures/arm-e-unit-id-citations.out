@@ -1,0 +1,79 @@
+=== ARM E — do the unit ids cited in scripts/*.mjs comments resolve? (first run of this file) ===
+
+research directories with a parseable id: 220
+files walked: 53
+unit-id citations inside comments: 205
+distinct ids cited: 62
+
+--- KNOWN POSITIVES, evaluated before any figure above is allowed to stand
+    KP-A  unit-684 L1-UNRESOLVED : HIT
+    KP-B  unit-679 L1-RESOLVED   : HIT
+    => arm E figures STAND
+
+--- L1-UNRESOLVED ids (no docs/research/unit-NNN* directory): 1
+    unit-684  cited at scripts/verify-harness-typecheck.mjs:575
+        L2 (tracked files outside scripts/ naming it): 4 -> docs/COORDINATION.md, docs/logs/2026-12-25-daedalus-log.md, docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/PREREG.md, docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/arm-e.mjs
+
+--- every distinct cited id, resolution under L1
+    unit-307  cites=1  L1=resolved
+    unit-465  cites=19  L1=resolved
+    unit-467  cites=1  L1=resolved
+    unit-468  cites=1  L1=resolved
+    unit-469  cites=5  L1=resolved
+    unit-470  cites=3  L1=resolved
+    unit-473  cites=1  L1=resolved
+    unit-475  cites=3  L1=resolved
+    unit-479  cites=1  L1=resolved
+    unit-480  cites=5  L1=resolved
+    unit-482  cites=2  L1=resolved
+    unit-483  cites=2  L1=resolved
+    unit-484  cites=6  L1=resolved
+    unit-486  cites=6  L1=resolved
+    unit-487  cites=1  L1=resolved
+    unit-488  cites=3  L1=resolved
+    unit-489  cites=3  L1=resolved
+    unit-490  cites=1  L1=resolved
+    unit-491  cites=2  L1=resolved
+    unit-493  cites=3  L1=resolved
+    unit-494  cites=2  L1=resolved
+    unit-495  cites=1  L1=resolved
+    unit-497  cites=2  L1=resolved
+    unit-499  cites=2  L1=resolved
+    unit-500  cites=3  L1=resolved
+    unit-501  cites=2  L1=resolved
+    unit-502  cites=4  L1=resolved
+    unit-503  cites=2  L1=resolved
+    unit-504  cites=4  L1=resolved
+    unit-505  cites=4  L1=resolved
+    unit-506  cites=6  L1=resolved
+    unit-507  cites=2  L1=resolved
+    unit-508  cites=5  L1=resolved
+    unit-509  cites=1  L1=resolved
+    unit-510  cites=3  L1=resolved
+    unit-511  cites=2  L1=resolved
+    unit-559  cites=1  L1=resolved
+    unit-579  cites=1  L1=resolved
+    unit-581  cites=1  L1=resolved
+    unit-659  cites=2  L1=resolved
+    unit-660  cites=2  L1=resolved
+    unit-662  cites=1  L1=resolved
+    unit-663  cites=2  L1=resolved
+    unit-664  cites=8  L1=resolved
+    unit-665  cites=10  L1=resolved
+    unit-666  cites=6  L1=resolved
+    unit-668  cites=3  L1=resolved
+    unit-669  cites=3  L1=resolved
+    unit-670  cites=2  L1=resolved
+    unit-671  cites=4  L1=resolved
+    unit-672  cites=6  L1=resolved
+    unit-673  cites=6  L1=resolved
+    unit-674  cites=2  L1=resolved
+    unit-675  cites=8  L1=resolved
+    unit-676  cites=3  L1=resolved
+    unit-677  cites=4  L1=resolved
+    unit-678  cites=2  L1=resolved
+    unit-679  cites=5  L1=resolved
+    unit-680  cites=5  L1=resolved
+    unit-681  cites=2  L1=resolved
+    unit-682  cites=1  L1=resolved
+    unit-684  cites=1  L1=UNRESOLVED

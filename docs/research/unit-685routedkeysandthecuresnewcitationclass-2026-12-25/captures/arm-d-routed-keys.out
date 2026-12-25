@@ -1,0 +1,147 @@
+=== ARM D — the two routed keys, built and run (first run of this file) ===
+
+KEY 1 (port, his context-token rule) as applied:
+    block test:    /https?|localhost|127\.0\.0\.1|PORT/
+    left-32 test:  /(https?:\/\/|localhost|127\.0\.0\.1|\bPORT\b)[^\n]{0,12}$/
+KEY 2 (cross-file, his basename rule) as applied:
+    /(?<![\w./])(?:[\w.-]+\/)*[A-Za-z0-9_][\w-]*\.(?:mjs|mts|ts|tsx|md)\b/g
+Arm C's refuted keys, re-run on the same rows for contrast:
+    ports by numeric equality against {3001, 5173}
+    files by /`?([\w.-]+\.(?:mjs|mts|ts|tsx|md))`?/g
+
+files walked: 53
+pin target lines (population): 47
+
+--- partition under the ROUTED keys (arm D)
+ 31  cross-file (basename rule)
+  7  port (context token)
+  6  in-file, resolves in range
+  3  in-file, PAST END
+
+--- partition under arm C's REFUTED keys, same population
+ 34  cross-file (block names another file)
+  7  known dev port
+  3  in-file, resolves in range
+  3  in-file, PAST END
+
+--- rows whose BUCKET CLASS changed between the two key sets: 15
+    scripts/probe-scratch-server.mjs `:1047-1049` on :27 -> :1047   [C] cross-file (block names another file)   ==>   [D] port (context token)
+    scripts/probe-scratch-server.mjs `:1047-1049` on :27 -> :1049   [C] cross-file (block names another file)   ==>   [D] port (context token)
+    scripts/sweep-probes.mjs `:375` on :162 -> :375   [C] cross-file (block names another file)   ==>   [D] port (context token)
+    scripts/sweep-probes.mjs `:3001` on :1382 -> :3001   [C] known dev port   ==>   [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2167 -> :3001   [C] known dev port   ==>   [D] port (context token)
+    scripts/sweep-probes.mjs `:3001` on :2169 -> :3001   [C] known dev port   ==>   [D] port (context token)
+    scripts/sweep-probes.mjs `:3001` on :2465 -> :3001   [C] known dev port   ==>   [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2530 -> :3001   [C] known dev port   ==>   [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2535 -> :3001   [C] known dev port   ==>   [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2586 -> :3001   [C] known dev port   ==>   [D] cross-file (basename rule)
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   [C] cross-file (block names another file)   ==>   [D] port (context token)
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   [C] cross-file (block names another file)   ==>   [D] port (context token)
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   [C] cross-file (block names another file)   ==>   [D] in-file, resolves in range
+    scripts/verify-harness-typecheck.mjs `:605-606` on :575 -> :605   [C] cross-file (block names another file)   ==>   [D] in-file, resolves in range
+    scripts/verify-harness-typecheck.mjs `:605-606` on :575 -> :606   [C] cross-file (block names another file)   ==>   [D] in-file, resolves in range
+
+--- P1/P2/P3: every row in the harness gate, the file the cure touched
+    `:605-606` written on :371 -> :605 (host 684 lines)
+        [C] cross-file (block names another file)   namedOld: arm.mjs, ARCHITECTURE.md
+        [D] port (context token)   namedNew: unit-675/arm.mjs, docs/ARCHITECTURE.md  tokenInBlock=true hostAdjacent=false namesProbe=false
+        historical label present in block (CONTRAST reader, not a bucket): true
+    `:605-606` written on :371 -> :606 (host 684 lines)
+        [C] cross-file (block names another file)   namedOld: arm.mjs, ARCHITECTURE.md
+        [D] port (context token)   namedNew: unit-675/arm.mjs, docs/ARCHITECTURE.md  tokenInBlock=true hostAdjacent=false namesProbe=false
+        historical label present in block (CONTRAST reader, not a bucket): true
+    `:253` written on :575 -> :253 (host 684 lines)
+        [C] cross-file (block names another file)   namedOld: .test.ts
+        [D] in-file, resolves in range   namedNew: -  tokenInBlock=false hostAdjacent=false namesProbe=false
+        historical label present in block (CONTRAST reader, not a bucket): true
+    `:605-606` written on :575 -> :605 (host 684 lines)
+        [C] cross-file (block names another file)   namedOld: .test.ts
+        [D] in-file, resolves in range   namedNew: -  tokenInBlock=false hostAdjacent=false namesProbe=false
+        historical label present in block (CONTRAST reader, not a bucket): true
+    `:605-606` written on :575 -> :606 (host 684 lines)
+        [C] cross-file (block names another file)   namedOld: .test.ts
+        [D] in-file, resolves in range   namedNew: -  tokenInBlock=false hostAdjacent=false namesProbe=false
+        historical label present in block (CONTRAST reader, not a bucket): true
+
+    gate rows total: 5
+    gate rows the routed keys place in a LIVE bucket while a historical label is present: 5
+
+--- P4: every `:3001`/`:5173` row, and whether the context-token key admits it
+    scripts/sweep-probes.mjs `:3001` on :1382  tokenInBlock=false hostAdjacent=false  => [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2167  tokenInBlock=true hostAdjacent=false  => [D] port (context token)
+    scripts/sweep-probes.mjs `:3001` on :2169  tokenInBlock=true hostAdjacent=false  => [D] port (context token)
+    scripts/sweep-probes.mjs `:3001` on :2465  tokenInBlock=false hostAdjacent=false  => [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2530  tokenInBlock=false hostAdjacent=false  => [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2535  tokenInBlock=false hostAdjacent=false  => [D] cross-file (basename rule)
+    scripts/sweep-probes.mjs `:3001` on :2586  tokenInBlock=false hostAdjacent=false  => [D] cross-file (basename rule)
+
+    port-number rows in sweep-probes.mjs: 7
+    of those, admitted as a port by the CONTEXT-TOKEN key: 2
+    port-number rows repo-wide: 7; admitted by the token key: 2
+    rows the token key calls a port that are NOT a known dev port number: 5
+
+--- P5: the verify-expand-reachability.mjs rows he named as a declared blindness
+    `:1218-1240` on :45 -> :1218 (host 330)   [C] cross-file (block names another file)   [D] cross-file (basename rule)
+    `:1218-1240` on :45 -> :1240 (host 330)   [C] cross-file (block names another file)   [D] cross-file (basename rule)
+    `:159` on :133 -> :159 (host 330)   [C] cross-file (block names another file)   [D] cross-file (basename rule)
+    `:162` on :134 -> :162 (host 330)   [C] cross-file (block names another file)   [D] cross-file (basename rule)
+    `:622` on :169 -> :622 (host 330)   [C] in-file, PAST END   [D] in-file, PAST END
+    `:772` on :169 -> :772 (host 330)   [C] in-file, PAST END   [D] in-file, PAST END
+    `:622` on :183 -> :622 (host 330)   [C] in-file, PAST END   [D] in-file, PAST END
+
+--- full partition under the ROUTED keys, every row named
+  cross-file (basename rule)  (31)
+    scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1226 (host 141)  names: probe-recall-tool.mjs
+    scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1241 (host 141)  names: probe-recall-tool.mjs
+    scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1200 (host 322)  names: probe-recall-tool.mjs, docs/research/round63-arm-n1-equal-size-offers-live-2026-08-19.md
+    scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1223 (host 322)  names: probe-recall-tool.mjs, docs/research/round63-arm-n1-equal-size-offers-live-2026-08-19.md
+    scripts/lib/recall-call-kind.mjs  `:1078` on :129 -> :1078 (host 177)  names: client.ts, client.ts
+    scripts/lib/recall-call-kind.mjs  `:1098` on :129 -> :1098 (host 177)  names: client.ts, client.ts
+    scripts/lib/recall-tap.mjs  `:905` on :31 -> :905 (host 565)  names: db/queries.ts, lib/recall-call-kind.mjs, client.ts
+    scripts/lib/recall-tap.mjs  `:896` on :280 -> :896 (host 565)  names: client.ts, client.ts, ./recall-call-kind.mjs
+    scripts/lib/recall-tap.mjs  `:905` on :280 -> :905 (host 565)  names: client.ts, client.ts, ./recall-call-kind.mjs
+    scripts/lib/recall-tap.mjs  `:658` on :284 -> :658 (host 565)  names: client.ts, client.ts, ./recall-call-kind.mjs
+    scripts/probe-recall-tool.mjs  `:955` on :1198 -> :955 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:1714` on :1275 -> :1714 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:1724` on :1275 -> :1724 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:1727` on :1275 -> :1727 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:2470` on :1439 -> :2470 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:2468` on :1439 -> :2468 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:2516` on :1439 -> :2516 (host 2996)  names: 2026-08-27.md, 2026-08-26.md, question-2026-08-27.md
+    scripts/probe-recall-tool.mjs  `:905` on :2248 -> :905 (host 2996)  names: client.ts, routes/messages.ts, lib/recall-tap.mjs
+    scripts/probe-recall-tool.mjs  `:896` on :2325 -> :896 (host 2996)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:905` on :2325 -> :905 (host 2996)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:892` on :2328 -> :892 (host 2996)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:658` on :2328 -> :658 (host 2996)  names: client.ts
+    scripts/sweep-probes.mjs  `:3001` on :1382 -> :3001 (host 2891)  names: promote-probes.mts, on-a-held-port.mts, promote-probes.mts
+    scripts/sweep-probes.mjs  `:3001` on :2465 -> :3001 (host 2891)
+    scripts/sweep-probes.mjs  `:3001` on :2530 -> :3001 (host 2891)
+    scripts/sweep-probes.mjs  `:3001` on :2535 -> :3001 (host 2891)
+    scripts/sweep-probes.mjs  `:3001` on :2586 -> :3001 (host 2891)
+    scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1218 (host 330)  names: docs/research/round66-fifth-filler-constraint-and-the-distance-arm-bound-2026-08-20.md, recall.ts, recall.ts
+    scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1240 (host 330)  names: docs/research/round66-fifth-filler-constraint-and-the-distance-arm-bound-2026-08-20.md, recall.ts, recall.ts
+    scripts/verify-expand-reachability.mjs  `:159` on :133 -> :159 (host 330)  names: probe-recall-tool.mjs
+    scripts/verify-expand-reachability.mjs  `:162` on :134 -> :162 (host 330)  names: probe-recall-tool.mjs
+
+  in-file, resolves in range  (6)
+    scripts/probe-recall-tool.mjs  `:803` on :384 -> :803 (host 2996)
+    scripts/probe-recall-tool.mjs  `:970` on :384 -> :970 (host 2996)
+    scripts/probe-recall-tool.mjs  `:974` on :384 -> :974 (host 2996)
+    scripts/verify-harness-typecheck.mjs  `:253` on :575 -> :253 (host 684)
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :575 -> :605 (host 684)
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :575 -> :606 (host 684)
+
+  port (context token)  (7)
+    scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1047 (host 409)  names: probe-recall-tool.mjs, script.mjs, packages/server/src/index.ts
+    scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1049 (host 409)  names: probe-recall-tool.mjs, script.mjs, packages/server/src/index.ts
+    scripts/sweep-probes.mjs  `:375` on :162 -> :375 (host 2891)  names: scripts/verify-verifier-exit-codes.mjs, verify-premise-render.mjs, probe-outcome.mts
+    scripts/sweep-probes.mjs  `:3001` on :2167 -> :3001 (host 2891)  names: promote-probes.mts, the-drift-is-already-in-the-tree.mts
+    scripts/sweep-probes.mjs  `:3001` on :2169 -> :3001 (host 2891)  names: promote-probes.mts, the-drift-is-already-in-the-tree.mts
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :371 -> :605 (host 684)  names: unit-675/arm.mjs, docs/ARCHITECTURE.md
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :371 -> :606 (host 684)  names: unit-675/arm.mjs, docs/ARCHITECTURE.md
+
+  in-file, PAST END  (3)
+    scripts/verify-expand-reachability.mjs  `:622` on :169 -> :622 (host 330)
+    scripts/verify-expand-reachability.mjs  `:772` on :169 -> :772 (host 330)
+    scripts/verify-expand-reachability.mjs  `:622` on :183 -> :622 (host 330)
+
