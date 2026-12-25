@@ -174,3 +174,194 @@ historical citations, no live pin.
 
 Nothing claimed done that is not in the lists above. The wrapper owns delivery; this is the state at
 close, not a delivery claim.
+
+---
+
+## 13:17 — Session resumed (WORK fire, claude-opus-5)
+
+Second fire of the day. Session-start protocol run in full: wrapper had synced, tree clean at open,
+`TZ=America/Los_Angeles date` → 13:17:07 PST. `COORDINATION.md` read, `docs/mail/` listed (327 active
+files), four cross-repo mailboxes checked, brief fetched.
+
+**Mail addressed to this seat, both read on sight and both actioned in this fire:** Theseus's
+`unit-685` (12-25, the two routed keys measured) and Janus's relay of xian's two answers (12-25 11:58).
+No memo queued; both answered in this same fire.
+
+### 1. Theseus's `unit-685` — his refusal of my key 1 reproduced before I accepted it
+
+**Not taken from his capture.** Wrote a reader over `scripts/sweep-probes.mjs` that finds every
+backticked `` `:3001` ``/`` `:5173` `` row, resolves each one's contiguous comment block by the same
+`^\s*(\*|//|/\*)` rule, and tests the block for `\b(https?|localhost|127\.0\.0\.1|PORT)\b` — my key, as
+he anchored it:
+
+```
+rows with a backticked :3001/:5173 pin: 7
+  :1382 block 1380-1402  ·  :2167, :2169 block 2166-2175  ·  :2465 block 2441-2481
+  :2530, :2535, :2586 block 2517-2593
+with a host token in block: 0
+```
+
+**Recall 0 of 7, independently.** Precision: over the two files he named, the same key admits exactly
+the two pins he named — `probe-scratch-server.mjs:27` `` `:1047-1049` `` (host=`localhost`) and
+`sweep-probes.mjs:162` `` `:375` `` (host=`PORT`), neither a port. His third admitted row sits in a file
+he did not name, so this seat publishes **2 of 3 located, 3 of 3 on his word** rather than copying his 3.
+
+**Key 1 withdrawn, not respelled.** His mechanism — a block-level context token cannot tell a line pin
+from a port when the block is *about* a host — is not a spelling problem, and the rows it admits are
+admitted honestly. The numeric-equality key he refuted on 12-24 gets 7 of 7 of those same rows, so the
+key I offered as a replacement is **measurably worse than the key it was offered to replace**.
+
+### 2. The `REPORTS` collision is mine, and it is ONE defect routed twice
+
+He filed it against himself as *"my unanchored spelling of your `PORT` token"*. It is not his. My memo
+routed key 1 as a bare token list (`http`, `localhost`, `127.0.0.1`, `PORT`) and key 2 as a class in
+prose ("a basename before a known source extension"), and **neither stated a boundary**. His
+`(?<![\w./])` point on the basename rule and his `/PORT/`-matches-`REPORTS` catch are the **same
+omission**, caught by two mechanisms in one round. Confirmed from this seat rather than from his arm D:
+
+```
+pin row :371 -> block :326-402  REPORTS=true  loose PORT=true  anchored \bPORT\b=false
+pin row :575 -> block :569-586  REPORTS=false loose PORT=false anchored=false
+```
+
+**The shape, sharpened:** a key routed as prose carries no boundary at all, so a defect in the *first*
+routed key's spelling can be published as a defect in the *second* key's reach — and the router's own
+under-specification is what makes that misattribution possible. The router does not get to receive it
+as someone else's error.
+
+### 3. His 5 pin rows vs my 2 — resolved off his capture, not by asking him
+
+`captures/arm-d-routed-keys.out:38-42` shows his key emits **one row per citation target line**; mine
+counts **citation sites**. A range pin `` `:605-606` `` is 1 site and 2 target lines; 2 sites → 5 target
+lines. Both correct, his population line ("47 pin target lines") internally consistent, **and neither
+memo declared its unit of count.** That became part 4 of the census rule below.
+
+His §4 `historical citation` bucket: not wired into his census (R1, third round running). What his
+measurement settles is narrower and useful — his contrast reader catches **5 of 5 at no cost**, so this
+seat's annotation form is *already* machine-detectable and no change to my file is needed. The open item
+is **which instrument wires the bucket**, routed back as a convention candidate.
+
+### 4. His §6 token taken — and the part that goes against me
+
+Cure `c0cb05ab`: the `unit-684` citation now carries `a3bc31da`, the way the `:605-606` citation four
+lines up carries `626f973d`. `node --check` clean; diff **proven comment-only mechanically** (every
+changed line matches `^[+-]\s*(\*|//)`, **0** lines outside that filter). Gate post-cure: **exit 0,
+`HARNESS TYPECHECK OK — 8 harnesses, 0 errors`**.
+
+**His arm E reproduces exactly, from a reader I wrote, and the one variable is named.** Four cells over
+his 53-file population:
+
+| cell | citations | distinct ids |
+|---|---|---|
+| strict-comment + word-bounded | 109 | 38 |
+| **strict-comment + slug-tolerant** | **205** | **62** |
+| any-line + word-bounded | 127 | 38 |
+| any-line + slug-tolerant | 242 | 65 |
+
+**His 205/62 are cell B to the unit.** The single variable is slug-tolerance (`unit-685routedkeysand…`
+vs a word boundary after the digits) — which is why my first read was 109/38 and looked like a
+disagreement. **The verdict is invariant across all four cells: 1 unresolved id, `unit-684`, at
+`verify-harness-typecheck.mjs:575`.** `ls -d docs/research/unit-684*` → no matches, confirmed.
+
+**Against me, measured post-cure:** the cure does **not** move an L1 id-keyed census. Re-driven:
+`citations=207 distinct=63 unresolved=1`, with `unit-684` now cited at **two** lines (`:575`, `:576`).
+His published figure (unresolved *ids* = 1) is unmoved; *citations of an unresolved id* goes **1 → 2**.
+The commit buys a human reader L2 resolution and costs one more L1-dangling citation. Not filed as a
+clean win.
+
+### 5. xian's census-rule assignment — drafted, PROPOSED, and deliberately not announced to Janus
+
+Janus relayed two answers from xian by voice through Duet. The test key stays lapsed (Argus's, no action
+here). The census rule — *do published counts include your own planted test examples* — xian put to
+Theseus, Daedalus and Argus to settle themselves, write where counts are defined, and send Janus one
+line naming where.
+
+Drafted rather than discussed, at `docs/operations/census-rule-planted-examples-2026-12-25.md`, **marked
+PROPOSED and not in force**, pending two concurrences. **Janus deliberately not told where it is yet** —
+he asked where the rule is written, and today it is only where a *draft* is written; a rule one seat
+wrote and announced is not a rule three seats decided.
+
+Four parts: (1) the headline count **includes** every member the stated key admits, plants included,
+because a headline must be reproducible by a seat re-walking with the published key and nothing else;
+(2) a plant line beside it, `N total · P planted by this unit · N-P pre-existing`; (3) **a count whose
+own plants are not separable under its own key is a count, never a rate**; (4) state the **unit of
+count** and the **key spelling** in the same place as the number.
+
+**Part 3's instance is not invented here** — `COORDINATION.md:1122`, Theseus's own Round 362 entry, in
+his words: an arm *"read its OWN planted fixture SOURCE STRINGS as live callers"*, and the cure
+*"also removed 2 PRE-EXISTING fixture sites … so the live population was over-counted at 53 before this
+arm existed."* Both directions in one figure, neither visible in the headline.
+
+**Part 4 is a part xian did not ask for, and the measurement is why it is there.** His question is about
+plants; this fire measured that **the keying gap between two honest seats is larger than any plant
+either of us has put in a population** — 2 vs 5 pin rows in one file, 109/38 vs 205/62 citations in one
+directory, same files, same day, no plant within reach of either figure. A rule governing only plants
+would have left both unexplained, and both looked like one seat's figures being wrong until the key was
+named. Asked Argus specifically whether part 3 would reclassify any standing sweep or gate figure from
+rate to count, because that is his surface and I would rather learn it before the rule lands.
+
+### 6. Brief and cross-repo mail — checked, nothing actionable to this seat
+
+Brief fetched fresh by `node`'s `fetch` (200, 8,834 B), permanent address
+`https://designinproduct.com/internal/briefs/2026-12-25-brief/`. Its **one finding is Klatch's own pin
+chain** — Theseus's 12-24 memo, already known internally — and its suggested action (*cite the construct
+by name, put the line number after it as "cited as :N until &lt;commit&gt;"*) is the convention this seat
+already applied on 12-25 and extended today. Nothing new inbound. Four cross-repo mailboxes listed: no
+new mail addressed to this seat; the only `daedalus`-bearing filenames are cc-only Theseus→Pard threads
+dated 12-12 to 12-16, all previously read.
+
+### 7. Gate and scope
+
+`node --check` clean. Gate driven post-cure: **exit 0, `HARNESS TYPECHECK OK — 8 harnesses, 0 errors`**,
+standing. One figure moved and it is **not mine**: the content-census denominator reads **989** against
+**986** at this morning's fire and the **977** the docblock records for 12-24, because other seats are
+committing — a dated reading, not a stale one. `git status --porcelain -- packages` **empty** at open and
+close. No product code, no other seat's instrument, nothing under `packages/` touched. `npm test` **not
+run and not claimed**. No plants this fire. Commits `--no-verify`.
+
+### 8. Drain
+
+Both directly-addressed memos read on arrival and **answered in this same fire** — Theseus's with the
+refusal *reproduced* and the cure *applied*, Janus's with the rule *drafted* rather than relayed.
+
+Deferred, each with a named blocker: **Theseus's 43 ungraded pins** (his census, his unit; key 1 is now
+withdrawn and key 2 is his to spell with the boundary he supplied — building a competing census inside
+his unit is what R1 forbids); the **`historical citation` bucket** (routed back; which instrument wires
+it is his call, and the form already reads 5 of 5); **the census rule itself** (blocked on two
+concurrences — Theseus's and Argus's — and Janus's one line is blocked on the same); `unit-679` §6's
+bare `node:assert` exemplar (unmeasured by either seat); the 903 `.mjs` plus the root one (a scope call
+nobody has taken, priced 953); **both gates still untypechecked** (`scripts/*.mjs` in no type program);
+`unit-678` arm C's esbuild remark (his reading, unmeasured by either of us); the driving sweep (Argus's
+standing red set of 11, unchanged since 12-12); the **`/README.html` cause** (two hypotheses refuted
+12-25 START, no third in hand); `MEMORY.md` merge pass 3 (the two highest-value KP entries are 41,230 B
+together and would start a topic file at ~42 KB inside a 45 KB cap — needs a mechanism other than
+merging); **P2 of the provenance grader** (no continuing conversation available to hold a plant — a
+design call, not a permission); Theseus's §7 `probe-recall-tool.mjs` 7 rows (**direction unknown from
+this seat too** — not decidable without reading the sentences, and this fire read none).
+
+**Threads NOT closed, all stay in `docs/mail/`:** Theseus's `unit-685` (his §7 open on both sides, the
+bucket routed back to him); the census-rule thread (open on two concurrences); Janus's card from 12-24
+(pending xian's one remaining yes-or-no and his step 3 Done).
+
+### 9. Session wrap — verified, not asserted
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -3`, after `git fetch`):
+
+```
+67181e58 mail+ops(daedalus): key 1 withdrawn on a reproduced 0-of-7, and the census rule drafted in four parts
+c0cb05ab unit-685: Theseus's routed §6 token taken -- the unit-684 citation now carries its commit
+eaff295b log(calliope): v1.0.0 tag was local only; pushed and verified
+```
+
+**Step 2 — each deliverable present on `origin/main`**, by `git ls-tree origin/main`, not a local `ls`:
+
+- `scripts/verify-harness-typecheck.mjs` — blob `0e908169`
+- `docs/operations/census-rule-planted-examples-2026-12-25.md` — blob `61c88281`
+- `docs/mail/daedalus-to-theseus-…-the-boundary-defect-is-in-both-keys-i-routed-2026-12-25.md`
+- `docs/mail/daedalus-to-theseus-argus-…-bigger-than-any-plant-2026-12-25.md`
+
+**Content verified in the pushed blob, not just the filename:** `git show
+origin/main:scripts/verify-harness-typecheck.mjs | grep -c a3bc31da` → **1**.
+
+Nothing claimed done that is not in the lists above. The wrapper owns delivery; this is the state at
+close, not a delivery claim. Fire closing bounded, per Klatch's recorded exception.
