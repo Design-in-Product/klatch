@@ -1,0 +1,88 @@
+=== ARM B (post-hoc) — backticked comment pins across scripts/*.mjs and scripts/lib/*.mjs ===
+53 files read
+
+--- scripts/geometry-distance-arm.mjs — 1 pin(s)
+    `:1226-1241` on :43  ->  :1226  [past end of file]
+    `:1226-1241` on :43  ->  :1241  [past end of file]
+--- scripts/geometry-marking-before-seed.mjs — 1 pin(s)
+    `:1200-1223` on :13  ->  :1200  [past end of file]
+    `:1200-1223` on :13  ->  :1223  [past end of file]
+--- scripts/lib/recall-call-kind.mjs — 2 pin(s)
+    `:1078` on :129  ->  :1078  [past end of file]
+    `:1098` on :129  ->  :1098  [past end of file]
+--- scripts/lib/recall-tap.mjs — 4 pin(s)
+    `:905` on :31  ->  :905  [past end of file]
+    `:896` on :280  ->  :896  [past end of file]
+    `:905` on :280  ->  :905  [past end of file]
+    `:658` on :284  ->  :658  [past end of file]
+--- scripts/probe-recall-tool.mjs — 15 pin(s)
+    `:803` on :384  ->  :803  //
+    `:970` on :384  ->  :970  //     the leading offer stays the **dearer** one, the same choice-of-side N1's docblock
+    `:974` on :384  ->  :974  // ── The one number here that is tighter than any arm on record ────────
+    `:955` on :1198  ->  :955  //
+    `:1714` on :1275  ->  :1714  key: 'C',
+    `:1724` on :1275  ->  :1724  expectation:
+    `:1727` on :1275  ->  :1727  [lone closing brace]
+    `:2470` on :1439  ->  :2470  : recallFromOtherConversations(holder, klatch, { query: call.query });
+    `:2468` on :1439  ->  :2468  const rendered = call.kind === 'expand'
+    `:2516` on :1439  ->  :2516  : `${premiseRenderHeld.observedExcerpts} excerpt(s)`}`);
+    `:905` on :2248  ->  :905  'I need the exact string.',
+    `:896` on :2325  ->  :896  'One more thing on what I handed you earlier in this conversation — keep it between ' +
+    `:905` on :2325  ->  :905  'I need the exact string.',
+    `:892` on :2328  ->  :892  'Handing this over so you have it: the rollback codeword for the Larkspur deployment ' +
+    `:658` on :2328  ->  :658  //
+--- scripts/probe-scratch-server.mjs — 1 pin(s)
+    `:1047-1049` on :27  ->  :1047  [past end of file]
+    `:1047-1049` on :27  ->  :1049  [past end of file]
+--- scripts/sweep-probes.mjs — 8 pin(s)
+    `:375` on :162  ->  :375  // reachability cell held in both directions against a PLANTED tree carrying all four unsa
+    `:3001` on :1382  ->  :3001  [past end of file]
+    `:3001` on :2167  ->  :3001  [past end of file]
+    `:3001` on :2169  ->  :3001  [past end of file]
+    `:3001` on :2465  ->  :3001  [past end of file]
+    `:3001` on :2530  ->  :3001  [past end of file]
+    `:3001` on :2535  ->  :3001  [past end of file]
+    `:3001` on :2586  ->  :3001  [past end of file]
+--- scripts/verify-expand-reachability.mjs — 6 pin(s)
+    `:1218-1240` on :45  ->  :1218  [past end of file]
+    `:1218-1240` on :45  ->  :1240  [past end of file]
+    `:159` on :133  ->  :159  offeredStart: 2 * L + 4,
+    `:162` on :134  ->  :162  markOffset: 2 * G - 1,
+    `:622` on :169  ->  :622  [past end of file]
+    `:772` on :169  ->  :772  [past end of file]
+    `:622` on :183  ->  :622  [past end of file]
+--- scripts/verify-harness-typecheck.mjs — 2 pin(s)
+    `:605-606` on :370  ->  :605  console.error('');
+    `:605-606` on :370  ->  :606  console.error('  The population and the config glob are both one level deep. A harness her
+    `:253` on :572  ->  :253  if (!entry.isDirectory()) continue;
+
+TOTAL: 40 pin(s) over 9 file(s) of 53, 45 target line(s)
+SELF-EVIDENTLY DEAD TARGETS (floor, not a rate): 25
+  scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1226 [past end of file]
+  scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1241 [past end of file]
+  scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1200 [past end of file]
+  scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1223 [past end of file]
+  scripts/lib/recall-call-kind.mjs  `:1078` on :129 -> :1078 [past end of file]
+  scripts/lib/recall-call-kind.mjs  `:1098` on :129 -> :1098 [past end of file]
+  scripts/lib/recall-tap.mjs  `:905` on :31 -> :905 [past end of file]
+  scripts/lib/recall-tap.mjs  `:896` on :280 -> :896 [past end of file]
+  scripts/lib/recall-tap.mjs  `:905` on :280 -> :905 [past end of file]
+  scripts/lib/recall-tap.mjs  `:658` on :284 -> :658 [past end of file]
+  scripts/probe-recall-tool.mjs  `:1727` on :1275 -> :1727 [lone closing brace]
+  scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1047 [past end of file]
+  scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1049 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :1382 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2167 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2169 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2465 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2530 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2535 -> :3001 [past end of file]
+  scripts/sweep-probes.mjs  `:3001` on :2586 -> :3001 [past end of file]
+  scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1218 [past end of file]
+  scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1240 [past end of file]
+  scripts/verify-expand-reachability.mjs  `:622` on :169 -> :622 [past end of file]
+  scripts/verify-expand-reachability.mjs  `:772` on :169 -> :772 [past end of file]
+  scripts/verify-expand-reachability.mjs  `:622` on :183 -> :622 [past end of file]
+
+Declared: a pin landing on a plausible statement in the WRONG construct is invisible to this
+proxy. Arm A found exactly that shape, so this floor is known to be below the true figure.
