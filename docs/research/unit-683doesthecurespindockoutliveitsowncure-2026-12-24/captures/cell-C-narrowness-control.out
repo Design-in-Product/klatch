@@ -1,0 +1,8 @@
+=== CELL C — narrowness control: shapes that look like pins and are not ===
+/**
+ * A clock time 14:47 and another at 19:47, a section range §2-3, a TS code TS2322,
+ * a ratio 5 / 7, a host and port http://127.0.0.1:8080 and a bare 605-606.
+ */
+const x = 'http://127.0.0.1:8080';
+
+matches: 0

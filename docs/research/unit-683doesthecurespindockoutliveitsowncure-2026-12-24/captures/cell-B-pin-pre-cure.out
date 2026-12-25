@@ -1,0 +1,20 @@
+=== CELL B — the `:605-606` pin resolved against the PRE-CURE tree ===
+pre-cure copy written OUTSIDE the repo: /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/unit683-cEFSLh/pre-cure-verify-harness-typecheck.mjs
+  :605  console.error('HARNESS TYPECHECK REFUSED: depth-1 TypeScript-family test-like file(s) outside HARNESS_SUFFIXES, no error count published.');
+        enclosing block  604: if (extBreach.length) {
+  :606  for (const f of extBreach) console.error(`  depth 1, suffix outside the population key: ${f}`);
+        enclosing block  604: if (extBreach.length) {
+
+  the same two numbers at HEAD:
+  :605  console.error('');
+        enclosing block  602: if (depthBreach.length) {
+  :606  console.error('  The population and the config glob are both one level deep. A harness here is in');
+        enclosing block  602: if (depthBreach.length) {
+
+  the two cured extBreach lines at HEAD: :614, :615
+  :614  console.error(`HARNESS TYPECHECK REFUSED: ${SHALLOW_LABEL} TypeScript-family test-like file(s) outside HARNESS_SUFFIXES, no error count published.`);
+  :615  for (const f of extBreach) console.error(`  ${SHALLOW_LABEL}, suffix outside the population key: ${f}`);
+
+  count word in that sentence  pre-cure: five  ·  HEAD: SEVEN
+
+scratch removed: absent

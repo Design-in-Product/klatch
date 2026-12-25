@@ -1,0 +1,9 @@
+=== GRADES ===
+HIT  P1 — pin `:605-606` on :370 resolves into 602: if (depthBreach.length) {
+HIT  P2 — pre-cure :605/:606 openers 604: if (extBreach.length) {; count five -> SEVEN
+HIT  P3 — KP floor: pin on :370 FOUND (`:605-606`), pin on :572 FOUND (`:253`)
+HIT  P4 — :253 reads  if (!entry.isDirectory()) continue;
+HIT  P5 — 0 match(es) on the non-pin fixture
+MISS P6 — 0 backticked comment pin(s) in scripts/verify-instrument-typecheck.mjs
+
+5 of 6 HIT

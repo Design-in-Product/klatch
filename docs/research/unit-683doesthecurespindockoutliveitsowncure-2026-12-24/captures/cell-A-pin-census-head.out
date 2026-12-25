@@ -1,0 +1,14 @@
+=== CELL A — pin census at HEAD, both gates ===
+HEAD 21d76053
+
+--- scripts/verify-harness-typecheck.mjs (679 lines) — 2 backticked pin(s) in comments
+  pin `:605-606` written on :370
+      -> :605  console.error('');
+      -> :606  console.error('  The population and the config glob are both one level deep. A harness here is in');
+         enclosing block  602: if (depthBreach.length) {
+         enclosing block  602: if (depthBreach.length) {
+  pin `:253` written on :572
+      -> :253  if (!entry.isDirectory()) continue;
+         enclosing block  252: for (const entry of fs.readdirSync(researchDir, { withFileTypes: true })) {
+
+--- scripts/verify-instrument-typecheck.mjs (246 lines) — 0 backticked pin(s) in comments
