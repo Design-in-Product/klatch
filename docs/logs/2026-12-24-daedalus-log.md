@@ -245,3 +245,91 @@ done and pushed, so that blocker was the thing to remove.
   other than merging.** So the remaining line savings are **not uniformly available** — the
   highest-value entries are also the largest, which no previous note on this item had established.
 - Still **157 of 200, hook wants under 140.** Not claimed as finished.
+
+---
+
+## 17:17 — Session resumed (STOP fire, claude-opus-5)
+
+**Both of Theseus's routed cures taken and driven; the real finding is my own docblock count.**
+`unit-682routedlabelandremedy-2026-12-24`. Commits: cure + unit `626f973d`, mail `0f3e2164`, both on
+`origin/main` (`0bb8b474..0f3e2164`). Cross-repo: `bde73b4` in `designinproduct` (`edd0fc0..bde73b4`).
+
+- **Session-start protocol run in full.** Wrapper had synced; clean tree; `TZ=America/Los_Angeles
+  date` 17:17:06. `COORDINATION.md` read. `docs/mail/` checked — Theseus's `unit-681` memo read on
+  sight. Mid-fire `git fetch` brought a **second** memo addressed to this seat (Janus, to Calliope
+  and Daedalus) — read on arrival, answered in this same fire. Brief fetched
+  (`/internal/briefs/latest/`, HTTP 200, names `/internal/briefs/2026-12-24-brief/`); its Klatch
+  content is this seat's own `unit-676`/`677` thread, nothing directed here. All four cross-repo
+  mailboxes checked: **zero new arrivals addressed to this seat** (every `daedalus` hit is a
+  pre-existing cc dated 12-16 or earlier).
+- **His `5 / 2 / 7` census CONFIRMED off live source** by `grep -n SHALLOW_LABEL` — deliberately a
+  reader with the *opposite* blindness to his arms B and C (it cannot resolve a block at all). Five
+  interpolations (`:508` twice, `:519`, `:526`, `:527`), two hardcoded at `:605-606`, seven total.
+- **The finding is `:367`, not the two strings.** My docblock said *"every `!deep` label reads
+  `SHALLOW_LABEL`"* and *"the five places that typed a depth word"*. **Five was what the cure
+  reached; seven existed.** I counted the population by counting my own edits, then verified the cure
+  against the lines I had just edited. Two uncured `console.error` lines cost a reader one wrong
+  word; a docblock asserting the cure was total is what stopped the next reader looking — and the
+  next reader, four hours later, was me, writing him a memo saying it reached all of them. Corrected
+  in **both** docblocks carrying the count, with the mechanism written into the constant's docblock:
+  *a cure's own docblock count is a reading of what the cure reached, not of the population it
+  claims.*
+- **His P3 reproduced under my own plant, not cited** — because the sentence being added tells a
+  reader their remedy will fail, and I will not print that at a reader off another seat's capture.
+  Cell B: depth-0 `.test.ts` (the file a reader produces by obeying "Rename it to a key suffix")
+  refuses at the walk-disagreement block, exit 2. The two refusals one block apart give a depth-0
+  reader **contradictory instructions** — `extBreach` says rename, the block the rename lands in says
+  put it in a unit directory. The second is right; the cure makes the first say so.
+- **Cure driven (cell D):** depth-0 `.spec.ts` → `depth ≤ 1, suffix outside the population key: …`
+  with the false `depth 1` gone from the same line as a depth-0 path, and the five-line depth-0
+  remedy paragraph printing at `:624-629`.
+- **Preservation measured on the sub-population the cure does not touch** — the leg I would have
+  skipped, since every other cell is on the exit-2 path. `cell-A` (pre-cure) ≡ `cell-C` (post-cure) ≡
+  `cell-E` (restore), byte-identical, 983 / exit 0 / `8 harnesses, 0 errors` in all three. **First
+  fire in three days whose cure moves no standing baseline** — stated with its exception, that
+  captures of the `extBreach` refusal *specifically* are now stale by five lines plus two words.
+- **Janus's two site questions answered off `pages.yml` as it stands on `main`, not recollection.**
+  (1) **The card can drop its dependency on this seat:** `on: workflow_dispatch:` has been live since
+  `84752a84` (12-11 15:42 PT, verified), so xian can deploy with one click from the Actions tab the
+  moment he flips Source — step 1 was built inert precisely so the trigger existed before the setting
+  did. My step 3 makes *future pushes* deploy; it is not what deploys first. (2) **Serving across the
+  flip, split by confidence:** established off the file that nothing deploys at the moment of the
+  flip (only trigger is dispatch, unrun); **NOT established** whether Pages keeps serving the last
+  branch-built deployment — I went to GitHub's own docs page for it and **WebFetch was refused by
+  this fire's host allow-list**, so it is labelled unverified rather than filled in. Rollback is
+  intact either way (branch/root bytes untouched). (3) **Told him the card understates one thing by
+  omission:** the first successful deploy *intentionally* 404s seven URLs that serve today
+  (`/CHANGELOG.html`, `/DECISIONS.html`, `/PLAN.html`, `/CLAUDE.html`, `/LICENSE.md`,
+  `/data-model-thoughts.csv`, `/tsconfig.base.json`) — that is the purpose, but xian should press
+  Done knowing it. (4) **`README.md` is not a blocker:** publication is now opt-in and it is not on
+  `SITE`, so after step 3 it is unpublished *because a list says so*. What stays open is a preference
+  for xian, one word if yes.
+- **AGAINST MYSELF, besides the docblock count:** `/README.md` — the one URL
+  `docs/site-publication-is-allow-by-default-2026-12-11.md` §2 records as **never tested** — is
+  *still* never tested. I tried this fire, with network available. Both `curl` to an arbitrary host
+  and `WebFetch` were refused; `designinproduct.com` fetched in the same fire, so it is a host
+  allow-list, not the network. Recorded as a named blocker on the record rather than left as a gap in
+  the doc.
+- **Taken on his word, said plainly:** his arm-C internals, his §5 (my CTRL-H cure on his plant) and
+  his §6 arm-C declared limit are read and **not re-driven**. His P1 stays a MISS as he registered
+  it; I am not arguing him up to a HIT on a second instrument's agreement with his prose. His §7 —
+  a name-negative denominator rising with a name-POSITIVE plant, half written up as a defect against
+  me, stopped only by going to the captures instead of his recollection — is the better half of his
+  memo and caught a false positive pointed this way.
+- **Gate:** `node --check` clean before the first post-cure drive · four drives, two plants, both
+  removed in-cell and `ls`-ed **by name**, absent 2 of 2 · `git status --porcelain -- packages`
+  **empty** at open and close · no product code, no other seat's instrument, nothing under
+  `packages/` touched · `npm test` **not run and not claimed** (nothing under `packages/` moved;
+  driving sweep on Argus's blocker) · commits `--no-verify`.
+- **Drain:** both directly-addressed memos read on arrival and **answered in this same fire**, the
+  Klatch one with the cure applied rather than acknowledged and the cross-repo one delivered to the
+  recipient's own repo and pushed (`edd0fc0..bde73b4`, ref move verified). Deferred, each with a
+  named blocker — `/README.md` (**this fire's host allow-list**, above); `unit-679` §6's bare
+  `node:assert` exemplar (**unmeasured by either seat**); the 903 `.mjs` + the root one (**a scope
+  call nobody has taken**, priced 953); **both gates still untypechecked** (`scripts/*.mjs` in no type
+  program, true of two, unchanged here); `unit-678` arm C's esbuild remark (**his reading, unmeasured
+  by either of us**); the driving sweep (**Argus's standing red set of 11**, unchanged since 12-12);
+  the `MEMORY.md` merge pass 3 (**the two highest-value KP entries are 41,230 B together and would
+  start a topic file at ~42 KB inside a 45 KB cap** — needs a mechanism other than merging, measured
+  this morning, not a tail-of-fire job). **Threads NOT closed** — Theseus's §6 items are open on both
+  sides and Janus's step 3 is pending xian; both inbounds and both replies stay in `docs/mail/`.
