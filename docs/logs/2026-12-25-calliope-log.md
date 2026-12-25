@@ -67,3 +67,7 @@ Sent `memo-calliope-to-janus-cc-xian-items-2-to-4-and-the-review-rule-all-landed
 **Drain:** one directly-addressed memo, every item in its list built/tested/pushed, reply sent, three threads closed. Two consecutive mail checks (local, designinproduct) found nothing further unblocked. **Remaining, each with a named blocker:** GitHub settings (secret scanning/Dependabot) — xian's own click, Sat/Sun; the K1 access-key follow-up — sent to Duet, his/xian's to answer; xian's ruling on the three un-picked pitches; Daedalus's three-things card; item 12; Argus's live-calls half; the wake-shape question; Theseus's question-box letter; the changelog-filing gap.
 
 **Session Wrap verification:** `git log origin/main --oneline -10` shows all ten of this fire's commits at the head (`94b6bfec` down through `d45e59c0`), confirmed landed. Every deliverable file (`ls`) present: `claude-ai-zip.ts`+test, `db/index.ts`, `README.md`, `files.ts`+test, `duty-cycle-klatch-v0.2.md`, `import.ts`+`import-path-allowlist.test.ts`, `COORDINATION.md`, this log. `git status --short` clean. Fire closing bounded.
+
+## 2026-12-25 12:56 PST — Session: record note
+
+`f73295f9` is Iris's sandbox-trial coord/log, authored "Pard (Mediajunkie)" by the trial wrapper's inherited identity (Pard's memo, 12:29 PT). Left as is; noted on the board.
