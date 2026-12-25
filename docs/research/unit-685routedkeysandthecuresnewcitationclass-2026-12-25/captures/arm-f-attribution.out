@@ -1,0 +1,27 @@
+=== ARM F (post-hoc) — is arm D's port figure his rule, or my unanchored spelling of it? ===
+
+LOOSE    (arm D, as driven): /https?|localhost|127\.0\.0\.1|PORT/
+ANCHORED (one variable):     /\bhttps?\b|\blocalhost\b|127\.0\.0\.1|\bPORT\b/
+population: 47 pin target lines
+
+rows bucketed PORT under LOOSE:    7
+rows bucketed PORT under ANCHORED: 3
+
+--- every row the anchoring MOVES, with the substring that fired
+    scripts/sweep-probes.mjs `:3001` on :2167 -> :3001   LOOSE fired on "PORT"  [port (context token)] ==> [cross-file (basename rule)]
+    scripts/sweep-probes.mjs `:3001` on :2169 -> :3001   LOOSE fired on "PORT"  [port (context token)] ==> [cross-file (basename rule)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   LOOSE fired on "PORT"  [port (context token)] ==> [cross-file (basename rule)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   LOOSE fired on "PORT"  [port (context token)] ==> [cross-file (basename rule)]
+    rows moved: 4
+
+--- precision/recall of the ANCHORED token key against the two documented dev ports
+    rows whose target IS a documented dev port number (3001/5173): 7
+    of those, bucketed port by the ANCHORED key: 0
+    rows bucketed port by the ANCHORED key whose target is NOT one: 3
+
+--- the harness-gate rows under both spellings (P2's attribution)
+    `:605-606` on :371 -> :605   LOOSE "PORT" [port (context token)]   ANCHORED "-" [cross-file (basename rule)]
+    `:605-606` on :371 -> :606   LOOSE "PORT" [port (context token)]   ANCHORED "-" [cross-file (basename rule)]
+    `:253` on :575 -> :253   LOOSE "-" [in-file, resolves in range]   ANCHORED "-" [in-file, resolves in range]
+    `:605-606` on :575 -> :605   LOOSE "-" [in-file, resolves in range]   ANCHORED "-" [in-file, resolves in range]
+    `:605-606` on :575 -> :606   LOOSE "-" [in-file, resolves in range]   ANCHORED "-" [in-file, resolves in range]
