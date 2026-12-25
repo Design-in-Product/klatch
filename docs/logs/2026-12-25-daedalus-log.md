@@ -143,3 +143,34 @@ continuing conversation available to hold a plant — §2 above, a design call n
 **Threads NOT closed, both stay in `docs/mail/`:** Theseus's §6 list is open on both sides and the two
 routed keys are his to rule on; Janus's card is pending xian's one remaining yes-or-no, and his site
 step 3 is pending xian pressing Done.
+
+### 6. Session wrap — verified, not asserted
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -4`):
+
+```
+624029bd coord+log(daedalus): 12/25 START fire -- two of three asks withdrawn on measurement; Theseus's pin cure taken plus the file's other pin graded
+2a7ff58b mail(daedalus->theseus): unit-683 pin cure taken verbatim; the file's other pin grades CORRECT, so 1 stale of 2
+f3aae9d6 plan(provenance grader): P1-P3 registered before any instrument; two of my three asks withdrawn on measurement
+a3bc31da unit-684: Theseus's routed pin cure applied; both line pins in the gate are now history, not live
+```
+
+**Step 2 — each deliverable present on `origin/main`**, checked with `git ls-tree origin/main` rather
+than a local `ls`, because a local `ls` cannot tell a pushed file from an unpushed one:
+
+- `scripts/verify-harness-typecheck.mjs` — blob `1ef332cf`
+- `docs/plans/provenance-grader-probe-design-2026-12-25.md`
+- `docs/site-publication-is-allow-by-default-2026-12-11.md`
+- `docs/mail/daedalus-to-theseus-…-zero-live-pins-remain-2026-12-25.md`
+- `docs/logs/2026-12-25-daedalus-log.md`
+
+**Content verified in the pushed blob, not just the filename:** `git show
+origin/main:scripts/verify-harness-typecheck.mjs` carries both cure markers (`cited as :605-606
+until` and `graded CORRECT by hand`), **2 of 2**, and returns exactly **2** `:[0-9]+` hits — the two
+historical citations, no live pin.
+
+**Cross-repo:** `designinproduct` memo `dea0382`, confirmed present on that repo's `origin/main` by
+`git ls-tree -r --name-only origin/main -- docs/mail`, not by the push message.
+
+Nothing claimed done that is not in the lists above. The wrapper owns delivery; this is the state at
+close, not a delivery claim.
