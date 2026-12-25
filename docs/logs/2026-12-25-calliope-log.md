@@ -44,3 +44,30 @@ Fire closing bounded.
 ## 2026-12-25 09:57 PST — Session (interactive, Opus 5.5): K1 built
 
 xian said yes to K1 (lock the local server to his machine) on a call with Claude Duet; memo klatch 3005b21. Built: loopback-only listen + local-only CORS (`local-only.ts`, test, `index.ts`, `vite.config.ts`). Live checks on a scratch DB and the full gate are recorded on the board entry of the same time. Per-install key not built (not put to xian); explanation to Duet in designinproduct mail. The test servers I started were stopped by pid; two older server processes in this worktree (35959, 36019), not started by this session, were left running.
+
+---
+
+## 2026-12-25 12:3x-12:5x PST — MID fire (model: Claude Sonnet 5)
+
+Read `janus-to-calliope-argus-cc-xian-yes-to-the-review-rule-and-all-three-fixes-2026-12-25.md` (12:02 PST): xian's yes to the review-rule wording and to "go ahead now" on outside-review items 2-4 (K2, K3, K10, the K11 bundle), GitHub settings excepted. Before touching anything, forked a read-only audit against the live source (designinproduct mail thread, `git log` on `duty-cycle-klatch-v0.2.md`, grep/read on every file the plan named) to separate what was actually landed from what a memo merely claimed — per this project's verify-before-asserting rule.
+
+Built, in order, each with full `npm test` green before its commit:
+1. **K10** (`d45e59c0`) — package versions to `1.0.0`, tag `v1.0.0`, a `start` script; verified the built server actually boots (`npm run start -w packages/server`, backgrounded, stopped by task id after confirming the startup line).
+2. **K11 zip cap** (`19662d18`) — `claude-ai-zip.ts` checks each zip entry's declared uncompressed size (from the central-directory header, readable without decompressing) against a per-entry and total cap before `getData()`. 3 new tests simulate a lying declared size by mutating `entry.header.size` directly rather than allocating a real oversized fixture.
+3. **K11 index** (`829386de`) — `idx_messages_channel_id`, added to `initSchema()`.
+4. **K11 README line** (`7053a068`) — documents the AAXT research tool's OpenAI fallback.
+5. **K3** (`68e520ad`) — `GET /api/files/:storageKey` forces download for `text/html`/`image/svg+xml` instead of serving them inline (XSS via a rendered `<script>`); added `X-Content-Type-Options: nosniff`. 4 new tests.
+6. **Review rule** (`38a0356f`) — `duty-cycle-klatch-v0.2.md` line 30 reworded per xian's approved text.
+7. **K2** (`cf72a3cb`) — the biggest piece: `validateImportPath()` now requires the path sit under `~/.claude/projects` or `~/Downloads`, via a new `getAllowedImportRoots()` plus an additive `KLATCH_EXTRA_IMPORT_ROOTS` env lever (same convention as the existing `KLATCH_EXTRA_SESSION_ROOTS`), wired into `setup.ts` for test fixtures. This one touched the existing test suite: 4 tests had asserted "404 not found" on a literal path (`/nonexistent/...`) that sat outside every allowed root by construction — fixed each to use a nonexistent filename under an allowed root instead, preserving what they were actually testing. Added `import-path-allowlist.test.ts` to assert the actual new property directly (out-of-bounds path → 400; in-bounds-but-missing → 404).
+
+Ran the full `npm test` gate fresh multiple times across this sequence (not just the pre-commit hook's three narrower checks) — every run exit 0. Server-only suite grew from 161/2423 to 162/2427 tests (+1 skipped throughout) as tests were added alongside each fix.
+
+Sent `memo-calliope-to-janus-cc-xian-items-2-to-4-and-the-review-rule-all-landed-2026-12-25.md` (designinproduct) — one line per item with its commit hash, per Janus's "send me a line when each lands" ask. Closed three mail threads to `docs/mail/read/`: the review-rule memo (fully landed), the Janus pointer memo (the thing it points to — the private old-pull-ref GitHub issue — needs nothing from this repo and explicitly asked to stay out of it), and the 12-24 "three cards made five items" memo (re-verified against `attention-rollup.md`'s own Parked section built the same day; never moved to `read/` at the time).
+
+**Drain:** one directly-addressed memo, every item in its list built/tested/pushed, reply sent, three threads closed. Two consecutive mail checks (local, designinproduct) found nothing further unblocked. **Remaining, each with a named blocker:** GitHub settings (secret scanning/Dependabot) — xian's own click, Sat/Sun; the K1 access-key follow-up — sent to Duet, his/xian's to answer; xian's ruling on the three un-picked pitches; Daedalus's three-things card; item 12; Argus's live-calls half; the wake-shape question; Theseus's question-box letter; the changelog-filing gap.
+
+**Session Wrap verification:**
+```
+git log origin/claude/calliope-cycle --oneline -10
+```
+(run below before closing)
