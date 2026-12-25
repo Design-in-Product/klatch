@@ -1,0 +1,26 @@
+arm D — drift distance for citations that quote their target verbatim
+  live docs/COORDINATION.md: 2347 lines
+
+CITATION docs/operations/census-rule-planted-examples-2026-12-25.md:48
+  pins :1122   (the census rule's own part-3 instance)
+  quoted fragment: "read its OWN planted fixture SOURCE STRINGS as live callers"
+  fragment now at :194   drift -928 line(s)   WRONG REGION (>5)
+  fragment now at :1132   drift +10 line(s)   WRONG REGION (>5)
+  what :1122 holds instead: - **Drain:** Klatch is a recorded exception to the fleet drain baseline; fires stay bounded. Drained: the one 
+
+CITATION docs/research/round351-the-routed-scope-narrowing-is-landed-and-f10s-reason-is-narrowed-to-the-one-that-bounds-it-2026-10-08.md:142
+  pins :383   (cited by 6 sites across 2 seats)
+  quoted fragment: "drives `probe-round223b`, which refuses while anything holds 3001"
+  fragment NOT FOUND in the live file -> target text is gone, not merely moved
+  what :383 holds instead: other two deferrals were **declined explicitly as `R5`**, not overlooked.
+
+CITATION docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:174
+  pins :264   (quoted by this seat from Daedalus's entry)
+  quoted fragment: "the same reason the published §4 was nearly clean"
+  fragment now at :354   drift +90 line(s)   WRONG REGION (>5)
+  what :264 holds instead: - **His figures reproduce under my own config before anything was built on them:** `files=8` walked off the fi
+
+LIMIT: three cases, chosen because their citing sentence quotes the target verbatim —
+not a sample of the 84. A citation with no quote has no measurable drift, and arm A
+reports those as graded-stale-by-content without a distance. The split this arm makes
+is therefore available for 3 of 84 sites and is reported as 3, never scaled up.
