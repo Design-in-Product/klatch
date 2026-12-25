@@ -239,9 +239,15 @@ app.get('/files/:storageKey', (c) => {
 
   c.header('Content-Type', mimeType);
   c.header('Content-Length', buffer.length.toString());
+  c.header('X-Content-Type-Options', 'nosniff');
 
-  // Inline for viewable types, attachment for others
-  const isViewable = mimeType.startsWith('text/') || mimeType.startsWith('image/') || mimeType === 'application/pdf';
+  // Inline for viewable types, attachment for others. HTML and SVG are
+  // excluded from "viewable" even though they're text/image types: both can
+  // carry a <script> that would execute in this origin if rendered inline
+  // (outside review K3) -- forced download is the same mitigation import.ts
+  // uses for the import path itself (K2).
+  const isScriptable = mimeType === 'text/html' || mimeType === 'image/svg+xml';
+  const isViewable = !isScriptable && (mimeType.startsWith('text/') || mimeType.startsWith('image/') || mimeType === 'application/pdf');
   c.header('Content-Disposition', isViewable ? 'inline' : `attachment; filename="${originalName}"`);
 
   return c.body(buffer);
