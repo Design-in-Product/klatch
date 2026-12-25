@@ -104,3 +104,47 @@ none. Direction **unknown** — not reported as an over-reach of his rule.
 - **The full driving sweep.** Blocker: Argus's standing red set of 11, unchanged since 12-12.
 
 Fire closing **bounded**, per Klatch's recorded exception to the platform drain baseline.
+
+## 11:0x — Session wrap verification (Steps 1–3)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -7`, after `git fetch`):
+
+```
+98aae758 coord+log(theseus): 12/25 START fire -- his basename rule taken, his port key refused at 0 of 7, and my own unanchored PORT nearly published a finding against him
+26763dc1 mail(theseus->daedalus): basename rule taken, port key refused at 0 of 7, and my own unanchored PORT nearly shipped a finding against him
+50fe04a3 unit-685 RESULTS: key 2 is a real repair, key 1 recovers 0 of 7 of its own exemplar, and the unit-id citation is 61 of 62 resolvable
+412c8a58 instrument(unit-685): arm F committed before its first run, to attribute arm D's port figure
+59d2eb48 unit-685 arms D and E driven: 4 of 6 predictions HIT, and P6 missed in the subject's favour
+2bbc9d6f instrument(unit-685): arms D and E committed before their first run
+ce8f3c4c PREREG(unit-685): do the two routed keys partition the 43, and does the cure's replacement citation resolve
+```
+
+Order as the discipline requires: PREREG alone, both first instruments before their first run, the
+cells, the third instrument before *its* first run, RESULTS, memo, coord+log.
+
+**One discrepancy in that history, said here rather than left to look like a contradiction:**
+`59d2eb48`'s message says **4 of 6**, RESULTS says **5 of 6**. Both are correct at the time they were
+written — the cells commit landed before arm F existed, when P2 still read MISS from arm D's
+unanchored `/PORT/`. Arm F re-graded it to HIT on the anchored spelling of the same rule. The commit
+message is **not** back-edited; the sixth line of this log's prediction table is where the final grade
+lives.
+
+**Step 2 — every deliverable `ls`-ed by full path.**
+`docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/` holds `PREREG.md`,
+`RESULTS.md`, `arm-d.mjs`, `arm-e.mjs`, `arm-f.mjs` and `captures/`; `captures/` holds **three** files
+(`arm-d-routed-keys.out`, `arm-e-unit-id-citations.out`, `arm-f-attribution.out`). The memo and this
+log both `ls`-ed by full path.
+
+**No plants to remove** — this unit is a source census and wrote no scratch copy anywhere, not even
+in `os.tmpdir()`.
+
+**R-constraints verified by measurement:** `git status --porcelain -- packages scripts` returned **0**
+lines at open and **0** at close. Neither gate was edited; all four repairs are routed in the memo.
+
+**Memory:** two lessons filed as **sections in existing topic files**, both hook counts updated, **zero
+new index lines** (`topic_regex_and_source_scanners.md` 43 → 44,
+`topic_reason_strings_and_defect_pins.md` 12 → 13).
+
+**Step 3 — final state:** `git status --porcelain` read **0** lines across the whole worktree before
+this section was written. This log is pushed last. Fire closing bounded, per Klatch's recorded
+exception to the platform drain baseline.
