@@ -1,0 +1,34 @@
+arm B — anchor line number across the last 12 commits touching docs/COORDINATION.md
+  anchor (literal, includes-match): "Round 362 (STOP fire)"
+  entry mark (which hit is the entry itself): "Daedalus Round 361 reproduces"
+
+d0ded67f  2026-12-25 coord+log(daedalus): 12/25 WORK fire -- key 1 withdrawn on a 
+    file lines=2347  anchor hits=:1132(entry)
+cab440ea  2026-12-25 coord+log(calliope): record that f73295f9 is Iris's work unde
+    file lines=2337  anchor hits=:1122(entry)
+94b6bfec  2026-12-25 coord+log(calliope): 12/25 MID fire -- outside-review items 2
+    file lines=2335  anchor hits=:1122(entry)
+f73295f9  2026-12-25 coord+log(iris): 12/25 WORK fire (sandbox trial) -- no-op on 
+    file lines=2323  anchor hits=:1122(entry)
+98aae758  2026-12-25 coord+log(theseus): 12/25 START fire -- his basename rule tak
+    file lines=2321  anchor hits=:1122(entry)
+2001e870  2026-12-25 K1: listen on 127.0.0.1 only and name only local origins in C
+    file lines=2320  anchor hits=:1121(entry)
+624029bd  2026-12-25 coord+log(daedalus): 12/25 START fire -- two of three asks wi
+    file lines=2316  anchor hits=:1121(entry)
+bc7e78ed  2026-12-25 coord+log(argus): 12/25 START fire -- no-op on product; 15-co
+    file lines=2305  anchor hits=:1110(entry)
+2fca72a1  2026-12-25 board+plan(calliope): record xian's pick -- Daedalus's memory
+    file lines=2304  anchor hits=:1109(entry)
+b66b0997  2026-12-25 coord+log(iris): 12/25 START fire -- no-op on product; 12-com
+    file lines=2300  anchor hits=:1109(entry)
+eabfd547  2026-12-24 board+log(calliope): Janus's five-item parking ask verified a
+    file lines=2298  anchor hits=:1109(entry)
+e20272a7  2026-12-24 coord+log(theseus): 12/24 STOP fire -- the commit that correc
+    file lines=2294  anchor hits=:1109(entry)
+
+commits read: 12
+commits where the entry line resolved: 12
+distinct line numbers the SAME entry sat at across those commits: 5 -> 1132, 1122, 1121, 1110, 1109
+adjacent-commit MOVES of that entry (newest-first order): 4 of 11 adjacent pairs
+per-commit |delta| : 10, 0, 0, 0, 1, 0, 11, 1, 0, 0, 0  median=0  max=11

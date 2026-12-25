@@ -1,0 +1,42 @@
+=== scripts/ (standing instruments) ===
+  files read: 215
+  files invoking `git show` at all (wider key, the denominator): 14
+  call sites with `git show` AND `grep` on one line (narrow key): 0
+  -> narrow key is 0 against a NON-EMPTY denominator (14 files), so the zero is a reading, not an empty population.
+     files invoking git show:
+       scripts/probe-browse-endpoint-vs-channel-count.mts
+       scripts/probe-fingerprint-cache-endpoint.mts
+       scripts/probe-round182-backfill-every-argv-token-is-read.mts
+       scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts
+       scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts
+       scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts
+       scripts/probe-round262-the-population-is-a-tree-not-a-filename-convention.mts
+       scripts/probe-round263-an-emptiness-claim-over-a-shared-window-is-not-strict-it-is-blind.mts
+       scripts/probe-round264-a-census-of-one-spelling-and-the-extraction-that-moved-the-rest-out-of-reach.mts
+       scripts/probe-round308-the-general-arm-pointer-detector-reports-thirteen-findings-all-thirteen-false-and-the-narrow-one-is-green-on-package-json.mts
+       scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts
+       scripts/probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts
+       scripts/sweep-probes.mjs
+       scripts/verify-harness-typecheck.mjs
+
+=== docs/research/ (unit arms) ===
+  files read: 1042
+  files invoking `git show` at all (wider key, the denominator): 122
+  call sites with `git show` AND `grep` on one line (narrow key): 6
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-a-coordination-pin-census.mjs:17  binary-safe=false
+      // NOTE ON READING: this arm never pipes a blob through grep. `git show <rev>:<path> | grep -n`
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-c-blob-grep-callsites.mjs:6  binary-safe=false
+      //   git show <rev>:<path> | grep -c 'Round 362'   -> 2
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-c-blob-grep-callsites.mjs:7  binary-safe=false
+      //   git show <rev>:<path> | grep -n 'Round 362'   -> prints 1 row  (:666)
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-c-blob-grep-callsites.mjs:8  binary-safe=true
+      //   git show <rev>:<path> | grep -a -n 'Round 362'-> prints 2 rows (:666, :1122)
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-c-blob-grep-callsites.mjs:72  binary-safe=false
+      console.log(`  call sites with \`git show\` AND \`grep\` on one line (narrow key): ${bothSites.length}`)
+    docs/research/unit-686docstocoordinationpinsandthecensusruleitcites-2026-12-25/arm-c-blob-grep-callsites.mjs:86  binary-safe=false
+      console.log('two lines (git show on one, grep on the next, joined by a template literal or an array of')
+
+LIMIT, stated rather than left implicit: this key is single-LINE. A pipeline built across
+two lines (git show on one, grep on the next, joined by a template literal or an array of
+args) is INVISIBLE to the narrow key. The wider `git show` denominator above is what
+bounds that blindness: every file in it has to be read by hand before a zero is a finding.
