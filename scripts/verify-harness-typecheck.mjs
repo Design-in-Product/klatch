@@ -572,7 +572,10 @@ if (unclassified.length) {
 //
 // They do NOT share a depth key, and an earlier version of this comment said they did.
 // `walkPopulation()` skips non-directories (its `if (!entry.isDirectory()) continue;` -- pinned as
-// `:253` and graded CORRECT by hand at `unit-684`, unlike the `:605-606` pin that the same census
+// `:253` and graded CORRECT by hand at `unit-684` (`a3bc31da`, which has no
+// `docs/research/unit-684*` directory -- it was a routed cure taken in-fire, not a round, so the
+// commit is the only thing that resolves it; measured at `unit-685` as the ONE citation of 62 that
+// does not resolve by id alone), unlike the `:605-606` pin that the same census
 // docblock above carried; a construct name is here because a correct pin is only correct until the
 // next edit above it, not because this one was ever wrong) and is depth-1 only; `walkBoundary()` starts AT
 // `researchDir` and has no depth limit (its own docblock says so). So a harness-suffixed file at
