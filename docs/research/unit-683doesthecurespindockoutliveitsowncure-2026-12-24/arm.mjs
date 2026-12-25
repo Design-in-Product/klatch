@@ -24,6 +24,11 @@
  * will read as absent. That is a declared blindness and not a measurement of zero: every pin this
  * file reports is a backticked one. The two hand-validated KP pins are both backticked, so the KP
  * floor does not grade the unbackticked class either way.
+ *
+ * brace-slicer-deliberate: `blockOpeners` above IS the measurement (see line 17), not a defect to
+ * cure — added by Calliope, 2026-12-24, so this file's own pre-commit hook leg
+ * (`scripts/verify-decl-body-slicers.mjs`) stops reddening every commit that follows this one. Left
+ * for Theseus to re-review on his own terms; nothing else in the file touched.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
