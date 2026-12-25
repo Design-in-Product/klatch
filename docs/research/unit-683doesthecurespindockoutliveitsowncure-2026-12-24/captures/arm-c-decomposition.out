@@ -1,0 +1,66 @@
+=== ARM C (post-hoc) — arm B's 25 decomposed; the key is three mechanisms, not one ===
+
+ 32  cross-file (block names another file)
+  7  known dev port
+  3  in-file, resolves in range
+  3  in-file, PAST END
+
+total target lines: 45
+
+--- cross-file (block names another file)
+    scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1226 (host has 141 lines)  names: probe-recall-tool.mjs
+    scripts/geometry-distance-arm.mjs  `:1226-1241` on :43 -> :1241 (host has 141 lines)  names: probe-recall-tool.mjs
+    scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1200 (host has 322 lines)  names: probe-recall-tool.mjs, round63-arm-n1-equal-size-offers-live-2026-08-19.md
+    scripts/geometry-marking-before-seed.mjs  `:1200-1223` on :13 -> :1223 (host has 322 lines)  names: probe-recall-tool.mjs, round63-arm-n1-equal-size-offers-live-2026-08-19.md
+    scripts/lib/recall-call-kind.mjs  `:1078` on :129 -> :1078 (host has 177 lines)  names: client.ts, client.ts
+    scripts/lib/recall-call-kind.mjs  `:1098` on :129 -> :1098 (host has 177 lines)  names: client.ts, client.ts
+    scripts/lib/recall-tap.mjs  `:905` on :31 -> :905 (host has 565 lines)  names: queries.ts, recall-call-kind.mjs
+    scripts/lib/recall-tap.mjs  `:896` on :280 -> :896 (host has 565 lines)  names: client.ts, client.ts
+    scripts/lib/recall-tap.mjs  `:905` on :280 -> :905 (host has 565 lines)  names: client.ts, client.ts
+    scripts/lib/recall-tap.mjs  `:658` on :284 -> :658 (host has 565 lines)  names: client.ts, client.ts
+    scripts/probe-recall-tool.mjs  `:955` on :1198 -> :955 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:1714` on :1275 -> :1714 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:1724` on :1275 -> :1724 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:1727` on :1275 -> :1727 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:2470` on :1439 -> :2470 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:2468` on :1439 -> :2468 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:2516` on :1439 -> :2516 (host has 2996 lines)  names: -2026-08-27.md, -2026-08-26.md
+    scripts/probe-recall-tool.mjs  `:905` on :2248 -> :905 (host has 2996 lines)  names: client.ts, messages.ts
+    scripts/probe-recall-tool.mjs  `:896` on :2325 -> :896 (host has 2996 lines)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:905` on :2325 -> :905 (host has 2996 lines)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:892` on :2328 -> :892 (host has 2996 lines)  names: client.ts
+    scripts/probe-recall-tool.mjs  `:658` on :2328 -> :658 (host has 2996 lines)  names: client.ts
+    scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1047 (host has 409 lines)  names: probe-recall-tool.mjs, script.mjs
+    scripts/probe-scratch-server.mjs  `:1047-1049` on :27 -> :1049 (host has 409 lines)  names: probe-recall-tool.mjs, script.mjs
+    scripts/sweep-probes.mjs  `:375` on :162 -> :375 (host has 2891 lines)  names: verify-verifier-exit-codes.mjs, verify-premise-render.mjs
+    scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1218 (host has 330 lines)  names: round66-fifth-filler-constraint-and-the-distance-arm-bound-2026-08-20.md, recall.ts
+    scripts/verify-expand-reachability.mjs  `:1218-1240` on :45 -> :1240 (host has 330 lines)  names: round66-fifth-filler-constraint-and-the-distance-arm-bound-2026-08-20.md, recall.ts
+    scripts/verify-expand-reachability.mjs  `:159` on :133 -> :159 (host has 330 lines)  names: probe-recall-tool.mjs
+    scripts/verify-expand-reachability.mjs  `:162` on :134 -> :162 (host has 330 lines)  names: probe-recall-tool.mjs
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :370 -> :605 (host has 679 lines)  names: arm.mjs, ARCHITECTURE.md
+    scripts/verify-harness-typecheck.mjs  `:605-606` on :370 -> :606 (host has 679 lines)  names: arm.mjs, ARCHITECTURE.md
+    scripts/verify-harness-typecheck.mjs  `:253` on :572 -> :253 (host has 679 lines)  names: .test.ts
+
+--- in-file, resolves in range
+    scripts/probe-recall-tool.mjs  `:803` on :384 -> :803 (host has 2996 lines)
+    scripts/probe-recall-tool.mjs  `:970` on :384 -> :970 (host has 2996 lines)
+    scripts/probe-recall-tool.mjs  `:974` on :384 -> :974 (host has 2996 lines)
+
+--- known dev port
+    scripts/sweep-probes.mjs  `:3001` on :1382 -> :3001 (host has 2891 lines)  names: promote-probes.mts, -on-a-held-port.mts
+    scripts/sweep-probes.mjs  `:3001` on :2167 -> :3001 (host has 2891 lines)  names: promote-probes.mts, -the-drift-is-already-in-the-tree.mts
+    scripts/sweep-probes.mjs  `:3001` on :2169 -> :3001 (host has 2891 lines)  names: promote-probes.mts, -the-drift-is-already-in-the-tree.mts
+    scripts/sweep-probes.mjs  `:3001` on :2465 -> :3001 (host has 2891 lines)
+    scripts/sweep-probes.mjs  `:3001` on :2530 -> :3001 (host has 2891 lines)
+    scripts/sweep-probes.mjs  `:3001` on :2535 -> :3001 (host has 2891 lines)
+    scripts/sweep-probes.mjs  `:3001` on :2586 -> :3001 (host has 2891 lines)
+
+--- in-file, PAST END
+    scripts/verify-expand-reachability.mjs  `:622` on :169 -> :622 (host has 330 lines)
+    scripts/verify-expand-reachability.mjs  `:772` on :169 -> :772 (host has 330 lines)
+    scripts/verify-expand-reachability.mjs  `:622` on :183 -> :622 (host has 330 lines)
+
+The residue -- "in-file, PAST END" plus "in-file, resolves in range" -- is the only class arm A's
+method applies to, and arm A graded two of them by reading their sentences: the `:605-606` pin is
+STALE and lands in another refusal, the `:253` pin is CORRECT. Every other member of the residue
+is UNGRADED here, not graded clean.
