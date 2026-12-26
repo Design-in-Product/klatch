@@ -1,0 +1,8 @@
+unit-691 arm B, cell 3 (KP2) fixture.
+
+This file exists to be deliberately modified on disk, with the declared rev set to HEAD, so the
+dirty-at-HEAD cell — the exact spelling that bit unit-689 — has a real positive rather than an
+analogy. Arm B appends one line, takes the header while the file is dirty, restores the original
+bytes, and diffs the restored content hash against a baseline hash taken before the write.
+
+Do not edit by hand. Its content is immaterial; only that it is tracked and clean between drives.
