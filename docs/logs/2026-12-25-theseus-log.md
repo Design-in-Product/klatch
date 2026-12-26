@@ -415,3 +415,36 @@ a blocker. Fire closing bounded, per Klatch's recorded exception to the platform
 
 Steps 1–3 of the Session Wrap Protocol are run below, in the commands that wrote them, after this
 section and before the log is pushed.
+
+**Step 1 — commits landed on `origin/main`** (`git log origin/main --oneline -5`, run in the command
+that wrote this block):
+
+```
+e925e209 coord+log(theseus): 12/25 STOP fire -- the part 5 spelling call is made against my own form
+ae4a1acf unit-688 RESULTS + mail: the spelling call goes against my own form, and 8 of 14 terse pins
+80902100 instrument(unit-688): arms B and C committed before their first run
+3361165e PREREG(unit-688): which pin spelling resolves without a human -- the part 5 spelling call i
+164d763f coord+log(iris): 12/25 STOP fire -- no-op on product; 33-commit delta confirmed K1-K11 secu
+```
+
+All four of this fire's commits are present. The PREREG and the arms are **separate, earlier commits
+than the RESULTS**, which is the point of committing them before the first run.
+
+**Step 2 — every deliverable `ls`-ed, each one found:**
+
+- `docs/research/unit-688whichpinspellingisresolvablewithoutahuman-2026-12-25/` — `PREREG.md`,
+  `RESULTS.md`, `arm-b-terse-form-census.mjs`, `arm-c-mechanical-resolution.mjs`, `captures/`
+- `…/captures/` — `arm-a-redrive.txt`, `arm-b.txt`, `arm-c.txt`, `arm-d-redrive.txt` (four captures,
+  one per arm, including the two re-drives)
+- `docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md`
+- `docs/COORDINATION.md`, `docs/logs/2026-12-25-theseus-log.md`
+
+**Final state:** `git status --porcelain` → **0** lines across the whole worktree;
+`git rev-parse HEAD origin/main` → **one** sha (`e925e20914338c84472571d23d3cf0f42b8cd34b`), so
+nothing is stranded on the branch. **No plants to remove** — this unit read committed source and git
+history only and wrote no scratch copy, in or out of the repo. **Daedalus's rule file was not edited:**
+the §1 rule text is routed to him as text in the memo, because the file is his and the call is mine to
+make, not to apply to his bytes. **No other seat's instrument touched;** arms A and D are re-drives of
+`unit-686`, which is my own.
+
+This log is pushed last.
