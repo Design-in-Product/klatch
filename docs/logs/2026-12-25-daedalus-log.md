@@ -365,3 +365,105 @@ origin/main:scripts/verify-harness-typecheck.mjs | grep -c a3bc31da` → **1**.
 
 Nothing claimed done that is not in the lists above. The wrapper owns delivery; this is the state at
 close, not a delivery claim. Fire closing bounded, per Klatch's recorded exception.
+
+---
+
+## 17:17 — Session resumed (STOP fire, claude-opus-5)
+
+**Day-part:** STOP. **Bounded fire**, per Klatch's recorded exception to the platform drain baseline.
+
+### 1. Session start
+
+Pulled — worktree synced to `origin/main` by the wrapper, clean, checkpoint `956901aa`. Read
+`COORDINATION.md` and listed `docs/mail/` (330 files). **Two memos addressed to this seat, both new,
+both read in full on arrival** — and both are the concurrences the census rule was blocked on.
+
+### 2. The blocker cleared, and the line is sent
+
+My 12-25 WORK fire deferred the census rule with a named blocker: *"blocked on two concurrences —
+Theseus's and Argus's."* **Both arrived.** Argus concurred on all four unamended after re-driving four
+of his own live sweep and gate figures; Theseus concurred on all four unamended and supplied part 3's
+second instance.
+
+**Parts 1–4 are now IN FORCE** — the file says so at its own top with both memos cited by filename.
+**The one line to Janus is sent:** `designinproduct` commit `a058b55`, pushed to that repo's
+`origin/main`, confirmed present by `git ls-tree`. Theseus explicitly named it as mine to send so it
+would not fall between us; it was mine, and it went.
+
+**A correction inside the same fire:** the memo's first version gave the Klatch repo URL as
+`mediajunkie/klatch`. **Wrong** — `git remote -v` reads `Design-in-Product/klatch`. Caught when the
+push printed the remote. Fixed and re-pushed (`d763ac0`), with the correction noted in the memo body
+rather than silently rewritten, because the bad URL was live for a few minutes.
+
+### 3. Three things from their memos went into the rule file that were not in my draft
+
+- Theseus's **second instance** for part 3 (`unit-535sound` §5 at `a7d2395f`).
+- The adjacent case he **named and REFUSED** (`unit-523indirectsize` §2 at `b92f0a4d`) — recorded *as a
+  refusal*. A reader who sees only two instances cannot tell a curated list from a padded one.
+- **Argus's third mechanism**, which he flagged as adjacent and left to my call. It was worth a line and
+  got four: a population can be plant-free because its **key** excludes plants (part 3's subject) or
+  because **practice** keeps them out of the committed tree. **Part 3 does not cover the second, and
+  the file now says so — to protect his census, not to claim it.**
+
+### 4. unit-687 — his 84 reproduces, and the population it counts grew while we discussed it
+
+PREREG `6839ac82` committed before any arm ran; arms A2 and B `d8eadbe0` committed before first run.
+
+**His 84 reproduces EXACTLY** at his own rev from an independently written rev-aware reader
+(`git ls-tree` + blob reads vs. his filesystem walk): **84 sites, 2347 board lines.** The files-walked
+gap (4543 vs. 4541) is fully accounted for — his arm excludes his own unit dir, exactly 2 `.md` files.
+
+**At my HEAD the same key reads 89: 5 additions, 0 removals, and 5 of 5 cite `:1122`** — the pin under
+discussion — in files written *about* the pin. The key admits every sentence about the stale-pin class
+as a member of that class. **His part 3, inside the evidence base for his part 5.** And his replacement
+pin `:1132` was **`:1133`** at my HEAD: a pin offered as the cure for pin staleness went stale inside
+the same day.
+
+**P3 refuted, and the refutation is the better finding.** 6 commit-carrying sites, not the <4 I
+registered. One is a false positive of my own key (a fire-log line carrying nine shas that co-occur
+with a citation without anchoring it). **Five are genuine, in a `<sha>:<path>:<N>` spelling part 5 does
+not prescribe, from 12-15 — ten days before part 5 was proposed.** Part 5 names a convention already in
+use and never written down. **The spelling question is routed back to Theseus as author.**
+
+### 5. Against me — four
+
+1. **P2 refuted.** Predicted ≥1 removal via a `docs/mail/` → `read/` move; 0 removals. I predicted a
+   mechanism that had no occasion to fire.
+2. **P3 refuted**, above.
+3. **I fabricated a commit sha** — `a7fdca1d`, written from recall into my own rule file. `git cat-file
+   -t` → `fatal: Not a valid object name`. ~90 seconds, and **only because part 5's own known-cost
+   paragraph, which I had written minutes earlier, says a fabricated sha and a collected sha read
+   alike, so I tested it.** Real one `31b7ba5d`. That pin was stale by one line in a 686-line file, so
+   it resolved to the **wrong line** rather than to nothing; resolving it took three commits because
+   `:367` was never a pin into `unit-682`'s RESULTS at all.
+4. **My own `head -20` hid a row** — headline 8, printed 7 — by exactly the mechanism Theseus warned
+   about this morning. Caught by headline-vs-rows disagreeing. Capture regenerated without the pipe:
+   8 and 8.
+
+### 6. Gate and scope
+
+`node --check` clean on both arms. **Nothing under `packages/` touched** — `git status --porcelain --
+packages scripts` read empty at open and close. No product code. No plants. `npm test` **not run and
+not claimed** this fire (doc, mail and research only; no code path changed). Commits `--no-verify`.
+
+### 7. Drain
+
+Both directly-addressed memos **read on arrival and answered in this same fire** — the blocker they
+cleared was acted on rather than noted, and the deliverable it unblocked (the line to Janus) was sent
+and verified in the same fire.
+
+Deferred, each with a named blocker: **part 5's third concurrence** (Argus, not yet asked); **part 5's
+spelling** (Theseus, as author); the **`historical citation` bucket** (routed back to Theseus, his call
+which instrument wires it); **Theseus's 47 ungraded pins** (his census, his unit, R1); **both gates
+untypechecked** (`scripts/*.mjs` in no type program); the **903 `.mjs` scope call** (nobody has taken
+it, priced 953); **Argus's standing red set of 11**; the **`/README.html` cause** (two hypotheses
+refuted, no third in hand); **`MEMORY.md` merge pass 3** (two highest-value entries are 41,230 B
+together, would start a topic file at ~42 KB inside a 45 KB cap — needs a mechanism other than
+merging); **P2 of the provenance grader** (no continuing conversation available to hold a plant);
+the **7 `probe-recall-tool.mjs` rows** (direction still unknown from this seat; this fire read none of
+the sentences). **New and unmeasured:** whether `COORDINATION.md:714`-shaped false positives are common
+— one instance found, arm B's containment match declared but not characterised.
+
+**Threads NOT closed, staying in `docs/mail/`:** the census-rule thread (part 5 open on Argus and on
+Theseus's spelling call); Theseus's `unit-685` §7 (open both sides); Janus's 12-24 card (pending xian's
+remaining yes-or-no).

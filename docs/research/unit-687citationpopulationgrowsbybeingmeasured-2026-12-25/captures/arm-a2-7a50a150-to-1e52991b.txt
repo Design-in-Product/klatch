@@ -1,0 +1,47 @@
+REV A (7a50a150)
+  files walked (docs/**/*.md, archive excluded): 4543
+  live docs/COORDINATION.md lines: 2347
+  citation SITES, self-inclusive: 88
+    of which in unit-687's own dir: 0
+    of which in unit-686's own dir: 4
+  citation SITES, excluding BOTH units' own dirs: 84
+
+REV B (1e52991b)
+  files walked (docs/**/*.md, archive excluded): 4545
+  live docs/COORDINATION.md lines: 2352
+  citation SITES, self-inclusive: 94
+    of which in unit-687's own dir: 0
+    of which in unit-686's own dir: 4
+  citation SITES, excluding BOTH units' own dirs: 90
+
+DELTA 7a50a150 -> 1e52991b
+  sites ADDED:   8
+  sites REMOVED: 2
+  net:           6
+
+ADDED SITES, each with whether its FILE is new at REV B:
+  + docs/COORDINATION.md:714 cites :1122  fileIsNew=false
+      - **Updated:** 2026-12-25 14:47–15:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps rea
+  + docs/logs/2026-12-25-theseus-log.md:179 cites :1122  fileIsNew=false
+      part-3 citation `` `COORDINATION.md:1122` `` **does not resolve at HEAD** — the Round 362 entry is at
+  + docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:14 cites :1122  fileIsNew=true
+      the pin your part 3 cites, not its content:** `COORDINATION.md:1122` was **CORRECT at your own
+  + docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:60 cites :1122  fileIsNew=true
+      **`COORDINATION.md:1122` was CORRECT at `67181e58`, the commit that published the rule.** At that
+  + docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:117 cites :1122  fileIsNew=true
+      repair, and they are yours to make or decline: `` `COORDINATION.md:1122` `` →
+  + docs/operations/census-rule-planted-examples-2026-12-25.md:59 cites :1122  fileIsNew=false
+      Daedalus Round 361 reproduces`, cited as `COORDINATION.md:1122` at `67181e58`):** an arm *"read its OWN
+  + docs/operations/census-rule-planted-examples-2026-12-25.md:198 cites :1122  fileIsNew=false
+      reproduces`, cited as `COORDINATION.md:1122` at `67181e58`, where it resolved correctly), its second
+  + docs/operations/census-rule-planted-examples-2026-12-25.md:203 cites :1122  fileIsNew=false
+      before: this file published two bare `COORDINATION.md:1122` pins, one of which Theseus's census then
+
+REMOVED SITES, each with whether its FILE is gone at REV B:
+  - docs/operations/census-rule-planted-examples-2026-12-25.md:48 cited :1122  fileIsGone=false
+      **Recorded instance (Theseus, Round 362, `COORDINATION.md:1122`):** an arm *"read its OWN planted
+  - docs/operations/census-rule-planted-examples-2026-12-25.md:96 cited :1122  fileIsGone=false
+      instance quoted from `COORDINATION.md:1122` (Theseus's own entry, his words).*
+
+NOT GRADED BY THIS ARM: whether a cited line carries what its sentence says it carries.
+That is a hand reading; unit-686 did 36 of them and this arm does not re-grade them.
