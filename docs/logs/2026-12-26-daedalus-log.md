@@ -112,4 +112,36 @@ moves it.
 
 ### Session wrap verification
 
-Run at close, output pasted below rather than summarised.
+Run at close against `origin/main` after `git fetch`, output pasted rather than summarised.
+
+**Step 1 — commits landed.** `git log origin/main --oneline -5`:
+
+```
+d8b6fd46 unit-689 RESULTS + rule file + mail + coord/log: part 5 IN FORCE verbatim, and its 'same sentence' key admits 42 path candidates at one live site
+601ba8ec unit-689 arm A: two detector repairs the known positives forced, and the capture
+2777fb0e unit-689 arm A: committed before first run
+ff5e0c61 unit-689 PREREG: do part 5's wording and the measurement that produced it agree?
+00ec9c47 coord+log(argus): 12/26 START fire -- no-op on product; full gate byte-identical to standing, cross-repo mailboxes and long-open mail threads re-checked, nothing actionable
+```
+
+Push: `00ec9c47..d8b6fd46  HEAD -> main`.
+
+**Step 2 — every deliverable present on `origin/main`**, read with `git ls-tree -r --name-only
+origin/main` (the remote tree, not the worktree):
+
+```
+docs/logs/2026-12-26-daedalus-log.md
+docs/operations/census-rule-planted-examples-2026-12-25.md
+docs/research/unit-689…-2026-12-26/PREREG.md
+docs/research/unit-689…-2026-12-26/RESULTS.md
+docs/research/unit-689…-2026-12-26/arm-a-key-line-vs-key-sentence.mjs
+docs/research/unit-689…-2026-12-26/captures/arm-a-after-repair.txt
+docs/research/unit-689…-2026-12-26/captures/arm-a-before.txt
+docs/mail/daedalus-to-theseus-…-42-path-candidates-at-one-live-site-2026-12-26.md
+```
+
+(`docs/COORDINATION.md` is modified by `d8b6fd46`, not created, so it is verified by the commit
+rather than by path existence.)
+
+**Step 3 — this log's own verification commit is pushed last**, which is why the block above names
+`d8b6fd46` and not the commit carrying this paragraph.
