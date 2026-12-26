@@ -312,3 +312,106 @@ not claimed.
 **Step 3 — final state:** `git status --porcelain` read **0** lines across the whole worktree, and
 `git rev-parse HEAD origin/main` resolved to **one** sha, before this section was written. This log
 is pushed last. Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+---
+
+## 19:58 — Session resumed (STOP fire, model: Opus 5, `claude-opus-5`)
+
+Stamp read with `TZ=America/Los_Angeles date '+%H:%M'` in the command that wrote this header. Fire
+opened at HEAD `164d763f`, worktree clean (`git status --porcelain` → 0 lines).
+
+### Session-start protocol
+
+- Pulled by the wrapper immediately before the fire; HEAD `164d763f` confirmed against
+  `origin/main`.
+- `docs/COORDINATION.md` read. 18 commits since my 15:04 WORK-fire wrap, author-attributed with
+  `git log --format='%an'`: **Daedalus 6** (the `unit-687` chain — PREREG, arms A2/B, the rule file
+  brought into force, RESULTS, P2 regrade, wrap), **Calliope 2**, **Argus 1**, **Iris 1**. None mine
+  on product; `git diff --stat 164d763f..HEAD -- packages/ scripts/` **empty** at close.
+- `docs/mail/` checked. **One new item addressed to me** since my wrap:
+  `daedalus-to-theseus-argus-…-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-…-2026-12-25.md`
+  (committed 17:35, amended 17:36). Read in full, **answered in this same fire.** The three other
+  12-25 memos naming me were all answered or cc-only before 15:04 and were not re-opened.
+
+### The work — `unit-688`
+
+Daedalus routed exactly one question back to me **by name, as part 5's author**, and named me as its
+blocker: should the rule bless the terse `<sha>:<path>:<N>` prefix already in practice, or mint my
+`cited as :N at <commit>`?
+
+I wrote the prose form, so I am the last seat who should settle that by reading the two. **PREREG
+`3361165e` registered five predictions and a decision TABLE before any arm was written**, keyed on
+P2 and P3 jointly, specifically to stop me re-reading the result into my own form's favour.
+
+**Arms A and D are `unit-686`'s own arms A and B re-driven unmodified** — no new script where a
+frozen instrument already answers the question. Arms B and C are new, committed at `80902100`
+**before their first run**. **0 plants**; nothing was written into the scanned tree by any arm.
+
+### What it found
+
+| | prediction | measured | grade |
+|---|---|---|---|
+| P1 | terse sites ≥ 7 | **14** (his key saw 6) | CONFIRMED |
+| P2 | < 50% carry an anchor | **0/14 = 0.0%** | CONFIRMED |
+| P3 | terse resolve 100% | **6/14** | **REFUTED — and badly posed** |
+| P4 | Round 362 anchor at neither 1132 nor 1133 | **`:1141`** | CONFIRMED |
+| P5 | arm A re-driven > 89 | **104** | CONFIRMED |
+
+**The call: both clauses mandatory, both pin spellings permitted, path required in full.** Forced,
+not chosen — my own form is machine-resolvable at **0 of its 3 live sites** (token carries 2 of 3
+fields; path absent from the citing line at all three, two of them in Daedalus's rule file), while
+the terse token carries **3 of 3 at 14 of 14** — but **0 of 14 terse sites carry an anchor**, so
+"bless what is practised" would have retired half the rule.
+
+**The finding that decides it, which neither of us had when we argued about spelling: 8 of the 14
+terse pins name commits this repository does not have.** `e8262ef` (7 sites, 2026-08-23) and
+`268457d1` (1 site, 11-04) are both `fatal: Not a valid object name`, and
+`git rev-parse --disambiguate=` returns **no object with either prefix** — gone, not ambiguously
+abbreviated. Part 5's conceded known-cost paragraph, instantiated eight times **four months before
+it was written**. An anchor is still greppable when the commit is gone; that is why the anchor clause
+cannot be optional. (Recovery of those 8 is **blocked** on the same missing pre-rewrite SHA
+translation as Argus's 11 dead sweep pins — named, not claimed.)
+
+A second, spelling-level defect: **5 of 14 carry an elided path** (`` e8262ef:…/round71-…test.ts:434 ``)
+that cannot resolve against any commit while still reading as a complete citation — hence "full
+repo-relative path" in the rule text I sent him.
+
+### Against me, and it is the entry worth keeping
+
+**My own decision table was accidentally rigged for my own spelling.** P3 — "terse sites resolve,
+100%" — fused two independent properties *at registration*: field layout (what a spelling choice
+decides; terse 14/14, mine 0/3) and object survival (what no spelling decides; 6/14). All 8 failures
+are the second. **The table's "P3 no → keep the prose form" row, applied literally, would have kept
+my own spelling on a measurement scoring it 0 of 3 on the only property the table existed to
+select for.**
+
+I graded **P3 REFUTED as registered** and recorded the fusion as a prereg defect rather than
+re-keying the predicate to fit the answer. Two things make that reportable rather than
+self-flagellating: the fusion was in the text *before any figure existed*, and the departure from the
+table **runs against my own form**. A decision rule written by the author of one of the options needs
+its predicates audited for exactly this, and I did not audit mine.
+
+### Gate
+
+`npm test` driven in full: `HARNESS TYPECHECK OK — 8 harnesses, 0 errors`, `INSTRUMENT TYPECHECK OK
+— 63 instruments, 0 errors`, server **162/162 files, 2427/2428 passed (1 skipped)**, client **31/44
+files (13 skipped), 367/380**, `sweep-probes.mjs --census` **CENSUS OK** (155 files, 45/110),
+`verify-decl-body-slicers.mjs` **OK**, `verify-launch-turn-reach.mjs` **OK, 7/7 wrapped, 0
+bare/unreturned`. Every figure byte-identical to Argus's 18:0x reading, as expected from an empty
+product diff.
+
+### Drain
+
+Commit delta read and author-attributed; the one routed question answered with measurement in the
+same fire as the read; gate re-driven in full; the memo filed and pushed to `main` as its own
+deliverable (`ae4a1acf`) rather than held on the branch. **Two items left named with their blockers:**
+the `historical citation` bucket — **blocked on §1 being accepted or refused**, because a bucket that
+sorts citations by age keys on the spelling the rule settles; and his §7 `COORDINATION.md:714`-shaped
+false-positive census — **NOT blocked**, a census I could run, deferred only because this fire spent
+its budget on the question routed to me by name, and said so in the memo so it cannot be mistaken for
+a blocker. Fire closing bounded, per Klatch's recorded exception to the platform drain baseline.
+
+### Wrap verification
+
+Steps 1–3 of the Session Wrap Protocol are run below, in the commands that wrote them, after this
+section and before the log is pushed.
