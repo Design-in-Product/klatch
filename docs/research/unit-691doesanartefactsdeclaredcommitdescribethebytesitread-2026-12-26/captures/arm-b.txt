@@ -2,12 +2,12 @@ unit-691 arm B — grading the provenance header
 
 module under test: scripts/lib/read-provenance.mjs
 module blob at HEAD: 04c0f5d1f7dab27c3a06dd9d6985d8424345d61a
-module blob on disk: 04c0f5d1f7dab27c3a06dd9d6985d8424345d61a
+module blob on disk: 392b1975ca580d5f2ddecffc7a06574c678f1fc5
 
 --- CELL 1 (KN) header ---
-PROVENANCE: CLEAN AT a4c21f19578b09119aad8693eac66d05658dc859
+PROVENANCE: CLEAN AT bc1cb6537018a8ac516174b5e43a222f34ef1f15
             all 1 read path(s) are byte-identical to that rev.
-  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+  declared rev: bc1cb6537018a8ac516174b5e43a222f34ef1f15 (HEAD at drive)
   MATCHES         package.json
 
 --- CELL 2 (KP1, P7) header ---
@@ -22,9 +22,9 @@ PROVENANCE: WORKING TREE, DIVERGED FROM 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1
     lines on disk    : 346
 
 --- CELL 3 (KP2) header, captured while the fixture was dirty ---
-PROVENANCE: WORKING TREE, DIVERGED FROM a4c21f19578b09119aad8693eac66d05658dc859 AT 1 OF 1 READ PATH(S)
+PROVENANCE: WORKING TREE, DIVERGED FROM bc1cb6537018a8ac516174b5e43a222f34ef1f15 AT 1 OF 1 READ PATH(S)
             This capture does NOT describe the bytes at the rev named above.
-  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+  declared rev: bc1cb6537018a8ac516174b5e43a222f34ef1f15 (HEAD at drive)
   DIVERGED        docs/research/unit-691doesanartefactsdeclaredcommitdescribethebytesitread-2026-12-26/captures/kp-fixture.txt
                   disk cd06b3be9ed7e3a56bfd4f27ff8019d716134921  !=  at-rev e1fa4ae2c5bf4bb6c2069c608e58178b410648b9
   baseline hash: e1fa4ae2c5bf4bb6c2069c608e58178b410648b9
@@ -39,12 +39,11 @@ PROVENANCE: WORKING TREE, DIVERGED FROM 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1
 --- CELL 5 (KP4) header over an empty read set ---
 PROVENANCE: UNGRADED — no read path registered. A header over an empty read set
             is not a clean rev; it is an ungraded one.
-  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+  declared rev: bc1cb6537018a8ac516174b5e43a222f34ef1f15 (HEAD at drive)
 
 --- CELL 6 (KP5) header ---
-PROVENANCE: WORKING TREE, DIVERGED FROM a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 AT 1 OF 1 READ PATH(S)
-            This capture does NOT describe the bytes at the rev named above.
-  declared rev: a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (as a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4)
+PROVENANCE: DECLARED REV DOES NOT RESOLVE IN THIS REPO — "a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4"
+            1 read path(s) registered, none of them graded against it.
   ABSENT_AT_REV   package.json
 
 --- CELL 7: NOT DRIVEN ---
@@ -68,13 +67,13 @@ PROVENANCE: WORKING TREE, DIVERGED FROM a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4
         expected "ABSENT_AT_REV"  got "ABSENT_AT_REV"   (this unit postdates 601ba8ec)
   PASS  KP4 empty read set is UNGRADED, never CLEAN
         expected true  got true   (the vacuity row)
-  FAIL  KP5 unresolvable declared rev is labelled, not refused and not cleaned
-        expected true  got false   (arm A class)
+  PASS  KP5 unresolvable declared rev is labelled, not refused and not cleaned
+        expected true  got true   (arm A class)
 
-cells driven: 7   passed: 6   failed: 1
+cells driven: 7   passed: 7   failed: 0
 
 --- PREDICTIONS ---
   P6 HIT  — planted divergence flips the header AND the clean KN does not
   P7 HIT  — the helper marks the rule file diverged under the reconstructed unit-689 condition
 
-ARM B FAILED
+ARM B PASSED

@@ -105,9 +105,21 @@ export const MISSING_ON_DISK = 'MISSING_ON_DISK'
 export function readProvenance(opts = {}) {
   const repo = opts.repo ?? execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
   const revArg = opts.rev ?? 'HEAD'
-  const resolved = gitInOrNull(repo, ['rev-parse', '--verify', revArg])
-  const rev = resolved === null ? null : resolved.trim()
-  const revType = rev === null ? null : (gitInOrNull(repo, ['cat-file', '-t', rev]) ?? '').trim() || null
+  // `git rev-parse --verify` on a FULL 40-hex sha succeeds whether or not this repo has the
+  // object — it validates the NAME, not existence. Measured in this repo 2026-12-26:
+  // `git rev-parse --verify a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4` → echoes the sha, rc 0,
+  // for a sha with no object here. The first version of this module used `--verify` alone and
+  // its own arm-B cell 6 FAILED on exactly that: the header read
+  // `WORKING TREE, DIVERGED FROM a85b4a11… AT 1 OF 1 READ PATH(S)` — asserting that the rev
+  // exists and that the read path differs from it, for a rev that is not there at all. Both
+  // captures are committed (`captures/arm-b-first-drive-failed.txt`, `captures/arm-b.txt`).
+  // Existence has to be asked separately, with `cat-file -t`, which is what arm A used in the
+  // same session — two sibling readers written hours apart with different object-existence
+  // models, and only the one with a KP cell caught it.
+  const named = gitInOrNull(repo, ['rev-parse', '--verify', revArg])
+  const revType =
+    named === null ? null : ((gitInOrNull(repo, ['cat-file', '-t', named.trim()]) ?? '').trim() || null)
+  const rev = revType === null ? null : named.trim()
 
   /** @type {Map<string, {status: string, disk: string|null, atRev: string|null}>} */
   const tracked = new Map()
