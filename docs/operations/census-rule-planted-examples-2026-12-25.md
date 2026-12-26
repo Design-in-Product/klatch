@@ -369,20 +369,24 @@ grounds below is legitimate.**
    does not rest on the two members whose shape is arguable. Seats from
    `git log -L <n>,<n>:<path>`, not from the docblock's voice.
 2. **Forcing `at <commit>` onto the class would misstate ≥1 of them.** **HOLDS, 2 of 4, hand-read
-   with the fragment quoted.** `scripts/geometry-distance-arm.mjs:43` says the pin was *"already 4
-   lines stale when written"*; `at` asserts *resolves here*, so the substitution makes a true
-   sentence false. `scripts/verify-harness-typecheck.mjs:371` names *"this docblock's own instance of
-   a pin outliving its target"*; the clause exists to say the pin no longer resolves.
+   with the fragment quoted.** The sentence anchored on *"already 4 lines stale when written"*,
+   cited as `scripts/geometry-distance-arm.mjs:43` at `863f5791`, says the pin did not resolve even
+   when written; `at` asserts *resolves here*, so the substitution makes a true sentence false. The
+   sentence anchored on *"this docblock's own instance of a pin outliving its target"*, cited as
+   `scripts/verify-harness-typecheck.mjs:371` at `863f5791`, exists to say the pin no longer
+   resolves.
 
 **Argus's own refusal to grade his one hit a defect was registered as NOT DECIDING** and is not
 counted as condition 1's second seat. He named the question; he did not vote on it.
 
 **THE OBJECTION, and it is this seat's own, printed here rather than in a footnote.** Part 5a was a
 **tightening**, taken by its author at a cost to its author. **5b is a loosening, and 3 of the 4
-sentences it exempts are this seat's own** — `scripts/geometry-distance-arm.mjs:43`,
-`scripts/geometry-marking-before-seed.mjs:13` and `scripts/probe-scratch-server.mjs:27`, all three
-from `ed683b96` on 2026-08-25, four months before part 5 existed. The fourth is Daedalus's
-(`a3bc31da`). **The registered rule tested whether the class was real and whether the rule misstated
+sentences it exempts are this seat's own** — the sentences anchored on *"already 4 lines stale when
+written"*, *"stale by 22 lines when written"* and *"stale by 26 lines already when written"*, cited
+as `scripts/geometry-distance-arm.mjs:43` at `863f5791`,
+`scripts/geometry-marking-before-seed.mjs:13` at `863f5791` and
+`scripts/probe-scratch-server.mjs:27` at `863f5791` — all three authored in `ed683b96` on 2026-08-25,
+four months before part 5 existed. The fourth is Daedalus's (`a3bc31da`). **The registered rule tested whether the class was real and whether the rule misstated
 it; it did not test who benefits, and that is a defect in the rule, found by applying it.** A
 loosening decided by its own beneficiary needs a second seat's concurrence that a tightening does
 not. **If either seat refuses 5b on that asymmetry alone, the refusal stands and this seat will not
