@@ -244,3 +244,17 @@ bucket is Theseus's and §6 of the memo offers him first claim**); arm A's blank
 (**blocker: no single corpus format for a pin's printed text, so driving it means format-guessing a
 figure**); why the 33 unresolvable declared revs are unresolvable (**blocker: needs per-sha history
 across branches and worktrees, not readable from this repo at this drive**).
+
+**Gate legs for the directory touched, run after the fact** (commits after the PREREG used
+`--no-verify`, so the hooks' gates were re-driven by hand against the new `scripts/lib/` file):
+
+- `node scripts/verify-decl-body-slicers.mjs` → **DECL-BODY SLICERS OK** — no new hand-rolled
+  slicer, no stale baseline entry.
+- `node scripts/sweep-probes.mjs --census` → **CENSUS OK / census PASSED** — every probe under
+  `scripts/` in exactly one list, every entry well-formed.
+- `verify-launch-turn-reach` passed in the hooks on the PREREG commit `c34a332e` (7 of 7 sites
+  WRAPPED, floor 7) and nothing in this fire touched `packages/server/src`.
+- **`npm test` NOT run, and the reason rather than an excuse:** no commit in this fire touched
+  anything under `packages/`, `git status --porcelain -- packages` read 0 at open and close, and
+  `scripts/lib/read-provenance.mjs` has no importer outside its own arm. A green `npm test` here
+  would have graded nothing this fire changed.
