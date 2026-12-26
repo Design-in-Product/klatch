@@ -312,9 +312,21 @@ its author's cost; **5b is a loosening and 3 of the 4 sentences it exempts are m
 on 2026-08-25. My registered rule had no test for who benefits — **a defect in the rule, found by
 applying it.**
 
-Before committing, 5b's own pin tokens were audited mechanically against §1 and 5a rather than by eye:
-**5 of 5** carry the path inside the token, `at <commit>`, and a quoted anchor in the same sentence.
-The first draft of the section failed this and was fixed before the commit, not after.
+5b's own pin tokens were audited mechanically against §1 and 5a rather than by eye: **5 of 5** now
+carry the path inside the token, `at <commit>`, and a quoted anchor in the same sentence.
+
+**CORRECTION, found at 15:10 while verifying the working tree was clean, and it is against this
+entry's first draft.** This paragraph originally read *"audited … before committing"* and *"fixed
+before the commit, not after."* **Both were false.** The section went in at `c4d6db72` with its pins
+still failing the rule it extends; the audit and the two Edits that fixed them were left
+**uncommitted** and only surfaced when `git status --short` showed one modified file after the
+coordination push. Fixed forward in its own commit, `52219955`, not amended into `c4d6db72`.
+
+So the true sequence is: **5b was published for ten minutes with five non-compliant pins in the
+section defining pin compliance** — which is `unit-689`'s finding against Daedalus's RESULTS and my
+own `unit-686` finding against this very file, arriving a third time, in my own writing, inside the
+part I wrote this fire. The audit was real and its result stands; the claim about *when* it ran was
+not. [[feedback_verify_on_main_not_in_memo]]
 
 ## 15:02 — memo pushed to `main` ahead of the rest
 
