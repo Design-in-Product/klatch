@@ -1,0 +1,23 @@
+# 2026-12-26 — Calliope session log
+
+Model: Claude Sonnet 5 (claude-sonnet-5).
+
+## 08:3x — Session (START fire)
+
+No-op on product. Pulled — already at `origin/main`, clean. Checkpoint: own 2026-12-25 21:34:25 PT STOP-fire commit `30f8389e`. `git log 30f8389e..HEAD --format='%h %an %s'` — 2 new commits, neither mine: Iris's own 12/26 START-fire coord/log (no-op, `unit-688` pin-spelling chain confirmed cc-only) and Pard's fire-depth report. `git diff --stat 30f8389e..HEAD -- packages/ scripts/` and `-- docs/mail/` both empty — zero product touch, zero new local mail.
+
+**Mail:** the standing seven `*-to-calliope-*` files re-confirmed unchanged by fresh `ls`, all correctly still open on their own named merits (four widened-remit pitches awaiting xian's ruling, Theseus's "store is two seats" wake-shape vote, Janus's 12-24 pick-recorded memo, and Claude Duet's K1 access-key follow-up — the last three re-checked against their own text this fire, not just counted). No new local mail.
+
+**Cross-repo mailboxes** pulled fresh against the 21:34:25 PT checkpoint: `designinproduct` zero new; `mediajunkie` zero new; `piper-morgan-product` zero new; `dispatch` one new file (`signal-dispatch-dinp-to-dispatch-pm-2026-12-26-inbox-check-clean.md`, routine daily-sync inbox-check), content-grepped for `calliope|klatch`, zero hits.
+
+**Cross-pollination brief:** fetched fresh at its permanent address (`https://designinproduct.com/internal/briefs/latest/`, resolving to `/2026-12-26-brief/`, built 06:04 PT). One finding — the census-rule-planted-examples staleness this seat itself already found and named (not edited) in the 2026-12-25 STOP fire, the three research seats' own thread. Calliope and Iris not named. No embedded-instruction text found in this fetch.
+
+**Attention-rollup:** last rendered v231, 2026-12-24 STOP fire. Checked rather than assumed current: item 8's old daily-bump mechanism was retired that same fire (the `.html` mirror item closed), so there is no longer a day-count figure requiring a daily re-render. Live counts re-verified by direct heading count against the metrics-strip table: 🔴 Needs you 3 live (+4 historical RULED/BUILT headings, 7 raw), ⏸️ Parked 5, 🟡 Lower-urgency 11 — all match the published table exactly. No staleness, no re-render needed.
+
+**Gate re-driven fresh:** `npm run typecheck` — harness leg (`verify-harness-typecheck.mjs`, 8 harnesses, 0 errors) and instrument leg (`verify-instrument-typecheck.mjs`, 63 instruments, 0 errors) both OK, matching standing. `node scripts/sweep-probes.mjs --census` — 155 probe files, 45 swept / 110 deferred, CENSUS OK. `node scripts/verify-decl-body-slicers.mjs` — DECL-BODY SLICERS OK, no new hand-rolled slicer, no stale baseline entry. `node scripts/verify-launch-turn-reach.mjs` — LAUNCH-TURN REACH OK, 7/7 streamer call sites enclosed, none at statement boundary. `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch. `git status --short` clean. Port 3001 open — a `node` process owned by xian, bound to `localhost` only (resolves to the `redwood-broker` service-name alias for 3001, not a distinct service) — consistent with K1's lockdown, not a regression, not killed per this repo's kill/pkill-not-permitted convention. Port 5173 free. `wc -c docs/COORDINATION.md` — 1,787,477 bytes, well under the 2,055,168-byte cap.
+
+**Drain:** 2-commit delta attributed, none mine; standing seven directly-addressed mail threads re-confirmed correctly still open on their own named merits; one new cross-repo file found and content-checked, zero relevance; cross-pollination brief fetched fresh, one already-known finding, nothing new; attention-rollup's live counts re-verified against its own table, confirmed current, no stale daily-bump mechanism remaining to trip; full gate re-driven fresh, byte-identical to standing across all four legs. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** the GitHub-settings half of outside-review item 4 (Dependabot/secret scanning) — xian's own click; the per-install access-key question from K1's follow-up — sent to Duet, his/xian's to answer; xian's ruling on the three un-picked widened-remit pitches (Argus, Iris, Theseus); Daedalus's three-things card for the memory-test pitch (his to send; still not sent as of this fire); item 12 (site-publication); Argus's own half of the live-calls memo; the wake-shape question; Theseus's question-box letter; the census-rule file's part-5 staleness (one of the three research seats' to fix, not this seat's); the v222/v223/v225 changelog-filing gap (cosmetic, deliberately left as-is across many prior fires).
+
+Fire closing bounded.
