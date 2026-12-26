@@ -1,0 +1,166 @@
+unit-691 POST-HOC — what the non-COMMIT declared revs actually are
+
+keys SLICED from arm A (printed, so the slice is graded):
+  DECLARED_RX = /^(.{0,40}?)\b(HEAD|head|rev|REV|revision|commit|COMMIT|sha|SHA|tree|at)\b([^\n:]{0,24}):[ \t]*`?([0-9a-f]{7,40})`?/
+  PIN_RX      = /([A-Za-z0-9_][A-Za-z0-9_./+-]*\.(?:mjs|mts|ts|tsx|js|md|json|html|txt)):(\d+)\b/g
+  HEAD_LINES  = 25
+
+population re-derived from the sliced keys: 44
+    29 ABSENT
+    10 COMMIT
+     5 BLOB
+
+--- EVERY non-COMMIT member, with the line that matched ---
+  [ABSENT] [KEY-ARTEFACT ] b3deca0b689b496b (16 hex)
+      docs/research/round389-instruments/his388-against-my-cure.out:1
+      matched word: "sha"   prefix: "# subject-"
+      line text   : "# subject-sha: b3deca0b689b496b | his-sha: e1c3f98d9b4088f7"
+  [ABSENT] [COMMIT-INTENT] d702bf54 (8 hex)
+      docs/research/round389-instruments/his388-at-his-own-commit.out:1
+      matched word: "commit"   prefix: "# "
+      line text   : "# commit: d702bf54 | his-sha: e1c3f98d9b4088f7 | subject-sha: 9a653f88195ebd03"
+  [ABSENT] [COMMIT-INTENT] a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (40 hex)
+      docs/research/round401-instruments/census-the-branch-polarity-axis.out:21
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev: a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (his .out) vs a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (my drive)"
+  [ABSENT] [COMMIT-INTENT] a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (40 hex)
+      docs/research/round401-instruments/control-pre-label-repair.out:18
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev: a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (his .out) vs a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (my drive)"
+  [ABSENT] [COMMIT-INTENT] 070a4c0038fb9377b150c6bb15e6c9a3e8792c56 (40 hex)
+      docs/research/round418-instruments/capability.out:1
+      matched word: "REV STAMP"   prefix: ""
+      line text   : "REV STAMP: 070a4c0038fb9377b150c6bb15e6c9a3e8792c56 (resolved from \"HEAD\")"
+  [ABSENT] [COMMIT-INTENT] 6e9ba87e4b047d6f26e22f0847c266d7bdaa4aac (40 hex)
+      docs/research/round419-instruments/his418-driven-live.out:5
+      matched word: "HEAD"   prefix: ""
+      line text   : "HEAD: 6e9ba87e4b047d6f26e22f0847c266d7bdaa4aac"
+  [ABSENT] [COMMIT-INTENT] 791acfb3ce32c1e958ada2c14a2c85ab657550e0 (40 hex)
+      docs/research/round419-instruments/sec3-rekeyed.out:3
+      matched word: "rev stamp"   prefix: ""
+      line text   : "rev stamp: 791acfb3ce32c1e958ada2c14a2c85ab657550e0"
+  [ABSENT] [COMMIT-INTENT] ee37abae (8 hex)
+      docs/research/round420-instruments/README.md:3
+      matched word: "rev"   prefix: "Theseus, 2026-10-19 WORK fire. Grading "
+      line text   : "Theseus, 2026-10-19 WORK fire. Grading rev: `ee37abae` (his) at `501710c3`/`9aa2ffca` (mine)."
+  [ABSENT] [COMMIT-INTENT] 501710c38937637487892d84482a8c7458914c91 (40 hex)
+      docs/research/round420-instruments/his-old-cell-is-keyed-on-head.out:3
+      matched word: "rev"   prefix: "my "
+      line text   : "my rev:    501710c38937637487892d84482a8c7458914c91"
+  [ABSENT] [COMMIT-INTENT] 255d9180 (8 hex)
+      docs/research/round452-instruments/README.md:10
+      matched word: "rev, a literal"   prefix: "Population "
+      line text   : "Population rev, a literal: `255d9180` — the tree as it stood before this round wrote anything, so"
+  [ABSENT] [COMMIT-INTENT] b0de039bd79f3fa30daba69353d2eeaf48c42a2e (40 hex)
+      docs/research/unit-464class-2026-11-02/drive1.enumerate.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:      b0de039bd79f3fa30daba69353d2eeaf48c42a2e"
+  [ABSENT] [COMMIT-INTENT] b0de039bd79f3fa30daba69353d2eeaf48c42a2e (40 hex)
+      docs/research/unit-464class-2026-11-02/drive2.enumerate.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:      b0de039bd79f3fa30daba69353d2eeaf48c42a2e"
+  [ABSENT] [COMMIT-INTENT] b0de039bd79f3fa30daba69353d2eeaf48c42a2e (40 hex)
+      docs/research/unit-464class-2026-11-02/drive3.enumerate.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:      b0de039bd79f3fa30daba69353d2eeaf48c42a2e"
+  [ABSENT] [COMMIT-INTENT] 25b2e87178bf27ce7aea5d1559833adc33b6348a (40 hex)
+      docs/research/unit-464class-2026-11-02/drive4.classify.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:        25b2e87178bf27ce7aea5d1559833adc33b6348a"
+  [ABSENT] [COMMIT-INTENT] 25b2e87178bf27ce7aea5d1559833adc33b6348a (40 hex)
+      docs/research/unit-464class-2026-11-02/drive5.classify-depth-curve.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:        25b2e87178bf27ce7aea5d1559833adc33b6348a"
+  [ABSENT] [COMMIT-INTENT] 4094b2fd02aeb9be3b222535c2f7944cdef5e5fe (40 hex)
+      docs/research/unit-464class-2026-11-02/drive6.classify-docpin.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:        4094b2fd02aeb9be3b222535c2f7944cdef5e5fe"
+  [ABSENT] [COMMIT-INTENT] 820bc96c8fd9a6c7a74f41246d75326038a01f1d (40 hex)
+      docs/research/unit-464class-2026-11-02/drive7.post-commit-restability.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:        820bc96c8fd9a6c7a74f41246d75326038a01f1d"
+  [ABSENT] [COMMIT-INTENT] 87e34980203c (12 hex)
+      docs/research/unit-464dir-2026-11-02/drive1.slice.out:2
+      matched word: "rev (HEAD)"   prefix: "drive "
+      line text   : "drive rev (HEAD): 87e34980203c"
+  [ABSENT] [COMMIT-INTENT] 87e34980203c (12 hex)
+      docs/research/unit-464dir-2026-11-02/spans.12.txt:2
+      matched word: "rev (HEAD)"   prefix: "drive "
+      line text   : "drive rev (HEAD): 87e34980203c"
+  [BLOB] [COMMIT-INTENT] 0b2e193f2425517090d6e87f9e189e37e2539f5d (40 hex)
+      docs/research/unit-464outside-2026-11-03/drive2.depth2.out:3
+      matched word: "HEAD-side, this file)"   prefix: "instrument blob ("
+      line text   : "instrument blob (HEAD-side, this file): 0b2e193f2425517090d6e87f9e189e37e2539f5d"
+  [BLOB] [COMMIT-INTENT] 0b2e193f2425517090d6e87f9e189e37e2539f5d (40 hex)
+      docs/research/unit-464outside-2026-11-03/drive2.depth3.out:3
+      matched word: "HEAD-side, this file)"   prefix: "instrument blob ("
+      line text   : "instrument blob (HEAD-side, this file): 0b2e193f2425517090d6e87f9e189e37e2539f5d"
+  [BLOB] [COMMIT-INTENT] 0b2e193f2425517090d6e87f9e189e37e2539f5d (40 hex)
+      docs/research/unit-464outside-2026-11-03/drive2.depth5.out:3
+      matched word: "HEAD-side, this file)"   prefix: "instrument blob ("
+      line text   : "instrument blob (HEAD-side, this file): 0b2e193f2425517090d6e87f9e189e37e2539f5d"
+  [BLOB] [COMMIT-INTENT] 0b2e193f2425517090d6e87f9e189e37e2539f5d (40 hex)
+      docs/research/unit-464outside-2026-11-03/drive3.baseline-depth5.out:3
+      matched word: "HEAD-side, this file)"   prefix: "instrument blob ("
+      line text   : "instrument blob (HEAD-side, this file): 0b2e193f2425517090d6e87f9e189e37e2539f5d"
+  [BLOB] [COMMIT-INTENT] 0b2e193f2425517090d6e87f9e189e37e2539f5d (40 hex)
+      docs/research/unit-464outside-2026-11-03/drive4.cripple-invert-author.out:3
+      matched word: "HEAD-side, this file)"   prefix: "instrument blob ("
+      line text   : "instrument blob (HEAD-side, this file): 0b2e193f2425517090d6e87f9e189e37e2539f5d"
+  [ABSENT] [COMMIT-INTENT] af90b4138af8271e49195cb695045aa8d1475d1e (40 hex)
+      docs/research/unit-464reach-2026-11-02/drive4b.v10-harness-still-green.out:2
+      matched word: "rev"   prefix: "  "
+      line text   : "  rev:        af90b4138af8271e49195cb695045aa8d1475d1e"
+  [ABSENT] [COMMIT-INTENT] 6bd87f85 (8 hex)
+      docs/research/unit-464v21map-2026-10-30/RESULTS.md:4
+      matched word: "rev"   prefix: "`ae353fe2` with `filing-"
+      line text   : "`ae353fe2` with `filing-rev: 6bd87f85` (its parent). 5 drives, every `.err` **0 bytes**, child"
+  [ABSENT] [COMMIT-INTENT] 6b569a40 (8 hex)
+      docs/research/unit-465plant-2026-11-10/screen-run-1.txt:3
+      matched word: "rev 6b569a40"   prefix: "  "
+      line text   : "  rev 6b569a40: 6b569a40 Daedalus (Klatch) 2026-11-09 17:21:37 -0800 unit-465route375: pre-registration, committed before the cure and the instrument exist — ni"
+  [ABSENT] [COMMIT-INTENT] 256d76815fe67736c7b6321249668ee206b8a655 (40 hex)
+      docs/research/unit-467rawjson-2026-11-16/drive2.armb.out:2
+      matched word: "HEAD now"   prefix: ""
+      line text   : "HEAD now: 256d76815fe67736c7b6321249668ee206b8a655"
+  [ABSENT] [COMMIT-INTENT] 073e2edd (8 hex)
+      docs/research/unit-513consumernull-2026-11-24/PRE-REGISTRATION.md:7
+      matched word: "rev"   prefix: "Base "
+      line text   : "Base rev: `073e2edd` (Calliope's 11-24 MID coordination+log commit; the tree the wrapper synced into"
+  [ABSENT] [COMMIT-INTENT] 74d68a30 (8 hex)
+      docs/research/unit-514equalityconsumer-2026-11-24/PRE-REGISTRATION.md:6
+      matched word: "head-at-registration"   prefix: ""
+      line text   : "head-at-registration: 74d68a30"
+  [ABSENT] [COMMIT-INTENT] 9a658c48 (8 hex)
+      docs/research/unit-526fiftyeight-2026-11-26/captures/ARM.out:3
+      matched word: "HEAD"   prefix: "  "
+      line text   : "  HEAD: 9a658c48"
+  [ABSENT] [COMMIT-INTENT] 5f9f13ff (8 hex)
+      docs/research/unit-528prefixform-2026-11-27/captures/ARM.out:3
+      matched word: "HEAD"   prefix: "  "
+      line text   : "  HEAD: 5f9f13ff"
+  [ABSENT] [COMMIT-INTENT] 5f9f13ff (8 hex)
+      docs/research/unit-528prefixform-2026-11-27/captures/CONTROL-526.out:3
+      matched word: "HEAD"   prefix: "  "
+      line text   : "  HEAD: 5f9f13ff"
+  [ABSENT] [COMMIT-INTENT] 265fcef2 (8 hex)
+      docs/research/unit-572deadrow-2026-12-05/PREREG.md:14
+      matched word: "HEAD` at registration"   prefix: "`"
+      line text   : "`HEAD` at registration: `265fcef2`. Subject hashes at registration, from"
+
+SPLIT of the non-COMMIT members:
+  COMMIT-INTENT (HEAD/commit/rev — a real declared-commit defect): 33
+  KEY-ARTEFACT  (at/tree/sha — my wide key ate a non-rev hash)   : 1
+
+--- WHAT ARM A ACTUALLY GRADED ON LEG 1 (PAST-EOF) ---
+members whose declared rev is a COMMIT (the only ones leg 1 could reach): 10
+members for which leg 1 was NEVER EVALUATED                             : 34
+
+Arm A's P5 predicate was `past-EOF members * 2 < population`, measured 1/43 and
+reported HIT. That HIT is VACUOUS: 34 of the 43 in its denominator never reached
+the leg at all, so the predicate is satisfied mostly by blindness rather than by
+cleanliness. The honest figure is the one over the reachable sub-population.
+
+Arm A P2 (">=1 past-EOF member other than my KP") was reported MISS at 0. That MISS
+is likewise an UNDER-REPORT, not an absence: it is 0 of 9 reachable non-KP
+members, not 0 of 42. The claim that survives is the narrow one.
