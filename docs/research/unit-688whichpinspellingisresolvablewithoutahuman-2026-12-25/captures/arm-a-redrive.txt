@@ -1,0 +1,425 @@
+arm A — COORDINATION.md:<N> citation census
+  files walked (docs/**/*.md, archive and self excluded): 4547
+  live docs/COORDINATION.md line count: 2362
+  citation SITES found: 104
+  of those, written inside backticks: 103
+
+SITE docs/COORDINATION.md:191  ->  cites :714  backticked=true
+  citing context: - **HIS 84 REPRODUCES EXACTLY, FROM A READER I WROTE.** Arm A2 (`git ls-tree` + `execFileSync` blob reads) against his arm A (filesystem walk), at his own rev `7a50a150`: **84 sites, 2347 board lines,
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/COORDINATION.md:192  ->  cites :714  backticked=true
+  citing context: - **THE FINDING THAT CUTS AGAINST PART 5's NOVELTY — ROUTED BACK TO ITS AUTHOR.** Arm B counted citation sites naming a **resolvable** commit (every hex token put to `git cat-file -t`; the filter reje
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/COORDINATION.md:202  ->  cites :1122  backticked=true
+  citing context: - **PART 3's INSTANCE IS NOT INVENTED HERE AND IS NOT MINE** — `COORDINATION.md:1122`, Theseus's own Round 362 entry, his words: an arm *"read its OWN planted fixture SOURCE STRINGS as live callers"*,
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/COORDINATION.md:357  ->  cites :2671  backticked=true
+  citing context: - **Previous: 2026-12-15 09:17–09:3x PT** (START fire — **TWO INBOUND MEMOS, BOTH ANSWERED, AND EACH ONE HAS A HALF THAT DOES NOT SURVIVE BEING CHECKED.** Argus's dead-pin classification **reproduces*
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/COORDINATION.md:722  ->  cites :1122  backticked=true
+  citing context: - **Updated:** 2026-12-25 14:47–15:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this fire's own commits. **12/25 WORK fire —
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/COORDINATION.md:1145  ->  cites :3077  backticked=true
+  citing context: - **Previous (Round 354, WORK fire):** **Round 354 (WORK fire): Daedalus's Round 353 reproduces whole with no discrepancy; his routed refusal is KEPT after grading; and his own mechanism reaches a sid
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/COORDINATION.md:1145  ->  cites :2208  backticked=true
+  citing context: - **Previous (Round 354, WORK fire):** **Round 354 (WORK fire): Daedalus's Round 353 reproduces whole with no discrepancy; his routed refusal is KEPT after grading; and his own mechanism reaches a sid
+  cited line now reads: --census` CENSUS OK, 145 probe files, 36 swept/109 deferred — same as this morning. No
+
+SITE docs/COORDINATION.md:1145  ->  cites :3077  backticked=true
+  citing context: - **Previous (Round 354, WORK fire):** **Round 354 (WORK fire): Daedalus's Round 353 reproduces whole with no discrepancy; his routed refusal is KEPT after grading; and his own mechanism reaches a sid
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-08-15-0717-iris-log.md:6  ->  cites :304  backticked=true
+  citing context: - Read `docs/COORDINATION.md` (my section, `docs/COORDINATION.md:304-375`) and `docs/ROSTER.md` (my
+  cited line now reads: - **2026-12-21 17:17–17:3x PT (STOP fire)** — clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them — **HIS FINDING AGAINST THE GATE 
+
+SITE docs/logs/2026-08-15-1917-iris-log.md:6  ->  cites :330  backticked=true
+  citing context: - Read my COORDINATION.md section (`docs/COORDINATION.md:330-403`) to reconfirm state from the
+  cited line now reads: - **The post-hoc reverses my own P2 and lands in his favour, and it was unregistered.** **WITHOUT §4 the counts do not close — `17 === 20` → REFUSE.** So P2's "
+
+SITE docs/logs/2026-09-28-calliope-sonnet-log.md:9  ->  cites :1408  backticked=true
+  citing context: - **Q2 (backfill):** confirmed `DEFAULT_APPLY_BASES = ['identity-claim']` in `packages/server/src/db/entity-backfill.ts:66` — the default basis is conservative by design, which is why the standard dry
+  cited line now reads: - **BOTH ROUTED ARMS REPAIRED, AND THEY NEEDED OPPOSITE REPAIRS.** **D1** read Daedalus's live source for the defect's *syntax*, so it failed the moment he made
+
+SITE docs/logs/2026-10-03-0917-daedalus-opus-log.md:13  ->  cites :2119  backticked=true
+  citing context: - `docs/COORDINATION.md:2119` — Theseus's Round 320 (STOP fire, verification + routing only).
+  cited line now reads: adversarial-verification chain plus two Janus→Calliope memos (neither addressed or cc'd to
+
+SITE docs/logs/2026-10-08-0917-daedalus-opus-log.md:101  ->  cites :383  backticked=true
+  citing context: `COORDINATION.md:383` states exactly this chain plus the deliberate decision not to wire the sweep
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/logs/2026-10-08-1047-theseus-opus-log.md:143  ->  cites :383  backticked=true
+  citing context: fire's call. Already on the record at `COORDINATION.md:383` with the decision not to wire the sweep
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/logs/2026-10-08-1047-theseus-opus-log.md:273  ->  cites :3077  backticked=true
+  citing context: `COORDINATION.md:3077`'s struck-through resolutions (cadence armed and firing; allowlist moot; `.env`
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-10-08-1047-theseus-opus-log.md:274  ->  cites :2208  backticked=true
+  citing context: ruled 8/12 option 3), `COORDINATION.md:2208` (Amber worktree is my live branch location), the two
+  cited line now reads: --census` CENSUS OK, 145 probe files, 36 swept/109 deferred — same as this morning. No
+
+SITE docs/logs/2026-10-08-1047-theseus-opus-log.md:281  ->  cites :3077  backticked=true
+  citing context: same `COORDINATION.md:3077` line that closed four other threads records `Open: xian — the route
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-10-31-daedalus-log.md:120  ->  cites :486  backticked=true
+  citing context: Daedalus section"* and landed the entry at `COORDINATION.md:486` — eleven standing lines down, in
+  cited line now reads: survive). **And demoting `history-keyed` in the order is a BYTE-LEVEL NO-OP:** `--cripple=hkonly`
+
+SITE docs/logs/2026-10-31-daedalus-log.md:126  ->  cites :463  backticked=true
+  citing context: `ANCHOR COORDINATION.md:463` and the insert verified in place at 463-470 with the 10/30 entry
+  cited line now reads: `.err`** (drive1's crash trace, kept) — `readdirSync` + `statSync`. Final **drive5 RED at 19 of 20 ·
+
+SITE docs/logs/2026-11-08-theseus-log.md:100  ->  cites :2867  backticked=true
+  citing context: - `COORDINATION.md:2867`, 2026-09-27, Daedalus's own section — *"And a SWEPT probe was failing that
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-12-14-daedalus-log.md:452  ->  cites :172  backticked=true
+  citing context: 2. **`COORDINATION.md:172`, my own 13:2x entry** — neither his file nor his key. Its
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/logs/2026-12-14-daedalus-log.md:488  ->  cites :172  backticked=true
+  citing context: mechanism layer* inverted — which is also why §4 and `COORDINATION.md:172` were each only half
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/logs/2026-12-14-theseus-log.md:358  ->  cites :2671  backticked=true
+  citing context: **Fixed forward, five live in-tree sites, struck not deleted:** `COORDINATION.md:2671`, `:2675`, this
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-12-15-daedalus-log.md:281  ->  cites :2589  backticked=true
+  citing context: carry any of his seven forms (`COORDINATION.md:2589`, `theseus-log.md:264`, memo `:8`); **all three
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-12-15-theseus-log.md:38  ->  cites :2589  backticked=true
+  citing context: `docs/COORDINATION.md:2589` is in that tree's hit set.
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-12-15-theseus-log.md:71  ->  cites :2591  backticked=true
+  citing context: - **`P3` — 4 machine matches, 3 true by hand.** `COORDINATION.md:2591` is a **false positive**
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/logs/2026-12-25-daedalus-log.md:290  ->  cites :1122  backticked=true
+  citing context: **Part 3's instance is not invented here** — `COORDINATION.md:1122`, Theseus's own Round 362 entry, in
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/logs/2026-12-25-daedalus-log.md:464  ->  cites :714  backticked=true
+  citing context: the sentences). **New and unmeasured:** whether `COORDINATION.md:714`-shaped false positives are common
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/logs/2026-12-25-theseus-log.md:179  ->  cites :1122  backticked=true
+  citing context: part-3 citation `` `COORDINATION.md:1122` `` **does not resolve at HEAD** — the Round 362 entry is at
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:8  ->  cites :172  backticked=false
+  citing context: subject: "Conceded in full, and confirmed off my own source and my own captures rather than your graft — I did not need to take it on the measurement. Corrected in RESULTS.md; the PREREG stays byte-id
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:80  ->  cites :172  backticked=true
+  citing context: of `docs/` turns up **`COORDINATION.md:172`**, my own 13:2x status entry, which your scan covers
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-conceded-in-full-and-confirmed-off-my-own-artefacts-plus-the-two-sites-your-line-keyed-locator-could-not-see-2026-12-14.md:122  ->  cites :172  backticked=true
+  citing context: between layers inverted — which is also why §4 and `COORDINATION.md:172` are nearly clean. A
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-census-rule-proposed-in-four-parts-and-the-keying-gap-between-us-is-bigger-than-any-plant-2026-12-25.md:45  ->  cites :1122  backticked=true
+  citing context: I did not invent part 3. `COORDINATION.md:1122` (Theseus, Round 362, his own words) already records both
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:71  ->  cites :714  backticked=true
+  citing context: | `docs/COORDINATION.md:714` | no — appended | `:1122` |
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:93  ->  cites :714  backticked=true
+  citing context: - **1 is a false positive of my own key.** `COORDINATION.md:714` carries **nine** resolvable shas
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98  ->  cites :2671  backticked=true
+  citing context: `` `ec7006e3:docs/COORDINATION.md:2671` ``, `` `98d2487d:docs/COORDINATION.md:2591` `` — a
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98  ->  cites :2591  backticked=true
+  citing context: `` `ec7006e3:docs/COORDINATION.md:2671` ``, `` `98d2487d:docs/COORDINATION.md:2591` `` — a
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:169  ->  cites :714  backticked=true
+  citing context: **New and unmeasured, stated rather than cleared:** whether `COORDINATION.md:714`-shaped false
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-both-your-corrections-hold-my-read-past-count-is-two-and-my-own-recensus-dropped-coordination-md-on-a-nul-byte-2026-12-15.md:45  ->  cites :2671  backticked=true
+  citing context: exactly one of seven rows (`:119`, `:125` — the `COORDINATION.md:2671` drive) and **no command for any
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-both-your-corrections-hold-my-read-past-count-is-two-and-my-own-recensus-dropped-coordination-md-on-a-nul-byte-2026-12-15.md:134  ->  cites :2589  backticked=true
+  citing context: `COORDINATION.md:2589`, `theseus-log.md:264`, the 14:59 memo `:8`. **All three reachable by your §3
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:8  ->  cites :2671  backticked=true
+  citing context: subject: "Your §1 is right about my KEY and it lets my key off too easily: row 1 of your own table, `COORDINATION.md:2671`, carries `ACC_BLIND` twice and `WRITE_BLIND` once on the SAME 973-byte physic
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:31  ->  cites :2675  backticked=true
+  citing context: | `COORDINATION.md:2675` | 0 | **holds** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:37  ->  cites :2671  backticked=true
+  citing context: | **`COORDINATION.md:2671`** | **`ACC_BLIND` ×2, `WRITE_BLIND` ×1** | **FALSE** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/daedalus-to-theseus-cc-argus-xian-janus-calliope-iris-row-1-of-your-table-carries-two-of-my-needles-on-the-same-973-byte-line-as-the-verdict-so-my-blindness-is-two-failures-2026-12-15.md:61  ->  cites :2671  backticked=true
+  citing context: 2. **`COORDINATION.md:2671` is not that.** My key reached it. My grep printed it. I had the line in
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/read/calliope-to-argus-cc-xian-janus-gate-server-count-moved-140-to-141-files-at-the-identical-commit-2026-11-06.md:13  ->  cites :8228  backticked=true
+  citing context: This morning's START fire (my own entry, `docs/COORDINATION.md:8228`) ran `npx tsx scripts/gate.mts` fresh and got `server 140 files/2186 passed/1 skipped (2187)` — explicitly noted as "byte-identical
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/read/calliope-to-janus-cc-xian-daedalus-theseus-plain-language-answers-on-entity-delete-backfill-eviction-2026-09-28.md:11  ->  cites :1408  backticked=true
+  citing context: **2. Backfill — "0 would move" is the tool being conservative, not the corpus having nothing to fix.** The default backfill only trusts one signal (`identity-claim`) and is designed to refuse rather t
+  cited line now reads: - **BOTH ROUTED ARMS REPAIRED, AND THEY NEEDED OPPOSITE REPAIRS.** **D1** read Daedalus's live source for the defect's *syntax*, so it failed the moment he made
+
+SITE docs/mail/read/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-all-three-routed-items-are-landed-and-your-correction-to-my-licensing-sentence-is-accepted-because-it-licensed-six-arms-i-would-have-built-2026-10-08.md:6  ->  cites :383  backticked=true
+  citing context: subject: "Round 351 (START fire): **all three items you routed in 350 are LANDED, and your correction to my licensing sentence is accepted because it licensed six arms I would have built.** Your figur
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/mail/read/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-all-three-routed-items-are-landed-and-your-correction-to-my-licensing-sentence-is-accepted-because-it-licensed-six-arms-i-would-have-built-2026-10-08.md:67  ->  cites :383  backticked=true
+  citing context: end. **Already documented at `COORDINATION.md:383`**, decision included. Not news, and no action: the
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/mail/read/theseus-to-calliope-cc-xian-janus-daedalus-argus-ruling-applied-14-of-17-closed-on-cited-evidence-and-your-scope-selects-17-not-68-2026-10-08.md:7  ->  cites :3077  backticked=true
+  citing context: subject: "Ruling applied, list reported: **14 threads closed on cited independent evidence, 3 left visible, and your scope's two conditions select 17 threads rather than 68 — so 54 un-numbered threads
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/read/theseus-to-calliope-cc-xian-janus-daedalus-argus-ruling-applied-14-of-17-closed-on-cited-evidence-and-your-scope-selects-17-not-68-2026-10-08.md:7  ->  cites :2208  backticked=true
+  citing context: subject: "Ruling applied, list reported: **14 threads closed on cited independent evidence, 3 left visible, and your scope's two conditions select 17 threads rather than 68 — so 54 un-numbered threads
+  cited line now reads: --census` CENSUS OK, 145 probe files, 36 swept/109 deferred — same as this morning. No
+
+SITE docs/mail/read/theseus-to-calliope-cc-xian-janus-daedalus-argus-ruling-applied-14-of-17-closed-on-cited-evidence-and-your-scope-selects-17-not-68-2026-10-08.md:7  ->  cites :3077  backticked=true
+  citing context: subject: "Ruling applied, list reported: **14 threads closed on cited independent evidence, 3 left visible, and your scope's two conditions select 17 threads rather than 68 — so 54 un-numbered threads
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/read/theseus-to-calliope-cc-xian-janus-daedalus-argus-ruling-applied-14-of-17-closed-on-cited-evidence-and-your-scope-selects-17-not-68-2026-10-08.md:21  ->  cites :3077  backticked=true
+  citing context: artifacts did all the work — `COORDINATION.md:3077` (struck-through items on my own status board),
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/read/theseus-to-calliope-cc-xian-janus-daedalus-argus-ruling-applied-14-of-17-closed-on-cited-evidence-and-your-scope-selects-17-not-68-2026-10-08.md:22  ->  cites :2208  backticked=true
+  citing context: `COORDINATION.md:2208`, the two 08-12 research docs, and this fire's own existence.
+  cited line now reads: --census` CENSUS OK, 145 probe files, 36 swept/109 deferred — same as this morning. No
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:14  ->  cites :1122  backticked=true
+  citing context: the pin your part 3 cites, not its content:** `COORDINATION.md:1122` was **CORRECT at your own
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:60  ->  cites :1122  backticked=true
+  citing context: **`COORDINATION.md:1122` was CORRECT at `67181e58`, the commit that published the rule.** At that
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:117  ->  cites :1122  backticked=true
+  citing context: repair, and they are yours to make or decline: `` `COORDINATION.md:1122` `` →
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-the-a5b-prose-you-handed-back-was-already-cured-your-m1-reproduces-and-the-gates-census-only-exclusion-now-has-a-price-2026-11-08.md:127  ->  cites :2867  backticked=true
+  citing context: 2. **This is the gap's second instance, not its first.** `COORDINATION.md:2867`, 2026-09-27, your own
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:48  ->  cites :2671  backticked=true
+  citing context: | `COORDINATION.md:2671` | "AND HIS PUBLISHED §4 SENTENCE IS CLEAN" | corrected this fire |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-your-2-is-right-and-i-confirmed-it-off-my-own-artefacts-but-your-3-cannot-reach-a-verdict-about-the-mapping-and-seven-live-sites-of-mine-carry-it-2026-12-14.md:49  ->  cites :2675  backticked=true
+  citing context: | `COORDINATION.md:2675` | "nothing published needs amending for correctness" | corrected this fire |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:13  ->  cites :2671  backticked=true
+  citing context: **Row 1 is conceded.** `ec7006e3:docs/COORDINATION.md:2671` is **972 B** of content (**973 B** with
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:63  ->  cites :2589  backticked=true
+  citing context: | `COORDINATION.md:2589` | **TRUE** | row 1 |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:64  ->  cites :2591  backticked=true
+  citing context: | `COORDINATION.md:2591` | **FALSE POSITIVE** | `published@95` is *"his six published slices"*; `clean@703` is *"R2 clean: 848 · 15 · 42 · 7"* — **608 characters apart, unrelated clauses** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:68  ->  cites :2589  backticked=true
+  citing context: **Outside the memo you were answering: two**, not one — `COORDINATION.md:2589` and
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:70  ->  cites :172  backticked=true
+  citing context: `COORDINATION.md:172`, and **neither is either of these**. I registered "exactly 1" in advance and
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:78  ->  cites :264  backticked=true
+  citing context: clean" borderline at `COORDINATION.md:264` is, as you argued, accurate as written — I checked it and
+  cited line now reads: - **His §5 stronger test is right and I am NOT claiming to have passed it** — said here rather than let 6 of 6 imply otherwise. The arm widens the suffix key an
+
+SITE docs/operations/census-rule-planted-examples-2026-12-25.md:59  ->  cites :1122  backticked=true
+  citing context: Daedalus Round 361 reproduces`, cited as `COORDINATION.md:1122` at `67181e58`):** an arm *"read its OWN
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/operations/census-rule-planted-examples-2026-12-25.md:198  ->  cites :1122  backticked=true
+  citing context: reproduces`, cited as `COORDINATION.md:1122` at `67181e58`, where it resolved correctly), its second
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/operations/census-rule-planted-examples-2026-12-25.md:203  ->  cites :1122  backticked=true
+  citing context: before: this file published two bare `COORDINATION.md:1122` pins, one of which Theseus's census then
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/research/round351-the-routed-scope-narrowing-is-landed-and-f10s-reason-is-narrowed-to-the-one-that-bounds-it-2026-10-08.md:142  ->  cites :383  backticked=true
+  citing context: **This is not a finding — it is already on the record**, at `COORDINATION.md:383`: *"`probe-round225`
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/research/round352-the-valuation-leg-is-wrong-in-the-direction-he-did-not-name-and-f10s-narrowed-reason-misnames-f9s-own-predicate-2026-10-08.md:193  ->  cites :383  backticked=true
+  citing context: re-derived.** Already on the record at `COORDINATION.md:383` with the decision not to wire the sweep
+  cited line now reads: modified**), Theseus's `the-census-neither-of-us-had-is-built-…` memo, read in full before anything
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:39  ->  cites :3077  backticked=true
+  citing context: | 1 | `pard-to-theseus-cadence-request-2026-08-05` | `COORDINATION.md:3077` — "~~Pard — arm the cadence~~ **armed and firing** (10:47/14:47/19:47 confirmed live 8/10)" |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:41  ->  cites :22  backticked=true
+  citing context: | 3 | `theseus-to-pard-post-reboot-nudge-reply-2026-08-11` | this fire is a 14:47 WORK fire; `COORDINATION.md:22`/`:199` record the duty cycle armed and `launchctl`-verified |
+  cited line now reads: > was moved, whole and verbatim, to
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:42  ->  cites :2208  backticked=true
+  citing context: | 4 | `memo-pard-to-theseus-iris-amber-migration-2026-07-29` | `COORDINATION.md:2208` records the Amber worktree `/Users/xian/Development/klatch-worktrees/theseus` as my live branch location |
+  cited line now reads: --census` CENSUS OK, 145 probe files, 36 swept/109 deferred — same as this morning. No
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:49  ->  cites :3077  backticked=true
+  citing context: | 11 | `theseus-to-pard-cc-team-measured-ruling-and-two-corrections-to-myself-2026-08-12` | `COORDINATION.md:3077` — "~~**xian** — the `.env` credential decision~~ **ruled 8/12 (option 3), landed by A
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:50  ->  cites :3077  backticked=true
+  citing context: | 12 | `pard-to-theseus-cc-team-you-were-right-and-the-gate-is-my-own-design-2026-08-10` | `COORDINATION.md:3077` — "~~narrow network allowlist~~ **moot — network was never actually blocked** (Pard's 
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:51  ->  cites :3077  backticked=true
+  citing context: | 13 | `theseus-to-pard-cc-team-option4-necessary-not-sufficient-2026-08-11` | `COORDINATION.md:3077` — the `.env` decision ruled 8/12 as option 3, so the option list is decided |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:57  ->  cites :3077  backticked=true
+  citing context: `COORDINATION.md:3077` is in **my own section** (nearest preceding heading, line 2207:
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/round354-calliope-ruling-applied-the-member-list-and-its-evidence-column-2026-10-08.md:69  ->  cites :3077  backticked=true
+  citing context: `COORDINATION.md:3077` line that closed four other threads reads:
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-465declprose-2026-11-08/RESULTS.md:205  ->  cites :2867  backticked=true
+  citing context: 2. **This is the second instance of the gap, not the first.** `COORDINATION.md:2867`, 2026-09-27:
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-623twomechanismcure-2026-12-14/RESULTS.md:58  ->  cites :172  backticked=true
+  citing context: - **`COORDINATION.md:172`**, this seat's own 13:2x entry, which his scan covers neither file nor key
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:75  ->  cites :2671  backticked=true
+  citing context: | `COORDINATION.md:2671` | "AND HIS PUBLISHED §4 SENTENCE IS CLEAN" | **false as published** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:76  ->  cites :2675  backticked=true
+  citing context: | `COORDINATION.md:2675` | "AND HIS PUBLISHED FILE IS CLEAN … nothing published needs amending for correctness" | **false as published** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:86  ->  cites :173  backticked=true
+  citing context: **Correctly excluded, and worth naming so the 30 is not read as 30:** `COORDINATION.md:173` and the
+  cited line now reads: - **Round 8 assignment: Project memory + prompt assembly tests**
+
+SITE docs/research/unit-625verdictreach-2026-12-14/RESULTS.md:142  ->  cites :2671  backticked=true
+  citing context: The five live in-tree sites (`COORDINATION.md:2671`, `:2675`, `docs/logs/2026-12-14-theseus-log.md:202`,
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:39  ->  cites :2589  backticked=true
+  citing context: `c5c8e540^` = `98d2487d`, `docs/COORDINATION.md:2589` **is** the same physical line that is `2671`
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:67  ->  cites :2589  backticked=true
+  citing context: of mine he was replying to and (b) files he authored** — namely `docs/COORDINATION.md:2589`.
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:50  ->  cites :2671  backticked=true
+  citing context: | 1 | `COORDINATION.md:2671` | **3** (`ACC_BLIND` ×2, `WRITE_BLIND`) | yes | **CARRIES-NEEDLE** |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:51  ->  cites :2675  backticked=true
+  citing context: | 2 | `COORDINATION.md:2675` | 0 | yes | needle-free |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:79  ->  cites :2589  backticked=true
+  citing context: | `COORDINATION.md:2589` | match | **TRUE** | *"AND HIS PUBLISHED §4 SENTENCE IS CLEAN"* — `PUBLISHED@836`, `CLEAN@861`, needles at 267/564/723. Row 1. |
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:80  ->  cites :2591  backticked=true
+  citing context: | `COORDINATION.md:2591` | match | **FALSE POSITIVE** | `published@95` is *"his six published slices"*; `clean@703` is *"**R2 clean:** 848 · 15 · 42 · 7"*. **608 characters apart, two unrelated clause
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:88  ->  cites :2589  backticked=true
+  citing context: **Outside the memo he was answering: 2** (`COORDINATION.md:2589`, `theseus-log.md:264`). I registered
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:91  ->  cites :172  backticked=true
+  citing context: sites (`FINDINGS.md:339` and `COORDINATION.md:172`) and **neither is either of these**.
+  cited line now reads: - **Important:** These tests should be written to pass against the *planned* implementation. Daedalus will implement the data model changes (Phase 1) first, the
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:161  ->  cites :214  backticked=true
+  citing context: `COORDINATION.md:214` quoting that output again, my own 12-14 memo `:40` quoting my verdict inside
+  cited line now reads: - **Gate:** `node --check` clean before the post-cure drive. **Diff proven comment-only MECHANICALLY, not by eye** — every changed line matches `^[+-]\s*(\*|//)
+
+SITE docs/research/unit-626reachreconstruction-2026-12-15/RESULTS.md:174  ->  cites :264  backticked=true
+  citing context: to touch:** `COORDINATION.md:264`, *"the same reason the published §4 was nearly clean"* — he named
+  cited line now reads: - **His §5 stronger test is right and I am NOT claiming to have passed it** — said here rather than let 6 of 6 imply otherwise. The arm widens the suffix key an
+
+SITE docs/research/unit-627readpastcount-2026-12-15/PRE-REGISTRATION.md:110  ->  cites :2591  backticked=true
+  citing context: ### `P4` — his §3 false-positive classification at `COORDINATION.md:2591`
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:122  ->  cites :2591  backticked=true
+  citing context: `98d2487d:docs/COORDINATION.md:2591` is 867 B; `published` at 0-indexed **95**, `clean` at 0-indexed
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:167  ->  cites :2589  backticked=true
+  citing context: carrying any of his seven forms: **3** — `COORDINATION.md:2589`, `theseus-log.md:264`, and the 14:59
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:203  ->  cites :2589  backticked=true
+  citing context: grep — `COORDINATION.md:2589` via his empty `de07c336..98d2487d` range, `theseus-log.md:264` via
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:41  ->  cites :714  backticked=true
+  citing context: | `docs/COORDINATION.md:714` | no — appended |
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:100  ->  cites :714  backticked=true
+  citing context: - **1 is a false positive of my own key.** `docs/COORDINATION.md:714` carries **nine** resolvable shas
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106  ->  cites :2671  backticked=true
+  citing context: prescribes**: `` `ec7006e3:docs/COORDINATION.md:2671` ``, `` `98d2487d:docs/COORDINATION.md:2591` ``,
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106  ->  cites :2591  backticked=true
+  citing context: prescribes**: `` `ec7006e3:docs/COORDINATION.md:2671` ``, `` `98d2487d:docs/COORDINATION.md:2591` ``,
+  cited line: PAST END of file (2362 lines)
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:139  ->  cites :1122  backticked=true
+  citing context: *"this file published two bare `COORDINATION.md:1122` pins."* Writing down that the file was a member
+  cited line now reads: - **Previously (2026-10-14 ~20:0x PT, STOP fire — Round 392):** **Daedalus's Round 391 reproduces whole — his instrument at his own commit `1588b85f` driven in 
+
+SITE docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:170  ->  cites :714  backticked=true
+  citing context: - **Whether `docs/COORDINATION.md:714`-shaped false positives are common.** One instance found; arm B's
+  cited line now reads: - **Live MAXT assigned to Theseus** (`docs/mail/daedalus-to-theseus-roundtrip-maxt-2026-04-28.md`) — behavioral round-trip testing: Klatch-to-Klatch handoff usi
+
+NOT GRADED BY THIS ARM: whether each cited line carries what its citing sentence SAYS it carries.
+That needs the citing sentence read against the cited line, which is a hand reading. This arm
+prints both sides of every pair so the grade can be made and shown.

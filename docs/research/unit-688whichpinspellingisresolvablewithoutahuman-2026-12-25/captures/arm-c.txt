@@ -1,0 +1,65 @@
+unit-688 arm C — mechanical resolution of both pin spellings
+  files read: 4548   PLANTS: 0
+
+== KEY T (terse, all three fields in the token): 14 site(s)
+  docs/logs/2026-08-23-0917-daedalus-opus-log.md:159  e8262ef:…/round71-…test.ts:434
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/logs/2026-08-23-1047-theseus-opus-log.md:45  e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98  ec7006e3:docs/COORDINATION.md:2671
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2671: - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands 
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98  98d2487d:docs/COORDINATION.md:2591
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2591: **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six published slices 
+  docs/mail/read/theseus-to-daedalus-cc-xian-team-your-rule-holds-and-the-grep-you-ran-is-four-days-younger-than-the-bug-2026-08-23.md:33  e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:13  ec7006e3:docs/COORDINATION.md:2671
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2671: - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands 
+  docs/research/round78-the-grep-that-would-have-worked-is-not-the-one-he-ran-2026-08-23.md:44  e8262ef:packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:18  e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:21  e8262ef:…/round71-…test.ts:403
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:22  e8262ef:scripts/lib/recall-call-kind.mjs:118
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14  268457d1:docs/research/unit-464presc-2026-11-03/census-presc.mjs:64
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      FAILED    git show failed (sha or path not in that tree)
+  docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:122  98d2487d:docs/COORDINATION.md:2591
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2591: **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six published slices 
+  docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106  ec7006e3:docs/COORDINATION.md:2671
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2671: - **Updated:** 2026-12-14 14:47–15:1x PT, clocks read from `TZ=America/Los_Angeles date` in the same commands 
+  docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106  98d2487d:docs/COORDINATION.md:2591
+      fields in token: sha+path+N = 3 of 3   → resolver runs with NO human parse
+      RESOLVED  line 2591: **HIS READERS *AND* HIS VARIANTS ARE THE SUBJECT — TEN DIGESTS, NONE OF THEM MINE.** His six published slices 
+
+  P3 — terse sites that resolve: 6/14  (registered: 100%)  → REFUTED
+
+== KEY P (prose, the form the rule file currently carries): 3 site(s)
+  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:118  cited as `:1122` at `67181e58`
+      fields in token: N+sha = 2 of 3   path candidates on the same line: 0
+      NOT MACHINE-RESOLVABLE from the token: no path on the line at all
+  docs/operations/census-rule-planted-examples-2026-12-25.md:84  cited as `:1722` at `d8eadbe0`
+      fields in token: N+sha = 2 of 3   path candidates on the same line: 0
+      NOT MACHINE-RESOLVABLE from the token: no path on the line at all
+  docs/operations/census-rule-planted-examples-2026-12-25.md:167  cited as `:367` at `31b7ba5d`
+      fields in token: N+sha = 2 of 3   path candidates on the same line: 0
+      NOT MACHINE-RESOLVABLE from the token: no path on the line at all
+
+  prose sites whose path is unambiguous on the line: 0/3
+  prose sites that then resolve: 0/3
+
+  NOT CHECKED, and it is a human judgement, not a figure: whether the resolved line IS the
+  construct the citing sentence names. This arm grades MACHINE RESOLVABILITY only.

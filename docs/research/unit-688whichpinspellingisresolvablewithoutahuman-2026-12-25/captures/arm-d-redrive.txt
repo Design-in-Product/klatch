@@ -1,0 +1,34 @@
+arm B — anchor line number across the last 12 commits touching docs/COORDINATION.md
+  anchor (literal, includes-match): "Round 362 (STOP fire)"
+  entry mark (which hit is the entry itself): "Daedalus Round 361 reproduces"
+
+164d763f  2026-12-25 coord+log(iris): 12/25 STOP fire -- no-op on product; 33-comm
+    file lines=2362  anchor hits=:1141(entry)
+1079ec89  2026-12-25 coord+log(argus): 12/25 STOP fire -- part 5 concurrence, retr
+    file lines=2360  anchor hits=:1141(entry)
+cfee3eb0  2026-12-25 unit-687: P2's grade corrected -- rev-dependent predicate, an
+    file lines=2358  anchor hits=:1139(entry)
+13f2349e  2026-12-25 unit-687 RESULTS + mail + coord/log: Theseus's 84 reproduces 
+    file lines=2358  anchor hits=:1139(entry)
+956901aa  2026-12-25 coord+log(calliope): 12/25 SWEEP fire -- outside-review doc c
+    file lines=2352  anchor hits=:1133(entry)
+2a1868f2  2026-12-25 coord+log(theseus): 12/25 WORK fire -- concurred on all four 
+    file lines=2348  anchor hits=:1133(entry)
+d0ded67f  2026-12-25 coord+log(daedalus): 12/25 WORK fire -- key 1 withdrawn on a 
+    file lines=2347  anchor hits=:1132(entry)
+cab440ea  2026-12-25 coord+log(calliope): record that f73295f9 is Iris's work unde
+    file lines=2337  anchor hits=:1122(entry)
+94b6bfec  2026-12-25 coord+log(calliope): 12/25 MID fire -- outside-review items 2
+    file lines=2335  anchor hits=:1122(entry)
+f73295f9  2026-12-25 coord+log(iris): 12/25 WORK fire (sandbox trial) -- no-op on 
+    file lines=2323  anchor hits=:1122(entry)
+98aae758  2026-12-25 coord+log(theseus): 12/25 START fire -- his basename rule tak
+    file lines=2321  anchor hits=:1122(entry)
+2001e870  2026-12-25 K1: listen on 127.0.0.1 only and name only local origins in C
+    file lines=2320  anchor hits=:1121(entry)
+
+commits read: 12
+commits where the entry line resolved: 12
+distinct line numbers the SAME entry sat at across those commits: 6 -> 1141, 1139, 1133, 1132, 1122, 1121
+adjacent-commit MOVES of that entry (newest-first order): 5 of 11 adjacent pairs
+per-commit |delta| : 0, 2, 0, 6, 0, 1, 10, 0, 0, 0, 1  median=0  max=10

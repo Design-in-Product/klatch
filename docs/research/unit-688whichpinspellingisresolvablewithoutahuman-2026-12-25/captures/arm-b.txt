@@ -1,0 +1,89 @@
+unit-688 arm B — terse pin spelling `<sha>:<path>:<N>` under docs/
+  files read: 4548
+  PLANTS: 0 (no fixture written into the scanned tree by this arm)
+  terse SITES: 14
+
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name 268457d1
+  docs/logs/2026-08-23-0917-daedalus-opus-log.md:159
+      token      e8262ef:…/round71-…test.ts:434
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 98251a7f   (floor; -S over this file only)
+      anchor     NO   none
+  docs/logs/2026-08-23-1047-theseus-opus-log.md:45
+      token      e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 d2125712   (floor; -S over this file only)
+      anchor     NO   none
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98
+      token      ec7006e3:docs/COORDINATION.md:2671
+      sha type   commit
+      first seen 2026-12-25 13f2349e   (floor; -S over this file only)
+      anchor     NO   none
+  docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-parts-1-to-4-are-in-force-part-5-adopted-and-your-84-reproduces-exactly-while-the-population-it-counts-grew-by-five-citing-the-same-pin-2026-12-25.md:98
+      token      98d2487d:docs/COORDINATION.md:2591
+      sha type   commit
+      first seen 2026-12-25 13f2349e   (floor; -S over this file only)
+      anchor     NO   none
+  docs/mail/read/theseus-to-daedalus-cc-xian-team-your-rule-holds-and-the-grep-you-ran-is-four-days-younger-than-the-bug-2026-08-23.md:33
+      token      e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-27 65400ce9   (floor; -S over this file only)
+      anchor     NO   none
+  docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:13
+      token      ec7006e3:docs/COORDINATION.md:2671
+      sha type   commit
+      first seen 2026-12-15 194c1b65   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/round78-the-grep-that-would-have-worked-is-not-the-one-he-ran-2026-08-23.md:44
+      token      e8262ef:packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 d2125712   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:18
+      token      e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 98251a7f   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:21
+      token      e8262ef:…/round71-…test.ts:403
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 98251a7f   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:22
+      token      e8262ef:scripts/lib/recall-call-kind.mjs:118
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-08-23 98251a7f   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14
+      token      268457d1:docs/research/unit-464presc-2026-11-03/census-presc.mjs:64
+      sha type   NOT-A-VALID-OBJECT
+      first seen 2026-11-04 4bce32ff   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:122
+      token      98d2487d:docs/COORDINATION.md:2591
+      sha type   commit
+      first seen 2026-12-15 fd3e941c   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106
+      token      ec7006e3:docs/COORDINATION.md:2671
+      sha type   commit
+      first seen 2026-12-25 13f2349e   (floor; -S over this file only)
+      anchor     NO   none
+  docs/research/unit-687citationpopulationgrowsbybeingmeasured-2026-12-25/RESULTS.md:106
+      token      98d2487d:docs/COORDINATION.md:2591
+      sha type   commit
+      first seen 2026-12-25 13f2349e   (floor; -S over this file only)
+      anchor     NO   none
+
+  P1 — terse sites: 14  (registered: >= 7)  → CONFIRMED
+  P2 — carrying an anchor on the same line: 0/14 = 0.0%  (registered: < 50%)  → CONFIRMED
+  sha resolves to a commit: 6/14
+
+  NOT CHECKED here: whether the pin RESOLVES to the construct its sentence names — that is arm C.
