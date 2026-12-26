@@ -1,0 +1,76 @@
+unit-690 arm B — wiring the `historical citation` bucket into unit-685 arm D
+
+HEAD: c724ac9a68c240ae68efb4326362c0109467f05d
+sliced from: docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/arm-d.mjs  (span 3621 bytes, lines 43-130)
+files walked (arm D's own walk): 53
+pin TARGET LINES (population, arm D's unit of count): 47
+
+--- THE TWO KEYS ---
+  arm D, as written : const HISTORICAL_RE = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT|cited\s+as/i;
+  strict, one named alternative removed (`|cited\s+as`):
+                      const HISTORICAL_STRICT = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT/i;
+
+--- KNOWN POSITIVES ---
+  both keys match the `until <sha>` fixture                     : PASSED
+  both keys reject a block with no historical token             : PASSED
+  the two keys DISAGREE on a part-5-compliant LIVE pin          : PASSED
+    (arm D key matches it, strict key does not — this is the finding below)
+
+--- partition: UNWIRED (arm D as published)
+ 31  cross-file (basename rule)
+  7  port (context token)
+  6  in-file, resolves in range
+  3  in-file, PAST END
+
+--- partition: WIRED with arm D's own label key
+ 29  cross-file (basename rule)
+ 10  historical citation
+  5  port (context token)
+  3  in-file, PAST END
+
+--- partition: WIRED with the strict label key
+ 31  cross-file (basename rule)
+  5  port (context token)
+  5  historical citation
+  3  in-file, resolves in range
+  3  in-file, PAST END
+
+rows moved OUT of a live bucket by arm D's own label key : 10 of 47
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1200   was [cross-file (basename rule)]   <- matched ONLY by the `cited as` alternative
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1223   was [cross-file (basename rule)]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:803` on :384 -> :803   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:970` on :384 -> :970   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:974` on :384 -> :974   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :605   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :606   was [in-file, resolves in range]
+
+rows moved OUT of a live bucket by the STRICT label key   : 5 of 47
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :605   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :606   was [in-file, resolves in range]
+
+rows the arm-D key calls historical that the strict key does NOT: 5
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1200
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1223
+    scripts/probe-recall-tool.mjs `:803` on :384 -> :803
+    scripts/probe-recall-tool.mjs `:970` on :384 -> :970
+    scripts/probe-recall-tool.mjs `:974` on :384 -> :974
+
+================ PREDICATE ================
+MISS    P7 wiring the bucket moves EXACTLY 5 rows out of the live buckets — moved 10 under arm D's own key, 5 under the strict key
+
+--- the 5 rows P7 was keyed on: every pin in the file the 12-24 cure touched
+    `:605-606` on :371 -> :605   unwired [port (context token)]  loose=true strict=true
+    `:605-606` on :371 -> :606   unwired [port (context token)]  loose=true strict=true
+    `:253` on :575 -> :253   unwired [in-file, resolves in range]  loose=true strict=true
+    `:605-606` on :578 -> :605   unwired [in-file, resolves in range]  loose=true strict=true
+    `:605-606` on :578 -> :606   unwired [in-file, resolves in range]  loose=true strict=true
+
+NOT CHECKED: whether any of these pins is actually stale (grading a pin means reading its
+  sentence; this arm reads none), and whether a historical label is TRUE. Arm D's population
+  is carried unchanged, so any defect in it is carried too.

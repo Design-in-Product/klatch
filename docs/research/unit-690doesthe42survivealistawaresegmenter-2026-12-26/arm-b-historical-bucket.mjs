@@ -103,6 +103,31 @@ if (!SRC_HISTORICAL.includes(DROPPED))
 const SRC_STRICT = SRC_HISTORICAL.replace(DROPPED, '').replace('HISTORICAL_RE', 'HISTORICAL_STRICT')
 const HISTORICAL_STRICT = new Function(`${SRC_STRICT}\n return HISTORICAL_STRICT`)()
 
+// --------------------------------------------------------------- the third key
+// POST-HOC AND LABELLED SO. Written AFTER the two keys above were driven, because the drive
+// plus a HAND READ of the five rows they disagree on showed BOTH are wrong, in opposite
+// directions, and neither direction was predictable from the regexes alone:
+//
+//   * `scripts/probe-recall-tool.mjs` :803/:970/:974 — the arm-D key calls them historical.
+//     Read by hand at `scripts/probe-recall-tool.mjs:384` at `c724ac9a`, the citing sentence
+//     is `` `grep -n "arm's premise"` returns three hits in two arms — `:803`/`N1` and
+//     `:970`+`:974`/`Q` ``. Those are LIVE in-file pins. The `cited as` that matched is
+//     elsewhere in the same long docblock — arm D's declared `blockAround` limit (the pin's
+//     whole contiguous comment block) doing exactly what it says. OVER-MATCH, and part 5
+//     making `cited as` the prescribed live spelling can only grow it.
+//   * `scripts/geometry-marking-before-seed.mjs` :1200/:1223 — the strict key calls them live.
+//     Read by hand at `scripts/geometry-marking-before-seed.mjs:13` at `c724ac9a`, the
+//     sentence is `` cited as `:1200-1223` until 2026-08-25, stale by 22 lines when written ``.
+//     That is as explicit a retirement as the tree contains. UNDER-MATCH, because the strict
+//     key's `until` clause admits only a SHA and this one is retired against a DATE.
+//
+// So the cure is two named changes, not one: drop `cited as` as a standalone alternative
+// (part 5 took it), and widen the `until` clause to a date as well as a sha. Built here with
+// its own known positive in both directions, driven alongside, and PROPOSED rather than
+// installed anywhere. [[feedback_a_guard_you_add_can_kill_an_older_instrument]]
+const HISTORICAL_CURED = /until\s+(?:`?[0-9a-f]{7,40}`?|\d{4}-\d{2}-\d{2})|graded\s+CORRECT/i
+const SRC_CURED = `const HISTORICAL_RE = ${HISTORICAL_CURED};`
+
 // ------------------------------------------------- known positive, both directions
 
 const KP_HIST = ' * cited as `:605-606` until `626f973d`, when the docblock was rewritten'
@@ -123,6 +148,19 @@ if (!splitsOk)
     'KP FAILED (separating direction) — the two keys must disagree on a part-5-compliant LIVE pin; ' +
       `armD=${HISTORICAL_RE.test(KP_PART5_LIVE)} strict=${HISTORICAL_STRICT.test(KP_PART5_LIVE)}`,
   )
+// KP for the CURED key, both directions, plus the two fixtures that separate it from each of
+// the other keys. A cure that is only asserted on the cases it was written for is a tautology.
+const KP_UNTIL_DATE = ' * cited as `:1200-1223` until 2026-08-25, stale by 22 lines when written'
+if (!HISTORICAL_CURED.test(KP_UNTIL_DATE))
+  die('KP FAILED (cured key) — did not match the `until <date>` fixture it was written for.')
+if (HISTORICAL_STRICT.test(KP_UNTIL_DATE))
+  die('KP FAILED (cured key) — the strict key already matches `until <date>`, so the widening is a no-op and the figures cannot separate them.')
+if (HISTORICAL_CURED.test(KP_PART5_LIVE))
+  die('KP FAILED (cured key) — matched a part-5-compliant LIVE pin; the `cited as` drop did not take.')
+if (HISTORICAL_CURED.test(KP_LIVE))
+  die('KP FAILED (cured key) — matched a block with no historical token at all.')
+if (!HISTORICAL_CURED.test(KP_HIST))
+  die('KP FAILED (cured key) — lost the `until <sha>` case the other keys both hold.')
 
 // ------------------------------------------------- re-partition
 
@@ -146,6 +184,18 @@ if (builtStrict.rows.length !== rows.length)
 
 const strictHistorical = builtStrict.rows.map((r) => r.historical)
 
+const builtCured = new Function(
+  'fs',
+  'path',
+  'REPO',
+  'stripSource',
+  `${SPAN.replace(SRC_HISTORICAL, SRC_CURED)}
+   return { rows }`,
+)(fs, path, REPO, stripSource)
+if (builtCured.rows.length !== rows.length)
+  die(`SUBSTITUTION CHANGED THE POPULATION (cured) — ${rows.length} -> ${builtCured.rows.length}.`)
+const curedHistorical = builtCured.rows.map((r) => r.historical)
+
 const table = rows.map((r, i) => ({
   rel: r.rel,
   text: r.text,
@@ -154,8 +204,10 @@ const table = rows.map((r, i) => ({
   unwired: r.newKind,
   histLoose: r.historical,
   histStrict: strictHistorical[i],
+  histCured: curedHistorical[i],
   wiredLoose: r.historical ? 'historical citation' : r.newKind,
   wiredStrict: strictHistorical[i] ? 'historical citation' : r.newKind,
+  wiredCured: curedHistorical[i] ? 'historical citation' : r.newKind,
 }))
 
 // ------------------------------------------------- report
@@ -174,12 +226,15 @@ L('--- THE TWO KEYS ---')
 L(`  arm D, as written : ${SRC_HISTORICAL}`)
 L(`  strict, one named alternative removed (\`${DROPPED}\`):`)
 L(`                      ${SRC_STRICT}`)
+L('  CURED (POST-HOC — written after the two above were driven and hand-read; see docblock):')
+L(`                      ${SRC_CURED}`)
 L('')
 L('--- KNOWN POSITIVES ---')
-L('  both keys match the `until <sha>` fixture                     : PASSED')
-L('  both keys reject a block with no historical token             : PASSED')
-L('  the two keys DISAGREE on a part-5-compliant LIVE pin          : PASSED')
-L('    (arm D key matches it, strict key does not — this is the finding below)')
+L('  all keys match the `until <sha>` fixture                      : PASSED')
+L('  all keys reject a block with no historical token              : PASSED')
+L('  arm-D and strict keys DISAGREE on a part-5-compliant LIVE pin : PASSED')
+L('  CURED key matches `until <date>` where strict does NOT        : PASSED')
+L('  CURED key rejects the part-5-compliant LIVE pin               : PASSED')
 L('')
 
 const tally = (field) => {
@@ -192,6 +247,7 @@ for (const [label, field] of [
   ['UNWIRED (arm D as published)', 'unwired'],
   ["WIRED with arm D's own label key", 'wiredLoose'],
   ['WIRED with the strict label key', 'wiredStrict'],
+  ['WIRED with the CURED label key (post-hoc)', 'wiredCured'],
 ]) {
   L(`--- partition: ${label}`)
   for (const [k, n] of tally(field)) L(`${String(n).padStart(3)}  ${k}`)
@@ -207,14 +263,70 @@ L('')
 L(`rows moved OUT of a live bucket by the STRICT label key   : ${movedStrict.length} of ${rows.length}`)
 for (const r of movedStrict) L(`    ${r.rel} ${r.text} on :${r.writtenOn} -> :${r.n}   was [${r.unwired}]`)
 L('')
+const movedCured = table.filter((r) => r.wiredCured !== r.unwired)
+L(`rows moved OUT of a live bucket by the CURED label key    : ${movedCured.length} of ${rows.length}`)
+for (const r of movedCured) L(`    ${r.rel} ${r.text} on :${r.writtenOn} -> :${r.n}   was [${r.unwired}]`)
+L('')
 const onlyLoose = table.filter((r) => r.histLoose && !r.histStrict)
 L(`rows the arm-D key calls historical that the strict key does NOT: ${onlyLoose.length}`)
-for (const r of onlyLoose) L(`    ${r.rel} ${r.text} on :${r.writtenOn} -> :${r.n}`)
+for (const r of onlyLoose)
+  L(`    ${r.rel} ${r.text} on :${r.writtenOn} -> :${r.n}   cured key: ${r.histCured ? 'HISTORICAL' : 'live'}`)
+L('')
+// ---------------------------------------------------------- hand grades
+// Every block on which ANY TWO of the three keys disagree was read BY HAND this fire, off
+// live source, and the verdict is recorded here with the fragment it was read from, so a
+// later reader regrades the sentence rather than trusting the word "hand-graded".
+// SUBSET, STATED: 6 blocks / 13 target lines of the 47. The other 34 rows are NOT graded,
+// so what follows is a COUNT over a named subset and never a rate over the population.
+// [[feedback_a_rate_off_the_first_n_abandons_a_measurement]]
+const HAND = [
+  ['scripts/verify-harness-typecheck.mjs', 371, 'HISTORICAL', 'carried from unit-685 (hand-read 12-25), not re-read this fire'],
+  ['scripts/verify-harness-typecheck.mjs', 575, 'HISTORICAL', 'carried from unit-685 (hand-read 12-25), not re-read this fire'],
+  ['scripts/verify-harness-typecheck.mjs', 578, 'HISTORICAL', 'carried from unit-685 (hand-read 12-25), not re-read this fire'],
+  ['scripts/geometry-marking-before-seed.mjs', 13, 'HISTORICAL', 'cited as `:1200-1223` until 2026-08-25, stale by 22 lines when written'],
+  ['scripts/geometry-distance-arm.mjs', 43, 'HISTORICAL', 'cited as `:1226-1241` until 2026-08-25, already 4 lines stale when written'],
+  ['scripts/probe-scratch-server.mjs', 27, 'HISTORICAL', 'cited here as `:1047-1049` until 2026-08-25, stale by 26 lines already when written'],
+  ['scripts/probe-recall-tool.mjs', 384, 'LIVE', 'grep -n "arm\'s premise" returns three hits in two arms — `:803`/`N1` and `:970`+`:974`/`Q`'],
+  ['scripts/verify-expand-reachability.mjs', 45, 'LIVE', '(`:1218-1240`), reading the `put()` order and nothing else — the block\'s only `until <date>` is 15 lines up, about RECALL_MAX_CHARS'],
+]
+const handOf = new Map(HAND.map(([rel, on, verdict, why]) => [`${rel}@${on}`, { verdict, why }]))
+const graded = table.filter((r) => handOf.has(`${r.rel}@${r.writtenOn}`))
+if (graded.length === 0) die('HAND GRADE KEY DEAD — no row matched; the rel@writtenOn key is wrong.')
+
+L('--- hand grades (6 blocks / ' + graded.length + ' target lines of ' + rows.length + '; the other ' + (rows.length - graded.length) + ' are UNGRADED)')
+const score = (field) => {
+  let tp = 0, fp = 0, fn = 0
+  for (const r of graded) {
+    const want = handOf.get(`${r.rel}@${r.writtenOn}`).verdict === 'HISTORICAL'
+    if (r[field] && want) tp++
+    else if (r[field] && !want) fp++
+    else if (!r[field] && want) fn++
+  }
+  return { tp, fp, fn }
+}
+for (const [label, field] of [['armD', 'histLoose'], ['strict', 'histStrict'], ['cured', 'histCured']]) {
+  const s = score(field)
+  L(`    ${label.padEnd(7)} on the graded subset: correct-historical ${s.tp}, FALSE historical ${s.fp}, MISSED historical ${s.fn}`)
+}
+L('')
+for (const r of graded) {
+  const h = handOf.get(`${r.rel}@${r.writtenOn}`)
+  L(`    ${r.rel} ${r.text} -> :${r.n}  HAND=${h.verdict}  armD=${r.histLoose} strict=${r.histStrict} cured=${r.histCured}`)
+  L(`        read from: ${h.why}`)
+}
+L('')
+L('--- the three keys, disagreement table (the only rows where any two differ)')
+L('    row                                                              armD  strict  cured')
+for (const r of table.filter((r) => !(r.histLoose === r.histStrict && r.histStrict === r.histCured)))
+  L(`    ${`${r.rel} ${r.text} -> :${r.n}`.padEnd(64)} ${String(r.histLoose).padEnd(5)} ${String(r.histStrict).padEnd(6)} ${r.histCured}`)
 L('')
 
 L('================ PREDICATE ================')
 const p7 = movedLoose.length === 5
-L(`${p7 ? 'HIT   ' : 'MISS  '}  P7 wiring the bucket moves EXACTLY 5 rows out of the live buckets — moved ${movedLoose.length} under arm D's own key, ${movedStrict.length} under the strict key`)
+L(`${p7 ? 'HIT   ' : 'MISS  '}  P7 wiring the bucket moves EXACTLY 5 rows out of the live buckets — moved ${movedLoose.length} under arm D's own key, ${movedStrict.length} under the strict key, ${movedCured.length} under the cured key (post-hoc)`)
+L('        P7 is graded on arm D\'s OWN key, which is the key §8 routed. It MISSES there.')
+L('        The strict key reproduces the 5 by DROPPING a case the hand-read shows is real,')
+L('        so a 5 from it would be the right number for the wrong reason.')
 L('')
 L('--- the 5 rows P7 was keyed on: every pin in the file the 12-24 cure touched')
 for (const r of table.filter((r) => r.rel.endsWith('verify-harness-typecheck.mjs')))

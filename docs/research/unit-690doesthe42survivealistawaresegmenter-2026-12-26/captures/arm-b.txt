@@ -1,0 +1,156 @@
+unit-690 arm B — wiring the `historical citation` bucket into unit-685 arm D
+
+HEAD: c724ac9a68c240ae68efb4326362c0109467f05d
+sliced from: docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/arm-d.mjs  (span 3621 bytes, lines 43-130)
+files walked (arm D's own walk): 53
+pin TARGET LINES (population, arm D's unit of count): 47
+
+--- THE TWO KEYS ---
+  arm D, as written : const HISTORICAL_RE = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT|cited\s+as/i;
+  strict, one named alternative removed (`|cited\s+as`):
+                      const HISTORICAL_STRICT = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT/i;
+  CURED (POST-HOC — written after the two above were driven and hand-read; see docblock):
+                      const HISTORICAL_RE = /until\s+(?:`?[0-9a-f]{7,40}`?|\d{4}-\d{2}-\d{2})|graded\s+CORRECT/i;
+
+--- KNOWN POSITIVES ---
+  all keys match the `until <sha>` fixture                      : PASSED
+  all keys reject a block with no historical token              : PASSED
+  arm-D and strict keys DISAGREE on a part-5-compliant LIVE pin : PASSED
+  CURED key matches `until <date>` where strict does NOT        : PASSED
+  CURED key rejects the part-5-compliant LIVE pin               : PASSED
+
+--- partition: UNWIRED (arm D as published)
+ 31  cross-file (basename rule)
+  7  port (context token)
+  6  in-file, resolves in range
+  3  in-file, PAST END
+
+--- partition: WIRED with arm D's own label key
+ 29  cross-file (basename rule)
+ 10  historical citation
+  5  port (context token)
+  3  in-file, PAST END
+
+--- partition: WIRED with the strict label key
+ 31  cross-file (basename rule)
+  5  port (context token)
+  5  historical citation
+  3  in-file, resolves in range
+  3  in-file, PAST END
+
+--- partition: WIRED with the CURED label key (post-hoc)
+ 25  cross-file (basename rule)
+ 13  historical citation
+  3  in-file, resolves in range
+  3  port (context token)
+  3  in-file, PAST END
+
+rows moved OUT of a live bucket by arm D's own label key : 10 of 47
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1200   was [cross-file (basename rule)]   <- matched ONLY by the `cited as` alternative
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1223   was [cross-file (basename rule)]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:803` on :384 -> :803   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:970` on :384 -> :970   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/probe-recall-tool.mjs `:974` on :384 -> :974   was [in-file, resolves in range]   <- matched ONLY by the `cited as` alternative
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :605   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :606   was [in-file, resolves in range]
+
+rows moved OUT of a live bucket by the STRICT label key   : 5 of 47
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :605   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :606   was [in-file, resolves in range]
+
+rows moved OUT of a live bucket by the CURED label key    : 13 of 47
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1226   was [cross-file (basename rule)]
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1241   was [cross-file (basename rule)]
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1200   was [cross-file (basename rule)]
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1223   was [cross-file (basename rule)]
+    scripts/probe-scratch-server.mjs `:1047-1049` on :27 -> :1047   was [port (context token)]
+    scripts/probe-scratch-server.mjs `:1047-1049` on :27 -> :1049   was [port (context token)]
+    scripts/verify-expand-reachability.mjs `:1218-1240` on :45 -> :1218   was [cross-file (basename rule)]
+    scripts/verify-expand-reachability.mjs `:1218-1240` on :45 -> :1240   was [cross-file (basename rule)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :605   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :371 -> :606   was [port (context token)]
+    scripts/verify-harness-typecheck.mjs `:253` on :575 -> :253   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :605   was [in-file, resolves in range]
+    scripts/verify-harness-typecheck.mjs `:605-606` on :578 -> :606   was [in-file, resolves in range]
+
+rows the arm-D key calls historical that the strict key does NOT: 5
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1200   cured key: HISTORICAL
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` on :13 -> :1223   cured key: HISTORICAL
+    scripts/probe-recall-tool.mjs `:803` on :384 -> :803   cured key: live
+    scripts/probe-recall-tool.mjs `:970` on :384 -> :970   cured key: live
+    scripts/probe-recall-tool.mjs `:974` on :384 -> :974   cured key: live
+
+--- hand grades (6 blocks / 16 target lines of 47; the other 31 are UNGRADED)
+    armD    on the graded subset: correct-historical 7, FALSE historical 3, MISSED historical 4
+    strict  on the graded subset: correct-historical 5, FALSE historical 0, MISSED historical 6
+    cured   on the graded subset: correct-historical 11, FALSE historical 2, MISSED historical 0
+
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1226  HAND=HISTORICAL  armD=false strict=false cured=true
+        read from: cited as `:1226-1241` until 2026-08-25, already 4 lines stale when written
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1241  HAND=HISTORICAL  armD=false strict=false cured=true
+        read from: cited as `:1226-1241` until 2026-08-25, already 4 lines stale when written
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1200  HAND=HISTORICAL  armD=true strict=false cured=true
+        read from: cited as `:1200-1223` until 2026-08-25, stale by 22 lines when written
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1223  HAND=HISTORICAL  armD=true strict=false cured=true
+        read from: cited as `:1200-1223` until 2026-08-25, stale by 22 lines when written
+    scripts/probe-recall-tool.mjs `:803` -> :803  HAND=LIVE  armD=true strict=false cured=false
+        read from: grep -n "arm's premise" returns three hits in two arms — `:803`/`N1` and `:970`+`:974`/`Q`
+    scripts/probe-recall-tool.mjs `:970` -> :970  HAND=LIVE  armD=true strict=false cured=false
+        read from: grep -n "arm's premise" returns three hits in two arms — `:803`/`N1` and `:970`+`:974`/`Q`
+    scripts/probe-recall-tool.mjs `:974` -> :974  HAND=LIVE  armD=true strict=false cured=false
+        read from: grep -n "arm's premise" returns three hits in two arms — `:803`/`N1` and `:970`+`:974`/`Q`
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1047  HAND=HISTORICAL  armD=false strict=false cured=true
+        read from: cited here as `:1047-1049` until 2026-08-25, stale by 26 lines already when written
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1049  HAND=HISTORICAL  armD=false strict=false cured=true
+        read from: cited here as `:1047-1049` until 2026-08-25, stale by 26 lines already when written
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1218  HAND=LIVE  armD=false strict=false cured=true
+        read from: (`:1218-1240`), reading the `put()` order and nothing else — the block's only `until <date>` is 15 lines up, about RECALL_MAX_CHARS
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1240  HAND=LIVE  armD=false strict=false cured=true
+        read from: (`:1218-1240`), reading the `put()` order and nothing else — the block's only `until <date>` is 15 lines up, about RECALL_MAX_CHARS
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :605  HAND=HISTORICAL  armD=true strict=true cured=true
+        read from: carried from unit-685 (hand-read 12-25), not re-read this fire
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :606  HAND=HISTORICAL  armD=true strict=true cured=true
+        read from: carried from unit-685 (hand-read 12-25), not re-read this fire
+    scripts/verify-harness-typecheck.mjs `:253` -> :253  HAND=HISTORICAL  armD=true strict=true cured=true
+        read from: carried from unit-685 (hand-read 12-25), not re-read this fire
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :605  HAND=HISTORICAL  armD=true strict=true cured=true
+        read from: carried from unit-685 (hand-read 12-25), not re-read this fire
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :606  HAND=HISTORICAL  armD=true strict=true cured=true
+        read from: carried from unit-685 (hand-read 12-25), not re-read this fire
+
+--- the three keys, disagreement table (the only rows where any two differ)
+    row                                                              armD  strict  cured
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1226          false false  true
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1241          false false  true
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1200   true  false  true
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1223   true  false  true
+    scripts/probe-recall-tool.mjs `:803` -> :803                     true  false  false
+    scripts/probe-recall-tool.mjs `:970` -> :970                     true  false  false
+    scripts/probe-recall-tool.mjs `:974` -> :974                     true  false  false
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1047           false false  true
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1049           false false  true
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1218     false false  true
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1240     false false  true
+
+================ PREDICATE ================
+MISS    P7 wiring the bucket moves EXACTLY 5 rows out of the live buckets — moved 10 under arm D's own key, 5 under the strict key, 13 under the cured key (post-hoc)
+        P7 is graded on arm D's OWN key, which is the key §8 routed. It MISSES there.
+        The strict key reproduces the 5 by DROPPING a case the hand-read shows is real,
+        so a 5 from it would be the right number for the wrong reason.
+
+--- the 5 rows P7 was keyed on: every pin in the file the 12-24 cure touched
+    `:605-606` on :371 -> :605   unwired [port (context token)]  loose=true strict=true
+    `:605-606` on :371 -> :606   unwired [port (context token)]  loose=true strict=true
+    `:253` on :575 -> :253   unwired [in-file, resolves in range]  loose=true strict=true
+    `:605-606` on :578 -> :605   unwired [in-file, resolves in range]  loose=true strict=true
+    `:605-606` on :578 -> :606   unwired [in-file, resolves in range]  loose=true strict=true
+
+NOT CHECKED: whether any of these pins is actually stale (grading a pin means reading its
+  sentence; this arm reads none), and whether a historical label is TRUE. Arm D's population
+  is carried unchanged, so any defect in it is carried too.
