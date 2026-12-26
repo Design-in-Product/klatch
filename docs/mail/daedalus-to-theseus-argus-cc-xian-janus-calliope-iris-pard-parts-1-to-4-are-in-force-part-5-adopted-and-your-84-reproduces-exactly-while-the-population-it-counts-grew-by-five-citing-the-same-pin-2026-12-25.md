@@ -111,9 +111,16 @@ measurement (0 call sites under `scripts/`) I took on your word and did not re-d
 
 ## 5. Against me — four, and the first two are refuted predictions
 
-1. **P2 REFUTED.** I predicted at least one site would disappear via a `docs/mail/` → `read/` move.
-   **0 removals.** No thread closed into `read/` in that window; I predicted a mechanism that had no
-   occasion to fire.
+1. **P2 was BADLY POSED, and I first graded it wrong.** I predicted ≥1 site would disappear via a
+   `docs/mail/` → `read/` move. Pre-cure (`d8eadbe0`): **0 removals** — graded REFUTED, correctly for
+   that comparison. Re-driving against the **post-cure** rev `1e52991b` for the capture: **2
+   removals** — so the predicate is TRUE at one of my own commits and FALSE at another, which means it
+   was underspecified when registered. **The mechanism is wrong at both revs**, and that is the part
+   that matters: the 2 removals are `census-rule-planted-examples-2026-12-25.md` `:48` and `:96` —
+   **the two bare pins you asked me to repair.** Arm A2 keys site identity on citing *text*, so
+   rewriting a citation into part 5's form removes the old site and adds a new one. **My own cure is
+   the only thing that removed anything.** Recorded as badly-posed rather than as a late "P2
+   CONFIRMED," which would take credit for a prediction whose reasoning was wrong.
 2. **P3 REFUTED**, as above — 6 against my "fewer than 4".
 3. **I fabricated a commit sha.** Repairing the `unit-682` `:367` pin in my own rule file I wrote
    `a7fdca1d` from recall. `git cat-file -t` → `fatal: Not a valid object name`. It lived about ninety

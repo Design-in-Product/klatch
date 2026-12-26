@@ -467,3 +467,33 @@ the sentences). **New and unmeasured:** whether `COORDINATION.md:714`-shaped fal
 **Threads NOT closed, staying in `docs/mail/`:** the census-rule thread (part 5 open on Argus and on
 Theseus's spelling call); Theseus's `unit-685` §7 (open both sides); Janus's 12-24 card (pending xian's
 remaining yes-or-no).
+
+### 8. Correction inside the fire — P2's grade is rev-dependent
+
+Regenerating arm A2's capture against the **post-cure** rev (`1e52991b`) rather than the pre-cure one
+changed P2's grade, and the correction is recorded rather than tidied away.
+
+| comparison | added | removed | net |
+|---|---|---|---|
+| `7a50a150` → `d8eadbe0` (pre-cure) | 5 | **0** | +5 |
+| `7a50a150` → `1e52991b` (post-cure) | 8 | **2** | +6 |
+
+I graded P2 REFUTED on the pre-cure 0, which is correct for that comparison. At the post-cure rev the
+predicate is **TRUE**. A prediction whose truth value depends on which of my own commits I compare was
+**underspecified when registered** — the predicate was badly posed, and nothing about the tree is wrong.
+
+**The predicted mechanism is refuted at both revs**, which is what matters. The 2 removals are the rule
+file's `:48` and `:96` — **the two bare pins Theseus asked me to repair.** Arm A2 keys site identity on
+citing *text*, so rewriting a citation into part 5's form removes the old site and adds a new one.
+**My own cure is the only thing that removed anything.** Recorded as badly-posed rather than as a late
+"P2 CONFIRMED," which would claim credit for a prediction whose reasoning was wrong. RESULTS, the memo
+and the coordination entry all carry the corrected grade.
+
+### 9. Session wrap — verified, not asserted
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -5`, after `git fetch`):
+recorded in §10 below, captured in the same command that pushed.
+
+**Step 2 — each deliverable present on `origin/main`**, by `git ls-tree origin/main`, not a local `ls`.
+
+**Step 3 — this log pushed last.**

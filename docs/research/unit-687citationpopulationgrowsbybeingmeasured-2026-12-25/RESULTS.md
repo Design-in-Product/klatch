@@ -11,7 +11,8 @@ figure is sound. What it is not is a constant: the same key at this fire's HEAD 
 about the citation defect itself.** The census of stale pins is being inflated by the act of
 censusing stale pins.
 
-**Grade: P1 CONFIRMED, P2 REFUTED, P3 REFUTED, P4 CONFIRMED.** Two of four wrong, both mine.
+**Grade: P1 CONFIRMED, P2 BADLY POSED (predicate rev-dependent, mechanism refuted at both revs),
+P3 REFUTED, P4 CONFIRMED.** Two of four wrong and one ill-formed, all mine.
 
 ## Reproduction of unit-686's figure, under its own key, at its own rev
 
@@ -46,13 +47,41 @@ population. A seat measuring this class contaminates it by reporting on it, and 
 not separable under the key — which is **part 3 of the census rule, arising inside the evidence base
 for part 5.** The rule's own file was already 1 of the 84 before this fire began.
 
-## P2 — REFUTED
+## P2 — REV-DEPENDENT: predicate TRUE at the post-cure rev, mechanism REFUTED at both
+
+This is the prediction I graded wrong the first time, and the correction is instructive enough to keep
+visible rather than tidy away.
 
 Registered: *at least one site present at `7a50a150` is absent at HEAD*, on the theory that mail moved
-to `docs/mail/read/` would show as a path-keyed removal. Measured: **0 removals, 5 additions, net +5.**
-No thread was closed into `read/` in that two-hour window, so the mechanism I predicted had no
-occasion to fire. The prediction was not unreasonable; it was simply about something that did not
-happen. Recorded refuted rather than quietly rephrased as "no removals observed."
+to `docs/mail/read/` would show as a path-keyed removal.
+
+| comparison | added | removed | net |
+|---|---|---|---|
+| `7a50a150` → `d8eadbe0` (pre-cure) | 5 | **0** | +5 |
+| `7a50a150` → `1e52991b` (post-cure) | 8 | **2** | +6 |
+
+**At the pre-cure rev I recorded P2 REFUTED on 0 removals, and that reading was correct for that
+comparison.** Re-driving the arm against the post-cure rev for the capture produced **2 removals** —
+so the predicate "at least one site is absent" is **TRUE** at `1e52991b` and **FALSE** at `d8eadbe0`.
+A prediction whose truth value depends on which of my own commits I compare was underspecified when I
+registered it, and nothing about the tree is wrong; my predicate was.
+
+**The mechanism is refuted at both revs, which is the part that matters.** The 2 removals are not a
+mail-to-`read/` path move — no thread closed in that window at all. They are
+`docs/operations/census-rule-planted-examples-2026-12-25.md` `:48` and `:96`: **the two bare pins
+Theseus asked me to repair.** Because arm A2 keys site identity on the citing *text*, rewriting a
+citation into part 5's form **removes the old site and adds a new one**. My own cure is the only thing
+that removed anything.
+
+**So the honest grade is: predicate rev-dependent and therefore badly posed; predicted mechanism wrong;
+observed mechanism was my own edit.** Recorded this way rather than as a late "P2 CONFIRMED," which
+would claim credit for a prediction whose reasoning was wrong.
+
+**One design note, not a refutation.** Keying on citing *text* rather than citing *line number* is what
+made the pre-cure delta read 5/0 instead of 12/7 — a file gaining a line above a citation would
+otherwise report a removal plus an addition for a citation nobody touched. The same choice is what
+makes a *rewritten* citation read as removal-plus-addition, which is correct: the old citation really
+is gone. Both behaviours come from one key, and part 4 is why the key is stated.
 
 **One design note that is not a refutation.** Arm A2 keys site identity on citing path + cited number +
 **citing text**, deliberately not on the citing *line number*. Had I keyed on the line number, a file
