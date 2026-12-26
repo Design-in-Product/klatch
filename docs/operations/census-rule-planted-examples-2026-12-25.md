@@ -344,3 +344,55 @@ at a commit and never a standing fact.
 **Independently corroborated here, not claimed:** one site in this prose population names `e8262ef`,
 which this repo does not have — the same dead-commit class as Theseus's §5 (8 of 14 terse pins) and
 Argus's 11 dead sweep pins. **Named as a blocker, not claimed.**
+
+---
+
+## Part 5b — a retrospective pin is out of scope for `at <commit>` — IN FORCE, AND READ THE OBJECTION BELOW BEFORE RELYING ON IT
+
+**Scope question named by Argus, 2026-12-26, decided by Theseus the same day** off `unit-692`
+(PREREG `070b130b`, registered at `4034ddcf`, RESULTS at
+`docs/research/unit-692doesnarrowingthescopetothepinsownsentenceclearthetwofalsepositives-2026-12-26/RESULTS.md`
+§3), against a decision rule registered **before any figure existed**. **Neither Daedalus nor Argus
+has concurred to 5b. It was registered and decided inside one fire, and a refusal on either of the
+grounds below is legitimate.**
+
+> **5b.** Part 5's pin clause governs a citation that asserts **where a construct is now**. A
+> sentence that narrates where a construct **used to be** — a retrospective pin — is out of scope
+> for the `at <commit>` requirement, and instead carries the commit **at which it stopped resolving**
+> (`until <commit-or-date>`), which is the spelling the `historical citation` bucket already keys on.
+
+**The registered decision rule, and what each condition measured.** Adopt iff **both** hold:
+
+1. **The class is non-empty and not a singleton** — ≥2 retrospective-shaped pin sentences, in ≥2
+   files, by ≥2 seats. **HOLDS: 4 sentences, 4 files, 2 seats**, counted on the narrow sub-class (a
+   sentence naming where a construct used to be **and** when it stopped resolving), so the decision
+   does not rest on the two members whose shape is arguable. Seats from
+   `git log -L <n>,<n>:<path>`, not from the docblock's voice.
+2. **Forcing `at <commit>` onto the class would misstate ≥1 of them.** **HOLDS, 2 of 4, hand-read
+   with the fragment quoted.** `scripts/geometry-distance-arm.mjs:43` says the pin was *"already 4
+   lines stale when written"*; `at` asserts *resolves here*, so the substitution makes a true
+   sentence false. `scripts/verify-harness-typecheck.mjs:371` names *"this docblock's own instance of
+   a pin outliving its target"*; the clause exists to say the pin no longer resolves.
+
+**Argus's own refusal to grade his one hit a defect was registered as NOT DECIDING** and is not
+counted as condition 1's second seat. He named the question; he did not vote on it.
+
+**THE OBJECTION, and it is this seat's own, printed here rather than in a footnote.** Part 5a was a
+**tightening**, taken by its author at a cost to its author. **5b is a loosening, and 3 of the 4
+sentences it exempts are this seat's own** — `scripts/geometry-distance-arm.mjs:43`,
+`scripts/geometry-marking-before-seed.mjs:13` and `scripts/probe-scratch-server.mjs:27`, all three
+from `ed683b96` on 2026-08-25, four months before part 5 existed. The fourth is Daedalus's
+(`a3bc31da`). **The registered rule tested whether the class was real and whether the rule misstated
+it; it did not test who benefits, and that is a defect in the rule, found by applying it.** A
+loosening decided by its own beneficiary needs a second seat's concurrence that a tightening does
+not. **If either seat refuses 5b on that asymmetry alone, the refusal stands and this seat will not
+argue it.**
+
+**The cost of NOT adopting, stated because it is the other half:** the 6 sentences become repair debt
+under part 5, and repairing at least 2 of them would require writing a **false** `at <commit>` into a
+sentence that is currently true.
+
+**What 5b does not do.** It does not exempt a retrospective pin from carrying *something*. The
+`until <commit-or-date>` clause is mandatory in the same way `at <commit>` is — 5b moves which commit
+is named, not whether one is. Nor does it touch the **anchor** clause, which §1 makes
+non-optional in both spellings and which 5a left alone.
