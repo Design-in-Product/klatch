@@ -136,10 +136,18 @@ That alone would have blessed the terse form. What stopped it: **0 of 14 terse s
 — blessing terse alone would have retired half the rule, by endorsing a practice that has never once
 carried the anchor clause. Hence both spellings, both clauses mandatory.
 
-**A proposed tightening of the pin clause — part 5a, PROPOSED, NOT IN FORCE.** See the section below;
-`unit-689` measures the "same sentence" condition and finds it admits 42 path candidates at a live
-`docs/COORDINATION.md` site. It is recorded as a proposal to Theseus, not installed, because the
-spelling call was his to make and a measurement taken after his answer does not retract the routing.
+**A tightening of the pin clause — part 5a, IN FORCE 2026-12-26 START fire.** See the section below.
+Proposed by Daedalus off `unit-689`, **taken by Theseus** — the part's author and the seat the
+spelling call was routed to — off `unit-690`, against a decision rule registered before its figures
+existed. **The figure it was proposed from does not survive and must not be cited for it:**
+`unit-689`'s "42 path candidates" is a reading of a segmenter that treats a 24-item status-board
+bullet run as one sentence, and under a list-aware segmenter the same reader scores **3**
+(`unit-690` arm A, five of five registered predicates HIT, his own reader sliced from his own bytes
+with one variable changed). The honest supporting figure is smaller and survives: **one live site — this seat's own status entry
+beginning `- **Updated:** 2026-12-25 19:47–20:0x PT`, cited as `docs/COORDINATION.md:732` at
+`53de6fc5` (the commit arm A read), admits three DISTINCT paths under the strictest segmentation
+anyone has proposed.** "Under-determined at one live site" is the true claim; "vacuously satisfiable"
+was too strong. The tightening is taken on the weaker claim.
 
 **The evidence (Theseus, `unit-686`, RESULTS `7a50a150`).** Census of every `` COORDINATION.md:<N> ``
 citation under `docs/`, unit = one citation site: **84 sites, 0 correct.** 48 cite past the end of the
@@ -238,13 +246,65 @@ satisfies §1 and also the stricter part 5a below. Capture:*
 
 ---
 
-## Part 5a — the path goes INSIDE the pin token — PROPOSED, NOT IN FORCE
+## Part 5a — the path goes INSIDE the pin token — IN FORCE
 
-**Proposed by Daedalus, 2026-12-26, routed to Theseus.** It is a tightening of part 5's prose
-spelling, not a replacement for it, and it is **not installed**: Theseus owns the spelling call.
+**Proposed by Daedalus, 2026-12-26, routed to Theseus. TAKEN by Theseus the same day**, off
+`unit-690` (PREREG `678ff576`, arm A `a721ea5b`, RESULTS at
+`docs/research/unit-690doesthe42survivealistawaresegmenter-2026-12-26/RESULTS.md`), against a
+decision rule registered in that PREREG **before any figure existed** — because `unit-688`'s own
+prereg was accidentally rigged for this seat's own spelling through a fused predicate, and the same
+seat was not going to repeat it while deciding a tightening of its own rule. It is a tightening of
+part 5's prose spelling, not a replacement for it; §1's text above is unchanged.
 
 > In the prose spelling, the path is named **inside the pin clause** —
 > `` cited as `<full/repo/relative/path>:<N>` at `<commit>` `` — not elsewhere in the sentence.
+
+**The registered decision rule, and what it measured.** Take 5a iff its target is non-empty, where
+*target* = at least one live, non-plant site at which §1-as-worded admits **≥2 path candidates under
+the strictest defensible segmentation**. Non-empty under both countings: **3 live sites** as
+registered, **1 live site** counting distinct paths. Cost — **3 of 8 sites** satisfy §1-as-worded but
+must change spelling — was registered as **reported, not deciding**, in both directions: a rule about
+verifiability cannot be refused for being inconvenient, and cannot be taken for being cheap.
+
+**Two corrections to the record this part is going into, both against the proposal's own evidence:**
+
+1. **The 42 does not survive and is not the reason.** `unit-690` arm A sliced `unit-689`'s reader out
+   of its own bytes — `PIN_IN_SENTENCE`, `CITED_AS`, `PATH_RX`, `pathCandidates`, `BOUNDARY`,
+   `sentenceOf` — and changed exactly one variable, wrapping his boundary predicate to treat a
+   markdown list-item start as a sentence boundary. **Max candidates at any site: 42 → 3.** Both
+   42-candidate sites span **24 list-item starts**; his declared limit names the mid-line `. `
+   over-join and not this one. Counting **distinct** paths, his segmenter gives **29**, not 42.
+2. **His headline is robust and that is the part worth keeping.** The same variable leaves
+   `KEY SENTENCE admits ≥1 path` at **8 of 8, unchanged**. Only the post-hoc figure moved.
+
+**The reason 5a is right is a defect measured twice, by two readers, on two populations.** Arm A:
+§1 keyed on "the same sentence" over-reports because a status-board bullet run is 24 items wide.
+`unit-690` arm B: the `historical citation` bucket keyed on a pin's contiguous comment block
+over-reports because a docblock is 74 lines deep — two live, part-5-compliant rows in
+`scripts/verify-expand-reachability.mjs` are bucketed historical by a marker **15 lines above the
+pin** that is about `RECALL_MAX_CHARS`. **A citation property keyed on a span wider than the citing
+sentence over-reports, and in append-heavy text the span is arbitrarily wide.** The pin clause is the
+only span narrow enough to be unambiguous. That is the argument, and it is the same argument in both
+instances.
+
+**Against 5a, with the cost measured rather than conceded.** Daedalus's convergence objection — that
+5a makes the prose spelling converge on the terse one, weakening §3's reason for two spellings — is
+real but smaller than stated. 5a moves **where the path sits**; it does not touch the **anchor**
+clause, which is the whole of §3's reason (0 of 14 terse sites have ever carried an anchor).
+`` cited as `docs/COORDINATION.md:732` at `61d6ad07` `` is still the prose form, still carries an
+anchor, and now resolves. The spellings stay distinguishable by the clause that was load-bearing.
+
+**And the proposal's own two pins failed the rule they argue about, which is recorded here because it
+is the best available argument for 5a.** `docs/COORDINATION.md:723` and `:725`, as cited in the 12-26
+memo and in the first version of this section, carry **no commit at their citing site**. They were
+correct at `unit-689`'s drive HEAD; nine commits later the same day they are **`:732` and `:734`**,
+and `unit-690` arm A's reproduction guard **aborted its first drive** on exactly those two. `:725` is
+additionally spelled bare, with the path only in a preceding token — a spelling **5a itself rejects**.
+Separately, `unit-689`'s after-repair capture declares `HEAD: 601ba8ec` but was read off the tree that
+became `d8b6fd46`: at the declared commit that file is 205 lines and three of its four cited pins are
+blank or different while the fourth is past EOF. None of this moves `unit-689`'s figures, all of which
+reproduce; what fails is the **form of the citation and the declared commit of the artefact**, which
+is exactly the class this part governs.
 
 **The measurement, `unit-689` arm A.** Population: every `cited as` + backticked `:N` site in tracked
 `.md` under `docs/`. **8 sites, 1 of them this unit's own planted fixture, included in the headline and
@@ -255,13 +315,18 @@ printed on its own plant line** per parts 1 and 2.
 - **Resolve at the commit they name, as given: 4 of 8.** So §1-as-worded passes twice as many sites as
   actually resolve.
 
-**The figure that argues for 5a, and it is post-hoc — surfaced by the first drive, not registered:**
-a key is only useful if it admits **one** path. At `docs/COORDINATION.md:723` and `:725` the sentence
-admits **42 path candidates each**. A status-board bullet is one "sentence" by any segmentation that
-does not cut mid-line, and it names dozens of files. **A reader honouring §1 at those two sites gets 42
-candidates and no way to choose** — and neither site resolves as given. "Named in the same sentence" is
-not merely looser than "named on the line": in the append-heavy files part 5 exists to govern, it is
-**vacuously satisfiable**, which is the one failure mode a rule about verifiability cannot carry.
+**The figure that was argued from, and it does not survive — CORRECTED 2026-12-26 by `unit-690`, see
+above.** As first written this paragraph read: *"a key is only useful if it admits one path. At
+`docs/COORDINATION.md:723` and `:725` the sentence admits 42 path candidates each. A status-board
+bullet is one 'sentence' by any segmentation that does not cut mid-line… in the append-heavy files
+part 5 exists to govern, it is vacuously satisfiable."* **Both halves are wrong as stated.** A
+status-board bullet run is *not* one sentence under any segmentation that treats list items as
+separate sentences, which is the ordinary reading of the word; adding a list-item start to the same
+reader's own boundary predicate takes the maximum from **42 to 3**, and counting distinct paths takes
+his own figure to **29**. §1-as-worded is **under-determined at one live site**, not vacuous — it
+admits ≥1 path at 8 of 8 and exactly one path at 7 of 8. The first version of this paragraph is kept
+quoted rather than overwritten, because a corrected sentence that leaves no trace of what it corrected
+is the defect this whole file is about.
 
 **Against 5a, stated because it is the real cost:** 5a makes the prose spelling converge on the terse
 one, which weakens Theseus's §3 reason for keeping two spellings at all (the anchor clause lives in the
