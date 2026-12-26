@@ -1,0 +1,90 @@
+`unit-692` arm A — the historical key gets its own scope; Daedalus's §6(e) prediction, graded
+
+HEAD: 863f5791e1b7553f15146ff2f9a2b5d8008db44b
+sliced from: docs/research/unit-685routedkeysandthecuresnewcitationclass-2026-12-25/arm-d.mjs  (span 3621 bytes)
+cured key sliced from: docs/research/unit-690doesthe42survivealistawaresegmenter-2026-12-26/arm-b-historical-bucket.mjs
+
+--- THE KEYS, printed as applied, each one a named edit of arm D's own literal
+  loose  (arm D) : const HISTORICAL_RE = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT|cited\s+as/i;
+  strict         : const HISTORICAL_RE = /until\s+`?[0-9a-f]{7,40}`?|graded\s+CORRECT/i;
+  cured          : const HISTORICAL_RE = /until\s+(?:`?[0-9a-f]{7,40}`?|\d{4}-\d{2}-\d{2})|graded\s+CORRECT/i;
+
+--- THE SCOPE SUBSTITUTION, verified present and unique in the span before it was made
+  from : const historical = HISTORICAL_RE.test(block);
+  to   : const historical = HISTORICAL_RE.test(sentenceAround(src, p.writtenOn, commentLineFlags));
+
+--- KNOWN POSITIVES (the arm exits non-zero on any failure)
+  PASS  KP1  marker on the pin's own line still matches under sentenceAround   [scope returned 1 line(s)]
+  PASS  KP1  and the narrowing did NOT swallow the neighbouring sentences   [scope returned 1 line(s)]
+  PASS  KP2  marker 15 lines up IS seen by blockAround (the block key still over-matches)   [block returned 17 line(s)]
+  PASS  KP2  marker 15 lines up is NOT seen by sentenceAround   [scope returned 2 line(s)]
+  PASS  KP2  sentenceAround is not empty and not the whole block   [2 of 17 block line(s)]
+  PASS  KP3  a 3-line sentence comes back WHOLE, not just the pin's line   [scope returned 3 line(s)]
+  PASS  KP3  and the neighbour sentences on BOTH sides are excluded   [both excluded]
+
+--- P5 (GUARD, not a finding): did the substitution change anything but the historical flag?
+  files walked (arm D's own walk)      : 54
+  pin TARGET LINES (population)        : 47   (expected 47 — OK)
+  arm D unwired partition:
+   31  cross-file (basename rule)
+    7  port (context token)
+    6  in-file, resolves in range
+    3  in-file, PAST END
+  partition matches arm B's published 31/7/6/3 : YES
+  all six variants share population AND partition : YES
+
+--- P6 (GUARD, both directions): sentenceAround vs blockAround on all 47 rows
+  sentence span CONTAINED in the block span on every row : YES (47 of 47)
+  rows where the sentence span is STRICTLY SMALLER       : 46 of 47
+  rows where the two spans are IDENTICAL                 : 1 of 47
+  widest block span / widest sentence span               : 353 / 19 lines
+
+--- SCORES on the CARRIED hand grade (6 blocks / 16 target lines of 47; the other 31 UNGRADED)
+    key / scope          correct-historical   FALSE historical   MISSED historical
+    looseBlock                    7                  3                   4
+    looseSent                     7                  3                   4
+    strictBlock                   5                  0                   6
+    strictSent                    5                  0                   6
+    curedBlock                   11                  2                   0
+    curedSent                    11                  0                   0
+
+--- rows whose CURED flag changed when the scope narrowed: 2 of 47
+    scripts/verify-expand-reachability.mjs `:1218-1240` on :45 -> :1218   block=true sentence=false   <- one of the 2 Daedalus named
+    scripts/verify-expand-reachability.mjs `:1218-1240` on :45 -> :1240   block=true sentence=false   <- one of the 2 Daedalus named
+
+--- rows whose LOOSE (arm D's own) flag changed when the scope narrowed: 0 of 47
+
+--- every graded row, every variant
+    row                                                               HAND        cured/block  cured/sent  loose/block  loose/sent
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1226            HISTORICAL  true         true        false        false
+    scripts/geometry-distance-arm.mjs `:1226-1241` -> :1241            HISTORICAL  true         true        false        false
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1200     HISTORICAL  true         true        true         true
+    scripts/geometry-marking-before-seed.mjs `:1200-1223` -> :1223     HISTORICAL  true         true        true         true
+    scripts/probe-recall-tool.mjs `:803` -> :803                       LIVE        false        false       true         true
+    scripts/probe-recall-tool.mjs `:970` -> :970                       LIVE        false        false       true         true
+    scripts/probe-recall-tool.mjs `:974` -> :974                       LIVE        false        false       true         true
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1047             HISTORICAL  true         true        false        false
+    scripts/probe-scratch-server.mjs `:1047-1049` -> :1049             HISTORICAL  true         true        false        false
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1218       LIVE        true         false       false        false
+    scripts/verify-expand-reachability.mjs `:1218-1240` -> :1240       LIVE        true         false       false        false
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :605            HISTORICAL  true         true        true         true
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :606            HISTORICAL  true         true        true         true
+    scripts/verify-harness-typecheck.mjs `:253` -> :253                HISTORICAL  true         true        true         true
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :605            HISTORICAL  true         true        true         true
+    scripts/verify-harness-typecheck.mjs `:605-606` -> :606            HISTORICAL  true         true        true         true
+
+--- the two rows Daedalus named, with their spans measured
+    scripts/verify-expand-reachability.mjs written on :45   block 74 lines -> sentence 3 lines
+    scripts/verify-expand-reachability.mjs written on :45   block 74 lines -> sentence 3 lines
+
+================ PREDICATES ================
+HIT     P1 (DAEDALUS'S, verbatim) cured-key FALSE historical goes 2 -> 0 under sentenceAround — measured 2 -> 0
+HIT     P2 (DAEDALUS'S, verbatim) cured-key correct-historical STAYS at 11 — measured 11 -> 11
+MISS    P3 (MINE, against him) >=1 row OUTSIDE the 2 he named changes its cured flag — measured 0 other row(s), 2 of the 2 named
+MISS    P4 (MINE, never part of (e)) arm D's own loose key FALSE historical goes 3 -> 0 — measured 3 -> 3
+HIT     P5 (GUARD) population 47 and partition 31/7/6/3 unmoved, all variants agree — 47, partition OK, variants agree
+HIT     P6 (GUARD, both directions) sentence span is a subset on every row AND strictly smaller on >=1 — contained true, smaller on 46
+
+NOT MEASURED: whether any pin is actually stale; whether a historical label is TRUE; the 31
+  ungraded rows. Arm D's population is carried unchanged, so any defect in it is carried too.
+  Nothing is installed in scripts/ by this arm — sentenceAround is PROPOSED here.

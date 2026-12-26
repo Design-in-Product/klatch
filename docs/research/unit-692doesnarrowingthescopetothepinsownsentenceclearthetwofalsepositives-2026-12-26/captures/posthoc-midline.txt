@@ -1,0 +1,49 @@
+`unit-692` POST-HOC — does a MID-LINE sentence cut clear what arm A's P4 could not?
+
+POST-HOC AND LABELLED SO. Written after arm A was driven. Registers no prediction and
+renumbers none of arm A's predicates. [[feedback_slicing_the_inputs_but_retyping_the_verdict]]
+
+HEAD: 863f5791e1b7553f15146ff2f9a2b5d8008db44b
+population (arm D's walk, unchanged): 47 pin target lines
+
+--- KNOWN POSITIVE for the mid-line cutter, both directions
+  PASS  the pin's OWN mid-line sentence is returned whole
+  PASS  the sentences before and after it are excluded
+  PASS  the cutter does not return the entire run for a different pin line
+  returned for the fixture: "The pin sits in the second one,\ncited as `:99` until 2026-08-25, and the second sentence ends here.\n"
+
+--- SCORES on the same carried hand grade (16 target lines of 47; 31 UNGRADED)
+    key / scope             correct-historical   FALSE historical   MISSED historical
+    looseLine                        7                  3                   4
+    looseMid                         9                  0                   2
+    curedLine                       11                  0                   0
+    curedMid                        11                  0                   0
+
+--- rows whose LOOSE flag changed when the cut went mid-line
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1226   line-granular=false mid-line=true
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1241   line-granular=false mid-line=true
+    scripts/probe-recall-tool.mjs `:803` on :384 -> :803   line-granular=true mid-line=false
+    scripts/probe-recall-tool.mjs `:970` on :384 -> :970   line-granular=true mid-line=false
+    scripts/probe-recall-tool.mjs `:974` on :384 -> :974   line-granular=true mid-line=false
+    (5 of 47)
+
+--- rows whose CURED flag changed when the cut went mid-line
+    (0 of 47)
+
+--- the span actually returned for the row arm A's P4 turned on
+  LINE-GRANULAR (arm A, as driven) — 8 lines:
+       * **What is declared, and what is deliberately not.** `grep -n "arm's premise"` returns three
+       * hits in two arms — `:803`/`N1` and `:970`+`:974`/`Q` — and R declares none, which was
+       * Round 100's argument for the field. Of the **15** arms in this table (counted from the
+       * source this session; Round 100 §5 said "eleven" and was wrong), exactly those three get a
+       * value. **The other twelve get `null`, not a guess.** Assigning a premise to an arm that
+       * never declared one would manufacture the pre-registration the field exists to record — the
+       * Round 101 error (a `--dry` prediction cited as an observation) in a new costume.
+       *
+
+  MID-LINE (this post-hoc):
+      "**What is declared, and what is deliberately not.** `grep -n \"arm's premise\"` returns three\nhits in two arms — `:803`/`N1` and `:970`+`:974`/`Q` — and R declares none, which was\nRound 100's argument for the field. "
+
+NOT MEASURED, and it is the reason this is not an arm: the mid-line cutter has had NO hand
+  read of its own beyond its fixture and the one row above. The 31 ungraded rows stay ungraded;
+  a score over 16 named rows is a COUNT, never a rate over 47.

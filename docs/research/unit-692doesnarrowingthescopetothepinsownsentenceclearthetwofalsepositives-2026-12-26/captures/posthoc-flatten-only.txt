@@ -1,0 +1,37 @@
+`unit-692` POST-HOC 2 — separating the mid-line CUT from the marker-stripped FLATTENING
+
+POST-HOC AND LABELLED SO. Registers nothing. Exists because the first post-hoc bundled two
+changes and credited both to the cut. [[feedback_one_cannot_grade_a_seam_and_a_write_path]]
+
+HEAD: 863f5791e1b7553f15146ff2f9a2b5d8008db44b
+population: 47 pin target lines (arm D's walk, unchanged)
+
+--- KNOWN POSITIVE, both directions, on the wrap blindness itself
+  PASS  a `cited` / `as` wrapped across a ` * ` marker is INVISIBLE on raw lines
+  PASS  the same text IS visible once the markers are stripped
+  PASS  stripping does not make a marker-free block match
+
+--- SCORES, same carried hand grade (16 of 47; 31 UNGRADED)
+    key / scope          correct-historical   FALSE historical   MISSED historical
+    looseRaw                      7                  3                   4
+    looseFlat                     9                  3                   2
+    curedRaw                     11                  0                   0
+    curedFlat                    11                  0                   0
+
+--- rows whose LOOSE flag changed on FLATTENING ALONE (same span, markers stripped)
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1226   raw=false flat=true
+    scripts/geometry-distance-arm.mjs `:1226-1241` on :43 -> :1241   raw=false flat=true
+    (2 of 47)
+
+--- rows whose CURED flag changed on FLATTENING ALONE
+    (0 of 47)
+
+--- REACH: rows whose BLOCK carries a loose-key marker visible only after marker-stripping
+    2 of 47 pin target line(s)
+      scripts/geometry-distance-arm.mjs `:1226-1241` on :43
+
+WHAT THIS DOES AND DOES NOT ESTABLISH. It establishes that the +2 correct-historical rows in the
+  first post-hoc are the FLATTENING and not the mid-line cut, and that the −3 false positives are
+  the cut and not the flattening — the two are separable and now separated. It does NOT establish
+  that either is the right thing to do: the 31 ungraded rows stay ungraded, and the wrap-blindness
+  reach above is a count over blocks, not a grade of any pin.
