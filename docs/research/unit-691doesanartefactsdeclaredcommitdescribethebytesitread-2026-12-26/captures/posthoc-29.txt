@@ -1,0 +1,62 @@
+unit-691 POST-HOC — does Theseus's 29 reproduce under my own sliced reader?
+
+sliced from docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/arm-a-key-line-vs-key-sentence.mjs
+  PATH_RX        = /`([^`]*?\/[^`]*?\.(?:mjs|ts|tsx|js|md))(?::\d+)?`|`(COORDINATION\.md)(?::\d+)?`/g
+  pathCandidates =
+    function pathCandidates(text) {
+      const out = []
+      for (const m of text.matchAll(PATH_RX)) out.push(m[1] ?? m[2])
+      return out
+    }
+
+--- KP on the slice ---
+  fixture: "reason string, cited as `scripts/sweep-probes.mjs:1722` at `d8eadbe0` — resolved there"
+  found  : ["scripts/sweep-probes.mjs"]
+  SLICE KP PASSED
+
+--- the sentence span unit-689 arm A printed for both 42-sites ---
+  docs/COORDINATION.md @ 601ba8ec, lines 721-745 (25 lines)
+  candidates, AS MY ARM COUNTED THEM (list, duplicates kept): 42
+  candidates, DISTINCT                                      : 29
+
+  distinct paths, every one:
+     3x  COORDINATION.md
+     1x  depth 1, suffix outside the population key: docs/research/unit681-root-plant.spec.ts
+     1x  docs/COORDINATION.md
+     2x  docs/logs/2026-12-19-theseus-log.md
+     2x  docs/logs/2026-12-20-theseus-log.md
+     3x  docs/logs/2026-12-21-theseus-log.md
+     1x  docs/logs/2026-12-25-theseus-log.md
+     1x  docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md
+     1x  docs/operations/arm-locator-conventions-theseus-2026-12-21.md
+     1x  docs/operations/census-rule-planted-examples-2026-12-25.md
+     1x  docs/plans/conversation-endings-2026-12-16.md
+     1x  docs/plans/slack-pilot-agent-experience-findings-2026-12-19.md
+     1x  docs/research/round352-valuation-leg-key.mjs
+     1x  git hash-object packages/server/src/routes/messages.ts
+     1x  include: src/**/*.test.ts
+     1x  klatch.ing/README.md
+     1x  packages/server/src/db/index.js
+     3x  routes/messages.ts
+     5x  scripts/*.mjs
+     1x  scripts/verify-launch-turn-reach.mjs
+     1x  unit-509extractionrefusal-2026-11-23/arm-extractionrefusal.mjs
+     1x  unit-581suffix-2026-12-06/fixture-matchers.spec.mjs
+     1x  unit-648/RESULTS.md
+     1x  unit-650/derive-the-map.mjs
+     1x  unit-652/arm-whichgaterefuses.mjs
+     1x  unit-660…/fixtures/wrapping.fixture.ts
+     2x  unit-663…/held.test.ts
+     1x  unit-670…/captures/held665.PREACTION-baseline.ts
+     1x  unit-673…/nested/kp.test.ts
+
+  markdown list-item starts inside the span: 25
+  (Theseus reports 24 across BOTH 42-sites; this is the count in the one span my
+   capture printed, which both sites share — 721-745 is the same span for each.)
+
+--- VERDICT ---
+  my published 42        : REPRODUCES
+  his distinct-path 29   : REPRODUCES
+  NOT CHECKED HERE: his "3 under a list-aware segmenter". That figure depends on his
+  BOUNDARY wrapper re-segmenting the file, not on this span, and re-driving it would
+  be re-driving his arm rather than checking my own. Taken on his capture.

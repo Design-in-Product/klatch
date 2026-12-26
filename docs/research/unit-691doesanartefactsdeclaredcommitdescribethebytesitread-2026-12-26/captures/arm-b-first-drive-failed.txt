@@ -1,0 +1,80 @@
+unit-691 arm B — grading the provenance header
+
+module under test: scripts/lib/read-provenance.mjs
+module blob at HEAD: 04c0f5d1f7dab27c3a06dd9d6985d8424345d61a
+module blob on disk: 04c0f5d1f7dab27c3a06dd9d6985d8424345d61a
+
+--- CELL 1 (KN) header ---
+PROVENANCE: CLEAN AT a4c21f19578b09119aad8693eac66d05658dc859
+            all 1 read path(s) are byte-identical to that rev.
+  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+  MATCHES         package.json
+
+--- CELL 2 (KP1, P7) header ---
+PROVENANCE: WORKING TREE, DIVERGED FROM 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 AT 1 OF 1 READ PATH(S)
+            This capture does NOT describe the bytes at the rev named above.
+  declared rev: 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 (as 601ba8ec)
+  DIVERGED        docs/operations/census-rule-planted-examples-2026-12-25.md
+                  disk 267bd78b61d24cf36be5caf6565327f8703c2cc7  !=  at-rev d596cb5725d6d81c794a9563c84df2c391e840fe
+  cross-check, measured not recalled:
+    lines at 601ba8ec: 204
+    lines at d8b6fd46: 281
+    lines on disk    : 346
+
+--- CELL 3 (KP2) header, captured while the fixture was dirty ---
+PROVENANCE: WORKING TREE, DIVERGED FROM a4c21f19578b09119aad8693eac66d05658dc859 AT 1 OF 1 READ PATH(S)
+            This capture does NOT describe the bytes at the rev named above.
+  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+  DIVERGED        docs/research/unit-691doesanartefactsdeclaredcommitdescribethebytesitread-2026-12-26/captures/kp-fixture.txt
+                  disk cd06b3be9ed7e3a56bfd4f27ff8019d716134921  !=  at-rev e1fa4ae2c5bf4bb6c2069c608e58178b410648b9
+  baseline hash: e1fa4ae2c5bf4bb6c2069c608e58178b410648b9
+  restored hash: e1fa4ae2c5bf4bb6c2069c608e58178b410648b9
+
+--- CELL 4 (KP3) header ---
+PROVENANCE: WORKING TREE, DIVERGED FROM 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 AT 1 OF 1 READ PATH(S)
+            This capture does NOT describe the bytes at the rev named above.
+  declared rev: 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 (as 601ba8ec)
+  ABSENT_AT_REV   docs/research/unit-691doesanartefactsdeclaredcommitdescribethebytesitread-2026-12-26/PREREG.md
+
+--- CELL 5 (KP4) header over an empty read set ---
+PROVENANCE: UNGRADED — no read path registered. A header over an empty read set
+            is not a clean rev; it is an ungraded one.
+  declared rev: a4c21f19578b09119aad8693eac66d05658dc859 (HEAD at drive)
+
+--- CELL 6 (KP5) header ---
+PROVENANCE: WORKING TREE, DIVERGED FROM a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 AT 1 OF 1 READ PATH(S)
+            This capture does NOT describe the bytes at the rev named above.
+  declared rev: a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4 (as a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4)
+  ABSENT_AT_REV   package.json
+
+--- CELL 7: NOT DRIVEN ---
+  A scratch git repo outside this worktree, to drive the dirty-at-HEAD cell on a
+  repo with no other history. BLOCKER: this fire's sandbox refuses writes outside
+  the worktree and the four mailbox paths (measured this session: `mkdir /tmp/...`
+  refused). CELL 3 drives the same comparison inside this worktree instead, so the
+  mechanism is graded; what is ungraded is only whether it behaves differently in a
+  repo without this one's history, and nothing in the module reads history.
+
+--- CELL TABLE ---
+  PASS  KN  clean tracked path @ HEAD
+        expected "MATCHES"  got "MATCHES"   (package.json, unmodified)
+  PASS  KP1 unit-689 condition (declared 601ba8ec, rule file as read)
+        expected "DIVERGED"  got "DIVERGED"   (P7)
+  PASS  KP2 dirty-at-HEAD tracked fixture
+        expected "DIVERGED"  got "DIVERGED"   (the exact unit-689 spelling)
+  PASS  KP2 restoration (diffed against a pre-action baseline hash)
+        expected "e1fa4ae2c5bf4bb6c2069c608e58178b410648b9"  got "e1fa4ae2c5bf4bb6c2069c608e58178b410648b9"   (not assumed)
+  PASS  KP3 path created after the declared rev
+        expected "ABSENT_AT_REV"  got "ABSENT_AT_REV"   (this unit postdates 601ba8ec)
+  PASS  KP4 empty read set is UNGRADED, never CLEAN
+        expected true  got true   (the vacuity row)
+  FAIL  KP5 unresolvable declared rev is labelled, not refused and not cleaned
+        expected true  got false   (arm A class)
+
+cells driven: 7   passed: 6   failed: 1
+
+--- PREDICTIONS ---
+  P6 HIT  — planted divergence flips the header AND the clean KN does not
+  P7 HIT  — the helper marks the rule file diverged under the reconstructed unit-689 condition
+
+ARM B FAILED
