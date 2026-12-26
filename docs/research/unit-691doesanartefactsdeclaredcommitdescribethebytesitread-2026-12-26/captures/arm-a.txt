@@ -1,0 +1,101 @@
+unit-691 arm A — declared rev vs cited pins
+
+KEYS (printed so the narrowing is graded, not asserted):
+  DECLARED_RX (wide, from the census) = /^(.{0,40}?)\b(HEAD|head|rev|REV|revision|commit|COMMIT|sha|SHA|tree|at)\b([^\n:]{0,24}):[ \t]*`?([0-9a-f]{7,40})`?/
+  NARROW_RX   (what habit would write) = /^\s*HEAD: ([0-9a-f]{7,40})/
+  PIN_RX                               = /([A-Za-z0-9_][A-Za-z0-9_./+-]*\.(?:mjs|mts|ts|tsx|js|md|json|html|txt)):(\d+)\b/g
+  declared-rev line must fall in the first 25 lines
+
+drive rev (branch pointer, NOT a claim about any file read below): 8143b04d7012949ca6c98afb27336d8bf8ac4c48
+NOTE: every figure below is read from the WORKING TREE. This line is the branch
+      pointer and says nothing about the bytes read — which is this unit's subject.
+
+--- KNOWN POSITIVE (registered in PREREG; arm aborts if it fails) ---
+  member present: docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/captures/arm-a-after-repair.txt
+  declared rev  : 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 (line 3, kind COMMIT)
+  past-EOF pins : 1
+    docs/operations/census-rule-planted-examples-2026-12-25.md:223  — file is 204 line(s) at the declared rev
+  KP PASSED
+
+--- KNOWN NEGATIVE (registered; a clean pin must not report past-EOF) ---
+  clean member  : docs/research/unit-626reachreconstruction-2026-12-15/captures/POSTHOC2.out
+  declared rev  : 7626d0d1 (kind COMMIT)
+  pins in range : 103  past-EOF: 0
+  KN PASSED
+
+--- PLANT LINE (this unit's own directory, INCLUDED in the figures below) ---
+  own members: 0
+
+--- FIGURES ---
+tracked files under docs/research   : 6126
+POPULATION (declared rev in first 25 lines AND >=1 pin): 43
+  of which the NARROW `^HEAD: <sha>` key would have found: 18
+declared-rev object kind:
+      29 ABSENT
+       9 COMMIT
+       5 BLOB
+members with >=1 PAST-EOF pin at their declared rev: 1
+  ... excluding the unit-689 KP                    : 0
+members whose declared rev is a COMMIT and every pin resolves there: 3
+
+--- PAST-EOF MEMBERS (every one, no truncation) ---
+  docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/captures/arm-a-after-repair.txt
+    declared 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1 (COMMIT) at line 3; pins 12, in-range 10, path-absent 1, PAST-EOF 1
+      docs/operations/census-rule-planted-examples-2026-12-25.md:223  (file 204 line(s) there)
+
+--- NON-COMMIT / ABSENT DECLARED REVS (leg 2) ---
+count: 34
+  ABSENT  b3deca0b689b496b  docs/research/round389-instruments/his388-against-my-cure.out
+  ABSENT  d702bf54  docs/research/round389-instruments/his388-at-his-own-commit.out
+  ABSENT  a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4  docs/research/round401-instruments/census-the-branch-polarity-axis.out
+  ABSENT  a85b4a1131b60a1a9fd3cd54e08db7beef2f0aa4  docs/research/round401-instruments/control-pre-label-repair.out
+  ABSENT  070a4c0038fb9377b150c6bb15e6c9a3e8792c56  docs/research/round418-instruments/capability.out
+  ABSENT  6e9ba87e4b047d6f26e22f0847c266d7bdaa4aac  docs/research/round419-instruments/his418-driven-live.out
+  ABSENT  791acfb3ce32c1e958ada2c14a2c85ab657550e0  docs/research/round419-instruments/sec3-rekeyed.out
+  ABSENT  ee37abae  docs/research/round420-instruments/README.md
+  ABSENT  501710c38937637487892d84482a8c7458914c91  docs/research/round420-instruments/his-old-cell-is-keyed-on-head.out
+  ABSENT  255d9180  docs/research/round452-instruments/README.md
+  ABSENT  b0de039bd79f3fa30daba69353d2eeaf48c42a2e  docs/research/unit-464class-2026-11-02/drive1.enumerate.out
+  ABSENT  b0de039bd79f3fa30daba69353d2eeaf48c42a2e  docs/research/unit-464class-2026-11-02/drive2.enumerate.out
+  ABSENT  b0de039bd79f3fa30daba69353d2eeaf48c42a2e  docs/research/unit-464class-2026-11-02/drive3.enumerate.out
+  ABSENT  25b2e87178bf27ce7aea5d1559833adc33b6348a  docs/research/unit-464class-2026-11-02/drive4.classify.out
+  ABSENT  25b2e87178bf27ce7aea5d1559833adc33b6348a  docs/research/unit-464class-2026-11-02/drive5.classify-depth-curve.out
+  ABSENT  4094b2fd02aeb9be3b222535c2f7944cdef5e5fe  docs/research/unit-464class-2026-11-02/drive6.classify-docpin.out
+  ABSENT  820bc96c8fd9a6c7a74f41246d75326038a01f1d  docs/research/unit-464class-2026-11-02/drive7.post-commit-restability.out
+  ABSENT  87e34980203c  docs/research/unit-464dir-2026-11-02/drive1.slice.out
+  ABSENT  87e34980203c  docs/research/unit-464dir-2026-11-02/spans.12.txt
+  BLOB    0b2e193f2425517090d6e87f9e189e37e2539f5d  docs/research/unit-464outside-2026-11-03/drive2.depth2.out
+  BLOB    0b2e193f2425517090d6e87f9e189e37e2539f5d  docs/research/unit-464outside-2026-11-03/drive2.depth3.out
+  BLOB    0b2e193f2425517090d6e87f9e189e37e2539f5d  docs/research/unit-464outside-2026-11-03/drive2.depth5.out
+  BLOB    0b2e193f2425517090d6e87f9e189e37e2539f5d  docs/research/unit-464outside-2026-11-03/drive3.baseline-depth5.out
+  BLOB    0b2e193f2425517090d6e87f9e189e37e2539f5d  docs/research/unit-464outside-2026-11-03/drive4.cripple-invert-author.out
+  ABSENT  af90b4138af8271e49195cb695045aa8d1475d1e  docs/research/unit-464reach-2026-11-02/drive4b.v10-harness-still-green.out
+  ABSENT  6bd87f85  docs/research/unit-464v21map-2026-10-30/RESULTS.md
+  ABSENT  6b569a40  docs/research/unit-465plant-2026-11-10/screen-run-1.txt
+  ABSENT  256d76815fe67736c7b6321249668ee206b8a655  docs/research/unit-467rawjson-2026-11-16/drive2.armb.out
+  ABSENT  073e2edd  docs/research/unit-513consumernull-2026-11-24/PRE-REGISTRATION.md
+  ABSENT  74d68a30  docs/research/unit-514equalityconsumer-2026-11-24/PRE-REGISTRATION.md
+  ABSENT  9a658c48  docs/research/unit-526fiftyeight-2026-11-26/captures/ARM.out
+  ABSENT  5f9f13ff  docs/research/unit-528prefixform-2026-11-27/captures/ARM.out
+  ABSENT  5f9f13ff  docs/research/unit-528prefixform-2026-11-27/captures/CONTROL-526.out
+  ABSENT  265fcef2  docs/research/unit-572deadrow-2026-12-05/PREREG.md
+
+--- PREDICTIONS (graded against the registered predicates) ---
+  P1 HIT  — population >= 20 (measured 43)
+  P2 MISS — >=1 past-EOF member other than the unit-689 KP (measured 0)
+  P3 HIT  — the KP is in the population and reports >=1 past-EOF pin (measured 1)
+  P4 HIT  — >=1 declared rev is not an object in this repo (measured 29 ABSENT)
+  P5 HIT  — fewer than half the population reports a past-EOF pin (measured 1/43)
+
+REPORTED, NOT DECIDING: clean members = 3
+
+LIMITS of this arm, stated as findings rather than caveats:
+  - PAST-EOF is one-directional. A pin that exists at the declared rev but holds
+    DIFFERENT text is invisible here, and that is the larger half of the class
+    (Theseus 690 §3(b) found 3 blank-or-different plus 1 past-EOF in one capture;
+    this arm sees only the 1).
+  - PIN_RX matches any `path:line`, including a pin an artefact quotes while
+    DISCUSSING a defect rather than citing a fact. A file that measures this class
+    joins its own population. That is why the plant line above is printed.
+  - The declared-rev key takes the FIRST match in the first 25 lines. An artefact
+    that declares two revs (one per arm) is graded on one of them.
