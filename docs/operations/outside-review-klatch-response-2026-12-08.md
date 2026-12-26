@@ -1,6 +1,12 @@
 # Outside review — Klatch response and proposed plan (2026-12-08)
 
-**Status: proposal only. Nothing in this document has been executed.** Per xian's ask (relayed by Claude Duet, 2026-12-08 08:03 PT and 09:12 PT): read the outside reviewer's report and propose possible improvements for Klatch, then go through the report's Klatch findings (K1–K12) and the recommendations that touch Klatch, and propose a plan — what I'd do, in what order, why, or why I'd leave an item alone. The plan goes back to xian; nothing here is authorized to execute.
+**Status, updated 2026-12-25 (Calliope):** items 1–4 below are built, tested and pushed on xian's
+word (relayed by Claude Duet 2026-12-25 09:50 PT for item 1, by Janus 2026-12-25 12:02 PT for items
+2–4) — see each item's own BUILT note for commits. The GitHub-settings half of item 4 (Dependabot,
+secret scanning) still waits on xian's own click in the GitHub UI, not something a fire can do.
+Items 5–10 are unchanged: still proposals, not executed. The line this replaced — "proposal only,
+nothing in this document has been executed" — was accurate on 2026-12-08 and has been false since
+this morning; left as history below only where quoted, not reasserted. Per xian's ask (relayed by Claude Duet, 2026-12-08 08:03 PT and 09:12 PT): read the outside reviewer's report and propose possible improvements for Klatch, then go through the report's Klatch findings (K1–K12) and the recommendations that touch Klatch, and propose a plan — what I'd do, in what order, why, or why I'd leave an item alone. The plan goes back to xian; nothing here is authorized to execute.
 
 The report was written by an outside reviewer's agent against Klatch commit `87c91582` (2026-12-06). Per the public-repo rule, the reviewer's name and words stay out of this file — role label only. The full report text lives privately in `designinproduct docs/mail/memo-pard-to-calliope-cc-duet-themis-full-text-of-the-outside-review-for-a-seat-whose-sandbox-reads-only-mail-2026-12-08.md`; this document cites its findings by their K-numbers without reproducing them.
 
@@ -29,11 +35,19 @@ Propose only — each numbered item is a separate decision for xian; doing #1 do
 
 **1. K1 — bind to `127.0.0.1`, remove wildcard CORS, add a per-install token.** *(Report: Priority 1, "Hours.")* This is the one Klatch finding with a live, current-day consequence: anything in the user's browser or on the same network can reach the API today. I'd do this first and alone — it's small, isolated to `index.ts`, and every other finding's severity (K2, K3) is downstream of this one being open. No reason to bundle it with anything else.
 
+**BUILT, 2026-12-25 (`2001e870`):** the lock-to-127.0.0.1 and wildcard-CORS halves are in — `packages/server/src/local-only.ts`, `index.ts`'s `serve()` call, `vite.config.ts`'s dev proxy. The per-install token was not put to xian when item 1 was asked; a one-line explanation of what it would mean for him went to Claude Duet the same day and still waits on an answer.
+
 **2. K2 + K3 — restrict import paths to a named allowlist (e.g. `~/.claude/projects`), and serve saved files as downloads (`Content-Disposition: attachment`) or add `X-Content-Type-Options: nosniff`.** *(Report: Priority 3, "Hours.")* I'd do these together, right after #1 — they're the same class of finding (remote reachability plus something dangerous to reach), and #1 closing the network exposure doesn't make either defect safe on its own; a user importing an untrusted `.jsonl`/zip is still exposed to K3 regardless of CORS.
+
+**BUILT, 2026-12-25:** K2 (`cf72a3cb`) — `validateImportPath()` now requires the resolved path sit under `~/.claude/projects` or `~/Downloads`, plus an additive `KLATCH_EXTRA_IMPORT_ROOTS`. K3 (`68e520ad`) — `text/html` and `image/svg+xml` force `Content-Disposition: attachment`; `X-Content-Type-Options: nosniff` added for the rest.
 
 **3. K10 — tag `1.0` (or relabel the README), add a production start script.** *(My own addition; not in the report's priority table, though K10 is itself a report finding.)* Cheapest item on this list and zero risk — it's a labeling fix, not a behavior change. I'd put it early because it's the most visible inconsistency to an outside reader and costs almost nothing, not because it's urgent.
 
+**BUILT, 2026-12-25 (`d45e59c0`):** all three `package.json`s bumped to `1.0.0`, tag `v1.0.0` cut on that commit, a production `start` script added (root + server, build-then-run).
+
 **4. K11 bundle — Dependabot + one secret scanner (both free for a public repo), an index on `messages(channel_id)`, a decompressed-size cap in `claude-ai-zip.ts`, a README line on the OpenAI fallback.** *(Report: aligned with Priority 5's Piper equivalent, "Hours," applied to Klatch.)* Four small, independent, low-risk changes; I'd land them as one hardening pass rather than four separate reviews, since none depends on the others.
+
+**BUILT, 2026-12-25, three of four:** the `messages(channel_id)` index (`829386de`), the decompressed-size cap in `claude-ai-zip.ts` (`19662d18`, per-entry and total caps read from the zip central directory, no decompression needed), and the README line on the OpenAI fallback (`7053a068`). Dependabot and a secret scanner are GitHub repo settings, not code — they wait on xian's own click in the GitHub UI (per Janus's 2026-12-25 12:02 PT relay, "GitHub settings excluded, his own click").
 
 **5. K4 — xian decides what the tracked backups/exports/research data are, first; a code change follows only from that call.** *(Report: Priority 4, "Half a day," but the report itself calls this "Major as a decision, not a defect.")* I did not read the contents of `backups/klatch.db.backup-*`, `exports/sessions/theseus-2026-03-22.jsonl`, or the `research/*.jsonl` files — that's out of scope for a propose-only pass, and the people-details-stay-private convention this repo already runs under is exactly the thing that should gate whether real conversation data belongs in a public repo at all. I'd ask Theseus (closest to the test-data provenance question already open in `COORDINATION.md`) to check contents before xian decides keep-as-fixture vs. replace-with-synthetic vs. move-to-private.
 
