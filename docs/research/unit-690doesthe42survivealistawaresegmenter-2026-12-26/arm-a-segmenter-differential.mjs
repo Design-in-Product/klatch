@@ -193,12 +193,57 @@ for (const file of files) {
   }
 }
 
-// KP2 — reproduction, as a SUBSET test (see docblock for the departure from PREREG).
+// KP2 — reproduction. SECOND DEPARTURE, forced by the FIRST DRIVE and kept rather than
+// smoothed: capture `captures/arm-a-kp2-abort-first-drive.txt` is the abort, committed.
+//
+// Keyed on `file:lineNo` alone, KP2 FAILED on exactly two of his eight sites —
+// `docs/COORDINATION.md:723` and `:725` — and the reason is the thing this unit is about.
+// His capture is a reading at his HEAD; those two line numbers are in an append-heavy file
+// that nine commits have moved under them. So a line-number key cannot tell "his site is
+// gone" from "his site moved", which is the pin-staleness failure part 5 exists to narrow.
+// [[feedback_a_race_shaped_arm_fails_green_so_key_it_on_file_identity]]
+//
+// Re-keyed on IDENTITY, in two stages, and BOTH are reported because the gap between them
+// IS the finding:
+//   stage 1 — his `file:lineNo` present at MY head (a bare pin's reproducibility)
+//   stage 2 — the citing LINE TEXT, read at the HEAD HIS OWN CAPTURE DECLARES, present
+//             anywhere in my population (the measurement's reproducibility)
+// The arm aborts only if a site fails stage 2: that is a real reproduction failure. A
+// stage-1-only failure is a MEASURED instance of pin drift and the differential proceeds.
 const hisCapture = readFileSync(resolve(REPO, HIS_CAPTURE), 'utf8')
-const hisSites = [...hisCapture.matchAll(/^--- (\S+?):(\d+)/gm)].map((m) => `${m[1]}:${m[2]}`)
+const hisHead = (hisCapture.match(/^HEAD: ([0-9a-f]{7,40})$/m) || [])[1]
+if (!hisHead) die('KP2 FAILED — his capture declares no HEAD; stage 2 has no commit to read at.')
+const hisSites = [...hisCapture.matchAll(/^--- (\S+?):(\d+)/gm)].map((m) => ({
+  key: `${m[1]}:${m[2]}`,
+  file: m[1],
+  lineNo: Number(m[2]),
+}))
 if (hisSites.length === 0) die('KP2 FAILED — parsed 0 sites out of his capture; the parse is dead.')
+
 const mine = new Set(sites.map((s) => `${s.file}:${s.lineNo}`))
-const missing = hisSites.filter((h) => !mine.has(h))
+const myLineText = new Map(sites.map((s) => [s.line, `${s.file}:${s.lineNo}`]))
+
+const blobAt = (rev, path) => {
+  try {
+    return execFileSync('git', ['-C', REPO, 'show', `${rev}:${path}`], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).split('\n')
+  } catch {
+    return null
+  }
+}
+
+const kp2 = hisSites.map((h) => {
+  const stage1 = mine.has(h.key)
+  const blob = blobAt(hisHead, h.file)
+  const textAtHisHead = blob ? (blob[h.lineNo - 1] ?? null) : null
+  const stage2 = textAtHisHead !== null && myLineText.has(textAtHisHead)
+  return { ...h, stage1, stage2, nowAt: stage2 ? myLineText.get(textAtHisHead) : null }
+})
+const missing = kp2.filter((r) => !r.stage2).map((r) => r.key)
+const drifted = kp2.filter((r) => !r.stage1 && r.stage2)
 
 // ---------------------------------------------------------------- grade both passes
 
@@ -255,8 +300,12 @@ L('--- KNOWN POSITIVES ---')
 L("  KP3 path detector on his own fixture            : PASSED")
 L('  KP1 two-bullet fixture, JOIN under his boundary : PASSED (2 candidates)')
 L('  KP1 two-bullet fixture, SPLIT under list-aware  : PASSED (1 candidate each bullet)')
-L(`  KP2 his ${hisSites.length} capture sites present in this pass  : ${missing.length === 0 ? 'PASSED' : `FAILED — missing ${missing.join(', ')}`}`)
-if (missing.length) die('KP2 FAILED — baseline does not reproduce his site list; differential aborted.')
+L(`  KP2 stage 1 — his ${hisSites.length} sites present at MY head by \`file:lineNo\``)
+L(`      ${kp2.filter((r) => r.stage1).length} of ${hisSites.length}${drifted.length ? `  — ${drifted.length} DRIFTED (measured pin staleness, not a reproduction failure):` : ''}`)
+for (const r of drifted) L(`        ${r.key}  (at his ${hisHead.slice(0, 8)})  ->  now ${r.nowAt}`)
+L(`  KP2 stage 2 — same citing LINE TEXT, read at his declared HEAD ${hisHead.slice(0, 8)}, found in my population`)
+L(`      ${kp2.filter((r) => r.stage2).length} of ${hisSites.length} : ${missing.length === 0 ? 'PASSED — his measurement reproduces' : `FAILED — missing ${missing.join(', ')}`}`)
+if (missing.length) die('KP2 FAILED at stage 2 — baseline does not reproduce his site list; differential aborted.')
 L('')
 L(`HEADLINE POPULATION (part 1 — every member the key admits): ${sites.length} site(s)`)
 const plants = passHis.filter((r) => r.isPlant)
@@ -265,7 +314,8 @@ for (const p of plants) L(`  PLANT  ${p.key}`)
 L(`  members planted by unit-689 (his, pre-existing to this arm): ${passHis.filter((r) => r.isHis).length}`)
 L(`  non-plant members (neither unit's directory): ${sites.length - plants.length - passHis.filter((r) => r.isHis).length}`)
 L(`  GROWTH SINCE HIS CAPTURE: ${sites.length - hisSites.length} site(s) (his ${hisSites.length} -> ${sites.length})`)
-for (const k of mine) if (!hisSites.includes(k)) L(`    NEW  ${k}`)
+const hisNowAt = new Set(kp2.map((r) => r.nowAt ?? r.key))
+for (const k of mine) if (!hisNowAt.has(k)) L(`    NEW  ${k}`)
 L('')
 
 L('================ PER-SITE, BOTH SEGMENTERS ================')
