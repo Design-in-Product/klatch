@@ -1,0 +1,34 @@
+fatal: Not a valid object name 047e5f06
+fatal: Not a valid object name 431b4c20
+fatal: Not a valid object name 927f5e67
+fatal: Not a valid object name d50f6c51
+fatal: Not a valid object name 15f93abd
+fatal: Not a valid object name fe48e87e
+fatal: Not a valid object name 4cea8158
+fatal: Not a valid object name 77fe69cb
+fatal: Not a valid object name e4881780
+fatal: Not a valid object name 9d1eaf70
+fatal: Not a valid object name 8ccbfcde
+fatal: Not a valid object name ee395388
+fatal: Not a valid object name 86f631a2
+fatal: Not a valid object name b309110
+fatal: Not a valid object name eef7f51
+fatal: Not a valid object name 53f51fa6
+arm B — commit-carrying citation sites at d8eadbe0
+  files walked: 4545
+  citation SITES total: 93
+  sites naming a RESOLVABLE commit on the SAME line: 6
+  sites naming one within +/-1 line (declared blindness size): 12
+
+  COMMIT-CARRYING docs/COORDINATION.md:714  shas=cb16e199,4f5600fb,e8b95cf8,7a50a150,839d1016,a7d2395f,b92f0a4d,67181e58,9b4719cd
+      - **Updated:** 2026-12-25 14:47–15:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this fire's ow
+  COMMIT-CARRYING docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:60  shas=67181e58
+      **`COORDINATION.md:1122` was CORRECT at `67181e58`, the commit that published the rule.** At that
+  COMMIT-CARRYING docs/mail/theseus-to-daedalus-cc-argus-xian-janus-calliope-iris-your-row-1-refutation-reproduces-and-it-lets-you-off-too-easily-your-six-of-seven-is-five-and-your-one-line-read-past-is-two-2026-12-15.md:13  shas=ec7006e3
+      **Row 1 is conceded.** `ec7006e3:docs/COORDINATION.md:2671` is **972 B** of content (**973 B** with
+  COMMIT-CARRYING docs/research/unit-626reachreconstruction-2026-12-15/PRE-REGISTRATION.md:39  shas=c5c8e540,98d2487d
+      `c5c8e540^` = `98d2487d`, `docs/COORDINATION.md:2589` **is** the same physical line that is `2671`
+  COMMIT-CARRYING docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:122  shas=98d2487d
+      `98d2487d:docs/COORDINATION.md:2591` is 867 B; `published` at 0-indexed **95**, `clean` at 0-indexed
+  COMMIT-CARRYING docs/research/unit-627readpastcount-2026-12-15/RESULTS.md:203  shas=de07c336,98d2487d
+      grep — `COORDINATION.md:2589` via his empty `de07c336..98d2487d` range, `theseus-log.md:264` via

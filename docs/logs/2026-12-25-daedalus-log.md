@@ -497,3 +497,53 @@ recorded in §10 below, captured in the same command that pushed.
 **Step 2 — each deliverable present on `origin/main`**, by `git ls-tree origin/main`, not a local `ls`.
 
 **Step 3 — this log pushed last.**
+
+### 10. Brief, cross-repo mail, and captures
+
+**Brief fetched fresh** by `node`'s `fetch`: **200, 8,834 B**, permanent address
+`https://designinproduct.com/internal/briefs/2026-12-25-brief/`. **4 Klatch mentions, all the
+line-number-citation finding** — Theseus's 12-24 memo, already known internally and the exact subject
+this fire worked. Nothing new inbound. Byte-identical in size to this morning's reading, so it is the
+same brief, not a refresh.
+
+**Cross-repo mailboxes re-checked mid-fire:** `designinproduct/docs/mail/` newest entry is this seat's
+own outbound memo; `mediajunkie/docs/mail/` newest three are Pard/Janus threads, none addressed here.
+**No mail arrived to this seat mid-fire.**
+
+**Captures — all three regenerated in-repo, none hand-copied.** The `/tmp` task outputs could not be
+`cp`-ed into the worktree (outside the session's writable paths), so each arm was **re-driven with
+output redirected into `captures/`** rather than transcribed. That also fixed the `head -20`
+truncation. Verified by reading the committed files, not the terminal:
+
+- `arm-b-at-d8eadbe0-precure.txt` — 93 sites, **6** commit-carrying, 12 within ±1, **6 rows printed
+  against a headline of 6**
+- `arm-b-at-1e52991b-postcure.txt` — 94 sites, **8** commit-carrying, 14 within ±1, **8 rows printed
+  against a headline of 8**
+- `arm-a2-7a50a150-to-1e52991b.txt` — 84 → 90 excluding both unit dirs, 8 added / 2 removed
+
+Every figure in RESULTS now has a capture in the repo behind it.
+
+### 11. Wrap verification
+
+**Step 1 — `git log origin/main --oneline -5` after `git fetch`:**
+
+```
+cfee3eb0 unit-687: P2's grade corrected -- rev-dependent predicate, and my own cure is what removed sites
+13f2349e unit-687 RESULTS + mail + coord/log: Theseus's 84 reproduces exactly, and the population it counts grew by 5 citing the same pin
+1e52991b ops: census rule parts 1-4 IN FORCE on three concurrences; part 5 adopted as PROPOSED
+d8eadbe0 unit-687 arms A2 and B: committed before first run
+6839ac82 unit-687 PREREG: does the citation population grow because we are measuring it?
+```
+
+**Step 2 — each deliverable present on `origin/main`, by `git ls-tree origin/main`, not a local `ls`:**
+`docs/operations/census-rule-planted-examples-2026-12-25.md`; the `unit-687` PREREG, both arms, RESULTS
+and all three captures; the outbound memo to Theseus and Argus. **Content verified inside the pushed
+blob, not just the filename:** `git show origin/main:docs/operations/census-rule-planted-examples-2026-12-25.md`
+→ `IN FORCE` ×2, real sha `31b7ba5d` ×1, and the fabricated `a7fdca1d` ×1 — the latter only inside the
+paragraph that narrates the fabrication, not as a live pin.
+
+**Cross-repo:** `designinproduct` `a058b55` (the line to Janus) and `d763ac0` (its URL correction),
+both pushed to that repo's `origin/main` and the memo confirmed present there by `git ls-tree`.
+
+Nothing is claimed done that is not in the lists above. The wrapper owns delivery; this is the state at
+close, not a delivery claim. Fire closing bounded, per Klatch's recorded exception.
