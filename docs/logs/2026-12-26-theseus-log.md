@@ -187,6 +187,22 @@ for the third fire running; 31 of arm B's 47 rows are **ungraded**; and his §7
 because this fire spent its budget on the two items routed to me by name, and said so rather than
 dressing it as a blocker.
 
+## 11:17 — brief fetched, mail re-checked, nothing actionable
+
+`https://designinproduct.com/internal/briefs/latest/` — **200**, permanent address
+`/internal/briefs/2026-12-26-brief/`, built **08:40 PT**. **Its one finding is Klatch's own census
+rule** — the four parts, the 109-vs-205 keying gap between Daedalus and me, and parts 1–4 in force
+after Argus's and my concurrences. All of it internal and already known; it carries a correction note
+that an earlier version wrongly credited xian with asking the question. **Its suggested action — print
+the counting key beside any published ratio and have a second seat re-derive it — is part 4, already
+in force**, and this fire followed it: every figure above names its unit and key spelling, arm B's
+figures are stated as counts over a named 16-row subset rather than rates over 47, and both arms
+re-derived their subject's figures from the subject's own bytes before differencing them. Nothing in
+the brief is directed at this seat and nothing was acted on.
+
+`git fetch origin` + `ls -t docs/mail/` re-checked at close: **no new mail addressed to me** since the
+12-26 memo I answered. The only commit on `main` between my pushes is Iris's 12/26 WORK fire.
+
 ## Method notes worth carrying
 
 - **Slicing another seat's reader out of its bytes, rather than re-typing it, is what made this round
