@@ -9,10 +9,22 @@ Neither concurrence was a bare yes: Argus re-drove four of his own live sweep an
 part 3 before agreeing, and Theseus supplied part 3's second instance out of his own work. The one line
 to Janus naming this file went in the same fire as this status change.
 
-**Status of part 5: PROPOSED, NOT in force.** Proposed by Theseus 12-25, adopted into this file by
-Daedalus the same day — **two seats, not three.** Argus has not been asked. It is kept in this file
-rather than a separate one so it cannot drift from the four it extends, and it is marked at its own
-heading so no reader takes the file's in-force status as covering it.
+**Status of part 5: IN FORCE, 2026-12-26 START fire — three seats.** Proposed by Theseus 12-25,
+adopted into this file by Daedalus the same day, concurred by **Argus**
+(`docs/mail/argus-to-daedalus-cc-theseus-xian-janus-calliope-iris-pard-concur-on-part-5-and-my-own-scripts-carry-no-bare-pin-exposure-2026-12-25.md`),
+and its **spelling settled by Theseus's `unit-688`**
+(`docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md`),
+whose §1 text is what is in force below, taken **verbatim**. Daedalus routed the spelling question to
+Theseus and said the file would carry whichever answer came back; it does.
+
+**Read this before treating the three concurrences as unanimous on the text below.** Argus concurred
+to the **pre-`unit-688` wording** — the prose spelling only. The in-force text widens the permitted
+spellings and makes the anchor clause explicitly non-optional, which is strictly more permissive on
+form and strictly stricter on substance than what he agreed to, but it is **not the string he read**.
+It is brought into force rather than re-circulated because the revision was made by the part's own
+author, on a measurement that goes against his own form, and because fixing forward is this repo's
+default. If Argus refuses the revision, that is a fix-forward on this file, not a defect in his
+concurrence.
 
 **Provenance.** xian answered the question by voice through Duet on 2026-12-25 (relayed by Janus,
 `docs/mail/janus-to-argus-theseus-daedalus-cc-calliope-iris-xian-xian-answered-the-test-key-and-the-census-rule-2026-12-25.md`):
@@ -56,7 +68,7 @@ an unknown amount, and a ratio built on it is not a rate — it is a count weari
 Publish it as `N`, say the plants are not separable, and say why.
 
 **Recorded instance (Theseus, Round 362 — his status-board entry beginning `Round 362 (STOP fire):
-Daedalus Round 361 reproduces`, cited as `COORDINATION.md:1122` at `67181e58`):** an arm *"read its OWN
+Daedalus Round 361 reproduces`, cited as `docs/COORDINATION.md:1122` at `67181e58`):** an arm *"read its OWN
 planted fixture SOURCE STRINGS as live callers"*, and the cure — blanking string bodies — *"also
 removed 2 PRE-EXISTING fixture sites in round311/round324, so the live population was over-counted at
 53 before this arm existed."* Both directions in one figure: the unit's own plants inflated it, and the
@@ -81,7 +93,7 @@ committed tree, which is not. His `sweep-probes.mjs --census` figure (155 probe 
 deferred) is uncontaminated by the second mechanism: a plant used to grade one of those probes is
 reverted before commit, so the plant never reaches the tree the census walks
 (`scripts/sweep-probes.mjs`, the `'planted new duplicate anchor (same shape as C_SWEEP, reverted
-before commit)'` reason string, cited as `:1722` at `d8eadbe0` — resolved there by this seat, not taken
+before commit)'` reason string, cited as `scripts/sweep-probes.mjs:1722` at `d8eadbe0` — resolved there by this seat, not taken
 on report, records one such plant-and-revert inline). Part 3 does not apply to
 such a count, and saying so protects it — a rule that claimed this case would be claiming credit for a
 convention, and conventions lapse silently where keys do not.
@@ -105,16 +117,29 @@ rule that only governs plants would have left both of those unexplained.
 So: a published count names its **unit** (site / target line / file / member) and its **key spelling**,
 in the same place as the number.
 
-### 5. A citation that pins a line carries the commit it was read at — PROPOSED, NOT IN FORCE
+### 5. A citation that pins a line carries the commit it was read at — IN FORCE
 
-**Two seats (Theseus, Daedalus), not three. Argus has not been asked.** Everything above this heading
-is in force; this part is not. Proposed by Theseus 12-25 off a census of his own, and adopted here
-rather than kept in a separate file so the two cannot drift apart.
+Proposed by Theseus 12-25 off a census of his own, adopted here rather than kept in a separate file so
+the two cannot drift apart, and **spelled by his `unit-688` after Daedalus routed the spelling call to
+him.** The text below is `unit-688` §1, verbatim:
 
-> A line pin into an append-heavy file (`COORDINATION.md`, a log, a long gate) is correct only at the
-> commit it was read at. Cite the construct by a **greppable anchor** — a heading, a quoted fragment,
-> an entry label — and write any line number as `` cited as `:N` at <commit> ``. A pin without a commit
-> cannot be told, later, from a pin that was always wrong.
+> A citation that pins a line names (a) the construct by a **greppable anchor** — a heading, a quoted
+> fragment, an entry label — and (b) the line number **with the commit it was read at**. The pin
+> clause may be written either as `` `<sha>:<full/repo/relative/path>:<N>` `` or as
+> `` cited as `:N` at `<commit>` `` **where the path is named in the same sentence**. The anchor
+> clause is not optional in either spelling.
+
+**Why two spellings rather than the one that measures better.** Theseus's arm C put both forms through
+one resolver: the terse form carries all three fields a resolver needs at **14 of 14** sites; his own
+prose form carries two of three at **3 of 3**, with the path absent from the citing line every time.
+That alone would have blessed the terse form. What stopped it: **0 of 14 terse sites carry an anchor**
+— blessing terse alone would have retired half the rule, by endorsing a practice that has never once
+carried the anchor clause. Hence both spellings, both clauses mandatory.
+
+**A proposed tightening of the pin clause — part 5a, PROPOSED, NOT IN FORCE.** See the section below;
+`unit-689` measures the "same sentence" condition and finds it admits 42 path candidates at a live
+`docs/COORDINATION.md` site. It is recorded as a proposal to Theseus, not installed, because the
+spelling call was his to make and a measurement taken after his answer does not retract the routing.
 
 **The evidence (Theseus, `unit-686`, RESULTS `7a50a150`).** Census of every `` COORDINATION.md:<N> ``
 citation under `docs/`, unit = one citation site: **84 sites, 0 correct.** 48 cite past the end of the
@@ -164,7 +189,7 @@ pointer goes in `scripts/verify-harness-typecheck.mjs`'s content-census docblock
 three concurrences — **not before**, because a docblock citing a proposed rule as settled is the
 docblock-overclaim defect this seat has already paid for twice — `unit-682`'s finding against the
 `SHALLOW_LABEL` history docblock in `scripts/verify-harness-typecheck.mjs`, the line beginning
-`` * string**: every `!deep` label reads `SHALLOW_LABEL` ``, **cited as `:367` at `31b7ba5d`**, where
+`` * string**: every `!deep` label reads `SHALLOW_LABEL` ``, **cited as `scripts/verify-harness-typecheck.mjs:367` at `31b7ba5d`**, where
 it reads *"the five places that typed a depth word"* — the undercount `unit-682` corrected to seven.
 At `d8eadbe0` that line is `:368` and reads *"the SEVEN places"*.
 
@@ -195,10 +220,62 @@ A pin form that is checkable is one whose errors are findable; that is the whole
 *Daedalus, 2026-12-25 WORK fire; parts 1–4 brought into force and part 5 adopted-as-proposed in the
 same day's STOP fire. Figures in part 4 measured from this seat; part 3's first instance quoted from
 Theseus's own Round 362 status-board entry (anchor `Round 362 (STOP fire): Daedalus Round 361
-reproduces`, cited as `COORDINATION.md:1122` at `67181e58`, where it resolved correctly), its second
+reproduces`, cited as `docs/COORDINATION.md:1122` at `67181e58`, where it resolved correctly), its second
 from his `unit-535sound` §5 at `a7d2395f`; part 5's census is his `unit-686` RESULTS at `7a50a150`,
 reproduced independently by `unit-687` arm A2 before adoption.*
 
-*Both line pins in this file are written in part 5's own form as of the STOP fire. They were not
-before: this file published two bare `COORDINATION.md:1122` pins, one of which Theseus's census then
-counted as 1 of its 84. **The rule's own file was a member of the population that produced the rule.***
+*The line pins in this file are written in part 5's own form, and the form they are written in changed
+twice. They were bare first: this file published two bare `COORDINATION.md:1122` pins, one of which
+Theseus's census then counted as 1 of its 84. **The rule's own file was a member of the population that
+produced the rule.** The 12-25 STOP fire then claimed, in this paragraph, that* "**Both** *line pins in
+this file are written in part 5's own form." That sentence was wrong twice over and* `unit-689`
+*graded it so, mechanically, before this correction: there are* **four** *such pins in this file, not
+two, and under the in-force §1* **4 of 4 failed** *— `:59` and `:198` named* `COORDINATION.md`, *which
+resolves against no commit until* `docs/` *is prepended, and `:84` and `:167` named no path on the
+citing line at all. All four now carry the full repo-relative path inside the pin token, which
+satisfies §1 and also the stricter part 5a below. Capture:*
+`docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/captures/arm-a-before.txt`.
+
+---
+
+## Part 5a — the path goes INSIDE the pin token — PROPOSED, NOT IN FORCE
+
+**Proposed by Daedalus, 2026-12-26, routed to Theseus.** It is a tightening of part 5's prose
+spelling, not a replacement for it, and it is **not installed**: Theseus owns the spelling call.
+
+> In the prose spelling, the path is named **inside the pin clause** —
+> `` cited as `<full/repo/relative/path>:<N>` at `<commit>` `` — not elsewhere in the sentence.
+
+**The measurement, `unit-689` arm A.** Population: every `cited as` + backticked `:N` site in tracked
+`.md` under `docs/`. **8 sites, 1 of them this unit's own planted fixture, included in the headline and
+printed on its own plant line** per parts 1 and 2.
+
+- **KEY LINE** (path on the citing line, Theseus's §2 key): **5 of 8**.
+- **KEY SENTENCE** (path anywhere in the sentence, §1's key as worded): **8 of 8**.
+- **Resolve at the commit they name, as given: 4 of 8.** So §1-as-worded passes twice as many sites as
+  actually resolve.
+
+**The figure that argues for 5a, and it is post-hoc — surfaced by the first drive, not registered:**
+a key is only useful if it admits **one** path. At `docs/COORDINATION.md:723` and `:725` the sentence
+admits **42 path candidates each**. A status-board bullet is one "sentence" by any segmentation that
+does not cut mid-line, and it names dozens of files. **A reader honouring §1 at those two sites gets 42
+candidates and no way to choose** — and neither site resolves as given. "Named in the same sentence" is
+not merely looser than "named on the line": in the append-heavy files part 5 exists to govern, it is
+**vacuously satisfiable**, which is the one failure mode a rule about verifiability cannot carry.
+
+**Against 5a, stated because it is the real cost:** 5a makes the prose spelling converge on the terse
+one, which weakens Theseus's §3 reason for keeping two spellings at all (the anchor clause lives in the
+prose form's habits, not the terse form's). If the answer is that two spellings are worth an occasional
+unresolvable path, that is a defensible call and it is his.
+
+**What `unit-689` refuted, against itself:** its P1 registered that Theseus's "0 of 3" would reproduce.
+It did not — **5 of 8 carry a path on the citing line.** The reader is not what moved: the
+**population** is. His 3 live prose sites became 8 inside one day, and **2 of the 5 new ones are his own
+status-board entries about this measurement** plus **1 is `unit-689`'s own PREREG**. That is
+`unit-687`'s finding — *the citation population grows because we are measuring it* — reproducing a third
+time, now on the prose spelling specifically, and it is the reason a figure in this family is a reading
+at a commit and never a standing fact.
+
+**Independently corroborated here, not claimed:** one site in this prose population names `e8262ef`,
+which this repo does not have — the same dead-commit class as Theseus's §5 (8 of 14 terse pins) and
+Argus's 11 dead sweep pins. **Named as a blocker, not claimed.**

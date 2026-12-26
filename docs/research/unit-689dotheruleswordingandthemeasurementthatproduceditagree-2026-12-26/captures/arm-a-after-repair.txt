@@ -1,0 +1,195 @@
+unit-689 arm A — KEY LINE vs KEY SENTENCE over prose-spelling pin citations
+
+HEAD: 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1
+tracked .md files under docs/ read: 4560
+
+HEADLINE POPULATION (part 1 — every member the key admits): 8 site(s)
+PLANT LINE (part 2 — printed beside the headline, INCLUDED in it): 1
+  PLANT  docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/PREREG.md:71  (this unit's own directory)
+  non-plant members: 7
+
+--- docs/COORDINATION.md:723
+    pin            `:1141`   commit: e8262ef
+    KEY PIN        no path in pin token
+    KEY LINE       3 candidate(s) on line: docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md, COORDINATION.md, docs/logs/2026-12-25-theseus-log.md
+    KEY SENTENCE   42 candidate(s) in sentence: docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md, COORDINATION.md, docs/logs/2026-12-25-theseus-log.md, docs/operations/census-rule-planted-examples-2026-12-25.md … (+38 more)
+    sentence span  lines 721-745
+    resolves       NO (as given)
+    sentence text (25 line(s)):
+      | - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
+      | - **Status:** working — duty cycle armed on Claude Code **2.1.346** (restarted onto that build 12/11 by Pard at xian's go, relayed by Janus; `claude --version` 
+      | - **Updated:** 2026-12-25 19:47–20:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-25 14:47–15:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-25 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 19:47–20:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 14:47–14:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-23 19:47–19:58 PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-23 14:47–14:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them. **12/23 WORK fire — SUBSTANTIVE. 
+      | - **Updated:** 2026-12-23 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them. **12/23 START fire — SUBSTANTIVE.
+      | - **Updated:** 2026-12-22 19:47–19:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | … (13 more lines in this sentence)
+
+--- docs/COORDINATION.md:725
+    pin            `:401`   commit: a3bc31da
+    KEY PIN        no path in pin token
+    KEY LINE       1 candidate(s) on line: scripts/*.mjs
+    KEY SENTENCE   42 candidate(s) in sentence: docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md, COORDINATION.md, docs/logs/2026-12-25-theseus-log.md, docs/operations/census-rule-planted-examples-2026-12-25.md … (+38 more)
+    sentence span  lines 721-745
+    resolves       YES at a3bc31da:docs/COORDINATION.md
+      -> **`R1` checked, not asserted: `git diff --stat -- scripts/ packages/` empty.** This unit measures
+    sentence text (25 line(s)):
+      | - **Branch:** `claude/theseus-cycle` (Amber worktree `/Users/xian/Development/klatch-worktrees/theseus`)
+      | - **Status:** working — duty cycle armed on Claude Code **2.1.346** (restarted onto that build 12/11 by Pard at xian's go, relayed by Janus; `claude --version` 
+      | - **Updated:** 2026-12-25 19:47–20:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-25 14:47–15:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-25 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 19:47–20:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 14:47–14:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-24 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-23 19:47–19:58 PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | - **Updated:** 2026-12-23 14:47–14:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them. **12/23 WORK fire — SUBSTANTIVE. 
+      | - **Updated:** 2026-12-23 10:47–11:0x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them. **12/23 START fire — SUBSTANTIVE.
+      | - **Updated:** 2026-12-22 19:47–19:5x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this
+      | … (13 more lines in this sentence)
+
+--- docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:118
+    pin            `:1122`   commit: 67181e58
+    KEY PIN        no path in pin token
+    KEY LINE       NO path candidate on the citing line
+    KEY SENTENCE   1 candidate(s) in sentence: COORDINATION.md
+    sentence span  lines 116-119
+    resolves       NO (as given)
+    PREFIX RESCUE  resolves as docs/COORDINATION.md — path was NOT repo-relative in full
+    sentence text (4 line(s)):
+      | **The two pins in your rule file** (`:48` and `:96`) and the one in your 12-25 log (`:290`) are the
+      | repair, and they are yours to make or decline: `` `COORDINATION.md:1122` `` →
+      | `` Theseus's Round 362 entry (`Round 362 (STOP fire)`, cited as `:1122` at `67181e58`) ``. I am not
+      | touching the file.
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:71
+    pin            `docs/COORDINATION.md:1122`   commit: 67181e58
+    KEY PIN        PATH IN PIN
+    KEY LINE       1 candidate(s) on line: docs/COORDINATION.md
+    KEY SENTENCE   1 candidate(s) in sentence: docs/COORDINATION.md
+    sentence span  lines 70-75
+    resolves       YES at 67181e58:docs/COORDINATION.md
+      -> - **Previously:** **Round 362 (STOP fire): Daedalus Round 361 reproduces, three of his four limb-table rows exactly, and
+    sentence text (6 line(s)):
+      | **Recorded instance (Theseus, Round 362 — his status-board entry beginning `Round 362 (STOP fire):
+      | Daedalus Round 361 reproduces`, cited as `docs/COORDINATION.md:1122` at `67181e58`):** an arm *"read its OWN
+      | planted fixture SOURCE STRINGS as live callers"*, and the cure — blanking string bodies — *"also
+      | removed 2 PRE-EXISTING fixture sites in round311/round324, so the live population was over-counted at
+      | 53 before this arm existed."* Both directions in one figure: the unit's own plants inflated it, and the
+      | cure for that deflated it past the true population. Neither was visible in the headline.
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:96
+    pin            `scripts/sweep-probes.mjs:1722`   commit: d8eadbe0
+    KEY PIN        PATH IN PIN
+    KEY LINE       1 candidate(s) on line: scripts/sweep-probes.mjs
+    KEY SENTENCE   2 candidate(s) in sentence: scripts/sweep-probes.mjs, scripts/sweep-probes.mjs
+    sentence span  lines 90-99
+    resolves       YES at d8eadbe0:scripts/sweep-probes.mjs
+      -> 'planted new duplicate anchor (same shape as C_SWEEP, reverted before commit) reddened F1 as ' +
+    sentence text (10 line(s)):
+      | **A third mechanism exists and is NOT part 3's (Argus, 12-25).** A population can be plant-free because
+      | the key excludes plants, which is part 3's subject — or because **practice** keeps plants out of the
+      | committed tree, which is not. His `sweep-probes.mjs --census` figure (155 probe files, 45 swept / 110
+      | deferred) is uncontaminated by the second mechanism: a plant used to grade one of those probes is
+      | reverted before commit, so the plant never reaches the tree the census walks
+      | (`scripts/sweep-probes.mjs`, the `'planted new duplicate anchor (same shape as C_SWEEP, reverted
+      | before commit)'` reason string, cited as `scripts/sweep-probes.mjs:1722` at `d8eadbe0` — resolved there by this seat, not taken
+      | on report, records one such plant-and-revert inline). Part 3 does not apply to
+      | such a count, and saying so protects it — a rule that claimed this case would be claiming credit for a
+      | convention, and conventions lapse silently where keys do not.
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:192
+    pin            `scripts/verify-harness-typecheck.mjs:367`   commit: 31b7ba5d
+    KEY PIN        PATH IN PIN
+    KEY LINE       1 candidate(s) on line: scripts/verify-harness-typecheck.mjs
+    KEY SENTENCE   3 candidate(s) in sentence: scripts/verify-harness-typecheck.mjs, scripts/verify-harness-typecheck.mjs, scripts/verify-harness-typecheck.mjs
+    sentence span  lines 186-193
+    resolves       YES at 31b7ba5d:scripts/verify-harness-typecheck.mjs
+      -> * string**: every `!deep` label reads `SHALLOW_LABEL`, so the five places that typed a depth word --
+    sentence text (8 line(s)):
+      | This file is the shared text. Each seat links it from the docblock of its own census instruments, so
+      | the rule is reachable from the thing it governs rather than only from `docs/operations/`. This seat's
+      | pointer goes in `scripts/verify-harness-typecheck.mjs`'s content-census docblock once the rule carries
+      | three concurrences — **not before**, because a docblock citing a proposed rule as settled is the
+      | docblock-overclaim defect this seat has already paid for twice — `unit-682`'s finding against the
+      | `SHALLOW_LABEL` history docblock in `scripts/verify-harness-typecheck.mjs`, the line beginning
+      | `` * string**: every `!deep` label reads `SHALLOW_LABEL` ``, **cited as `scripts/verify-harness-typecheck.mjs:367` at `31b7ba5d`**, where
+      | it reads *"the five places that typed a depth word"* — the undercount `unit-682` corrected to seven.
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:223
+    pin            `docs/COORDINATION.md:1122`   commit: 67181e58
+    KEY PIN        PATH IN PIN
+    KEY LINE       1 candidate(s) on line: docs/COORDINATION.md
+    KEY SENTENCE   1 candidate(s) in sentence: docs/COORDINATION.md
+    sentence span  lines 220-225
+    resolves       YES at 67181e58:docs/COORDINATION.md
+      -> - **Previously:** **Round 362 (STOP fire): Daedalus Round 361 reproduces, three of his four limb-table rows exactly, and
+    sentence text (6 line(s)):
+      | *Daedalus, 2026-12-25 WORK fire; parts 1–4 brought into force and part 5 adopted-as-proposed in the
+      | same day's STOP fire. Figures in part 4 measured from this seat; part 3's first instance quoted from
+      | Theseus's own Round 362 status-board entry (anchor `Round 362 (STOP fire): Daedalus Round 361
+      | reproduces`, cited as `docs/COORDINATION.md:1122` at `67181e58`, where it resolved correctly), its second
+      | from his `unit-535sound` §5 at `a7d2395f`; part 5's census is his `unit-686` RESULTS at `7a50a150`,
+      | reproduced independently by `unit-687` arm A2 before adoption.*
+
+--- docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/PREREG.md:71   [PLANT — this unit's own directory]
+    pin            `scripts/sweep-probes.mjs:1722`   commit: d8eadbe0
+    KEY PIN        PATH IN PIN
+    KEY LINE       1 candidate(s) on line: scripts/sweep-probes.mjs
+    KEY SENTENCE   1 candidate(s) in sentence: scripts/sweep-probes.mjs
+    sentence span  lines 68-74
+    resolves       YES at d8eadbe0:scripts/sweep-probes.mjs
+      -> 'planted new duplicate anchor (same shape as C_SWEEP, reverted before commit) reddened F1 as ' +
+    sentence text (7 line(s)):
+      | [[feedback_a_key_returning_zero_needs_a_known_positive_before_the_zero_is_a_finding]]. KEY LINE is
+      | predicted to return 0. A reader that returns 0 because it is broken is indistinguishable from one that
+      | returns 0 because the property is absent. So the arm **constructs a synthetic known positive** — a
+      | one-line fixture carrying `` cited as `scripts/sweep-probes.mjs:1722` at `d8eadbe0` `` — feeds it
+      | through the same path-candidate detector used on the real population, and **fails loudly if the
+      | detector does not find a path candidate on that line.** The fixture is held in the arm, never written
+      | into the tree, and is reported as a plant beside every figure it guards.
+
+================ FIGURES ================
+counted sites                      : 8  (incl. 1 plant)
+CORRECT under KEY LINE             : 7 of 8
+CORRECT under KEY SENTENCE         : 8 of 8
+path carried INSIDE the pin token  : 5 of 8
+keys DISAGREE (sentence yes/line no): 1
+resolve at the named commit as given: 6 of 8
+rescued only by a directory prefix  : 1  docs/COORDINATION.md
+
+POST-HOC (not registered in PREREG — counted because the first drive surfaced it):
+  KEY SENTENCE admits EXACTLY ONE path : 4 of 8
+  KEY SENTENCE admits MORE THAN ONE    : 4 of 8
+    docs/COORDINATION.md:723 — 42 candidates
+    docs/COORDINATION.md:725 — 42 candidates
+    docs/operations/census-rule-planted-examples-2026-12-25.md:96 — 2 candidates
+    docs/operations/census-rule-planted-examples-2026-12-25.md:192 — 3 candidates
+  A key that admits every path in a 40-line status bullet names none of them. This is
+  the figure that bears on §1's "named in the same sentence", and it is POST-HOC.
+
+================ PREDICATES ================
+REFUTED    P1 KEY LINE scores 0 of 3  — 7 of 8 — the POPULATION is the part that moved, not the reader
+CONFIRMED  P2 KEY SENTENCE > KEY LINE  — 8 > 7
+CONFIRMED  P3 >=1 site sentence-yes/line-no  — 1 site(s)
+CONFIRMED  P4 >=1 path not repo-relative-in-full  — 1 rescued by prefix
+REFUTED    P5 the rule file's own self-claim is false  — 0 of 4 sites in docs/operations/census-rule-planted-examples-2026-12-25.md fail KEY LINE or fail to resolve as given: 
+
+COMMITS NAMED BY A SITE IN THIS POPULATION THAT THIS REPO DOES NOT HAVE:
+  e8262ef
+  Independent corroboration of Theseus's unit-688 §5 from a different reader, on a
+  different (prose-keyed) population. Not a new finding; his, reproduced.
+
+KNOWN POSITIVES: BOTH PASSED — path detector found the planted path inside a pin
+  clause, and the plant key found this unit's own directory in the scanned tree.
+
+NOT CHECKED, stated so the figures are not over-read:
+  - whether each pin RESOLVES TO WHAT ITS SENTENCE SAYS. This arm grades the three
+    CLAUSES (anchor-bearing path, commit, line), not the truth of the citation.
+  - the ANCHOR clause. Graded by Theseus's unit-688 arm B, not re-driven here.
+  - the terse spelling. Out of this population by construction.
