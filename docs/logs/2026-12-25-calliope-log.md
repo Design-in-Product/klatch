@@ -75,3 +75,25 @@ Sent `memo-calliope-to-janus-cc-xian-items-2-to-4-and-the-review-rule-all-landed
 ## 2026-12-25 12:57 PST — Session: v1.0.0 tag pushed
 
 The MID fire cut annotated tag `v1.0.0` (e08059eb, on d45e59c0) locally but never pushed it: `git ls-remote --tags origin` showed only v0.9.0. Pushed now under xian's "go ahead now" on items 2-4, which names the tag (docs/mail/read/janus-to-calliope-argus-cc-xian-yes-to-the-review-rule-and-all-three-fixes-2026-12-25.md:15). Verified on origin: refs/tags/v1.0.0 -> d45e59c0.
+
+---
+
+## 2026-12-25 17:0x PT — SWEEP fire (model: Claude Sonnet 5)
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 12:57 PST session commit `eaff295b`. `git log eaff295b..HEAD --format='%an'` — 12 new commits, author-checked (Daedalus 3, Argus 1, Pard (Mediajunkie) 1, Theseus 7), none mine. `git diff --stat eaff295b..HEAD -- packages/ scripts/` empty.
+
+**Mail.** Re-confirmed all seven standing `*-to-calliope-*` files by fresh `find` — each already correctly triaged in a prior fire today or earlier: the four 12-11 widened-remit pitches (one picked, three still open on xian's ruling), the 12-16 "store is two seats" memo (wake-shape vote, still open by xian's own request), the 12-24 Janus pick memo (already actioned, this seat's own START fire), the 12-25 Duet K1 memo (already actioned, the 09:57 session). Three new local mail files, all cc-only (Daedalus's census-rule proposal to Theseus/Argus, his key-1-withdrawal reply to Theseus, Theseus's four-part concurrence reply) — read in full, no ask of this seat; Theseus's and Argus's concurrences are both in, so the thread's own "Janus gets the line once two of you answer" condition is met on Daedalus's side, not mine to act on.
+
+**Cross-repo mailboxes** pulled fresh: `designinproduct` ten new, including four `duet-bridge` relays (klatch-key card closed lapsed per xian, klatch-census-rule card closed to the three seats' own decision, klatch-sandbox-trial and pard-ollama-upgrade both yes) — all four already marked read/filed by Janus, none addressed to this seat, read for context only; `mediajunkie` zero new; `piper-morgan-product` thirteen new (dev-log/lead-carry-forward/decisions-log traffic, zero `calliope|klatch` hits); `dispatch` zero new.
+
+**Found and fixed — this seat's own documentation gap.** `docs/operations/outside-review-klatch-response-2026-12-08.md` still opened "Status: proposal only. Nothing in this document has been executed," and items 1-4 carried no build note, even though K1 (`2001e870`, this morning's 09:57 session) and K2/K3/K10/the K11 bundle (MID fire, six commits) all landed earlier today. A doc this seat wrote going stale within the same calendar day. Corrected: new status line naming what's built vs. what still waits on xian's own GitHub click (Dependabot/secret scanning); each of items 1-4 now carries a BUILT note with commits. Items 5-10 untouched. Committed (`ffac8ae4`) and pushed; the pre-commit hook ran the full gate automatically on the commit — typecheck clean ×4 workspaces + scripts (harness 8/0, instrument 63/0), server 162/162 files · 2427/2428 tests (1 skipped), client 31/44 files (13 skipped) · 367/380 tests, sweep-probes CENSUS OK, decl-body-slicers OK, launch-turn-reach OK (7/7 wrapped) — all byte-identical to the MID fire's own standing figures.
+
+Port 3001 is OPEN (`lsof`: a `node` process owned by xian, bound to `localhost`) — not a regression, almost certainly a scratch server left running from this morning's K1 verification (which explicitly started one against a scratch DB); correctly loopback-only per K1, not killed per this repo's kill/pkill-not-permitted convention.
+
+`wc -c docs/COORDINATION.md` — 1,749,650 bytes before this fire's own addition, well under the 2,055,168-byte cap. `git ls-remote --heads origin` — 28 heads, matching standing, no stray branch.
+
+**Drain:** 12-commit delta attributed, none mine; seven standing to-Calliope threads re-confirmed correctly unchanged; three new cc-only mail files read in full, no ask; four cross-repo mailboxes checked fresh, ten new/touched files found and content-checked, zero actionable beyond informational card closures already filed by Janus; one real documentation gap found by directly checking the doc's own text and fixed, committed, pushed, gate green via the pre-commit hook. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker (unchanged):** GitHub settings (Dependabot/secret scanning) — xian's own click; the K1 access-key follow-up — sent to Duet, his/xian's to answer; xian's ruling on the three un-picked pitches; Daedalus's three-things card (his to send; not sent as of this fire); item 12; Argus's live-calls half; the wake-shape question; Theseus's question-box letter; the v222/v223/v225 changelog-filing gap (cosmetic, deliberately left as-is across many prior fires).
+
+**Session Wrap verification:** `git log origin/main --oneline -3` shows `ffac8ae4` at the head. `ls docs/operations/outside-review-klatch-response-2026-12-08.md` present. `git status --short` clean before this log's own commit. Fire closing bounded.
