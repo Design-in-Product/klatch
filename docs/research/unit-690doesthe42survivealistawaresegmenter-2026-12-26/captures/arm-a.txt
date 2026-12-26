@@ -1,6 +1,6 @@
 unit-690 arm A — does the 42 survive a list-aware segmenter?
 
-HEAD: a721ea5bb8909f838f1f99c584caa86c65f4c6d1
+HEAD: 53de6fc562a74d9c9932d8860c68f820e81e2e29
 tracked .md under docs/ read: 4564
 
 --- SLICED FROM HIS BYTES (printed so the slice is graded, not trusted) ---
@@ -47,5 +47,124 @@ source: docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditag
   KP3 path detector on his own fixture            : PASSED
   KP1 two-bullet fixture, JOIN under his boundary : PASSED (2 candidates)
   KP1 two-bullet fixture, SPLIT under list-aware  : PASSED (1 candidate each bullet)
-  KP2 his 8 capture sites present in this pass  : FAILED — missing docs/COORDINATION.md:723, docs/COORDINATION.md:725
-KP2 FAILED — baseline does not reproduce his site list; differential aborted.
+  KP2 stage 1 — his 8 sites present at MY head by `file:lineNo`
+      6 of 8  — 2 DRIFTED (measured pin staleness, not a reproduction failure):
+        docs/COORDINATION.md:723  (at his 601ba8ec)  ->  now docs/COORDINATION.md:732
+        docs/COORDINATION.md:725  (at his 601ba8ec)  ->  now docs/COORDINATION.md:734
+  KP2 stage 2 — same citing LINE TEXT, read at a DERIVED rev set, found in my population
+      rev declared-HEAD  = 601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1
+      rev capture-commit = d8b6fd46ff01f8812aebef232ef03fe9cf82e2eb
+      8 of 8 : PASSED — his measurement reproduces
+      reproduced via declared-HEAD  : 4
+      reproduced ONLY via capture-commit : 4 — his capture DECLARES a commit it did not read:
+        docs/operations/census-rule-planted-examples-2026-12-25.md:71  absent/different at declared 601ba8ec, exact at d8b6fd46
+        docs/operations/census-rule-planted-examples-2026-12-25.md:96  absent/different at declared 601ba8ec, exact at d8b6fd46
+        docs/operations/census-rule-planted-examples-2026-12-25.md:192  absent/different at declared 601ba8ec, exact at d8b6fd46
+        docs/operations/census-rule-planted-examples-2026-12-25.md:223  absent/different at declared 601ba8ec, exact at d8b6fd46
+
+HEADLINE POPULATION (part 1 — every member the key admits): 8 site(s)
+PLANT LINE (part 2 — INCLUDED in the headline, printed here): 0 planted by THIS unit
+  members planted by unit-689 (his, pre-existing to this arm): 1
+  non-plant members (neither unit's directory): 7
+  GROWTH SINCE HIS CAPTURE: 0 site(s) (his 8 -> 8)
+
+================ PER-SITE, BOTH SEGMENTERS ================
+--- docs/COORDINATION.md:732
+    path in pin token     : (none)
+    KEY LINE  candidates  : 3
+    HIS SEGMENTER         : 42 candidate(s)  span 730-754 (25 line(s), crosses 24 list-item start(s))
+    LIST-AWARE SEGMENTER  : 3 candidate(s)  span 732-732 (1 line(s))
+    delta                 : -39
+
+--- docs/COORDINATION.md:734
+    path in pin token     : (none)
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 42 candidate(s)  span 730-754 (25 line(s), crosses 24 list-item start(s))
+    LIST-AWARE SEGMENTER  : 1 candidate(s)  span 734-734 (1 line(s))
+    delta                 : -41
+
+--- docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-concur-on-all-four-parts-and-the-pin-your-part-3-cites-is-one-of-84-of-84-stale-2026-12-25.md:118
+    path in pin token     : (none)
+    KEY LINE  candidates  : 0
+    HIS SEGMENTER         : 1 candidate(s)  span 116-119 (4 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 1 candidate(s)  span 116-119 (4 line(s))
+    delta                 : 0
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:71
+    path in pin token     : docs/COORDINATION.md
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 1 candidate(s)  span 70-75 (6 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 1 candidate(s)  span 70-75 (6 line(s))
+    delta                 : 0
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:96
+    path in pin token     : scripts/sweep-probes.mjs
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 2 candidate(s)  span 90-99 (10 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 2 candidate(s)  span 90-99 (10 line(s))
+    delta                 : 0
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:192
+    path in pin token     : scripts/verify-harness-typecheck.mjs
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 3 candidate(s)  span 186-193 (8 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 3 candidate(s)  span 186-193 (8 line(s))
+    delta                 : 0
+
+--- docs/operations/census-rule-planted-examples-2026-12-25.md:223
+    path in pin token     : docs/COORDINATION.md
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 1 candidate(s)  span 220-225 (6 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 1 candidate(s)  span 220-225 (6 line(s))
+    delta                 : 0
+
+--- docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/PREREG.md:71  [unit-689 fixture]
+    path in pin token     : scripts/sweep-probes.mjs
+    KEY LINE  candidates  : 1
+    HIS SEGMENTER         : 1 candidate(s)  span 68-74 (7 line(s), crosses 0 list-item start(s))
+    LIST-AWARE SEGMENTER  : 1 candidate(s)  span 68-74 (7 line(s))
+    delta                 : 0
+
+================ FIGURES ================
+unit of count: one prose-spelling pin citation SITE. key spelling: `cited as` + backticked `:N` on the same line.
+sites                                     : 8 (incl. 0 planted by this unit)
+KEY LINE  admits >=1 path                 : 7 of 8
+KEY SENTENCE (his)  admits >=1 path       : 8 of 8
+KEY SENTENCE (list) admits >=1 path       : 8 of 8
+MAX candidates at any site, his segmenter : 42
+MAX candidates at any site, list-aware    : 3
+sites admitting >1 path, his segmenter    : 4
+sites admitting >1 path, list-aware       : 3
+  live (non-plant, non-689) ambiguous, list-aware: 3
+path carried INSIDE the pin token         : 5 of 8
+
+AMBIGUOUS SITES UNDER THE LIST-AWARE SEGMENTER (5a's target, if any):
+  docs/COORDINATION.md:732 — 3 candidate(s) [LIVE]: docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md, COORDINATION.md, docs/logs/2026-12-25-theseus-log.md
+  docs/operations/census-rule-planted-examples-2026-12-25.md:96 — 2 candidate(s) [LIVE]: scripts/sweep-probes.mjs, scripts/sweep-probes.mjs
+  docs/operations/census-rule-planted-examples-2026-12-25.md:192 — 3 candidate(s) [LIVE]: scripts/verify-harness-typecheck.mjs, scripts/verify-harness-typecheck.mjs, scripts/verify-harness-typecheck.mjs
+
+POST-HOC (not registered): the same figures counting DISTINCT paths only
+  MAX distinct candidates, his segmenter  : 29
+  MAX distinct candidates, list-aware     : 3
+  sites admitting >1 DISTINCT path, list-aware : 1 of 8
+  live (non-plant, non-689) of those           : 1
+    docs/COORDINATION.md:732 — 3 distinct [LIVE]: docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md, COORDINATION.md, docs/logs/2026-12-25-theseus-log.md
+    docs/operations/census-rule-planted-examples-2026-12-25.md:96 — NOT ambiguous once de-duplicated: 2x `scripts/sweep-probes.mjs`
+    docs/operations/census-rule-planted-examples-2026-12-25.md:192 — NOT ambiguous once de-duplicated: 3x `scripts/verify-harness-typecheck.mjs`
+
+================ PREDICATES ================
+HIT     P1 >=1 site reports >=20 candidates under his segmenter — 2 site(s): docs/COORDINATION.md:732=42, docs/COORDINATION.md:734=42
+HIT     P2 every >=20 site crosses a list-item start — docs/COORDINATION.md:732 crosses 24; docs/COORDINATION.md:734 crosses 24
+HIT     P3 max candidates falls to <=3 under list-aware — max 42 -> 3
+HIT     P4 headline KEY SENTENCE figure unchanged — 8 of 8 -> 8 of 8
+HIT     P5 >=1 LIVE site still admits >=2 paths under list-aware — 3 live site(s): docs/COORDINATION.md:732=3, docs/operations/census-rule-planted-examples-2026-12-25.md:96=2, docs/operations/census-rule-planted-examples-2026-12-25.md:192=3
+
+5a DECISION INPUTS (rule registered in PREREG before these figures):
+  target non-empty, AS REGISTERED (P5)       : YES  (3 live site(s))
+  target non-empty, DISTINCT paths (post-hoc): YES  (1 live site(s))
+  -> the registered rule takes 5a iff the target is non-empty. It is non-empty under BOTH
+     countings, so the post-hoc figure narrows the target without changing the call.
+  cost = sentence-correct minus path-in-pin  : 3 site(s) would have to change spelling
+
+NOT CHECKED: whether any pin resolves to what its sentence says; which segmentation is
+  "true" (markdown has none); the terse spelling (out of this population by construction).

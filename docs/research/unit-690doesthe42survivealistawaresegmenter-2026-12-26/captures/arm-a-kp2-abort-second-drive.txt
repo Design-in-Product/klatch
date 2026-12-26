@@ -1,0 +1,56 @@
+unit-690 arm A — does the 42 survive a list-aware segmenter?
+
+HEAD: 53de6fc562a74d9c9932d8860c68f820e81e2e29
+tracked .md under docs/ read: 4564
+
+--- SLICED FROM HIS BYTES (printed so the slice is graded, not trusted) ---
+source: docs/research/unit-689dotheruleswordingandthemeasurementthatproduceditagree-2026-12-26/arm-a-key-line-vs-key-sentence.mjs
+  [PIN_IN_SENTENCE]
+    const PIN_IN_SENTENCE = /`([^`]*?):(\d+)`/
+  [CITED_AS]
+    const CITED_AS = 'cited as'
+  [PATH_RX]
+    const PATH_RX = /`([^`]*?\/[^`]*?\.(?:mjs|ts|tsx|js|md))(?::\d+)?`|`(COORDINATION\.md)(?::\d+)?`/g
+  [pathCandidates]
+    function pathCandidates(text) {
+      const out = []
+      for (const m of text.matchAll(PATH_RX)) out.push(m[1] ?? m[2])
+      return out
+    }
+  [BOUNDARY]
+    const BOUNDARY = (l) =>
+      l.trim() === '' || l.startsWith('#') || l.startsWith('>') || l.trim() === '---'
+  [sentenceOf]
+    function sentenceOf(lines, idx) {
+      let a = idx
+      while (a > 0 && !BOUNDARY(lines[a - 1])) {
+        const prev = lines[a - 1].trimEnd()
+        const nextFirst = (lines[a].trim().match(/^[*_`]*([A-Za-z])/) || [])[1]
+        if (/\.(\*\*|\*|`)?$/.test(prev) && nextFirst && nextFirst === nextFirst.toUpperCase()) break
+        a--
+      }
+      let b = idx
+      while (b < lines.length - 1 && !BOUNDARY(lines[b + 1])) {
+        const cur = lines[b].trimEnd()
+        const nextFirst = (lines[b + 1].trim().match(/^[*_`]*([A-Za-z])/) || [])[1]
+        if (/\.(\*\*|\*|`)?$/.test(cur) && nextFirst && nextFirst === nextFirst.toUpperCase()) break
+        b++
+      }
+      return { from: a + 1, to: b + 1, text: lines.slice(a, b + 1).join('\n') }
+    }
+
+--- THE ONE VARIABLE (a wrapper around his predicate, not an edit of it) ---
+  const LIST_ITEM_START = /^\s*(?:[-*+]\s|\d+[.)]\s)/
+  const BOUNDARY_LIST = (l) => BOUNDARY_HIS(l) || LIST_ITEM_START.test(l)
+
+--- KNOWN POSITIVES ---
+  KP3 path detector on his own fixture            : PASSED
+  KP1 two-bullet fixture, JOIN under his boundary : PASSED (2 candidates)
+  KP1 two-bullet fixture, SPLIT under list-aware  : PASSED (1 candidate each bullet)
+  KP2 stage 1 — his 8 sites present at MY head by `file:lineNo`
+      6 of 8  — 2 DRIFTED (measured pin staleness, not a reproduction failure):
+        docs/COORDINATION.md:723  (at his 601ba8ec)  ->  now docs/COORDINATION.md:732
+        docs/COORDINATION.md:725  (at his 601ba8ec)  ->  now docs/COORDINATION.md:734
+  KP2 stage 2 — same citing LINE TEXT, read at his declared HEAD 601ba8ec, found in my population
+      4 of 8 : FAILED — missing docs/operations/census-rule-planted-examples-2026-12-25.md:71, docs/operations/census-rule-planted-examples-2026-12-25.md:96, docs/operations/census-rule-planted-examples-2026-12-25.md:192, docs/operations/census-rule-planted-examples-2026-12-25.md:223
+KP2 FAILED at stage 2 — baseline does not reproduce his site list; differential aborted.

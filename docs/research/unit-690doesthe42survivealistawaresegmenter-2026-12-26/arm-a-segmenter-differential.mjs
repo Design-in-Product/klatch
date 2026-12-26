@@ -235,15 +235,53 @@ const blobAt = (rev, path) => {
   }
 }
 
+// THIRD DEPARTURE, forced by the SECOND DRIVE; that abort is also committed, as
+// `captures/arm-a-kp2-abort-second-drive.txt`. Stage 2 read only his DECLARED HEAD and
+// failed for 4 of 8 sites, all in the rule file — because at `601ba8ec` that file is 205
+// lines and his `:71`/`:96`/`:192` are blank or different while `:223` is past EOF, but at
+// `d8b6fd46` it is 282 lines and all four resolve exactly as his capture prints them.
+// His capture prints `git rev-parse HEAD` while reading the WORKING TREE, and the rule-file
+// repair was still uncommitted when the arm ran: **the capture declares a commit it did not
+// read.** That is reported as a finding, not routed around — and the route is to read at a
+// DECLARED, DERIVED rev set rather than at one typed commit:
+//   rev 1 = the HEAD the capture declares
+//   rev 2 = the commit that ADDED the capture file to the tree (git log --diff-filter=A),
+//           derived mechanically here, never typed
+// Stage 2 passes if the citing line text at EITHER rev is in my population, and prints
+// WHICH rev reproduced each site, so "declared" and "actual" stay distinguishable.
+const addedIn = execFileSync(
+  'git',
+  ['-C', REPO, 'log', '--format=%H', '--diff-filter=A', '--', HIS_CAPTURE],
+  { encoding: 'utf8' },
+)
+  .split('\n')
+  .filter(Boolean)
+if (addedIn.length === 0) die('KP2 FAILED — could not derive the commit that added his capture.')
+const REVS = [
+  { label: 'declared-HEAD', rev: hisHead },
+  { label: 'capture-commit', rev: addedIn[0] },
+]
+
 const kp2 = hisSites.map((h) => {
   const stage1 = mine.has(h.key)
-  const blob = blobAt(hisHead, h.file)
-  const textAtHisHead = blob ? (blob[h.lineNo - 1] ?? null) : null
-  const stage2 = textAtHisHead !== null && myLineText.has(textAtHisHead)
-  return { ...h, stage1, stage2, nowAt: stage2 ? myLineText.get(textAtHisHead) : null }
+  let stage2 = false
+  let via = null
+  let nowAt = null
+  for (const { label, rev } of REVS) {
+    const blob = blobAt(rev, h.file)
+    const text = blob ? (blob[h.lineNo - 1] ?? null) : null
+    if (text !== null && myLineText.has(text)) {
+      stage2 = true
+      via = label
+      nowAt = myLineText.get(text)
+      break
+    }
+  }
+  return { ...h, stage1, stage2, via, nowAt }
 })
 const missing = kp2.filter((r) => !r.stage2).map((r) => r.key)
 const drifted = kp2.filter((r) => !r.stage1 && r.stage2)
+const viaCaptureCommit = kp2.filter((r) => r.via === 'capture-commit')
 
 // ---------------------------------------------------------------- grade both passes
 
@@ -303,8 +341,12 @@ L('  KP1 two-bullet fixture, SPLIT under list-aware  : PASSED (1 candidate each 
 L(`  KP2 stage 1 — his ${hisSites.length} sites present at MY head by \`file:lineNo\``)
 L(`      ${kp2.filter((r) => r.stage1).length} of ${hisSites.length}${drifted.length ? `  — ${drifted.length} DRIFTED (measured pin staleness, not a reproduction failure):` : ''}`)
 for (const r of drifted) L(`        ${r.key}  (at his ${hisHead.slice(0, 8)})  ->  now ${r.nowAt}`)
-L(`  KP2 stage 2 — same citing LINE TEXT, read at his declared HEAD ${hisHead.slice(0, 8)}, found in my population`)
+L(`  KP2 stage 2 — same citing LINE TEXT, read at a DERIVED rev set, found in my population`)
+for (const { label, rev } of REVS) L(`      rev ${label.padEnd(14)} = ${rev}`)
 L(`      ${kp2.filter((r) => r.stage2).length} of ${hisSites.length} : ${missing.length === 0 ? 'PASSED — his measurement reproduces' : `FAILED — missing ${missing.join(', ')}`}`)
+L(`      reproduced via declared-HEAD  : ${kp2.filter((r) => r.via === 'declared-HEAD').length}`)
+L(`      reproduced ONLY via capture-commit : ${viaCaptureCommit.length}${viaCaptureCommit.length ? ' — his capture DECLARES a commit it did not read:' : ''}`)
+for (const r of viaCaptureCommit) L(`        ${r.key}  absent/different at declared ${hisHead.slice(0, 8)}, exact at ${REVS[1].rev.slice(0, 8)}`)
 if (missing.length) die('KP2 FAILED at stage 2 — baseline does not reproduce his site list; differential aborted.')
 L('')
 L(`HEADLINE POPULATION (part 1 — every member the key admits): ${sites.length} site(s)`)
@@ -354,6 +396,27 @@ for (const r of ambigOf(passList))
   L(`  ${r.key} — ${r.inSentence.length} candidate(s)${r.isPlant ? ' [PLANT]' : r.isHis ? ' [unit-689]' : ' [LIVE]'}: ${r.inSentence.slice(0, 6).join(', ')}${r.inSentence.length > 6 ? ' …' : ''}`)
 L('')
 
+// POST-HOC — NOT REGISTERED IN THE PREREG, added after the first clean drive and labelled
+// so wherever it is cited. His `pathCandidates` returns a LIST, not a set: the same path
+// matched twice in one span counts twice. "A key is useful only if it admits ONE path" is a
+// claim about DISTINCT paths, so the registered figure above OVERSTATES the ambiguity that
+// 5a cures, and it overstates it in the direction that favours taking 5a — i.e. against this
+// seat's own reading of its own decision rule. Both figures are printed; neither replaces
+// the other. [[feedback_a_proximity_window_consumer_key_over_reports]]
+const distinct = (r) => [...new Set(r.inSentence)]
+const ambigDistinct = passList.filter((r) => distinct(r).length > 1)
+const liveAmbigDistinct = ambigDistinct.filter((r) => !r.isPlant && !r.isHis)
+L('POST-HOC (not registered): the same figures counting DISTINCT paths only')
+L(`  MAX distinct candidates, his segmenter  : ${Math.max(...passHis.map((r) => distinct(r).length))}`)
+L(`  MAX distinct candidates, list-aware     : ${Math.max(...passList.map((r) => distinct(r).length))}`)
+L(`  sites admitting >1 DISTINCT path, list-aware : ${ambigDistinct.length} of ${sites.length}`)
+L(`  live (non-plant, non-689) of those           : ${liveAmbigDistinct.length}`)
+for (const r of ambigDistinct)
+  L(`    ${r.key} — ${distinct(r).length} distinct${r.isPlant ? ' [PLANT]' : r.isHis ? ' [unit-689]' : ' [LIVE]'}: ${distinct(r).join(', ')}`)
+for (const r of ambigOf(passList).filter((r) => distinct(r).length === 1))
+  L(`    ${r.key} — NOT ambiguous once de-duplicated: ${r.inSentence.length}x \`${distinct(r)[0]}\``)
+L('')
+
 L('================ PREDICATES ================')
 const g = (name, pass, detail) => L(`${pass ? 'HIT   ' : 'MISS  '}  ${name} — ${detail}`)
 const bigHis = passHis.filter((r) => r.inSentence.length >= 20)
@@ -370,7 +433,10 @@ g('P5 >=1 LIVE site still admits >=2 paths under list-aware', liveAmbig.length >
   `${liveAmbig.length} live site(s): ${liveAmbig.map((r) => `${r.key}=${r.inSentence.length}`).join(', ') || '(none)'}`)
 L('')
 L('5a DECISION INPUTS (rule registered in PREREG before these figures):')
-L(`  target non-empty (P5)                      : ${liveAmbig.length >= 1 ? 'YES' : 'NO'}`)
+L(`  target non-empty, AS REGISTERED (P5)       : ${liveAmbig.length >= 1 ? 'YES' : 'NO'}  (${liveAmbig.length} live site(s))`)
+L(`  target non-empty, DISTINCT paths (post-hoc): ${liveAmbigDistinct.length >= 1 ? 'YES' : 'NO'}  (${liveAmbigDistinct.length} live site(s))`)
+L('  -> the registered rule takes 5a iff the target is non-empty. It is non-empty under BOTH')
+L('     countings, so the post-hoc figure narrows the target without changing the call.')
 L(`  cost = sentence-correct minus path-in-pin  : ${correctOf(passHis) - passHis.filter((r) => r.inPin.length > 0).length} site(s) would have to change spelling`)
 L('')
 L('NOT CHECKED: whether any pin resolves to what its sentence says; which segmentation is')
