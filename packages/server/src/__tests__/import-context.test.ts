@@ -6,6 +6,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { snapshotEnv, restoreEnv } from './env-snapshot.js';
+import { getClaudeProjectsDir } from '../import/session-scanner.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(__dirname, 'fixtures');
@@ -37,13 +38,13 @@ describe('Import context capture (CLAUDE.md + MEMORY.md)', () => {
     app = createApp();
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'klatch-test-'));
     cleanupPaths = [tempDir];
-    // This fixture writes its session under the REAL `os.homedir()/.claude/projects`, while the
-    // reader resolves its root from `CLAUDE_CONFIG_DIR` first (`getClaudeProjectsDir()`). The two
-    // coincide only when that variable is unset or happens to point at `~/.claude`, so with it
-    // relocated 2 of these 6 tests go red (measured, unit-465cfgdir leg G). Clear both variables so
-    // the fixture path and the read path agree by construction, not by coincidence.
+    // Point CLAUDE_CONFIG_DIR at a dir under tempDir rather than the real
+    // `~/.claude`, so the MEMORY.md fixtures below (written via
+    // `getClaudeProjectsDir()`, the same resolver the route reads) land somewhere
+    // this process can always write, sandboxed or not, and get swept with
+    // tempDir in afterEach.
     savedScanEnv = snapshotEnv(['CLAUDE_CONFIG_DIR', 'KLATCH_EXTRA_SESSION_ROOTS']);
-    delete process.env.CLAUDE_CONFIG_DIR;
+    process.env.CLAUDE_CONFIG_DIR = path.join(tempDir, 'claude-config');
     delete process.env.KLATCH_EXTRA_SESSION_ROOTS;
   });
 
@@ -134,10 +135,9 @@ describe('Import context capture (CLAUDE.md + MEMORY.md)', () => {
     // Create the MEMORY.md in the Claude projects directory
     // Path encoding: replace / with -
     const encodedCwd = projectDir.replace(/\//g, '-');
-    const memoryDir = path.join(os.homedir(), '.claude', 'projects', encodedCwd, 'memory');
+    const memoryDir = path.join(getClaudeProjectsDir(), encodedCwd, 'memory');
     fs.mkdirSync(memoryDir, { recursive: true });
     fs.writeFileSync(path.join(memoryDir, 'MEMORY.md'), '# Memory\n\nUser prefers dark mode.');
-    cleanupPaths.push(path.join(os.homedir(), '.claude', 'projects', encodedCwd));
 
     const sessionPath = createSessionFixture(projectDir, 'sess-memorymd-001');
 
@@ -258,10 +258,9 @@ describe('Import context capture (CLAUDE.md + MEMORY.md)', () => {
     fs.writeFileSync(path.join(projectDir, 'CLAUDE.md'), 'Project rules.');
 
     const encodedCwd = projectDir.replace(/\//g, '-');
-    const memoryDir = path.join(os.homedir(), '.claude', 'projects', encodedCwd, 'memory');
+    const memoryDir = path.join(getClaudeProjectsDir(), encodedCwd, 'memory');
     fs.mkdirSync(memoryDir, { recursive: true });
     fs.writeFileSync(path.join(memoryDir, 'MEMORY.md'), 'User memory.');
-    cleanupPaths.push(path.join(os.homedir(), '.claude', 'projects', encodedCwd));
 
     const sessionPath = createSessionFixture(projectDir, 'sess-both-001');
 
