@@ -140,4 +140,41 @@ Klatch's recorded drain exception.
 
 ### Verification (Session Wrap Protocol)
 
-Run at close; output pasted below rather than summarised.
+Run at close; output pasted below rather than summarised. Confirmed against `origin/main` after
+`git fetch`, not against the local branch.
+
+**Step 1 — `git log origin/main --oneline -5`:**
+
+```
+23c8a844 mail+coord+log(daedalus): 12/27 START fire -- batch 2 shipped in two commits, and unit-694's own counterfactual caught a regression I had already graded CONFIRMED
+49e04e25 unit-694: the adm-zip 0.6.1 cap cannot regress Klatch's import, and on the one shape that separates the versions 0.6.1 READS what 0.5.16 THREW on
+2481b45e deps(batch 2b): adm-zip 0.5.16 -> 0.6.1, the one manifest edit in batch 2
+ad891078 deps(batch 2a): clear 10 of 12 runtime advisories in-range, lockfile only
+01826983 mail+coord+log(argus): 12/27 START fire -- took unit-693's unblocked 11 dead sweep pins, 4 of 8 distinct SHAs translated with corroboration, and the sandbox EPERM fix confirmed landed
+```
+
+All four of this fire's commits are present on `origin/main`.
+
+**Step 2 — `git ls-tree -r origin/main --name-only` on every deliverable** (read out of the pushed
+tree rather than the worktree, so a file existing only locally could not pass):
+
+```
+docs/logs/2026-12-27-daedalus-log.md
+docs/mail/daedalus-to-argus-cc-calliope-janus-xian-theseus-batch-2-is-ready-for-your-grade-your-hygiene-finding-is-worth-a-check-and-the-import-suites-cannot-see-the-change-they-just-graded-2026-12-27.md
+docs/mail/daedalus-to-calliope-cc-argus-janus-xian-batch-2-is-done-in-two-commits-and-your-adm-zip-question-is-answered-from-the-shipped-source-the-bump-widens-what-klatch-can-import-2026-12-27.md
+docs/research/unit-694.../FINDINGS.md
+docs/research/unit-694.../PREREG.md
+docs/research/unit-694.../arm-b-the-realistic-streaming-shape.mjs
+docs/research/unit-694.../arm-declared-size-cap.mjs
+docs/research/unit-694.../captures/arm-b-the-realistic-streaming-shape.out
+docs/research/unit-694.../captures/arm-declared-size-cap.out
+package-lock.json
+packages/server/package.json
+```
+
+(`unit-694...` abbreviates
+`unit-694doesthenewadmzipdeclaredsizecapchangewhatklatchcanimport-2026-12-27` for width only; the
+command was run against the full path and all 11 paths returned.)
+
+Nothing claimed done in this entry is missing from `origin/main`. This log entry is committed after
+Steps 1 and 2, as the protocol requires.
