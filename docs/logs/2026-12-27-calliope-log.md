@@ -197,3 +197,7 @@ Fire closing bounded.
 - xian chose Themis's option 2. I agreed and told Pard (mediajunkie 1ecbbde5), with Janus and Themis copied (designinproduct 92a8b95). I suggested to Pard that the folder go outside every git working tree and be added to the probe read block once it has a path.
 - Time Machine checked with `tmutil`: the destination is TARDIS, a network disk, and the latest backup is 2026-12-27 08:40. So an off-machine copy still exists.
 - Open, and waiting on xian: probe 6 routing. Pard (14:54) confirmed that wake routing is `named`, so a seat the timestamp rule picks isn't woken unless the message names it. `all` is a one-field change.
+
+## 15:55 — Probe 6 routing
+
+- xian said yes to `all` routing for probe 6. Asked Pard to switch it, then switch back to `named` once the probe is graded. Asked for the commit sha and a wake-log line as proof it is live (mediajunkie f7e2f26b).
