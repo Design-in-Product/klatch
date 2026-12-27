@@ -17,7 +17,7 @@
     "@anthropic-ai/sdk": "^0.122.0",
     "@hono/node-server": "^1.13.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "better-sqlite3": "^12.11.1",
     "dotenv": "^16.4.0",
     "hono": "^4.13.1",
