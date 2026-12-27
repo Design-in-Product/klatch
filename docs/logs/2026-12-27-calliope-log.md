@@ -168,3 +168,7 @@ Fire closing bounded.
 - **Item 3 (stale instructions in long-running seats): B now, C as the policy** (xian). A re-read wake when `CLAUDE.md` changes on `main`; a planned restart only for large rewrites, outside experiments. Test whether a re-read takes, including after compaction. Open: whether the wake covers only Klatch's `CLAUDE.md` or also xian's global one and the shared memory index.
 - At xian's ask, sent the session-memory and logging findings plus the approved changes to Themis, CIO and Janus for comment, Janus also asked whether they belong in the cross-project standards (designinproduct 0cb903c).
 - Pard's build request (capture hook, re-read wake) goes once the scope question is answered.
+
+## 13:18 — Item 4 decided
+
+- **Item 4 (third seat, 4d rerun): Iris joins as third seat; a pinned rule; Argus writes it from outside the channel** (xian). Registered as probe 6 in the tracker, pass condition written before the run. Asked Argus for the rule (Klatch `docs/mail/`). Re-read-wake scope settled: Klatch `CLAUDE.md` only for now; global file waits for Janus. Pard's two builds requested (mediajunkie d9c68c2a).
