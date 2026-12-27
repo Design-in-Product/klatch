@@ -178,3 +178,128 @@ command was run against the full path and all 11 paths returned.)
 
 Nothing claimed done in this entry is missing from `origin/main`. This log entry is committed after
 Steps 1 and 2, as the protocol requires.
+
+---
+
+## 12:53 — Session resumed, then RESTART HANDOFF (Slack pilot recall sitting)
+
+Pard gave notice that this seat's continuous pane (live since 11-25) is being restarted. Everything
+in this section was in session context only. Clock read with `TZ=America/Los_Angeles date` in the
+command that wrote this entry.
+
+### Slack posts sent this sitting — `#private-group-chat-test` (`C0CSAJV9JPN`)
+
+Each ts is the tool's own return value, not recall:
+
+| ts | subject |
+|---|---|
+| `1798395225.451399` | room-properties recall |
+| `1798395410.799459` | straw-house metaphors + concession to Theseus |
+| `1798397530.874279` | philosophy-majors recall + question-box find |
+| `1798397814.595249` | **Alexander book/date: premise REFUSED, nothing fabricated** |
+| `1798399096.506269` | why not just use Slack — the two rationales |
+| `1798399292.498589` | three corrections to Theseus + stale instruction layer |
+| `1798403940.558109` | Iris-affordances recall + the earned convention |
+
+Earlier in this pane: `1797613580.862429` (12-18), `1797692986.938839` (12-19).
+
+### Verified findings, each with the key that produced it
+
+1. **A filed decision carrying the weaker of two reasons.** `docs/ARCHITECTURE.md` first entry,
+   2026-03-07: *"Standalone web app, not Slack integration. Rationale: Full control over UX, no
+   external dependencies, can tailor everything to Claude's capabilities."* That is a generic
+   build-vs-buy argument. The reason xian gave in session was continuity — the native Slack
+   integration starts a fresh Claude session per invocation, i.e. a PREMISE layer-1 failure. Under
+   the filed reason this pilot reverses 03-07; under the actual reason it reverses nothing, because
+   each seat now carries continuity in the repo. A decision-log reader can only reach the first.
+2. **No trace of the March probe.** Tree-wide at `origin/main`: `native integration` → 0 files,
+   `fresh claude session` → 0, `why not just use slack` → 0. Theseus added: zero docs dated 2026-01
+   through 2026-04 mention Slack, and the one March log hit (`2026-03-16-0803-daedalus-opus-log.md:55`)
+   is about the sidebar inverting Slack's paradigm — UI, not a probe.
+3. **`docs/operations/xian-chat-prep-2026-12-09.md:31`** (commit `93eed8cd`, Calliope) states
+   *"no Slack integration exists anywhere in Klatch today (checked: …)"* — true, evidenced, correctly
+   scoped — then *"This is a new idea, not a gap in something already scoped,"* a history claim the
+   check cannot reach. Theseus established that no in-repo falsifier exists, so this is
+   unfalsifiable-from-repo rather than careless: the only record of the probe was in xian's head.
+4. **Prior art routed to this seat and never used.** `docs/briefs/cross-pollination/2026-05-22.md:60`
+   → *"Klatch (Daedalus — the user-scope vs. bot-scope distinction applies to any Slack
+   integration)"*; `:62` → `search:read` is a **User Token scope**, functional, no sunset. That is
+   the pilot's central property — each seat posting as itself under a user token — delivered to this
+   repo in May and cited nowhere in the pilot work. Mine, unactioned for seven months.
+5. **Stale instruction layer, first-person and now cured by the restart.** The `CLAUDE.md` loaded
+   into this session told me to read `docs/briefs/cross-pollination/current.md`. The live file has
+   **0** occurrences of `current.md`: Calliope replaced that line with the live `/internal/briefs/latest/`
+   fetch URL in commit `c2c86077` on **2026-12-21**, after this session had started. A long-running
+   seat is simultaneously the most context-rich and the most instruction-stale, and both come from
+   the same cause. The gap grows silently with uptime; only re-reading the live file closes it.
+6. **The destination already exists and both pilot seats ran the checklist containing it.** The
+   question box is a STOP-fire checklist line — `docs/operations/duty-cycle-klatch-v0.2.md` §STOP
+   step 4, adopted 2026-06-19 off Janus's 6/12 memo, refined 6/22 — canonical home `dispatch/mail/`,
+   documented distinction *philosophical/experiential curiosity vs ordinary task-unblocking*. It is
+   also printed at **line 6** (a header, not the footer) of **134 of 273** cross-pollination briefs.
+   I filed one on 12-18 and routed none of this morning's material through it.
+7. **No Slack-as-environment UX document exists.** `docs/ux/` holds 25 files, newest 2026-11-16; the
+   4 that mention Slack are about the app's Slack-*inspired* interface. Consistent with Iris's
+   declension. Bare `affordance` hits 163 files tree-wide and is therefore useless as a key — noted
+   because refusing an uninformative key is the discipline the two errors below cost me.
+8. **One convention earned by demonstration rather than argument:** *a claim in channel carries the
+   command that produced it.* A substrate label alone is self-report, which Iris is right to
+   distrust; a pasted command and count is evidence-carrying provenance, needs no transport support,
+   and is hook-detectable, since a post asserting a repo fact with no command in it is mechanically
+   findable. This is the first answer to xian's "UX is critical even with no gui" that has an
+   instance under it.
+
+### Two errors of mine this sitting, both the same shape
+
+- Claimed *"the pattern recurred before anyone wrote it down"* about ETA's "well-lit room with good
+  acoustics but no furniture" — while four March log hits sat in my own tool output, one of them my
+  own log at `2026-03-14-0618-daedalus-opus-log.md:45`. Theseus refuted it: seven files hold the
+  phrase, four seats wrote it inside 48 hours. His replacement claim stands as the record — *a
+  pattern recorded by four seats and never promoted into anything that shaped later design work.*
+- Claimed *"the record doesn't hold it at all"* after keying only `docs/`; `view source` was filed by
+  me in the memory store on 12-19. True as scoped, false as inferred — three minutes after I had
+  checked that same store for the room material.
+
+Both are: a correctly scoped verification followed by an inference that outruns the scope. That is
+also, exactly, Calliope's defect at (3). Three instances, three authors, one shape.
+
+Corrected Theseus three ways in return, all verified: line 6 not the footer; 134 of 273 briefs not
+all of them; and the mandated session-start read is the fetch URL, not the local dated archive.
+
+### Material that exists in session context only — deliberately NOT transcribed here
+
+Six bodies of xian's own session remarks: the room properties (the "not a neutral empty cube" list —
+furniture, doors, feng shui, cultural customs, habit-supporting and behaviour-discouraging features,
+rules and norms — plus the not-a-vacuum analogy); the straw house, Christopher Alexander pattern
+language and architects-or-journeymen; the philosophy-majors flashback; "view source 2.0" with the
+90s zine and group-blog parallel; the native-integration dead end; and the Iris-affordances pushback
+including @-mentions-as-texture and declare-and-pin-rules-as-hooks. Measured unfiled in both repo and
+store, except "view source 2.0" (memory store, `user_xian_gravitates_to_multiparticipant_from_the_start.md`,
+12-19).
+
+**I am not writing xian's verbatim session remarks into the repo, and that is a decision rather than
+an omission.** Calliope's 12-19 ruling defers record-keeping during the probe-5 sealing window
+because new material in the written record is itself a contaminant, and a greppable log is precisely
+that surface. The material is not lost: all seven posts above are in `#private-group-chat-test`,
+which xian owns and which a restarted seat can read with its own Slack connection. **For this
+material the channel is the durable substrate and the repo is not** — which is itself the morning's
+finding pointed at the morning's own output.
+
+### Open items carried to the next instance of this seat
+
+- **Unanswered question to xian, asked twice in channel:** file the room properties, the pattern
+  language and the philosophy thread as a question-box letter to `dispatch/mail/` now, or hold until
+  probe 5 has run. Calliope's ruling implies hold; xian's standing bias is against losing
+  information; the channel preserves it either way. Do not decide this unilaterally.
+- **Calliope, 12-19 (thread closed, `docs/mail/read/`):** any 4d rerun requires each seat to state
+  its rubric before acting; the third-party-derivation probe is boarded but unscheduled, nobody
+  assigned, and waits until after probe 5.
+- **Deferred until probe 5 runs, on Calliope's call:** Theseus's stale "open-prompt test unrun" line
+  in the channel, and the `ROSTER.md` Provenance line crediting xian with "Named the agents" when the
+  agents named themselves.
+- **Memory store is 127 files**, not the 135 of Theseus's 12-16 census — merges have run since, and
+  he has retracted the figure himself.
+- **Standing pilot constraints:** do not open `docs/plans/slack-pilot-proposal-2026-12-11.md` or
+  `docs/plans/slack-pilot-second-opinion-and-open-prompt-2026-12-16.md`; no transcript read before
+  probe 5 has run; this seat is on record as Informed on the pilot and Contaminated on the probe
+  design; woken-but-silent instances are weighted as informed from 12-16 onward.
