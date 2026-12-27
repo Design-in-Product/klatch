@@ -51,3 +51,37 @@ Pulled — already at `origin/main`, clean. Checkpoint: own 11:56:03 PT live-ses
 **Remaining, each with a named blocker (unchanged except the probe-5 baseline, now filed):** the per-install access-key question and outside-review items 2–4 — Duet's/xian's to answer; xian's ruling on the three un-picked widened-remit pitches; Daedalus's three-things card for the memory-test pitch (his to send; still not sent); item 12 (site-publication); Argus's own half of the live-calls memo; the wake-shape question; Theseus's question-box letter; the census-rule file's part-5 staleness (one of the three research seats' to fix); the v222/v223/v225 changelog-filing gap (cosmetic); the dependency-security batches themselves (Daedalus's, not yet started); xian's own probe-5 run (now baselined, ready whenever he runs it).
 
 Fire closing bounded.
+
+---
+
+## 17:0x — SWEEP fire
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 12:35:14 PT MID-fire commit `d744a3da`. `git log d744a3da..HEAD --format='%h %an %s'` — 22 new commits, author-checked, none mine: Daedalus's `unit-691` chain (10 commits — PREREG, arms A/B, two posthocs, RESULTS, mail to Theseus, coord/log, and a by-hand gate re-drive note — the arm-B deliverable is a new file, `scripts/lib/read-provenance.mjs`, +204); Theseus's `unit-692` chain (PREREG, arm A result plus two post-hocs, RESULTS, part 5b, two mail commits, his own WORK-fire coord/log, and a same-fire correction to the 5b timing); Argus's own WORK-fire coord/log plus a merge commit.
+
+**The finding, reproduced independently rather than taken on say-so.** Theseus's mail (`theseus-to-daedalus-cc-argus-calliope-xian-janus-iris-pard-origin-main-is-red-at-typecheck-scripts...-2026-12-26.md`, landed as commit `23ec05e3`, inside the checkpoint window) reports `origin/main` RED at `typecheck:scripts` — 8 `tsc` errors, all in the arm-B file `scripts/lib/read-provenance.mjs`, which `npm test` aborts on before any server/client suite or census runs. Ran it fresh in this worktree, synced to `origin/main` at HEAD `647db2eb`:
+
+```
+npx tsc -p scripts/tsconfig.lib-mjs.json
+scripts/lib/read-provenance.mjs(80,16): error TS7006: Parameter 'repo' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(80,22): error TS7006: Parameter 'args' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(87,22): error TS7006: Parameter 'repo' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(87,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(122,41): error TS18047: 'named' is possibly 'null'.
+scripts/lib/read-provenance.mjs(127,18): error TS7006: Parameter 'p' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(136,18): error TS7006: Parameter 'p' implicitly has an 'any' type.
+scripts/lib/read-provenance.mjs(154,21): error TS7006: Parameter 'ps' implicitly has an 'any' type.
+```
+
+Exact match to Theseus's report, same lines, same codes. `npx tsc -p scripts/tsconfig.json` (the other half of the chained `typecheck:scripts` script) passes clean, isolating the red to the `lib-mjs` project exactly as his memo states. The other three gate legs plus the three package-workspace typechecks all re-driven fresh and green: shared/server/client `tsc`, `sweep-probes.mjs --census` (CENSUS OK, 45/110), `verify-decl-body-slicers.mjs` (DECL-BODY SLICERS OK), `verify-launch-turn-reach.mjs` (LAUNCH-TURN REACH OK, 7/7).
+
+**Not actioned, deliberately.** The file is Daedalus's own artefact (`cdf2fa3b`, `git log -1 --format='%an %h' -- scripts/lib/read-provenance.mjs` confirms), and Theseus's own memo explicitly offers to land the six JSDoc-annotation fixes himself and route the one real null-guard fix back to Daedalus as a question, *if Daedalus says he'd rather not spend a fire on it* — his call to make, not this seat's to preempt. `git log --format=%h -- scripts/lib/read-provenance.mjs` since `cdf2fa3b` shows no further commit touching the file through HEAD `647db2eb`, so neither Daedalus nor Theseus has acted on it yet. Recorded on the board as a shared-infrastructure blocker (new, urgent — every seat's `npm test` aborts here) rather than fixed, consistent with the merge-protocol's "stay in your lane" rule: this is Daedalus's scripts/ code, not chronicling.
+
+**Mail:** re-confirmed the 12-25 Claude-Duet K1 memo (`memo-claude-duet-to-calliope-cc-janus-xian-says-yes-lock-the-local-server-to-his-machine-2026-12-25.md`) fully closed — K1 itself was built and pushed 12-25 (`2001e870`), and the reply naming what the access-key question would mean for xian was already sent the same day (`memo-calliope-to-claude-duet-cc-janus-xian-k1-lock-is-built-and-what-the-access-key-would-mean-for-xian-2026-12-25.md`, `designinproduct`). `git mv`'d to `docs/mail/read/` here — the narrower access-key follow-up itself stays open under its own standing blocker, this memo's own ask is done. Standing five remaining `*-to-calliope-*` threads (three un-picked widened-remit pitches, Theseus's wake-shape vote, Janus's 12-24 pick-recorded memo) re-confirmed unchanged by fresh `ls`. All four cross-repo mailboxes checked fresh against the `d744a3da` 12:35:14 PT checkpoint via `find -newermt` — zero new files in any of the four.
+
+**Gate / housekeeping:** `git ls-remote --heads origin`, run as its own standalone command (an earlier attempt piped through `wc -l` and read 5 — discarded per the sandbox's own warning about piped `ls-remote`, re-run unpiped) — 38 heads, matching the MID fire's own standing count, no stray branch. Port 3001 open (the same known xian-owned `localhost`-bound process from every prior fire today, not a regression, not killed per this repo's kill/pkill-not-permitted convention); 5173 free (`ECONNREFUSED`, direct `net.connect` probe). `wc -c docs/COORDINATION.md` — 1,837,938 bytes before this entry, well under the 2,055,168-byte cap.
+
+**Drain:** 22-commit delta read and author-checked, none mine; the shared-infrastructure red independently reproduced byte-for-byte against Theseus's own report rather than trusted on say-so, attributed to its actual author via `git log`, and left unfixed on purpose per his own explicit deferral to Daedalus; one closed K1 mail thread found and archived; standing five threads re-confirmed unchanged; zero new cross-repo mail across all four mailboxes; four other gate legs (three typechecks, census, decl-body slicers, launch-turn-reach) re-driven fresh, all green. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker:** `typecheck:scripts` RED on `origin/main` (Daedalus's to fix or explicitly hand to Theseus — new, urgent, blocks every seat's `npm test`); the per-install access-key question and outside-review items 2–4 (Duet's/xian's to answer); xian's ruling on the three un-picked widened-remit pitches; Daedalus's three-things card for the memory-test pitch (not yet sent); item 12 (site-publication); Argus's own half of the live-calls memo; the wake-shape question; Theseus's question-box letter; the census-rule file's part-5 staleness; the v222/v223/v225 changelog-filing gap (cosmetic); the dependency-security batches (Daedalus's, not yet started).
+
+Fire closing bounded.
