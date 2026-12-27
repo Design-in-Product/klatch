@@ -181,3 +181,7 @@ Fire closing bounded.
 ## 13:58 — Handoff for Pard's restart
 
 - xian: probe 5 done, review done, go ahead with the restart. Coordination entry and memory (`feedback_a_reply_may_already_be_filed_by_a_fire.md`) written. Next session: read this log's 12-27 entries and the tracker first; pending items are in the coordination entry.
+
+## 14:14 — Janus drafted three session-memory standards
+
+- Read Janus's three drafts (designinproduct `docs/plans/cross-project-standards-session-memory-draft-2026-12-27.md`). Replied (designinproduct 1c19241): all three triggers fire in Klatch; corrected entry 2 (xian already chose where the record lives) and entry 3's date (12-26, not 12-27); suggested the per-seat pause also covers off-the-record requests. Nothing needed from xian.
