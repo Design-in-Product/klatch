@@ -1,0 +1,204 @@
+unit-696 ARM A — colon-bearing `path` field vs. the tree check that consumes it
+repo    /Users/xian/Development/klatch-worktrees/theseus
+HEAD    9aae03fc14aeee551e5449cdd5a8612d2c8668ce
+driven  Sun Dec 27 14:58:12 PST 2026
+
+C3 — REPRODUCTION GUARD (the key is sliced out of the subject, not hand-typed)
+  RX_TERSE declarations found in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:40   /`([0-9a-f]{7,40}):([^`\s]+)`/g
+  running reader round-trips to the sliced literal: YES   (/`([0-9a-f]{7,40}):([^`\s]+)`/g)
+  GUARD OK — this arm runs the subject's own key, byte-for-byte.
+
+fatal: path 'this/path/does/not/exist/anywhere.txt' does not exist in 'HEAD'
+C2 — TREE-EXISTENCE READER (a 0 from a dead reader is not a finding)
+  KP  HEAD:package.json  -> present   want present   PASS
+  KN  HEAD:this/path/does/not/exist/anywhere.txt  -> absent   want absent    PASS
+
+fatal: path 'package.json:133' does not exist in 'HEAD'
+P1 — a colon-bearing capture as a tree path (the exact string arm A:258 would hand git)
+  HEAD:package.json        -> resolves
+  HEAD:package.json:133    -> does not resolve
+  P1 HIT — a <path>:<line> value cannot satisfy arm A's tree check
+
+POPULATION, re-derived at this HEAD with the sliced key
+  tracked files in scope (docs/, scripts/)   9877
+  terse-shaped sites                         174
+  colon-bearing `path` field (UNSATISFIABLE) 62
+    of those, <path>:<line> shaped            62
+  colon-free `path` field (satisfiable)      112
+
+  NOT A REPRODUCTION GUARD, said plainly: unit-693 arm A recorded `TERSE_PIN 95` at its own
+  HEAD on 12-26 (captures/arm-a.txt:10). This count is taken at a LATER HEAD over a corpus
+  that has grown since, so a difference is expected and proves nothing either way. The guard
+  on the reader is C3 above; the guard on the population is that both use the same key.
+
+THE DEAD-SHA SUBSET (the 11 sites unit-695 recounted as PIN_PATH_AND_LINE)
+  === e8262ef — 56 terse-shaped site(s) ===
+    satisfiable    docs/coordination-archive/2026-08.md:229
+        arm A stores path = "403"
+    satisfiable    docs/logs/2026-12-26-theseus-log.md:478
+        arm A stores path = "403"
+    satisfiable    docs/logs/2026-12-27-theseus-log.md:62
+        arm A stores path = "403"
+    satisfiable    docs/logs/2026-12-27-theseus-log.md:92
+        arm A stores path = "403"
+    UNSATISFIABLE  docs/logs/2026-12-27-theseus-log.md:95
+        arm A stores path = "…/round71-…test.ts:403"
+        cured path would be = "…/round71-…test.ts"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:28
+        arm A stores path = "403"
+    UNSATISFIABLE  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:33
+        arm A stores path = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:48
+        arm A stores path = "403"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:112
+        arm A stores path = "403"
+    UNSATISFIABLE  docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:117
+        arm A stores path = "…/round71-…test.ts:403"
+        cured path would be = "…/round71-…test.ts"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:118
+        arm A stores path = "403"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+        arm A stores path = "403"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:172
+        arm A stores path = "403"
+    satisfiable    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:174
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:176
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:179
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:11
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:12
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:13
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:14
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:25
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:54
+        arm A stores path = "403"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:67
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:68
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:69
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:70
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:71
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:72
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:73
+        arm A stores path = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:74
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:75
+        arm A stores path = "…/round71-…test.ts:403"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:76
+        arm A stores path = "scripts/lib/recall-call-kind.mjs:118"
+        cured path would be = "scripts/lib/recall-call-kind.mjs"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:112
+        arm A stores path = "…/round71-…test.ts:403"
+        cured path would be = "…/round71-…test.ts"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:113
+        arm A stores path = "403"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:61
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:63
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:65
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:67
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:69
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:71
+        arm A stores path = "…/round71-…test.ts:434"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:73
+        arm A stores path = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:75
+        arm A stores path = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434"
+        cured path would be = "…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:77
+        arm A stores path = "…/round71-…test.ts:403"
+        cured path would be = "…/round71-…test.ts"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:79
+        arm A stores path = "scripts/lib/recall-call-kind.mjs:118"
+        cured path would be = "scripts/lib/recall-call-kind.mjs"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:94
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:95
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:96
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:97
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:98
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:99
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:100
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:101
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:102
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:103
+        arm A stores path = "403"
+    satisfiable    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:104
+        arm A stores path = "403"
+  === 268457d1 — 4 terse-shaped site(s) ===
+    UNSATISFIABLE  docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14
+        arm A stores path = "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73"
+        cured path would be = "docs/research/unit-464presc-2026-11-03/census-presc.mjs"
+    UNSATISFIABLE  docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:17
+        arm A stores path = "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73"
+        cured path would be = "docs/research/unit-464presc-2026-11-03/census-presc.mjs"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:79
+        arm A stores path = "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64"
+        cured path would be = "docs/research/unit-464presc-2026-11-03/census-presc.mjs"
+    UNSATISFIABLE  docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:82
+        arm A stores path = "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64"
+        cured path would be = "docs/research/unit-464presc-2026-11-03/census-presc.mjs"
+
+  dead-sha sites with an unsatisfiable path field  28
+  dead-sha sites with a satisfiable path field     32
+  P2 MISS — suppressed population non-empty AND no dead-sha site escapes it
+  P3 HIT — arm A's tree check was satisfiable somewhere: 112 site(s)
+
+C1 — CURED SPLITTER (synthetic, DECLARED, excluded from every corpus figure above)
+  "packages/server/src/routes/messages.ts:133" -> "packages/server/src/routes/messages.ts"  want "packages/server/src/routes/messages.ts"  PASS
+  "scripts/lib/recall-tap.mjs" -> "scripts/lib/recall-tap.mjs"  want "scripts/lib/recall-tap.mjs"  PASS
+  "403" -> ""  want ""  PASS
+  synthetics excluded from the corpus figures: 3 of 3 (none was read off the tree)
+
+VERDICTS
+  P1  colon-bearing value cannot satisfy the tree check   HIT
+  P2  suppressed population covers the dead-sha sites     MISS
+  P3  defect narrows rather than kills                    HIT
+  CONTROLS  C1 splitter=PASS  C2 tree reader=PASS  C3 key slice=OK
+
+CONTROLS OK
