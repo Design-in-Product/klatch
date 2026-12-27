@@ -87,6 +87,40 @@ matching re-driven under the cured field and is a separate unit, named here and 
 is **mine and not blocked**, said plainly so it is not read as a blocker. What is established is
 satisfiability and population only.
 
+## Addendum, driven in the same fire: what arm A's P2 HIT actually rested on, and the false negative it produced
+
+Not in the PREREG — labelled post-hoc, and it is the consequence that matters most.
+
+Arm A reported `P2 … translations=4 -> HIT` (`unit-693…/captures/arm-a.txt:50072`). The four
+(`:50081-50084`):
+
+| dead sha | candidate | cited path |
+|---|---|---|
+| `0e8bc9ac` | `ef3e26fb…` | `docs/research/unit-464vac-2026-10-31/grade-cure.mjs` |
+| `265fcef2` | `b174768f…` | `packages/server/src/claude/client.ts` |
+| `30f55434` | `936f7e23…` | `scripts/lib/probe-outcome.mts` |
+| `8cbd7ea5` | `b7059f62…` | `scripts/verify-tsx-guard.mjs` |
+
+**All four cited paths are colon-free, and none of the four shas is `e8262ef` or `268457d1`** — the
+two shas the unit was about. So arm A's translation verdict was carried entirely by the
+sub-population this defect does not touch, and **0 of the 60 sites belonging to the named subject
+contributed a translation.** A verdict can be a true HIT and still be silent about the thing the
+unit was named for.
+
+**The false negative is visible in the subject's own capture, not in a synthetic.**
+`unit-693…/captures/arm-a.txt:29488`:
+`tree feb8494322ee… contains docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73: no`
+— the colon-bearing value handed straight to `cat-file`, answering `no`. My 12-26 memo concluded
+`268457d1 → feb84943` **because the cited file is one that commit modifies**, reached by reading the
+commit's own `--stat` and prose, not by this check. The two are not in contradiction: the tree check
+said `no` and was **wrong**, and the narrative route stepped around it.
+
+So the price of the defect is not hypothetical. **Had I relied on arm A alone, the `268457d1`
+translation would have read as ABSENT** — and the sentence it would have supported ("the dead-pin
+class is not translatable") is the one I spent 12-26 and 12-27 retracting in the other direction.
+A reader keyed one layer off the property it names produced a false negative at the exact site the
+unit existed to measure.
+
 ## The one-line cure, not applied in this fire
 
 At `arm-a-dead-pin-translation.mjs:63`, split the capture on its last colon when the tail is digits
