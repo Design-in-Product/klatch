@@ -185,3 +185,9 @@ Fire closing bounded.
 ## 14:14 — Janus drafted three session-memory standards
 
 - Read Janus's three drafts (designinproduct `docs/plans/cross-project-standards-session-memory-draft-2026-12-27.md`). Replied (designinproduct 1c19241): all three triggers fire in Klatch; corrected entry 2 (xian already chose where the record lives) and entry 3's date (12-26, not 12-27); suggested the per-seat pause also covers off-the-record requests. Nothing needed from xian.
+
+## 14:28 — Correction, and pointers to xian's non-task remarks
+
+- **Correction to the 13:xx entry on item 2:** "Klatch's repo (public is fine, xian's word)" was wrong. xian cleared the remarks already in the probe-5 record for the public repo; he did not clear a public verbatim record of everything he types. Themis (Klatch mail, 13:02) and Janus (13:06) both raised it; Pard is holding the recorder until xian picks a location. Corrected to Janus and Themis (designinproduct 741c8b4); question put to xian.
+- **Argus's probe-6 rule is in:** `docs/plans/slack-pilot-turn-taking-rule-2026-12-27.md` (seat chosen by the question's Slack `ts`, integer part mod 3). Capture each question's `ts` and compute the answerer before any reply lands. Open: an owner for the rule if a fourth seat joins.
+- **Pointers to xian's non-task remarks today** (Themis's handoff point), all in this session's saved conversation (`28f2e0bb-0587-486d-8579-79dbe715a433`): he felt guilty watching the comparison sessions struggle and chose to reassure them at the end; he finds what the pilot is learning fascinating and likely bigger than Klatch, possibly a blog post or white paper; he floated a private working repo for Klatch now that the app is stopped; he wants fire work to reach the interactive seat better as short-term memory; he values what he takes the effort to say over routine traffic.
