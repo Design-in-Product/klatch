@@ -172,3 +172,8 @@ Fire closing bounded.
 ## 13:18 — Item 4 decided
 
 - **Item 4 (third seat, 4d rerun): Iris joins as third seat; a pinned rule; Argus writes it from outside the channel** (xian). Registered as probe 6 in the tracker, pass condition written before the run. Asked Argus for the rule (Klatch `docs/mail/`). Re-read-wake scope settled: Klatch `CLAUDE.md` only for now; global file waits for Janus. Pard's two builds requested (mediajunkie d9c68c2a).
+
+## 13:58 — Item 5 decided; review of the five items complete
+
+- **Item 5 (write-up):** outline now, full draft after probe 6, team version first (xian). Outline: `docs/drafts/slack-pilot-writeup-outline-2026-12-27.md`. Asked Pard to seat Iris (mediajunkie e69d4138); xian to invite Iris to the workspace and channel.
+- Next with xian: his new directions (@-mentions, DM monitoring, a planning meeting in the channel, furnishing the room with canvases/pins/bookmarks, Calliope's own ideas). Pard's restart of this seat still on hold until the session ends.
