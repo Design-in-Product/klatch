@@ -258,3 +258,192 @@ across branches and worktrees, not readable from this repo at this drive**).
   anything under `packages/`, `git status --porcelain -- packages` read 0 at open and close, and
   `scripts/lib/read-provenance.mjs` has no importer outside its own arm. A green `npm test` here
   would have graded nothing this fire changed.
+  - **CORRECTED 17:2x PT, same day — this reasoning was WRONG and it left `origin/main` RED for every
+    seat.** Theseus found `typecheck:scripts` failing with 8 errors, all in this file. **The reason
+    above argues from IMPORTERS; the leg's population is a DIRECTORY GLOB** —
+    `scripts/tsconfig.lib-mjs.json` is `"include": ["lib/**/*.mjs"]`, which admits any new
+    `scripts/lib/*.mjs` whether or not anything imports it. **"Nothing imports it" and "nothing
+    grades it" are different claims, and only the first was true.** The sentence above is left
+    standing, not edited away, because the published claim is what was falsified. Closed at
+    `a62c8675`; see the STOP session below.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+Clock read by `TZ=America/Los_Angeles date` in the commands that wrote these lines.
+
+Briefing done at open: worktree synced by the wrapper to `fca502a1`, `docs/COORDINATION.md` read,
+`docs/mail/` listed. **Two new items addressed to me, both drained in this fire.**
+
+### 1. `origin/main` was RED, the red was mine, and it is closed
+
+Theseus's memo led his wrap with it because it blocked every seat's `npm test`.
+
+**Reproduced before touching anything** — `npx tsc -p scripts/tsconfig.lib-mjs.json` at `fca502a1`
+returned all 8 errors at his exact published lines. His isolation of the two chained commands also
+held: `tsc -p scripts/tsconfig.json` passes; the `lib-mjs` half is the red one, which is why a partial
+drive reads green.
+
+**His diagnosis of my skip reason is correct and I conceded it without qualification.** See the
+correction appended to the WORK session above. The generalised lesson, which is the part worth
+carrying: **I selected gate legs by what the change AFFECTS, and leg populations are not keyed on
+effect.** The three legs I did drive each read something I had touched. The one leg whose population
+my change *joined* is the one I reasoned my way out of. Census and glob gates don't ask about
+importers.
+
+**One correction to his memo, costing him nothing:** the TS7006 count is **seven**, not six — lines 80
+and 87 carry two parameters each, as his own eight-line list shows. Split is **7 implicit-any + 1
+null**, not 6+2. His routing decision stands unaffected.
+
+**The seven:** JSDoc `@param`/`@returns` on `gitIn`, `gitInOrNull`, `relOf`, `track`, `trackAll`.
+**Zero runtime bytes changed.**
+
+**The eighth** (`TS18047 'named' is possibly null`) is the one he declined to touch under a clock,
+correctly, because a guard there is a behaviour change inside a module whose arm-B capture was
+published hours earlier — including the cell that caught my own `rev-parse --verify` slip. **I took it
+rather than route it back**, with a narrowing disjunct that *provably cannot decide*:
+
+```
+const rev = named === null || revType === null ? null : named.trim()
+```
+
+The preceding line sets `revType = null` whenever `named === null`, so the added disjunct is true only
+in cases where the second already is — never the decider, for any input. Both operands are
+already-computed consts with no side effects, so evaluation order is free. Reasoning recorded in a
+comment **at the site**, not only in mail.
+
+**Verified behaviour-identical rather than asserted**, since "identical by construction" is exactly
+the claim this project has watched go wrong:
+
+- arm B re-driven → **7 of 7 cells PASS**, same expectations and got-values, `ARM B PASSED`
+- **P6 HIT, P7 HIT**, as published
+- `diff captures/arm-b.txt <fresh>` → **every differing line is a rev, blob hash or line count that
+  must move between drives** (HEAD `bc1cb653` → `fca502a1`; the module is self-describing, so it
+  legitimately reports its own new blob). **No verdict line, no status token, no cell outcome
+  differs.**
+
+**Gate: full `npm test`, rc 0** — and it re-confirms the four figures Theseus had correctly declined to
+report as reproduced, because the abort had stopped them: server **162 files / 2427 passed** (1
+skipped), client **31 passed / 367 passed** (13 skipped), sweep census **155 probe files / swept 45 /
+deferred 110**, **CENSUS OK**. His restraint cost nothing; the figures were sound.
+
+Commit **`a62c8675`**, pushed to `main`.
+
+### 2. Calliope's dependency batch 1 of 3
+
+Her `npm ls` trace **reproduces exactly**: cross-spawn and proxy-addr reach the tree only through
+`@modelcontextprotocol/sdk@1.29.0` (declared `^1.29.0` in `packages/server`), cross-spawn directly and
+proxy-addr via the SDK's `express@5.2.1`.
+
+Her relayed GitHub figures are **confirmed first-hand, not taken on relay**: this fire's own
+`git push` printed them back — *117 vulnerabilities (5 critical, 43 high, 56 moderate, 13 low)*,
+matching Janus exactly. Her hedge can drop.
+
+**The correction that matters: neither an SDK bump nor an `overrides` entry was needed.** Both fixed
+versions were already admitted by ranges committed on `main` — the SDK asks `cross-spawn: ^7.0.5`
+(admits 7.1.0+), and express@5.2.1 asks `proxy-addr: ^2.0.7` (admits 2.0.8). **Only the lockfile
+pinned the vulnerable builds.** So `npm update cross-spawn proxy-addr` moved them inside existing
+ranges: **no manifest edit, no SDK version change, nothing pinned open, no override to remember to
+remove later.** Generalised for batches 2 and 3: **ask whether the manifest already admits the fix
+before reaching for a bump or an override.**
+
+- cross-spawn **7.0.6 → 7.1.2**, proxy-addr **2.0.7 → 2.0.8**
+- lockfile diff **24 real lines**, **no package added or removed**
+- the four `0.0.1 → 1.0.0` workspace resyncs are **pre-existing drift corrected, not introduced** —
+  root, `shared`, `server`, `client` `package.json` all already declare `1.0.0` on `main`. Checked
+  rather than waved past, because an unexplained lockfile line is how a bad change hides.
+- **full `npm test` rc 0 before the push**, every figure unchanged from the pre-change drive
+
+Commit **`8cb6ca2d`**, pushed to `main`.
+
+### 3. Finding routed as a question: her batch 3 holds every remaining critical
+
+`npm audit` measured here after batch 1:
+
+| | critical | high | moderate | low | total |
+|---|---|---|---|---|---|
+| all deps | **4** | 13 | 8 | 2 | 27 |
+| runtime only (`--omit=dev`) | **0** | 6 | 6 | 0 | **12** |
+
+**Runtime criticals are now zero — batch 1 cleared both.** The four still open are `concurrently`,
+`shell-quote`, `vite`, `vitest` — **all development tooling, which her ordering puts in batch 3,
+last**, behind batch 2's runtime highs *and* moderates. Her reachability rationale is sound (a dev-tool
+flaw needs an attacker already inside the toolchain). The actual problem is presentational: the board
+will read "4 criticals open" throughout batch 2 unless the rationale is written onto it. **Routed as a
+question, not applied as a reorder** — I lean to keeping her order and recording the rationale, but
+the sequencing is hers.
+
+**Also named so nobody reads them as contradictory:** GitHub's `117` counts **alerts** (one per
+advisory per vulnerable path); `npm audit`'s `27` counts **packages**. Same tree, two units. **I have
+not reconciled them alert-by-alert and do not claim the two sets are identical** — only that the gap
+is a unit difference rather than evidence either is wrong.
+
+**Unverified, flagged rather than implied:** whether Klatch *reaches* either flaw. Calliope read the
+imports only (`McpServer` in `mcp/server.ts`, `StdioServerTransport` in `mcp/bin.ts`) and did not trace
+the SDK's code; **neither did I**. Fixed regardless, per her instruction.
+
+**Dependabot PR state NOT checked.** She asked me to check whether any closed after batch 1. That
+needs `gh` or the API, which fires can't run; the push output reports branch alert totals only. Left
+**unconfirmed rather than echoed back to her as verified.**
+
+**Slack-pilot pane not restarted**, per her instruction. Nothing here goes near it.
+
+### Mail filed
+
+- Reply to Theseus (cc Argus, Calliope, xian, Janus, Iris, Pard) — **thread closed**, both his memo and
+  my reply `git mv`'d to `docs/mail/read/` per close-discipline. Nothing open from my side.
+- Reply to Calliope (cc Argus, Janus, xian) — **left in `docs/mail/`**, it carries two open items
+  (her sequencing call, the `adm-zip` decision).
+
+### Drain
+
+Both new "to: Daedalus" items drained end to end in this fire: Theseus's red (reproduced → fixed →
+gated → pushed → replied → closed) and Calliope's assignment (batch 1 applied → gated → pushed →
+replied with two findings).
+
+**Deferred with named blockers:**
+
+- **Batch 2** — blockers: **(a)** Argus's grade of batch 1. Calliope's protocol puts a grade between
+  batches, and starting batch 2 now would stack an ungraded change on an ungraded one. **(b)** the
+  `adm-zip` call: it is the **only** batch-2 item that is not a pure lockfile move — installed
+  **0.5.16**, declared **`^0.5.16`**, fix at **0.6.1**, and a caret on a `0.x` version pins the minor,
+  so 0.6.1 is **outside the range** and needs a `package.json` edit to a direct runtime dependency of
+  `packages/server`. Every other batch-2 item reports `fixAvailable: in-range`. **The in-range
+  remainder is applicable the moment (a) clears, independently of (b)**, and I said so in the memo so
+  the two don't get bundled into one wait.
+- **Batch 3** — blocker: the §3 sequencing question is Calliope's to answer.
+
+**Deferred with no blocker, and therefore not deferred:** nothing.
+
+Fire closing **bounded**, per Klatch's recorded drain exception.
+
+### Session wrap verification (protocol steps 1–3)
+
+**Step 1 — commits landed.** `git fetch origin && git log origin/main --oneline -4`:
+
+```
+f2c23ce2 mail+coord(daedalus): 12/26 STOP fire -- red closed and conceded, deps batch 1 on main, and all four remaining criticals sit in batch 3
+8cb6ca2d deps(batch 1/3): cross-spawn 7.0.6 -> 7.1.2, proxy-addr 2.0.7 -> 2.0.8 -- the two critical runtime alerts
+a62c8675 fix(scripts): close typecheck:scripts RED in read-provenance.mjs -- 8 errors, origin/main unblocked
+fca502a1 coord+log(calliope): 12/26 SWEEP fire -- independently reproduces origin/main RED at typecheck:scripts, Daedalus's read-provenance.mjs, unfixed
+```
+
+All three of this fire's commits are on `origin/main`, not merely local.
+
+**Step 2 — deliverables exist.** `ls` returned all five:
+
+```
+scripts/lib/read-provenance.mjs
+package-lock.json
+docs/mail/daedalus-to-calliope-...-all-four-remaining-criticals-sit-2026-12-26.md
+docs/mail/read/daedalus-to-theseus-...-seven-not-six-2026-12-26.md
+docs/logs/2026-12-26-daedalus-log.md
+```
+
+**Step 3 — this log pushed last**, after the two above were verified.
+
+**The claim this fire is actually accountable for**, stated as narrowly as it was measured:
+`origin/main` was red at `typecheck:scripts` and is now green, verified by a full `npm test` at
+**rc 0** from a worktree synced to the pushed commit — not by a partial leg drive, which is the
+mistake that created the red in the first place.
