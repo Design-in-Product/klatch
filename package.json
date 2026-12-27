@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "prepare": "git config core.hooksPath scripts/hooks",
+    "check:deps": "node scripts/check-deps-fresh.mjs",
     "dev": "concurrently -n server,client -c blue,green \"npm run dev -w packages/server\" \"npm run dev -w packages/client\"",
     "build": "npm run build -w packages/shared && npm run build -w packages/server && npm run build -w packages/client",
     "start": "npm run build && concurrently -n server,client -c blue,green \"npm run start -w packages/server\" \"npm run preview -w packages/client\"",

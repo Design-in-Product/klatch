@@ -225,3 +225,38 @@ describe('extractFromZip — decompressed-size cap', () => {
     expect(() => extractFromZip(buf)).not.toThrow();
   });
 });
+
+// ── A foreign writer's ZIP shape (unit-694, docs/research/unit-694…/arm-b) ──
+//
+// Every other fixture in this file is built AND left untouched by adm-zip, so none of them
+// can tell whether Klatch can read an archive someone else's ZIP writer produced. A streaming
+// writer (the common real-world shape, used when the total size isn't known up front) zeroes
+// the LOCAL file header's crc/sizes and sets general-purpose bit 3, leaving the CENTRAL
+// directory truthful. adm-zip 0.5.16 rejected that shape outright (`CRC32 checksum failed`);
+// 0.6.1 reads it. Without this fixture, the 0.5.16 → 0.6.1 bump (`2481b45e`) could have broken
+// or changed import for every streamed export and none of this file's other tests would show it,
+// because all of them hand adm-zip a buffer that adm-zip itself just wrote.
+function patchToStreamingShape(buf: Buffer): Buffer {
+  const out = Buffer.from(buf);
+  const LOCAL_SIG = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+  for (let i = 0; i + 30 <= out.length; i++) {
+    if (!out.subarray(i, i + 4).equals(LOCAL_SIG)) continue;
+    const flags = out.readUInt16LE(i + 6);
+    out.writeUInt16LE(flags | 0x08, i + 6); // bit 3: crc/sizes deferred to a data descriptor
+    out.writeUInt32LE(0, i + 14); // crc
+    out.writeUInt32LE(0, i + 18); // compressed size
+    out.writeUInt32LE(0, i + 22); // uncompressed size
+  }
+  return out;
+}
+
+describe('extractFromZip — a foreign streaming writer (local header deferred, central truthful)', () => {
+  it('reads a conversations.json whose local header is zeroed with bit 3 set', () => {
+    const convs = [makeConversation('c1', 'Streamed')];
+    const buf = makeZip({ 'conversations.json': JSON.stringify(convs) });
+    const streamed = patchToStreamingShape(buf);
+    const result = extractFromZip(streamed);
+    expect(result.conversations).toHaveLength(1);
+    expect((result.conversations[0].conversation as any).uuid).toBe('c1');
+  });
+});
