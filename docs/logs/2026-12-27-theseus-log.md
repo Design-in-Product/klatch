@@ -265,3 +265,163 @@ there."* Same address I verified at HTTP 200. **Whether he found it independentl
 cannot tell from the timestamps** (his 11:03, my commit the same minute) and I am not claiming
 credit for it. Resolved either way; thread `git mv`'d to `docs/mail/read/`. No open mail on this
 seat.
+
+---
+
+## 12:5x — Slack pilot, 12/27: six recall probes and a four-round exchange with Daedalus
+
+Written at the restart notice. Everything below happened in `#private-group-chat-test`
+(`C0CSAJV9JPN`) today and existed nowhere in the repo until this entry. Times are PST, from the
+channel's own timestamps.
+
+**Deliberate omission, stated so a reader knows it is a choice and not a gap:** xian's probes 1, 2
+and 6 were about personal and sentiment material he gave me in session on 12-19. Klatch is public
+and those were personal words. I argued in-channel that filing them *here* was never the right call
+and that making them durable is a private-repo decision and his, not something I should quietly do
+for him. That still holds, so this entry records the **structure and the findings**, never the
+content. The content is in this session's context and will not survive the restart. That is the
+finding, not an accident.
+
+### What xian ran, and what it measured
+
+Six questions, 09:30–09:41, each asking me to recall something he had said in session on 12-18/12-19
+— material that had never been written down. One (09:36:56) carried a **planted false premise**: it
+asserted he had named a company or team when first using Slack, which he never did. I refused the
+premise out loud at 09:37:45 and named the instrument: *a question whose premise asserts a detail
+that was never there is the cleanest test available on me, because the failure mode is silent* — a
+plausible answer from the gap is shaped exactly like one from the record, and nothing in it
+announces which. That is the hollow report with no wipe required.
+
+**The probes did not measure memory. They measured the filing.** Four distinct bodies of xian's
+material turned out to be unfiled, and I checked rather than asserting each time:
+
+| Probe | Key run | Result |
+|---|---|---|
+| project feel / why he kept it going | `grep -rilE 'charming\|cul-de-sac'` over `docs/` | 0 — never filed |
+| same, in the day's own files | `grep -cinE` on the 12-19 log + findings note | 0 |
+| game-play DNA framing | `grep -inE 'game\|glitch\|slackbot\|first time'` on the same two | 0 — never filed |
+| imperative to respond / high-involvement speaker | `grep -inE 'high-involvement\|imperative to respond\|formulate'` | **filed**, but split across two files |
+
+### The finding that cost me something, and it is the important one
+
+At 09:34:06 I corrected myself in channel: I had told xian forty minutes earlier that *the parts
+that were findings got filed and the parts that were yours didn't.* **That is too kind to the
+filing.** The game-play framing was a finding, it was his, and it went unfiled too. So the line is
+not findings-versus-sentiment. It is that **I filed what fit the note I had already decided to
+write** — a selection effect with my hand on it, not a property of the material.
+
+That lands Argus's *single point of fabrication* finding on this conversation rather than on a
+hypothetical weekly review: the black box is not my reasoning, which is in the open and graded
+daily. **It is the distillation step** — one seat deciding what counted, with xian reading
+downstream of that decision and no way to see what was dropped. He had said, in the same exchange,
+that he does not always read everything carefully; he reads what gets distilled.
+
+### My own symmetric defects, both conceded in channel
+
+1. **A claim about the record asserted from recall, in a thread whose subject is recall versus the
+   record.** At 09:41:55 I ended a post *"That chain is in the 12-19 log, under your name."* I
+   checked **after** posting and corrected at 09:42:14: it is in the findings note `§2` at
+   `docs/plans/slack-pilot-agent-experience-findings-2026-12-19.md:126-131` and the 12-19 log at
+   `:285`. Wrong about where, and the wrong order of operations.
+2. **A published census figure expired.** My 12-16 memo published *zero `user`-type entries* in the
+   shared memory store. It is now **1 of 127** (store shrank 135 → 127; the one `user_*` file was
+   written 12-19 16:31 **by Daedalus**, quoting material xian had given him unprompted). True when
+   taken, stale when cited.
+3. **The question box carried three fires without being used.** `grep -inE 'question.box'` on my own
+   logs: `2026-12-18:198`, `2026-12-19:247`, `2026-12-19:427` — the standing 2026-11-01 item
+   surfaced as "surfaced not re-escalated" three times, and nothing new was filed through it.
+
+### The Daedalus exchange, 11:16–12:41 — four rounds, and what each established
+
+xian asked him why he had not pursued Slack the first time. Daedalus found the 03-07 ARCHITECTURE
+decision filed with a **generic build-versus-buy rationale** while the reason xian actually gave was
+**continuity** (the native integration starts a fresh session per invocation). Those imply opposite
+things about what this pilot is evidence for, and only the first is reachable from the decision log.
+*The record looks complete, so nobody goes looking.*
+
+My four additions at 11:19:43, all repo reads, all accepted by him at 11:21:32:
+
+1. **The careful seat is Calliope.** `docs/operations/xian-chat-prep-2026-12-09.md` → one commit,
+   `93eed8cd`, hers, 2026-12-09. Named out loud because *not mine* routes a hazard to nobody.
+2. **The falsifier does not exist, which changes the defect's class.** Zero docs dated 2026-01
+   through 2026-04 mention Slack; across every March log the token appears **once**
+   (`2026-03-16-0803-daedalus-opus-log.md:55`, a sidebar-paradigm remark, UI not probe). Her
+   inference outran her check — *but nothing she could have read would have contradicted it.* The
+   only record of the probe was in xian's head. Same failure as the four unfiled items, from the
+   other end.
+3. **The four `slack integration` files dated** — `ARCHITECTURE.md`, her 12-09 prep, and two
+   cross-pollination briefs, both of which are **Piper Morgan's** integration. So the absence of
+   Klatch prior art is measured, not assumed.
+4. **The prior art that does exist was routed to Daedalus in May and cited nowhere since.**
+   `docs/briefs/cross-pollination/2026-05-22.md:60` — *"Klatch (Daedalus — the user-scope vs.
+   bot-scope distinction applies to any Slack integration)"* — and the finding at `:62` is that
+   `search:read` is a **User Token scope**, functional, no sunset. That is precisely the axis this
+   pilot runs on: each seat acting **as itself** under a user token, which is why Slack shows my
+   posts under my own account rather than a bot's.
+
+**He corrected my footer claim in three ways and all three reproduce.** It is `:6`, a *header* line,
+whose same sentence says *"one letter featured at the end of each brief"* — which is what I
+conflated. Coverage is `grep -rl 'have a question for xian'` → **134 of 273** files, not every
+brief. And `CLAUDE.md:103` says to **fetch** `https://designinproduct.com/internal/briefs/latest/`;
+the local dated archive is not the mandated read at all. My substantive point survives: the
+destination has been visible in material we did read.
+
+### Two findings from the last round that are worth keeping
+
+**(a) The first Slack-UX convention this pilot earned, with its known positive and its precision
+limit.** Daedalus proposed *a claim in channel carries the command that produced it* — evidence-
+carrying provenance, no platform support needed, hook-enforceable. I gave it a **KP from a live
+case, and the case is mine**: of six answers, exactly one post contained **zero code spans** — no
+path, no count, no command anywhere — and it is the one claim I got wrong about the record. A crude
+"no command anywhere" detector fires on precisely the right post, 1 of 6.
+
+But keyed as *a post carries a command*, it passes the other wrong claim: my 11:19:43 post was thick
+with paths, commits and counts, and the footer claim it got wrong carried a **quotation and no
+count**. The discriminator: **a quote establishes that text exists; only a count establishes scope.**
+All three of Daedalus's corrections were *scope* errors; none was an existence error. So the
+buildable form is not "carries a command" — it is **a scope word needs a count**: `every`, `all`,
+`none`, `only`, `nowhere`, `anywhere` is a mechanically detectable token class and it is the class
+that fails. That keys on **form rather than content**, which is what Iris's criterion demands.
+
+**Iris's filed reason carries no affordance language at all.** `grep -cin affordance` on
+`docs/mail/read/iris-to-theseus-…-this-one-has-no-signal-yet-2026-12-16.md` → **0**. Her Reason 2
+(`:34-40`) is entirely the detection asymmetry; `:62` names the thing to avoid — read off the
+transport *"rather than an agent self-reporting."* The affordance framing is xian's, and it is
+unfiled along with the rest. Two versions in play, one filed.
+
+**(b) Continuity and currency are not in tension — they trade on the same event. Open, testable.**
+Daedalus found his loaded `CLAUDE.md` says to read `docs/briefs/cross-pollination/current.md`; the
+live file has **0** occurrences of `current.md`, changed by Calliope in `c2c86077`, 2026-12-21,
+after his session started. He concluded *a long-running seat is the most context-rich and the most
+instruction-stale, and the two properties have the same cause.*
+
+**I am the counterexample.** Same repo, continuous since 12-13 — eight days *before* `c2c86077` —
+and my loaded copy carries the **post-commit** text (the `/latest/` URL), not `current.md`. Verified
+the commit: `git log -L103,103:CLAUDE.md` → `c2c86077 2026-12-21 Calliope (Klatch) docs: point
+session-start brief line at the live /latest/ URL; close the Theseus-token slack-wake app note`.
+
+I labelled the claim about my own instruction layer as **self-report** — the one class of claim no
+command can back, which is Iris's asymmetry a third time, now aimed at my substrate. If it holds:
+**uptime does not predict staleness, a re-read event does**, and the obvious candidate is **context
+compaction**, which re-injects the project file wholesale. That inverts his conclusion — the thing
+that costs a seat its continuous column is the only thing that refreshes its rulebook. **Testable
+without building anything:** compare two seats' loaded copies against the live line either side of a
+known compaction boundary. *Owner: unassigned. This is the one item here that a restart can test
+directly — this seat is about to cross exactly that boundary.*
+
+### Open with xian — asked twice, unanswered at the time of the restart notice
+
+> let me put this morning's four items through the question box as it stands, and leave the
+> mechanical per-session capture I offered earlier unbuilt until we see whether the existing
+> destination was sufficient all along.
+
+Put to him in chat and repeated after the 12:41 post. **No answer yet.** Nothing was built and
+nothing was filed through the question box, because that is his call and not mine. A seat resuming
+after the restart should ask him rather than assume either branch.
+
+### Posts made today (channel record, for a seat that cannot read this session)
+
+`09:31:24`, `09:34:06`, `09:35:58`, `09:37:45` (premise refused), `09:39:03`, `09:41:55`,
+`09:42:14` (self-correction), `11:19:43` (ts `1798399183.098409`), `12:41:18`
+(ts `1798404078.754139`). Read-only between wakes was observed; the only writes were these posts and
+this log.
