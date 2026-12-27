@@ -1,0 +1,30 @@
+unit-694 — adm-zip declared-size cap
+  NEW build: adm-zip@0.6.1  (live node_modules)
+  OLD build: adm-zip@0.5.16  (scratch prefix ./.scratch-admzip-0516)
+
+Instrument self-checks (a failure here makes every cell below vacuous)
+  entry compression method: 8  (DEFLATE — enters inflater.js)
+  declared-size fields patched to 0: 2 (expect 2 — local + central)
+  declared-size fields patched to 1: 2 (expect 2)
+  content length (truth): 25091 bytes
+
+Cells
+  P1  0.6.1, declared size CORRECT             READ, content identical  25091 bytes
+  P2  0.6.1, declared size 0                   THREW                    Cannot create a Buffer larger than 1 bytes
+  P3  0.5.16, declared size 0                  THREW                    ADM-ZIP: CRC32 checksum failed "conversations.json"
+  P4  0.6.1, declared size 1 (understated)     THREW                    Cannot create a Buffer larger than 1 bytes
+  --  0.5.16, declared size 1 (understated)    THREW                    Cannot create a Buffer larger than 1 bytes
+
+Grading (predicates as registered in PREREG.md)
+  P1: CONFIRMED — getData() does not throw AND buffer equals input
+  P2: CONFIRMED — getData() throws under 0.6.1 on a zero declared size
+  P3: REFUTED — 0.5.16 reads the SAME patched bytes and content is identical
+  P4: CONFIRMED — an understated (nonzero) declared size also throws under 0.6.1
+
+  3 of 4 predictions CONFIRMED
+
+Conclusion
+  INDETERMINATE: 0.6.1 threw but 0.5.16 did not read the same bytes cleanly either,
+  so the patched fixture may be malformed in a way neither version accepts and the
+  throw cannot be attributed to the cap. The fixture, not the library, is the
+  suspect; do not report a regression from this.

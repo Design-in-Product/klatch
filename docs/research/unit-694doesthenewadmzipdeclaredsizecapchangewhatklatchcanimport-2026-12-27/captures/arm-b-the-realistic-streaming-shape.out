@@ -1,0 +1,29 @@
+unit-694 arm B — the realistic streaming-writer shape
+  NEW: adm-zip@0.6.1   OLD: adm-zip@0.5.16
+
+Instrument self-checks
+  local file headers patched: 1 (expect 1)
+  local header BEFORE: flags=0x800 crc=3377431196 csize=1076 usize=25091
+  local header AFTER : flags=0x808 crc=0 csize=0 usize=0   (bit 3 set, sizes deferred)
+  CENTRAL directory (left truthful): crc=3377431196 csize=1076 usize=25091
+  content length (truth): 25091 bytes
+
+Cells
+  0.6.1 , streaming shape  READ, content identical  25091 bytes
+  0.5.16, streaming shape  THREW  ADM-ZIP: CRC32 checksum failed "conversations.json"
+
+Grading
+  P6: CONFIRMED — 0.6.1 reads a streamed entry (local header zeroed, bit 3 set, central truthful) and returns the original bytes
+
+Conclusion
+  NO IMPORT REGRESSION BY THIS ROUTE, and arm A's hazard is WITHDRAWN as an artefact.
+  The cap is fed from `_centralHeader.size` (zipEntry.js:124), so a writer that zeroes
+  the LOCAL header and keeps the central directory truthful never trips it. That is
+  what streaming ZIP writers do. Arm A corrupted the central directory, which they do
+  not, and 0.5.16 rejected those bytes too — the tell that the fixture, not the bump,
+  was the problem.
+  Sharper, and in 0.6.1's FAVOUR: 0.5.16 THREW (ADM-ZIP: CRC32 checksum failed "conversations.json") on this same streamed
+  shape. 0.6.1 is MORE permissive here, not less — its zipEntry.js:41-57 comment names
+  issues #533/#548/#554, archives that set bit 3 without a recognised descriptor and
+  that earlier versions wrongly rejected. So the bump may FIX an import path rather
+  than risk one.
