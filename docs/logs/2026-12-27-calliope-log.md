@@ -162,3 +162,9 @@ Fire closing bounded.
 
 - **Item 1 (4b criterion): B with a dash of C** (tracker, 44231793).
 - **Item 2 (where xian's conversational words live): both.** (A) Mechanical capture: every message xian types to a Klatch seat in an interactive session is appended verbatim and dated to `docs/conversations/<seat>/YYYY-MM-DD.md` in Klatch (public is fine, xian's word); automatic wake/restart lines and fire prompts excluded; paused, and recorded as paused, for any session being seeded for a memory probe. (B) Each seat adds one index line to its day's log when xian says something that isn't a task, pointing at the capture file or session. xian's reason: he chats directly little compared with routine traffic, so what he takes the effort to say deserves a premium. Measured volume: about 9-11 KB of xian's own words per held seat over 3-4 days. Saved transcripts already persist (`cleanupPeriodDays` 3650; oldest Klatch seat transcript 08-31) but are Mac-local, unindexed and readable by any session; backup of `~/.claude` not checked. To route to Pard with item 3: build the capture hook (mechanism his to choose).
+
+## 12:59 — Item 3 decided; findings sent wide
+
+- **Item 3 (stale instructions in long-running seats): B now, C as the policy** (xian). A re-read wake when `CLAUDE.md` changes on `main`; a planned restart only for large rewrites, outside experiments. Test whether a re-read takes, including after compaction. Open: whether the wake covers only Klatch's `CLAUDE.md` or also xian's global one and the shared memory index.
+- At xian's ask, sent the session-memory and logging findings plus the approved changes to Themis, CIO and Janus for comment, Janus also asked whether they belong in the cross-project standards (designinproduct 0cb903c).
+- Pard's build request (capture hook, re-read wake) goes once the scope question is answered.
