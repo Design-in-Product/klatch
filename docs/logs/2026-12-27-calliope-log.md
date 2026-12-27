@@ -177,3 +177,7 @@ Fire closing bounded.
 
 - **Item 5 (write-up):** outline now, full draft after probe 6, team version first (xian). Outline: `docs/drafts/slack-pilot-writeup-outline-2026-12-27.md`. Asked Pard to seat Iris (mediajunkie e69d4138); xian to invite Iris to the workspace and channel.
 - Next with xian: his new directions (@-mentions, DM monitoring, a planning meeting in the channel, furnishing the room with canvases/pins/bookmarks, Calliope's own ideas). Pard's restart of this seat still on hold until the session ends.
+
+## 13:58 — Handoff for Pard's restart
+
+- xian: probe 5 done, review done, go ahead with the restart. Coordination entry and memory (`feedback_a_reply_may_already_be_filed_by_a_fire.md`) written. Next session: read this log's 12-27 entries and the tracker first; pending items are in the coordination entry.
