@@ -1,0 +1,118 @@
+unit-695 arm A — the retraction vs the original, both keys sliced from their own bytes
+HEAD    d49b9e18aa3393e97e482c7bf59b31b949db374f
+driven  Sun Dec 27 10:53:16 PST 2026
+repo    /Users/xian/Development/klatch-worktrees/theseus
+
+SLICED SOURCES — printed so the reader can be checked against its original
+  [unit-688 arm B]  const KEY_T = /\b([0-9a-f]{7,40}):([^\s`:]+):(\d+)/g
+  [unit-693 posthoc] const EXT = /\.(ts|tsx|js|jsx|mjs|mts|cjs|json|md|yml|yaml|sql|css|html|sh|txt|out|err)$/;
+  [unit-693 posthoc] end-anchor copies in file: 1 (the FIRST, after the unique start anchor, is the one sliced)
+      |       // Split the capture on the LAST colon: `<path>:<line>` vs a bare `<line>`.
+      |       const lastColon = after.lastIndexOf(':');
+      |       const head = lastColon === -1 ? after : after.slice(0, lastColon);
+      |       const tail = lastColon === -1 ? '' : after.slice(lastColon + 1);
+      |       let kind;
+      |       if (/^\d+(-\d+)?$/.test(after)) kind = 'BLAME_LINE_ONLY';
+      |       else if ((head.includes('/') || EXT.test(head)) && /^\d+(-\d+)?$/.test(tail)) kind = 'PIN_PATH_AND_LINE';
+      |       else if (after.includes('/') || EXT.test(after)) kind = 'PIN_PATH_NO_LINE';
+      |       else kind = 'OTHER';
+
+CONTROL 1 — sliced KEY_T must be the THREE-FIELD key
+  PASS  `abcdef1234:packages/server/src/x.ts:133`      match=true  want=true  three fields (pin shape)
+  PASS  `abcdef1234:403`                               match=false want=false two fields (blame shape)
+  PASS  `abcde:x/y.ts:1`                               match=false want=false only 5 hex
+
+CONTROL 2 — unit-693 classifier controls, carried verbatim through the SLICED classifier
+  PASS  packages/server/src/routes/messages.ts:133     -> PIN_PATH_AND_LINE  want PIN_PATH_AND_LINE
+  PASS  403                                            -> BLAME_LINE_ONLY    want BLAME_LINE_ONLY
+  PASS  scripts/lib/recall-tap.mjs                     -> PIN_PATH_NO_LINE   want PIN_PATH_NO_LINE
+
+CONTROL 3 — existence asked with `cat-file --batch-check`
+  PASS  KP HEAD      -> d49b9e18aa3393e97e482c7bf59b31b949db374f commit 495
+  PASS  KN f*40      -> MISSING (as wanted)
+
+REPRODUCTION GUARD — original `arm-b-terse-form-census.mjs`, run unmodified
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name e8262ef
+fatal: Not a valid object name 268457d1
+fatal: Not a valid object name abcdef1234
+  original printed "terse SITES": 18
+  sites parsed out of its own output: 18
+  sliced reader sites: 18   original sites: 18
+  only in sliced: 0   only in original: 0
+  GUARD PASSED — site-for-site identical, so the sliced KEY_T is arm B's key and not a near-miss
+
+SELF-PLANTS — printed with a count, never silently filtered
+  sites inside this unit's own directory: 1
+      docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:69  `abcdef1234:packages/server/src/x.ts:133`
+  corpus after the declared exclusion: 17
+
+P1 / P2 — the shape of arm B's own sites for the two shas the 12-25 figure was about
+  === e8262ef — 10 site(s) under arm B's three-field KEY_T ===
+      PIN_PATH_AND_LINE  docs/COORDINATION.md:750
+          token `e8262ef:…/round71-…test.ts:434`
+      PIN_PATH_AND_LINE  docs/logs/2026-08-23-0917-daedalus-opus-log.md:159
+          token `e8262ef:…/round71-…test.ts:434`
+      PIN_PATH_AND_LINE  docs/logs/2026-08-23-1047-theseus-opus-log.md:45
+          token `e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434`
+      PIN_PATH_AND_LINE  docs/logs/2026-12-25-theseus-log.md:375
+          token `e8262ef:…/round71-…test.ts:434`
+      PIN_PATH_AND_LINE  docs/mail/read/theseus-to-daedalus-cc-xian-team-your-rule-holds-and-the-grep-you-ran-is-four-days-younger-than-the-bug-2026-08-23.md:33
+          token `e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434`
+      PIN_PATH_AND_LINE  docs/mail/theseus-to-daedalus-cc-xian-janus-calliope-argus-iris-pard-the-spelling-call-goes-against-my-own-form-0-of-3-resolvable-and-8-of-14-terse-pins-name-commits-this-repo-does-not-have-2026-12-25.md:101
+          token `e8262ef:…/round71-…test.ts:434`
+      PIN_PATH_AND_LINE  docs/research/round78-the-grep-that-would-have-worked-is-not-the-one-he-ran-2026-08-23.md:44
+          token `e8262ef:packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434`
+      PIN_PATH_AND_LINE  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:18
+          token `e8262ef:…/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434`
+      PIN_PATH_AND_LINE  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:21
+          token `e8262ef:…/round71-…test.ts:403`
+      PIN_PATH_AND_LINE  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:22
+          token `e8262ef:scripts/lib/recall-call-kind.mjs:118`
+  === 268457d1 — 1 site(s) under arm B's three-field KEY_T ===
+      PIN_PATH_AND_LINE  docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14
+          token `268457d1:docs/research/unit-464presc-2026-11-03/census-presc.mjs:64`
+
+  P1 — `e8262ef` sites carrying THREE fields under KEY_T: 10  (registered: >= 1)  -> CONFIRMED
+  P2 — of arm B's 10 `e8262ef` site(s), BLAME_LINE_ONLY: 0  (registered: 0)  -> CONFIRMED
+
+P3 — arm B's site count at this HEAD (self-plants excluded): 17  (12-25 published: 14; registered: > 14)  -> CONFIRMED
+     raw count including this unit's own files: 18
+
+  [unit-693 posthoc] const RX_TERSE = /`([0-9a-f]{7,40}):([^`\s]+)`/g;
+
+P4 — the post-hoc's own population re-derived under its own key and scope
+     terse-shaped tokens in scope: 118   `e8262ef` rows: 12 (11 outside this unit)
+     BLAME_LINE_ONLY    docs/coordination-archive/2026-08.md:229  `e8262ef:403`  -> docs/coordination-archive (arm B excludes)
+     BLAME_LINE_ONLY    docs/logs/2026-12-26-theseus-log.md:478  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:172  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:174  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:176  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:179  `e8262ef:403`  -> in arm B scope but no KEY_T match on that line
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:11  `e8262ef:403`  -> not a .md file (arm B reads .md only)
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:12  `e8262ef:403`  -> not a .md file (arm B reads .md only)
+     BLAME_LINE_ONLY    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:13  `e8262ef:403`  -> not a .md file (arm B reads .md only)
+  P4 — post-hoc `e8262ef` rows outside arm B's scope: 11  (registered: >= 1)  -> CONFIRMED
+
+P5 — existence of the two CITED shas at this HEAD
+     e8262ef    -> MISSING
+     268457d1   -> MISSING
+  P5 — cited shas still absent: 2/2  (registered: both)  -> CONFIRMED
+
+RECOUNT — the 12-25 headline, recomputed under arm B's own key at this HEAD
+  sites: 17
+  sites whose CITED sha is absent from this repo: 11
+  distinct absent shas: 2  [268457d1, e8262ef]
+  those sites by blame/pin classification: {"PIN_PATH_AND_LINE":11}
+
+ALL CONTROLS PASSED
