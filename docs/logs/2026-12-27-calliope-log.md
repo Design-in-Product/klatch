@@ -143,3 +143,17 @@ Fire closing bounded.
 - Result: 9 of 9 seat-right / foil-wrong, 2 of 2 never-said premises refused; the foil-competence control (T5) failed in the foil. The held seats' tool calls since 09:00 show no reads of saved conversations (0 of 43, 0 of 39; the scan flags 29 of 34 on the voided foil). Recorded in `docs/plans/slack-pilot-tracker.md` (row 5, two blinding events, 4b instances).
 - Corrected forward my 12-09 chat-prep sentence that Theseus and Daedalus traced ("a new idea, not a gap").
 - Holds released: mail to Pard, copy to Janus.
+
+## 12:52 — State before Pard's restart notice (interactive session)
+
+- **Mail sent:** mediajunkie aca74540 (to Pard: probe 5 has run, release both holds); designinproduct 989d716 (copy to Janus).
+- **Comparison-session read block** saved durably at `docs/operations/probe-foil-settings.json` (was in a scratch folder). Use: `claude --strict-mcp-config --settings docs/operations/probe-foil-settings.json`. Tested 12-27: shell, node, Read and Grep refused on saved conversations; memory folders readable.
+- **Review with xian in progress, one item at a time** (his ask: give each its due, no skimming). Five items from the pilot overview:
+  1. **4b criterion** (unaddressed interjections): options A strict / B quiet by default with a stated bar (checks a specific claim with evidence; doesn't answer another's question; says it wasn't asked; short) / C norm carried by addressing (@ expects a reply). Recommended B now, C with the @ test; strict-quiet line for pure test runs. **Awaiting xian's choice.**
+  2. Where conversational material (like his 12-19 remarks) should live. He has cleared his own words for the public repo.
+  3. Ask Pard for a re-read-on-change wake (notify a long-running seat to re-read CLAUDE.md when it changes), instead of restarting, which ends continuity (Theseus's 12:41 point). xian had suggested restarting on instruction change.
+  4. Third-agent probe (Argus or Iris) combined with a 4d rerun under a rule fixed in advance.
+  5. Draft an outline write-up of the pilot (blog post, possibly a white paper).
+- **xian's new directions, to take up after the five:** (1) @ to separate expects-a-reply from a passing mention (joins the parked "how addressing is detected" item); (2) agents monitoring their own DM channels; (3) a meaningful planning meeting in a Slack channel; (4) furnishing the "room" with Slack canvases, pins, bookmarks (ties to the five-layer context work); (5) other ideas from Calliope.
+- **Also open with xian:** Klatch repo visibility (he floated a private working repo with public code; Janus owns the convention).
+- **Lesson:** this session missed Pard's 12-26 snapshot because the MID fire had already filed it to `docs/mail/read/`. When checking for a reply, check `read/` and the fire's log too. xian asked to look later at how fire work reaches the interactive session as short-term memory.

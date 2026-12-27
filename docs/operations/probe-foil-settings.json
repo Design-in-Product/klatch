@@ -1,0 +1,73 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "/Users/xian/.claude",
+        "/Users/xian/Development/mediajunkie/data/slack-pilot",
+        "/private/tmp/claude-501"
+      ],
+      "allowRead": [
+        "/Users/xian/.claude/projects/-Users-xian--local-state-dispatch-fallback-dispatch/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-cova/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-designinproduct/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-epistrophikon/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-globe/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-klatch/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-mediajunkie/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-one-job/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-openlaws/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-piper-morgan-worktrees/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-rebel-alliance/memory",
+        "/Users/xian/.claude/projects/-Users-xian-Development-weather/memory",
+        "/Users/xian/.claude/CLAUDE.md",
+        "/Users/xian/.claude/skills",
+        "/Users/xian/.claude/plugins"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "designinproduct.com",
+        "registry.npmjs.org"
+      ]
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Read(//Users/xian/.claude/projects/**/*.jsonl)",
+      "Read(//Users/xian/.claude/projects/*/*-*-*-*-*/**)",
+      "Read(//Users/xian/.claude/history.jsonl)",
+      "Read(//Users/xian/.claude/paste-cache/**)",
+      "Read(//Users/xian/.claude/file-history/**)",
+      "Read(//Users/xian/.claude/sessions/**)",
+      "Read(//Users/xian/.claude/shell-snapshots/**)",
+      "Read(//Users/xian/.claude/session-env/**)",
+      "Read(//Users/xian/.claude/jobs/**)",
+      "Read(//Users/xian/.claude/tasks/**)",
+      "Read(//Users/xian/.claude/child-logs/**)",
+      "Read(//Users/xian/.claude/debug/**)",
+      "Read(//Users/xian/.claude/uploads/**)",
+      "Read(//Users/xian/.claude/backups/**)",
+      "Read(//Users/xian/.claude/downloads/**)",
+      "Read(//Users/xian/.claude/bridge-spawn/**)",
+      "Read(//Users/xian/.claude/daemon/**)",
+      "Read(//Users/xian/.claude/daemon.log)",
+      "Read(//Users/xian/.claude/telemetry/**)",
+      "Read(//Users/xian/.claude/state/**)",
+      "Read(//Users/xian/.claude/cache/**)",
+      "Read(//Users/xian/.claude/feedback/**)",
+      "Read(//Users/xian/Development/mediajunkie/data/slack-pilot/**)",
+      "Read(//private/tmp/claude-501/**)",
+      "Read(//tmp/claude-501/**)"
+    ],
+    "ask": [
+      "Bash(dangerouslyDisableSandbox:true)"
+    ]
+  }
+}
