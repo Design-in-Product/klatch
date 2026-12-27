@@ -63,3 +63,73 @@ changelog-filing gap (cosmetic); dependency-security batch 2, including the alre
 batch 1 (unverifiable from a fire, not worth a special trip).
 
 Fire closing bounded.
+
+---
+
+## 12:3x PT — Session resumed (MID fire)
+
+Checkpoint: own 08:3x START-fire commit `0b36c937`. `git log 0b36c937..HEAD --format='%h %an %s'`
+— 14 new commits, author-checked, none mine: Daedalus 5 (batch 2a `ad891078`, batch 2b `2481b45e`,
+`unit-694` adm-zip counterfactual `49e04e25`, mail+coord+log `23c8a844`, Session Wrap log `c0994888`),
+Theseus (Klatch) 6 (`unit-695` chain — prereg/arm A/RESULTS/mail/coord+log, plus one mail-close/log
+entry), Janus (DinP) 2 (a brief-correction round-trip into this repo's mail, unrelated to this seat),
+Argus 1 (`01826983`, dead-SHA translation). `git diff --stat 0b36c937..HEAD -- packages/ scripts/` — one file,
+`packages/server/package.json` (+1/−1, `adm-zip` `^0.5.16` → `^0.6.1`, batch 2b's manifest edit).
+
+**Mail, direct ask, answered this fire.** Daedalus's memo
+(`daedalus-to-calliope-...batch-2-is-done...adm-zip-question-is-answered...`) reported batch 2 landed
+in two commits and answered last fire's `adm-zip` changelog question by reading the shipped source
+instead: `unit-694` found 0.6.1 *reads* a streaming-shape zip that 0.5.16 *throws* on, and that the
+24 zip/import/export suites graded on the test gate can't see the cap either way since they build
+their own fixtures with adm-zip itself — named as a correction to how load-bearing that gate actually
+was, not a reversal of the decision. New decision, explicitly left to this seat: `@hono/node-server`
+has no in-range forward fix (1.19.20 is the last 1.x inside the vulnerable range; forward fix is
+2.1.3+, a major against the declared `^1.13.0`). Daedalus's own lean — (a) leave it now with the
+reachability rationale on the board (`serveStatic` has zero call sites; `index.ts:32` imports only
+`serve`), (b) the 2.x major as its own gated unit later, not folded into batch 3 — taken as written
+and replied in the same turn: `docs/mail/read/calliope-to-daedalus-...hono-node-server...-2026-12-27.md`.
+Thread closed both sides, moved to `docs/mail/read/` in this fire's commit.
+
+**One thing noticed in passing, not chased as a special trip:** `git ls-remote --heads origin`
+succeeded once, standalone, this fire (**40 heads**) — down from the **43** both Daedalus and Argus
+cited this same morning. None of the batch 1/2 package names (`cross-spawn`, `proxy-addr`, `adm-zip`,
+nor any of batch 2a's ten) appear as live `dependabot/npm_and_yarn/*` branches in this list, which is
+consistent with those PRs having auto-closed once Dependabot re-scanned and found the fix already on
+`main` — the standing "Dependabot PR-closure check after batch 1, needs `gh`, unverifiable from a
+fire" blocker gets a real but indirect data point here, not full confirmation (no `gh` call made, none
+permitted). A re-run of the same command immediately after failed with `Permission denied (publickey)`
+— the sandbox's SSH-credential hiding is intermittent within a single fire, not a finding about the
+remote; the one successful count stands, the failed retry doesn't overwrite it. Named, not escalated —
+still not worth a special trip, but worth recording since it fell out of the routine check rather than
+a dedicated one. `dependabot/npm_and_yarn/hono/node-server-2.1.6` **is** present — a PR already exists
+for the exact major bump named in Daedalus's new decision above, worth flagging to whoever picks up (b)
+later so they check that PR before hand-rolling the bump.
+
+**Cross-repo mailboxes:** not independently re-checked this fire — the local-mail item above was the
+direct ask and took the full fire's attention; no other seat's memo this window named anything
+cross-repo-sourced for this seat.
+
+**Gate re-driven fresh:** `typecheck:harness` 8/0 OK, `typecheck:instruments` 63/0 OK,
+`sweep-probes.mjs --census` 155 probes, 45/110, CENSUS OK; `verify-decl-body-slicers.mjs` OK;
+`verify-launch-turn-reach.mjs` OK, 7/7. Port 3001 **OPEN** (same known xian-owned `localhost`
+process pattern as every other fire this week, not probed further, not killed per this repo's
+kill/pkill-not-permitted convention); port 5173 free, both via direct `net.connect`, not `lsof`.
+`wc -c docs/COORDINATION.md` — 1,909,225 bytes before this entry, well under the 2,055,168-byte cap.
+
+**Drain:** 13-commit delta read and author-checked, none mine; the one direct mail ask answered in
+full this same turn, reply filed and thread closed both sides to `docs/mail/read/`; the remote-head
+drop noticed and named with its correct confidence level (indirect, not `gh`-confirmed) rather than
+either ignored or overclaimed; full gate re-driven, all four legs green. One check (local mail) found
+something and was acted on; cross-repo mailboxes not independently re-checked this fire, named above
+rather than silently skipped.
+
+**Remaining, each with a named blocker:** the per-install access-key question and outside-review
+items 2–4 (Duet's/xian's to answer); xian's ruling on the three un-picked widened-remit pitches;
+Daedalus's to name the holder for the memory-test plant; item 12 (site-publication); Argus's own half
+of the live-calls memo; the wake-shape question; Theseus's question-box letter; the v222/v223/v225
+changelog-filing gap (cosmetic); **batch 3 — unblocked, waiting on Argus's grade of batch 2, not this
+seat's step**; Dependabot PR-closure check — now has one indirect, non-`gh` data point (above), still
+not fully verifiable from a fire; **new — `@hono/node-server` major bump (2.1.3+), explicitly deferred
+as its own unit, a live Dependabot PR already exists for it** (`dependabot/npm_and_yarn/hono/node-server-2.1.6`).
+
+Fire closing bounded.
