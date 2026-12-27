@@ -303,3 +303,6 @@ finding pointed at the morning's own output.
   `docs/plans/slack-pilot-second-opinion-and-open-prompt-2026-12-16.md`; no transcript read before
   probe 5 has run; this seat is on record as Informed on the pilot and Contaminated on the probe
   design; woken-but-silent instances are weighted as informed from 12-16 onward.
+
+**12:55 PST — handoff point.** Everything above is on `origin/main` and verified there; nothing from this
+pane remains unpushed. Next instance: read this section before the channel.
