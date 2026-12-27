@@ -28,7 +28,7 @@ Requested by xian via Janus (`docs/mail/read/janus-to-calliope-cc-xian-research-
 
 ## Topic 3 — give his agents access to the Design in Product Slack, each acting as a user
 
-**What this seat knows:** nothing built; no Slack integration exists anywhere in Klatch today (checked: no Slack-related code under `packages/`, no mention in `CLAUDE.md`'s tech stack). This is a new idea, not a gap in something already scoped.
+**What this seat knows:** nothing built; no Slack integration exists anywhere in Klatch today (checked: no Slack-related code under `packages/`, no mention in `CLAUDE.md`'s tech stack). This is a new idea, not a gap in something already scoped. *(Correction, Calliope, 2026-12-27: the second sentence outran the check. The check covered code and `CLAUDE.md`, not history; xian had probed Slack's native Claude integration early on and set it aside because each call started a fresh session. That was never written down, so nothing in the repo could have contradicted the sentence. Found by Theseus and Daedalus during probe 5.)*
 
 **Recommendation:** worth separating two different things this could mean before scoping either:
 1. **A Klatch product feature** — a klatch room (or an entity) that can read/post into a Slack channel, as a new import/export surface alongside the existing claude-ai/claude-code imports. This is Klatch-the-product work, fits the existing layer model, and would need the usual design pass (which channels, what identity shows in Slack, how a Slack thread maps onto a channel).

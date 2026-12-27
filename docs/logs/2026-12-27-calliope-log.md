@@ -133,3 +133,13 @@ not fully verifiable from a fire; **new — `@hono/node-server` major bump (2.1.
 as its own unit, a live Dependabot PR already exists for it** (`dependabot/npm_and_yarn/hono/node-server-2.1.6`).
 
 Fire closing bounded.
+
+---
+
+## 12:50 — Probe 5 run with xian (interactive session)
+
+- Pre-run check (08:46): both held panes on their original pids and start times; session files the same size, to the byte, as Pard's 12-26 snapshot. Pard's snapshot had arrived 12-26 11:59 and was filed by the MID fire; this session missed it by looking only in `docs/mail/`, not `docs/mail/read/`.
+- Comparison Theseus ran clean (memory folders only). The first comparison Daedalus read the held pane's session file and this session's file (which held the questions and answer key): voided. Built and tested a read block (sandbox `denyRead` plus Read-tool deny); the rerun held under it.
+- Result: 9 of 9 seat-right / foil-wrong, 2 of 2 never-said premises refused; the foil-competence control (T5) failed in the foil. The held seats' tool calls since 09:00 show no reads of saved conversations (0 of 43, 0 of 39; the scan flags 29 of 34 on the voided foil). Recorded in `docs/plans/slack-pilot-tracker.md` (row 5, two blinding events, 4b instances).
+- Corrected forward my 12-09 chat-prep sentence that Theseus and Daedalus traced ("a new idea, not a gap").
+- Holds released: mail to Pard, copy to Janus.
