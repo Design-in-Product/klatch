@@ -1,0 +1,24 @@
+unit-693 POST-HOC — blame citation vs terse pin, under the same colon key
+HEAD    725ed42a3aed0f0d3f4d4d2e487f98e160a6b516
+driven  Sat Dec 26 19:58:48 PST 2026
+
+terse-shaped tokens in scope   99
+by classification              {"BLAME_LINE_ONLY":20,"PIN_PATH_NO_LINE":24,"PIN_PATH_AND_LINE":26,"OTHER":29}
+elided (… or ...) in the capture 4
+
+=== e8262ef — 3 terse-shaped site(s) ===
+    {"BLAME_LINE_ONLY":3}
+    BLAME_LINE_ONLY            docs/coordination-archive/2026-08.md:229   `e8262ef:403`
+    BLAME_LINE_ONLY            docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131   `e8262ef:403`
+    BLAME_LINE_ONLY            docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132   `e8262ef:403`
+
+=== 268457d1 — 1 terse-shaped site(s) ===
+    {"PIN_PATH_AND_LINE":1}
+    PIN_PATH_AND_LINE          docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14   `268457d1:docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73`
+
+CLASSIFIER CONTROLS (synthetic, not from the corpus)
+  `abcdef1:packages/server/src/routes/messages.ts:133`  -> PIN_PATH_AND_LINE  want PIN_PATH_AND_LINE  PASS
+  `abcdef1:403`  -> BLAME_LINE_ONLY  want BLAME_LINE_ONLY  PASS
+  `abcdef1:scripts/lib/recall-tap.mjs`  -> PIN_PATH_NO_LINE  want PIN_PATH_NO_LINE  PASS
+
+CONTROLS OK

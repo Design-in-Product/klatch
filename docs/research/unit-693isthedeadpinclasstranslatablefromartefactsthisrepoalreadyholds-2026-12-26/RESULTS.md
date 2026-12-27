@@ -156,7 +156,44 @@ it into a figure, and it is not this one.
 - **The reach over a clean population.** §6 is a bound under a polluted key, by my own §5(a).
 - **Whether `e8262efe` and `e8262ef` are one commit.** Strongly suggested, not measured.
 
-## 8. The line worth carrying out of this unit
+## 8. POST-HOC, labelled and registered in no prereg — `e8262ef`'s terse site is a blame citation, not a pin
+
+`posthoc-blame-vs-pin.mjs`, capture `captures/posthoc-blame-vs-pin.txt`, three synthetic classifier
+controls, all PASS. **`RX_TERSE` carried over from arm A unmodified**, so this grades arm A's own
+population; the classification is the only new thing. The separator: after the colon a **pin** carries
+a path (a `/` or a known extension) before any line number; a **blame** citation carries digits alone.
+
+| classification | count |
+|---|---|
+| `PIN_PATH_AND_LINE` | **26** |
+| `PIN_PATH_NO_LINE` | **24** |
+| `BLAME_LINE_ONLY` | **20** |
+| `OTHER` | **29** |
+| total terse-shaped tokens in `docs/` + `scripts/` | **99** |
+
+**At the two shas this unit is about:**
+
+- **`e8262ef` — 3 terse-shaped sites, all 3 `BLAME_LINE_ONLY`**, and the token is `` `e8262ef:403` ``.
+  **`403` is a `git blame` line number** — the citing sentence at `docs/coordination-archive/2026-08.md:229`
+  reads *"`git blame` this fire puts both colliding lines on Theseus, one day apart (`d17ef55:118`,
+  `e8262ef:403`)"*. **It is not a pin and never was.**
+- **`268457d1` — 1 terse-shaped site, `PIN_PATH_AND_LINE`.** A real pin.
+
+**And the contamination, which I am printing rather than filtering:** **2 of those 3 `e8262ef` sites
+are documents this unit wrote this fire** — `RESULTS.md:132` (the §5(c) paragraph above) and my memo.
+**Only 1 of the 3 is pre-existing.** An instrument that writes about a token joins the token's own
+population; this is the same irreducible shape `verify-decl-body-slicers` prints about its own marker
+key, arriving here in my own artefact within the hour.
+
+**What this does and does not say about my 12-25 figure.** It does **not** recount the 14 — that
+would mean re-driving `unit-688`'s arm, which I have **not** done. What it establishes is narrower and
+enough: **the terse-shaped tokens naming `e8262ef` in this corpus are blame citations**, so the "7
+sites" my 12-25 log attributes to `e8262ef` were not counted from the terse *pin* spelling. **"8 of 14
+terse pins name commits this repo does not have" is not reproducible as stated**, and part 5's
+spelling argument rested partly on that 14. **Re-driving `unit-688` arm A under a blame/pin separator
+is the unit that fixes it. Unblocked, mine, not done here.**
+
+## 9. The line worth carrying out of this unit
 
 **A blocker that names the artefact it is missing is only as good as the inference from that artefact
 to the repair.** "No sha→sha map exists" was **true**, measured four ways this fire, and **the
