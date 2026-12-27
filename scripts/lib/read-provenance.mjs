@@ -77,6 +77,11 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
+/**
+ * @param {string} repo
+ * @param {string[]} args
+ * @returns {string}
+ */
 function gitIn(repo, args) {
   return execFileSync('git', ['-C', repo, ...args], {
     encoding: 'utf8',
@@ -84,6 +89,11 @@ function gitIn(repo, args) {
     stdio: ['ignore', 'pipe', 'pipe'],
   })
 }
+/**
+ * @param {string} repo
+ * @param {string[]} args
+ * @returns {string|null} stdout, or null if git exited non-zero
+ */
 function gitInOrNull(repo, args) {
   try {
     return gitIn(repo, args)
@@ -119,11 +129,22 @@ export function readProvenance(opts = {}) {
   const named = gitInOrNull(repo, ['rev-parse', '--verify', revArg])
   const revType =
     named === null ? null : ((gitInOrNull(repo, ['cat-file', '-t', named.trim()]) ?? '').trim() || null)
-  const rev = revType === null ? null : named.trim()
+  // The added `named === null` disjunct is a NARROWING aid, not a new guard, and it cannot change
+  // behaviour for any input: the line above sets `revType = null` whenever `named === null`, so the
+  // first disjunct is true only in cases where the second already is. It can never be the deciding
+  // one. Both operands are already-computed consts with no side effects, so the evaluation order is
+  // free. Added 12-26 to close `TS18047 'named' is possibly null` under `checkJs`, which cannot
+  // follow that implication across the two statements. Behaviour-identical by construction — the
+  // arm-B 7-cell capture this module's contract was published with is not re-graded by it.
+  const rev = named === null || revType === null ? null : named.trim()
 
   /** @type {Map<string, {status: string, disk: string|null, atRev: string|null}>} */
   const tracked = new Map()
 
+  /**
+   * @param {string} p
+   * @returns {string} repo-relative, forward-slashed
+   */
   function relOf(p) {
     const abs = path.isAbsolute(p) ? p : path.resolve(process.cwd(), p)
     return path.relative(repo, abs).split(path.sep).join('/')
@@ -132,6 +153,9 @@ export function readProvenance(opts = {}) {
   /**
    * Register a path the arm has just read. Returns the per-path status so a caller may branch,
    * but the header is the only publishable form.
+   *
+   * @param {string} p absolute, or relative to cwd
+   * @returns {string} one of MATCHES / DIVERGED / ABSENT_AT_REV / MISSING_ON_DISK
    */
   function track(p) {
     const rel = relOf(p)
@@ -150,7 +174,12 @@ export function readProvenance(opts = {}) {
     return status
   }
 
-  /** Register several at once. */
+  /**
+   * Register several at once.
+   *
+   * @param {Iterable<string>} ps
+   * @returns {undefined} deliberately no aggregate status: see `header()`
+   */
   function trackAll(ps) {
     for (const p of ps) track(p)
     return undefined
