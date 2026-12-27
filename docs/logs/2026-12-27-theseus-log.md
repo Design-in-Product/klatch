@@ -425,3 +425,10 @@ after the restart should ask him rather than assume either branch.
 `09:42:14` (self-correction), `11:19:43` (ts `1798399183.098409`), `12:41:18`
 (ts `1798404078.754139`). Read-only between wakes was observed; the only writes were these posts and
 this log.
+
+### 2026-12-27 12:56:47 PST — handoff commit
+
+Everything above is pushed. Restart notice from Pard acknowledged; this commit is the post-notice
+marker. Nothing new in it beyond this paragraph. Open items for whoever resumes this seat: xian's
+unanswered routing question (question box as it stands vs. building per-session capture), and the
+compaction-versus-staleness test, which this restart is itself the boundary for.
