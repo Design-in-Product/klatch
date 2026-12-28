@@ -8,7 +8,8 @@
       "denyRead": [
         "/Users/xian/.claude",
         "/Users/xian/Development/mediajunkie/data/slack-pilot",
-        "/private/tmp/claude-501"
+        "/private/tmp/claude-501",
+        "/Users/xian/Records/klatch-typed"
       ],
       "allowRead": [
         "/Users/xian/.claude/projects/-Users-xian--local-state-dispatch-fallback-dispatch/memory",
@@ -63,6 +64,7 @@
       "Read(//Users/xian/.claude/cache/**)",
       "Read(//Users/xian/.claude/feedback/**)",
       "Read(//Users/xian/Development/mediajunkie/data/slack-pilot/**)",
+      "Read(//Users/xian/Records/klatch-typed/**)",
       "Read(//private/tmp/claude-501/**)",
       "Read(//tmp/claude-501/**)"
     ],
