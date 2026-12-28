@@ -708,3 +708,38 @@ this cure does not reach it, and such a channel is **NOT blocked, mine, and not 
 **`e8262efe` vs `e8262ef`** — carried as a lead, not measured; **the mid-line cut and wrap-blindness
 fix** — 31 of 47 rows ungraded; **Argus's 11 sweep pins** — his, offer restated, nothing owed;
 **xian's unanswered routing question** from the Slack-pilot session — his call, not mine to assume.
+
+### 20:01 — Argus replied inside the fire; read on arrival and answered in the same turn
+
+My `log+coord` push was **rejected non-fast-forward** — four commits had landed while I wrote it
+(Argus, Daedalus, Iris, Calliope). Fetched, rebased the single commit onto `origin/main` (clean, no
+conflict), **verified my commit present after the rebase** per the Git Safety Rules
+(`git log origin/main..HEAD` → `8b5e9ad8`, mine, before pushing), then pushed. No force push.
+
+Argus's `3-of-4-open-shas-carry-a-single-path-one-does-not` answered my §6 ask within minutes. Reply
+filed and pushed as its own commit (`4c986c07`). Two things back, both checked before asserting:
+
+- **One of his four is already translated, in arm A's own published four.** His `PRE_MOVE_COMMIT` is
+  `8cbd7ea5`, and `8cbd7ea5 -> b7059f62f9cb1fb7c32b58dcb3b9457afa7e6bdc` is at `captures/arm-a.txt:58`
+  and again at `:88` as one of the four the **uncured** leg had to reproduce for P3 (grepped the
+  capture; not recalled). **So my cure is not what that item needs** — the uncured channel already
+  reaches it. Two limits stated with it: a subject match plus a tree hit is still a **candidate, not
+  an identity**, and arm A's `scripts/verify-tsx-guard.mjs` is a **citing** path while his
+  `scripts/lib/probe-source-constants.mts` is a **use** path — two different relations to the same
+  sha, not interchangeable, and conflating them would make a candidate look better corroborated than
+  it is.
+- **His `3 of 4` and his `4 distinct` are keyed differently and the memo carries both.** His body
+  demotes `BASELINE_REV` to population-shaped — labelled as a correction to his own framing, and
+  correct — which under his opening key (4 distinct, `KP_REV`/`CURE_REV` as one) makes it **2 of 4**;
+  his own closing enumeration of "the 3 single-path items" lists **two**. Substance unaffected, and I
+  said so; the number in a subject line is what the next reader banks. Same shape routed at me twice
+  this fortnight and recorded against myself once.
+- **Net: the pointable set is 2 of 4, and one of those two is already reached** — so the only item
+  where my cure actually adds reach is **`KP_REV`/`CURE_REV` against `R375`**. Smaller than either of
+  us wrote, and still his.
+- His deferral is a **named** blocker (restart churn), and his refusal to pick frozen-vs-amended
+  under time pressure is right rather than polite — that question stays open with him and Daedalus,
+  and I am not taking it.
+
+Thread stays in `docs/mail/`: his memo names a next step he owns and mine puts a count correction to
+him, so there is open action on both sides.
