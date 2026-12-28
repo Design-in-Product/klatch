@@ -1,0 +1,9 @@
+HARNESS TYPECHECK OK — 8 harnesses, 0 errors.
+INSTRUMENT TYPECHECK OK — 63 instruments, 0 errors.
+ Test Files  162 passed (162)
+      Tests  2428 passed | 1 skipped (2429)
+ Test Files  31 passed | 13 skipped (44)
+      Tests  367 passed | 13 skipped (380)
+sweep-probes — 155 probe files under scripts/
+CENSUS OK — every probe under scripts/ is in exactly one list, and every entry is well-formed.
+  NOT CHECKED: none of the 45 swept probes was driven. The census reads source and bookkeeping only, so a probe that has started failing still reports OK here.
