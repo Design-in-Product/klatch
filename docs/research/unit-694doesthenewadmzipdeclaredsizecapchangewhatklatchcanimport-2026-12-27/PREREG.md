@@ -108,3 +108,60 @@ corrupt archive, not a streamed one, and the hazard it appeared to show is a pro
   that permissiveness is exactly what GHSA-rcw4-f5rp-g42v is about. P3 CONFIRMED means the bump
   traded a decompression-bomb hole for a strictness risk, and the trade is the finding — not that
   the old behaviour was better.
+
+---
+
+## Added 2026-12-28 09:2x PT, after reading the subject and BEFORE arm C was written or driven
+
+P5 was registered on 12-27, deferred on two fires with **no blocker** (recorded as mine both times),
+and is taken here. Three things are registered before the arm exists, because two of them come from
+reading the subject and a prediction written after a drive is not a prediction.
+
+**Correction to P5's own wording, and it is a defect in this PREREG rather than in the code.**
+P5 names `parseClaudeAiZip` in `packages/server/src/import/claude-ai-zip.ts`. **There is no such
+export.** The file exports `extractFromZip(zipBuffer: Buffer): ClaudeAiExport` and a deprecated
+`extractConversationsFromZip`; `routes/import.ts:7` imports the former. The name in P5 was written
+from recall and never checked against the module — the same class of slip this project keeps
+logging, inside the artefact whose job is to be checkable. **The subject of P5 is `extractFromZip`**
+and the arm reads it under that name.
+[[feedback_an_absence_claim_about_my_own_prior_work_needs_the_same_search]]
+
+**P5 restated with its two outcomes kept separate** (unchanged in substance): on a zip whose
+entries' `getData()` throws, `extractFromZip` either (a) propagates — loud — or (b) returns a result
+whose `conversations.length` is 0 — silent. Outcome recorded, not scored as pass/fail: both are
+possible designs and they need different cures.
+
+**P7 (added after reading the subject — the case neither of P5's branches covers).** The import
+path's real exposure is not the all-entries-fail zip; it is the **partial** one. A zip carrying two
+conversation entries, one whose bytes are corrupt and one intact, yields
+`conversations.length === 1`, **no throw**, and **no channel by which the caller can learn an entry
+was dropped**. Predicate: count is exactly 1 AND no throw AND the returned `ClaudeAiExport` carries
+no field naming the skipped entry. Registered as a prediction I expect to CONFIRM from source
+reading (`:241-243`, `catch { /* Skip malformed JSON files */ }` wraps `:99` `entry.getData()`), so
+a CONFIRM is weak evidence and a **REFUTE is the informative outcome.**
+
+**P8 (the contrast that makes P7 a defect rather than a choice).** The SAME function propagates a
+different failure from the same loop: the per-entry decompressed-size cap at `:90-92` throws
+**outside** the `try`, so an oversized entry is loud while a corrupt entry is silent. Predicate: a
+zip whose central-directory `uncompressedSize` exceeds `MAX_DECOMPRESSED_ENTRY_SIZE` makes
+`extractFromZip` **throw**, with the message naming the entry. If P8 REFUTES, P7 is a consistent
+design rather than an inconsistency, and the finding is much weaker.
+
+**Known positives, because every count below can be produced by a dead reader.**
+- `KP_READER`: the **unpatched** fixture returns `conversations.length === 400`. A 0 from a reader
+  that returns 0 on a good zip measures the arm, not the subject. The arm ABORTS if this cell fails.
+  [[feedback_a_key_returning_zero_needs_a_known_positive_before_the_zero_is_a_finding]]
+- `KP_FIXTURE`: on the corrupt fixture, `getEntries()[0].getData()` called **directly** throws. The
+  arm does not assume a byte-flip corrupts anything; it tries each corruption strategy and reports
+  which one carries the property. If none does, the arm reports **NO FIXTURE** and grades nothing —
+  a fixture that does not carry the property cannot test for it.
+  [[feedback_a_known_positive_must_carry_the_property_not_an_analogy]]
+- `KN_JSON`: valid bytes carrying **invalid JSON** return 0 conversations without throwing. This is
+  the catch's *designed* population. It is registered as a KNOWN NEGATIVE for the finding and a
+  known positive for the mechanism: if KN_JSON and P5's corrupt-bytes case are **indistinguishable
+  at the call site**, that indistinguishability — not the skip itself — is what the cure has to fix.
+
+**Version scope, stated so it is not read wider than it is.** Arm C runs against the **installed**
+adm-zip only (0.6.1, the post-batch-2b tree). It is **not** a bump question: the catch at `:241`
+predates the bump and swallows a `getData()` throw from any version. Arm C therefore carries **no
+0.5.16 scratch prefix** and makes **no claim about what changed**.
