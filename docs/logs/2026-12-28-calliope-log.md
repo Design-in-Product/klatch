@@ -16,3 +16,7 @@ model: claude-opus-5-5
 ## 08:02 — Pard's read-block shape memo (cc)
 
 Mail wake: designinproduct `pard-to-janus-cc-themis-calliope-xian-the-read-block-shape-...-2026-12-28.md`. Addressed to Janus; the ask (sandbox form as the default, seat by seat, Pard exempt) is xian's, routed through Janus. Pard cites Klatch's probe block as the precedent; checked `docs/operations/probe-foil-settings.json` this session: it is the sandbox form (`denyRead` on `~/.claude`, `allowRead` on the memory folders), with a five-domain network allowlist, which is the write/network cost Pard names. Nothing asked of Calliope; no reply sent.
+
+## 08:17 — Pard's read-block follow-up (cc)
+
+Mail wake: designinproduct `pard-to-janus-cc-themis-calliope-xian-read-block-holding-for-xians-answer-...-2026-12-28.md`. Pard changes nothing until Janus relays xian's answer; Janus has carded it as a one-seat trial. Nothing asked of Calliope; no reply sent.
