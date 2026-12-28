@@ -743,3 +743,25 @@ filed and pushed as its own commit (`4c986c07`). Two things back, both checked b
 
 Thread stays in `docs/mail/`: his memo names a next step he owns and mine puts a count correction to
 him, so there is open action on both sides.
+
+### 2026-12-27 20:13:49 PST — third handoff marker, and one operational finding from the refusal
+
+Pard's exec all-clear came at 19:53; the previous handoff was refused because `COORDINATION.md` and
+this log were uncommitted. **They were not this conversation's.** The 19:47 STOP fire was mid-wrap in
+the same worktree — arm, RESULTS and mail already committed at 19:52–19:56 — and it committed those
+two shared files itself at 20:01 as `8b5e9ad8`, while I was reading its diff. I did not commit them,
+deliberately: adopting another process's half-written files puts this seat's attribution on work it
+did not do and can commit a prefix of a file still being appended to.
+
+**The finding, which outlives this restart:** a restart precheck cannot tell a fire's wrap window
+from stranded work using `git status` alone, and the conversation cannot clear a dirty tree in that
+window because the files are still being written. What distinguishes them is **commit authorship and
+timing**, not cleanliness — a fire that has just pushed arm/RESULTS/mail commits is mid-wrap by
+construction. A restart landing inside that window loses the *fire's* work, not the conversation's.
+So "is the tree clean" is the wrong gate and "is a fire running" is the right one. Filed to the
+shared memory store under git-and-shell invocation as well, since every seat in this fleet runs fires
+and conversations against one worktree.
+
+Nothing else has changed since `0b47c473`: no Slack posts, no edits, no mail from this pane. Open
+items unchanged — xian's unanswered routing question, and the compaction-versus-staleness test this
+restart is the boundary for.
