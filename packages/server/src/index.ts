@@ -37,11 +37,16 @@ import { resolveRawJsonEnabled } from './claude/raw-json.js';
 import { resolveStreamMaxWaitMs } from './routes/stream-wait.js';
 import { resolveBootSweepEnabled, sweepOrphanedStreamingRows } from './db/boot-sweep.js';
 import { LISTEN_HOST, allowLocalOrigin } from './local-only.js';
+import { ensureAccessKey, requireKeyFromBrowsers } from './access-key.js';
 
 const app = new Hono();
 
 // Only pages from this machine may read replies. See `local-only.ts`.
 app.use('/*', cors({ origin: allowLocalOrigin }));
+// Browser requests must carry the per-install key, which the Vite proxy adds to
+// the app's own requests. Mounted after cors() so preflights are answered first.
+// See `access-key.ts`.
+app.use('/*', requireKeyFromBrowsers(ensureAccessKey()));
 // The mount list lives in `routes/mount.ts` so the test harness uses this exact
 // list, in this exact order, rather than a second copy of it. See that file.
 mountApiRoutes(app);

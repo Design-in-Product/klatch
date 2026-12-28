@@ -4,6 +4,8 @@ dist/
 *.db-wal
 *.db-shm
 .env
+# Per-install access key, created by the server on first start (access-key.ts).
+.klatch-access-key
 .DS_Store
 
 # Database backups
