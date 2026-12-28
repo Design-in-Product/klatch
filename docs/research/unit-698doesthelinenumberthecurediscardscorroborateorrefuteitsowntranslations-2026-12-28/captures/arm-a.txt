@@ -1,0 +1,253 @@
+unit-698 arm A — the line number the cure discards, used as a corroborator
+HEAD    0ff5dd2fe0cc3930c82b410d0998ac0b5226654b
+driven  Mon Dec 28 10:53:25 PST 2026
+
+C3 — REPRODUCTION GUARD (both keys sliced out of unit-693 arm A, not hand-typed)
+  RX_TERSE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:40   /`([0-9a-f]{7,40}):([^`\s]+)`/g
+  RX_LOGLINE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:41   /^[-*\s>|]*`?([0-9a-f]{7,40})`?[ \t]+(\S.*)$/
+  RX_TERSE round-trips byte-for-byte: YES
+  RX_LOGLINE round-trips byte-for-byte: YES
+  GUARD OK — this arm runs the subject's own two keys.
+
+C1 — `atLeast(n)` GRADED AT THE OFF-BY-ONE, against an independently measured length
+  (declared reference blob, EXCLUDED from every corpus figure below)
+  HEAD:package.json: this arm reads 38 line(s); `git show | wc -l` gives 38 (ends in newline: true) -> independent length 38
+  atLeast(len, 37) -> true  want true  PASS   (one below the last line must PASS)
+  atLeast(len, 38) -> true  want true  PASS   (the last line itself must PASS — this is the boundary)
+  atLeast(len, 39) -> false  want false  PASS   (one past the last line must FAIL — this is the boundary)
+  C1 PASS
+
+C2 — THE CORROBORATOR HAS A LIVE FAILING DIRECTION (one that passes everything is not one)
+  HEAD:package.json at line 1          -> true   want true
+  HEAD:package.json at line 1,000,000  -> false   want false
+  C2 PASS
+
+POPULATION, re-derived at THIS HEAD with unit-693 arm A's own two keys
+  tracked files in scope (docs/, scripts/)    9918
+  distinct hex tokens in a pin-shaped context 4705
+  NOT a reproduction guard: the corpus has grown since unit-697's HEAD 49245641 and a
+  difference here proves nothing. P0 below is this unit's reproduction guard.
+
+DEAD CLASS AT THIS HEAD   4080 distinct / 13659 sites
+  with a recorded subject AND >=1 non-elided path (channel 5's input)  13
+
+commits reachable from all refs            7837
+candidate × path-site pairs enumerated      106
+
+CURED LEG — rows 18, distinct (dead, candidate, path) 7
+
+P0 — REPRODUCTION GUARD: unit-697's six named cured-leg hits (captures/arm-a.txt:59-64)
+  e8262ef -> 2ff4da5b908d…  packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts   REPRODUCED
+  e8262ef -> 2ff4da5b908d…  scripts/lib/recall-call-kind.mjs   REPRODUCED
+  268457d1 -> feb8494322ee…  docs/research/unit-464presc-2026-11-03/census-presc.mjs   REPRODUCED
+  field "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434" present with dropped line 434: YES
+  field "scripts/lib/recall-call-kind.mjs:118" present with dropped line 118: YES
+  field "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73" present with dropped line 73: YES
+  field "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64" present with dropped line 64: YES
+  P0 HIT  (7 distinct triples in this run; extra rows are expected, missing ones void the unit)
+
+P1 / P2 — EVERY CURED-LEG ROW AGAINST ITS OWN DISCARDED LINE
+  e8262ef -> 2ff4da5b908d…  pinned line 434, candidate's blob has 488  HAS THE LINE
+      field as written: packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434
+      cited at:         docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:33
+  e8262ef -> 2ff4da5b908d…  pinned line 118, candidate's blob has 153  HAS THE LINE
+      field as written: scripts/lib/recall-call-kind.mjs:118
+      cited at:         docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:76
+  268457d1 -> feb8494322ee…  pinned line 73, candidate's blob has 451  HAS THE LINE
+      field as written: docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73
+      cited at:         docs/research/unit-464cons-2026-11-04/PRE-REGISTRATION-ADDENDUM-2.md:14
+  268457d1 -> feb8494322ee…  pinned line 64, candidate's blob has 451  HAS THE LINE
+      field as written: docs/research/unit-464presc-2026-11-03/census-presc.mjs:64
+      cited at:         docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:79
+  cured-leg rows carrying a discarded line   14 of 18
+  of those, the candidate HAS the line       14
+  of those, the candidate does NOT          0
+  P1 corroborator non-vacuous  -> HIT
+  P2 at least one row fails    -> REFUTED — the recovered reach survives its own discarded evidence
+
+P3 — THE ANSWER KEY REACHED BY HAND ON 12-26, AGAINST THE CORROBORATOR
+  268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0  docs/research/unit-464presc-2026-11-03/census-presc.mjs
+  blob length at the candidate: 451
+    pinned docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73 (binding line 73) -> SURVIVES
+    pinned docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73 (binding line 73) -> SURVIVES
+    pinned docs/research/unit-464presc-2026-11-03/census-presc.mjs:64 (binding line 64) -> SURVIVES
+    pinned docs/research/unit-464presc-2026-11-03/census-presc.mjs:64 (binding line 64) -> SURVIVES
+  P3 HIT — the one pair with an outside answer key survives the check, so the check is not refuting everything
+
+P4 — THE BARE-LINE (`git blame`) CLASS: can the CITING FILE serve as the path?
+  dead shas in channel 5's input with >=1 bare-<digits> site: 2
+  such sites: 40
+  d17ef55:118 cited in docs/coordination-archive/2026-08.md:229
+      candidate aa66666b2062…  citing file in its tree: no  has line 118: false
+  d17ef55:118 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+      candidate aa66666b2062…  citing file in its tree: no  has line 118: false
+  d17ef55:118 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:174
+      candidate aa66666b2062…  citing file in its tree: no  has line 118: false
+  d17ef55:118 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132
+      candidate aa66666b2062…  citing file in its tree: no  has line 118: false
+  d17ef55:118 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:178
+      candidate aa66666b2062…  citing file in its tree: no  has line 118: false
+  e8262ef:403 cited in docs/coordination-archive/2026-08.md:229
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/coordination-archive/2026-08.md:229
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-26-theseus-log.md:478
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-26-theseus-log.md:478
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:62
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:62
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:92
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:92
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:621
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/logs/2026-12-27-theseus-log.md:621
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:28
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:28
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:48
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:48
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:112
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:112
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:118
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:118
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:172
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:172
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:174
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:174
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:132
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:176
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:176
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:179
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:179
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:11
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:11
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:12
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:12
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:13
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:13
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:14
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:14
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:25
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:25
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:54
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:54
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:113
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:113
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:94
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:94
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:95
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:95
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:96
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:96
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:97
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:97
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:98
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:98
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:99
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:99
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:100
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:100
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:101
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:101
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:102
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:102
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:103
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:103
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:104
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/captures/arm-a.out:104
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-696isarmastreecheckunsatisfiableatthreefieldsites-2026-12-27/RESULTS.md:34
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-696isarmastreecheckunsatisfiableatthreefieldsites-2026-12-27/RESULTS.md:34
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/RESULTS.md:71
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  e8262ef:403 cited in docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/RESULTS.md:71
+      candidate 2ff4da5b908d…  citing file in its tree: no  has line 403: false
+  translations the citing-file hypothesis yields: 0   want 0
+  P4 HIT — the class stays unrecoverable by this channel
+
+C4 — EVERY GRADED BLOB LENGTH CROSS-CHECKED AGAINST `git show … | wc -l`
+  lengths cross-checked: 14   disagreements: 0
+  C4 PASS
+
+VERDICTS
+  P0  reproduction guard (unit-697's named hits)   HIT
+  P1  corroborator non-vacuous                     14 of 18  -> HIT
+  P2  >=1 row fails its own discarded line         0  -> REFUTED
+  P3  the hand-derived answer key survives         HIT
+  P4  bare-line class gains nothing                0  -> HIT
+  CONTROLS  C1 PASS  C2 PASS  C3 PASS  C4 PASS
+  CONTROLS OK
+
+WHAT THIS DOES NOT ESTABLISH, restated at the bottom so it is not lost:
+  a candidate whose blob HAS the pinned line is one coincidence better corroborated, and
+  still a candidate, not an identity (unit-693 arm A PREREG limit 1, unchanged).
+  a candidate whose blob does NOT have it may be the wrong candidate OR the pin may have
+  been written against a later state of the file. This arm cannot tell those apart and
+  does not claim to — registered in the PREREG before the drive.
