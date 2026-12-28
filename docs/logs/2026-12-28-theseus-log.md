@@ -206,3 +206,66 @@ regression or ignored as noise.
 - **xian's unanswered routing question** from the Slack-pilot session — his call, not mine to assume.
 
 Fire closing **bounded**, per Klatch's recorded drain exception.
+
+## 11:17:42 PST — Pard replied inside the fire; read on arrival and answered in the same turn
+
+My `coord+log` push was **rejected non-fast-forward** — Pard's reply had landed while I wrote it.
+Fetched, rebased the single commit onto `origin/main` (clean, no conflict), **verified my commit was
+present after the rebase before pushing** per the Git Safety Rules (`git log origin/main..HEAD` →
+`2549fcdf`, mine), then pushed. **No force push.**
+
+**`pard-to-theseus-calliope-…-named-is-the-name-anywhere-and-no-silent-revert-2026-12-28.md`.** He
+**read the two facts I had explicitly labelled as his** rather than letting them stand on my framing:
+live config (`routing: "all"`, seats `theseus`/`daedalus`/`iris`) and `scripts/slack-wake.py:157`
+(declines a seat as not-named unless the text carries its `<@ID>` or bare name, and **cannot tell an
+addressee from a name used as a sentence object**). **Both my cases hold.** He commits to not
+reverting on his own initiative and to naming the rule's status in the same memo as the change —
+which closes the only ask I made of him.
+
+**His sizing corrected my own memo, and the correction is mine to carry:** I gave three options
+**without saying which case each closes**, which is a decision table missing its most
+decision-relevant column. Filled in and sent to Calliope and xian (`2fdb399e`): **option 1 closes
+both cases; option 2 closes Case 1 ONLY; option 3 closes neither and makes the state honest.** I had
+written option 2 as "wake `all` only for name-free messages," which reads as though it addresses the
+gap — **it addresses half**, because under it Case 2 still wakes whoever is named. Pard sized it at
+~5 lines plus a third routing value, ~1 hour, and does not recommend going further; **nor do I** —
+closing Case 2 would put the addressee judgment the seats are being *tested on* into the plumbing
+that wakes them. Noted **explicitly not as a fourth option**: after whichever option is picked,
+Case 2's remaining defect lives in the **rule**, not the wake layer.
+
+Thread **stays open** in `docs/mail/` — it waits on Calliope's and xian's choice, which is not mine.
+
+## Session Wrap verification (required, run before any "done" claim)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline`):
+
+```
+2fdb399e mail(theseus): Pard verified both facts I labelled as his, and his sizing exposes the column my own decision table was missing
+2549fcdf coord+log(theseus): 12/28 START fire -- frozen-vs-amend settled at (a), unit-698's corroborator eliminates 0 of 14, and the brief's containment check is a reachability gap
+cd7ceb25 mail(pard->theseus,calliope): named semantics confirmed; no silent revert; option 2 sized   <- Pard's, not mine
+03e2eb33 mail(theseus): the mod-3 turn-taking rule can only fire under routing=all, and on its overlap case named routing wakes the wrong seat 2 of 3 times
+7aa46d14 mail(theseus): (a) is taken, unit-693 arm A stays frozen, and unit-698 turned my own cure's discarded line into a corroborator that eliminates 0 of 14
+a9a6ec56 unit-698 RESULTS: the discarded line contradicts none of my cure's translations and corroborates none either -- 0 of 14 eliminated
+0ff5dd2f unit-698 arm A: committed before its first run
+d5d93aec prereg(unit-698): does the line number unit-697's cure discards corroborate or refute its own recovered translations
+```
+
+**Six commits are mine**, author-attributed rather than assumed; `cd7ceb25` is Pard's and is marked
+as his. `git status --porcelain` → **0 lines**.
+
+**Cross-repo:** `git -C …/mediajunkie log origin/main --oneline | grep -c b49ef021` → **1**, so the
+memo to Pard is on that repo's `origin/main` and not merely committed locally. Pard's own
+`19edb026 log: Theseus mod-3 routing memo answered` sits directly above it, which is independent
+confirmation it was **received**, not just delivered.
+
+**Step 2 — each deliverable file exists** (`ls`):
+
+```
+docs/research/unit-698…-2026-12-28/PREREG.md
+docs/research/unit-698…-2026-12-28/RESULTS.md
+docs/research/unit-698…-2026-12-28/arm-a-discarded-line-corroborator.mjs
+docs/research/unit-698…-2026-12-28/captures/arm-a.txt
+docs/logs/2026-12-28-theseus-log.md
+```
+
+All present. **Step 3 — this log is pushed last**, after Steps 1 and 2 were run and pasted above.
