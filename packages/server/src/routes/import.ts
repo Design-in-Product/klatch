@@ -593,7 +593,7 @@ app.post('/import/claude-ai/preview', async (c) => {
     return c.json({ error: 'Invalid ZIP file' }, 400);
   }
 
-  const { conversations: conversationFiles, projects, memories } = exportData;
+  const { conversations: conversationFiles, projects, memories, skippedEntries } = exportData;
 
   try {
     // Build conversation previews with dedup detection. One channels scan for
@@ -632,6 +632,13 @@ app.post('/import/claude-ai/preview', async (c) => {
       hasDocsContent: !!p.docsContent,
     }));
 
+    // Preview is where a user FIRST sees what the export holds, so an entry that would not
+    // decompress has to be visible here or the undercount is invisible at the only moment the user
+    // could act on it. Added only when non-empty, so a clean export's response is byte-identical
+    // to what it was before — a field that always appears would change every preview's shape for
+    // the sake of a case that almost never happens. unit-694 arm C.
+    const unreadableEntries = skippedEntries.filter((s) => s.reason === 'decompression');
+
     return c.json({
       conversations,
       projects: projectList,
@@ -640,6 +647,7 @@ app.post('/import/claude-ai/preview', async (c) => {
         content: m.content.length > 200 ? m.content.slice(0, 200) + '...' : m.content,
         createdAt: m.createdAt || '',
       })),
+      ...(unreadableEntries.length > 0 ? { unreadableEntries } : {}),
     }, 200);
   } catch (err) {
     console.error('Preview failed:', err);
@@ -735,9 +743,30 @@ function processImport(
     return c.json({ error: 'Invalid ZIP file' }, 400);
   }
 
-  const { conversations: conversationFiles, projects, memories, projectMemories } = exportData;
+  // `skippedEntries` is ZIP-ENTRY level (an entry that would not decompress or parse). The inner
+  // `skipped` further down this function is CONVERSATION level (a duplicate not re-imported).
+  // Different things; the library field is named apart from the response field on purpose.
+  const { conversations: conversationFiles, projects, memories, projectMemories, skippedEntries } = exportData;
 
   if (conversationFiles.length === 0) {
+    // "contains no conversations" was the message for two different situations and was only true
+    // for one of them. unit-694 arm C measured the other: a zip whose conversation entry will not
+    // decompress reaches here with an empty list, and the old text told the user their export was
+    // empty when in fact it was unreadable — a different problem with a different remedy
+    // (re-download the export vs. there is nothing to import).
+    const unreadable = skippedEntries.filter((s) => s.reason === 'decompression');
+    if (unreadable.length > 0) {
+      return c.json(
+        {
+          error:
+            `ZIP has ${unreadable.length} entr${unreadable.length === 1 ? 'y' : 'ies'} that could not be read ` +
+            `(${unreadable[0].filename}: ${unreadable[0].message}). The file may be truncated or corrupt — ` +
+            `try downloading the export again.`,
+          unreadableEntries: unreadable,
+        },
+        400,
+      );
+    }
     return c.json({ error: 'ZIP contains no conversations' }, 400);
   }
 
@@ -940,6 +969,12 @@ function processImport(
       return c.json({ error: 'No valid conversations found in ZIP' }, 400);
     }
 
+    // P7, the case the pre-cure code was silent about: a PARTIAL zip. One corrupt entry out of two
+    // imported 1 of 2 and returned 201 with no mention of the other. Reported here, non-empty only,
+    // so a clean import's body is unchanged. Distinct key from `skipped` above, which counts
+    // conversations not re-imported as duplicates — a success, not a loss.
+    const unreadableEntries = skippedEntries.filter((s) => s.reason === 'decompression');
+
     return c.json({
       imported,
       skipped,
@@ -948,6 +983,7 @@ function processImport(
       totalSkipped: skipped.length,
       totalFailed: failed.length,
       projects: projectResults,
+      ...(unreadableEntries.length > 0 ? { unreadableEntries } : {}),
     }, 201);
   } catch (err) {
     console.error('Import failed:', err);

@@ -29,6 +29,34 @@ export interface MemoryItem {
   createdAt?: string;
 }
 
+/**
+ * An entry the extractor skipped, and why.
+ *
+ * unit-694 arm C (2026-12-28) measured the pre-cure behaviour: a `getData()` throw — a corrupt or
+ * truncated DEFLATE stream, a failed CRC — was caught by the same `catch` whose comment says
+ * "Skip malformed JSON files", so a zip whose only conversation entry would not decompress returned
+ * `conversations: []` with **no throw and no signal**, indistinguishable at the call site from a zip
+ * whose entry carried invalid JSON. The partial case was worse: one corrupt entry out of two
+ * imported 1 of 2 and reported success. The same loop's per-entry size cap throws, so the function
+ * was loud about one failure and silent about another.
+ *
+ * This does NOT change what gets imported — skipping is still the behaviour, deliberately, since
+ * dropping one bad entry is better than failing a whole export. It changes what the caller can
+ * KNOW: the cause is separated and reported.
+ */
+export interface SkippedEntry {
+  filename: string;
+  /**
+   * `decompression` — the bytes would not inflate or failed their CRC. The entry exists and its
+   *   content is unrecoverable. This is the one a caller should surface.
+   * `parse` — the bytes came out fine and were not valid JSON. The long-standing, intended skip.
+   * `other` — the entry decompressed and parsed, and handling it threw anyway. Kept distinct
+   *   because folding it into either of the above would misattribute a bug in this file to the zip.
+   */
+  reason: 'decompression' | 'parse' | 'other';
+  message: string;
+}
+
 export interface ClaudeAiExport {
   conversations: ConversationFile[];
   /** Map from project UUID → project info (from projects.json) */
@@ -37,6 +65,11 @@ export interface ClaudeAiExport {
   memories: MemoryItem[];
   /** Project-scoped memories from memories.json, keyed by project UUID */
   projectMemories: Map<string, string>;
+  /**
+   * Entries that were read and dropped, with the cause. Empty on a clean export.
+   * Additive: every existing caller destructures the four fields above and is unaffected.
+   */
+  skippedEntries: SkippedEntry[];
 }
 
 /**
@@ -78,6 +111,7 @@ export function extractFromZip(zipBuffer: Buffer): ClaudeAiExport {
   const projects = new Map<string, ProjectInfo>();
   const memories: MemoryItem[] = [];
   const projectMemories = new Map<string, string>();
+  const skippedEntries: SkippedEntry[] = [];
 
   let totalDecompressedSize = 0;
   for (const entry of entries) {
@@ -95,9 +129,30 @@ export function extractFromZip(zipBuffer: Buffer): ClaudeAiExport {
       throw new Error(`ZIP would decompress to over ${MAX_DECOMPRESSED_TOTAL_SIZE} bytes total`);
     }
 
+    // Three different failures are possible below and they used to share one `catch` whose comment
+    // named only the middle one. Each gets its own now, so the CAUSE reaches the caller. What is
+    // skipped is unchanged — only what can be known about it. unit-694 arm C, 2026-12-28.
+    const why = (err: unknown): string => (err instanceof Error ? err.message : String(err));
+
+    let content: string;
     try {
-      const content = entry.getData().toString('utf-8');
-      const parsed = JSON.parse(content);
+      content = entry.getData().toString('utf-8');
+    } catch (err) {
+      // The bytes would not inflate, or failed their CRC. Not a JSON problem, and before this
+      // split it was reported as one — by being reported as nothing at all.
+      skippedEntries.push({ filename: name, reason: 'decompression', message: why(err) });
+      continue;
+    }
+
+    let parsed: any;
+    try {
+      parsed = JSON.parse(content);
+    } catch (err) {
+      skippedEntries.push({ filename: name, reason: 'parse', message: why(err) });
+      continue;
+    }
+
+    try {
       const basename = name.split('/').pop();
 
       // projects.json — array of project objects with uuid, name, prompt_template, docs
@@ -238,12 +293,15 @@ export function extractFromZip(zipBuffer: Buffer): ClaudeAiExport {
           });
         }
       }
-    } catch {
-      // Skip malformed JSON files
+    } catch (err) {
+      // The entry decompressed and parsed, and handling it threw anyway — a bug in the branches
+      // above, not a property of the zip. Kept as its own reason rather than folded into `parse`,
+      // because folding it there would blame the export for this file's own defect.
+      skippedEntries.push({ filename: name, reason: 'other', message: why(err) });
     }
   }
 
-  return { conversations, projects, memories, projectMemories };
+  return { conversations, projects, memories, projectMemories, skippedEntries };
 }
 
 /**
