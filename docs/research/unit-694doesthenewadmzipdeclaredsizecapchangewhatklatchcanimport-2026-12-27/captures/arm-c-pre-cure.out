@@ -1,0 +1,54 @@
+DRIVEN Mon Dec 28 09:25:15 PST 2026
+HEAD fa24397ab4018303b85c45f1ab882a56b7c24170
+arm blob c9da7c292392bd453fca7dbd360020457c2412ee
+subject blob 8ae64101beeedbbcf37b4d35a8ed43cf205c4f40  (packages/server/src/import/claude-ai-zip.ts)
+git status --porcelain -- packages scripts: 0
+unit-694 arm C — P5/P7/P8: extractFromZip on an entry that will not decompress
+  subject: packages/server/src/import/claude-ai-zip.ts  export extractFromZip
+  installed adm-zip@0.6.1   node v26.5.0
+  NOT a bump question: the catch at :241 predates batch 2b. No 0.5.16 prefix here.
+
+## KP_READER — the reader is alive on a GOOD zip
+  unpatched conversations.json -> conversations.length = 400 (expected 400)
+  KP_READER PASS
+
+## KP_FIXTURE — a fixture that does not carry the property cannot test for it
+  flip-one-byte-in-deflate-stream: entry 0 (conversations.json) method=DEFLATE csize=3735 byte@1915 0x13 -> 0xec
+    direct getData() -> THREW: ADM-ZIP: CRC32 checksum failed "conversations.json"
+  wrong-central-crc: central[0] crc 0xe25d2d75 -> 0x3cf0939a
+    direct getData() -> returned 112471 bytes
+  KP_FIXTURE PASS — using "flip-one-byte-in-deflate-stream"
+
+## P5 — extractFromZip on a zip whose only entry will not decompress
+  OUTCOME (b) SILENT — no throw; conversations.length = 0
+  returned keys: conversations, projects, memories, projectMemories
+  for contrast, direct getData() on the same bytes: THREW: ADM-ZIP: CRC32 checksum failed "conversations.json"
+
+## KN_JSON — the catch's DESIGNED population: good bytes, invalid JSON
+  no throw; conversations.length = 0
+  INDISTINGUISHABLE FROM P5 AT THE CALL SITE: YES (invalid-JSON 0 vs corrupt-bytes 0)
+
+## P7 — the PARTIAL zip: one corrupt entry, one intact
+  baseline (both intact): conversations.length = 2
+  entry 0 (conversations/a.json) method=DEFLATE csize=98 byte@99 0x6f -> 0x90
+  direct getData() on entry 0 -> THREW: invalid distance too far back
+  direct getData() on entry 1 -> returned 1701 bytes
+  no throw; conversations.length = 1 (baseline 2)
+  returned keys: conversations, projects, memories, projectMemories
+  fields naming a skipped/failed entry: NONE
+  P7 CONFIRMED — count 1 AND no throw AND no diagnostic field
+
+## P8 — the SAME function propagates the size cap from the same loop
+  central[0] uncompressedSize 112471 -> 210763776 (cap is 200MB, claude-ai-zip.ts:10)
+  THREW: ZIP entry "conversations.json" would decompress to 210763776 bytes, over the 209715200 byte per-entry limit
+  message names the entry: YES
+  P8 CONFIRMED — the cap is LOUD while the corrupt entry is SILENT
+
+## Verdicts
+  P5 OUTCOME=SILENT (returns 0 conversations, no throw)
+  KN_JSON indistinguishable=YES
+  P7 CONFIRMED (count=1, signals=0)
+  P8 CONFIRMED (throws, names entry=true)
+
+ARM C DONE — 4 recorded outcome(s).
+EXIT 0
