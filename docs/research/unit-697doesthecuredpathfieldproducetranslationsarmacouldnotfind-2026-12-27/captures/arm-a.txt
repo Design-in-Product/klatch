@@ -1,0 +1,103 @@
+unit-697 ARM A — cured `path` field vs. arm A's uncured field, same enumeration
+repo    /Users/xian/Development/klatch-worktrees/theseus
+HEAD    49245641769561e352253b5c7c8ff6b61cdc5b01
+driven  Sun Dec 27 19:53:10 PST 2026
+
+C3 — REPRODUCTION GUARD (both keys sliced out of the subject, not hand-typed)
+  RX_TERSE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:40   /`([0-9a-f]{7,40}):([^`\s]+)`/g
+  RX_LOGLINE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:41   /^[-*\s>|]*`?([0-9a-f]{7,40})`?[ \t]+(\S.*)$/
+  RX_TERSE round-trips to the sliced literal: YES   (/`([0-9a-f]{7,40}):([^`\s]+)`/g)
+  RX_LOGLINE round-trips to the sliced literal: YES   (/^[-*\s>|]*`?([0-9a-f]{7,40})`?[ \t]+(\S.*)$/)
+  GUARD OK — this arm runs the subject's own two keys, byte-for-byte.
+
+C1 — CURED SPLITTER (synthetic, DECLARED, excluded from every corpus figure below)
+  "a/b.ts:133" -> "a/b.ts"  want "a/b.ts"  PASS
+  "a/b.ts:64-73" -> "a/b.ts"  want "a/b.ts"  PASS
+  "a/b.ts" -> "a/b.ts"  want "a/b.ts"  PASS
+  "403" -> null  want null  PASS
+  "64-73" -> null  want null  PASS
+  "a/b:c.ts" -> "a/b:c.ts"  want "a/b:c.ts"  PASS
+  synthetics excluded from every corpus figure: 6 of 6 (none read off the tree)
+  C1 PASS  (graded here, NOT inherited from unit-696's own C1)
+
+POPULATION, re-derived at THIS HEAD with the subject's own keys
+  tracked files in scope (docs/, scripts/)   9892
+  distinct hex tokens in a pin-shaped context 4695
+  sites by kind                               {"LOG_LINE":14351,"TERSE_PIN":175}
+  NOT a reproduction guard, said plainly: arm A counted at its own 12-26 HEAD over a corpus
+  that has grown since. A difference here is expected and proves nothing. The reproduction
+  guard in this unit is P3 (arm A's four named pairs) and C3 above.
+
+DEAD CLASS AT THIS HEAD   4080 distinct / 13618 sites
+
+C4 — PRE-FILTER, proven translation-neutral rather than asserted
+  dead shas with a recorded subject AND >=1 non-elided path  13  (candidate matching runs over these)
+  excluded                                                   4067
+  excluded shas that could still have produced a translation  0   PASS
+  elided (…-bearing) distinct paths skipped, as arm A:256 does  4
+
+commits reachable from all refs            7804
+candidate/path pairs enumerated ONCE, shared by both legs   16
+  of those, pairs whose cured path differs from arm A's field 9
+  of those, pairs the cure leaves with NO path (bare numeric) 3
+
+C2 — BATCHED READER vs. arm A's per-pair `cat-file -e` (a faster reader that disagrees measures itself)
+fatal: path 'package.json:133' does not exist in 'HEAD'
+  KP HEAD:package.json        batch=true -e=true  want true/true   PASS
+  KN HEAD:package.json:133    batch=false -e=false  want false/false PASS
+  every cured-leg hit re-driven through `cat-file -e`: 10 pair(s), disagreements 0   PASS
+
+LEG RESULTS (same enumeration, one difference: the path field)
+  UNCURED translations (arm A's field verbatim)   4
+  CURED   translations                            10
+  CURED and NOT reachable uncured                 6
+
+UNCURED LEG — every translation
+  8cbd7ea5 -> b7059f62f9cb1fb7c32b58dcb3b9457afa7e6bdc   path scripts/verify-tsx-guard.mjs
+  30f55434 -> 936f7e23eb9c532aafd4fc668faf8e612077f4c0   path scripts/lib/probe-outcome.mts
+  0e8bc9ac -> ef3e26fbf8d8861604269ea071b37aa6ca9b57fb   path docs/research/unit-464vac-2026-10-31/grade-cure.mjs
+  265fcef2 -> b174768f49f92dac664a4097c685d48299f05fdf   path packages/server/src/claude/client.ts
+
+CURED LEG — every translation the uncured field could not reach
+  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts   (arm A handed git "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434")
+  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path scripts/lib/recall-call-kind.mjs   (arm A handed git "scripts/lib/recall-call-kind.mjs:118")
+  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts   (arm A handed git "packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts:434")
+  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path scripts/lib/recall-call-kind.mjs   (arm A handed git "scripts/lib/recall-call-kind.mjs:118")
+  268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0   path docs/research/unit-464presc-2026-11-03/census-presc.mjs   (arm A handed git "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64-73")
+  268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0   path docs/research/unit-464presc-2026-11-03/census-presc.mjs   (arm A handed git "docs/research/unit-464presc-2026-11-03/census-presc.mjs:64")
+
+P2 — THE NAMED SUBJECT (the two dead shas of my 12-25 census), printed whether or not it hits
+  === e8262ef ===  pairs 6  uncured hits 0  cured hits 4
+      CURED HIT  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts
+      CURED HIT  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path scripts/lib/recall-call-kind.mjs
+      CURED HIT  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts
+      CURED HIT  e8262ef -> 2ff4da5b908d36aec2b54959acefd0bc1afea3ab   path scripts/lib/recall-call-kind.mjs
+  === 268457d1 ===  pairs 2  uncured hits 0  cured hits 2
+      CURED HIT  268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0   path docs/research/unit-464presc-2026-11-03/census-presc.mjs
+      CURED HIT  268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0   path docs/research/unit-464presc-2026-11-03/census-presc.mjs
+  P2 answer key (reached 12-26 by reading --stat and prose, NOT by arm A):
+      268457d1 -> feb8494322eed789b7398f532a855c4d04ae1ed0  path docs/research/unit-464presc-2026-11-03/census-presc.mjs
+  that exact pair present in the cured leg: YES
+
+P3 — does the UNCURED leg reproduce arm A's four published pairs? (captures/arm-a.txt:50080-50084)
+  0e8bc9ac -> ef3e26fbf8d8…  path docs/research/unit-464vac-2026-10-31/grade-cure.mjs   REPRODUCED
+  265fcef2 -> b174768f49f9…  path packages/server/src/claude/client.ts   REPRODUCED
+  30f55434 -> 936f7e23eb9c…  path scripts/lib/probe-outcome.mts   REPRODUCED
+  8cbd7ea5 -> b7059f62f9cb…  path scripts/verify-tsx-guard.mjs   REPRODUCED
+  P3 HIT  (4 of 4)
+
+P4 — the bare-numeric (blame-spelling) class gains nothing from this cure
+  pairs whose field is bare <digits>            3
+  of those, producing a cured translation       0   want 0
+
+VERDICTS
+  P1  cured > uncured                                   cured=10 uncured=4  -> HIT
+  P2  the named subject is reached, incl. the exact pair any=true exact=true  -> HIT
+  P3  uncured leg reproduces arm A's four pairs          4/4  -> HIT
+  P4  bare-numeric class gains nothing                   0  -> HIT
+
+  CONTROLS  C1 splitter=PASS  C2 batched-vs--e=PASS  C3 key slice=OK  C4 pre-filter=PASS
+
+CONTROLS OK
