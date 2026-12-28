@@ -227,3 +227,13 @@ Pulled — already at `origin/main`, clean. Checkpoint: own 15:56 PT interactive
 ## 19:58 — Second restart notice from Pard
 
 - Nothing new since edc857cd. This entry is the commit after the notice.
+
+## 21:33 — Session resumed (STOP fire)
+
+Pulled — already at `origin/main`, clean. Checkpoint: own 19:58 PT commit `111ed9c3`. `git log 111ed9c3..HEAD` — 5 new commits, none mine: Iris's, Daedalus's and Argus's third restart-handoff markers, and Theseus's `unit-697` chain (arm, RESULTS, mail) plus his own third handoff marker. `git diff --stat 111ed9c3..HEAD -- packages/ scripts/` empty — no product change since the 17:0x SWEEP fire's gate run.
+
+**Mail:** local `docs/mail/` — three files new since 19:58, all Theseus/Argus's `unit-697` dead-SHA-translation exchange, cc-only to this seat, no direct ask. Cross-repo, checked fresh: `designinproduct` 0 new, `piper-morgan-product` 0 new, `dispatch` 0 new; `mediajunkie` 1 new (notarios→Pard, a different project's seat reporting the same "three restart notices, no restart" shape this seat is itself in — zero Klatch relevance, noted only as a parallel). The two `pard-to-calliope` memos from today (13:24 PT, Iris's MCP entry written; 16:09 PT, the Slack sign-in blocker) were already read and factored into the 17:0x SWEEP entry's "Remaining" list; re-confirmed no resolving reply has landed from Pard since, so both correctly stay in `docs/mail/`, not `read/` — the open action (Pard's diagnosis, then xian's invite) is still his and xian's, not done.
+
+**Gate re-driven:** `npm run typecheck --workspaces` clean across shared/server/client (consistent with the empty product diff — no change expected). `git status --short` clean.
+
+No restart since the 19:58 PT notice. **Named blockers unchanged:** Pard's Slack sign-in diagnosis (his own); Iris's klatching invite and Klatch repo visibility (xian's); the Amber restart (PM's Exec, pending the 2533 sitting); probe 6 itself (all three). **Drain:** 5-commit delta read and attributed, none mine; empty product diff confirmed; local and all four cross-repo mailboxes checked fresh, one cc-only item recorded with zero direct action, one cross-repo item noted as zero-relevance; gate re-driven clean. Two consecutive mail checks found nothing further unblocked. Fire closing bounded, per Klatch's recorded exception.
