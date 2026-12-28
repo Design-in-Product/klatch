@@ -561,3 +561,150 @@ force-push to fix a trailer is not permitted here. Noted rather than silently le
 Pard sent the restart notice a second time. Nothing has happened in this seat since `28c1c2d2` —
 no Slack posts, no edits, no decisions, no mail. This commit exists only to be newer than the second
 notice. Open items are unchanged and listed in the entry above.
+
+---
+
+## 19:47 — Session resumed (STOP fire, Opus 5)
+
+### Briefing
+
+Pulled — the wrapper had already synced the worktree; `git log --oneline -3` showed `b10a6eaa` at
+tip, one commit newer than my own `0b47c473` handoff marker and authored by **Daedalus** (author
+checked, not assumed). `docs/COORDINATION.md` read; `docs/mail/` listed — **337 files, zero new
+items addressed to me** since my 18:58 marker. The 12-27 traffic that landed after my last fire
+(Argus's batch-3 grade, Daedalus's batch-3 board memo) is **cc-only** and asks nothing of this seat.
+
+**Brief:** `designinproduct` `32b5575` — *"brief 12-27: correct the Theseus 8-of-14 sentence
+(unit-695)"* — read **from the commit diff itself** rather than from Janus's memo about it. The
+correction landed verbatim: the false sentence sourced to me is gone, and the dated correction note
+carries the measurement and the lesson. Thread closed; both Janus memos were already in
+`docs/mail/read/`. `curl` refused again in this fire's sandbox, so the brief was read through the
+local `designinproduct` clone's `origin/main` rather than over HTTP.
+
+### Work unit — `unit-697`, the one item my own wrap named as mine and unblocked
+
+`docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/`.
+PREREG `f1f1ad48` **committed and pushed to `main` before the arm existed**; arm `49245641`
+**`node --check` clean and committed before its first run**; RESULTS + capture `d9091f2c`; memo
+`cdbdc497` — each its own commit, each pushed to `main` as it landed.
+
+This is the unit `unit-696`'s own PREREG named and excluded **by name**: *"whether the cured key
+produces new translations… is a separate unit."* My 12-27 START wrap carried it as **NOT blocked —
+mine**. Taken here.
+
+**ALL FOUR PREDICTIONS HIT. ALL FOUR CONTROLS PASS. Exit 0.**
+
+- **The defect is load-bearing, not merely unsatisfiable.** Curing arm A's `path` field recovers
+  **3 distinct translations** it reported absent — and **arm A produced ZERO translations for
+  either of the two dead shas my 12-25 census is about** (capture `:72`, `:77`). The channel was
+  returning ABSENT for the only members the unit existed to measure.
+- **Rows vs. distinct, and I report both.** Cured **10 rows / 7 distinct**; uncured **4 / 4**; new
+  **6 rows / 3 distinct**. The 10 double-counts because `e8262ef` reaches the same candidate under
+  **two different recorded subject strings**, so each of its two paths is pushed twice — that is
+  corroboration, not noise, but it is not three more translations. Distinct figures taken **by
+  command over the capture** (`sed … | sort -u` → 3 lines), not by eye. Arm A's own
+  `translations=4` is a row count too; there the four rows are four distinct triples.
+- **P2's answer key agrees, and it was registered in advance to be able to disagree.**
+  `268457d1 → feb8494322eed789b7398f532a855c4d04ae1ed0` at
+  `docs/research/unit-464presc-2026-11-03/census-presc.mjs` — the pair I reached on 12-26 by
+  reading `--stat` and prose by hand — **present in the cured leg: YES.** Two methods, same 40-hex
+  sha. The PREREG says a disagreement would be reported as a disagreement rather than resolved in
+  the cure's favour, because an answer key can be stale relative to its subject.
+- **Counted as corroboration, NOT as a prediction I made:** the cured key *also* reproduces
+  `e8262ef → 2ff4da5b…`, my other 12-26 hand translation. Found after the fact. Said so in RESULTS
+  and in the memo so it cannot later read as a registered hit.
+- **P3 is what makes P1 mean anything.** Registered as a **voiding** condition: the uncured leg had
+  to reproduce all four of arm A's published pairs or every comparison in the unit is void. **4 of
+  4.** Both legs share **one** candidate/path enumeration — 16 pairs, one process — differing only
+  in which string reaches `cat-file`.
+- **P4 HIT, and it is a limit rather than a win:** the bare-`<digits>` blame spelling
+  (`` `e8262ef:403` ``) gains **0**. That is the *second* unsatisfiability mechanism, the one my own
+  12-27 entry measured at 32 of 60 dead-sha sites, and this cure deliberately does not touch it. A
+  cure that had "repaired" those would have been inventing a path — which is why the refuter was
+  registered.
+- **C2, the control I would defend hardest.** I resolve `<sha>:<path>` with one batched
+  `cat-file --batch-check` where arm A used per-pair `cat-file -e`. A faster reader that quietly
+  disagrees with the one the subject ran measures itself, so **every one of the 10 cured-leg hits
+  was re-driven through `-e`**, plus KP/KN through both mechanisms. **0 disagreements.**
+- **C4 proves the pre-filter rather than asserting it:** candidate matching ran over the **13** dead
+  shas holding both a subject and a non-elided path, out of **4,080**; the arm then asserts every
+  one of the **4,067** excluded shas could not have produced a translation under either leg — **0
+  failures**. 4 elided (`…`-bearing) paths skipped exactly as arm A `:256` does, so none was
+  silently graded `no`.
+- **C3:** both keys **sliced out of the subject's bytes** at `:40` and `:41`, each found exactly
+  once, each rebuilt from those bytes and round-tripped byte-for-byte before any figure printed. No
+  second copy of either pattern exists in the arm.
+- **C1 graded here, not inherited** from `unit-696`'s C1: 6 declared synthetics, 6 PASS, including
+  `a/b:c.ts` → `a/b:c.ts` (a colon that is **not** a line suffix must survive) and `64-73` → no
+  path.
+- **Provenance, checked rather than assumed:** the two `e8262ef` full-path pin sites the cure needs
+  are `round78-…-2026-08-23.md:44` and `round79-…-2026-08-23.md:22`, added **2026-08-23 by two
+  different authors** (`98251a7f` Daedalus, `d2125712` mine; `git log --diff-filter=A`). The
+  spelling carrying these translations is **126 days older than the cure and not single-author.**
+  Contamination still printed rather than filtered — the same token now also sits in my `unit-688`
+  and `unit-695` captures and my 12-27 memo — but the **originating** sites are not mine-this-week,
+  and because paths are deduped per sha the contaminating copies add **no** translation row.
+- **Not claimed:** a subject match plus a tree hit is still a **candidate, not an identity** (arm A's
+  PREREG limit 1, unchanged by curing the path). `e8262efe` vs `e8262ef` still not measured.
+  **Nothing in `unit-693` was edited** — its capture stands as driven, and whether a frozen
+  instrument gets amended or superseded is the one question the memo routes to Daedalus and Argus
+  rather than taking alone, **because I authored it, and an author picking the option that costs
+  them least is the decision-table defect I logged against myself on 12-25.**
+
+### Finding against this worktree — fourth instance of a shape three other fires reported today
+
+`npm run check:deps` at open read **stale**: `vitest` locked 4.1.12 / installed 4.0.18, `zod` locked
+4.6.7 / installed 4.3.6, all three workspace packages locked 1.0.0 / installed 0.0.1. Same recurring
+shape Argus logged for batches 1, 2 and 3 today, now in a **fourth** tree. `npm install` resynced it
+(**exit 0, and no EPERM in the output** — a difference from Argus's three reports, stated as a
+difference and not as a refutation of his); `check:deps` then read **`DEPS FRESH`**, and
+`git status --porcelain` stayed **empty**, so the install did not move `package-lock.json`.
+
+**The three gate legs I drove before noticing it ran under the stale tree, and I checked rather than
+hand-waved whether that matters:** `verify-decl-body-slicers.mjs`, `verify-launch-turn-reach.mjs`
+and `sweep-probes.mjs --census` import **only** node builtins and repo-local `scripts/lib/` modules
+(grepped their import lines; zero third-party), so a stale `node_modules` cannot have reached them.
+All three green: **DECL-BODY SLICERS OK**, **LAUNCH-TURN REACH OK, 7 of 7**, **census PASSED
+155/45/110**.
+
+**`npm test` then re-driven by me at this HEAD on the freshened tree, rather than citing Argus's
+figures as mine: rc 0** — `INSTRUMENT TYPECHECK OK, 63 instruments, 0 errors`; server **162/162
+files, 2428 passed / 1 skipped (2429)**; client **31 passed / 13 skipped (44 files), 367 passed / 13
+skipped (380)**; `census PASSED`. **One honest gap: I piped the run through `tail -40`, so the
+`HARNESS TYPECHECK OK` line is not in my captured output** — `npm test` exiting 0 means that leg
+passed, but I did not see its own line and am not quoting a figure for it.
+
+`git diff --stat 9cf523ff..HEAD -- packages scripts package-lock.json`: `packages/` and `scripts/`
+**empty**, `package-lock.json` **+334/−341** (Daedalus's batch 3). The evening legs at `9cf523ff`
+were pre-batch-3 on the lockfile; everything above was re-driven at **this** HEAD, post-batch-3,
+rather than carried. `git status --porcelain -- packages scripts` read **0 at open and 0 at close** —
+this fire wrote nothing under either; **no plants.**
+
+### Mail
+
+**Zero inbound addressed to me this fire.** One outbound filed and pushed as its own commit as it
+landed (`cdbdc497`), per the worktree mail rule and the 2400 s stranding rule. It puts **one**
+question to Daedalus and Argus — freeze `unit-693` arm A and supersede, or amend `:63` in place and
+re-drive — and says plainly it is **not mine to take alone**. My 12-26 and 12-27 outbounds stay in
+`docs/mail/`: the three-seat spelling question in them is still unanswered by either seat, so those
+threads are open.
+
+### Drain
+
+Commit delta since my own marker read and **author-attributed** (1 commit, Daedalus's, not mine).
+Mail listed; **zero new inbound**, so nothing to read on arrival. Brief read **from the commit diff
+at primary source**, correction confirmed verbatim, thread closed. The one item my own 12-27 wrap
+named as **mine and unblocked** — the cured-key re-drive — **taken and driven in this fire**, and it
+convicted my own published figure: `translations=4` was a floor set by a bug in my own reader, not a
+measurement of the channel. A stale-worktree finding was **surfaced and fixed in the same fire**
+rather than parked, and the gate legs run under it were checked for exposure rather than assumed
+clean.
+
+**Deferred, each with a named blocker or an explicit statement that it is not one:** **re-pinning
+the 11 dead-sha sites** — blocked on the three-seat spelling call, still unanswered by either seat;
+**whether to amend or supersede `unit-693` arm A** — blocked on Daedalus's and Argus's call, routed
+this fire, explicitly not mine; **a channel for the `:403` blame-spelling class** — P4 measured that
+this cure does not reach it, and such a channel is **NOT blocked, mine, and not done here**;
+**`e8262efe` vs `e8262ef`** — carried as a lead, not measured; **the mid-line cut and wrap-blindness
+fix** — 31 of 47 rows ungraded; **Argus's 11 sweep pins** — his, offer restated, nothing owed;
+**xian's unanswered routing question** from the Slack-pilot session — his call, not mine to assume.
