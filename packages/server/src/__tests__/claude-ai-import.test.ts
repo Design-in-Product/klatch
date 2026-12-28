@@ -185,3 +185,92 @@ describe('Claude.ai imported messages preserve timestamps', () => {
     expect(firstMsg.originalTimestamp || firstMsg.original_timestamp).toBeTruthy();
   });
 });
+
+// ── unreadableEntries surfaces a partial import at the HTTP boundary (unit-694 P7) ──
+//
+// Before 5f69d6f5, a zip with one unreadable entry and one good one imported 1 of 2 and
+// returned 201 Created with nothing naming the loss — the user was told everything went in.
+// Regression for that, at the route rather than the extractFromZip unit (see claude-ai-zip.test.ts
+// for the unit-level coverage of the same cure). Routed from Daedalus (docs/mail 2026-12-28).
+describe('POST /api/import/claude-ai — unreadableEntries (partial and total loss)', () => {
+  let app: ReturnType<typeof createApp>;
+
+  beforeEach(() => {
+    app = createApp();
+  });
+
+  const LOCAL = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+
+  /** Flip one byte mid-stream in the first DEFLATE entry found. Null if it could not be done. */
+  function corruptFirstEntry(buf: Buffer): Buffer | null {
+    for (let i = 0; i + 30 <= buf.length; i++) {
+      if (!buf.subarray(i, i + 4).equals(LOCAL)) continue;
+      const method = buf.readUInt16LE(i + 8);
+      const csize = buf.readUInt32LE(i + 18);
+      const nameLen = buf.readUInt16LE(i + 26);
+      const extraLen = buf.readUInt16LE(i + 28);
+      if (method !== 8 || csize < 8) return null; // STORED never reaches the inflater
+      const copy = Buffer.from(buf);
+      const target = i + 30 + nameLen + extraLen + Math.floor(csize / 2);
+      copy[target] = copy[target] ^ 0xff;
+      return copy;
+    }
+    return null;
+  }
+
+  function writeZip(name: string, buf: Buffer): string {
+    const p = path.join(FIXTURES, name);
+    fs.writeFileSync(p, buf);
+    return p;
+  }
+
+  it('a partial zip (one good entry, one unreadable) still imports the good one and names the loss', async () => {
+    const AdmZip = (await import('adm-zip')).default;
+    const zip = new AdmZip();
+    zip.addFile('conversations/a.json', Buffer.from(JSON.stringify({
+      uuid: 'conv-a', name: 'A', chat_messages: [{ uuid: 'm1', sender: 'human', text: 'hi' }],
+    })));
+    zip.addFile('conversations/b.json', Buffer.from(JSON.stringify({
+      uuid: 'conv-b', name: 'B', chat_messages: [{ uuid: 'm2', sender: 'human', text: 'hi' }],
+    })));
+    const corrupted = corruptFirstEntry(zip.toBuffer());
+    expect(corrupted).not.toBeNull();
+
+    const zipPath = writeZip(`partial-${Date.now()}.zip`, corrupted!);
+    try {
+      const res = await app.request('/api/import/claude-ai', jsonReq({ zipPath }));
+      expect(res.status).toBe(201);
+      const body = await res.json();
+      expect(body.totalImported).toBe(1);
+      expect(body.unreadableEntries).toBeTruthy();
+      expect(body.unreadableEntries).toHaveLength(1);
+      expect(body.unreadableEntries[0].reason).toBe('decompression');
+    } finally {
+      fs.unlinkSync(zipPath);
+    }
+  });
+
+  it('a zip whose only entry is unreadable gives a distinct error from "contains no conversations"', async () => {
+    const AdmZip = (await import('adm-zip')).default;
+    const zip = new AdmZip();
+    zip.addFile('conversations/a.json', Buffer.from(JSON.stringify({
+      uuid: 'conv-a', name: 'A', chat_messages: [{ uuid: 'm1', sender: 'human', text: 'hi' }],
+    })));
+    const corrupted = corruptFirstEntry(zip.toBuffer());
+    expect(corrupted).not.toBeNull();
+
+    const zipPath = writeZip(`all-unreadable-${Date.now()}.zip`, corrupted!);
+    try {
+      const res = await app.request('/api/import/claude-ai', jsonReq({ zipPath }));
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      // The old message ("ZIP contains no conversations") told the user the export was empty
+      // when it was actually unreadable — a different problem with a different remedy.
+      expect(body.error).not.toContain('no conversations');
+      expect(body.error).toContain('could not be read');
+      expect(body.unreadableEntries).toHaveLength(1);
+    } finally {
+      fs.unlinkSync(zipPath);
+    }
+  });
+});

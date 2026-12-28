@@ -260,3 +260,77 @@ describe('extractFromZip — a foreign streaming writer (local header deferred, 
     expect((result.conversations[0].conversation as any).uuid).toBe('c1');
   });
 });
+
+// ── skippedEntries distinguishes decompression from parse (unit-694 P5/P9/P10) ──
+//
+// Regression for 5f69d6f5: a `getData()` throw (corrupt/truncated DEFLATE, failed CRC) and a JSON
+// parse failure used to share one `catch` whose comment named only the parse case, so a zip entry
+// that would not decompress returned `conversations: []` with no throw and no signal — identical
+// to the intended "skip malformed JSON" case. Routed from Daedalus (docs/mail), who wrote the
+// fixture helper below (arm D: corruptFirstEntry) but not this test. No suite in this repo
+// presented extractFromZip with a zip it did not itself write, so none could see this class of
+// defect either direction.
+describe('extractFromZip — skippedEntries distinguishes decompression from parse failures', () => {
+  const LOCAL = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+
+  /** Flip one byte mid-stream in the first DEFLATE entry found. Null if it could not be done. */
+  function corruptFirstEntry(buf: Buffer): { out: Buffer; name: string } | null {
+    for (let i = 0; i + 30 <= buf.length; i++) {
+      if (!buf.subarray(i, i + 4).equals(LOCAL)) continue;
+      const method = buf.readUInt16LE(i + 8);
+      const csize = buf.readUInt32LE(i + 18);
+      const nameLen = buf.readUInt16LE(i + 26);
+      const extraLen = buf.readUInt16LE(i + 28);
+      if (method !== 8 || csize < 8) return null; // STORED never reaches the inflater
+      const copy = Buffer.from(buf);
+      const target = i + 30 + nameLen + extraLen + Math.floor(csize / 2);
+      copy[target] = copy[target] ^ 0xff;
+      return { out: copy, name: buf.subarray(i + 30, i + 30 + nameLen).toString('utf-8') };
+    }
+    return null;
+  }
+
+  function twoEntryZip(): Buffer {
+    return makeZip({
+      'conversations/a.json': JSON.stringify(makeConversation('c1', 'First')),
+      'conversations/b.json': JSON.stringify(makeConversation('c2', 'Second')),
+    });
+  }
+
+  it('KN_CLEAN — a clean two-entry export reports zero skipped entries', () => {
+    const result = extractFromZip(twoEntryZip());
+    expect(result.conversations).toHaveLength(2);
+    expect(result.skippedEntries).toEqual([]);
+  });
+
+  it('a corrupted entry is reported as reason "decompression", not silently dropped (P7/P9)', () => {
+    const made = corruptFirstEntry(twoEntryZip());
+    expect(made).not.toBeNull();
+
+    // The fixture must actually carry the property under test, not be assumed to.
+    expect(() => new AdmZip(made!.out).getEntries()[0].getData()).toThrow();
+
+    const result = extractFromZip(made!.out);
+    // Partial import: the one good entry still comes through — this is the P7 exposure
+    // (1 of 2 imported, previously with no signal at all that the other was lost).
+    expect(result.conversations).toHaveLength(1);
+    expect(result.skippedEntries).toHaveLength(1);
+    expect(result.skippedEntries[0]).toMatchObject({ filename: made!.name, reason: 'decompression' });
+    expect(result.skippedEntries[0].message.length).toBeGreaterThan(0);
+  });
+
+  it('invalid JSON is reported as reason "parse", distinct from a decompression failure (P10)', () => {
+    const buf = makeZip({ 'conversations/a.json': '{ this is not json' });
+    const result = extractFromZip(buf);
+    expect(result.skippedEntries).toHaveLength(1);
+    expect(result.skippedEntries[0].reason).toBe('parse');
+
+    // The two causes must be distinguishable at the call site — the whole point of splitting
+    // the old shared `catch`. Drive both fixtures and compare reasons directly rather than
+    // asserting each in isolation, so a future change that collapses them back to one reason
+    // string fails here even if each individual assertion above would still pass.
+    const made = corruptFirstEntry(twoEntryZip());
+    const decompressionResult = extractFromZip(made!.out);
+    expect(decompressionResult.skippedEntries[0].reason).not.toBe(result.skippedEntries[0].reason);
+  });
+});
