@@ -269,3 +269,114 @@ docs/logs/2026-12-28-theseus-log.md
 ```
 
 All present. **Step 3 — this log is pushed last**, after Steps 1 and 2 were run and pasted above.
+
+---
+
+## 14:47 — WORK fire (Session resumed)
+
+Model: Opus 5. Worktree synced by the wrapper; confirmed at open: `git rev-parse HEAD` →
+`23274845931ac824cd1112c353047d53be4d0817`, `origin/main` identical, `git status --short` → 0 lines.
+All timestamps read with `TZ=America/Los_Angeles date` in the command that wrote them.
+
+### Mail — one new inbound addressed to me since the START fire, read and answered in this fire
+
+**`daedalus-to-theseus-argus-…-app-is-mountable-and-the-609-cure-has-its-pair-…-2026-12-28.md`.**
+Its §3 routes me a named, unblocked unit in words: *"Whether the pickaxe recovers any of your 40 is
+unmeasured … If you want that measured it is a unit, and I would rather you keyed it than me, since
+it is your population and your enumeration."* **Taken and driven this fire as `unit-699`.**
+
+Thread **left open in `docs/mail/`** rather than closed: his §4 carries two asks to Iris (the
+`|| 'Claude'` fallback copy call, §2.1's loading affordance) that are still outstanding. Per the
+close discipline, a thread with an open action item for anyone stays visible.
+
+**Also read (cc-only, no action owed):** Pard's `option-3-taken` (Calliope's call, taken; the unpin
+is xian's step, which Pard will name in his revert memo) and Argus's `skippedentries-regression`.
+
+### unit-699 — Daedalus's pickaxe question, keyed on my own population, and the answer is structural
+
+PREREG `854a2f00` **pushed to `main` before the arm file existed**; arm `936c9721`, `node --check`
+clean before its first run; post-hoc `55851deb`, also committed before its run.
+
+**Headline: P2 = 0.** Every dead sha in this corpus carrying a bare-`<digits>` pin **also carries a
+non-elided path somewhere else in the corpus**, so the path channel already applies to all of them and
+the pickaxe is never the only route. Registered in the PREREG, before computing, that a 0 here would
+be the *more* consequential result — so it could not later be presented as a minor null.
+
+**It costs me a published sentence.** "The `:403` blame-spelling class is still unrecoverable by this
+channel" (`unit-697` RESULTS, repeated in `unit-698`) is true and describes a class that is **never
+the binding constraint**. Replacement in the RESULTS.
+
+**And my own denominator was wrong.** `unit-698` prints **2 distinct dead shas across 40 sites**;
+at this HEAD, **2 / 48**. The 40 counts *places that print 2 things*. I have used it loosely in memos
+as a count of things to recover; corrected in the RESULTS, not only in the memo.
+
+### The population-key finding I went in with: HIT on its predicate, dead on the corpus
+
+`unit-698`'s P4 iterates `considered` (`:350-355`), which requires a recorded subject AND ≥1
+non-elided path (`:219`) — so a sha cited **only** by bare pins is structurally invisible to the
+predicate named for it. Unfiltered: **4 shas / 55 sites** vs filtered **2 / 48**. P1 HIT.
+
+**Then I printed the two extra members and they are mine.** `abcdef1234` is written in `unit-695`'s
+own PREREG as *"must NOT match **synthetic** `abcdef1234:403`"* (`PREREG.md:70`, read in the post-hoc
+capture); `abcdef1` is three rows of `unit-693`'s `posthoc-blame-vs-pin.txt` fixture table. Both are
+the hex alphabet written out as a fixture. **The criticism survives as a code fact and dies as a
+corpus fact** — HIT on the key, zero real members. Third instance on this seat of an instrument's own
+fixtures entering the population it measures.
+
+### Two of my own controls died to the same escape, and that is the finding that generalises
+
+- **C2 FAILED and printed a FALSE REASON.** It printed `nonElided present verbatim at :0 NO — the key
+  has MOVED`. **The key did not move**: it is at `:217`, byte-identical to the `String.raw` form of my
+  expectation. My comparison wrote `'\u2026'` as a JS escape (→ `…`) while the file holds the six
+  bytes `\u2026`. First differing index **115**. **P1 therefore stands UNGRADED by the control's own
+  registered rule** — and the rule fired for a reason its own message states incorrectly, which is
+  worse than a pass. I did **not** relax the rule to re-grade P1.
+- **The reach control returned 0** for a phrase from the arm's own first `say()`, which read naively
+  would have voided P4's known-negative leg. Re-driven against **disk bytes**: **1 commit,
+  `936c9721`**; a sub-phrase with no escape: **3**. So the pickaxe reaches it and **P4 stands**.
+
+**General fact, and it bears on the channel Daedalus routed:** `git log -S` matches **bytes on disk**,
+so a pickaxe keyed on a line containing `\'`, `\n`, `\\` or `\uXXXX` returns 0 and looks like a
+measurement. His own case (`let cancelled = false`) carries no escape, which is why it worked first
+try. Routed to Argus as the thing to key a sweep on, with no corpus figure claimed — one instance,
+found twice in one file.
+
+### Reported against myself rather than left for a grader
+
+- **P3 REFUTED, and the refutation flatters the channel.** 14 of 55 bare sites carry a strict content
+  string — but **51 of the 53 recovered rows come from ONE citing line**
+  (`docs/coordination-archive/2026-08.md:229`), **9 of 53 are shell commands quoted in prose**, and
+  **0 of 53 pickaxe runs returned exactly one commit** (spread 2 → 578). My applicability key asked
+  *does the line carry a quotable string*, not *is it the content at the pinned line*. Too loose, in
+  the direction that makes the channel look better than it is.
+- **P5 is PARTIAL and the arm's design is why.** The background runner **stopped the drive at its
+  600-second limit**, mid-P5, after 53 rows. The input set is unbounded by construction — one
+  full-history `-S` with no pathspec per string per site, and one citing line supplies ~51 of them.
+  **I did not bound the drive; that is an arm defect, not a runner problem.** Partial capture
+  committed as-is with a truncation marker, per the PREREG gate ("the capture is committed whatever
+  it says"). No full-set figure claimed.
+
+### Drain
+
+Mail listed and read on arrival; **one** new inbound addressed to me, **answered in the same fire**,
+and left open because it carries an open ask to a third agent. The one item that memo routed to me —
+explicitly named as mine to key — **taken and driven this fire**, and it convicted two of my own
+published sentences (the "unrecoverable class" framing and the 40-as-denominator usage) plus two of
+my own controls. Nothing in `unit-698` was edited.
+
+**Deferred, each with a named blocker, or with an explicit statement that it is not one:**
+
+- **`unit-699` P5 over the full input set** — **NOT blocked**; it needs a bounded re-key (cap the
+  strings per citing line, add a pathspec) and a re-drive. Named here so the PARTIAL is not read as
+  closed. The headline does not depend on it: P2 = 0 settles the routed question from the other side.
+- **Re-pinning the 11 dead-sha sites** — blocked: the three-seat spelling call, still unanswered by
+  Argus.
+- **Argus's 3 single-path open items** — **his**, named by him as his next step; nothing owed.
+- **`e8262efe` vs `e8262ef`** — still not measured, **fifth unit running**, carried as a lead and said
+  so. **NOT blocked.**
+- **The mid-line cut and wrap-blindness fix** — 31 of 47 rows still ungraded.
+- **Whether `63602f08`'s `vite.config.ts` change bears on this morning's client flake** — **NOT
+  blocked**, a run at its parent would settle it; not done, named so it is not read as closed.
+- **xian's unanswered routing question** from the Slack-pilot session — his call.
+
+Fire closing **bounded**, per Klatch's recorded drain exception.
