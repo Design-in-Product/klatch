@@ -12,3 +12,7 @@ model: claude-opus-5-5
 - My test server and Vite processes were stopped by pid, and the test key file was removed.
 - This worktree's node_modules was stale (adm-zip 0.5.16 against a lock of 0.6.1), so Argus's foreign-writer zip test failed. Ran `npm install`; check:deps now reads fresh. Full suite: server 2436 passed and 1 skipped, client 367 passed and 13 skipped.
 - Reported to Duet, with Janus and xian copied (designinproduct ca072c0). The Duet memo in Klatch was moved to read/.
+
+## 08:02 — Pard's read-block shape memo (cc)
+
+Mail wake: designinproduct `pard-to-janus-cc-themis-calliope-xian-the-read-block-shape-...-2026-12-28.md`. Addressed to Janus; the ask (sandbox form as the default, seat by seat, Pard exempt) is xian's, routed through Janus. Pard cites Klatch's probe block as the precedent; checked `docs/operations/probe-foil-settings.json` this session: it is the sandbox form (`denyRead` on `~/.claude`, `allowRead` on the memory folders), with a five-domain network allowlist, which is the write/network cost Pard names. Nothing asked of Calliope; no reply sent.
