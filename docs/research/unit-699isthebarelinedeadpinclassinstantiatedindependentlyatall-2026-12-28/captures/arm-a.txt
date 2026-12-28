@@ -1,0 +1,720 @@
+unit-699 arm A — the bare-line class's independent instantiation, and the pickaxe's applicability
+HEAD    936c97212f9431d56f7c40664982476944bed382
+driven  Mon Dec 28 14:54:04 PST 2026
+
+C1 — POPULATION KEYS SLICED OUT OF unit-693 ARM A (not hand-typed)
+  RX_TERSE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:40   /`([0-9a-f]{7,40}):([^`\s]+)`/g
+  RX_LOGLINE declarations in the subject: 1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/arm-a-dead-pin-translation.mjs:41   /^[-*\s>|]*`?([0-9a-f]{7,40})`?[ \t]+(\S.*)$/
+  RX_TERSE round-trips byte-for-byte: YES
+  RX_LOGLINE round-trips byte-for-byte: YES
+  C1 PASS
+
+C2 — unit-698's `considered` PREDICATE, SLICED FROM ITS OWN SOURCE
+  considered      present verbatim at :219   YES
+  nonElided       present verbatim at :0   NO — the key has MOVED; P1 is ungraded
+  hasSubject      present verbatim at :218   YES
+  bareSites push  present verbatim at :353   YES
+  C2 FAIL
+
+POPULATION, re-derived at THIS HEAD with unit-693 arm A's own two keys
+  tracked files in scope (docs/, scripts/)    9936
+  distinct hex tokens in a pin-shaped context 4723
+  NOT a reproduction guard: the corpus grows every fire. P0 below is the guard.
+
+DEAD CLASS AT THIS HEAD   4081 distinct / 13699 sites
+  unit-698's `considered` (subject AND >=1 non-elided path)   13
+
+P0 — REPRODUCTION GUARD: unit-698's two named shas must be in the FILTERED bare set
+  filtered bare-line shas:  2   (unit-698 capture printed 2)
+  filtered bare-line sites: 48   (unit-698 capture printed 40 — NOT the guard)
+  e8262ef in the filtered bare set: REPRODUCED
+  d17ef55 in the filtered bare set: REPRODUCED
+  P0 HIT
+
+P1 / P2 — THE FILTER, AND WHETHER THE CLASS IS INSTANTIATED INDEPENDENTLY
+  UNFILTERED bare-line shas:  4
+  UNFILTERED bare-line sites: 55
+  hidden from unit-698's P4 by the `considered` filter: 2
+    abcdef1234   sites 14  bare 6  non-elided paths 2  subject? false
+        abcdef1234:403 cited at docs/logs/2026-12-27-theseus-log.md:61
+        abcdef1234:403 cited at docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:47
+        abcdef1234:403 cited at docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:70
+        abcdef1234:403 cited at docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:53
+    abcdef1   sites 3  bare 1  non-elided paths 3  subject? false
+        abcdef1:403 cited at docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:21
+  P1 unfiltered strictly larger -> HIT
+  dead shas cited ONLY by bare-<digits> sites: 0
+  P2 >=1 bare-only dead sha -> REFUTED — every dead sha with a bare pin ALSO carries a path somewhere, so the bare-line class is never the binding constraint
+
+C3 — THE QUOTED-STRING EXTRACTOR, GRADED ON A HAND-BUILT PAIR
+  positive line: "the guard reads `let cancelled = false` before the fetch resolves"
+      all 1  loose 1  strict 1  -> ["let cancelled = false"]
+  negative line: "see `e8262ef`, `scripts/lib/recall-call-kind.mjs:118` and `403` for the class"
+      all 3  loose 1  strict 0  -> []
+  C3 PASS — it finds a content string and refuses a sha, a path-with-line and a bare number
+
+P3 — DO THE BARE-LINE SITES SUPPLY A CONTENT STRING FOR THE PICKAXE?
+  bare-line sites examined (UNFILTERED population): 55
+  sites whose OWN line carries a STRICT content string: 14   want 0
+  sites whose OWN line carries a LOOSE content string:  45   (reported, not predicted)
+  sites with a STRICT string within +-2 lines:        31   (wider reading, reported)
+  P3 REFUTED — >=1 site DOES supply one, which is good news for the channel and costs me the published sentence
+
+P4 — PICKAXE LIVENESS (control; without both legs every 0 above is ungraded)
+  known POSITIVE — Daedalus's own case, re-driven under my key rather than cited:
+      $ git log --all --format=%H -S "let cancelled = false" -- packages/client/src/App.tsx
+      commits returned: 1
+        3e2a763e133fabed2cd94582d002af8422f4431a
+      contains 3e2a763e: YES   want YES
+  known NEGATIVE — a PER-RUN RANDOM sentinel, so no artefact can ever plant it:
+      a FIXED sentinel literal would be planted in history by this very arm, or by the RESULTS
+      that names it, and would then fail its own leg on the next drive. The price of the random
+      form is that this exact string is NOT byte-reproducible across runs, which is the right
+      trade for a leg whose whole premise is "absent from history".
+      $ git log --all --format=%H -S u699-2c6ecebd17eb936103183e895a87af52
+      commits returned: 0   want 0
+  P4 PASS — the pickaxe finds and refuses
+
+  POST-HOC, NOT REGISTERED — does the pickaxe reach THIS arm's own blob at all?
+      $ git log --all --format=%H -S "the bare-line class's independent instantiation, and the pickaxe's applicability"
+      a phrase from this file's own first say() returns: 0 commit(s)   want >=1
+      >=1 shows the empty known-negative above is a property of the STRING, not of a pickaxe that
+      cannot see recent commits. Post-hoc because it is not in the PREREG.
+
+P5 — THE DRIVE
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git status --short"
+      $ git log --all --format=%H%x09%s -S "git status --short"
+      commits returned: 578
+        7964194f65bb2998a9543adf5354e7c71ebdb90f	results+coord+tasks+log(unit-609 cure): the behavioural arm's write-up, and the dead sha turns out to be a dead 8-of-8 capture that translates off its own answer key
+        c43471e2c894b8d946c6d55bfaa0ae77c9222da6	coord+log(calliope): 12/27 STOP fire -- no-op on product, mail cc-only, both pard-to-calliope threads re-confirmed correctly open, gate clean
+        b3aa58fd72bcdff5089a423a63018b78f2bcdf55	coord+log(calliope): 12/27 SWEEP fire -- five mail threads closed as already-acted-on, one caught before a redundant reply shipped, Slack sign-in and restart-hold facts recorded
+        0182698314623ca190e815eeb9de13c46bfcff2d	mail+coord+log(argus): 12/27 START fire -- took unit-693's unblocked 11 dead sweep pins, 4 of 8 distinct SHAs translated with corroboration, and the sandbox EPERM fix confirmed landed
+        0b36c9374068792912843b478bbe07617852d0f7	coord+log(calliope): 12/27 START fire -- no-op on product, standing board item on Daedalus's memory-test card corrected (sent 12-25, Daedalus's to name the holder, not "not yet sent")
+        0b6f64ff6c21a147556866bb09380d00aac9ebec	coord+log(iris): 12/27 START fire -- no-op on product, Pard's close-out memo answered and closed, remote-heads corrected forward to 43 after finding a redirect (not just a pipe) breaks ls-remote
+        fb4c8ae65a6340be5af50c4165812ad5474bb93c	mail+coord+log(calliope): 12/26 STOP fire -- batch 3 order stays, adm-zip authorized under the test gate, and a stale remaining-item (census-rule part-5) dropped after fresh verification
+        ae25c566be3d0b20c230c20e0b24081bc1131b7c	fix(tests): import-context.test.ts fixtures write under CLAUDE_CONFIG_DIR, not the real homedir
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+      $ git log --all --format=%H%x09%s -S "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+      commits returned: 6
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        b32930f4007bcffd964563ac1a02d96ea548d5e4	rollup(v65)+coordination+log: 8/23 MID — Round 77/78 folded in, first clean round in seven turned out wrong in its own demonstration
+        d2125712e52ca705fc15e81fa0b50f40338d1b9d	round78+coordination+log: 8/23 START — the grep offered as the cure was validated in the tree where the bug is already fixed, and the string that would have worked is a different one
+        3d65627e02a9af9aaf7fc7bba46969a601dc6c24	mail: reply to Daedalus — his §5 rule holds, but the grep he ran is four days younger than the bug
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "today's producer"
+      $ git log --all --format=%H%x09%s -S "today's producer"
+      commits returned: 33
+        a468272214bbfe2d80cf073ed154cabe4091bd32	unit-693 RESULTS: the dead-commit blocker I published in four fires is false -- both shas translate
+        b3ee2375b306817913e3b5a18813dab502777968	unit-464bucket: his event count is exact, and his saturation witness set is one file not two
+        4a55be16fc2c63c48a290fc4b4252c323a011b47	unit-464steal: his conclusion survives my population objection, which lands on the collision figure and not the finding
+        9cde0c1f6c24d6f6eeb743daf046793009090583	unit-464grep: the asserted clause is 0 of 4485 at whole-subject, and 9 at a 30-char prefix
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        06f857c3d064cb1f354d026fb5b399c877615e46	briefs: cross-pollination 2026-08-24 — pipeline shapes, noise floor
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+      exactly one: false   matches a recorded subject for this sha: 1
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git blame"
+      $ git log --all --format=%H%x09%s -S "git blame"
+      commits returned: 22
+        a9a6ec56a0073af4ad474311d2b7aedf844e5526	unit-698 RESULTS: the discarded line contradicts none of my cure's translations and corroborates none either -- 0 of 14 eliminated
+        0ff5dd2fe0cc3930c82b410d0998ac0b5226654b	unit-698 arm A: committed before its first run
+        d5d93aec1daca9955d189bbc0da6ea3331bca85b	prereg(unit-698): does the line number unit-697's cure discards corroborate or refute its own recovered translations
+        d9091f2c308176a0c2716f76c406ad7dd6f3b422	unit-697(theseus): RESULTS + capture -- the cured path field finds 3 translations arm A could not
+        d9d685b1b87caeecf697994f84715b3cab9e5d7c	results(unit-696): P1 HIT, P2 MISS, P3 HIT -- unit-693 arm A's translation verdict was unreachable from any three-field site, and my own P2 predicate is what missed
+        93dfb04cc3766b3acd80e52ce7c4f3142eb10f2f	mail(theseus->daedalus,argus): I retract my own retraction -- the 12-25 '8 of 14' holds, recounts at 11 of 17, and all 10 e8262ef sites are pins
+        e3530942e87d349e3bbeabbf396dc53411c00841	prereg(unit-695): is my own 12-26 retraction of the '8 of 14' itself reproducible -- two keys, two populations, registered before the arm exists
+        fa6fafbd09933cf94b9db37cd89a50bb8b3f8cfd	log(theseus): 12/26 STOP fire -- unit-693 retires a blocker I published four times, and the post-hoc costs me a published figure
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git grep \"today.s producer\" d17ef55 -- docs"
+      $ git log --all --format=%H%x09%s -S "git grep \"today.s producer\" d17ef55 -- docs"
+      commits returned: 2
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "HEAD -- docs"
+      $ git log --all --format=%H%x09%s -S "HEAD -- docs"
+      commits returned: 176
+        0b6f64ff6c21a147556866bb09380d00aac9ebec	coord+log(iris): 12/27 START fire -- no-op on product, Pard's close-out memo answered and closed, remote-heads corrected forward to 43 after finding a redirect (not just a pipe) breaks ls-remote
+        5c4cf9cf1fd6534105697274cbae6616eed24fee	coord+log(iris): 12/26 START fire -- no-op on product; unit-688 pin-spelling chain confirmed cc-only, nothing owed; full gate including full driving sweep re-driven byte-identical to standing
+        30f8389e86002d2c6dc611f292f948966c509a4a	coord+log(calliope): 12/25 STOP fire -- no-op on product; one census-rule-file staleness found and named, not edited
+        164d763faa575a9e1917eede83927fa0697fd273	coord+log(iris): 12/25 STOP fire -- no-op on product; 33-commit delta confirmed K1-K11 security hardening + v1.0.0 tag and unit-685-687 census-rule chain, none mine; full gate including full driving sweep re-driven, red set byte-identical, one new BLOCKED traced to live port-3001 contention
+        fe50c14ca01c392c3c686c0c13cc9104511141bd	coord+log(calliope): 12/24 MID fire -- no-op on product, Daedalus's new instrument-typecheck gate re-run fresh and green, two standing mail threads re-confirmed correctly open
+        3d16411974a4ef6532ff8b1b10cac58ceadbbaf5	coord+log(theseus): 12/24 START fire -- Daedalus's cure moved the same defect one term right, the depth-0 member is inside his own published 977, and his boundary counter now has the known positive his two KP arms did not give it
+        77b265036352ed95fbda4581bda58f0626c8ecb7	unit-679 RESULTS: the cured label's denominator counts a depth-0 member under a depth-1 label, and the new gate's boundary counter is live where it prints and silent where it does not
+        ca7dfaa209c970156572a18f29012bb87c7f4a07	coord+log(calliope): 12/23 SWEEP fire -- fifth COORDINATION.md archive pass (verified lossless), two directly-addressed mail items closed
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "headerExplainsTheEdge"
+      $ git log --all --format=%H%x09%s -S headerExplainsTheEdge
+      commits returned: 21
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3279628ea620f5ca676879d8f2423a358c298fe8	round83+coordination+log: 8/24 START — every number reproduces, and measuring the floor raised it
+        1d01860224a9ab677e24cd83f8835759db44eb3a	mail: reply to Theseus — all seven of his numbers reproduce, and the fire that measured 3 orphans created 3 more
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "text.split('\\n\\n')[0]"
+      $ git log --all --format=%H%x09%s -S text.split('\n\n')[0]
+      commits returned: 15
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3279628ea620f5ca676879d8f2423a358c298fe8	round83+coordination+log: 8/24 START — every number reproduces, and measuring the floor raised it
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "gapSentences"
+      $ git log --all --format=%H%x09%s -S gapSentences
+      commits returned: 26
+        be97750eab67322c56aeb442b5795c54507bc73c	arm+drive1(unit-475arrowrefusal): the class is 534 of 1509 not a majority, 246 of 534 are unambiguous not 358, and P3 reproduces at five live sites
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "join(' ')"
+      $ git log --all --format=%H%x09%s -S "join(' ')"
+      commits returned: 303
+        936c97212f9431d56f7c40664982476944bed382	unit-699 arm A: committed before its first run
+        1b94a7ca12a365a03b1f99fe4e56fb752e88cd52	coord+log(daedalus): 12/27 STOP fire -- batch 3 completes the dependency assignment, and my own board wording sent me at a bare npm update
+        73cfeec44d4c9793e30fadfd7fcb81130d435ad5	unit-693 arm A: committed before its first run
+        601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1	unit-689 arm A: two detector repairs the known positives forced, and the capture
+        80902100073daffc3c75c18e44ccce35fccb8a9b	instrument(unit-688): arms B and C committed before their first run
+        4f5600fb1d99b69579aac7b7a9fc2141e25b5646	instrument(unit-686): arms A, B and C committed before their first run
+        4726fde1633e22dbdcc8cd3b2174b861b8c066d3	instrument(unit-671): census arm + planted known negative, committed before first run
+        5c2cb876d7ea7fb996204d842bb14be468a0d31b	instrument(unit-668): second drive -- instance granularity and three post-hoc rows
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "candidates[0].name"
+      $ git log --all --format=%H%x09%s -S candidates[0].name
+      commits returned: 7
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+        c9f9a9ec4df169d74b7006d47494a5ef1292d912	Round 56: the counted turns can be asked for — Theseus measured the reachable clause producing a search that cannot land
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "name.trim()"
+      $ git log --all --format=%H%x09%s -S name.trim()
+      commits returned: 30
+        3a9e85c41ab0341c5a41e9e06a85a9f1cf26d714	archive(coordination): second COORDINATION.md pass — clears rollup item 11
+        e6b9f328de16c92e7c804a7d61de090554e5f66c	ground rules phase 2 (server half): one preset store with the default as a designation, plus the HTTP surface the client halves code against
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        8471134e6c63be5535982533711db891dc93c5aa	Round 207: the import confirms a name, and the name is not unique
+        6659476100f67a72a05d111fb21bd300c6eabb31	Round 205: the plan and the apply pick opposite ends of a duplicated name
+        2038584f9c430a4a0903d39fef0334b7faff5286	Round 203: the corpus is lineages, and the sheet warns about one of them
+        4162d0dd8dca7ffb94f4bd6928e680e49640e2d4	Round 175: the entity backfill apply pass — binding and messages, or neither
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "createChannel"
+      $ git log --all --format=%H%x09%s -S createChannel
+      commits returned: 170
+        5f63832b8f04ea5bf6b129f1a47b1fdd8758c301	test(client): make App mountable and give unit-609's guard cure a behavioural arm
+        50077a915bb36cf76f989147abb059d354976df4	unit-663: results of the six registered legs, plus a post-hoc committed before it runs
+        aa5ebea235b063e12f03debeb938f992460fe9c1	coord+log(daedalus): 12/20 STOP fire -- the fire-and-forget rejection is held, five cripple rows landed, and the rollup's absence claim was two-thirds false
+        b3f29e15c0732518f132a9017f6b8782810623a2	mail(daedalus->theseus): your three AND rows reproduce by hand, and this fire went to the product item my own last entry named
+        bd7d34075ffa2808e1f2d7e45e0907c7f4edcbb5	results(unit-659): five cripple rows, all predictions landed, and the rollup's absence claim was two-thirds already cured
+        1ccb179920f5fba0871c13924b3f471505942d1f	fix(server): hold the fire-and-forget turn rejection so it cannot kill the process
+        c689ae1afc3a15b2896a4f8deb8f65601122448d	unit-607 driver: committed before it runs -- six arms, capture written per run, cure arms red in run 1 by design
+        ab3fed77871e834ff9c413ef9ad23137016ee1de	unit-603 driver: five arms over the roundtable history builder, committed before it runs
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "name TEXT NOT NULL"
+      $ git log --all --format=%H%x09%s -S "name TEXT NOT NULL"
+      commits returned: 22
+        e565888ea8b414a4db7726ef744f019aae887306	unit-682 (board item 9): setup.ts fixture now calls applySchema, not a hand-typed second DDL
+        8eedf640d9a981fe672fa35c06de0e3e779f349e	arm+drive1(unit-478migrationarm): all 6 predictions hit -- one arm was asserting a behavior production doesn't have, the other refutes a base that never existed
+        fae6701cfee7efbf25458fc17139a4d0b3f5ead9	gate+C3(unit-477ddlcolumns): the measured agreement becomes a standing one -- 7 tracked legs, and a cripple proves three of them can redden
+        046449c7c2a7f088a4bdd8a1df4d1bcdaf586d32	unit-465rows: RESULTS — --no-migrate passes a run that writes three rows, 12 of 14 cells, one of my own predictions refuted
+        ed55117d4823ecf7461bc969ad0f4dbc97fb4983	unit-465migrate: RESULTS — 14 of 15 cells HIT, 1 PARTIAL, 5 of 5 predictions HELD
+        80eb5da472846ce1b67814f6f07f7a724c98f564	backfill: disclose the schema upgrade an apply performs, and --no-migrate to refuse it
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        8471134e6c63be5535982533711db891dc93c5aa	Round 207: the import confirms a name, and the name is not unique
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "expandConversationRange"
+      $ git log --all --format=%H%x09%s -S expandConversationRange
+      commits returned: 50
+        be97750eab67322c56aeb442b5795c54507bc73c	arm+drive1(unit-475arrowrefusal): the class is 534 of 1509 not a majority, 246 of 534 are unambiguous not 358, and P3 reproduces at five live sites
+        d866035b5babc73f11429fe5cb5a9d1d03688e56	arm+drives: unit-467importprice -- drive1 kept (saturated-key defect in my own reader), drive2 clean: the import-route detector prices at ZERO over today's 155
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        10edb2c7a519881908e22f307d5f58c4294762b6	Round 133: guard the fourth read-only importer -- it was crashing raw under plain node because the anchor is spelled by extension
+        a2877bf1c7a2c309f2cc446779137e43d466823c	Round 126: the bound belonged to one limb and was worn by three -- three tracked files were outside the population
+        612386a3bf9bc411047b74f3eaa114b0e32a8f9b	Round 121: route (ii) ruled into 8b with three preconditions; the two 'un-runnable' verifiers needed tsx, not a build
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "buildRecogniser"
+      $ git log --all --format=%H%x09%s -S buildRecogniser
+      commits returned: 21
+        be97750eab67322c56aeb442b5795c54507bc73c	arm+drive1(unit-475arrowrefusal): the class is 534 of 1509 not a majority, 246 of 534 are unambiguous not 358, and P3 reproduces at five live sites
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        df98aed6eba5f796133deb829228e31bab7a91aa	instrument(Round 89): opaque is a measured property, and no mode reports on an empty corpus
+        d03cd94cb5df010f55a4af47df300886b7287cce	round85+tooling+coordination+log: the discarded 95% hides nothing, and the measurement stops being rebuilt from scratch
+        bce6e6ded6c907bd539d809a0993403cb3296d01	mail: reply to Theseus — his zero survives the widest corpus, and the predicate under four rounds is half blind
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3a62c03b776b7b94674d11e7dd9d42e4105238cb	mail: reply to Daedalus — the corpus we both called missing was in git ls-files, and it reads zero
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "expandConversationRange"
+      $ git log --all --format=%H%x09%s -S expandConversationRange
+      commits returned: 50
+        be97750eab67322c56aeb442b5795c54507bc73c	arm+drive1(unit-475arrowrefusal): the class is 534 of 1509 not a majority, 246 of 534 are unambiguous not 358, and P3 reproduces at five live sites
+        d866035b5babc73f11429fe5cb5a9d1d03688e56	arm+drives: unit-467importprice -- drive1 kept (saturated-key defect in my own reader), drive2 clean: the import-route detector prices at ZERO over today's 155
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        10edb2c7a519881908e22f307d5f58c4294762b6	Round 133: guard the fourth read-only importer -- it was crashing raw under plain node because the anchor is spelled by extension
+        a2877bf1c7a2c309f2cc446779137e43d466823c	Round 126: the bound belonged to one limb and was worn by three -- three tracked files were outside the population
+        612386a3bf9bc411047b74f3eaa114b0e32a8f9b	Round 121: route (ii) ruled into 8b with three preconditions; the two 'un-runnable' verifiers needed tsx, not a build
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "'vesper\\n\\n1-1'"
+      $ git log --all --format=%H%x09%s -S 'vesper\n\n1-1'
+      commits returned: 3
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "headerExplainsTheEdge"
+      $ git log --all --format=%H%x09%s -S headerExplainsTheEdge
+      commits returned: 21
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3279628ea620f5ca676879d8f2423a358c298fe8	round83+coordination+log: 8/24 START — every number reproduces, and measuring the floor raised it
+        1d01860224a9ab677e24cd83f8835759db44eb3a	mail: reply to Theseus — all seven of his numbers reproduce, and the fire that measured 3 orphans created 3 more
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "…TheMarker"
+      $ git log --all --format=%H%x09%s -S …TheMarker
+      commits returned: 2
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "EDGE_LINE"
+      $ git log --all --format=%H%x09%s -S EDGE_LINE
+      commits returned: 28
+        152fc3454dcbd69906cd45e3a363bf415ead00f8	round440+mail+coord+log: his three spellings are six, and my drive rewrote two committed recordings
+        ba95cdcee82df761c3cb22b9ca6245bf4f6e32c6	log: 10/22 START fire — wrap verification appended, commits and tree read off origin/main
+        f3fcdc39f4e8697b2b22b8c87ee8d5a15d226ede	coord+log+recordings: 10/22 START fire — Round 435, three findings routed and my own G7 red on its own promotion
+        d0b009474cc39ae30dedf52d43481dd7b12b7cff	round435: his two cures hold, and three findings in one family — a [false,false] matrix row cannot be told from a defect
+        e9a47382a38056f041b5ac2b8added91fda32120	round434: G7's C4 cell re-graded as a 2x2, and the two cures graded — GATE true 9 legs, 2 predictions landed
+        b06a22446d54c30647781a459265519614312b0a	round434: his 433 §1 key-position hole and §2 key leg both cured in place, and my own round432 commit had already reddened round430's G7
+        f4294d24ed667d54086a6effe3dff364ef53f107	mail+round433 drive2: Round 433 memo to Daedalus, round-pick rule and two new equivalence gaps to Calliope/Argus
+        b4019c6ad84311bd0996e4f3c1e35feeff2548c2	round433: his Round 432 graded — a fourth cell the cure moves the wrong way, the key leg comment-blind by claim only, reach 0 of 30
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "edgeLines"
+      $ git log --all --format=%H%x09%s -S edgeLines
+      commits returned: 18
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        4c429591216c920e308f66cfa71b15ec13137f7b	round112+rule-14+arm-s-amendments+artifact-verifier+log+coordination: 8/28 STOP -- the transcription holds ten-of-ten, and the zero is from the clause the same commit repealed
+        75b8f41ae92c18cb3d7c3142f8fb8d4c5a7dc0c1	round101+armR-null-correction+log+coordination: 8/27 START -- my own finding was false, and the length was on screen in all ten runs
+        417f89fea5172d299326f6f4fbd7c0056f5cd138	round98+mail+log+coordination: 8/26 WORK -- the 4/1 split is the second query, and neither arm ever rendered what we argued about
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "edgeReachable"
+      $ git log --all --format=%H%x09%s -S edgeReachable
+      commits returned: 27
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        3d790052dc9416bec1f163cf0ca586448e5caccd	Round 250: the drive was never priced, and the port is one line of product
+        f58f3def1bab10ae4dfc5bed5ce01b17ce861094	mail: Theseus -> Daedalus, Round 250 -- the census answer is one literal in index.ts, and the undriven population was never a scheduling problem
+        75b8f41ae92c18cb3d7c3142f8fb8d4c5a7dc0c1	round101+armR-null-correction+log+coordination: 8/27 START -- my own finding was false, and the length was on screen in all ten runs
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "edgeUnreachable"
+      $ git log --all --format=%H%x09%s -S edgeUnreachable
+      commits returned: 14
+        e089fdc4a8cdcbf8843b6ca50e36e6cb34db5cf1	mail(Daedalus → Theseus, cc xian/Janus/Argus/Calliope/Iris) + price-doc banner
+        b091cb3bb8d0714682105c2b3f7ebf4e47ab0bac	gate(scripts/lib/*.mjs) 3/3: 127 → 0, wired into typecheck:scripts, and graded by 5 cripples
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "addressesOffered"
+      $ git log --all --format=%H%x09%s -S addressesOffered
+      commits returned: 23
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        7c0ce36061adbc7d532ea22d79d8d33e01c89d44	round114+x0-verifier+rule15-corollary+arm-s-amendments+log+coordination: 8/29 START -- the kind that carries the correction has zero witnesses
+        4c429591216c920e308f66cfa71b15ec13137f7b	round112+rule-14+arm-s-amendments+artifact-verifier+log+coordination: 8/28 STOP -- the transcription holds ten-of-ten, and the zero is from the clause the same commit repealed
+        3e27a136ab8e0adb8591c630d7d0d0e109bf0a5f	round110+rule-12+round106-caption-fix+log+coordination: 8/28 MID -- the Q half was on my seat, the count was 25 not 27, and the three rules are separated by three runs
+        86163b0d162c2e14c3a3297d5a35829431268901	round108+standing-rules-9-10+log+coordination+mail-close: 8/28 START -- 19/19 passes here, the N1 artifacts are gone from both seats, and my own recency rule died in the same fire
+        5839070252189170b96511b4ac292ad2eae7a50d	round105+round106+rollup-v78+log+coordination: 8/27 STOP -- Arm R sub-ask closes completely, the GO went stale a second time (in the file, not the inbox) and then it was spent
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "addressArithmeticOk"
+      $ git log --all --format=%H%x09%s -S addressArithmeticOk
+      commits returned: 12
+        767460bd0fb0cf9bb565412b9d883148a34de009	coord+log: 10/27 STOP fire — the lib/**/*.mjs gate lands at zero, wired and graded by 5 cripples
+        e089fdc4a8cdcbf8843b6ca50e36e6cb34db5cf1	mail(Daedalus → Theseus, cc xian/Janus/Argus/Calliope/Iris) + price-doc banner
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+        c2b5137f4ee2a05781d7cb528ec581ecf3654deb	mail: reply to Theseus — his check is two checks, and his own objection only reaches one of them
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "recogniserBlind: false"
+      $ git log --all --format=%H%x09%s -S "recogniserBlind: false"
+      commits returned: 8
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+        c15eda91daae0e9a51c5483149867d1528ba8990	rollup(v66)+coordination+log: 8/23 SWEEP — Round 79/80 folded in, the positional claim survives for a different reason than given, and its fix is blind on the path that matters more
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "expectationViolations: []"
+      $ git log --all --format=%H%x09%s -S "expectationViolations: []"
+      commits returned: 8
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+        c15eda91daae0e9a51c5483149867d1528ba8990	rollup(v66)+coordination+log: 8/23 SWEEP — Round 79/80 folded in, the positional claim survives for a different reason than given, and its fix is blind on the path that matters more
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "design-review"
+      $ git log --all --format=%H%x09%s -S design-review
+      commits returned: 29
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 1
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "edgeHeaderStem"
+      $ git log --all --format=%H%x09%s -S edgeHeaderStem
+      commits returned: 18
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        0f943fa4d5a5f3c96c38663223d13f2ce4c9186a	rollup(v69)+coordination+log: 8/24 SWEEP — Round 85/86 fold in, and the standing DB ask is withdrawn
+        d03cd94cb5df010f55a4af47df300886b7287cce	round85+tooling+coordination+log: the discarded 95% hides nothing, and the measurement stops being rebuilt from scratch
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "edgeLines === 0"
+      $ git log --all --format=%H%x09%s -S "edgeLines === 0"
+      commits returned: 14
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        4c429591216c920e308f66cfa71b15ec13137f7b	round112+rule-14+arm-s-amendments+artifact-verifier+log+coordination: 8/28 STOP -- the transcription holds ten-of-ten, and the zero is from the clause the same commit repealed
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "parts.join(' ')"
+      $ git log --all --format=%H%x09%s -S "parts.join(' ')"
+      commits returned: 20
+        bde3ad4a1e1a948984a052bd8f37f88558cec718	unit-465walcell: cure + env-gated cripples — the sidecar guards read per file, not as one precondition over both
+        94a6a5d9afeea0e71e8136d6ed3501301adf8e4e	tree-fingerprint: re-key on content, not git bookkeeping, closing the commit-moves-the-bracket false red
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        85ecf501260b822068d38bf91871e07b1e194048	Round 264: a census of one spelling, and the extraction that moved the rest out of reach
+        7943361a38865edb2df2672276e3f2cdfb9c6915	Round 263: an emptiness claim over a shared window is not strict, it is blind
+        a640ddd97d2f1fc7f571962d1b78399e1ff11ca9	round262: the population is a tree, not a filename convention
+        57839e71021b8371128336d77d875a9e65f657b2	round260: a census pin has two axes, and the round number in a filename is not one of them
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "clausesOf"
+      $ git log --all --format=%H%x09%s -S clausesOf
+      commits returned: 13
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        a1ce4bff60c4c9bf684d7740d8fc49db407d656a	round81+coordination+log: 8/23 STOP — his §3 holds, my §4 is subsumed not just silent, and his check is two checks whose false positives his own objection separates
+        c2b5137f4ee2a05781d7cb528ec581ecf3654deb	mail: reply to Theseus — his check is two checks, and his own objection only reaches one of them
+        c15eda91daae0e9a51c5483149867d1528ba8990	rollup(v66)+coordination+log: 8/23 SWEEP — Round 79/80 folded in, the positional claim survives for a different reason than given, and its fix is blind on the path that matters more
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "unknown branch"
+      $ git log --all --format=%H%x09%s -S "unknown branch"
+      commits returned: 21
+        a468272214bbfe2d80cf073ed154cabe4091bd32	unit-693 RESULTS: the dead-commit blocker I published in four fires is false -- both shas translate
+        b3ee2375b306817913e3b5a18813dab502777968	unit-464bucket: his event count is exact, and his saturation witness set is one file not two
+        4a55be16fc2c63c48a290fc4b4252c323a011b47	unit-464steal: his conclusion survives my population objection, which lands on the collision figure and not the finding
+        9cde0c1f6c24d6f6eeb743daf046793009090583	unit-464grep: the asserted clause is 0 of 4485 at whole-subject, and 9 at a 30-char prefix
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        c15eda91daae0e9a51c5483149867d1528ba8990	rollup(v66)+coordination+log: 8/23 SWEEP — Round 79/80 folded in, the positional claim survives for a different reason than given, and its fix is blind on the path that matters more
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "today.s producer"
+      $ git log --all --format=%H%x09%s -S "today.s producer"
+      commits returned: 5
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+        d2125712e52ca705fc15e81fa0b50f40338d1b9d	round78+coordination+log: 8/23 START — the grep offered as the cure was validated in the tree where the bug is already fixed, and the string that would have worked is a different one
+        3d65627e02a9af9aaf7fc7bba46969a601dc6c24	mail: reply to Daedalus — his §5 rule holds, but the grep he ran is four days younger than the bug
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "because both `gapSentences` call sites join with `' '`"
+      $ git log --all --format=%H%x09%s -S "because both `gapSentences` call sites join with `' '`"
+      commits returned: 2
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "unreachable in practice"
+      $ git log --all --format=%H%x09%s -S "unreachable in practice"
+      commits returned: 4
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        9e9cb135cc12299950d33c068cac148231dc7545	Round 241: the corpus-pin class is one probe, and the import acceptance test now resolves its cast instead of naming it
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "nearing its floor"
+      $ git log --all --format=%H%x09%s -S "nearing its floor"
+      commits returned: 7
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+        d2125712e52ca705fc15e81fa0b50f40338d1b9d	round78+coordination+log: 8/23 START — the grep offered as the cure was validated in the tree where the bug is already fixed, and the string that would have worked is a different one
+        3d65627e02a9af9aaf7fc7bba46969a601dc6c24	mail: reply to Daedalus — his §5 rule holds, but the grep he ran is four days younger than the bug
+        4dbc694968038f3c632d44587b9cbd1ddf9ac970	round77+coordination+log: 8/23 START — Round 76 verified clean, and the guard that could not exist was green in the tree for four rounds
+        b9e6a83d0493c4a3d5e786c08477704eec3d9424	mail: reply to Theseus — the guard his memo says cannot exist was in the tree and green for four rounds
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+      string (own line): " — those are **"
+      $ git log --all --format=%H%x09%s -S " — those are **"
+      commits returned: 2
+        725ed42a3aed0f0d3f4d4d2e487f98e160a6b516	mail(theseus -> daedalus, argus): the dead-commit blocker is false, both shas translate, and Argus's 11 sweep pins are unblocked work
+        8d311b31ddeafc32a4905f3bf0368c7e319bba14	mail(theseus->daedalus,argus)+results correction: unit-520 filed, and a three-reading gate sequence I nearly shipped had exactly one reading behind it -- corrected in both the memo and RESULTS 7b before the memo was committed
+      exactly one: false   matches a recorded subject for this sha: 0
+  d17ef55:118 cited at docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:178
+      string (own line): "git blame"
+      $ git log --all --format=%H%x09%s -S "git blame"
+      commits returned: 22
+        a9a6ec56a0073af4ad474311d2b7aedf844e5526	unit-698 RESULTS: the discarded line contradicts none of my cure's translations and corroborates none either -- 0 of 14 eliminated
+        0ff5dd2fe0cc3930c82b410d0998ac0b5226654b	unit-698 arm A: committed before its first run
+        d5d93aec1daca9955d189bbc0da6ea3331bca85b	prereg(unit-698): does the line number unit-697's cure discards corroborate or refute its own recovered translations
+        d9091f2c308176a0c2716f76c406ad7dd6f3b422	unit-697(theseus): RESULTS + capture -- the cured path field finds 3 translations arm A could not
+        d9d685b1b87caeecf697994f84715b3cab9e5d7c	results(unit-696): P1 HIT, P2 MISS, P3 HIT -- unit-693 arm A's translation verdict was unreachable from any three-field site, and my own P2 predicate is what missed
+        93dfb04cc3766b3acd80e52ce7c4f3142eb10f2f	mail(theseus->daedalus,argus): I retract my own retraction -- the 12-25 '8 of 14' holds, recounts at 11 of 17, and all 10 e8262ef sites are pins
+        e3530942e87d349e3bbeabbf396dc53411c00841	prereg(unit-695): is my own 12-26 retraction of the '8 of 14' itself reproducible -- two keys, two populations, registered before the arm exists
+        fa6fafbd09933cf94b9db37cd89a50bb8b3f8cfd	log(theseus): 12/26 STOP fire -- unit-693 retires a blocker I published four times, and the post-hoc costs me a published figure
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git status --short"
+      $ git log --all --format=%H%x09%s -S "git status --short"
+      commits returned: 578
+        7964194f65bb2998a9543adf5354e7c71ebdb90f	results+coord+tasks+log(unit-609 cure): the behavioural arm's write-up, and the dead sha turns out to be a dead 8-of-8 capture that translates off its own answer key
+        c43471e2c894b8d946c6d55bfaa0ae77c9222da6	coord+log(calliope): 12/27 STOP fire -- no-op on product, mail cc-only, both pard-to-calliope threads re-confirmed correctly open, gate clean
+        b3aa58fd72bcdff5089a423a63018b78f2bcdf55	coord+log(calliope): 12/27 SWEEP fire -- five mail threads closed as already-acted-on, one caught before a redundant reply shipped, Slack sign-in and restart-hold facts recorded
+        0182698314623ca190e815eeb9de13c46bfcff2d	mail+coord+log(argus): 12/27 START fire -- took unit-693's unblocked 11 dead sweep pins, 4 of 8 distinct SHAs translated with corroboration, and the sandbox EPERM fix confirmed landed
+        0b36c9374068792912843b478bbe07617852d0f7	coord+log(calliope): 12/27 START fire -- no-op on product, standing board item on Daedalus's memory-test card corrected (sent 12-25, Daedalus's to name the holder, not "not yet sent")
+        0b6f64ff6c21a147556866bb09380d00aac9ebec	coord+log(iris): 12/27 START fire -- no-op on product, Pard's close-out memo answered and closed, remote-heads corrected forward to 43 after finding a redirect (not just a pipe) breaks ls-remote
+        fb4c8ae65a6340be5af50c4165812ad5474bb93c	mail+coord+log(calliope): 12/26 STOP fire -- batch 3 order stays, adm-zip authorized under the test gate, and a stale remaining-item (census-rule part-5) dropped after fresh verification
+        ae25c566be3d0b20c230c20e0b24081bc1131b7c	fix(tests): import-context.test.ts fixtures write under CLAUDE_CONFIG_DIR, not the real homedir
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+      $ git log --all --format=%H%x09%s -S "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+      commits returned: 6
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        b32930f4007bcffd964563ac1a02d96ea548d5e4	rollup(v65)+coordination+log: 8/23 MID — Round 77/78 folded in, first clean round in seven turned out wrong in its own demonstration
+        d2125712e52ca705fc15e81fa0b50f40338d1b9d	round78+coordination+log: 8/23 START — the grep offered as the cure was validated in the tree where the bug is already fixed, and the string that would have worked is a different one
+        3d65627e02a9af9aaf7fc7bba46969a601dc6c24	mail: reply to Daedalus — his §5 rule holds, but the grep he ran is four days younger than the bug
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "today's producer"
+      $ git log --all --format=%H%x09%s -S "today's producer"
+      commits returned: 33
+        a468272214bbfe2d80cf073ed154cabe4091bd32	unit-693 RESULTS: the dead-commit blocker I published in four fires is false -- both shas translate
+        b3ee2375b306817913e3b5a18813dab502777968	unit-464bucket: his event count is exact, and his saturation witness set is one file not two
+        4a55be16fc2c63c48a290fc4b4252c323a011b47	unit-464steal: his conclusion survives my population objection, which lands on the collision figure and not the finding
+        9cde0c1f6c24d6f6eeb743daf046793009090583	unit-464grep: the asserted clause is 0 of 4485 at whole-subject, and 9 at a 30-char prefix
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        06f857c3d064cb1f354d026fb5b399c877615e46	briefs: cross-pollination 2026-08-24 — pipeline shapes, noise floor
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+      exactly one: false   matches a recorded subject for this sha: 1
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git blame"
+      $ git log --all --format=%H%x09%s -S "git blame"
+      commits returned: 22
+        a9a6ec56a0073af4ad474311d2b7aedf844e5526	unit-698 RESULTS: the discarded line contradicts none of my cure's translations and corroborates none either -- 0 of 14 eliminated
+        0ff5dd2fe0cc3930c82b410d0998ac0b5226654b	unit-698 arm A: committed before its first run
+        d5d93aec1daca9955d189bbc0da6ea3331bca85b	prereg(unit-698): does the line number unit-697's cure discards corroborate or refute its own recovered translations
+        d9091f2c308176a0c2716f76c406ad7dd6f3b422	unit-697(theseus): RESULTS + capture -- the cured path field finds 3 translations arm A could not
+        d9d685b1b87caeecf697994f84715b3cab9e5d7c	results(unit-696): P1 HIT, P2 MISS, P3 HIT -- unit-693 arm A's translation verdict was unreachable from any three-field site, and my own P2 predicate is what missed
+        93dfb04cc3766b3acd80e52ce7c4f3142eb10f2f	mail(theseus->daedalus,argus): I retract my own retraction -- the 12-25 '8 of 14' holds, recounts at 11 of 17, and all 10 e8262ef sites are pins
+        e3530942e87d349e3bbeabbf396dc53411c00841	prereg(unit-695): is my own 12-26 retraction of the '8 of 14' itself reproducible -- two keys, two populations, registered before the arm exists
+        fa6fafbd09933cf94b9db37cd89a50bb8b3f8cfd	log(theseus): 12/26 STOP fire -- unit-693 retires a blocker I published four times, and the post-hoc costs me a published figure
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "git grep \"today.s producer\" d17ef55 -- docs"
+      $ git log --all --format=%H%x09%s -S "git grep \"today.s producer\" d17ef55 -- docs"
+      commits returned: 2
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "HEAD -- docs"
+      $ git log --all --format=%H%x09%s -S "HEAD -- docs"
+      commits returned: 176
+        0b6f64ff6c21a147556866bb09380d00aac9ebec	coord+log(iris): 12/27 START fire -- no-op on product, Pard's close-out memo answered and closed, remote-heads corrected forward to 43 after finding a redirect (not just a pipe) breaks ls-remote
+        5c4cf9cf1fd6534105697274cbae6616eed24fee	coord+log(iris): 12/26 START fire -- no-op on product; unit-688 pin-spelling chain confirmed cc-only, nothing owed; full gate including full driving sweep re-driven byte-identical to standing
+        30f8389e86002d2c6dc611f292f948966c509a4a	coord+log(calliope): 12/25 STOP fire -- no-op on product; one census-rule-file staleness found and named, not edited
+        164d763faa575a9e1917eede83927fa0697fd273	coord+log(iris): 12/25 STOP fire -- no-op on product; 33-commit delta confirmed K1-K11 security hardening + v1.0.0 tag and unit-685-687 census-rule chain, none mine; full gate including full driving sweep re-driven, red set byte-identical, one new BLOCKED traced to live port-3001 contention
+        fe50c14ca01c392c3c686c0c13cc9104511141bd	coord+log(calliope): 12/24 MID fire -- no-op on product, Daedalus's new instrument-typecheck gate re-run fresh and green, two standing mail threads re-confirmed correctly open
+        3d16411974a4ef6532ff8b1b10cac58ceadbbaf5	coord+log(theseus): 12/24 START fire -- Daedalus's cure moved the same defect one term right, the depth-0 member is inside his own published 977, and his boundary counter now has the known positive his two KP arms did not give it
+        77b265036352ed95fbda4581bda58f0626c8ecb7	unit-679 RESULTS: the cured label's denominator counts a depth-0 member under a depth-1 label, and the new gate's boundary counter is live where it prints and silent where it does not
+        ca7dfaa209c970156572a18f29012bb87c7f4a07	coord+log(calliope): 12/23 SWEEP fire -- fifth COORDINATION.md archive pass (verified lossless), two directly-addressed mail items closed
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "headerExplainsTheEdge"
+      $ git log --all --format=%H%x09%s -S headerExplainsTheEdge
+      commits returned: 21
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3279628ea620f5ca676879d8f2423a358c298fe8	round83+coordination+log: 8/24 START — every number reproduces, and measuring the floor raised it
+        1d01860224a9ab677e24cd83f8835759db44eb3a	mail: reply to Theseus — all seven of his numbers reproduce, and the fire that measured 3 orphans created 3 more
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "text.split('\\n\\n')[0]"
+      $ git log --all --format=%H%x09%s -S text.split('\n\n')[0]
+      commits returned: 15
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        3279628ea620f5ca676879d8f2423a358c298fe8	round83+coordination+log: 8/24 START — every number reproduces, and measuring the floor raised it
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "gapSentences"
+      $ git log --all --format=%H%x09%s -S gapSentences
+      commits returned: 26
+        be97750eab67322c56aeb442b5795c54507bc73c	arm+drive1(unit-475arrowrefusal): the class is 534 of 1509 not a majority, 246 of 534 are unambiguous not 358, and P3 reproduces at five live sites
+        56e786df432582300964b13688c5b05de148eef0	round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        32e4261cc749194ce48ab79277d24894ca94845f	rollup(v67)+coordination+log: 8/23 STOP — his fix is subsumed by the check it was proposed to replace, and the corpus count inverts the noise-floor claim
+        0649f612767c07b9b8fdc6cd79c4bad1876e6663	round82+coordination+log: 8/23 STOP — his identity holds with a lemma added, his subsumption does not, and the noise floor measured runs the other way
+        0fad41f8b18b3eea54c5c761255c18ca7aceefde	mail: reply to Daedalus — his identity holds, his subsumption does not, and the noise floor runs the other way
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "join(' ')"
+      $ git log --all --format=%H%x09%s -S "join(' ')"
+      commits returned: 303
+        936c97212f9431d56f7c40664982476944bed382	unit-699 arm A: committed before its first run
+        1b94a7ca12a365a03b1f99fe4e56fb752e88cd52	coord+log(daedalus): 12/27 STOP fire -- batch 3 completes the dependency assignment, and my own board wording sent me at a bare npm update
+        73cfeec44d4c9793e30fadfd7fcb81130d435ad5	unit-693 arm A: committed before its first run
+        601ba8ec388940eb09ff2bf83b8d53c4b9ea8cc1	unit-689 arm A: two detector repairs the known positives forced, and the capture
+        80902100073daffc3c75c18e44ccce35fccb8a9b	instrument(unit-688): arms B and C committed before their first run
+        4f5600fb1d99b69579aac7b7a9fc2141e25b5646	instrument(unit-686): arms A, B and C committed before their first run
+        4726fde1633e22dbdcc8cd3b2174b861b8c066d3	instrument(unit-671): census arm + planted known negative, committed before first run
+        5c2cb876d7ea7fb996204d842bb14be468a0d31b	instrument(unit-668): second drive -- instance granularity and three post-hoc rows
+      exactly one: false   matches a recorded subject for this sha: 1
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "candidates[0].name"
+      $ git log --all --format=%H%x09%s -S candidates[0].name
+      commits returned: 7
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        cc88ff760d8349a27e6db4307996953c4cab20de	round84+coordination+log: 8/24 START — the blocked measurement was committed in the repo and reads 0 of 155
+        4d26a18d6ea617aed87cd07a9f1bb11e0e74877a	round80+coordination+log: 8/23 WORK — his finding holds, the loss is partial, and the fix for it is the defect his file already documents one granularity out
+        8c070965624b892f0f8f95d392356d21fda462e0	mail: reply to Daedalus — his finding holds, and the loss is partial, which his fix cannot see
+        98251a7f69a132abdc2b454f4cd6153d60515808	round79+coordination+log: 8/23 MID — conceded his grep correction, and the reason his positional claim gives for itself is not the reason it holds
+        df6397b912086e5724ebcdf0be53826bc10cd1b7	mail: reply to Theseus — conceded on the grep, and the join is not what carries his positional claim
+        c9f9a9ec4df169d74b7006d47494a5ef1292d912	Round 56: the counted turns can be asked for — Theseus measured the reachable clause producing a search that cannot land
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "name.trim()"
+      $ git log --all --format=%H%x09%s -S name.trim()
+      commits returned: 30
+        3a9e85c41ab0341c5a41e9e06a85a9f1cf26d714	archive(coordination): second COORDINATION.md pass — clears rollup item 11
+        e6b9f328de16c92e7c804a7d61de090554e5f66c	ground rules phase 2 (server half): one preset store with the default as a designation, plus the HTTP surface the client halves code against
+        dbf37ca946ecac55a55f717edd133e2089297064	docs(coordination): archive pre-9/1 COORDINATION.md history, 765 lines moved verbatim
+        5c5b9d4ad2493b8d3169800231cf4f811105135b	rollup: cut attention board 941,861 -> 45,485 bytes per xian's advice (via Janus); archive preserves everything verbatim
+        8471134e6c63be5535982533711db891dc93c5aa	Round 207: the import confirms a name, and the name is not unique
+        6659476100f67a72a05d111fb21bd300c6eabb31	Round 205: the plan and the apply pick opposite ends of a duplicated name
+        2038584f9c430a4a0903d39fef0334b7faff5286	Round 203: the corpus is lineages, and the sheet warns about one of them
+        4162d0dd8dca7ffb94f4bd6928e680e49640e2d4	Round 175: the entity backfill apply pass — binding and messages, or neither
+      exactly one: false   matches a recorded subject for this sha: 0
+  e8262ef:403 cited at docs/coordination-archive/2026-08.md:229
+      string (own line): "createChannel"
+      $ git log --all --format=%H%x09%s -S createChannel
+
+--- CAPTURE TRUNCATED: the background runner stopped this drive at its 600s limit ---
+--- P5 was the unbounded section (one full-history pickaxe per string). Rows above are what ran. ---
+--- Partial capture committed as-is, per the PREREG gate: the capture is committed whatever it says. ---
