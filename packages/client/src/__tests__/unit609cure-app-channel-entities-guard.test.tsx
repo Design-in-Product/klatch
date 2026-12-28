@@ -1,6 +1,8 @@
 /**
  * `unit-609`'s cure, graded behaviourally for the first time — the channel-entities
- * cancellation guard in `App.tsx` (landed `6714de6e`, 2026-12-11).
+ * cancellation guard in `App.tsx` (landed `3e2a763e`, 2026-12-11 09:31:34 -0800 — NOT the
+ * `6714de6e` the task list and five other docs still cite, which is dead in this worktree;
+ * translation and its answer key in this arm's RESULTS §6).
  *
  * WHY THIS FILE EXISTS. The cure's only evidence was a census flip plus structural
  * identity with three precedents that do have arms. It had no red-without / green-with

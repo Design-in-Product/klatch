@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/client
+
+(node:95826) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/__tests__/unit609cure-app-channel-entities-guard.test.tsx > unit-609 cure — App guards channelEntities against a superseded roster fetch > resolves after: the superseded fetch does not overwrite the current roster
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/__tests__/unit609cure-app-channel-entities-guard.test.tsx (5 tests | 2 failed) 6925ms
+     × resolves after: the superseded fetch does not overwrite the current roster 1324ms
+     × control — a roster fetch that rejects after supersession is swallowed, not thrown 1934ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit609cure-app-channel-entities-guard.test.tsx > unit-609 cure — App guards channelEntities against a superseded roster fetch > resolves after: the superseded fetch does not overwrite the current roster
+AssertionError: expected <span …(2)>…(1)</span> to be null
+
+- Expected:
+null
+
++ Received:
+<span
+  class="inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-badge text-muted font-medium"
+  title="Alpha (model-ent-alpha)"
+>
+  <span
+    class="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0"
+    style="background-color: rgb(51, 102, 153);"
+  />
+  model-ent-alpha
+</span>
+
+ ❯ src/__tests__/unit609cure-app-channel-entities-guard.test.tsx:188:30
+    186|
+    187|     await waitFor(() => expect(pillFor('Beta')).toBeTruthy());
+    188|     expect(pillFor('Alpha')).toBeNull();
+       |                              ^
+    189|   });
+    190|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/unit609cure-app-channel-entities-guard.test.tsx > unit-609 cure — App guards channelEntities against a superseded roster fetch > control — a roster fetch that rejects after supersession is swallowed, not thrown
+AssertionError: expected [ …(1) ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/__tests__/unit609cure-app-channel-entities-guard.test.tsx:227:22
+    225|         .flat()
+    226|         .filter((a) => a instanceof Error && a.message === 'superseded…
+    227|       expect(logged).toHaveLength(0);
+       |                      ^
+    228|       expect(pillFor('Beta')).toBeTruthy();
+    229|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  13:26:49
+   Duration  7.50s (transform 250ms, setup 57ms, import 77ms, tests 6.92s, environment 341ms)
+

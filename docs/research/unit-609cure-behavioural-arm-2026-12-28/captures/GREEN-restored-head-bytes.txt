@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/client
+
+(node:99291) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:33:32
+   Duration  5.01s (transform 526ms, setup 248ms, import 554ms, tests 1.25s, environment 2.72s)
+

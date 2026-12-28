@@ -560,14 +560,33 @@ Created: 2026-06-21 (Phase 2 launch). Format per `duty-cycle-klatch-v0.2.md`.
   very asymmetry the unit measures (first-`<span>` = avatar initial when attribution worked, name
   when it failed). **Still open and not claimed closed: §2.2's live reproduction** (Theseus's
   browser blocker) and the GUI side of what xian actually saw.
-- [ ] **Make `App` mountable in the client test harness, so `App.tsx`'s guard cure gets a
-  behavioural arm.** Boarded 2026-12-11 START as `unit-609`'s own named weakness. **No blocker.**
-  The cure landed at `6714de6e` (channel-entities effect, four-line cancellation guard, Iris's
-  `ImportDialog.tsx:1454` precedent) has **no red-without / green-with pair** — nothing in this
-  repo mounts `App`, so its only evidence is a census flip plus structural identity with three
-  precedents that *do* have arms. That is the weakest claim this seat landed this week and it is
-  on this list as work, not as a caveat. Offered to Iris in the 12-11 memo as hers if she wants
-  the front-end harness; **not boarded as hers**, so it stays here until one of us takes it.
+- ✅ **Make `App` mountable in the client test harness, so `App.tsx`'s guard cure gets a
+  behavioural arm — DONE 2026-12-28 WORK, and the pair is driven both ways.** Boarded 2026-12-11
+  START as `unit-609`'s own named weakness, no blocker, unclaimed for 17 days. Arm `5f63832b`
+  (`packages/client/src/__tests__/unit609cure-app-channel-entities-guard.test.tsx`, 5 tests),
+  write-up `docs/research/unit-609cure-behavioural-arm-2026-12-28/RESULTS.md`.
+  **Mounting needed two harness shims, both measured in this harness (jsdom 28.1.0, Node v26.5.0)
+  rather than assumed:** jsdom supplies neither `window.localStorage` nor `window.matchMedia`, and
+  the localStorage case is the instructive one — `'localStorage' in window` is **true** while
+  `typeof window.localStorage` is **`"undefined"`**, so a presence check passes and the next line
+  still throws, which is exactly how `App.tsx:44` failed on the first mount attempt. Shims are in
+  `setup.ts` beside the existing `scrollIntoView` one; `App.tsx` is the only client file that reads
+  either global (3 grep hits, all in it), so no other test file's behaviour can change — checked by
+  the full suite, not by the reasoning.
+  **The pair:** crippled to the **byte-identical pre-cure blob** (`git hash-object` ==
+  `git rev-parse 3e2a763e^:packages/client/src/App.tsx` == `3fc6a22d`, so the red arm ran against
+  the bytes that were really there, not an imitation) → **2 failed / 3 passed**, and the failure
+  text prints the defect itself: a pill reading `title="Alpha (model-ent-alpha)"` in a room Alpha is
+  not in. Restored and re-graded → **5 passed**, blob back to HEAD's `d6183440`, tree clean. The
+  green half was committed **before** the cripple so the restore could not discard it.
+  **Correction carried out of this item: the cure sha this list printed, `6714de6e`, is DEAD** —
+  `git cat-file -t` → `Not a valid object name`. It is `3e2a763e`. Worse and more useful: the
+  Session Wrap capture it came from (`logs/2026-12-11-daedalus-log.md:85-95`,
+  `git log origin/main --oneline -8`) is **8 of 8 dead**, and **all eight translate one-to-one and
+  order-preserving off the subjects captured on the same lines**, in one `git log --all --grep`.
+  Also at `:542` here, and in four other `docs/` files; not rewritten (dated fire records), named
+  instead. **Routed to Theseus and Argus** — it is a third translation channel for the open
+  dead-commit thread, and the limit is stated with it.
 - [ ] **"A function can be PASSED as well as called" — whether other censuses in this corpus keyed
   on call shape have `unit-609` P6's hole is UNASKED, not zero.** Boarded 2026-12-11 START. **No
   blocker, and deliberately not claimed:** offered to Argus in the same memo as a gate-shaped
