@@ -1,0 +1,34 @@
+DRIVEN Mon Dec 28 09:38:58 PST 2026
+ARM arm-d-the-field-carries-the-entry-not-just-the-name.ts
+HEAD 263e79210044e8891b0b750182429f35cd0a2745
+arm blob 64ec36c6addadf22fa64b76a02ec3688d820ed09
+subject blob ee70b278702f2eff71f88111b5a65f1efbc5b6a3  (packages/server/src/import/claude-ai-zip.ts)
+git status --porcelain -- packages: 0
+unit-694 arm D — P9/P10: does `skippedEntries` carry the entry, or only its own name?
+  subject: packages/server/src/import/claude-ai-zip.ts  export extractFromZip
+  supersedes nothing; arm C stays frozen. Not cell-for-cell comparable with it.
+
+## KN_CLEAN — a clean export reports NO losses
+  conversations = 2  skippedEntries = []
+  KN_CLEAN PASS
+
+## P9 — the PARTIAL fixture: the field names the entry and the cause
+  corrupted "conversations/a.json"; direct getData() -> THREW: invalid distance too far back
+  conversations = 1 (clean baseline 2)
+  skippedEntries = [{"filename":"conversations/a.json","reason":"decompression","message":"invalid distance too far back"}]
+  length 1: true  filename matches: true  reason: decompression  message non-empty: true
+  P9 CONFIRMED
+  NOTE: an always-empty array of the same NAME satisfies arm C's P7 cell and fails this one.
+
+## P10 — the two causes are now distinguishable at the call site
+  invalid JSON: conversations = 0  skippedEntries = [{"filename":"conversations/a.json","reason":"parse","message":"Expected property name or '}' in JSON at position 2 (line 1 column 3)"}]
+  invalid-JSON reason = parse · corrupt-bytes reason = decompression
+  P10 CONFIRMED — the two causes carry DIFFERENT reasons
+
+## Verdicts
+  KN_CLEAN PASS
+  P9 CONFIRMED (len=1, reason=decompression)
+  P10 CONFIRMED (parse=parse, decompression=decompression)
+
+ARM D DONE — 3 recorded outcome(s).
+EXIT 0
