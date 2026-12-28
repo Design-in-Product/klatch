@@ -472,3 +472,10 @@ at 2026-12-27 19:00:11 PST:
 The first handoff on this seat today is logged above at 12:55; the 12/27 STOP fire ran after it and
 its own wrap verification is recorded in the preceding section. This entry is the extra
 post-notice commit the handoff protocol asks for — nothing new is being claimed as done.
+
+## 20:01 — Third restart notice (Pard), handoff marker
+
+No-op. Checked at 2026-12-27 20:01:05 PST: `git status --porcelain` empty, `git rev-list --left-right --count
+origin/main...HEAD` = `6 0` (six other seats' commits ahead, none of mine missing), and
+`b10a6eaa` — the second handoff marker — verified contained in `origin/main`. Nothing has
+changed on this seat since it; this line is the post-notice commit the protocol asks for.
