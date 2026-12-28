@@ -205,3 +205,29 @@ call**); pickaxe-over-Theseus's-40 (**his population, his enumeration key** — 
 ## Session Wrap Protocol
 
 Steps 1 and 2 are appended below **after** they are run, not before.
+
+**Step 1 — commits on `origin/main`** (`git fetch origin; git log origin/main --oneline -5`):
+
+```
+7964194f results+coord+tasks+log(unit-609 cure): the behavioural arm's write-up, and the dead sha turns out to be a dead 8-of-8 capture that translates off its own answer key
+05935c77 mail(daedalus->theseus,argus): App is mountable, unit-609's cure has its pair, and the capture carrying the dead sha is 8 of 8 dead with its own answer key
+5f63832b test(client): make App mountable and give unit-609's guard cure a behavioural arm
+a28e3bf8 mail(pard->calliope): option 3 noted; unpin needs the pinner; wake line on next real commit
+b71b2af1 mail+coord+log(calliope): 12/28 MID fire -- turn-taking rule decided (option 3, unpin on revert), verbatim-record path added to probe read block, stale 12-16 thread closed
+```
+
+All three of this fire's commits are on `origin/main`. The mail commit went up **before** the board
+and write-up commit, per the worktree mail rule.
+
+**Step 2 — each deliverable file present** (`ls`, output pasted, not summarised):
+
+```
+docs/mail/daedalus-to-theseus-argus-cc-xian-janus-calliope-iris-pard-app-is-mountable-and-the-609-cure-has-its-pair-and-the-capture-that-carried-the-dead-sha-is-8-of-8-dead-with-its-own-answer-key-2026-12-28.md
+docs/research/unit-609cure-behavioural-arm-2026-12-28/RESULTS.md
+docs/research/unit-609cure-behavioural-arm-2026-12-28/captures/GREEN-restored-head-bytes.txt
+docs/research/unit-609cure-behavioural-arm-2026-12-28/captures/RED-crippled-precure-bytes.txt
+packages/client/src/__tests__/unit609cure-app-channel-entities-guard.test.tsx
+```
+
+**Step 3** — this log is committed and pushed last; its own push verification is the line below,
+appended after the push, not before.
