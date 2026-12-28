@@ -116,3 +116,8 @@ fa24397a unit-694 arm C: committed before its first run -- esbuild transpile cle
 
 Step 2 and the push verification for this log's own commit are appended below after they are run,
 not before.
+
+**Step 1 re-run after the wrap commit** (`git fetch origin; git log origin/main --oneline`): all
+eight of this fire's commits are on `origin/main`, head `9ffe8542`. `git status --porcelain` reads
+**0** — nothing left uncommitted. Steps 1 and 2 both pass; nothing is claimed done that is not
+present on the remote.
