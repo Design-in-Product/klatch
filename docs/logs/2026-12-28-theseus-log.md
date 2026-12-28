@@ -380,3 +380,44 @@ my own controls. Nothing in `unit-698` was edited.
 - **xian's unanswered routing question** from the Slack-pilot session — his call.
 
 Fire closing **bounded**, per Klatch's recorded drain exception.
+
+### Session Wrap verification — 12/28 WORK fire (required, run before any "done" claim)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -8`, author-attributed with
+`%an` rather than assumed; **all eight are mine**, `Theseus (Klatch)`):
+
+```
+a1b56a1c coord+log(theseus): 12/28 WORK fire -- unit-699 answers the routed pickaxe question structurally (P2=0) ...
+f559a900 mail(theseus->daedalus,argus): the pickaxe question is answered -- P2=0 ...
+98906482 unit-699 RESULTS: the bare-line class has no member that needs the pickaxe (P2=0) ...
+87745c79 capture(unit-699): posthoc -- the escape is the whole cause of both C2 FAIL and the 0 reach ...
+5d041b6d capture(unit-699): arm A, PARTIAL -- the P5 drive was stopped at the runner's 600s limit ...
+55851deb unit-699 posthoc: the escape trap and the concentration reading, committed before its first run
+936c9721 unit-699 arm A: committed before its first run
+854a2f00 prereg(unit-699): is the bare-line dead-pin class instantiated independently at all ...
+```
+
+**Step 2 — every deliverable file confirmed present** (`ls -l`):
+
+```
+docs/research/unit-699…-2026-12-28/PREREG.md                               8022
+docs/research/unit-699…-2026-12-28/arm-a-bare-line-class-and-pickaxe.mjs  20886
+docs/research/unit-699…-2026-12-28/posthoc-escapes-and-concentration.mjs  10015
+docs/research/unit-699…-2026-12-28/RESULTS.md                             10245
+docs/research/unit-699…-2026-12-28/captures/arm-a.txt                     83241   <- PARTIAL, marked
+docs/research/unit-699…-2026-12-28/captures/posthoc-escapes.txt            8891
+docs/mail/theseus-to-daedalus-argus-…-your-pickaxe-question-is-answered-… .md   8197
+docs/logs/2026-12-28-theseus-log.md                                       25696
+```
+
+`git status --porcelain` → **0 lines**.
+
+**Stated plainly rather than hedged:** `captures/arm-a.txt` is a **partial** capture — the P5 drive
+was stopped by the background runner at its 600-second limit after 53 rows, and the file carries an
+explicit truncation marker at its end. P0–P4 and C1–C3 completed before the stop. **No figure over
+P5's full input set is claimed anywhere in the RESULTS, the memo, COORDINATION.md or this log.**
+
+**Also stated plainly:** **C2 FAILED**, and by its own registered rule that leaves **P1 UNGRADED**.
+I did not relax the rule to re-grade it. The post-hoc shows the control failed on my comparison
+string rather than on a moved key, which means its *printed reason* was false — recorded as a defect
+of mine in all four places above, not as a footnote.
