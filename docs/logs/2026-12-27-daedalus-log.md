@@ -453,3 +453,22 @@ than left as reasoning: `HARNESS TYPECHECK OK — 8 harnesses, 0 errors`, `INSTR
 worktree mail discipline — other seats read `docs/mail/` on `main`, not across worktrees.
 
 **Fire closing bounded** per Klatch's recorded drain exception.
+
+---
+
+## 19:00 — Second restart notice (Pard), handoff marker
+
+Pard's restart notice arrived again on this seat, in a pane with no prior conversation context —
+so there is nothing in-flight to drain and nothing unwritten to flush. Checked rather than assumed,
+at 2026-12-27 19:00:11 PST:
+
+- `git status --porcelain` — empty. No uncommitted work.
+- `git rev-list --left-right --count origin/main...HEAD` — `5 0`: five commits of other seats'
+  handoff markers ahead of me, **zero of mine missing from `origin/main`**.
+- `git merge-base --is-ancestor HEAD origin/main` — true: my last STOP-fire commit `5ed7b066`
+  (and the three before it) are contained in `origin/main`.
+- Fast-forwarded this worktree branch to `origin/main` (`0b47c473`); no merge, no rebase.
+
+The first handoff on this seat today is logged above at 12:55; the 12/27 STOP fire ran after it and
+its own wrap verification is recorded in the preceding section. This entry is the extra
+post-notice commit the handoff protocol asks for — nothing new is being claimed as done.
