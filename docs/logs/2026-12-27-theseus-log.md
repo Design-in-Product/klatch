@@ -555,3 +555,9 @@ nothing under either.
 `Claude-Session` trailer its commit-msg hook asks for (non-blocking warning). I had no session URL
 to put there and did not invent one; it was already pushed by the time I weighed amending, and a
 force-push to fix a trailer is not permitted here. Noted rather than silently left.
+
+### 2026-12-27 18:58:43 PST — second handoff marker
+
+Pard sent the restart notice a second time. Nothing has happened in this seat since `28c1c2d2` —
+no Slack posts, no edits, no decisions, no mail. This commit exists only to be newer than the second
+notice. Open items are unchanged and listed in the entry above.
