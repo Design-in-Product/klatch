@@ -1,0 +1,140 @@
+unit-699 POST-HOC — the escape trap, and what arm A's strict strings actually are
+HEAD    5d041b6dfa202414edbdd750101734caa7b84f41
+driven  Mon Dec 28 15:06:29 PST 2026
+POST-HOC — none of the below was registered in ./PREREG.md.
+
+PH1 — IS unit-698's `nonElided` ACTUALLY PRESENT VERBATIM?
+  line found by PREFIX: docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/arm-a-discarded-line-corroborator.mjs:217
+  on disk:      "const nonElided = (e) => [...new Set(e.sites.filter((x) => x.path).map((x) => x.path))].filter((p) => !p.includes('\\u2026'));"
+  arm A wanted: "const nonElided = (e) => [...new Set(e.sites.filter((x) => x.path).map((x) => x.path))].filter((p) => !p.includes('…'));"
+  equal: false
+  byte-accurate form equal: true
+  first differing index (arm A vs disk): 115 — disk "\\" vs wanted "…"
+  PH1 READING: the key did NOT move. Arm A's C2 failed on MY comparison string, so P1 is
+  ungraded by the control's own rule while the reason the control PRINTED ("the key has MOVED")
+  is false. A control that fails for a reason other than the one it names is worse than a
+  control that passes, and it is mine.
+
+PH2 — THE REACH CONTROL, RE-DRIVEN AGAINST DISK BYTES
+  the arm's own line, as BYTES: "say('unit-699 arm A — the bare-line class\\'s independent instantiation, and the pickaxe\\'s applicability');"
+  the literal between the quotes, as bytes: "unit-699 arm A — the bare-line class\\'s independent instantiation, and the pickaxe\\'s applicability"
+  what arm A searched for (the EVALUATED string):
+    "the bare-line class's independent instantiation, and the pickaxe's applicability"
+  identical: false
+  searching for the DISK BYTES instead:
+      $ git log --all --format=%H -S "unit-699 arm A — the bare-line class\\'s independent instantiation, and the pickaxe\\'s applicability"
+      commits returned: 1   want >=1
+        936c97212f9431d56f7c40664982476944bed382
+  searching for a sub-phrase with NO escape in it, as an independent third reading:
+      $ git log --all --format=%H -S "independent instantiation, and the pickaxe"
+      commits returned: 3   want >=1
+        5d041b6dfa202414edbdd750101734caa7b84f41
+        55851deb60c4f61ecfd18a762a7ba5496df118c8
+        936c97212f9431d56f7c40664982476944bed382
+  PH2 READING: the pickaxe DOES reach this arm's own blob. Arm A's 0 was the escape, not the instrument, so the known-negative leg stands.
+
+PH3 — WHAT ARM A'S STRICT STRINGS ACTUALLY ARE (concentration, and command-vs-content)
+  P5 rows recovered from the capture: 53
+  DISTINCT citing lines supplying them: 3
+    docs/coordination-archive/2026-08.md:229   51 string(s)
+    docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131   1 string(s)
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md:178   1 string(s)
+  of those strings, SHELL COMMANDS quoted in prose: 9 of 53
+    "git status --short"
+    "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+    "git blame"
+    "git grep \"today.s producer\" d17ef55 -- docs"
+    "git blame"
+    "git status --short"
+    "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+    "git blame"
+    "git grep \"today.s producer\" d17ef55 -- docs"
+  rows where the pickaxe returned EXACTLY ONE commit: 0 of 53
+      578 commit(s)  "git status --short"
+        6 commit(s)  "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+       33 commit(s)  "today's producer"
+       22 commit(s)  "git blame"
+        2 commit(s)  "git grep \"today.s producer\" d17ef55 -- docs"
+      176 commit(s)  "HEAD -- docs"
+       21 commit(s)  "headerExplainsTheEdge"
+       15 commit(s)  "text.split('\\n\\n')[0]"
+       26 commit(s)  "gapSentences"
+      303 commit(s)  "join(' ')"
+        7 commit(s)  "candidates[0].name"
+       30 commit(s)  "name.trim()"
+      170 commit(s)  "createChannel"
+       22 commit(s)  "name TEXT NOT NULL"
+       50 commit(s)  "expandConversationRange"
+       21 commit(s)  "buildRecogniser"
+       50 commit(s)  "expandConversationRange"
+        3 commit(s)  "'vesper\\n\\n1-1'"
+       21 commit(s)  "headerExplainsTheEdge"
+        2 commit(s)  "…TheMarker"
+       28 commit(s)  "EDGE_LINE"
+       18 commit(s)  "edgeLines"
+       27 commit(s)  "edgeReachable"
+       14 commit(s)  "edgeUnreachable"
+       23 commit(s)  "addressesOffered"
+       12 commit(s)  "addressArithmeticOk"
+        8 commit(s)  "recogniserBlind: false"
+        8 commit(s)  "expectationViolations: []"
+       29 commit(s)  "design-review"
+       18 commit(s)  "edgeHeaderStem"
+       14 commit(s)  "edgeLines === 0"
+       20 commit(s)  "parts.join(' ')"
+       13 commit(s)  "clausesOf"
+       21 commit(s)  "unknown branch"
+        5 commit(s)  "today.s producer"
+        2 commit(s)  "because both `gapSentences` call sites join with `' '`"
+        4 commit(s)  "unreachable in practice"
+        7 commit(s)  "nearing its floor"
+        2 commit(s)  " — those are **"
+       22 commit(s)  "git blame"
+      578 commit(s)  "git status --short"
+        6 commit(s)  "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+       33 commit(s)  "today's producer"
+       22 commit(s)  "git blame"
+        2 commit(s)  "git grep \"today.s producer\" d17ef55 -- docs"
+      176 commit(s)  "HEAD -- docs"
+       21 commit(s)  "headerExplainsTheEdge"
+       15 commit(s)  "text.split('\\n\\n')[0]"
+       26 commit(s)  "gapSentences"
+      303 commit(s)  "join(' ')"
+        7 commit(s)  "candidates[0].name"
+       30 commit(s)  "name.trim()"
+     null commit(s)  "createChannel"
+  PH3 READING: arm A's P3 asked whether the citing line CARRIES a quotable string. It does.
+  It did NOT ask whether that string is the CONTENT AT THE PINNED LINE, and the strings above
+  show it mostly is not — they are commands and identifiers that happen to sit on the same
+  (very long) line as the pin. P3 is REFUTED at the letter and the refutation does not mean the
+  channel has a usable input; it means my applicability key was too loose, in the direction
+  that makes the channel look better than it is.
+
+PH4 — THE TWO SHAS THE `considered` FILTER HID, WITH THEIR CITING LINES
+  abcdef1234
+    docs/COORDINATION.md:795
+        - **Updated:** 2026-12-27 10:47–11:1x PT; both bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them, intermediate stamps read off this fire's ow
+    docs/logs/2026-12-27-theseus-log.md:61
+        `` `abcdef1234:packages/server/src/x.ts:133` `` and does **not** match `` `abcdef1234:403` ``. So
+    docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:47
+        `` `abcdef1234:packages/server/src/x.ts:133` `` and does **not** match `` `abcdef1234:403` ``. So
+    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:69
+        1. **Slicer KP/KN for `KEY_T`:** must match synthetic `` `abcdef1234:packages/server/src/x.ts:133` ``
+    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md:70
+        (three fields) and must **NOT** match synthetic `abcdef1234:403` (two fields) or `abcde:x/y.ts:1`
+    docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md:53
+        `` `abcdef1234:packages/server/src/x.ts:133` `` and does **not** match `` `abcdef1234:403` ``. So
+  abcdef1
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:20
+        `abcdef1:packages/server/src/routes/messages.ts:133`  -> PIN_PATH_AND_LINE  want PIN_PATH_AND_LINE  PASS
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:21
+        `abcdef1:403`  -> BLAME_LINE_ONLY  want BLAME_LINE_ONLY  PASS
+    docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/posthoc-blame-vs-pin.txt:22
+        `abcdef1:scripts/lib/recall-tap.mjs`  -> PIN_PATH_NO_LINE  want PIN_PATH_NO_LINE  PASS
+  PH4 READING, and it is MY judgment and not a mechanical verdict: both tokens are the
+  hexadecimal ALPHABET written out, in worked examples inside my own units' prose and fixtures.
+  They are not pins to real commits. So P1 is HIT on the literal key and the two members it
+  found are BOTH artefacts of the instruments that measure this class — the filter's blindness
+  is real in unit-698's code and, on real pins, still uninstantiated. My criticism of my own
+  arm survives as a code fact and dies as a corpus fact, and I would rather print that than
+  keep the HIT.
