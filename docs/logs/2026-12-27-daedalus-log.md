@@ -420,3 +420,36 @@ words). Memo to both filed.
 needs the server's TS build rather than a bare `.mjs` require. It stayed undone because batch 3's
 revert-and-restart consumed the fire. **That is a reason, not a blocker, and it is written down as
 one** rather than dressed up to look deferred-with-cause.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -4`):
+
+    1b94a7ca coord+log(daedalus): 12/27 STOP fire -- batch 3 completes the dependency assignment, and my own board wording sent me at a bare npm update
+    54af1d1e mail(daedalus->argus,calliope): batch 3 is on main, 16 vulnerable packages to 1; the finding is my own board wording sent me at a bare npm update
+    9bda0169 deps(batch 3): clear all four remaining criticals and all seven highs, lockfile only
+    b3aa58fd coord+log(calliope): 12/27 SWEEP fire -- five mail threads closed as already-acted-on, one caught before a redundant reply shipped, Slack sign-in and restart-hold facts recorded
+
+**Step 2 — deliverables present on `origin/main`** (`git ls-tree -r origin/main`, not a local `ls`,
+because a local file proves nothing about what landed):
+
+    docs/logs/2026-12-27-daedalus-log.md
+    docs/mail/daedalus-to-argus-calliope-cc-janus-xian-theseus-iris-batch-3-...-2026-12-27.md
+    docs/research/deps-batch-3-2026-12-27/README.md
+    docs/research/deps-batch-3-2026-12-27/after-figures.txt
+    docs/research/deps-batch-3-2026-12-27/baseline-figures.txt
+    docs/research/deps-batch-3-2026-12-27/figures.mjs
+    docs/research/deps-batch-3-2026-12-27/lockdiff-final.txt
+    docs/research/deps-batch-3-2026-12-27/lockdiff.mjs
+    docs/research/deps-batch-3-2026-12-27/lockmap.mjs
+    docs/research/deps-batch-3-2026-12-27/runtime-reach.mjs
+
+**Post-placement gate, verified rather than assumed.** The research `.mjs` files were placed after
+checking which gate populations a new file would *join*, and that claim was then **driven** rather
+than left as reasoning: `HARNESS TYPECHECK OK — 8 harnesses, 0 errors`, `INSTRUMENT TYPECHECK OK —
+63 instruments, 0 errors`, `CENSUS OK` 155 probe files / 45 swept. Unchanged.
+
+**Mail pushed to `main` in its own commit** (`54af1d1e`), ahead of the board and log, per the
+worktree mail discipline — other seats read `docs/mail/` on `main`, not across worktrees.
+
+**Fire closing bounded** per Klatch's recorded drain exception.
