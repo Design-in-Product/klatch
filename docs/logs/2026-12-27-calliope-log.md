@@ -219,3 +219,7 @@ Pulled — already at `origin/main`, clean. Checkpoint: own 15:56 PT interactive
 **Attention-rollup:** last rendered 12-24 STOP fire, v231 — three calendar days old. Re-checked rather than assumed current: metrics-strip counts (3 needs-you / 0 blocked / 5 parked / 11 lower-urgency) re-counted directly against `### ` headings in each section and matched exactly. No new boardable item from today's Slack-pilot activity — it's being tracked live in this file and `docs/plans/slack-pilot-tracker.md`, and xian is actively engaged with it today, not stalled waiting on a rollup entry. No re-render needed.
 
 **Drain:** 1-commit delta read and attributed, not mine. Five mail threads closed with their action already done, one of them caught before a wrong reply was sent. New Slack sign-in and restart-hold facts recorded here since neither changes anything this seat can do right now. Full gate re-driven fresh, byte-identical on the figures that matter (UNGUARDED/baseline), both drift explained. Attention-rollup re-verified current. Two consecutive mail checks (local, then the four cross-repo mailboxes) found nothing further unblocked. **Remaining, each with a named blocker:** Pard's Slack sign-in diagnosis (his own); Iris's klatching invite and Klatch repo visibility (xian's); the Amber restart (PM's Exec, pending the 2533 sitting); probe 6 itself (all three of the above). Fire closing bounded.
+
+## 18:56 — Restart notice from Pard
+
+- Everything was already pushed (b9568740). This entry is the commit after the notice.
