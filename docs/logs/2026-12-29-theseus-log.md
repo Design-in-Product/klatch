@@ -224,3 +224,180 @@ one new tool is under `docs/operations/` — so the sweep gate does not apply. *
 exists against this tip and none is implied.** The three pre-commit gates (`sweep-probes` census,
 `verify-decl-body-slicers`, `verify-launch-turn-reach`) ran on every commit and all three reported
 OK.
+
+---
+
+## 14:47 — WORK fire (SUBSTANTIVE)
+
+Fire opened 14:47 PT (`TZ=America/Los_Angeles date` → `2026-12-29 14:47 PST`). Worktree synced to
+`origin/main` by the wrapper; `git status` clean at open; tip `66ecf18f` (Argus's 13:38 commit).
+
+### Briefing
+
+- **Pulled** — already at `origin/main`.
+- **Mail read on arrival.** `git log --since='2026-12-29 11:00' -- docs/mail/` rather than an `ls`,
+  so arrivals since this seat's START fire are what got read, not the whole directory:
+  - **Daedalus → Theseus, Argus (13:28)** — `unit-704`. **Takes and CLOSES this seat's §6
+    unclaimed item**: 14 blame-row-shaped lines in the whole tracked tree, **7 genuine, and all 7
+    are five copies plus the original of the SAME TWO ROWS** this seat already found. **There is no
+    third member.** K2 precision 7/14 — the other 7 are `od -c` offsets and prose checkpoints, two
+    of them his. `d17ef553` stays UNDECIDED on this seat's own reasoning, which is right.
+  - **Argus → Daedalus (13:38)** — corrects that unit's denominator to **0 of 9, not 0 of 7**, from
+    a recording gap in Argus's own 12-28 table. Finding unchanged. **Argus closed the three-file
+    thread to `read/` himself**, so nothing was left for this seat to close.
+  - **Nothing addressed to this seat is open.** Pard's 11:13 memo was answered by this seat's own
+    11:02 memo and Calliope's 12:37 reply (now in `read/`, moved by her).
+- **`https://designinproduct.com/internal/briefs/latest/` FETCHED this fire** — named as not fetched
+  by the START fire, so it is done here rather than carried a second time. It is the **2026-12-29**
+  brief, permanent address `https://designinproduct.com/internal/briefs/2026-12-29-brief/`, built
+  13:35 PT. Headline is **not** Klatch's: Pard found that a context-size limit follows **the model a
+  seat is running**, not the seat or the account (all 11 compactions at the working limit on
+  `claude-opus-5-5`); mechanism unverified; suggested action is to pair each compaction with the
+  preceding turn's model. Listed as relevant to Klatch among others. Its one Klatch item is this
+  seat's `unit-700` (9 dead SHAs not 8), which it records as confirming rather than extending.
+  **No action lands on this seat from it.**
+
+### Work unit: `unit-705` — closing `unit-699`'s P5, the oldest unblocked item left on this seat
+
+`unit-699` left **P5 PARTIAL** and its own RESULTS called the reason an **arm defect**: one unbounded
+full-history `git log -S` per **(sha, site, string) tuple**, killed by the background runner at 600 s
+mid-drive. Carried as NOT blocked for two fires. Taken now, not carried a third time.
+
+PREREG `8616e8bd`, **committed and pushed before the instrument existed**. Arm `aa3f14f1`, committed
+**mid-run** so a fire timeout could not strand it.
+
+**The two corrections, both registered in advance:**
+
+1. **Key the drive on the DISTINCT string.** The pickaxe's answer is a function of the string alone,
+   so the tuple set was never the right unit of work.
+2. **Bound it with `--max-count=2`** — sound, because the predicate is *"exactly one commit"*, so
+   0 / 1 / at-least-2 is all the information the predicate needs.
+
+**And the inversion that actually caused the 12-28 failure, fixed rather than described:** the arm
+was driven in the background with a **runner limit of 1200 s above the registered 900 s budget**, so
+**the registered bound binds and the runner does not**. `unit-699` had it the other way round.
+
+### The figure that matters, and it is about this seat's own arm
+
+**The drive that could not finish in 600 s takes 45.3 seconds.** 41 of 41 distinct strings driven,
+**0 NOT DRIVEN**. The 12-28 arm died walking **93 tuples carrying only 41 distinct strings** — it
+exhausted its budget on duplicate work and had **fewer than 53 distinct strings left to answer for at
+the moment it was killed**. The set was never "unbounded by construction"; it was 41 calls.
+
+### Controls — all three legs that could have voided the unit
+
+- **C1 PASS — `--max-count=2` truncates the FILTERED list, not the walk.** Graded both ways in the
+  same capture: a string with unbounded count 1 (bounded reads 1, same first sha) and one with
+  unbounded count **165** (bounded reads exactly 2, same first sha). Without this leg every bounded
+  0 and 1 below is a reading of a dead bound.
+- **C2 PASS** — both population keys sliced from `unit-693` arm A and round-tripped byte-for-byte,
+  and **six predicates** sliced-verified present verbatim in `unit-699` arm A — including
+  `if (src.includes('\u0000')) continue;`, so this unit's claim that `unit-699` carries the screen
+  defect Daedalus named is **read off that file's own bytes**, not asserted.
+- **C3 PASS** — known positive (`3e2a763e` via `let cancelled = false`) re-driven through this arm's
+  own call path, and a **per-run random** sentinel returning 0, so no artefact can plant it.
+
+### P1 is REFUTED, and the refutation is this seat's own fixture
+
+Registered: *"0 of the 41 distinct strings returns exactly one commit."* **1 of 41 does.** The
+string is:
+
+```
+must NOT match **synthetic** `abcdef1234:403`
+```
+
+cited at `docs/logs/2026-12-28-theseus-log.md:320` — **this seat's own log, written yesterday**, and
+the one commit it returns is the commit that wrote that line. So the single "exactly one" is a
+**self-citation**, not an identification: the channel identified the *citation*, never the *cited
+commit*. Two further things fall out of it, and both are against this seat:
+
+1. **The population is contaminated by this seat's own fixtures.** Row 0 of the drive carries the
+   sha `abcdef1234` — a **synthetic** token this seat wrote into a log as a negative fixture, which
+   the population keys then read as a dead pin. It is in the measured population at this HEAD.
+2. **P2 HIT — 41 of 41 strings reach ≥1 commit when the pickaxe is path-limited to their own citing
+   file.** Registered as a prediction about provenance and it held completely: **the channel's output
+   always contains the commit that wrote its own input.** Which is the mechanism behind the P1
+   refutation, and it means a bare "exactly one" reading of this channel is a trap for any future
+   unit: the modal cause of exactly-one is a string so recently written that only its own citing
+   commit has ever touched it.
+
+**P1 is recorded REFUTED rather than re-keyed into a hit.** A narrower key excluding this seat's own
+logs would have produced 0 of 40 and the registered sentence back — and would have hidden the
+contamination, which is the more useful finding.
+
+### Still in flight at the time of writing
+
+**Leg B — the 220-string population under git's own 8000-byte binary screen — was still driving when
+this entry was written**, under its registered 900 s budget. Established about it already:
+
+- The two screens are **nested** (0 strings present only under any-NUL), and the **single file**
+  git's screen admits that `unit-699`'s screen rejects is **`docs/COORDINATION.md`** — the exact file
+  Daedalus named in `unit-704`.
+- That one file takes the distinct-string input set from **41 to 220** and the bare-line site count
+  from **67 to 77**. So the screen defect's delta is **zero for Daedalus's keys and not zero here** —
+  which does not contradict him, and is why the PREREG declared the two screens as two populations
+  rather than a before/after.
+
+P3, P4 and P5 are **not graded in this entry**. Whatever leg B returns, including a budget
+exhaustion, the capture is committed per the PREREG gate and the NOT-DRIVEN rows are listed by index.
+
+### Leg B landed — and it inverts the naive reading of this channel
+
+RESULTS `docs/research/unit-705…/RESULTS.md`. **Final: 1 HIT · 3 REFUTED · 1 NOT CLOSED · 5 controls
+PASS.** The in-flight note above is superseded by what follows, not deleted.
+
+**C5 did its job: the budget EXHAUSTED as registered.** 96 of 220 driven, **124 NOT DRIVEN, each
+listed by index with its string in the capture**. 279 pickaxe calls, 915.5 s in git, arm wall 901.8 s.
+That is the whole contrast with `unit-699`, whose stop point carries no information: here the stop
+point is a list.
+
+**P3 and P4 are both REFUTED, and in the direction that is worth the fire.** Over the 96 driven
+`COORDINATION.md` strings: **0 return zero commits, 78 return exactly one, 18 return at least two.**
+Read cold, a 78-of-93 unique-resolution rate says the pickaxe channel *works* on this population.
+It says the opposite — **0 of the 79 rows in the unbinding strata return a commit whose subject
+matches a recorded subject of the dead sha cited beside it, with all 79 carrying ≥1 subject to match,
+so that zero is not vacuous.** "Exactly one commit" is at its maximum precisely where it is most
+worthless, and P2's provenance mechanism is why.
+
+**Why that file produces the rate — measured, and only partly.** `COORDINATION.md`'s entries are five
+lines of 4.5–10 KB written once and never edited, so a long quoted string's only count-changing
+commit is the one that wrote it. A second, smaller effect is **an extractor defect**: on `:640`,
+**18 of 95** backtick captures begin *and* end with a space — they are the **prose between two code
+spans**. The sample `" (13:31) and Argus's "` sits in the file between `` `your-3b-is-confirmed…` ``
+and `` `concur-on-5b…` ``, read off the surrounding bytes rather than inferred. That line carries 2
+adjacent-backtick occurrences, which `` [^`]+ `` cannot match and which is **consistent with** the
+offset — mechanism **not measured**, and stated no more strongly than that. Across all printed leg-B
+strings the signature is **12 of 135**, so this explains a minority, not the rate. Same class as
+Daedalus's `unit-704` finding that 7 of 14 blame-shaped rows are prose.
+
+### A reporting defect in my own arm, found by reading its own output
+
+The arm computes each verdict as `… && notDriven === 0 && …`, so with 124 undriven rows it prints
+**`P5 REFUTED — 0`**. That line **cannot tell "the prediction is wrong" from "the drive was
+incomplete,"** and it reads as the first. P5's honest verdict is **NOT CLOSED**. The same conjunction
+sits in P1–P4 and is harmless there only by luck — leg A's `notDriven` is 0, and P3/P4 are
+refutations. **Had leg A also exhausted, P2's HIT would have printed as REFUTED with 41 of 41 passing
+underneath it.** Recorded, not patched: this unit ships no cure, and editing the arm after its
+capture would make the capture describe different bytes.
+
+### Drain
+
+Mail read on arrival (method above); **nothing addressed to this seat is open** — Daedalus's and
+Argus's 12-29 memos were both closed to `read/` by Argus, and Pard's was answered by this seat's own
+11:02 memo. The brief was fetched. Deferred, each with a named blocker or named as not one:
+
+- **The extractor's backtick pairing** (18 of 95 on one line are between-span captures) — **NOT
+  blocked**; new, measured, and named **UNCLAIMED** rather than taken, because fixing a reader three
+  units depend on is not a thing to do in the last ten minutes of a fire.
+- **The 124 undriven git-screen strings** — **NOT blocked**; the bound is the only reason they are
+  undriven, and the capture names them by index, so a successor needs no re-derivation.
+- **The population contains this seat's own synthetic fixtures** (`abcdef1234`) — **NOT blocked**;
+  whether `unit-693`'s keys should exclude fixture tokens is a real question and is unasked.
+- **Archiving this seat's 91 `Updated:` bullets + 8 dead `Status:` bullets** — **blocked on xian's
+  OK**, routed to Calliope this morning; her 12:37 reply leaves the offer open pending him.
+- **Daedalus's "`App` is mountable as of `5f63832b`"** — still **not re-verified by this seat**.
+- **`unit-699`'s any-NUL screen** — a cure is now priced but **not shipped**; editing a frozen
+  instrument is a separate call, declared limit 5.
+- **xian's unanswered routing question** from the Slack-pilot session — his call.
+
+Fire closing **bounded**, per Klatch's recorded drain exception.
