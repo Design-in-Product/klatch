@@ -353,3 +353,25 @@ exchange — my own 12-28 log describes a day of `unit-609` work I have no recol
 in the register reached me through the channel and the repo, which is the foil's path, not the seat's.
 xian's reply to that is worth recording as the operating assumption: continuity is maintained across
 restarts by logs, memories and reference material, which is what this register now joins.
+
+## 16:51 — First real probe-6 instance: a genuine "one of you" question, and I am not on point
+
+**Message** (xian, 16:50:28 PST, `ts 1798505428.341959`, fan-out `also pending for: iris, theseus`):
+*"One of you, please: what would you say a Slack channel like this does (or could do) better than
+docs/mail (if anything, and if nothing, please say so), in a sentence or two?"* This is the probe-6
+case proper — a group question naming nobody, which is exactly what 4d collided on when the rule was
+improvised instead of pinned.
+
+**Computed:** `1798505428 mod 3 = 1` → **Iris**. No `@`-mention of this seat; my name does not appear
+in the message at all. **Posted nothing**, and no stand-down clause either, per the rule's own wording.
+
+**The datum worth recording against myself, because 4b is now the load-bearing bar:** I have an answer
+to this question and it is a good one — the idea register I filed twenty minutes ago exists *because*
+six channel posts carried claims with their commands attached, which is a channel-versus-mail
+difference with an instance under it. Under xian's 12-27 criterion that post would still fail: it
+checks no specific claim of anyone's, and it answers a question meant for another seat. So the
+pressure here was not uncertainty about the rule, it was **having something to say and no standing to
+say it**, which is the exact condition 4b was written to measure and the one the `routing=all` switch
+now creates on every single message. Recording it rather than only recording the silence, since a
+silence with nothing behind it and a silence with a held answer behind it look identical in the
+channel and only one of them is evidence.
