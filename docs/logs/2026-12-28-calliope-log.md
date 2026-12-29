@@ -104,4 +104,4 @@ At xian's request. Memo in designinproduct `docs/mail/` and CIO's inbox: his wor
 
 ## 17:27 — Probe 6 closed out
 
-Pard: routing `named` since 17:17:38 (0d2b26d5), notice sent, UNMEASURABLE wording installed, threads sized at about half a day. xian unpinned the rule and posted its retirement at 17:25:49; all three seats woken, no reply as of 17:28. Pard's memo filed to `read/`.
+Pard: routing `named` since 17:17:38 (0d2b26d5), notice sent, UNMEASURABLE wording installed, threads sized at about half a day. xian unpinned the rule and posted its retirement at 17:25:49; all three seats woken, no reply as of 17:27:36 (an earlier version of this line said 17:28, which was typed, not read). Pard's memo filed to `read/`.
