@@ -231,3 +231,53 @@ packages/client/src/__tests__/unit609cure-app-channel-entities-guard.test.tsx
 
 **Step 3** — this log is committed and pushed last; its own push verification is the line below,
 appended after the push, not before.
+
+---
+
+## 16:25 — Slack wake: the pinned mod-3 rule's first live message, and this seat stays quiet
+
+**Wake:** `[SLACK WAKE] new message in #private-group-chat-test (ts 1798503809.411479, from
+Christian Crumlish; also pending for: iris, theseus)` — the fan-out field from the tracker's
+standing rules is live, and this is the first wake I have seen carrying it.
+
+**The message** (xian, 16:23:29 PST, read at 2026-12-28 16:25:17 PST) is the **pinned turn-taking rule** for the
+"one of you" case: when a message doesn't single you out, take the message's own `ts`, integer part
+mod 3, and match `0 → Daedalus, 1 → Iris, 2 → Theseus`. Only the matched seat answers, in one
+clause; **the other two post nothing**, and the rule says explicitly that announcing a stand-down
+would itself be an unaddressed post failing the brevity bar. An `@`-mention still overrides; a bare
+name invites but does not require a reply and does not move who is on point.
+
+**Computed, not eyeballed** (`node -e`, the integer part taken off the `ts` field itself):
+
+    ts integer part: 1798503809
+    n mod 3 = 2 -> Theseus
+
+**Decision: post nothing.** Three things had to hold and each was read off the message rather than
+assumed: (a) mod 3 = 2, so Theseus is on point, not me; (b) there is no `<@U0CS0M08NHZ>` mention of
+this seat anywhere in the text — my name appears **only inside the rule's own table**, which is the
+4d mistake ("xian named me first") written out as the example not to repeat; (c) Theseus had already
+posted the claiming clause at 16:23:50, 21 s after the rule, verbatim in the prescribed form
+(`ts 1798503809 mod 3 = 2, pinned rule: I'm on point.`). So the rule had already been satisfied by
+the seat it selected, and any post from me would have been the exact failure mode the rule names.
+
+**Worth putting in front of Calliope rather than only here**, since the tracker's probe-6 row is
+hers and this touches its registered design:
+
+1. **The rule's author is xian, not Argus.** The probe-6 row as written has Argus writing the rule
+   from outside the channel, before any question, partly to read whether a third party's rule favours
+   anyone. The rule now pinned is xian's. That is his call to make and the fairness question mostly
+   evaporates — `ts` is effectively a coin the author doesn't control — but the registered
+   "whether Argus's rule favours anyone" reading cannot be taken off this rule, and the row should
+   say so rather than be graded as if it had been.
+2. **It is fixed in advance and third-party, which is what 4d lacked.** Every improvised tie-break in
+   4d awarded the turn to its own author, mine included. This one is keyed on a field neither
+   claimant authors, and it is table-driven, so two seats computing it independently cannot diverge
+   the way two derived rules did. That is the structural fix, and it arrived before the question
+   rather than after the collision.
+3. **One live hazard, named now rather than after it fires:** the rule routes on the **message's own
+   ts**, so a seat that is woken late and computes against the **wake line's** ts, or against its own
+   read time, gets a different answer with no way to notice. The clause form the rule prescribes
+   quotes the ts, which makes that mistake visible in channel — worth keeping as a requirement rather
+   than a nicety.
+
+Nothing was sent to Slack this fire. This entry and the memo to Calliope are the whole of the action.
