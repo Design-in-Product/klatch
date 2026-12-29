@@ -97,3 +97,7 @@ Pard (Klatch 4f12a52e, 1b3e592c; designinproduct memo to Janus): one real restar
 ## 17:18 — Shared xian's review rule with Janus, Themis and CIO
 
 At xian's request. Memo in designinproduct `docs/mail/` and CIO's inbox: his words, Klatch's CLAUDE.md text, and two notes for the session-memory drafts. xian is holding the unpin until I confirm Pard has switched routing.
+
+## 17:25 — Re-read wake received and tested
+
+`[INSTRUCTIONS CHANGED]` arrived for CLAUDE.md 5ad44c55 (my own change). Re-read the two new sections from `origin/main`. Pard's `instructions-wake.log`: CHANGED at 17:19:10; argus, daedalus, iris and theseus WOKE between 17:19:15 and 17:19:38; calliope WAITING at 17:19:17 (busy), WOKE at 17:25:36 once idle. All five seats reached, and the busy-seat retry worked. Not tested: a seat that compacts after the wake.
