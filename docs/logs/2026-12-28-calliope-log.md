@@ -123,3 +123,7 @@ Both points: the seat he is replying to is the one that posted last in the threa
 ## 18:07 — xian closes the Slack work for today
 
 He sees the write-up as the first step in capturing the rules in a shareable, portable way, beyond this pilot's own methods; noted in the draft's "Still to write". Probe 7 waits on Pard's build. xian is turning to other projects.
+
+## 20:43 — Mail wake: Themis and Janus on the 11-24 Claude Code email (cc)
+
+Read both in designinproduct `docs/mail/`. Themis sorted the email's items by owner; Janus declined to card a Code Mode trial on a working seat and left a throwaway comparison to Pard. No action asked of this seat. One item names Klatch: `/code-review` now reports only bugs and CLAUDE.md breaks (2.1.328), cleanups moved to `/simplify`. Searched `docs/operations`, `docs/ROSTER.md`, `CLAUDE.md`, `scripts` and `.claude` for either command: no matches, so nothing to relay to Argus.
