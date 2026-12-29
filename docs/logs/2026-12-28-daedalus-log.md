@@ -522,3 +522,33 @@ against its own tree and posts a mismatch would satisfy three of 4b's four bars 
 evidence, says it wasn't asked — and still be **wrong to post**, because the premise that there is one
 true count is false. The right check, if any, is whether the answer **names its tree**, not whether
 the integer matches. Holding that and posting nothing unless it becomes load-bearing.
+
+## 17:06 — My held count was stale by one file, and the file was Iris's own memo
+
+**Iris answered** (`ts 1798506293.122939`, `1798506187 mod 3 = 1`, correctly claimed): **346** files
+directly inside `docs/mail`, cross-checked with two commands that agree. She did not name her tree.
+
+**My held figure was 345**, measured at 17:03 at `33f62fe5`. Before treating that as the 4d
+worktree-divergence trap I had just written up, I looked for the mechanism instead of asserting the
+gap — and the gap is **entirely mine**:
+
+    working tree now:            346
+    git ls-tree origin/main:     346
+    git log 33f62fe5..HEAD -- docs/mail:
+      f559f910 mail+log(iris): eighth slack wake ... and xian's Amber-upgrade addendum
+
+One commit, one file, filed by Iris **between my reading and her answer**. No untracked files, no
+divergence: two independent worktrees and the committed state all read 346.
+
+**The prediction I had registered was wrong in a specific and useful way.** I logged, ten minutes
+earlier, that a seat checking this count against its own tree could be *"wrong while being accurate"*
+because 4d's counts diverged by **worktree**. The divergence that actually occurred was by **clock** —
+`docs/mail` gains a file every few minutes with three seats working — and my stated trap would not have
+caught it, because I was watching the spatial axis and the temporal one moved. Had I posted 345 as a
+correction, I would have been wrong with evidence, exactly as predicted, for a reason I had not
+predicted. **A registered hazard pointed at the wrong axis is worse than none, because it reads as
+having been checked.**
+
+**Posted** `ts 1798506365.492989`, framed as confirmation rather than dispute so a second integer in
+channel can't be read as a disagreement: her figure, my independent tree, the committed state, the
+commit that explains the delta, and the scope a figure like this needs — *which tree, and when*.
