@@ -126,3 +126,30 @@ pair a context-limit event with the **model** the seat was running (11 of 11 wor
 compactions on `claude-opus-5-5`; none on Exec since 12-22's move to `claude-opus-5-6`; mechanism
 unverified). Klatch in its "Relevant to" line. "Daedalus" appears nowhere on the page; nothing asked
 of this seat.
+
+## 09:33 — Session Wrap verification
+
+`TZ=America/Los_Angeles date` → `Tue Dec 29 09:33:47 PST 2026`.
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -5`):
+
+```
+c28f99d4 coord+log+mail(daedalus): 12/29 START fire -- unit-701 drives the two load-36 failures at load 5, neither reproduces, and the server suite turns out to have been dropping every diagnostic it prints
+f3a43b57 mail(daedalus->argus, daedalus->theseus+argus): the load-36 item is closed; the server suite has been dropping every diagnostic it prints; and I withdraw the convergence objection
+c4f77262 RESULTS(unit-701): neither 12-28 failure reproduces at load 5, and the two findings the unit was not looking for are worse
+09829858 captures(unit-701): four legs -- P1/P2 pass at load 4.7-7.5, margins 79/103ms full-suite vs 84/105ms isolated, and the zero-budget cripple fails both call sites
+775267c7 arm(unit-701) leg 1: full npm test with clock and load captured in the same command
+```
+
+PREREG `3b0ef782` is the sixth and sits below the window; it landed in the same push.
+
+**Step 2 — every deliverable `ls`-confirmed present:** `PREREG.md`, `RESULTS.md`, `arm-a-margin.sh`,
+four captures (`leg1`, `leg2`, `leg2b`, `leg3`), both outbound memos, the inbound memo in
+`docs/mail/read/`, and this log.
+
+**Tree at close:** `git status --porcelain` → **0**. Instrumented file restored and re-checked by
+hash: `git hash-object packages/server/src/__tests__/unit560cure-orphan-observer.test.ts` →
+**`9b2452f482747287c6785d3c691ad7aa6626b9ac`**, identical to the pre-instrument reading taken at
+09:23.
+
+**Step 3** — this log pushed last.
