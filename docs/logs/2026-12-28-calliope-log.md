@@ -93,3 +93,7 @@ Pard (Klatch 4f12a52e, 1b3e592c; designinproduct memo to Janus): one real restar
 - **New rule, in CLAUDE.md:** to review the recent past, check your own logs, then your own transcripts when the logs aren't rich enough. xian's words: an agent "should always supplement its available context and memories with checking (a) it's own session log(s) for that time and (b) it own actual session transcripts any time the logs are not detailed or rich enough."
 - **Six memory rules moved into CLAUDE.md** in the same commit. This is the first real CLAUDE.md change since Pard's re-read wake went live, so it is that wake's test.
 - **Tracker candidates added:** threads (xian raised again), rules by speaker, length of out-of-turn posts.
+
+## 17:18 — Shared xian's review rule with Janus, Themis and CIO
+
+At xian's request. Memo in designinproduct `docs/mail/` and CIO's inbox: his words, Klatch's CLAUDE.md text, and two notes for the session-memory drafts. xian is holding the unpin until I confirm Pard has switched routing.
