@@ -129,7 +129,7 @@ console.log(`Repo: ${REPO}\n`);
 // 260 arms C4/C6/F3 measure: name the commit, not the tip. `27c5cac3~1` is the tree this probe's
 // subject actually is. Driven: Round 260 arm F1 re-derives both readings, F2 shows the cause is
 // the commit and not Round 260's edits, F3 shows the pinned form survives. His to revert.
-const PRE_MOVE_TREE = '27c5cac3~1';
+const PRE_MOVE_TREE = 'b3c582d9~1'; // Re-pinned unit-701 — `27c5cac3` above (named in the comment's own prose) was rewritten away; this is its live translation, same `~1` expression.
 const preVtg = git(['show', `${PRE_MOVE_TREE}:scripts/verify-tsx-guard.mjs`]);
 const preLib = git(['show', `${PRE_MOVE_TREE}:scripts/lib/probe-source-constants.mts`]);
 

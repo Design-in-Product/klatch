@@ -621,7 +621,7 @@ check('G2', 'VERDICT FLIPS between the two readers, minus the one arm H mints th
 // filters them, and a mismatch would measure a different population while still printing 13 / 10.
 // That is not asserted here in prose — `probe-round262` arm A materialises this tree and runs Round
 // 256's ACTUAL walkScripts, sliced out of `6465346a`, over it, then compares the two lists.
-const R256_COMMIT = '6465346a';
+const R256_COMMIT = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 const r256tree = git(['ls-tree', '-r', '--name-only', R256_COMMIT, 'scripts/'])
   .split('\n').filter(Boolean).map((s) => s.replace(/^scripts\//, ''))
   .filter((r) => !r.split('/').some((seg) => seg.startsWith('.')))   // walkScripts skips dot-names

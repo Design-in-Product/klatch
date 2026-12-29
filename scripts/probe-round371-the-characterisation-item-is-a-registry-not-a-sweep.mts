@@ -404,7 +404,7 @@ const gained = [...now].filter((k) => !his.has(k));
  *   - D0b: a crippled detector (one marker dropped) over the SAME pinned input must DISAGREE with
  *     the recording. Without it, "reproduces exactly" could hold vacuously.
  */
-const REC_REV = '72886c0b';
+const REC_REV = '56e786df432582300964b13688c5b05de148eef0'; // Re-pinned unit-701, live translation of the rewritten-away `72886c0b`.
 
 function atRev(file: string): string | null {
   try {

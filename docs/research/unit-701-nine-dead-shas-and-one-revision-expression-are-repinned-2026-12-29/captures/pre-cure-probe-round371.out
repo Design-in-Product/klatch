@@ -1,0 +1,181 @@
+[ok] G1  the self-exclusion names exactly this file, and that file exists — so the exclusion cannot widen to a second file without reddening here — scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts :: exists=true
+[ok] G2  KNOWN POSITIVE + CONTROL: the code surface FINDS the R5 cell and the comment surface MISSES it — so the second leg reads text the first cannot reach, rather than agreeing with it — code=true comment=false
+fatal: invalid object name '1059b23c'.
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: npx tsx /Users/xian/Development/klatch-worktrees/argus/scripts/probe-round224-a-skip-must-not-summarise-as-a-pass.mts
+fatal: invalid object name '1059b23c'.
+
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at <anonymous> (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts:211:20)
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    'PASS [A] a clean run with checks and no skips exits 0 — code 0\n' +
+      'PASS [A] and that is the ONLY state in which "passed" is printed — "All 2 regression checks passed."\n' +
+      'PASS [A] the measurement is not counted as a hard check — ran=2 (2 regression, 1 measurement)\n' +
+      'PASS [B] a run with a skip does NOT exit 0 — code 3\n' +
+      'PASS [B] it exits 3 — ran, established less than it set out to — code 3\n' +
+      'PASS [B] the headline does not contain the word "passed" — "INCONCLUSIVE — subject established 1 of its checks and skipped 2 arm(s). This is not a pass."\n' +
+      'PASS [B] the summary NAMES the skips rather than aggregating over what remains — 2 reason(s): ["did not run: [R] needs a free port 3001 and a readable corpus","did not run: [S] needs a free port 3001 and a readable corpus"]\n' +
+      'PASS [B] and the check that DID run is still reported, not discarded — ran=1\n' +
+      'PASS [C] zero checks and zero skips still does not exit 0 — code 3\n' +
+      'PASS [C] no "passed" over the empty set — "INCONCLUSIVE — subject established nothing. This is not a pass."\n' +
+      'PASS [C] the reason given is the vacuity itself, not a missing arm — ["zero regression checks ran — there is no aggregate to report, and a summary over the empty set cannot go red"]\n' +
+      'PASS [C] a run of measurements ONLY is also inconclusive (Round 215, one layer over) — code 3, ran=0\n' +
+      'PASS [D] a failed check exits 1 even on a partial run — code 1\n' +
+      'PASS [D] the failure is named — 1 failed: I\n' +
+      'PASS [D] and the skip is still reported, not swallowed by the failure — ["did not run: [K] needs a free port"]\n' +
+      'PASS [D] the headline does not say "passed" — "1 of 2 regression check(s) FAILED."\n' +
+      'PASS [E] an inapplicable arm does NOT force 3 — code 0\n' +
+      'PASS [E] but it is still reported, distinctly from a skip — ["not applicable: [G] this corpus genuinely contains no instance"]\n' +
+      'PASS [E] one real skip alongside an inapplicable still forces 3 — code 3\n' +
+      "PASS [E] the hatch's declared caller list matches the callers that actually exist — declared [probe-round291, probe-round292] · measured [probe-round291, probe-round292]\n" +
+      'PASS [E] KNOWN POSITIVE: a doc that is BEHIND the code reddens it — a caller added without a doc edit is caught\n' +
+      'PASS [E] KNOWN POSITIVE: a doc that is AHEAD of the code reddens it — a caller deleted without a doc edit is caught — the direction the old emptiness pin could not see\n' +
+      'PASS [E] KNOWN POSITIVE: a deleted doc line reddens it — the arm cannot be cleared by removing the thing it reads\n' +
+      'PASS [E] and it is green on agreement, including on the empty population it used to assert — agreement passes at both the empty and the populated shape\n' +
+      'PASS [E] and that scan is not vacuous — it still sees the live call in this file — this probe passes the hatch on line ~153 in live code, and the comment-stripped scan finds it\n' +
+      'PASS [H] a skipped OPEN-ITEM arm alongside passing regression checks exits 0 — code 0\n' +
+      'PASS [H] and it is still reported — reported, not counted — ["not a hard check, did not run: [J] no session exceeds the line cap — untestable on this corpus"]\n' +
+      'PASS [H] the regression count is unaffected by the soft skip — ran=2\n' +
+      'PASS [H] an UNTAGGED skip of the same shape still exits 3 — the default stays safe — code 3\n' +
+      'PASS [H] and an explicitly regression-tagged skip exits 3 too — code 3\n' +
+      'PASS [H] one hard skip among soft ones still forces 3 — code 3; reasons ["did not run: [I] needs a FREE port","not a hard check, did not run: [J] open item"]\n' +
+      'PASS [H] and a soft skip cannot rescue a vacuous run — zero hard checks is still inconclusive whatever the skips were\n' +
+      'PASS [K] a kind one edit from the regression kind does NOT exit 0 — code 3\n' +
+      'PASS [K] it refuses at 3 — the counts are an equality against a string it is not — code 3\n' +
+      'PASS [K] and the refusal does not print the word the pre-cure run printed — "INCONCLUSIVE — subject carries 1 kind value(s) one edit from"\n' +
+      'PASS [K] the offending row is NAMED with its kind value, so the operator can fix it — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\""]\n' +
+      'PASS [K] the SKIP side refuses too — a hard skip one edit off stopped forcing 3 — code 3\n' +
+      'PASS [K] none of the kind values the live tree uses trips the refusal — 5 live kinds clean\n' +
+      'PASS [K] an OMITTED kind is untouched by the refusal and still counts as a hard check — the ?? default still points the safe way\n' +
+      'PASS [K] a correctly-spelled run is untouched — the refusal is not reflexive — identical is not a near-miss\n' +
+      'PASS [K] an adjacent transposition is caught, which Levenshtein alone would miss — Damerau, per the note on withinOneEdit\n' +
+      'PASS [K] and the DECLARED limit is real: two edits out is not caught, and this says so — code 0 — the cure narrows the hole, it does not close it\n' +
+      'PASS [K] a genuine failure beside a near-miss stays code 1 — the refusal does not demote it — code 1\n' +
+      'PASS [K] and the row that BROKE is named, which the first version of the cure emptied — 1 failed: THE REAL BREAK\n' +
+      'PASS [K] the near-miss is not traded away for the failure — both are reported — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\""]\n' +
+      'PASS [K] the headline declares the denominator a FLOOR, since a near-miss can only remove rows — "1 of 2 regression check(s) FAILED — and 2 is a floor, not the total: 1"\n' +
+      'PASS [K] precedence holds when the near-miss is on a SKIP rather than a verdict — code 1, failed 1\n' +
+      'PASS [K] a refusal still names the hard skips it also carries — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\"","did not run: [D] needs a free port 3001"]\n' +
+      'PASS [L] KN: an all-boolean all-string run is still exit 0 with the same headline — code 0 :: "All 2 regression checks passed."\n' +
+      'PASS [L] KN: a genuine boolean false is a code 1 naming the row, byte-identical to pre-357 — code 1 :: "1 of 2 regression check(s) FAILED."\n' +
+      'PASS [L] KN: and a clean run carries no unreadable-field reason it has no cause to carry — []\n' +
+      "PASS [L] a pass of the string 'FAIL' is a FAILURE, not a pass — code 1, failed 1\n" +
+      `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (the string 'FAIL') — ["pass is not a boolean — verdict [A] a row with an unreadable field carries string \\"FAIL\\". Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+      'PASS [L] a pass of -1, the indexOf shape is a FAILURE, not a pass — code 1, failed 1\n' +
+      `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (-1, the indexOf shape) — ["pass is not a boolean — verdict [A] a row with an unreadable field carries number -1. Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+      'PASS [L] a pass of [], an empty array is a FAILURE, not a pass — code 1, failed 1\n' +
+      `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject ([], an empty array) — ["pass is not a boolean — verdict [A] a row with an unreadable field carries object []. Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+      "PASS [L] a pass of the string 'false' is a FAILURE, not a pass — code 1, failed 1\n" +
+      `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (the string 'false') — ["pass is not a boolean — verdict [A] a row with an unreadable field carries string \\"false\\". Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+      'PASS [L] KN: a falsy non-boolean (undefined) was already code 1 and is STILL code 1 — code 1, failed 1\n' +
+      'PASS [L] KN: a falsy non-boolean (0) was already code 1 and is STILL code 1 — code 1, failed 1\n' +
+      'PASS [L] an unreadable pass beside a real break names BOTH rows, not just the break — code 1, failed A,B\n' +
+      'PASS [L] an unreadable pass dominates a near-miss kind, and the floor language still applies — code 1 :: "1 of 2 regression check(s) FAILED — and 2 is a floor, not th"\n' +
+      "PASS [L] a FAILING row tagged kind: ['regression'] no longer summarises as exit 0 — code 1, failed 1\n" +
+      'PASS [L] the unreadable kind is defaulted IN — the direction that keeps the failing row counted — ran=2\n' +
+      'PASS [L] a kind of 123 is summarised rather than thrown out of withinOneEdit — 1\n' +
+      'PASS [L] a kind of null is summarised rather than thrown out of withinOneEdit — 1\n' +
+      'PASS [L] a kind of {} is summarised rather than thrown out of withinOneEdit — 1\n' +
+      'PASS [L] a kind of true is summarised rather than thrown out of withinOneEdit — 1\n' +
+      'PASS [L] an unreadable kind on an otherwise-clean run refuses at 3 rather than printing "passed" — code 3 :: "INCONCLUSIVE — subject carries 1 `kind` value(s) t"\n' +
+      'PASS [L] and it does not borrow the near-miss prose, which says the rows LEFT the population — "INCONCLUSIVE — subject carries 1 `kind` value(s) that are not strings. Each was "\n' +
+      'PASS [L] the SKIP side is read by type too, and names both the bad field and the skip — code 3 :: ["skip [Z] needs a free port — kind is number 7, not a string. Counted as a \\"regression\\" skip, which is the safe direction; fix the field.","did not run: [Z] needs a free port"]\n' +
+      'PASS [M] a non-string regressionKind refuses at 3 instead of printing "All 1 regression checks passed" — code 3 :: "INCONCLUSIVE — subject was summarised against a `regressionKind`"\n' +
+      'PASS [M] and the reason names the field, its type, and what it did to the population — ["regressionKind is object [\\"regression\\"], not a string. Every count in this summary is an equality against that value, and an unreadable `kind` is defaulted to it — so rows tagged with a STRING kind have silently left the population while untagged rows were counted. No verdict below can be trusted either way."]\n' +
+      'PASS [M] the near-miss legs do not run against a non-string operand — no throw, no refusal text — "INCONCLUSIVE — subject was summarised against a "\n' +
+      'PASS [M] KN: an untagged FAILING row beside a non-string regressionKind is co'... 55920 more characters,
+    "fatal: invalid object name '1059b23c'.\n"
+  ],
+  pid: 5907,
+  stdout: 'PASS [A] a clean run with checks and no skips exits 0 — code 0\n' +
+    'PASS [A] and that is the ONLY state in which "passed" is printed — "All 2 regression checks passed."\n' +
+    'PASS [A] the measurement is not counted as a hard check — ran=2 (2 regression, 1 measurement)\n' +
+    'PASS [B] a run with a skip does NOT exit 0 — code 3\n' +
+    'PASS [B] it exits 3 — ran, established less than it set out to — code 3\n' +
+    'PASS [B] the headline does not contain the word "passed" — "INCONCLUSIVE — subject established 1 of its checks and skipped 2 arm(s). This is not a pass."\n' +
+    'PASS [B] the summary NAMES the skips rather than aggregating over what remains — 2 reason(s): ["did not run: [R] needs a free port 3001 and a readable corpus","did not run: [S] needs a free port 3001 and a readable corpus"]\n' +
+    'PASS [B] and the check that DID run is still reported, not discarded — ran=1\n' +
+    'PASS [C] zero checks and zero skips still does not exit 0 — code 3\n' +
+    'PASS [C] no "passed" over the empty set — "INCONCLUSIVE — subject established nothing. This is not a pass."\n' +
+    'PASS [C] the reason given is the vacuity itself, not a missing arm — ["zero regression checks ran — there is no aggregate to report, and a summary over the empty set cannot go red"]\n' +
+    'PASS [C] a run of measurements ONLY is also inconclusive (Round 215, one layer over) — code 3, ran=0\n' +
+    'PASS [D] a failed check exits 1 even on a partial run — code 1\n' +
+    'PASS [D] the failure is named — 1 failed: I\n' +
+    'PASS [D] and the skip is still reported, not swallowed by the failure — ["did not run: [K] needs a free port"]\n' +
+    'PASS [D] the headline does not say "passed" — "1 of 2 regression check(s) FAILED."\n' +
+    'PASS [E] an inapplicable arm does NOT force 3 — code 0\n' +
+    'PASS [E] but it is still reported, distinctly from a skip — ["not applicable: [G] this corpus genuinely contains no instance"]\n' +
+    'PASS [E] one real skip alongside an inapplicable still forces 3 — code 3\n' +
+    "PASS [E] the hatch's declared caller list matches the callers that actually exist — declared [probe-round291, probe-round292] · measured [probe-round291, probe-round292]\n" +
+    'PASS [E] KNOWN POSITIVE: a doc that is BEHIND the code reddens it — a caller added without a doc edit is caught\n' +
+    'PASS [E] KNOWN POSITIVE: a doc that is AHEAD of the code reddens it — a caller deleted without a doc edit is caught — the direction the old emptiness pin could not see\n' +
+    'PASS [E] KNOWN POSITIVE: a deleted doc line reddens it — the arm cannot be cleared by removing the thing it reads\n' +
+    'PASS [E] and it is green on agreement, including on the empty population it used to assert — agreement passes at both the empty and the populated shape\n' +
+    'PASS [E] and that scan is not vacuous — it still sees the live call in this file — this probe passes the hatch on line ~153 in live code, and the comment-stripped scan finds it\n' +
+    'PASS [H] a skipped OPEN-ITEM arm alongside passing regression checks exits 0 — code 0\n' +
+    'PASS [H] and it is still reported — reported, not counted — ["not a hard check, did not run: [J] no session exceeds the line cap — untestable on this corpus"]\n' +
+    'PASS [H] the regression count is unaffected by the soft skip — ran=2\n' +
+    'PASS [H] an UNTAGGED skip of the same shape still exits 3 — the default stays safe — code 3\n' +
+    'PASS [H] and an explicitly regression-tagged skip exits 3 too — code 3\n' +
+    'PASS [H] one hard skip among soft ones still forces 3 — code 3; reasons ["did not run: [I] needs a FREE port","not a hard check, did not run: [J] open item"]\n' +
+    'PASS [H] and a soft skip cannot rescue a vacuous run — zero hard checks is still inconclusive whatever the skips were\n' +
+    'PASS [K] a kind one edit from the regression kind does NOT exit 0 — code 3\n' +
+    'PASS [K] it refuses at 3 — the counts are an equality against a string it is not — code 3\n' +
+    'PASS [K] and the refusal does not print the word the pre-cure run printed — "INCONCLUSIVE — subject carries 1 kind value(s) one edit from"\n' +
+    'PASS [K] the offending row is NAMED with its kind value, so the operator can fix it — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\""]\n' +
+    'PASS [K] the SKIP side refuses too — a hard skip one edit off stopped forcing 3 — code 3\n' +
+    'PASS [K] none of the kind values the live tree uses trips the refusal — 5 live kinds clean\n' +
+    'PASS [K] an OMITTED kind is untouched by the refusal and still counts as a hard check — the ?? default still points the safe way\n' +
+    'PASS [K] a correctly-spelled run is untouched — the refusal is not reflexive — identical is not a near-miss\n' +
+    'PASS [K] an adjacent transposition is caught, which Levenshtein alone would miss — Damerau, per the note on withinOneEdit\n' +
+    'PASS [K] and the DECLARED limit is real: two edits out is not caught, and this says so — code 0 — the cure narrows the hole, it does not close it\n' +
+    'PASS [K] a genuine failure beside a near-miss stays code 1 — the refusal does not demote it — code 1\n' +
+    'PASS [K] and the row that BROKE is named, which the first version of the cure emptied — 1 failed: THE REAL BREAK\n' +
+    'PASS [K] the near-miss is not traded away for the failure — both are reported — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\""]\n' +
+    'PASS [K] the headline declares the denominator a FLOOR, since a near-miss can only remove rows — "1 of 2 regression check(s) FAILED — and 2 is a floor, not the total: 1"\n' +
+    'PASS [K] precedence holds when the near-miss is on a SKIP rather than a verdict — code 1, failed 1\n' +
+    'PASS [K] a refusal still names the hard skips it also carries — ["kind is one edit from \\"regression\\": verdict [C] a row one edit off — kind=\\"regresion\\"","did not run: [D] needs a free port 3001"]\n' +
+    'PASS [L] KN: an all-boolean all-string run is still exit 0 with the same headline — code 0 :: "All 2 regression checks passed."\n' +
+    'PASS [L] KN: a genuine boolean false is a code 1 naming the row, byte-identical to pre-357 — code 1 :: "1 of 2 regression check(s) FAILED."\n' +
+    'PASS [L] KN: and a clean run carries no unreadable-field reason it has no cause to carry — []\n' +
+    "PASS [L] a pass of the string 'FAIL' is a FAILURE, not a pass — code 1, failed 1\n" +
+    `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (the string 'FAIL') — ["pass is not a boolean — verdict [A] a row with an unreadable field carries string \\"FAIL\\". Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+    'PASS [L] a pass of -1, the indexOf shape is a FAILURE, not a pass — code 1, failed 1\n' +
+    `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (-1, the indexOf shape) — ["pass is not a boolean — verdict [A] a row with an unreadable field carries number -1. Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+    'PASS [L] a pass of [], an empty array is a FAILURE, not a pass — code 1, failed 1\n' +
+    `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject ([], an empty array) — ["pass is not a boolean — verdict [A] a row with an unreadable field carries object []. Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+    "PASS [L] a pass of the string 'false' is a FAILURE, not a pass — code 1, failed 1\n" +
+    `PASS [L] and the row is named as a TYPE defect, not left looking like a broken subject (the string 'false') — ["pass is not a boolean — verdict [A] a row with an unreadable field carries string \\"false\\". Counted as a FAILURE: an unreadable verdict is not a pass. Fix the verdict's type; this row says nothing about the subject either way."]\n` +
+    'PASS [L] KN: a falsy non-boolean (undefined) was already code 1 and is STILL code 1 — code 1, failed 1\n' +
+    'PASS [L] KN: a falsy non-boolean (0) was already code 1 and is STILL code 1 — code 1, failed 1\n' +
+    'PASS [L] an unreadable pass beside a real break names BOTH rows, not just the break — code 1, failed A,B\n' +
+    'PASS [L] an unreadable pass dominates a near-miss kind, and the floor language still applies — code 1 :: "1 of 2 regression check(s) FAILED — and 2 is a floor, not th"\n' +
+    "PASS [L] a FAILING row tagged kind: ['regression'] no longer summarises as exit 0 — code 1, failed 1\n" +
+    'PASS [L] the unreadable kind is defaulted IN — the direction that keeps the failing row counted — ran=2\n' +
+    'PASS [L] a kind of 123 is summarised rather than thrown out of withinOneEdit — 1\n' +
+    'PASS [L] a kind of null is summarised rather than thrown out of withinOneEdit — 1\n' +
+    'PASS [L] a kind of {} is summarised rather than thrown out of withinOneEdit — 1\n' +
+    'PASS [L] a kind of true is summarised rather than thrown out of withinOneEdit — 1\n' +
+    'PASS [L] an unreadable kind on an otherwise-clean run refuses at 3 rather than printing "passed" — code 3 :: "INCONCLUSIVE — subject carries 1 `kind` value(s) t"\n' +
+    'PASS [L] and it does not borrow the near-miss prose, which says the rows LEFT the population — "INCONCLUSIVE — subject carries 1 `kind` value(s) that are not strings. Each was "\n' +
+    'PASS [L] the SKIP side is read by type too, and names both the bad field and the skip — code 3 :: ["skip [Z] needs a free port — kind is number 7, not a string. Counted as a \\"regression\\" skip, which is the safe direction; fix the field.","did not run: [Z] needs a free port"]\n' +
+    'PASS [M] a non-string regressionKind refuses at 3 instead of printing "All 1 regression checks passed" — code 3 :: "INCONCLUSIVE — subject was summarised against a `regressionKind`"\n' +
+    'PASS [M] and the reason names the field, its type, and what it did to the population — ["regressionKind is object [\\"regression\\"], not a string. Every count in this summary is an equality against that value, and an unreadable `kind` is defaulted to it — so rows tagged with a STRING kind have silently left the population while untagged rows were counted. No verdict below can be trusted either way."]\n' +
+    'PASS [M] the near-miss legs do not run against a non-string operand — no throw, no refusal text — "INCONCLUSIVE — subject was summarised against a "\n' +
+    'PASS [M] KN: an untagged FAILING row beside a non-string regressionKind is co'... 55920 more characters,
+  stderr: "fatal: invalid object name '1059b23c'.\n"
+}
+
+Node.js v26.5.0

@@ -1,0 +1,63 @@
+
+Round 259 — the extraction moved nothing, and closed the hole in the file it moved into
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+  [A0] PASS  the pre-move scanner was sliced whole out of HEAD — extent asserted, not assumed
+        5101 bytes, holding REGEX_MAY_OPEN_AFTER, regexLiteralEnd, stripSource and the Round 257 interp stack. My 257 drive had an extractor anchored on line numbers that my own repair moved; a short slice still parses and still runs, so the extent is checked here.
+
+── arm A: the move changed nothing, driven against the pre-move reader ───
+  [A1] PASS  the extracted scanner reads every module byte-identically to the pre-move one, in BOTH readings
+        214 modules × 2 readings = 428 comparisons, 0 differ. This is the control the consumers cannot be: they were green before the move too, and a branch changed in transit is only visible to a population that contains it.
+  [A2] PASS  the comparison in A1 can come out UNEQUAL — a one-line mutant of the pre-move text is caught
+        An identity-mutant of the pre-move scanner reads differently from the lib module, so A1's zero is a measurement and not two names for one function. This is the arm my own Round 257 §2 says I keep needing: the row where the instrument must fail.
+
+── arm B: the hole Theseus found in the file I was about to extract INTO ──
+  [B1] PASS  the PRE-move maskComments IS fooled by a regex body carrying an apostrophe — his finding reproduces
+        The negative direction first, because an arm that only checks the repair cannot tell a fixed defect from one that was never there. Pre-move reader leaves the comment standing in its code reading: true.
+  [B2] PASS  the POST-move maskComments is NOT fooled — the extraction closed it rather than moving it
+        Delegating to `stripSource` closes the hole because that reader models regex literals. Had I routed the other way — into `maskComments`, the module already sitting in `scripts/lib` and therefore the obvious target — three implementations would be two and the shared one would still be red on this input. That is Round 258 §2, and it is the whole reason the direction was measured before the move.
+  [B3] PASS  delete the regex line and the pre-move reader agrees again — the regex is the cause
+        Theseus's arm C4 direction, re-derived here: with the regex literal removed, both readers mask the comment. So B1 is about the regex body and not about some other difference between the fixtures.
+
+── arm C: length preservation, over the population rather than a fixture ──
+  [C1] PASS  maskComments is length- and line-preserving on every module in the population
+        214 modules, 0 length mismatches, 0 line-count mismatches. Theseus's arm A2 named this as the property that is load-bearing and that only ONE of the three readers had: every consumer locates a site in the masked text and slices it out of the ORIGINAL, so a reader that deleted comment bytes would be off by the length of every preceding comment — silently, and further off the deeper into the file you read. "They all mask comments" is exactly the summary that hides it.
+
+── arm D: the census — did any verdict actually move? ────────────────────
+  [D1] PASS  no numeric constant in the shipped product reads differently pre- and post-extraction
+        77 product files, 86 constant reads compared (a throw is a verdict and is compared as one), 0 flips.
+  [D2] MEAS  how much of the masked text moved at all — reported, and NOT a defect count
+        39 of 77 product files mask differently under the new reader. Theseus and I agreed in 258 §5 not to quote this class of number as a defect count in either direction: every regex body in the corpus changes side by design. The honest headline is D1, and it is ZERO — so the C2 hole was **latent in `packages/`, not firing**, the same shape Round 255's own census had and stated. What it fires on is `scripts/`, where the shape Theseus minted is live in `verify-filler-constraints.mjs`.
+        e.g. masked text differs: packages/client/src/App.tsx; masked text differs: packages/client/src/components/ChannelSettings.tsx; masked text differs: packages/client/src/components/EntityManager.tsx
+
+── arm E: the narrowing, asserted rather than argued ─────────────────────
+  [E1] PASS  an escape pair inside a string is blanked — the narrowing is real, and stated
+        The new reader emits two spaces for `\'` where the old one emitted the pair verbatim. Named in the doc comment because a difference you did not write down is a difference someone later finds by being wrong about it.
+  [E2] PASS  the narrowing cannot suppress a real declaration — the read still lands
+        A declaration cannot carry a backslash in `const <name> =`, so blanking escape pairs cannot reach one. 42, as before.
+  [E3] PASS  a declaration inside a regex BODY is correctly not a declaration — the old reader saw two
+        Post: reads 7. Pre: throws (it counted the regex body as a second site). This is a throw-to-correct-read flip, which is the direction that matters — the old reader refused a file it could have read. It is not in D1's flip count because no shipped product file has this shape; that is the difference between latent and absent, and only the census can tell them apart.
+
+── arm G: what the census found — an offset derived from the wrong text ──
+  [G1] PASS  the tail-derived offset DOES land on the wrong character — the defect is reconstructed, not asserted
+        Running the pre-repair arithmetic over the new masked text yields "/" for an initialiser the source spells `/[\w./-]+\.\w{1,10}/`. The negative direction first: if this row ever passes trivially the repair below is guarding nothing.
+  [G2] PASS  the head-derived offset reads the initialiser the source actually spells
+        The refusal now quotes "/[\\w./-]+\\.\\w{1,10}/". Still a refusal — a regex is not a numeric and this module is right to say so — but it now refuses while quoting the file correctly.
+  [G3] PASS  the repair did not cost the ordinary case
+        9, and a multi-line initialiser still reads — the old `\s*` crossed newlines and the replacement skips whitespace in the original for the same reason. A repair that only fixes the case that motivated it is how the ordinary cases quietly break.
+
+── arm F: the count — three implementations is now two ───────────────────
+  [F1] PASS  probe-source-constants.mts no longer carries its own code/comment state machine
+        The module imports the shared reader and its `maskComments` is a delegation. A census of maskers now finds ONE, in `scripts/lib/strip-source.mjs`.
+  [F2] PASS  verify-tsx-guard.mjs no longer defines the scanner either — it imports it
+        The 213 checks run against the imported reader. Verified separately by running the verifier: PASS at the same 213, not a smaller number that would mean a limb had stopped being reached.
+  [F3] MEAS  the third reader is a consumer, not a copy — and what it was waiting for now exists
+        `assertionArgumentSpans` in `probe-round256-…mts` stays where it is. It answers question B ('which span is this call's argument list?'), which no masker answers; what it duplicated was the `quote` variable it inlined to get there — question A in a shape no census of maskers can see. Rule, his: **count the question, not the function.** His Round 258 §6 declined to repair it because the repair is downstream of this extraction and he would not inline a fourth copy to get there first. `scripts/lib/strip-source.mjs` is importable as of this round, so that item is unblocked and it is his.
+
+── arm Z: I left packages/ as I found it ────────────────────────────────
+  [Z1] PASS  packages/ is as this run found it — a before/after content fingerprint, not an emptiness claim
+        fingerprint identical across the whole run. The pre-move scanner is evaluated from a data: URL and the pre-move lib module from a copy under `.testdata/`, removed above — no file under `packages/` or `scripts/` is written at any point.
+  [Z2] MEAS  pre-existing state of the window — reported, NOT graded
+        git status --porcelain packages/ was empty when this run opened.
+
+All 17 regression checks passed.

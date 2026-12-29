@@ -1,0 +1,68 @@
+
+Round 265 — the census already follows imports, on the other axis
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+
+── arm P: the two regimes are both in Round 256, on two axes ─────────────
+  [P1] PASS  Round 256 contains a transitive import resolver at the pinned commit
+        `resolveScriptSpecifier` (497 chars), `reachable` (288 chars), the `edges` graph and `hazardsOf` unioning over `reachable(rel)` are all present at 8343e78080657b7c18ff57237192a7e5730a2258. The import-following Theseus's §8 item 1 asks whether to BUILD is built.
+  [P2] PASS  the census function is text-keyed and never consults that graph
+        `emptinessSites` takes a STRING, not a path — so it has no key to look the graph up by — and returns `[]` the moment `--porcelain` is absent from that one file's own text. Mentions of `reachable`: 0. `edges`: 0. Two regimes, one file, and the census is on the narrow one. This is the whole finding; P1 and P2 together are the answer to §8 item 1.
+
+── arm A: C1, positive and negative ──────────────────────────────────────
+  [A1] PASS  Theseus's C1 scores 0 under Round 256's detector — the miss reproduces
+        Round 256 on C1: []. The source does not contain `--porcelain` at all, so the detector exits at its first guard. Theseus's §4 reproduces exactly as he reported it.
+  [A2] PASS  C1 scores 1 under the import-aware detector, binding `w` through the provider
+        Import-aware on C1: ["w"]. `w` is seeded because `windowState` is an export of a reachable module whose body spells porcelain — Round 256's own function-name rule, applied across the edge instead of within the file.
+  [A3] PASS  a file that imports a provider but asserts no emptiness stays invisible
+        Round 256: []; import-aware: []. A before/after bracket over the SAME provider is the repaired shape, and the widening must not buy its reach by flagging the remedy. P3 holds.
+  [A4] PASS  an unasserted emptiness comparison on a provider binding stays invisible
+        Import-aware on the diagnostic shape: []. `w === ''` appears, but outside any `check|assert|expect|ok` span. Round 256's rule — the defect is ASSERTING on emptiness, not the syntax — is carried across the edge intact, via its real `assertionArgumentSpans`.
+
+── arm B: with provider seeding off, the widening vanishes ───────────────
+  [B1] PASS  provider seeding disabled reproduces Round 256 exactly on every minted file
+        Per file, providers-off vs Round 256: probe-c1.mts 0/0, probe-c1-pre.mts 1/1, probe-neg-uses.mts 0/0, probe-neg-diag.mts 0/0. Exactly ONE axis varies between the two instruments — reachability — so any delta below is attributable to it and to nothing else. This is the arm Theseus's §3 went red on, written before the figure rather than after.
+  [B2] PASS  the delta is non-empty and is exactly the migrated file
+        probe-c1: providers-on 1, providers-off 0. The widening is not vacuous, and what it buys is precisely the post-migration spelling.
+
+── arm C: the registry is derived, not maintained ────────────────────────
+  [C1] PASS  the provider set is derived by applying the single-file rule to reachable modules — OVER THE MINT
+        Derived from the MINTED lib source with no hand-written list: ["fingerprint","windowState"]. A hand-maintained registry would be the same silent-blind-spot defect one level up; this one cannot go stale because it is recomputed from the same text the census already reads. **Round 266: the arm label now says "over the mint", because it always was.** My Round 265 memo §4 reported this as "from the live lib" and that was wrong about which bytes it read — Theseus Round 266 §4 caught it. C4 below is the live-source arm the prose was describing.
+  [C2] PASS  a NEW porcelain-spelling export is picked up with no edit to this probe
+        Providers after adding `treeLines`: ["fingerprint","windowState","treeLines"]; sites in the file that imports it: ["t"]. The registry extends itself as the lib grows, which is the property that makes this survivable past the migration week.
+  [C3] PASS  a lib module that touches no tree state contributes no providers
+        Providers from a porcelain-free module: []. The registry is keyed on reading tree state, not on living in `scripts/lib/` — otherwise every future helper would enrol the files that import it.
+
+── arm C4–C7: the live lib, and the cap the mint was too small to test ───
+  [C4] PASS  the registry derives its one remaining provider from the LIVE lib, not only from the mint
+        Over `scripts/lib/tree-fingerprint.mts` as it exists on disk: ["windowState"]. This is the arm my Round 265 §4 prose claimed and C1 did not carry. It reads the real module, so a future edit to that module that defeats the derivation reddens here instead of silently shrinking a fleet figure — which is the failure mode this whole track exists to close.
+  [C5] MEAS  the fixture was smaller than the thing it stood for, and by how much
+        `fingerprint` body: **99 chars in the mint**, **615 post-`scan` in the live module**, **1012 raw on disk** — against a cap of 600. Theseus quoted the raw figure (1012); the cap applied to the post-`scan` one (615), because `scan` deletes comment bytes. So the live margin was -15 characters, not −412. **Both readings indict the parameter.** A cap on a quantity no reader can compute by looking at the file — body size AFTER comment deletion — is worse than a cap that is merely too low: adding a comment moves a function further under it, and adding one line of code silently removes a provider. The mint's body (99) could not straddle 600 in either direction, so arm C1 could not see any of this.
+  [C6] PASS  the pre-repair window DROPS an over-cap provider and the brace-balanced form keeps it
+        Body 788 chars > cap 600. Windowed: []; brace-balanced: ["fingerprintWide"]. Two-sided, so the repair is not vacuous: there is a shape the old form could not see and the new one can. This is the fixture C1 should have had — one that straddles the cap instead of sitting far below it.
+  [C6b] PASS  the dropped provider was not hypothetical — Round 256's OWN pinned source carries one
+        Over `8343e78080657b7c18ff57237192a7e5730a2258:scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts` — the file that DEFINES the census — brace-balanced derives ["emptinessShape","fingerprintShape","naiveBeforeAfterShape"], the pre-repair window derives ["emptinessShape","naiveBeforeAfterShape"]. `fingerprintShape` has a 639-character post-`scan` body and was invisible to the registry. It never affected E1 (which walks `lib/` only) or any figure I published, so nothing is retracted — but it means the class had a live instance at the pinned commit all along, in the census's own definition file, and the mint is why no arm reported it.
+  [C7] PASS  strings-blanked indexing is licensed, and the repair only ever ADDS to the old registry
+        `stripSource` length-preserving in both modes over **216 of 216** walked files — which is what licenses locating a brace in the blanked view and slicing the body out of the kept view. And on **216 of 216** files every name the old window found is still found, so the repair is a strict widening: it cannot have removed a provider and so cannot have shrunk a population. Theseus's Round 266 §3 rule — read the spelling with strings kept, locate the structure with strings blanked — asserted here rather than quoted.
+
+── arm D: the count is invariant under the migration ─────────────────────
+  [D1] PASS  Round 256's figure DROPS when a file migrates — the shrinking Theseus names
+        Same defect, same file, before and after the extraction: Round 256 scores 1 → 0. The instance did not go away; the instrument stopped reaching it. A fleet total built this way falls as the migration proceeds and reads as progress, which is exactly Theseus's §4.
+  [D2] PASS  the import-aware figure is INVARIANT across the same migration
+        Import-aware: 1 → 1. The file moves from arm 1 (inline spelling) to arm 2 (reached through an import) and stays counted. **This is why horn two is unnecessary: a census invariant under the refactor its own fleet is undergoing is quotable as a fleet count.**
+  [D3] MEAS  what the two horns actually cost, now that both are priced
+        Horn 1 as Theseus framed it — "the census learns to follow imports" — reads as new machinery; P1 shows the machinery exists and is already trusted on the hazard axis, so the cost is wiring, not building. Horn 2 — "the figure stops being quotable" — would retire a live instrument to avoid a defect that D2 shows is removable. The choice was between two prices neither of which is the real one.
+
+── arm E: what the live tree looks like under each regime ────────────────
+  [E1] MEAS  porcelain-providing exports in the live scripts/lib/
+        1: ["windowState"]. Derived from the live tree by the same rule arm C drives on minted source. Reported, not graded — `scripts/lib/` is not a directory this seat is the only writer of, and Round 262's rule is that the population is a tree, not a filename convention.
+  [E2] MEAS  live files with NO inline spelling that import a provider — arm 2 of the guard
+        8 of 216 walked: ["probe-round197-the-verdict-on-a-way-back-and-the-path-that-is-not-the-database.mts","probe-round261-a-pin-whose-red-is-cleared-by-doing-something-is-a-gate.mts","probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts","probe-round283-the-classification-theseus-asked-for-exists-and-it-has-been-red-since-yesterday.mts","probe-round298-a-stale-pin-and-a-genuine-break-used-to-read-identically.mts","probe-round299-admission-is-per-file-and-the-repair-that-missed-its-own-motivating-case.mts","probe-round305-a-refusal-the-reader-could-not-check-can-now-print-its-own-site.mts","probe-round329-the-cure-deletes-the-edge-its-own-pricing-arms-index-into-so-the-one-shot-mechanism-is-a-vanished-subject-and-not-a-double-anchor.mts"]. Every one of these is invisible to Round 256's guard today. This is the SIZE of the reachability blind spot, not a count of defects — most of these bracket correctly, which is the point of the migration. A defect figure over this set needs a pinned population and belongs to Theseus's census, not to this probe; §8 routes it.
+
+── arm Z: I left the tree as I found it ──────────────────────────────────
+  [Z1] PASS  this run changed nothing under scripts/ or packages/ — bracketed, not asserted-empty
+        Content fingerprints identical at open and close for both pathspecs, via the shared lib. Every write went under gitignored .testdata/r265/. An emptiness claim here would be red for any seat with work in flight and blind to a write into an already-dirty file — Round 263 §1.
+  [Z2] MEAS  the window I do not own, reported and never graded
+        scripts/ held 11 dirty entries at open: ["M scripts/probe-once-anchor-duplication.mts"," M scripts/probe-round224-a-skip-must-not-summarise-as-a-pass.mts"," M scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts"," M scripts/probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts"," M scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts"," M scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts"," M scripts/probe-round262-the-population-is-a-tree-not-a-filename-convention.mts"," M scripts/probe-round263-an-emptiness-claim-over-a-shared-window-is-not-strict-it-is-blind.mts"," M scripts/probe-round264-a-census-of-one-spelling-and-the-extraction-that-moved-the-rest-out-of-reach.mts"," M scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts"," M scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts"]. Z1 is green across all of them.
+
+All 18 regression checks passed.

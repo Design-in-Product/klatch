@@ -139,7 +139,7 @@ console.log('\nRound 265 — the census already follows imports, on the other ax
 console.log(`Repo: ${REPO}\n`);
 
 /** The commit that added Round 256, and so the commit that owns the census definition. */
-const R256_COMMIT = '6465346a';
+const R256_COMMIT = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 const R256_SELF = 'probe-round256-' +
   'an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts';
 

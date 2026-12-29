@@ -1,0 +1,48 @@
+[ok] A1  parseLiteral round-trips a plain single-quoted literal
+[ok] A2  parseLiteral refuses a template literal carrying interpolation, rather than guessing
+[ok] A3  occ counts a known-2 toy string as 2 and a known-1 toy string as 1
+[ok] A4  literalDecls finds a pure one-line literal and skips a derived (non-literal) RHS
+[ok] B1  at least one scripts/probe-*.mts file defines the once() mutation helper — a leg that cannot see its own population must not score clean
+[MEAS] B1  3 file(s) define the once() helper: probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts, probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts
+[ok] B2  no scripts/probe-*.mjs file declares the once() helper (typed or untyped) — if this ever flags, the .mjs arm removed from the population filter above needs to come back
+[MEAS] B2  0 probe-*.mjs file(s) declare the once() helper
+[ok] C1  every file in the live population has at least one once()-consumed literal declaration findable by the walker (sanity that it reaches real anchors, not an assertion of zero risk)
+[ok] D1  at the pinned KP rev (9ef0c101), C_SWEEP is among the once()-consumed literal declarations the screen flags, with its value occurring twice in its own file — the anchor that actually threw (other flags at this rev are the standing boilerplate-echo class named in Section F, not asserted away here, since D1 is about C_SWEEP specifically)
+[ok] D2  at the pinned cure rev (8978f931), C_SWEEP is no longer a pure literal declaration at all — the cure moved it to a regex-derived value, which is why the screen reports no flag on it there (the matched negative is structural, not an occurrence count that happened to move; the unrelated boilerplate-echo flags persist at this rev too and are not the claim)
+[ok] E1  PLANT (parameter route, duplicated value) flags — this is the case K-once (narrow) cannot see and K-onceR was built to widen into
+[ok] E2  CTRL-unique (parameter route, unique value) does not flag — the matched negative on E1
+[ok] E3  CTRL-direct (direct route, duplicated value) flags — the direct route both keys agree on
+[ok] E4  allChains (Section G's enumerator, independent of consumedByOnce) finds exactly the one parameter route on PLANT — sanity that it is not vacuously empty on the same fixture consumedByOnce flags
+[ok] E5  allChains finds exactly the one direct route on CTRL-direct — sanity on the other route shape too
+[ok] E6  allChains finds BOTH routes on MULTI-ROUTE (two call sites reaching once() through the same parameter) — the known negative on E4/E5: without this, "exactly one" there could pass by allChains always capping at 1 rather than by there genuinely being one
+  LIVE FLAG [grandfathered]  probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts  R373_IMPORT_OUTCOME :216  occ=2
+      chain: once(… R373_IMPORT_OUTCOME …) :239
+  LIVE FLAG [grandfathered]  probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts  R373_IMPORT_SWEEP :217  occ=2
+      chain: once(… R373_IMPORT_SWEEP …) :240
+  LIVE FLAG [grandfathered]  probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts  R373_HERE :218  occ=2
+      chain: once(… R373_HERE …) :241
+  LIVE FLAG [grandfathered]  probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts  C_IMPORT_OUTCOME :428  occ=2
+      chain: once(… C_IMPORT_OUTCOME …) :448
+  LIVE FLAG [grandfathered]  probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts  C_IMPORT_SWEEP :429  occ=2
+      chain: once(… C_IMPORT_SWEEP …) :449
+  LIVE FLAG [grandfathered]  probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts  C_HERE :430  occ=2
+      chain: once(… C_HERE …) :450
+  LIVE FLAG [grandfathered]  probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts  A_OUTCOME :624  occ=2
+      chain: once(… A_OUTCOME …) :682
+  LIVE FLAG [grandfathered]  probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts  A_R225_READ :627  occ=2
+      chain: once(… A_R225_READ …) :686
+  LIVE FLAG [grandfathered]  probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts  A_SWEEP_READ :635  occ=2
+      chain: once(… A_SWEEP_READ …) :687
+[ok] F1  every live once()-consumed duplicate-value anchor across the 3-file population was already flagged, identically, at the baseline rev (78d0a54f) — no new one has landed since
+[MEAS] F1  9 live flag(s) · 9 grandfathered · 0 new
+[MEAS] F2  17 once()-consumed anchor(s) live · 8 at occ==1 (one duplicate away from flagging): probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts:R373_SANDBOX_DECL, probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts:C_SANDBOX, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:R374, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:R375, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:A_SWEPT, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:A_HERE, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:SB374, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:SB375
+[ok] G1  every live flag reaches once() by exactly one route, so the LIVE FLAG line's "chain:" names the only one — if this ever finds a flag with more than one route, the printed chain is no longer singular and needs widening to the full list (Daedalus's unit-465widen enumeration method)
+[MEAS] G1  9 live flag(s), every one exactly 1 route
+
+[MEAS] B1  3 file(s) define the once() helper: probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts, probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts
+[MEAS] B2  0 probe-*.mjs file(s) declare the once() helper
+[MEAS] F1  9 live flag(s) · 9 grandfathered · 0 new
+[MEAS] F2  17 once()-consumed anchor(s) live · 8 at occ==1 (one duplicate away from flagging): probe-round374-the-absence-check-has-no-control-and-the-drift-is-already-in-the-tree.mts:R373_SANDBOX_DECL, probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts:C_SANDBOX, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:R374, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:R375, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:A_SWEPT, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:A_HERE, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:SB374, probe-round377-the-cure-landed-on-the-two-reported-sites-and-the-mechanism-was-live-in-both-files.mts:SB375
+[MEAS] G1  9 live flag(s), every one exactly 1 route
+
+All 17 regression checks passed.

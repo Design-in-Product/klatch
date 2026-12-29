@@ -1,0 +1,27 @@
+
+Round 260 — a census pin has two axes, and the round number in a filename is not one of them
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+fatal: invalid object name '8cbd7ea5'.
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git show 8cbd7ea5:scripts/lib/probe-source-constants.mts
+fatal: invalid object name '8cbd7ea5'.
+
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at git (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:96:3)
+    at <anonymous> (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:149:20) {
+  status: 128,
+  signal: null,
+  output: [ null, '', "fatal: invalid object name '8cbd7ea5'.\n" ],
+  pid: 5361,
+  stdout: '',
+  stderr: "fatal: invalid object name '8cbd7ea5'.\n"
+}
+
+Node.js v26.5.0

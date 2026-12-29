@@ -75,9 +75,9 @@ const SELF = 'probe-round260-' +
   'a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts';
 
 /** The commit that ADDED Round 256's probe — the tree its census could see. Verified, not recalled. */
-const R256_COMMIT = '6465346a';
+const R256_COMMIT = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 /** The last commit before Round 259's extraction — where the pre-move `maskComments` still lives. */
-const PRE_MOVE_COMMIT = '8cbd7ea5';
+const PRE_MOVE_COMMIT = 'b7059f62f9cb1fb7c32b58dcb3b9457afa7e6bdc'; // Re-pinned unit-701, live translation of the rewritten-away `8cbd7ea5`.
 
 const results: ProbeVerdict[] = [];
 const skipped: Array<string | { label: string; kind?: string }> = [];
@@ -568,7 +568,7 @@ check('E3', 'the repair is a strict improvement on the flip Round 258 located, n
 // something that moves, and both hold right up until an ordinary later commit.
 console.log('\n§5 — the same defect in his probe, and it is a moving reference not a bad measurement\n');
 
-const R259_COMMIT = '27c5cac3';
+const R259_COMMIT = 'b3c582d9ba62562d5a06f38e09fd67c512f92eb5'; // Re-pinned unit-701, live translation of the rewritten-away `27c5cac3`.
 const atHead = git(['show', 'HEAD:scripts/verify-tsx-guard.mjs']);
 const atParent = git(['show', `${R259_COMMIT}~1:scripts/verify-tsx-guard.mjs`]);
 const headHas = /const stripSource/.test(atHead);

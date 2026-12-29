@@ -1,0 +1,46 @@
+
+Round 259 — the extraction moved nothing, and closed the hole in the file it moved into
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+fatal: invalid object name '27c5cac3~1'.
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git show 27c5cac3~1:scripts/verify-tsx-guard.mjs
+fatal: invalid object name '27c5cac3~1'.
+
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at git (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts:91:33)
+    at <anonymous> (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts:133:16)
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(41) [Uint8Array] [
+      102, 97, 116,  97, 108, 58,  32, 105, 110,
+      118, 97, 108, 105, 100, 32, 111,  98, 106,
+      101, 99, 116,  32, 110, 97, 109, 101,  32,
+       39, 50,  55,  99,  53, 99,  97,  99,  51,
+      126, 49,  39,  46,  10
+    ]
+  ],
+  pid: 5304,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(41) [Uint8Array] [
+    102, 97, 116,  97, 108, 58,  32, 105, 110,
+    118, 97, 108, 105, 100, 32, 111,  98, 106,
+    101, 99, 116,  32, 110, 97, 109, 101,  32,
+     39, 50,  55,  99,  53, 99,  97,  99,  51,
+    126, 49,  39,  46,  10
+  ]
+}
+
+Node.js v26.5.0

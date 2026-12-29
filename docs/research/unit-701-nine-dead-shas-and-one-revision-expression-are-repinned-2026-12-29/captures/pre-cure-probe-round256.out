@@ -1,0 +1,27 @@
+
+Round 256 — an emptiness assertion grades the operator; a sole-blocker ranking
+            cannot see a class that implies another
+Repo: /Users/xian/Development/klatch-worktrees/argus
+Scratch: /tmp/claude-501/klatch-round256-mZwtUc
+
+── arm A: an emptiness assertion grades dirt it did not cause ───────────
+  [A1] PASS  the CURRENT shape reddens on dirt the probe did not cause — the reported defect
+        A file written by someone else before the run makes "git status --porcelain packages/ is empty" false: "?? packages/server/src/__tests__/". This is what Daedalus saw as 2 of 22 FAILED. Reproduced on minted state rather than quoted from his memo.
+  [A2] PASS  the REPAIRED shape is silent about pre-existing dirt when the run writes nothing
+        Identical fingerprint across a no-write window that contains someone else's untracked file. The invariant asserted is "I left it as I found it", which is true, where "it is empty" is false about the same tree.
+  [A3] PASS  the REPAIRED shape still catches a real violation — a file the run itself introduced
+        After the window writes packages/server/src/leaked.ts the fingerprint differs from the one taken at window open. The repair narrows WHO is graded; it does not weaken WHAT is caught.
+
+── arm B: porcelain names paths, not contents ───────────────────────────
+  [B1] PASS  THE HOLE — the remedy as literally stated reports "unmoved" about a tree it rewrote
+        Before and after porcelain are byte-identical ("M packages/server/src/index.ts\n?? packages/server/src/scratch.ts") across a window that changed the contents of one tracked and one untracked file in the pathspec. A before/after comparison of porcelain alone is blind to every change that does not move a status letter — and its blind spot is conditioned on pre-existing dirt, which is the exact state the repair was designed for.
+  [B2] PASS  the content-carrying fingerprint catches what B1 misses
+        Same window, same two writes: the fingerprint differs. The tracked change is carried by the git-diff component, the untracked change by the per-file sha256.
+  [B3] PASS  the untracked channel alone is two-sided — an untracked-only content change is caught
+        With no tracked modification at all (git diff HEAD is empty, so the diff channel contributes nothing), changing an untracked file's bytes still moves the fingerprint. Porcelain for this repo reads "?? packages/server/src/scratch.ts" at both ends.
+  [B4] PASS  the tracked channel alone is two-sided — a tracked content change under an unchanged " M" is caught
+        No untracked file exists in this fixture, so the untracked channel contributes nothing; the git-diff channel alone moves the fingerprint while porcelain reads "M packages/server/src/index.ts" at both ends.
+  [B5] PASS  CONTROL — the fingerprint is stable across two calls with no write between them
+        Taken twice over a dirty tree with nothing changed in between: identical. Without this, A2 and B5 would be the only evidence the function is not simply always-equal or always-different, and A2 could pass for the wrong reason.
+
+── arm C: the population, from probe-round246 run live ──────────────────

@@ -99,11 +99,11 @@ const zWindowAtOpen = windowState(REPO, 'scripts/');
 console.log('\nRound 264 — a census of one spelling, and the extraction that moved the rest out of reach');
 console.log(`Repo: ${REPO}\n`);
 
-const R256_COMMIT = '6465346a';
+const R256_COMMIT = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 const R256_SELF = 'probe-round256-' +
   'an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts';
 /** `origin/main` at this fire's open. A literal SHA, never `HEAD` — Round 263 §5(c). */
-const CENSUS_COMMIT = 'c4bd5307';
+const CENSUS_COMMIT = '0afadc2e03ca76580275afbe48c8d67f49bc797f'; // Re-pinned unit-701, live translation of the rewritten-away `c4bd5307` — confirmed against this file's own author's same-session dated log line (docs/logs/2026-09-24-1047-theseus-opus-log.md:125).
 
 const WORK = path.join(REPO, '.testdata', 'r264');
 fs.rmSync(WORK, { recursive: true, force: true });

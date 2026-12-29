@@ -1,0 +1,21 @@
+
+Round 263 — an emptiness claim over a shared window is not strict, it is blind
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+node:fs:1484
+  return binding.rmSync(getValidatedPath(path), opts.maxRetries, opts.recursive, opts.retryDelay);
+                 ^
+
+Error: ENOTEMPTY, Directory not empty: /Users/xian/Development/klatch-worktrees/argus/.testdata/r263/sandbox '/Users/xian/Development/klatch-worktrees/argus/.testdata/r263/sandbox'
+    at Object.rmSync (node:fs:1484:18)
+    at <anonymous> (/Users/xian/Development/klatch-worktrees/argus/scripts/probe-round263-an-emptiness-claim-over-a-shared-window-is-not-strict-it-is-blind.mts:114:4)
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: 66,
+  code: 'ENOTEMPTY',
+  path: '/Users/xian/Development/klatch-worktrees/argus/.testdata/r263/sandbox',
+  syscall: 'rm'
+}
+
+Node.js v26.5.0

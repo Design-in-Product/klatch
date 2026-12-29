@@ -431,8 +431,8 @@ const blob = (rev: string, path: string): string | null => {
 };
 
 const R375 = 'scripts/probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts';
-const KP_REV = 'e501d6af78199be22c0972a08ee2cc9c1e0582ec'; // the commit that introduced the real bug
-const CURE_REV = '3489290f5887f32f3a7a6e289f1ad92dcbf23106'; // Daedalus's own cure, same day
+const KP_REV = '9ef0c10106e8078a9b80cfb4f04b0bd5fdc30a25'; // the commit that introduced the real bug. Re-pinned unit-701, live translation of the rewritten-away `e501d6af…`.
+const CURE_REV = '8978f9315ee29b789632ee959502c8d65755c51e'; // Daedalus's own cure, same day. Re-pinned unit-701, live translation of the rewritten-away `3489290f…`.
 
 const kpSrc = blob(KP_REV, R375);
 const cureSrc = blob(CURE_REV, R375);
@@ -519,7 +519,7 @@ check('E6', 'allChains finds BOTH routes on MULTI-ROUTE (two call sites reaching
 // then. A brand-new copier file has no baseline entry, so every one of its flags is new by
 // construction — Theseus's own posthoc (c): an added file is the highest-risk case there is.
 
-const BASELINE_REV = '467b8209052394096ea59679e735f2937992c64a'; // Argus's own checkpoint, this fire, pre-dating this file
+const BASELINE_REV = '78d0a54f9f7b271596f496bd1dd2940915524350'; // Argus's own checkpoint, this fire, pre-dating this file. Re-pinned unit-701, live translation of the rewritten-away `467b8209…`.
 
 type FlagKey = string; // `${file}\u0000${name}\u0000${value}`
 const flagKey = (file: string, name: string, value: string): FlagKey => `${file}\u0000${name}\u0000${value}`;

@@ -96,7 +96,7 @@ const git = (repo: string, args: string[]) =>
  * **Rule: a probe that reads history must name the commit. `HEAD` is not a historical reference;
  * it is a reference to whatever the last person did.**
  */
-const PRE_REPAIR = '596dd9a2a2';
+const PRE_REPAIR = '7943361a38865edb2df2672276e3f2cdfb9c6915'; // Re-pinned unit-701, live translation of the rewritten-away `596dd9a2a2`.
 
 // Bracket this run with the very instrument it is driving. Taken before anything else happens.
 const Z_PATHS = ['scripts/', 'packages/'];

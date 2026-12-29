@@ -1311,7 +1311,7 @@ function oldTurncountTail(rs: ProbeVerdict[]): { code: number; line: string } {
 // directory (it imports nothing, so the file IS the module) and driven in a child process, so no
 // path inside the repo is written and the sweep's git reading is untouched.
 {
-  const PRE_CURE_REV = '1059b23c'; // Theseus's Round 360 lib — the commit this arm is the pin for.
+  const PRE_CURE_REV = 'dfae9f2e2a845fb11296f4fa729b80e97a723142'; // Theseus's Round 360 lib — the commit this arm is the pin for. Re-pinned unit-701 (the short sha this named was rewritten away; this is the live translation).
   const HATCH = ['C1 — no untracked, gitignored repo-root backup is present on this tree'];
   const S = (o: Record<string, unknown>) =>
     summarise({ probeName: 'subject', ...o } as unknown as Parameters<typeof summarise>[0]);

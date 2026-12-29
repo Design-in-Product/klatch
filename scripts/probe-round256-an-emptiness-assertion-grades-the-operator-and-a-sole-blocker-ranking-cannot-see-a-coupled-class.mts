@@ -1362,7 +1362,7 @@ meas('E7', 'APPLIED (Round 268) — the mask split is installed in the published
 // ARM E8 — the application cannot move a pinned figure, and that is asserted not assumed
 // ─────────────────────────────────────────────────────────────────────────────
 
-const R256_PIN = '6465346a';
+const R256_PIN = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 const consumers = files.filter((rel) => rel !== SELF && MASK(liveFleet.read(rel)).includes('probe-round256-'));
 const consumerReads = consumers.map((rel) => {
   const src = MASK(liveFleet.read(rel));

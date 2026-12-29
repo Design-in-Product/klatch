@@ -98,7 +98,7 @@ const scriptsWindowAtOpen = windowState(REPO, 'scripts/');
 console.log(`\nRound 262 — the population is a tree, not a filename convention`);
 console.log(`Repo: ${REPO}\n`);
 
-const R256_COMMIT = '6465346a';
+const R256_COMMIT = '8343e78080657b7c18ff57237192a7e5730a2258'; // Re-pinned unit-701, live translation of the rewritten-away `6465346a`.
 const R256_SELF = 'probe-round256-' +
   'an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts';
 
@@ -369,8 +369,8 @@ const R261 = 'probe-round261-a-pin-whose-red-is-cleared-by-doing-something-is-a-
 // The finding is historical, so the witness is pinned to the commit where it was true, per
 // Daedalus's Round 263 §5(c): a probe that reads history must name the commit, because HEAD is not
 // a historical reference, it is a reference to whatever the last person did.
-const R261_DEFECTIVE_AT = '92f780da';   // the commit that shipped probe-round261 with the defect
-const R261_REPAIRED_AT = 'd645157c';    // Round 263, which repaired it to a bracketed fingerprint
+const R261_DEFECTIVE_AT = 'bc4dd77d901aa9ba62dd4bba88eaf81cb91ca2a9';   // the commit that shipped probe-round261 with the defect. Re-pinned unit-701, live translation of the rewritten-away `92f780da`.
+const R261_REPAIRED_AT = '7943361a38865edb2df2672276e3f2cdfb9c6915';    // Round 263, which repaired it to a bracketed fingerprint. Re-pinned unit-701, live translation of the rewritten-away `d645157c` — the same commit `PRE_REPAIR` names elsewhere.
 const r261Src = git(['show', `${R261_DEFECTIVE_AT}:scripts/${R261}`]);
 check('D1', 'Round 256\'s detector scored Round 261\'s probe CLEAN at 92f780da, and it was not clean',
   emptinessSitesR256(r261Src).length === 0 && assertedSitesR256(r261Src).length === 0

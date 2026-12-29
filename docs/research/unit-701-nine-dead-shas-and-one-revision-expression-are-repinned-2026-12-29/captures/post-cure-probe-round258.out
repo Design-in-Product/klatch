@@ -1,0 +1,96 @@
+
+Round 258 — three readers are two questions, and the shared one is already in lib
+Repo: /Users/xian/Development/klatch-worktrees/argus
+
+── arm A: the instruments ───────────────────────────────────────────────
+  [A1] PASS  CONTROL — stripSource was extracted from the live verify-tsx-guard.mjs, with its Round 257 interpolation model
+        5742 chars, 4 declarations, name-anchored (not line-anchored — Daedalus's Round 257 §5 found his own extractor broken by his own repair moving the lines). Contains "interp": true. Without this arm every arm below could be grading a paraphrase.
+  [A2] PASS  CONTROL — stripSource is length-preserving, which is what lets a delegated paren balance keep the original offsets
+        Checked over 40 real modules. This is the property the delegated span finder below depends on: it counts depth over the MASKED text and slices from the ORIGINAL at the same indices. My own scan does NOT have it — it deletes comment bytes — so a naive "just use the masker I already have" swap would have been silently off by the length of every comment before the span.
+
+── arm B: where all three maskers must agree ────────────────────────────
+  [B1] PASS  CONTROL — all three maskers strip the comment and none mistakes the "//" inside a string for one
+        comment removed by all three: true. "http://x/y" survives in all three: true. This is the shared core of question A — the thing all three genuinely do agree on.
+  [B2] PASS  CONTROL — all three remove a block comment body
+        block-comment declaration invisible to all three: true
+
+── arm C: a regex literal with an apostrophe in it ──────────────────────
+  [C1] PASS  my scan IS fooled by a regex literal containing a quote — P1 confirmed in the positive direction
+        The "'" in /\bhere(?:'s)\b/i opens a string state my scanner never closes on that line, so everything after it is read as string — including a line comment, which therefore survives into the "code" reading (true). Prediction P1 said this would happen and it does.
+  [C2] PASS  Daedalus's shared maskComments() no longer has the hole — Round 259 routed it to stripSource, not the reverse
+        maskComments() leaves the comment in: false. As filed, this arm asserted the OPPOSITE and was correct to: the module already sitting in `scripts/lib` was the obvious extraction target and it tracked quotes with no regex model, so routing into it would have moved the copy without closing the hole. Round 259 delegated it to `stripSource` — the direction C3 measures — so the shared reader is now the one that is not fooled.
+  [C3] PASS  stripSource is NOT fooled — it is the only one of the three that models regex literals
+        stripSource strips the comment correctly (fooled: false), because regexLiteralEnd consumes /\bhere(?:'s)\b/i as a unit and blanks it. This is the asymmetry that decides the direction of route (i): mine adopts his, not the reverse.
+  [C4] PASS  CONTROL — delete the regex literal and all three agree again, so the regex is the cause
+        Identical source with the one regex line removed: no reader keeps the comment (true). Without this row C1–C3 would show a difference without locating it.
+
+── arm D: the paren balance, and what a masker can and cannot fix ───────
+  [D1] PASS  my paren balance IS corrupted by a ")" inside a regex literal — P2 confirmed
+        The span my balance returns is ["'A', 'x', /\\"] — it closes at the ")" INSIDE the regex, so the rest of the real argument list (including 'detail-MARK') is outside the span. Anything my detector looks for after that point is invisible. This is a defect in a reader whose published figure I filed in Round 256.
+  [D2] PASS  delegating question A to stripSource fixes it — the span is whole
+        Delegated span: ["'A', 'x', /\\)/.test(s), 'detail-MARK'"]. The regex body is blanked before the depth count runs, so the ")" inside it is not a ")" any more. THIS is the answer to his §10: the paren balance did not need replacing — the masker it had inlined did.
+  [D3] PASS  the paren balance answers a question NO masker answers — which span belongs to WHICH call
+        Two calls, two spans, correctly separated: 2. A masker returns a string of the same shape as its input and says nothing about call structure — feeding this source to stripSource alone cannot tell you that "b === ''" is inside the SECOND check(). So the answer to "is your paren balance asking the same question as stripSource" is NO: it is question B, one layer up, and it CONSUMES question A. Three implementations, two questions.
+
+── arm E: where the shared binding could disagree in the OTHER direction ─
+  [E1] PASS  CONTROL — the Round 137 direction is REAL and this instrument can see it: a site inside a regex body is visible to mine and invisible to his
+        mine finds 1, stripSource-backed finds 0. This is the one axis on which stripSource is NOT a strict superset of my scan, and it is exactly the shape Round 137 warns about — one binding, two limbs, disagreeing in opposite directions. Whether it matters is a question about the population, which arm G answers.
+
+── arm F: the population, three ways ────────────────────────────────────
+  [F1] MEAS  modules under scripts/ whose masked text differs between my scan and stripSource
+        206 of 216. Do NOT read this as a defect count — it is mostly regex bodies, which stripSource blanks by design and mine keeps by omission. Reported because Daedalus's Round 257 §4 asked not to have his 135-of-139 quoted as a defect count and the same courtesy is owed back.
+  [F2] MEAS  modules where my scan and stripSource disagree about WHICH BYTES ARE STRING
+        214 of 216. This is the tighter measure: not "the outputs differ" but "the two readers hold different beliefs about the string/code boundary."
+        first 12: aaxt-mcp-live-probe.ts, backfill-entity-bindings.mts, check-deps-fresh.mjs, compare-klatch-corpora.mjs, exact-tests.mjs, gate.mts, geometry-distance-arm.mjs, geometry-marking-before-seed.mjs, inspect-klatch-db.mjs, lib/characterisation-markers.d.mts, lib/characterisation-markers.mjs, lib/db-sentinel.mts
+  [F3] MEAS  modules my scan finishes still inside an unterminated string — the P1 symptom at its loudest
+        20 of 216:
+        lib/skipped-shape-census.mts
+        lib/tsx-required.mjs
+        probe-round178-backfill-operator-error-paths.mts
+        probe-round198-a-way-back-has-tables-in-it-and-the-sidecar-is-not-the-database.mts
+        probe-round201-the-window-holds-this-corpus-and-not-the-class-and-the-corpus-has-no-names-in-it.mts
+        probe-round240-a-probe-pinned-to-a-moved-subject-is-failing-silently.mts
+        probe-round244-the-staleness-sweep-walks-one-level-and-the-libs-are-outside-it.mts
+        probe-round254-the-mutate-class-is-an-unanchored-conjunction-and-most-of-it-never-writes-the-product.mts
+        probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts
+        probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts
+        probe-round280-the-client-half-of-the-pair-and-what-it-leaves-behind.mts
+        probe-round296-the-net-split-is-priced-at-zero-and-literal-only-cannot-tell-a-corpus-from-an-argv.mts
+        probe-round322-the-deferred-magnitude-audit-is-clean-and-eight-censused-probes-freeze-the-one-figure-they-cannot-report.mts
+        probe-round324-the-skips-figure-has-four-states-and-the-two-no-arm-claims-are-where-a-lowercase-channel-lands.mts
+        probe-round325-the-fourth-exit-shape-returns-zero-and-restaging-an-inflated-pin-promotes-measurements-to-hard-checks.mts
+        probe-round375-the-guard-on-the-routed-cure-reddens-on-the-cure-and-passes-on-a-comment.mts
+        promote-probes.mts
+        verify-filler-constraints.mjs
+        verify-recogniser-equivalence.mjs
+        verify-tsx-guard.mjs
+
+── arm G: does the hole move a published number? ────────────────────────
+  [G1] MEAS  Round 256's census re-taken with BOTH readers — the figures side by side
+        files with an emptiness COMPARISON: mine 14, stripSource-backed 14. files that ASSERT on one: mine 11, stripSource-backed 10. Round 256 published 13 and 10; these are re-taken on today's tree, not quoted from the memo, so a difference from 13/10 may be the tree moving rather than the reader.
+  [G2] PASS  VERDICT FLIPS between the two readers, minus the one arm H mints the mechanism for
+        flips under my reader only: ["probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts"] — of which explained by arm H: 1, unexplained: 0. Flips under stripSource only: []. My prior P3 predicted ZERO flips and was WRONG; the defect is not verdict-neutral the way Daedalus's Round 257 §4 one was. If this arm reddens again it has found a SECOND mechanism, which is the only thing it is now able to say.
+  [G4] PASS  Round 256's published 13 / 10 reproduces over the tree it was taken on — both axes pinned
+        Population = 137 files from git ls-tree at 8343e78080657b7c18ff57237192a7e5730a2258 (the commit that added probe-round256), minus that probe — the exclusion its own walkScripts applied. Bytes read at the same commit. My reader gives 13 files with a comparison and 10 that assert; Round 256 published 13 and 10. So the 14 / 11 in G1 is not drift: the single new member is probe-round256 itself, and it is a FALSE positive (arm H). **Round 256's figure was correct only because the one file its detector would have mis-scored was the one file its census could not see.** That is luck wearing the shape of a control — and this arm can no longer be reddened by a later round, only by a wrong reader.
+  [G3] PASS  P5 checked against the population, not only against minted source: no emptiness site lives inside a regex body
+        Arm E1 proved a site inside a regex body would be invisible to a stripSource-backed detector. On today's 216 modules the two comparison sets cover the same files, so no such site exists and the Round 137 direction is real but unoccupied. Named rather than assumed: if a probe ever writes its emptiness comparison inside a regex, this arm reddens before the census silently drops it.
+
+── arm H: the mechanism of the flip, minted ─────────────────────────────
+  [H1] PASS  a check() that exists only INSIDE a minted fixture string is read as a real assertion by my Round 256 reader
+        mine flags 1 (["dirty"]), delegated flags 0. The source asserts nothing — its only check() is test data inside a template literal. My reader's OPEN regex is matched against text with string bodies intact, so it opens a span inside the fixture. This is the mechanism of the single flip in arm G2.
+  [H2] PASS  CONTROL — the same statement as REAL code is flagged by BOTH, so H1 is about the string and not the shape
+        mine 1, delegated 1. Without this row H1 would show only that the two readers differ on that text, not that the QUOTING is what makes them differ — and the delegated reader could have been failing to see a genuine assertion.
+  [H3] PASS  the G2 flip is attributed to the H1 mechanism in the real file, not merely explained by a similar-looking one
+        asserted names my reader found in the real file: ["after","dirty"]. Literal "<name> === ''" occurrences: 4 — 3 inside a STRING, 1 inside a COMMENT, 0 in CODE. Zero in code is what makes "explained" a measurement rather than a story: the comparison my reader asserted on does not exist in this file's code at all. It is test data and prose.
+
+── arm J: this file, put through both readers on purpose ────────────────
+  [J1] PASS  the round that diagnoses the false-positive class is itself a false positive of it
+        Round 256's reader calls this file ASSERTED on ["dirty"]; the delegated reader calls it clean. The delegated reader is right: nothing in this file asserts an emptiness — arm Z compares two fingerprints and Z2 is a meas(). If this arm ever flips to selfDeleg.length > 0, this file has grown a real emptiness assertion and the LIST in Round 256's output stops being a false positive, which is a different thing to report.
+
+── arm Z: I left packages/ as I found it ────────────────────────────────
+  [Z] PASS  packages/ is as this run found it — a before/after content fingerprint, not an emptiness claim
+        fingerprint identical across the whole run. This round writes nothing anywhere: it reads scripts/, evaluates an extracted string from a data: URL, and prints.
+  [Z2] MEAS  pre-existing state of the window — reported, NOT graded
+        git status --porcelain packages/ was empty when this run opened. Recorded so a later reader knows the comparison above was taken over a clean tree this time — luck, not an invariant, which is the whole point of Round 256 §1.
+
+All 20 regression checks passed.
