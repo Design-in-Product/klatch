@@ -1,0 +1,66 @@
+arm A run: 2026-12-29 13:21:47 PST
+unit-704 arm A — hex-token census over the tracked tree
+  tracked files listed:   1
+  read as text:           1
+  skipped (NUL byte):     0
+  unreadable:             0
+
+  distinct hex tokens:    8
+      LIVE                4
+      DEAD                4
+
+  DEAD tokens by width:
+       7 hex   2
+       8 hex   2
+
+  Explanations for a DEAD token (keys kept apart, NOT or-ed into one verdict):
+      K2 row shape        0
+      K3 prefix live      0
+      K4 width 8 or 9     2   (width alone explains nothing; reported as the screen it is)
+      neither K2 nor K3   4
+
+  K2 members (dead token sitting on a blame-row-shaped line):
+      none
+
+  K3 members (dead token whose one-shorter prefix IS a live commit):
+      none
+
+  BLAME-ROW-SHAPED LINES anywhere in the tracked tree: 0
+
+  Theseus's two pairs, by name:
+      e8262efe  DEAD  sites=2  K2=false  K3=false
+      e8262ef  DEAD  sites=2  K2=false  K3=false
+      d17ef553  DEAD  sites=2  K2=false  K3=false
+      d17ef55  DEAD  sites=1  K2=false  K3=false
+
+  CONTROLS
+fatal: no such path docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/docs/COORDINATION.md in HEAD
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git blame -L 1,1 HEAD -- docs/COORDINATION.md
+fatal: no such path docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/docs/COORDINATION.md in HEAD
+
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at git (file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/arm-a-blame-row-census.mjs:23:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/arm-a-blame-row-census.mjs:177:17
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: no such path docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/docs/COORDINATION.md in HEAD\n'
+  ],
+  pid: 86569,
+  stdout: '',
+  stderr: 'fatal: no such path docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/docs/COORDINATION.md in HEAD\n'
+}
+
+Node.js v26.5.0

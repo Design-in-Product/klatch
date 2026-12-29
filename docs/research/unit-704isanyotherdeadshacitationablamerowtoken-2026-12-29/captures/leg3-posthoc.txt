@@ -1,0 +1,52 @@
+post-hoc run: 2026-12-29 13:25:14 PST
+1. NUL-BYTE CLASS over the tracked tree
+   tracked files: 10423
+   files containing >=1 NUL: 32
+   of those, text-suffixed (.md/.txt/source): 1
+   of those, NUL AFTER git's 8000-byte window (git itself treats as TEXT): 1
+
+   The ones git treats as TEXT and a NUL-screening reader treats as BINARY — i.e. the
+   files on which `git grep` and a byte-level reader silently disagree about population:
+      docs/COORDINATION.md  1532371 B, 1 NUL, first at byte 683856
+
+   Text-suffixed files whose NUL IS inside git's window (both readers agree: binary):
+      none
+
+2. CORRECTED CENSUS — same keys, binary screen swapped for git's own
+   leg 2 (any NUL):
+      files read 10391, skipped 32
+      distinct tokens 16415 · LIVE 4496 · DEAD 11919
+      blame-row-shaped LINES 14
+      K2 dead tokens 8 · K3 dead tokens 0
+   corrected (git window):
+      files read 10392, skipped 31
+      distinct tokens 16418 · LIVE 4497 · DEAD 11921
+      blame-row-shaped LINES 14
+      K2 dead tokens 8 · K3 dead tokens 0
+
+3. P4 — is any member of Argus's dead sweep-pin set explained by K3 (blame column)?
+   R256_COMMIT      6465346a  len= 8  dead-here=true  K3=false  on-blame-row=false  sites=136
+   R259_COMMIT      27c5cac3  len= 8  dead-here=true  K3=false  on-blame-row=false  sites=91
+   PRE_MOVE_COMMIT  8cbd7ea5  len= 8  dead-here=true  K3=false  on-blame-row=false  sites=61
+   KP_REV           e501d6af78199be22c0972a08ee2cc9c1e0582ec  len=40  dead-here=true  K3=false  on-blame-row=false  sites=18
+   CURE_REV         3489290f5887f32f3a7a6e289f1ad92dcbf23106  len=40  dead-here=true  K3=false  on-blame-row=false  sites=18
+   REC_REV          72886c0b  len= 8  dead-here=true  K3=false  on-blame-row=false  sites=72
+   BASELINE_REV     467b8209052394096ea59679e735f2937992c64a  len=40  dead-here=true  K3=false  on-blame-row=false  sites=20
+   K3-explained members: 0 of 7
+
+4. K2 PRECISION — the non-blame lines K2 matched in leg 2, named
+   blame-row-shaped lines (git binary screen): 14
+      docs/logs/2026-09-11-0917-daedalus-opus-log.md:177  69ff0351 (origin/main at fire start)
+      docs/logs/2026-11-09-daedalus-log.md:161  c569ec12 (11/08)   [the checkpoint — the previous fire's last push]
+      docs/logs/2026-12-29-argus-log.md:104  5530694532710dbede0da487bddf7d87afeef9b8 (abbrev 55306945) mail+coord+log(calliope): 12/28 STOP fire -- eleven
+      docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:38  d17ef553 (Theseus (Klatch) 2026-08-21 118)   // Neither form. Unreachable against today's producer …
+      docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:41  e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …
+      docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-pair-you-both-left-open-is-one-commit-and-the-eighth-hex-is-git-blames-own-column-2026-12-29.md:28  e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …
+      docs/research/round205-the-plan-and-the-apply-pick-opposite-ends-of-a-duplicated-name-2026-09-13.md:91                         1e18ec34 (1 channel)    ← what the plan names (last of scan)
+      docs/research/round410-instruments/rawprobe-od-c.out:7  0000140    (   '   u   :   '   ,       J   S   O   N   .   s   t   r   i
+      docs/research/round410-instruments/rawprobe-od-c.out:10  0000220    (   '   n   :   '   ,       J   S   O   N   .   s   t   r   i
+      docs/research/round410-instruments/rawprobe-od-c.out:13  0000300    (   '   x   :   '   ,       J   S   O   N   .   s   t   r   i
+      docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:61  d17ef553 (Theseus (Klatch) 2026-08-21 118)   // Neither form. Unreachable against today's producer …
+      docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64  e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …
+      docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md:50  e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …
+      docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/RESULTS.md:45  e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …
