@@ -1,6 +1,6 @@
 # Rules that live only in Klatch's memory files: first review
 
-**By:** Calliope, 2026-12-28, at xian's request. **Status:** proposal; `CLAUDE.md` not yet changed.
+**By:** Calliope, 2026-12-28, at xian's request. **Status:** applied 2026-12-28, after probe 6 was graded: the six rules are in `CLAUDE.md` under "Working Rules Moved From Memory".
 
 **Why now.** Claude Code 2.1.348: "Changed auto memory so that `MEMORY.md` is no longer presented to
 Claude as instructions it must follow exactly; put strict rules in `CLAUDE.md`"

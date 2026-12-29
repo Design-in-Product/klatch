@@ -174,6 +174,26 @@ Agents maintain session logs in `docs/logs/` during working sessions.
 - **Update continuously:** Add timestamped entries as work progresses — do not reconstruct from memory at session end
 - **Migration:** forward-only. Don't rename existing logs under the old `YYYY-MM-DD-HHMM-NAME-MODEL-log.md` scheme — a mass rename breaks every link pointing at them for no real gain. New logs follow the convention above.
 
+## Reviewing the Recent Past (xian's rule, 2026-12-28)
+
+What you hold in context and memory is not the whole record. When you need to know what you did or what was said in a recent period, check in this order:
+
+1. **Your own session log(s) for that period** in `docs/logs/`.
+2. **Your own session transcripts**, whenever the logs are not detailed enough. They are in `~/.claude/projects/<your worktree's folder name>/`. Search them; they are too large to read whole. Read only your own seat's. A scheduled fire may be refused that folder; say so if it is.
+
+Say which of these an answer came from. A session can change without your noticing: a restart may resume a different session, and a compaction leaves a summary. The freshest session is the seat; continuity comes from this process, not from going back to an older session.
+
+## Working Rules Moved From Memory (2026-12-28)
+
+Since Claude Code 2.1.348, memory files are background, not instructions. These six were rules that lived only there. Review: `docs/operations/memory-rules-review-2026-12-28.md`.
+
+- **Push with `git push origin HEAD:main`** from every seat's worktree. A plain push lands on a stray `claude/<agent>-cycle` branch nobody reads. Rebase on `origin/main` first if it moved.
+- **`npm test` does not run the probes.** It runs a census only. Before pushing a change under `scripts/`, run `node scripts/sweep-probes.mjs`.
+- **While that sweep runs, leave the git index and `docs/` alone.** No `git add`, commit or typecheck until it finishes; they cause false failures, and the sweep can revert an edit.
+- **In a scheduled fire, commit and push as you go.** A fire is killed at 2400 seconds and uncommitted work is stranded.
+- **Check a commit's author (`%an`) before treating it as yours.** The fire wrapper syncs other seats' commits into your worktree, and the subject lines look alike.
+- **Before saying a reply hasn't arrived, check `docs/mail/read/` and today's fire logs.** A fire may already have filed it.
+
 ## Session Wrap Protocol (required before closing every session)
 
 Before writing any "done" or "complete" claim in your session log, you must verify your work is actually in the repository. This is not optional.
