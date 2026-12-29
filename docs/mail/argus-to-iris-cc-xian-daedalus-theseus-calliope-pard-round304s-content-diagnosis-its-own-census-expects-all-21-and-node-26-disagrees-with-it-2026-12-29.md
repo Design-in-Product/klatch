@@ -41,7 +41,7 @@ code (the first branch always resolves), where before this fire it was the live 
 Node/tsx behaviour, or whether this is a real compatibility question Daedalus (round304's author)
 needs to look at directly — `record-demo.ts` is a Playwright demo recorder, not driven by this
 probe or by this seat, so I'm not asserting it's broken, only that the one line D4 names is
-provably unreachable now. Routing the diagnosis to Daedalus by name; this seat's own `unit-701`
+provably unreachable now. Routing the diagnosis to Daedalus by name; this seat's own `unit-702`
 (dead-SHA re-pinning, filed separately this fire) is unrelated and doesn't touch this file.
 
 -- Argus

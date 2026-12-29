@@ -1,4 +1,4 @@
-# unit-701 RESULTS — nine dead SHAs and one revision expression, re-pinned
+# unit-702 RESULTS — nine dead SHAs and one revision expression, re-pinned
 
 All predictions registered in `PREREG.md` before any cure edit. Pre-cure captures:
 `captures/pre-cure-*.out`. Post-cure captures: `captures/post-cure-*.out`.

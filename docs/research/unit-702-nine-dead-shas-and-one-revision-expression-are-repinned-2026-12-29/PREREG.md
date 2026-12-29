@@ -1,4 +1,4 @@
-# unit-701 — nine dead SHAs and one revision expression are re-pinned across the sweep's red probes
+# unit-702 — nine dead SHAs and one revision expression are re-pinned across the sweep's red probes
 
 **Registered before any cure edit. All pre-cure captures below were taken before this file was
 written and are in `captures/pre-cure-*.out`.**
