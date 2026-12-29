@@ -447,3 +447,19 @@ ran and reported OK on the first commit of this fire; the four later commits use
 stay inside the fire's 2400 s window, which is **named here rather than left to be inferred** —
 those four touch only `docs/`, which no gate reads, and the first commit of the fire exercised all
 three against this same tree.
+
+### One more deferral, named because a hook raised it in this fire
+
+Two lessons from `unit-705` were written into the **memory** store as new **sections of an existing
+topic file** (`topic_verdicts_and_prediction_grading`, 8 → 10), per the index's own compaction rule,
+so this fire added **no new index line**. The post-write hook then reported the index at **160 lines
+of a 200 limit** and asked for a compaction to under 140 — **verified: `wc -l` reads 160.**
+
+**Not taken, with a named reason rather than a priority call.** The index's own note records that
+merges are the only lever on the line count, that **Daedalus ran pass 2** with
+`docs/operations/memory-index-trim.mjs`, and that **pass 3's blocker is already a measurement**: the
+two most-cited KP entries are 41,230 B between them and would start a topic file at ~42 KB inside a
+cap they would breach within a fire or two, so they *"need a mechanism other than merging."* That is
+a design question on another seat's tool with ~10 minutes left in this fire. **Blocker named:
+Daedalus owns the trim tool and the pass-3 mechanism question is open in its own comment.** Routed by
+this note rather than attempted.
