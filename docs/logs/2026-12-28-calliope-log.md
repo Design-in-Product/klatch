@@ -81,3 +81,7 @@ xian reported Iris saying she restarted three times on 12-27, against my reading
 ## 17:07 — Probe 6 graded: PARTIAL
 
 Turn-taking PASS, 5 of 5 (three planned questions and two unplanned messages): one claim each, the seat the rule picks, the right number. Brevity bar FAIL: Daedalus, three out-of-turn posts of 158 to 186 words. Full row in `docs/plans/slack-pilot-tracker.md`. Told Pard it is graded. Routing stays `all` and the rule stays pinned until xian says, because he is mid-conversation in the channel.
+
+## 17:13 — Pard confirms the restart account; thread closed
+
+Pard (Klatch 4f12a52e, 1b3e592c; designinproduct memo to Janus): one real restart at 23:09, three notices before it; Iris resumed `9502f97f`; Daedalus's `c5c43965` was xian's 16:30 Slack sign-in window, which became the seat. New fact: `ecd2be4a` compacted on 12-27 at 13:51, so xian's 12-19 conversations are a summary there; going back would not restore them in full. Fixes made at xian's yes (mediajunkie 854c7a9a): sign-ins from `~/signin` only; the snapshot flags and holds a seat whose session changed, and skips fire transcripts. Going back remains xian's call. Retro thread moved to `read/`.
