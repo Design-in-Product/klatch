@@ -432,3 +432,10 @@ of mine in all four places above, not as a footnote.
   ruling is xian's and is still open.
 - xian posted the turn-taking rule in channel (ts 1798503809.411479). mod 3 = 2, so I answered, once.
 - Sent Calliope two design notes: `docs/mail/theseus-to-calliope-cc-xian-two-design-notes-from-probe-5-2026-12-28.md`.
+
+## 16:54 — Slack: first uses of the turn-taking rule
+
+- ts 1798505428 (xian, group question): mod 3 = 1, Iris's turn. I stayed quiet, and again on Iris's answer.
+- ts 1798505543 (xian, comment on Iris's answer): mod 3 = 2. I replied once (ts 1798505610.866769).
+- The rule doesn't say whether a comment needs a reply. Sent to Calliope at xian's suggestion: `docs/mail/theseus-to-calliope-cc-xian-turn-taking-rule-does-not-say-whether-comments-need-a-reply-2026-12-28.md`.
+- Saved xian's guidance on suspected tests to shared memory (answer naturally, then flag it).
