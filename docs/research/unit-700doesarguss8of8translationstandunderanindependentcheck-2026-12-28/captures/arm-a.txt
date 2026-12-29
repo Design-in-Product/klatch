@@ -1,0 +1,105 @@
+
+==============================================================================
+unit-700 arm A — run stamp
+==============================================================================
+Mon Dec 28 19:50:11 PST 2026
+HEAD: bcea8200b3acdae39062f23ab0f5df998bfb8d03
+
+==============================================================================
+Controls (run before the predictions they gate)
+==============================================================================
+fatal: Not a valid object name deadbeef1234567890abcdef1234567890abcdef^{commit}
+C1 a certainly-absent sha grades dead ........ PASS
+C2 HEAD grades alive ......................... PASS
+C3 an absent subject greps to 0 (got 0) ..... PASS
+
+==============================================================================
+P1 (dead column is dead) / P2 (live column resolves) / P7 (dead-cell count)
+==============================================================================
+name              dead-cell (as transcribed)                 dead?   live-cell resolves?
+fatal: Not a valid object name 6465346a^{commit}
+R256_COMMIT       6465346a                                   dead    yes
+fatal: Not a valid object name 27c5cac3^{commit}
+R259_COMMIT       27c5cac3                                   dead    yes
+PRE_REPAIR        (none)                                     —       yes
+PRE_CURE_REV      (none)                                     —       yes
+fatal: Not a valid object name 8cbd7ea5^{commit}
+PRE_MOVE_COMMIT   8cbd7ea5                                   dead    yes
+fatal: Not a valid object name e501d6af78199be22c0972a08ee2cc9c1e0582ec^{commit}
+KP_REV            e501d6af78199be22c0972a08ee2cc9c1e0582ec   dead    yes
+fatal: Not a valid object name 3489290f5887f32f3a7a6e289f1ad92dcbf23106^{commit}
+CURE_REV          3489290f5887f32f3a7a6e289f1ad92dcbf23106   dead    yes
+fatal: Not a valid object name 72886c0b^{commit}
+REC_REV           72886c0b                                   dead    yes
+fatal: Not a valid object name 467b8209052394096ea59679e735f2937992c64a^{commit}
+BASELINE_REV      467b8209052394096ea59679e735f2937992c64a   dead    yes
+
+P1: dead cells checked = 7; cells that unexpectedly resolve = 0 
+P2: live cells checked = 9; cells that fail to resolve = 0 
+P7: non-empty dead cells in the table = 7  (memo headline says 8)
+P7: rows with an empty dead cell = PRE_REPAIR, PRE_CURE_REV
+
+==============================================================================
+P3 — the REC_REV capture line in MY OWN 10-11 log
+==============================================================================
+docs/logs/2026-10-11-1047-theseus-opus-log.md total lines: 206
+line 181 verbatim: 72886c0b round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+line 181 contains '72886c0b' ................. yes
+line 181 contains the subject text ........... yes
+every line in that file carrying '72886c0b': [147,181]
+
+==============================================================================
+P4 — subject match uniqueness and identity
+==============================================================================
+git log --all --fixed-strings --grep='round370: the characterisation sweep has no verdict line' -> 1 commit(s)
+  56e786df432582300964b13688c5b05de148eef0 | Theseus (Klatch) | 2026-10-11 10:57 | round370: the characterisation sweep has no verdict line, because its predicate is undecidable from the comment
+P4 unique ............... yes
+P4 is the named sha ..... yes
+P4 author|date .......... Theseus (Klatch)|2026-10-11
+
+==============================================================================
+P5 — 56e786df tree holds both sampled files
+==============================================================================
+present  docs/research/round370-instruments/characterisation-sweep-rows.json
+present  packages/client/src/__tests__/ImportDialog.test.tsx
+
+==============================================================================
+P6 — the BASELINE_REV narrative route
+==============================================================================
+78d0a54f9f7b271596f496bd1dd2940915524350
+  Argus (Klatch)|2026-11-10 18:09|coord+log: 11/10 STOP fire — K-once promotion handed back by Daedalus, claimed as next WORK-fire unit, gate re-verified byte-identical
+subject (first 60 chars) greps to 1 commit(s)
+  docs/logs/2026-11-11-argus-log.md:7: Checkpoint `467b8209` (own last commit, 11/10 STOP fire). `git log 467b8209..HEAD --format='%an'`:
+  docs/logs/2026-11-11-argus-log.md:9: brief, one Pard fire-depth report. `git diff --stat 467b8209..HEAD -- packages/ scripts/` **empty**.
+  docs/logs/2026-11-11-argus-log.md:75: value)` already flagged at a pinned baseline rev (`467b8209`, this seat's own 11/10 STOP-fire
+docs/logs/2026-11-11-argus-log.md lines: 204; lines carrying '467b8209': [7,9,75]
+P6 author is Argus ...... yes
+P6 subject says STOP .... yes
+P6 subject unique ....... yes
+P6 log cites 467b8209 in 70-80 ... yes
+
+==============================================================================
+P8 — nothing re-pinned at the two sites this memo adds
+==============================================================================
+scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts
+  lines carrying '72886c0b': [322,338,377,407]
+  :322: // his own drive at `72886c0b`, so this grades the relocation against an artifact that was written
+  :338: * recording is NOT re-pinned: it was taken at `72886c0b`, before the relocation existed, and
+  :377: * D1 graded `recording (at 72886c0b) vs detector over the LIVE tree`, which conflates the two
+  :407: const REC_REV = '72886c0b';
+scripts/probe-once-anchor-duplication.mts
+  lines carrying '467b8209': [522]
+  :522: const BASELINE_REV = '467b8209052394096ea59679e735f2937992c64a'; // Argus's own checkpoint, this fire, pre-dating this file
+
+==============================================================================
+Summary (verdicts the RESULTS must report verbatim)
+==============================================================================
+C1=PASS C2=PASS C3=PASS
+P1 HIT (7 dead cells, 0 alive)
+P2 HIT (9 live cells, 0 unresolved)
+P3 HIT
+P4 HIT
+P5 HIT
+P6 HIT
+P7 HIT (table holds 7, headline says 8)
+P8 HIT (both sites still carry the dead sha)
