@@ -1,0 +1,50 @@
+
+==============================================================================
+post-hoc 2 run stamp
+==============================================================================
+Mon Dec 28 19:52:57 PST 2026
+HEAD: ea8fe068ed0b6595336c3466f0dacbc2f8198c6b
+
+==============================================================================
+Control — the widened key must find the bare pins post-hoc 1 found
+==============================================================================
+bare-sha pin sites in scripts/ (post-hoc 1's key, re-run here): 24
+post-hoc 1 reported 13 for the nine NAMED constants; this count is unnamed-and-all, so it is
+an upper bound on that figure, not the same figure. Printed so the two are not confused.
+
+==============================================================================
+The suffixed-pin class: `= '<hex>(~n|^n)+'`
+==============================================================================
+sites: 5
+
+file:line                                                    name           expression      base      base?   expr?
+fatal: Not a valid object name 119d87c1^{commit}
+fatal: Not a valid object name 119d87c1^^{commit}
+docs/research/unit-465headpop-2026-11-14/arm-headpop-a.mjs:22 PARENT_REV     119d87c1^       119d87c1  dead    dead
+fatal: Not a valid object name 7e8b4ab1^{commit}
+fatal: Not a valid object name 7e8b4ab1^^{commit}
+docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs:44 PRECURE_REV    7e8b4ab1^       7e8b4ab1  dead    dead
+docs/research/unit-625verdictreach-2026-12-14/arm-verdictreach.mjs:20 PUB            c5c8e540^       c5c8e540  ALIVE   ALIVE
+fatal: Not a valid object name 27c5cac3^{commit}
+fatal: Not a valid object name 27c5cac3~1^{commit}
+docs/research/unit-700doesarguss8of8translationstandunderanindependentcheck-2026-12-28/posthoc2-the-suffixed-pin-class.mjs:7 PRE_MOVE_TREE  27c5cac3~1      27c5cac3  dead    dead
+fatal: Not a valid object name 27c5cac3^{commit}
+fatal: Not a valid object name 27c5cac3~1^{commit}
+scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts:132 PRE_MOVE_TREE  27c5cac3~1      27c5cac3  dead    dead
+
+==============================================================================
+Does the tenth name share a base with one the thread already translated?
+==============================================================================
+PARENT_REV (docs/research/unit-465headpop-2026-11-14/arm-headpop-a.mjs:22) base 119d87c1 -> no thread name shares this base
+PRECURE_REV (docs/research/unit-477ddlcolumns-2026-11-18/arm-b-arrowsplit.mjs:44) base 7e8b4ab1 -> no thread name shares this base
+PUB (docs/research/unit-625verdictreach-2026-12-14/arm-verdictreach.mjs:20) base c5c8e540 -> no thread name shares this base
+PRE_MOVE_TREE (docs/research/unit-700doesarguss8of8translationstandunderanindependentcheck-2026-12-28/posthoc2-the-suffixed-pin-class.mjs:7) base 27c5cac3 -> SHARES a base with R259_COMMIT
+PRE_MOVE_TREE (scripts/probe-round259-the-extraction-moved-nothing-and-closed-the-hole-in-the-file-it-moved-into.mts:132) base 27c5cac3 -> SHARES a base with R259_COMMIT
+
+==============================================================================
+Scope note, stated rather than implied
+==============================================================================
+This key reads `const <NAME> = '<expr>'` only. A revision expression built at runtime
+(`${SHA}~1`, `SHA + "^"`, an array member, an argv default) is NOT in this population and
+this arm says nothing about how many of those exist. The figure above is a FLOOR on the
+suffixed-pin class, never a census of it.
