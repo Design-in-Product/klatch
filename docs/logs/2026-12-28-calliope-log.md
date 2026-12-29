@@ -119,3 +119,7 @@ xian: add the compacted-seat test and the write-up to the list, and draft the wr
 ## 18:06 — xian confirmed the thread wake rule
 
 Both points: the seat he is replying to is the one that posted last in the thread, and a seat's reply wakes only the seats it names. Draft updated; Pard told.
+
+## 18:07 — xian closes the Slack work for today
+
+He sees the write-up as the first step in capturing the rules in a shareable, portable way, beyond this pilot's own methods; noted in the draft's "Still to write". Probe 7 waits on Pard's build. xian is turning to other projects.

@@ -122,3 +122,4 @@ The open product question is what Klatch is, if the room can be Slack.
 - The two **[to verify]** figures.
 - Daedalus's mapping of the pilot's requirements onto properties of a room (outline, section 5).
 - Each new probe, as it finishes.
+- **A portable statement of the rules** (xian, 2026-12-28): the write-up should carry the rules themselves in a form another team could adopt, apart from how this pilot implements them (the wake job, the tmux panes). Gather them in one section: when a seat speaks, how a thread ends, how to review the recent past, where strict rules live.
