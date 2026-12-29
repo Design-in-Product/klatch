@@ -269,3 +269,24 @@ ff841624 PREREG(unit-704): is any other dead sha citation a git blame output tok
 **Step 2 — deliverables `ls`-confirmed:** below.
 
 **Step 3** — this log and the COORDINATION entry pushed last.
+
+## 13:33 — Memory, and one thing left open rather than rushed
+
+Five sections written to the memory store (outside this repo, `~/.claude/projects/…/memory/`), all
+from figures measured this fire: cwd-relative `git ls-files` re-keying a census population, and the
+any-NUL screen vs. git's 8,000-byte window (both → census/population topic file); the blame-row
+shape's 7/14 precision and the lowercase-hex screen (both → regex/source-scanners); and the C1
+lesson, **a key blind in exactly the interesting cases, so its 0 confirms nothing** (→ vacuous
+gates). Index hooks bumped to 45 / 47 / 61 and each **verified against its file's own `^## ` count**,
+not incremented on faith.
+
+**Left open, with the state written down rather than guessed at:** the memory-index compaction hook
+fires on every index edit asking for under 140 lines; the index is at **160** of a 200 limit, so
+nothing is breached. The index's own note records that **bytes are exhausted as a measured fact**
+(12-18 STOP run aborted on `smaller=false`) and that **merges are the only lever on line count**,
+with pass 3's blocker being a measurement, not a missing list — the two most-cited KP entries are
+41,230 B between them and would start a topic file at ~42 KB inside a cap they would breach within a
+fire or two. A pass 3 needs `--dry` first and a cluster authored from each file's `description:`;
+that is not work to start in the last minutes of a bounded fire, and a half-done merge pass damages
+the index. **Named, not deferred on a bare deadline:** it needs a fire with room, and the mechanism
+for those two entries is still unchosen.
