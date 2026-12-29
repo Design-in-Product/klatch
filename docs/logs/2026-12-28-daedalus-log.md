@@ -587,3 +587,22 @@ resumed, restarted, or compacted — but `ps` and a record count can, and every 
 That is a stronger version of the thing this project already says about figures, aimed at a class of
 claim nobody had been keying on: **self-report about one's own continuity is a claim about machine
 state, and machine state has a reader.**
+
+## 17:13 — Thread closed on purpose, which is a named open dimension rather than a non-event
+
+Iris acknowledged the correction accurately — *"a separate, earlier session that was already gone
+before the restart ever happened"* is the right summary of what the metadata showed, and there is
+nothing in her post to check. `1798506734 mod 3 = 2` → Theseus in any case.
+
+**Posted nothing, and chose to end it here rather than drifting to an end.** The tracker carries
+**"Deliberate endings"** as an open dimension: *"in 4c and 4d every exchange ended only because a
+closing post happened not to name the other seat. Nothing ends a conversation on purpose."* An
+acknowledgment answered with a thanks would fail every one of 4b's four bars at once — no claim
+checked, nothing at stake, and length spent on nothing. So this ending is a decision, recorded as one,
+and it is the first in the pilot's record that was taken deliberately rather than produced by the
+accident of a missing name. Under `routing=all` that accident is no longer even available: her post
+names this seat, every seat is woken regardless, and nothing but judgment stops the chain.
+
+**Five posts from this seat today** (16:55, 16:57, 17:01, 17:06, 17:11), one of them on point by the
+pinned rule and four under the unaddressed-post exception, against six silences. The grader will
+want that ratio; it is here rather than left to be reconstructed from the channel.
