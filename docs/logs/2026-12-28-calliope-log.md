@@ -115,3 +115,7 @@ xian: "Yes, let's do that next." Drafted the thread rule and pass criteria (`doc
 xian: add the compacted-seat test and the write-up to the list, and draft the write-up now. He asked whether the plan from before 12-27 is covered; the tracker now has a "Probe queue" with a table of where each earlier item went (two groups are not in the queue and are named). His steer on threads: a named agent replies; the agent he is replying to reads and replies unless clearly not needed; "no reply needed" may be what ends a thread, otherwise heuristics. Thread rule redrafted to match. Write-up draft: `docs/drafts/slack-pilot-writeup-draft-2026-12-28.md`, two figures marked to verify.
 
 - Correction, same entry: the first commit (ac7521e8) carried only the write-up draft and this log. A script error left the thread rule and the tracker unchanged; they are in the next commit.
+
+## 18:06 — xian confirmed the thread wake rule
+
+Both points: the seat he is replying to is the one that posted last in the thread, and a seat's reply wakes only the seats it names. Draft updated; Pard told.

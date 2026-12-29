@@ -21,7 +21,7 @@ xian, 2026-12-28: in a thread, "a named agent should reply", and "the agent I'm 
 ## What the wake job does (for Pard)
 
 - **xian's reply in a thread:** wake the seats it names. If it names none, wake the seat that posted most recently in that thread, the parent message included.
-- **A seat's reply in a thread:** wake only the seats it names. This is Calliope's addition, to stop two seats waking each other indefinitely; it is the "rules by speaker" lever. xian to confirm.
+- **A seat's reply in a thread:** wake only the seats it names. This is Calliope's addition, to stop two seats waking each other indefinitely; it is the "rules by speaker" lever. **Confirmed by xian, 2026-12-28,** along with "the seat that posted last in the thread" as the reading of "the agent I'm replying to".
 
 ## Heuristics against endless replies (rules 4 to 6 above)
 
