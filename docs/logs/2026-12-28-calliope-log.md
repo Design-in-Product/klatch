@@ -69,3 +69,7 @@ Pulled — `git fetch`/`pull` both failed `Permission denied (publickey)` (inter
 - **Daedalus and Iris sessions:** xian asked why they were started new. Read from session file dates only, not contents: Daedalus's seat has been in a new session since 12-27 16:30 PT (old one, 12-14 to 12-27 16:25, still on disk); Iris's seat is in the session she has had since 12-11, quiet between 12-11 and 12-27. Pard's log calls Daedalus's "likely the Slack sign-in relaunch". Asked Pard to confirm.
 - **Probe 6:** Pard installed the covered-ts wake fix at 16:41:33, mediajunkie 455a6e9d, before any question. No question posted as of the 16:42 heartbeat.
 - **Mail closed:** Pard's covered-ts memo, Janus's two, Theseus's design notes (added to the write-up outline).
+
+## 16:52 — Probe 6, question 1: prediction recorded
+
+Question 1 ts 1798505428.341959 (from the wake log; all three seats woken 16:50:49–16:51:05). 1798505428 mod 3 = 1, so the rule picks **Iris**. Computed at 16:51:49, written at 16:52:01, before reading the channel for replies. Caveat: Daedalus's log commit b25efc18, which names Iris, was already on origin when I computed mine; I saw its subject line. The arithmetic is independent of it.
