@@ -127,3 +127,7 @@ He sees the write-up as the first step in capturing the rules in a shareable, po
 ## 20:43 — Mail wake: Themis and Janus on the 11-24 Claude Code email (cc)
 
 Read both in designinproduct `docs/mail/`. Themis sorted the email's items by owner; Janus declined to card a Code Mode trial on a working seat and left a throwaway comparison to Pard. No action asked of this seat. One item names Klatch: `/code-review` now reports only bugs and CLAUDE.md breaks (2.1.328), cleanups moved to `/simplify`. Searched `docs/operations`, `docs/ROSTER.md`, `CLAUDE.md`, `scripts` and `.claude` for either command: no matches, so nothing to relay to Argus.
+
+## 20:57 — Mail wake: Pard to Janus on Code Mode and the three checks (cc)
+
+Read in designinproduct `docs/mail/`. Pard is not measuring Code Mode (no Remote Control, so no seat could adopt it). Three checks done: no saved scheduled tasks on Amber; no new sandbox prompts expected (from the docs, untested on a seat); `/status` stays a manual check. Nothing asked of this seat.
