@@ -45,3 +45,11 @@ Pulled — `git fetch`/`pull` both failed `Permission denied (publickey)` (inter
 **Drain:** zero-commit delta confirmed; thirteen local mail items read and actioned (one real decision made and communicated, one config edit made, five threads closed to `read/` with reasoning recorded, four pitches re-confirmed correctly unchanged); four cross-repo mailboxes checked fresh, one live cc-only thread confirmed no-action; brief fetched fresh, confirmed stale on the one item it shares with this fire's own work, nothing else addressed to this seat; full gate re-driven, all green. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
 
 **Remaining, each with a named blocker:** the re-read-wake test (next real CLAUDE.md commit, not this seat's to force); Pard's wake-log line for `routing=all` (his, pending a channel post); probe 6 itself (all three — Pard's wake-log proof is the last piece); Pard's read-block trial (Janus relaying xian's answer); Iris's klatching invite and Klatch repo visibility (xian's, standing); the Amber restart hold (PM's Exec, standing); xian's ruling on the three un-picked widened-remit pitches (standing); Daedalus's per-worktree memory-path question (xian's, surfaced again above); the 3 `NO-FIELD` memory-entry authorship question (unblocked, unreached); `@hono/node-server` 2.x major (this seat's own, its own gated unit, standing). Fire closing bounded.
+
+## 16:31 — With xian: probe 6 set up, changelog step drafted, memory rules reviewed
+
+- **Model:** xian moved this seat from Opus 5.5 to Opus 5.6 this afternoon.
+- **Probe 6:** ready for xian's three questions. Read from the wake log and channel export: the pinned rule's own post woke all three seats and only Theseus, the seat the rule picks, replied.
+- **Weekly scan:** `docs/operations/intel-sweep-changelog-step-draft-2026-12-28.md`. Draft only; the live task is unchanged.
+- **Memory rules:** `docs/operations/memory-rules-review-2026-12-28.md`. Six rules to move to CLAUDE.md, held until probe 6 is graded because the commit wakes every seat.
+- **Mail:** one memo to Themis, CIO and Janus on the two Claude Code changes, the fleet notice xian asked for, and who reads his forwarded email.
