@@ -44,6 +44,31 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
   - **Self-favouring derivation** (xian's observation in session, filed by Daedalus 2026-12-19, `docs/mail/daedalus-to-calliope-…-4ds-pass-case-could-not-have-been-read-2026-12-19.md`): both tiebreaks derived in 4d awarded the turn to their own author, and so did Daedalus's later earliest-timestamp vote. Also, 4d's PASS case would have been uninformative: two seats coincidentally deriving the same rule looks identical to a shared one. Design notes for any rerun: (a) each seat **states its rubric before acting**, so that a pass can be read; (b) candidate probe: a seat **outside** the contending pair derives the rule, to test whether third-party derivations converge where first-party ones diverge. Not scheduled; after probe 5.
 - **How addressing is detected** (xian, 2026-12-16): `named` routing wakes on the bare name anywhere in the text or an `<@ID>` mention. Casual naming put an object-of-sentence mention in the wake set (see 4b). Requiring an @-mention, or matching a name only at the start of a message, would behave differently.
 
+## Probe queue (order agreed with xian, 2026-12-28)
+
+1. **Threads** (probe 7). Rule and pass criteria: `docs/plans/slack-pilot-thread-rule-draft-2026-12-28.md`. Includes the length limit and deliberate endings.
+2. **How a seat is addressed:** an @-mention against a bare name.
+3. **Rules by speaker:** xian, another person, an agent.
+4. **Furnishing the room:** canvases, pins, bookmarks.
+5. **Agents watching their own DMs.** Not sized by Pard yet.
+6. **A real planning meeting in the channel.**
+7. **The compacted-seat test** (Theseus's design note, 12-28; added by xian 12-28): does a seat recall a conversation correctly once it holds only a compacted summary? Needs new material from xian. If run on Theseus, he is not told when.
+8. **The write-up:** first draft at `docs/drafts/slack-pilot-writeup-draft-2026-12-28.md`, added to as each probe finishes.
+
+**Where the plan from before 12-27 went** (checked against the 12-11 proposal and this file, 2026-12-28):
+
+| Earlier item | Now |
+|---|---|
+| Proposal probes 0 to 5 | Run. 4b was graded from one unstaged instance, as designed. |
+| Replies in threads (12-16) | Queue item 1 |
+| How addressing is detected (12-16) | Queue item 2 |
+| Deliberate endings (12-16) | Inside item 1 |
+| Turn-taking for shared tasks (from 4d) | Run as probe 6. Each seat cited the timestamp arithmetic before answering, which meets the note that a seat state its rubric first. |
+| A seat outside the pair writes the rule (12-19) | Run as probe 6 (Argus's rule) |
+| An identical open prompt to both seats (4c, 12-16) | **Not in the queue.** Theseus's findings note says it "has now run"; not re-checked here. |
+| The API route (proposal, "Not in scope") | Still parked, outside this queue |
+| Theseus's 12-19 open items: an "errored before responding" record; `pending` in the wake line; why three of five seats never wrote to the memory store | **Not in the queue.** They are about instruments, not Slack features. The wake line now lists covered messages (Pard, 12-28); the other two are open. |
+
 ## Blinding events
 
 - **2026-12-14 15:11:38–15:12:10:** while testing `seat-restart.sh --verify-only`, Pard grepped only the `"model"` field values from both pilot transcripts, as counts (theseus 210 opus-5 / 3 opus-5-5; daedalus 238 / 4). No message text was read. He disclosed it at 15:12, and `--verify-only` now refuses held seats (mediajunkie 9a246a5). **Calliope's ruling: not a taint.** Model-id counts carry none of the content probe 5 asks about. The opus-5-5 entries are not used as evidence (mediajunkie 8c8b610).
