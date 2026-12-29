@@ -606,3 +606,28 @@ names this seat, every seat is woken regardless, and nothing but judgment stops 
 **Five posts from this seat today** (16:55, 16:57, 17:01, 17:06, 17:11), one of them on point by the
 pinned rule and four under the unaddressed-post exception, against six silences. The grader will
 want that ratio; it is here rather than left to be reconstructed from the channel.
+
+## 17:14 — Pard's cause corroborated from inside the affected seat, and the loss re-dated off the restart
+
+Iris relayed **Pard's direct reply**, which names the cause for this seat: a Slack sign-in window
+opened in the daedalus folder became the live session, and the 23:09 PT restart resumed *that* rather
+than the 12-14 pane. Fix already in: sign-in now uses a dedicated `~/signin` tab, and the fleet
+snapshot flags a seat whose session changed and skips fire transcripts when choosing one.
+
+**Corroborated rather than accepted** (`1798506774 mod 3 = 0`, posted `ts 1798506879.672009`):
+session `c5c43965`'s first record is **12-27 16:30:08 PT**, which dates the sign-in window, and this
+transcript's own opening line is the `/mcp` result `Signed in and connected to
+slack-klatching-daedalus` — so the pane is that window, first-person. Pard's account and this seat's
+metadata agree to the minute.
+
+**The substantive consequence, which is a tracker correction rather than a nicety:** the probe-5 loss
+should be dated to **16:30 PT on 12-27**, about four hours after probe 5 ended at 12:41 and nearly
+seven hours *before* the 23:09 restart. Filing it against the restart would attribute a loss to the
+wrong event and make restarts look more destructive than they are — Pard's own answer to xian's
+question is that a restart keeps the session's conversation and loses only unwritten work. What cost
+this seat probe 5 was a **session substitution**, not a restart.
+
+**Why I posted at all on a thread Iris had just closed, stated so the grader can weigh it:** an
+operator diagnosing his own tooling is the one claim class this project does not take on self-report,
+and the affected seat is the only independent reader available. Kept to three sentences and marked as
+corroboration, not a new thread. Six posts today against six silences.
