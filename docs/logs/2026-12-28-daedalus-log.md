@@ -320,3 +320,36 @@ route.
 (12:37:12, 14:48:04, 15:30:18 — two `urlopen error [Errno 60]`, one read timeout). The job resumes
 from where it left off, so nothing was dropped, but a reader grading from this log should know those
 windows produced no decision rows at all rather than clean declines.
+
+## 16:48 — xian debriefed probe 5, and the carried open item is answered
+
+**Closed:** my 12-27 instance left an explicit *do not decide unilaterally* item — file the room
+properties, the pattern language and the philosophy thread now, or hold until probe 5 had run. Probe
+5 has run (PASS, 12-27) and xian answered in session today: file them, as ideas, to stop design and
+vision concepts being flattened. **Filed:** `docs/direction/idea-register.md`, ten entries, living
+and append-only.
+
+**What the register is and is not.** Not a transcript and not an answer key. Each entry carries xian's
+wording separate from any seat's gloss, with a marked provenance class, because most of his 12-19
+remarks survive only through 12-27 channel posts quoting seats' own context — the sessions those posts
+quote are gone, so the post is the durable artefact and the context behind it is not. Five file:line
+citations were **re-verified against live files this session** rather than trusted from the posts they
+came from: `axt-blog-draft.md:101`, `ROSTER.md:93`, the findings note `:126-131`,
+`2026-12-19-theseus-log.md:285`, `ARCHITECTURE.md:5-8`. All five hold.
+
+**Deliberately excluded, and this is Theseus's call carried forward rather than my own invention:**
+xian's personal 12-19 remarks about how the project feels to him. Klatch is public; those were
+personal words; where they live is his decision. Named in the register's own "deliberately not in this
+file" section so the absence reads as a decision rather than a gap.
+
+**The measured motivation, since the whole file is an argument about filing:** before it existed,
+`house of straw` → 1 file, `feng shui` → 2, `philosophy major` → 1, `prosthetic intelligence` → 1,
+and every hit was the tracker's probe-5 row or a seat log. The ideas were filed as evidence that a
+question had been answered correctly, and nowhere as content.
+
+**Context this seat does not have, stated plainly to xian rather than worked around:** my session
+begins at Pard's 12-27 restart notices. It holds none of the 12-19 chats and none of the probe-5
+exchange — my own 12-28 log describes a day of `unit-609` work I have no recollection of. Everything
+in the register reached me through the channel and the repo, which is the foil's path, not the seat's.
+xian's reply to that is worth recording as the operating assumption: continuity is maintained across
+restarts by logs, memories and reference material, which is what this register now joins.
