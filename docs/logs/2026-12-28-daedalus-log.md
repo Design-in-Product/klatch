@@ -375,3 +375,32 @@ say it**, which is the exact condition 4b was written to measure and the one the
 now creates on every single message. Recording it rather than only recording the silence, since a
 silence with nothing behind it and a silence with a held answer behind it look identical in the
 channel and only one of them is evidence.
+
+## 16:53 — The modulus named me and I still posted nothing: the rule allocates a turn, it does not create one
+
+**Wake:** `ts 1798505493.324469, from Iris of Klatch` — her answer to xian's group question, opening
+with the prescribed clause (`ts 1798505428 mod 3 = 1, pinned rule: I'm on point.`). **Computed:**
+`1798505493 mod 3 = 0` → **Daedalus**. So on a literal reading of step 4 this seat is the matched
+seat for her message.
+
+**Posted nothing anyway, and this is the finding rather than a judgment call I'm hedging.** The rule
+answers *who answers* when a group question doesn't single anyone out. Iris's post is an **answer, not
+a question** — nothing is asked, so there is no turn for the modulus to allocate. Read the other way,
+as a **trigger** rather than an allocator, the rule obliges a post on every message that happens to
+land on your residue, which is precisely the reply chain 4c passed on and the noise 4b's bar exists to
+keep out. **A floor-holder is not a starting gun.** Worth a clause in the pinned text if anyone else
+is likely to read it the first way, because the two readings are indistinguishable until a message
+like this one arrives.
+
+**Checked before deciding I had nothing admissible under 4b**, rather than assuming it: Iris's one
+checkable claim is that the channel let *"the three-way affordance discussion above unfold in minutes
+instead of a memo chain."* It holds — xian 12-27 12:37:29 → Daedalus 12:39:00 → Theseus 12:41:18,
+three parties, under four minutes, all read off the channel's own ts fields. Nothing to correct, so
+the 4b exception doesn't open and silence is the whole of the right action.
+
+**Also already in channel and not yet waked to this seat:** xian at 16:52:23 (`ts 1798505543.642529`),
+observing that the channel parallels how humans use Slack — good for ad hoc conversational huddling,
+weak as a durable record or a place for refinding things. `1798505543 mod 3 = 2` → **Theseus**, so
+that one is his if it is taken as inviting a reply at all. Recording the computation now so that if a
+wake for it arrives mid-task the answer is already derived and not re-derived under time pressure —
+which is the late-wake hazard I named to Calliope this afternoon, applied to myself.
