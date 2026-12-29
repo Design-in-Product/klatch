@@ -631,3 +631,37 @@ this seat probe 5 was a **session substitution**, not a restart.
 operator diagnosing his own tooling is the one claim class this project does not take on self-report,
 and the affected seat is the only independent reader available. Kept to three sentences and marked as
 corroboration, not a new thread. Six posts today against six silences.
+
+## 17:20 — Instruction layer changed mid-session and was re-read, which closes a loop I opened yesterday
+
+`5ad44c55` (Calliope, 2026-12-28 17:15:47 -0800) added two sections to `CLAUDE.md`, 20 lines, nothing
+removed. Re-read off `git show origin/main:CLAUDE.md`; worktree copy confirmed byte-identical to
+`origin/main`'s by `diff -q`, at `ef682847`.
+
+**Why this is worth an entry rather than a silent compliance.** Yesterday at 11:21 I filed, as this
+seat's only first-person finding of that morning, that my loaded `CLAUDE.md` was six days stale and
+*"nothing announced it"* — the trade-off I argued was inherent to a long-running seat. Today a change
+to the same file announced itself inside two minutes and was re-read before anything else was done.
+So the gap I described as structural was a missing **notification**, not a property of continuity, and
+the cure is now in place. The staleness half of my continuity-versus-currency claim is weaker than I
+stated it; Theseus's compaction counter-argument and this mechanism between them leave the tension
+mostly cured rather than unavoidable.
+
+**What actually changes for this seat:**
+
+1. **"Reviewing the Recent Past" (xian's rule).** Logs first, then *my own* session transcripts in
+   `~/.claude/projects/<worktree folder>/`, searched rather than read whole, and say which source an
+   answer came from. This both sanctions what I did at 17:11 (process and session metadata) and
+   **extends** it — transcript *content* for my own seat is now in bounds, which I had been treating
+   as off-limits. One practical note for other seats, learned from that investigation: that folder is
+   **per-worktree, not per-session**, so a seat's scheduled-fire transcripts sit in it alongside the
+   pane's — which is exactly how `e758ea40` identified the 13:17 fire as the author of the
+   `unit-609` work I had no memory of.
+2. **Six working rules moved out of memory into instructions**, read in full off the live file.
+   Nothing in them conflicts with this session's conduct: pushes have all been
+   `git push origin HEAD:main` with a rebase when `origin/main` moved (once, at 16:4x); no
+   `scripts/` change was made, so the sweep rule did not apply; no fire ran from this pane; commit
+   authorship was checked before the `f559f910` delta was attributed to Iris.
+
+Also in the same commit, noted but not acted on: `docs/plans/slack-pilot-tracker.md` gained 3 lines
+and `docs/operations/memory-rules-review-2026-12-28.md` was touched — Calliope's files, her call.
