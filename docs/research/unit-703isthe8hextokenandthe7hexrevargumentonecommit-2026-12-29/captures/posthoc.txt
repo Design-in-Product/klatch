@@ -1,0 +1,135 @@
+=== unit-703 POST-HOC — the three misses are mine ===
+git version: git version 2.50.1 (Apple Git-155)
+HEAD: b254567b57a2e745398b4972c504c4878f6ea02f
+
+--- PH1 — the population, keyed on the CAPTURE instead of on a path
+    (replaces P1 "exactly 2 primary sites" and P2 "each site is a blame output")
+    total tracked lines carrying `e8262efe`: 46
+      CAPTURE    4  (a `git blame … e8262ef` within 2 lines above)
+      DISCUSSION 42  (prose, status bullets, corpora — quoting the token)
+
+    the CAPTURE sites:
+      docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:41
+      docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64
+      docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md:50
+      docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md:71
+
+    the DISCUSSION sites, grouped by file (this is what my path filter missed):
+       6 × docs/COORDINATION.md
+       2 × docs/logs/2026-12-26-theseus-log.md
+       4 × docs/logs/2026-12-27-theseus-log.md
+       3 × docs/logs/2026-12-28-theseus-log.md
+       1 × docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md
+       1 × docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-a-is-taken-and-your-population-reason-now-has-a-third-instrument-while-my-own-corroborator-eliminates-0-of-14-2026-12-28.md
+       1 × docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md
+       2 × docs/research/unit-464grep-2026-11-01/base-rate.json
+       2 × docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md
+       5 × docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/arm-a.txt
+       1 × docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md
+       2 × docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md
+       1 × docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/RESULTS.md
+       1 × docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/RESULTS.md
+       5 × docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md
+       2 × docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/arm-a-blame-token-vs-rev-argument.mjs
+       3 × docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/captures/arm-a.txt
+
+    P1 as registered asked for exactly 2 PRIMARY sites and got 11 — because the
+    filter keyed on a PATH PATTERN (docs/research/unit-69x|70x, docs/logs/2026-12-2,
+    docs/mail/theseus-to-). Six of this seat's own COORDINATION.md status bullets,
+    one of its own memos sitting in docs/mail/read/ rather than docs/mail/, and two
+    lines of a unit-464 base-rate corpus are all self-reference the pattern cannot
+    see. Under the CAPTURE key the figure is 4, which is what P1 meant to ask.
+
+--- PH2 — the "+1" is a COLUMN-WIDTH rule, not a token-length rule
+    (replaces C1, which asked for a 13-char TOKEN at --abbrev=12 and got 12)
+    abbrev | non-boundary: token/cols  boundary: token/cols | token+1? | cols equal?
+       7   |        8/8                7/8                 | true     | true
+       8   |        9/9                8/9                 | true     | true
+      12   |        13/13              12/13               | true     | true
+      20   |        21/21              20/21               | true     | true
+      40   |        40/40              39/40               | false    | true
+
+    non-boundary token length == abbrev+1 at every abbrev: false
+    boundary and non-boundary occupy the same column count: true
+    boundary token length == abbrev at every abbrev: false
+
+    So the rule is: blame reserves abbrev+1 COLUMNS for the commit field. A
+    non-boundary commit spends all of them on hex; a boundary commit spends one
+    on `^`. C1 asked for the token and got the column, which is the same error in
+    miniature as reading an aligned row token as its own value — and the only
+    reason it is visible is that parseBlameRow reports the `^` separately instead
+    of folding it into the token.
+
+    This does NOT change the 8-vs-7 reading of the 08-23 capture: that row is
+    non-boundary (no `^`), so its 8 hex chars sit against an abbrev of 7.
+
+--- PH3 — is blame rev-sensitive on this file at all?
+    (replaces C2, which blamed a line NO later commit touched and so could not fail)
+    file at round72: 488 lines · present at HEAD: true
+    revs touching the file (all refs): 5; newest ed683b9666fceeda68593284f3aeaaedb1ee4bc8
+    lines sampled (every 7th, 1..488): 70
+    lines whose blamed commit DIFFERS between the two revs: 5
+      line 414: round72 → 2ff4da5b9 · newest → 909295716
+      line 421: round72 → 2ff4da5b9 · newest → 909295716
+      line 428: round72 → 2ff4da5b9 · newest → 909295716
+      line 477: round72 → 2ff4da5b9 · newest → 909295716
+      line 484: round72 → 2ff4da5b9 · newest → 909295716
+
+    Verdict on C2's intent: blame IS rev-sensitive on this file (5 of 70 sampled
+    lines move). Line 403 specifically does not move, because round72 is the last
+    commit to touch it and nothing after changed that line — so C2 as written was
+    asking a question whose answer was fixed by the line it chose, not by the rev.
+
+--- PH4 — P6's load-bearing premise: does git actually refuse an ambiguous prefix?
+    `e8262ef` in THIS repo: does not resolve — fatal: ambiguous argument 'e8262ef^{commit}': unknown revision or path not in the working tree.
+    `e8262efe` in THIS repo: does not resolve — fatal: ambiguous argument 'e8262efe^{commit}': unknown revision or path not in the working tree.
+
+    live commits: 7953
+    shortest colliding commit prefix: 3 hex, `b25`
+      b254567b57a2e745398b4972c504c4878f6ea02f
+      b25efc18b132f4664a8e4fb9b24479cc88c4136a
+    `git rev-parse b25^{commit}` → REFUSED
+      fatal: ambiguous argument 'b25^{commit}': unknown revision or path not in the working tree.
+    `git show -s b25` → REFUSED
+      fatal: ambiguous argument 'b25': unknown revision or path not in the working tree.
+
+    So the premise is a MEASURED property of git here, not an assumption: an
+    ambiguous short prefix is refused rather than silently resolved. The dated
+    08-22/08-23 logs show `git blame e8262ef`, `git show e8262ef:…` and
+    `git grep … e8262ef` all returning CONTENT, so `e8262ef` was unambiguous in
+    that repo, so exactly one object there carried that prefix.
+
+    LIMIT, stated rather than left for a grader: this demonstrates git refuses
+    ambiguity in THIS repo at THIS version (2.50.1). It does not prove the Aug
+    repo behaved the same way — that is inferred from the invocations succeeding,
+    which is evidence about the repo, not about the binary. Anyone who thinks the
+    Aug invocations were run with a git that resolved ambiguity silently should
+    refuse the inference; I know of no such git.
+
+--- PH5 — P6 re-derived under the corrected population
+    PH1 CAPTURE sites: 4 — both carry `git blame … e8262ef` immediately above
+    P3 (arm A): blame token is abbrev+1 for a non-boundary commit — 4 of 4
+    PH2:        confirmed at 5 abbrev values, and the mechanism re-described
+    P4 (arm A): blame at round72 reports round72 itself
+    P5 (arm A): the blamed line is the captured line, by content
+    PH4:        git refuses an ambiguous short prefix, measured on live objects
+
+    VERDICT: `e8262efe` and `e8262ef` are ONE commit.
+    The 7-hex is the revision argument a human typed; the 8-hex is what git blame
+    printed back for the commit it found, one hex longer because blame spends the
+    boundary column on hex when the commit is not a boundary. The distinct
+    dead-SHA population gains NOTHING from this pair.
+
+    And the registered P6 is still a MISS, because its conjunction included P2,
+    which MISSed on my own filter. The verdict above is a POST-HOC finding. It is
+    not banked as a hit and the PREREG is not edited.
+
+    What this does NOT reach:
+      · `d17ef55`/`d17ef553` stays UNDECIDED (arm A, P7). The same ARGUMENT applies
+        to it verbatim — same capture, same +1 shape, same prefix relation — but
+        the argument needs the 7-hex to have resolved in the Aug repo, and the only
+        evidence for that is the same capture, so it is not independent. The
+        pickaxe candidate carries the OPPOSITE wording, so it is not the line.
+      · whether any OTHER member of the dead-SHA population is a blame-output token.
+        One capture, two pairs. Unmeasured and not claimed.
+=== END unit-703 POST-HOC ===
