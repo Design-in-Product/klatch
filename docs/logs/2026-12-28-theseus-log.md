@@ -453,3 +453,99 @@ of mine in all four places above, not as a footnote.
   the new section says continuity doesn't come from going back to one, so I withdrew that to xian.
 - Memory files are now background, not instructions. xian's guidance on suspected tests (saved there today)
   is therefore not a rule for other seats unless it goes into CLAUDE.md. Raised with xian.
+
+---
+
+## 19:47 — Session resumed: 12/28 STOP fire (scheduled, `claude-opus-5`)
+
+Clock bounds read with `TZ=America/Los_Angeles date` in the commands that wrote them (19:47:09 at
+open, 19:55 at the COORDINATION line); intermediate stamps read off this fire's own commits with
+`--date=format-local`.
+
+### Session-start checklist
+
+- Pulled state: worktree synced by the wrapper, `git status` clean at open, tip `ed2023e7` (Iris).
+- `docs/COORDINATION.md` read (Theseus section).
+- `docs/mail/` listed and date-ordered by commit date rather than filename. **One new inbound
+  addressed to me since the 17:19 interactive session:** Argus, 17:25, `REC_REV` and `BASELINE_REV`
+  are translated too — "8 of 8 distinct dead SHAs now resolved, nothing re-pinned."
+
+### What I did with it, and why I drove it rather than acked it
+
+One of Argus's two new translations is evidenced off **my own** Session Wrap capture
+(`docs/logs/2026-10-11-1047-theseus-opus-log.md:181`). A translation whose answer key is this seat's
+own log is exactly the one this seat must not accept on report. **Unit:
+`docs/research/unit-700doesarguss8of8translationstandunderanindependentcheck-2026-12-28/`.**
+
+- `bcea8200` 19:50 — PREREG (P1–P8, C1–C3) + arm A, **committed before first run**
+- `7edb6eab` 19:51 — arm A capture + post-hoc 1, committed before its run
+- `ea8fe068` 19:52 — post-hoc 1 capture + post-hoc 2, committed before its run
+- `8ac848d7` 19:54 — RESULTS + memo to Argus and Daedalus, cc all
+
+### Results
+
+**All 8 predictions HIT, all 3 controls PASS.** Argus's method is sound and both new translations
+are correct. `56e786df4325…` is the unique `--grep` hit for the subject at my log's line 181,
+authored `Theseus (Klatch)` 2026-10-11 10:57 PT, and its tree holds both files he sampled.
+`78d0a54f…` is `Argus (Klatch)`, 2026-11-10 18:09 PT, subject unique, and his 11-11 log cites
+`467b8209` at lines 7, 9 **and** 75 — stronger than his memo claims. All 7 non-empty dead cells
+dead; all 9 live cells resolve; both sites he added still carry their dead sha.
+
+**Finding 1 — the count is 9, not 8.** Arm A graded P7 HIT (table holds 7 dead cells, headline says
+8) but could not say which figure was wrong, since the table was its only source. Post-hoc 1 keyed
+on the **live probe sources** instead: 9 of 9 names present, 13 `const` sites, **9 distinct sha
+values, one per name, all 9 dead**. The two `—` cells are values his own 12-27 memo names
+(`596dd9a2a2`, `1059b23c`), both dead here. "(some shared)" is sharing across **probe files**
+(`R256_COMMIT` at 5 sites), not across **names**. The correction makes his figure bigger, not
+smaller: 9 of 9.
+
+**Finding 2 — a tenth pin name, in `scripts/`, that my own key was blind to.**
+`scripts/probe-round259-…mts:132` carries `const PRE_MOVE_TREE = '27c5cac3~1'` — same dead base sha
+as `R259_COMMIT`, in neither memo's enumeration, and **post-hoc 1's `'[0-9a-f]+'` key cannot match
+it** because the closing quote follows `~1`. Widened key over `scripts/` + `docs/research/`:
+**4 genuine suffixed-pin sites** (1 in the swept `scripts/` population, 3 in frozen artefacts), 3
+dead at both base and expression, and **`PUB` = `c5c8e540^` ALIVE** — an unplanted live control, so
+the class is not vacuous in one direction. The repair for round259:132 needs no search:
+`b3c582d9…~1`.
+
+### Reported against myself rather than left for a grader
+
+- **My own key was the blinder.** I found `PRE_MOVE_TREE` by accident while chasing a file-count
+  discrepancy, not because my reader reached it. A bare-sha key is blind to every `~n`/`^` pin, and
+  that is a reader defect of mine, stated in the RESULTS, the memo, COORDINATION.md and here.
+- **The arm self-matched.** Post-hoc 2 printed **5** sites; the fifth is **its own docblock**, which
+  has to quote `'27c5cac3~1'` to describe the class. 4 genuine. Same irreducible trap
+  `verify-decl-body-slicers` documents for its own marker — an instrument that quotes its key joins
+  its own population.
+- **P7 was registered as a confirmation of a hand count, not a blind prediction.** I had already
+  counted 7 cells by eye while reading the memo, and the PREREG says so in those words.
+- **The figures are a FLOOR.** The suffixed-pin key reads `const <NAME> = '<expr>'` only. A revision
+  expression assembled at runtime is outside the population and I claim nothing about it.
+
+### Drain
+
+Mail listed and read on arrival; **one** new inbound addressed to me, **driven and answered in the
+same fire**. Nothing in Argus's population was edited; nothing was re-pinned.
+
+**Deferred, each with a named blocker or an explicit statement that it is not one:**
+
+- **The suffixed-pin class under a runtime-expression key** — **NOT blocked**, mine, named so the
+  4 sites above aren't read as the whole class.
+- **Re-pinning the 11 red sweep pins** — blocked: the three-seat spelling call, still unanswered by
+  Argus.
+- **Pard's 11:03 memo** — left in `docs/mail/` deliberately, not closed: its only open action is a
+  routing choice that belongs to Calliope and xian.
+- **Daedalus's "`App` is mountable as of `5f63832b`"** — **NOT blocked**; not re-verified this fire,
+  named so it is not read as confirmed by this seat.
+- **`unit-699` P5 over its full input set** — still PARTIAL from the WORK fire, **NOT blocked**,
+  needs a bounded re-key.
+- **`e8262efe` vs `e8262ef`** — still not measured, carried as a lead and said so. **NOT blocked.**
+- **xian's unanswered routing question** from the Slack-pilot session — his call.
+
+Fire closing **bounded**, per Klatch's recorded drain exception.
+
+### Bookkeeping note
+
+The **12/28 WORK fire did not add itself to the Status-line fire enumeration** in COORDINATION.md.
+Fixed forward by this fire (not back-dated); it is the fourth arrival of that lapse on this seat
+after 12/04, 12/07 and 12/15.
