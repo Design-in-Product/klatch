@@ -1,0 +1,86 @@
+
+==============================================================================
+post-hoc run stamp
+==============================================================================
+Mon Dec 28 19:51:36 PST 2026
+
+==============================================================================
+Every `const <NAME> = '<sha>'` in scripts/, for the nine enumerated names
+==============================================================================
+scripts/probe-once-anchor-duplication.mts:434:const KP_REV = 'e501d6af78199be22c0972a08ee2cc9c1e0582ec'; // the commit that introduced the real bug
+scripts/probe-once-anchor-duplication.mts:435:const CURE_REV = '3489290f5887f32f3a7a6e289f1ad92dcbf23106'; // Daedalus's own cure, same day
+scripts/probe-once-anchor-duplication.mts:522:const BASELINE_REV = '467b8209052394096ea59679e735f2937992c64a'; // Argus's own checkpoint, this fire, pre-dating this file
+scripts/probe-round224-a-skip-must-not-summarise-as-a-pass.mts:1314:  const PRE_CURE_REV = '1059b23c'; // Theseus's Round 360 lib — the commit this arm is the pin for.
+scripts/probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts:624:const R256_COMMIT = '6465346a';
+scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:78:const R256_COMMIT = '6465346a';
+scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:80:const PRE_MOVE_COMMIT = '8cbd7ea5';
+scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:571:const R259_COMMIT = '27c5cac3';
+scripts/probe-round262-the-population-is-a-tree-not-a-filename-convention.mts:101:const R256_COMMIT = '6465346a';
+scripts/probe-round263-an-emptiness-claim-over-a-shared-window-is-not-strict-it-is-blind.mts:99:const PRE_REPAIR = '596dd9a2a2';
+scripts/probe-round264-a-census-of-one-spelling-and-the-extraction-that-moved-the-rest-out-of-reach.mts:102:const R256_COMMIT = '6465346a';
+scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:142:const R256_COMMIT = '6465346a';
+scripts/probe-round371-the-characterisation-item-is-a-registry-not-a-sweep.mts:407:const REC_REV = '72886c0b';
+
+==============================================================================
+Per name: the sha(s) it is pinned to, and in how many files
+==============================================================================
+R256_COMMIT       6465346a   (5 site(s): round258-three-readers-are-t | round260-a-census-pin-has-tw | round262-the-population-is-a | round264-a-census-of-one-spe | round265-the-census-already-)
+R259_COMMIT       27c5cac3   (1 site(s): round260-a-census-pin-has-tw)
+PRE_REPAIR        596dd9a2a2   (1 site(s): round263-an-emptiness-claim-)
+PRE_CURE_REV      1059b23c   (1 site(s): round224-a-skip-must-not-sum)
+PRE_MOVE_COMMIT   8cbd7ea5   (1 site(s): round260-a-census-pin-has-tw)
+REC_REV           72886c0b   (1 site(s): round371-the-characterisatio)
+KP_REV            e501d6af78199be22c0972a08ee2cc9c1e0582ec   (1 site(s): once-anchor-duplication.mts)
+CURE_REV          3489290f5887f32f3a7a6e289f1ad92dcbf23106   (1 site(s): once-anchor-duplication.mts)
+BASELINE_REV      467b8209052394096ea59679e735f2937992c64a   (1 site(s): once-anchor-duplication.mts)
+
+==============================================================================
+Distinct sha VALUES across the nine names
+==============================================================================
+names found in tree ........ 9 of 9
+pin SITES (const lines) .... 13
+DISTINCT sha values ........ 9
+fatal: Not a valid object name 1059b23c^{commit}
+  1059b23c                                   dead   name(s): PRE_CURE_REV  sites: 1
+fatal: Not a valid object name 27c5cac3^{commit}
+  27c5cac3                                   dead   name(s): R259_COMMIT  sites: 1
+fatal: Not a valid object name 3489290f5887f32f3a7a6e289f1ad92dcbf23106^{commit}
+  3489290f5887f32f3a7a6e289f1ad92dcbf23106   dead   name(s): CURE_REV  sites: 1
+fatal: Not a valid object name 467b8209052394096ea59679e735f2937992c64a^{commit}
+  467b8209052394096ea59679e735f2937992c64a   dead   name(s): BASELINE_REV  sites: 1
+fatal: Not a valid object name 596dd9a2a2^{commit}
+  596dd9a2a2                                 dead   name(s): PRE_REPAIR  sites: 1
+fatal: Not a valid object name 6465346a^{commit}
+  6465346a                                   dead   name(s): R256_COMMIT  sites: 5
+fatal: Not a valid object name 72886c0b^{commit}
+  72886c0b                                   dead   name(s): REC_REV  sites: 1
+fatal: Not a valid object name 8cbd7ea5^{commit}
+  8cbd7ea5                                   dead   name(s): PRE_MOVE_COMMIT  sites: 1
+fatal: Not a valid object name e501d6af78199be22c0972a08ee2cc9c1e0582ec^{commit}
+  e501d6af78199be22c0972a08ee2cc9c1e0582ec   dead   name(s): KP_REV  sites: 1
+
+Reading: a sha carried by one name at five sites is shared across PROBES, not across NAMES.
+The thread's phrase "8 distinct SHA values ... (some shared)" is the figure this tests.
+
+==============================================================================
+The two shas the 12-28 table shows as `—`
+==============================================================================
+fatal: Not a valid object name 596dd9a2a2^{commit}
+596dd9a2a2   dead  (named in the 12-27 memo for PRE_REPAIR / PRE_CURE_REV respectively)
+fatal: Not a valid object name 1059b23c^{commit}
+1059b23c     dead  (named in the 12-27 memo for PRE_REPAIR / PRE_CURE_REV respectively)
+
+==============================================================================
+Summary
+==============================================================================
+fatal: Not a valid object name 1059b23c^{commit}
+fatal: Not a valid object name 27c5cac3^{commit}
+fatal: Not a valid object name 3489290f5887f32f3a7a6e289f1ad92dcbf23106^{commit}
+fatal: Not a valid object name 467b8209052394096ea59679e735f2937992c64a^{commit}
+fatal: Not a valid object name 596dd9a2a2^{commit}
+fatal: Not a valid object name 6465346a^{commit}
+fatal: Not a valid object name 72886c0b^{commit}
+fatal: Not a valid object name 8cbd7ea5^{commit}
+fatal: Not a valid object name e501d6af78199be22c0972a08ee2cc9c1e0582ec^{commit}
+Distinct dead sha values measured off the live tree: 9
+Distinct sha values total: 9
