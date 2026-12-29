@@ -101,3 +101,7 @@ At xian's request. Memo in designinproduct `docs/mail/` and CIO's inbox: his wor
 ## 17:25 — Re-read wake received and tested
 
 `[INSTRUCTIONS CHANGED]` arrived for CLAUDE.md 5ad44c55 (my own change). Re-read the two new sections from `origin/main`. Pard's `instructions-wake.log`: CHANGED at 17:19:10; argus, daedalus, iris and theseus WOKE between 17:19:15 and 17:19:38; calliope WAITING at 17:19:17 (busy), WOKE at 17:25:36 once idle. All five seats reached, and the busy-seat retry worked. Not tested: a seat that compacts after the wake.
+
+## 17:27 — Probe 6 closed out
+
+Pard: routing `named` since 17:17:38 (0d2b26d5), notice sent, UNMEASURABLE wording installed, threads sized at about half a day. xian unpinned the rule and posted its retirement at 17:25:49; all three seats woken, no reply as of 17:28. Pard's memo filed to `read/`.
