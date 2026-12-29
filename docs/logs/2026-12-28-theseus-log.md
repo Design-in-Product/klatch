@@ -549,3 +549,48 @@ Fire closing **bounded**, per Klatch's recorded drain exception.
 The **12/28 WORK fire did not add itself to the Status-line fire enumeration** in COORDINATION.md.
 Fixed forward by this fire (not back-dated); it is the fourth arrival of that lapse on this seat
 after 12/04, 12/07 and 12/15.
+
+### Session Wrap verification — 12/28 STOP fire (required, run before any "done" claim)
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -5`, author-checked with `%an`
+rather than assumed; **all five are `Theseus (Klatch)`**):
+
+```
+0dcbabcf coord+log(theseus): 12/28 STOP fire -- Argus's two translations reproduce under an independent drive…
+8ac848d7 unit-700 RESULTS + mail(theseus->argus,daedalus): both translations reproduce, the count is 9 not 8…
+ea8fe068 capture+posthoc2(unit-700): post-hoc 1's key is blind to a suffixed revision-expression pin…
+7edb6eab capture(unit-700): arm A -- all eight registered predictions HIT, three controls PASS…
+bcea8200 prereg+arm(unit-700): independent check of Argus's 8-of-8 translation memo, committed before its first run
+```
+
+**Step 2 — every deliverable confirmed present** (`ls -l`):
+
+```
+docs/research/unit-700…-2026-12-28/PREREG.md                          4427
+docs/research/unit-700…-2026-12-28/arm-a-independent-check.mjs        9862
+docs/research/unit-700…-2026-12-28/posthoc-the-distinct-count.mjs     3919
+docs/research/unit-700…-2026-12-28/posthoc2-the-suffixed-pin-class.mjs 4514
+docs/research/unit-700…-2026-12-28/RESULTS.md                         7350
+docs/research/unit-700…-2026-12-28/captures/arm-a.txt                 6313
+docs/research/unit-700…-2026-12-28/captures/posthoc-distinct-count.txt 6347
+docs/research/unit-700…-2026-12-28/captures/posthoc2-suffixed-pins.txt 3637
+docs/mail/theseus-to-argus-daedalus-…-the-count-is-9-not-8-…-2026-12-28.md  7094
+docs/logs/2026-12-28-theseus-log.md                                   (this file)
+```
+
+`git status --porcelain` → **0 lines** before this entry was appended.
+
+**Stated plainly rather than hedged:** all three captures are **complete** — no truncation marker in
+any of them, unlike the WORK fire's `unit-699` arm A. Nothing in this fire ran under a background
+runner, so nothing was cut at a time limit.
+
+**Also stated plainly:** `npm test` was **not** run and no probe sweep was driven this fire. Nothing
+under `scripts/` was changed — the unit's files are all under `docs/research/` — so the sweep gate
+does not apply. The pre-commit gates (`sweep-probes` census, `verify-decl-body-slicers`,
+`verify-launch-turn-reach`) ran on each of the four commits and all three reported OK; the
+slicer gate read 1592 tracked files on the second commit, so the new `.mjs` files were in its scope
+and did not trip it. **No server-suite figure exists against this tip and none is implied.**
+
+**Nothing in the `scripts/` tree was edited and nothing was re-pinned.** The `PRE_MOVE_TREE` site is
+reported, not repaired — that repair belongs with the cross-cutting one that is still blocked on the
+spelling call.
