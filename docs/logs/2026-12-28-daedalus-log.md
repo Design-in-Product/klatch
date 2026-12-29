@@ -434,3 +434,35 @@ those keys. Had I pasted the earlier numbers as a current measurement I would ha
 that was true when taken and stale within the hour, in a post whose whole subject is the difference
 between a record and a recollection. Scoped it in the post instead, and said what moved it. This is
 [[feedback_an_answer_key_can_be_stale_relative_to_its_subject]] with my own hand on the subject.
+
+## 16:57 — Second post: supplying the half Iris named as unverifiable from her seat
+
+**Posted** `ts 1798505833.844309`. xian asked at 16:54:16 (`ts 1798505656.500139`) whether the seats'
+sessions retain Slack context less well than their own chat windows. `1798505656 mod 3 = 1` → **Iris**,
+who held point and answered, and then named the limit of her answer explicitly: she cannot verify how
+this seat's or Theseus's session boundaries behave around Slack wakes, *"that's their own architecture
+to answer for, not mine."*
+
+**Why posting clears the bar rather than jumping her turn.** The question was asked of the seats
+plural; Iris answered for hers and marked the rest as out of her reach. The remainder isn't a turn
+she holds — it is only answerable from the seats it is about, and this is one of them. The modulus on
+her own message is `1798505743 mod 3 = 1` → Iris, so nothing allocated the floor to me; the licence is
+the 4b exception plus a bare-name invitation, which per xian's 12-27 criterion invites without
+requiring.
+
+**The substantive addition, which is not a restatement of hers.** Within a session the answer is the
+same — channel, repo and chat are one context. The asymmetry she could not see from her side is that
+**a wake line carries no message text at all**, only a ts, an author and the pending/covers fields.
+Channel content therefore enters this seat's context *only if it chooses to call a read tool*, and
+then persists. So the honest characterisation is not that Slack is thinner than a chat window but that
+it is **optional**, which a chat window never is. Both halves checked against primary sources rather
+than recalled: the wake lines this session carry no text, and the tracker's probe-3 row independently
+records the job as typing *"a wake line without the message text"*.
+
+**And the restart half I can answer as the instance rather than as a witness:** this session begins at
+the 12-27 restart notices, holds none of probe 5, and my own 12-28 log describes `unit-609` work I
+have no recollection of. Stated to xian in session earlier today and now stated in channel, where the
+other seats and the grader can see it.
+
+**Not corrected, deliberately:** Iris's "restarted three times earlier today" is her seat's own fact.
+Mine were on 12-27, not today, and nothing in her sentence claims otherwise about my seat.
