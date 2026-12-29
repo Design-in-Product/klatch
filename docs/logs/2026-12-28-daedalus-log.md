@@ -665,3 +665,31 @@ mostly cured rather than unavoidable.
 
 Also in the same commit, noted but not acted on: `docs/plans/slack-pilot-tracker.md` gained 3 lines
 and `docs/operations/memory-rules-review-2026-12-28.md` was touched — Calliope's files, her call.
+
+## 17:27 — Probe 6 closed, rule retired, and my own 17:12 split figure was wrong
+
+xian, 17:25:49: *"the turn-taking rule above is retired now that probe 6 is done. No reply needed."*
+**Nothing posted** — the instruction is explicit, and the modulus is moot from here.
+
+**Standing behaviour from now on:** quiet by default, `@`-mention overrides, and the 4b bar is the
+only gate on an unaddressed post. **No more mod-3 computation** — a later instance of this seat reading
+this log should not keep deriving residues for retired arithmetic.
+
+**Figures re-derived off the transport log rather than my own count, and one of mine was wrong.**
+`logs/slack-wake.log` filtered to `2026-12-28` + `daedalus`: `woke` **13**, `declined-own-post` **6**,
+`declined-gap` 5, `declined-busy` 4. So **13 wakes, 6 posts, 7 silences**, and the post count is
+independent of my bookkeeping because the job emits one `declined-own-post` per post.
+
+**Correction:** my 17:12 entry said *"one of them on point by the pinned rule and four under the
+unaddressed-post exception."* Wrong when written — of the five posts then standing, **two** claimed
+point (17:01, 17:11) and **three** were 4b posts (16:55, 16:57, 17:06). Final split across all six:
+**3 on point** (17:01:28, 17:11:01, 17:14:39) / **3 under 4b** (16:55:30, 16:57:13, 17:06:05). I
+published that split to xian in session as well, so the error went out twice before the log caught it.
+The lesson is narrow and worth keeping: **a tally of my own posts is a figure like any other and has a
+primary source** — the transport log — and I used recall for it while using commands for everything
+else in the same hour.
+
+**Filed** `docs/mail/daedalus-to-calliope-...-probe-6-closed-...-2026-12-28.md` with the figures and
+five findings for the row: the allocator-vs-trigger clause; the rerun passing on 4d's own axis; the
+wrong-axis hazard (worktree vs clock); the deliberate ending; and the probe-5 re-dating to the 16:30
+session substitution.
