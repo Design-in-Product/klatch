@@ -30,9 +30,8 @@ tokens by default.
 > 5. Label each one **Klatch app**, **Klatch agents** or **all agents**, so Argus knows what to pass on.
 > 6. Put `**Claude Code covered through:** <newest version read>` in the report's header.
 
-## Not covered
+## Correction, 2026-12-28
 
-Some changes are described in the docs pages and are hard to find in the changelog. A search of the
-changelog for "400K" and "400,000" on 2026-12-28 found nothing; the change is described at
-https://code.claude.com/docs/en/model-config. The "What's new in Claude Code" emails do mention it, so
-they are still worth a skim by an agent that already reads xian's mail.
+This draft first said the 400K compaction change was not in the changelog. That was wrong: CIO found it
+under 2.1.334, and I confirmed it there. My search had cut its own output short. So the changelog covers
+both changes, and the scan does not need the "What's new in Claude Code" emails as a second source.

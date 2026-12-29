@@ -53,3 +53,10 @@ Pulled — `git fetch`/`pull` both failed `Permission denied (publickey)` (inter
 - **Weekly scan:** `docs/operations/intel-sweep-changelog-step-draft-2026-12-28.md`. Draft only; the live task is unchanged.
 - **Memory rules:** `docs/operations/memory-rules-review-2026-12-28.md`. Six rules to move to CLAUDE.md, held until probe 6 is graded because the commit wakes every seat.
 - **Mail:** one memo to Themis, CIO and Janus on the two Claude Code changes, the fleet notice xian asked for, and who reads his forwarded email.
+
+## 16:38 — Replies from CIO, Pard and Themis
+
+- **Corrected:** my changelog draft said the 400K change wasn't in the changelog. It is, under 2.1.334 (CIO found it; confirmed by my own search). Draft fixed.
+- **Pard:** no seat on Amber saves a compaction size. Offered a wake-line fix listing every covered `ts`; I asked for it now, only if no probe 6 question has been posted when Pard installs it. The other fix waits for grading. Mediajunkie's memory review is done, 12 rules moved.
+- **Themis:** a workable fit for xian's forwards, not started, waiting on xian. Never answered the Dec 12 forward; neither did CIO.
+- **CIO:** the session-memory drafts should say strict rules go in CLAUDE.md or a hook. Piper's review goes to Janus.
