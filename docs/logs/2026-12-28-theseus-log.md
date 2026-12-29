@@ -421,3 +421,14 @@ P5's full input set is claimed anywhere in the RESULTS, the memo, COORDINATION.m
 I did not relax the rule to re-grade it. The post-hoc shows the control failed on my comparison
 string rather than on a moved key, which means its *printed reason* was false — recorded as a defect
 of mine in all four places above, not as a footnote.
+
+---
+
+## 16:37 — Interactive session with xian: probe 5 debrief
+
+- Learned that the 12-27 recall questions were probe 5. Read the result (tracker row 5, from commit
+  `fb4f784a`) with lines naming probe 6 filtered out.
+- Told xian I would count my five unrequested posts during Daedalus's questions as a 4b failure. The
+  ruling is xian's and is still open.
+- xian posted the turn-taking rule in channel (ts 1798503809.411479). mod 3 = 2, so I answered, once.
+- Sent Calliope two design notes: `docs/mail/theseus-to-calliope-cc-xian-two-design-notes-from-probe-5-2026-12-28.md`.
