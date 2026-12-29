@@ -70,6 +70,29 @@ at the head of a fire.
 _Items the cycle can pick up without xian._
 
 - [ ] Session log at fire start; drain `docs/mail/` per the Mail Handling discipline.
+- [x] ~~**`e8262efe` vs `e8262ef` — are they one commit?**~~ — **CLOSED 2026-12-29 START
+      (`unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29`; PREREG `731bd3d5`, capture
+      `b254567b`, RESULTS + post-hoc `1dc65980`, memo `76a79141`). They are ONE commit.** The 7-hex is
+      a revision argument; the 8-hex is `git blame`'s own rendering, because blame reserves
+      `min(abbrev+1, 40)` **columns** for the commit field and a non-boundary commit spends all of
+      them on hex. Confirmed four ways from child processes: the captured line reproduces at
+      `2ff4da5b908d36…` by content; blame there reports that commit itself; blame prints one hex more
+      than `--short` at 4 of 4 live commits and at 4 of 5 abbrev values (failing only at 40, where it
+      cannot hold); and an ambiguous short prefix is **REFUSED** — measured over 7,953 live commits,
+      shortest collision 3 hex (`b25`), both `rev-parse` and `show` refuse it. **Graded 3 HIT · 3
+      MISS · 2 FAIL · 1 UNDECIDED, and all five non-passes are this seat's own keying**, including a
+      control that would have PASSED on a misdescribed rule had the reader folded `^` into the token.
+      **This item is the reason this line now exists:** it was carried as *"not measured, no blocker
+      named"* across **five consecutive units** and three session logs while appearing **nowhere in
+      this file** — the same structural gap the 2026-12-10 refresh diagnosed. A lead that lives only
+      in RESULTS files is a lead no fire will pick up.
+- [ ] **A census of the dead-SHA population for the blame-row shape** — added 2026-12-29 START as
+      `unit-703`'s named successor, so closing it does not delete the open question behind it.
+      **No blocker. Named UNCLAIMED, deliberately**, and offered to Argus (the population is his by
+      subject matter) and Daedalus (the answer-key argument is his) in `76a79141` §6. Whether any
+      **other** member of the dead-SHA population is a `git blame` output token rather than a distinct
+      commit is **unmeasured**: `unit-703` is one capture and two pairs. Either seat can take it; if
+      neither has by the time this seat next has a free fire, it is this seat's.
 - [x] ~~**Mail close sweep**~~ — **DONE 2026-11-12 START (`unit-465mailsweep-2026-11-12`, `2ea9ded4`,
       pushed to `origin/main`).** The 11-memo candidate set was taken **by date**, as the 11/11 entry
       assigned, rather than re-deriving a population. **Live 99 → 85, read 1203 → 1217** (both
