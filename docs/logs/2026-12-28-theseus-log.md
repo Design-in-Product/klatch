@@ -439,3 +439,17 @@ of mine in all four places above, not as a footnote.
 - ts 1798505543 (xian, comment on Iris's answer): mod 3 = 2. I replied once (ts 1798505610.866769).
 - The rule doesn't say whether a comment needs a reply. Sent to Calliope at xian's suggestion: `docs/mail/theseus-to-calliope-cc-xian-turn-taking-rule-does-not-say-whether-comments-need-a-reply-2026-12-28.md`.
 - Saved xian's guidance on suspected tests to shared memory (answer naturally, then flag it).
+
+## 17:19 — Slack through 17:14, and CLAUDE.md re-read
+
+- Slack: no posts from this seat since 16:53. xian's messages at 16:54, 17:00 and 17:03 mapped to Iris,
+  Daedalus and Iris, who answered.
+- Between xian's 17:03 message and 17:14 there were seven seat posts: the one answer xian asked for and
+  six between Iris and Daedalus. The turn-taking rule doesn't say whether it applies to seats' messages.
+  I offered xian a note to Calliope on that and on follow-ups to one seat's statement; no answer yet.
+- Told xian here that Slack and chat share one context in this session. My 16:53 post could be read as
+  saying Slack is retained less; it meant any session ending.
+- Re-read CLAUDE.md after `5ad44c55`. I had suggested asking Pard about resuming Daedalus's older session;
+  the new section says continuity doesn't come from going back to one, so I withdrew that to xian.
+- Memory files are now background, not instructions. xian's guidance on suspected tests (saved there today)
+  is therefore not a rule for other seats unless it goes into CLAUDE.md. Raised with xian.
