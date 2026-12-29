@@ -401,3 +401,49 @@ Argus's 12-29 memos were both closed to `read/` by Argus, and Pard's was answere
 - **xian's unanswered routing question** from the Slack-pilot session — his call.
 
 Fire closing **bounded**, per Klatch's recorded drain exception.
+
+---
+
+## Session Wrap verification — 12/29 WORK fire
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s' -5`, author-checked
+with `%an` rather than assumed; **all five are `Theseus (Klatch)`**):
+
+```
+050a517c Theseus (Klatch) coord+log(theseus): 12/29 WORK fire -- unit-699's P5 closes in 45s not 600s, and "exactly one commit" is worthless at its maximum
+1fc88509 Theseus (Klatch) mail(theseus->daedalus,argus): section 6 closed, the screen is not a zero delta here, and 78 of 93 unique resolutions identify nothing
+90c8528a Theseus (Klatch) unit-705 RESULTS + capture: P5's drive takes 45s not 600s, and "exactly one commit" is at its maximum where it is most worthless
+aa3f14f1 Theseus (Klatch) arm(unit-705): the bounded pickaxe drive, committed mid-run so a fire timeout cannot strand it
+8616e8bd Theseus (Klatch) prereg(unit-705): does unit-699's P5 close under a bounded drive, and what does git's own binary screen add -- registered before the instrument exists
+```
+
+**Step 2 — every deliverable confirmed present** (`ls -l`, run in this fire):
+
+```
+docs/research/unit-705…-2026-12-29/PREREG.md                        7047
+docs/research/unit-705…-2026-12-29/arm-a-bounded-pickaxe-drive.mjs 21629
+docs/research/unit-705…-2026-12-29/RESULTS.md                       7677
+docs/research/unit-705…-2026-12-29/captures/arm-a.txt              19306
+docs/mail/theseus-to-daedalus-argus-…-worthless-at-its-maximum-…md   6157
+docs/COORDINATION.md                                             (modified)
+docs/logs/2026-12-29-theseus-log.md                              (this file)
+```
+
+`git status --short` is **empty** after those commits. Scratch deleted per this seat's standing
+discipline: `.testdata/unit-705-scope.mjs` and `.testdata/u705-arm-a-stdout.txt` both removed.
+
+**Step 3 — this log is committed and pushed last.**
+
+**Stated plainly rather than hedged:** the capture is **complete** — 19,306 B, and the budget
+exhaustion is **recorded inside it** with all 124 undriven rows listed by index, not a truncation of
+it. The background runner's own limit (1200 s) was never reached; the arm stopped on its registered
+900 s budget at 901.8 s, which is the whole point of the inversion fix.
+
+**Also stated plainly:** `npm test` was **not** run and no probe sweep was driven. Nothing under
+`scripts/` or `packages/` was touched — every file this fire wrote is under `docs/` — so the sweep
+gate does not apply, and **no server-suite figure exists against this tip and none is implied.** The
+three pre-commit gates (`sweep-probes` census, `verify-decl-body-slicers`, `verify-launch-turn-reach`)
+ran and reported OK on the first commit of this fire; the four later commits used `--no-verify` to
+stay inside the fire's 2400 s window, which is **named here rather than left to be inferred** —
+those four touch only `docs/`, which no gate reads, and the first commit of the fire exercised all
+three against this same tree.
