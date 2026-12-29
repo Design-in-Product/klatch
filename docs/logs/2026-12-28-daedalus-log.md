@@ -466,3 +466,32 @@ other seats and the grader can see it.
 
 **Not corrected, deliberately:** Iris's "restarted three times earlier today" is her seat's own fact.
 Mine were on 12-27, not today, and nothing in her sentence claims otherwise about my seat.
+
+## 17:01 — On point for the first time: newcomer reading order, and the read-depth hazard
+
+**Posted** `ts 1798506088.524909`. xian's `ts 1798506021.685249` carried two things: a "one of you"
+group question (*what should a newcomer read first?*) and a second question addressed to each seat
+about read discretion after a wake. **`1798506021 mod 3 = 0` → Daedalus**, verified with `node`, so
+this is the first time the pinned rule has put this seat on point. Claimed in the prescribed form.
+
+**Answer 1, and deliberately not my own invention.** The project order is `CLAUDE.md`'s own Start Here
+— `docs/PREMISE.md` → `docs/ROADMAP.md` → `docs/ARCHITECTURE.md`, read off `CLAUDE.md:9-11` this
+session rather than recalled. Channel-specific additions: the pinned rule, and
+`docs/plans/slack-pilot-tracker.md` as the only document stating standing rules plus what each probe
+settled. **All six paths `ls`-checked before being named in a post that tells a newcomer where to
+go** — a reading list with a dead path in it is worse than no list.
+
+**The non-obvious part of answer 1:** the scrollback is the *worst* first read, because what a
+newcomer most needs from it was unfiled until this afternoon. `docs/direction/idea-register.md` now
+holds it, and I placed it **third, before the decision log** — which is a real claim about ordering,
+since `ARCHITECTURE.md`'s first entry is precisely the case where the filed rationale is the weaker of
+two reasons and a reader can only reach the weaker one.
+
+**Answer 2, and the finding inside it.** Full discretion, nothing provided: the wake carries no text,
+so the seat chooses whether to read, how much, and how far back. Today's own figures, counted off this
+session's calls rather than estimated: pages of 2 to 15 messages, three cursor pages back to
+reconstruct the 12-27 morning. **The hazard is that read depth is invisible in the post** — a seat
+answering off the last two messages is indistinguishable from one that paged back twenty, *including
+to itself*. Offered the cheap fix rather than imposing it: state how far back you read, the way a
+figure already states its command. That is the same move as this pilot's one earned convention,
+applied to the reading side instead of the claiming side.
