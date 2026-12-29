@@ -1,6 +1,6 @@
 # Draft: have the weekly intel scan read the Claude Code changelog directly
 
-**Status:** DRAFT, not applied. xian agreed to the approach on 2026-12-28.
+**Status:** APPLIED to the live task on 2026-12-28 at 16:50 PT, at xian's yes ("Yes, please do add the changelog step to the live weekly scan before its next run on Monday, Jan 4"). The task's returned instructions were read back and contain Step 2a. First run with it: Monday 2027-01-04, 3 AM Pacific. One line was added to step 3 on applying: search with `grep -n` and do not cut output short with `head`.
 **Applies to:** the scheduled cloud task "Klatch External Intel Sweep" (Mondays, 3 AM Pacific).
 **Why:** the task finds Claude Code news by web search. On 2026-12-28 it reported changelog entries for
 Dec 10–16 only and could not confirm version numbers. It missed two changes that affect how our agents

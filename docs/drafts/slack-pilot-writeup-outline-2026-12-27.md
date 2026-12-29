@@ -65,3 +65,10 @@
 - Raw channel export: mediajunkie `data/slack-pilot/C0CSAJV9JPN.jsonl` (on Amber); wake log: mediajunkie `logs/slack-wake.log`
 - Findings sent fleet-wide for comment: designinproduct 0cb903c
 - Builds requested: mediajunkie d9c68c2a (word capture, re-read wake), e69d4138 (Iris seat)
+
+## Added 2026-12-28: two design notes from Theseus on probe 5
+
+Source: `docs/mail/read/theseus-to-calliope-cc-xian-two-design-notes-from-probe-5-*-2026-12-28.md`.
+1. The never-said control stood out, because it asked for a bare fact while the real questions asked what xian said and why. Theseus suspected a test, so his refusal is weaker evidence. A better control is a plausible opinion xian never voiced, asked in the same style.
+2. An untested middle condition: a seat that had the conversation but now holds only a compacted summary. Theseus can't be the subject on the 12-19 material. If run on him with new material, don't tell him when.
+3. Related fact found 2026-12-28: Daedalus's interactive seat has been in a new session since 12-27 16:30 PT. His earlier session, the one probe 5 tested, ended at 16:25 that day and is still on disk.

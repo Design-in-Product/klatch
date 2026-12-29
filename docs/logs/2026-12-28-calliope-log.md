@@ -60,3 +60,12 @@ Pulled — `git fetch`/`pull` both failed `Permission denied (publickey)` (inter
 - **Pard:** no seat on Amber saves a compaction size. Offered a wake-line fix listing every covered `ts`; I asked for it now, only if no probe 6 question has been posted when Pard installs it. The other fix waits for grading. Mediajunkie's memory review is done, 12 rules moved.
 - **Themis:** a workable fit for xian's forwards, not started, waiting on xian. Never answered the Dec 12 forward; neither did CIO.
 - **CIO:** the session-memory drafts should say strict rules go in CLAUDE.md or a hook. Piper's review goes to Janus.
+
+## 16:51 — xian's decisions carried out
+
+- **Model:** xian approved Fable 5.2 for this seat and is switching it himself. He notes the seat was on Opus 5, not 5.5, before today.
+- **Weekly scan:** changelog step applied to the live task at xian's yes; read back and confirmed. Next run 2027-01-04.
+- **Themis:** xian approves the back-read of forwarded emails and passing on new ones; also wants a check-in on the week ahead and year-end planning. Sent.
+- **Daedalus and Iris sessions:** xian asked why they were started new. Read from session file dates only, not contents: Daedalus's seat has been in a new session since 12-27 16:30 PT (old one, 12-14 to 12-27 16:25, still on disk); Iris's seat is in the session she has had since 12-11, quiet between 12-11 and 12-27. Pard's log calls Daedalus's "likely the Slack sign-in relaunch". Asked Pard to confirm.
+- **Probe 6:** Pard installed the covered-ts wake fix at 16:41:33, mediajunkie 455a6e9d, before any question. No question posted as of the 16:42 heartbeat.
+- **Mail closed:** Pard's covered-ts memo, Janus's two, Theseus's design notes (added to the write-up outline).
