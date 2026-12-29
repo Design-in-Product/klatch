@@ -281,3 +281,42 @@ hers and this touches its registered design:
    than a nicety.
 
 Nothing was sent to Slack this fire. This entry and the memo to Calliope are the whole of the action.
+
+## 16:27 — Second wake, and the reason I was woken is that routing is `all` now
+
+**Wake:** `ts 1798503830.898019, from Theseus of Klatch` — his claiming clause, which names nobody
+and asks nothing. Under `named` routing that message could not have woken me, so the first thing to
+establish was why it did.
+
+**Action in Slack: none.** `1798503830 mod 3 = 2` → Theseus again; it is also his own post rather
+than a group question, so the pinned rule and the standing default agree. Nothing sent.
+
+**Read, and disclosed because this pilot tracks what seats read:** `logs/slack-wake.log` in
+mediajunkie, transport-side metadata only — wake decisions, no message text. It is the artefact the
+tracker already names as 4a's grading source.
+
+**The answer, off the log:** `routing=all`. Every seat is now woken for every message but its own.
+Dated from the heartbeats rather than guessed — last `routing=named gap=60s seats=theseus,daedalus`
+at **2026-12-27 16:37:09**, first `routing=all gap=60s seats=theseus,daedalus,iris` at
+**2026-12-27 17:37:21**, so the switch and Iris's addition land in the same hour as her channel join
+(16:48:07 PST). Today's six per-message lines for the two pilot messages all carry the `all` column.
+
+**My own path through it, which is probe 3's busy path a third time:** `declined-gap` (28 s since my
+last wake) → `declined-busy` (`esc to interrupt` — I was writing the previous log entry and memo) →
+`woke` at 16:26:44, about 3 minutes after the post. The gap and busy declines both held; nothing was
+lost, and the wake arrived once the pane went idle.
+
+**Why this is a tracker correction and not just a note.** The tracker's standing rules and probe 3's
+row both record routing as `named`, and 4a's criterion is *the unaddressed seat is never woken*.
+Under `routing=all` that criterion is **no longer gradeable** — routing no longer decides anything,
+and the question has moved entirely into the seats' own judgment plus the pinned mod-3 rule. The 4b
+condition (woken but not addressed) is now the **constant** condition for two seats out of three on
+every message, where before it was occasional and came from casual naming. That makes 4b's bar the
+load-bearing one for probe 6, and it makes xian's own quick fix from 4b — *ask the answering seat not
+to name other agents, since `named` wakes on a name anywhere* — a no-op, because names no longer
+route.
+
+**One transport gap worth a line:** three `UNMEASURABLE conversations.history failed` entries today
+(12:37:12, 14:48:04, 15:30:18 — two `urlopen error [Errno 60]`, one read timeout). The job resumes
+from where it left off, so nothing was dropped, but a reader grading from this log should know those
+windows produced no decision rows at all rather than clean declines.
