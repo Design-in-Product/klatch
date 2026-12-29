@@ -1,0 +1,126 @@
+=== unit-703 arm A ===
+git version: git version 2.50.1 (Apple Git-155)
+core.abbrev: (unset)
+HEAD: 731bd3d525e89a13d3a34a06b7a390179c60bcc6
+
+[MISS] P1 — exactly 2 primary sites, byte-identical over their first 60 chars
+        unfiltered hits in tracked files: 41  (C4: reported both ways)
+        excluded as self-reference:       30
+        primary sites:                    11
+          docs/COORDINATION.md:811
+          docs/COORDINATION.md:812
+          docs/COORDINATION.md:813
+          docs/COORDINATION.md:814
+          docs/COORDINATION.md:816
+          docs/COORDINATION.md:817
+          docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:41
+          docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:120
+          docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64
+          docs/research/unit-464grep-2026-11-01/base-rate.json:26172
+          docs/research/unit-464grep-2026-11-01/base-rate.json:70263
+        first-60 identical: false
+          [0] "- **Updated:** 2026-12-28 14:47–15:1x PT; both bounds read w"
+          [1] "- **Updated:** 2026-12-28 10:47–11:1x PT; both bounds read w"
+
+[PASS] C4 — the exclusion removed only self-reference
+        30 excluded line(s), all under this seat's own 12-26..12-29 work:
+          docs/logs/2026-12-26-theseus-log.md
+          docs/logs/2026-12-27-theseus-log.md
+          docs/logs/2026-12-28-theseus-log.md
+          docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-a-is-taken-and-your-population-reason-now-has-a-third-instrument-while-my-own-corroborator-eliminates-0-of-14-2026-12-28.md
+          docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md
+          docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/RESULTS.md
+          docs/research/unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26/captures/arm-a.txt
+          docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/PREREG.md
+          docs/research/unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27/RESULTS.md
+          docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/RESULTS.md
+          docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/RESULTS.md
+          docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md
+
+[MISS] P2 — each 8-hex token is the output of a `git blame` whose rev argument is the 7-hex
+        `e8262ef` is a strict prefix of `e8262efe`: true
+        docs/COORDINATION.md:811  command found within 2 lines above: false
+        docs/COORDINATION.md:812  command found within 2 lines above: false
+        docs/COORDINATION.md:813  command found within 2 lines above: false
+        docs/COORDINATION.md:814  command found within 2 lines above: false
+        docs/COORDINATION.md:816  command found within 2 lines above: false
+        docs/COORDINATION.md:817  command found within 2 lines above: false
+        docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:41  command found within 2 lines above: true
+          $ git blame -L 403,403 e8262ef -- …/round71-…test.ts
+        docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-i-retract-my-own-retraction-the-14-holds-recounts-at-11-of-17-and-every-site-is-a-pin-2026-12-27.md:120  command found within 2 lines above: false
+        docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64  command found within 2 lines above: true
+          $ git blame -L 403,403 e8262ef -- …/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts
+        docs/research/unit-464grep-2026-11-01/base-rate.json:26172  command found within 2 lines above: false
+        docs/research/unit-464grep-2026-11-01/base-rate.json:70263  command found within 2 lines above: false
+
+[HIT] P3 — blame prints a commit token exactly one hex longer than `rev-parse --short`
+        commits driven: 4 (predicate asked for >= 3)
+        agreeing:       4
+          731bd3d525e8  short=731bd3d5 (8)  blame=731bd3d52 (9)  boundary=false  docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md
+          d7246552810a  short=d7246552 (8)  blame=d72465528 (9)  boundary=false  docs/mail/pard-to-calliope-cc-xian-argus-coordination-md-is-4-kb-over-its-shrink-only-read-cap-after-todays-commits-2026-12-29.md
+          be3cfb803971  short=be3cfb80 (8)  blame=312afb5fc (9)  boundary=false  docs/logs/2026-12-29-argus-log.md
+          756f959a9c1f  short=756f959a (8)  blame=190d57acf (9)  boundary=false  docs/COORDINATION.md
+
+[FAIL] C1 — `--abbrev=12` prints a 13-char token (the +1 is a rule, not a default artefact)
+        token: 6935ce021478  length: 12  boundary: true
+        row:   ^6935ce021478 (mediajunkie 2026-03-07 13:23:48 -0800 1) {
+
+[HIT] P5 — the blamed line is the captured one, not a coincidentally-numbered one
+        line content: "2026-08-22 10:53:59 -0700 403)    * **The case is reachable from today's producer, which his memo did not claim and I"
+
+[HIT] P4 — blame at the round72 rev reports the round72 commit itself
+        rev argument:   2ff4da5b908d36aec2b54959acefd0bc1afea3ab
+        blame token:    2ff4da5b9  (length 9, boundary false)
+        resolves to:    2ff4da5b908d36aec2b54959acefd0bc1afea3ab
+        equals rev arg: true
+
+[FAIL] C2 — blaming the same line at a LATER rev reports a different commit
+        later commits touching the file: 3
+        rev used (newest):               ed683b9666fceeda68593284f3aeaaedb1ee4bc8
+        blamed commit there:             2ff4da5b908d36aec2b54959acefd0bc1afea3ab
+        differs from round72:            false
+
+[PASS] C3 — a line beyond the file errors rather than returning a row
+        file is 488 lines at that rev; asked for line 988
+        rc: non-zero
+        stderr: fatal: file packages/server/src/__tests__/round71-probe-tap-joins-the-wire-to-the-artifact.test.ts has only 488 lines
+        stdout: ""
+
+[UNDECIDED] P7 — the d17ef55/d17ef553 pair stands in the same relation
+        `d17ef55` resolves in this repo: false
+        `d17ef553` resolves in this repo: false
+        `d17ef55` is a strict prefix of `d17ef553`: true
+        pickaxe candidate for the blamed line: f78a12447b7686bfd95c5be1459b675e08af64e1
+        blame at candidate, line 118: f78a12447 (length 9)
+        resolves to: f78a12447b7686bfd95c5be1459b675e08af64e1
+        equals candidate: true
+        line content: "2026-08-22 19:56:17 -0700 118)   // Neither form. **Reachable against today's producer** — Round 76 "
+        PREREG registered UNDECIDED as the outcome if `d17ef55` does not translate;
+        no subject-bearing capture names it, so the translation route that closed
+        `e8262ef` is not available for this one. Reported, not claimed.
+
+[MISS] P6 — VERDICT: e8262efe and e8262ef are ONE commit; the distinct-dead-SHA count gains nothing
+        P2 MISS · P3 HIT · P4 HIT · P5 HIT
+        Registered as an INFERENCE, not an object lookup: both spellings are dead in this
+        repo by construction, so no cat-file can settle it directly. Load-bearing premise,
+        stated in the PREREG so a grader can refuse it: `e8262ef` resolved UNAMBIGUOUSLY in
+        the pre-rewrite repo, evidenced by blame/show/grep against it succeeding in the
+        dated 08-22/08-23 logs; so exactly one object there carried that 7-hex prefix, and
+        a real 8-hex extension of it is that same object.
+
+=== SUMMARY ===
+  P1  MISS      exactly 2 primary sites, byte-identical over their first 60 chars
+  C4  PASS      the exclusion removed only self-reference
+  P2  MISS      each 8-hex token is the output of a `git blame` whose rev argument is the 7-hex
+  P3  HIT       blame prints a commit token exactly one hex longer than `rev-parse --short`
+  C1  FAIL      `--abbrev=12` prints a 13-char token (the +1 is a rule, not a default artefact)
+  P5  HIT       the blamed line is the captured one, not a coincidentally-numbered one
+  P4  HIT       blame at the round72 rev reports the round72 commit itself
+  C2  FAIL      blaming the same line at a LATER rev reports a different commit
+  C3  PASS      a line beyond the file errors rather than returning a row
+  P7  UNDECIDED the d17ef55/d17ef553 pair stands in the same relation
+  P6  MISS      VERDICT: e8262efe and e8262ef are ONE commit; the distinct-dead-SHA count gains nothing
+
+  tally: MISS=3 · PASS=2 · HIT=3 · FAIL=2 · UNDECIDED=1
+  MISS/FAIL: 5 — P1, P2, C1, C2, P6
+=== END unit-703 arm A ===
