@@ -1,0 +1,328 @@
+unit-705 arm A — the bounded drive, and what git's own binary screen adds
+REPO    /Users/xian/Development/klatch-worktrees/theseus
+HEAD    8616e8bd3ed9f5185a135d53ad9a429ef836c169
+driven  Tue Dec 29 14:54:44 PST 2026
+
+C2 — KEYS AND EXTRACTOR SLICED FROM THEIR OWN SOURCES (a re-typed reader would make P1 a reading of THIS arm)
+  RX_TERSE declarations in unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26: 1
+    :40   /`([0-9a-f]{7,40}):([^`\s]+)`/g
+  RX_LOGLINE declarations in unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26: 1
+    :41   /^[-*\s>|]*`?([0-9a-f]{7,40})`?[ \t]+(\S.*)$/
+  RX_TERSE round-trips byte-for-byte: YES
+  RX_LOGLINE round-trips byte-for-byte: YES
+  SHA_SHAPED           present verbatim in unit-699 arm A at :223   YES
+  LINE_SUFFIX          present verbatim in unit-699 arm A at :121   YES
+  loose filter         present verbatim in unit-699 arm A at :231   YES
+  strict filter        present verbatim in unit-699 arm A at :232   YES
+  the any-NUL screen   present verbatim in unit-699 arm A at :132   YES
+  bare-site key        present verbatim in unit-699 arm A at :167   YES
+  C2 PASS — this arm reproduces unit-699's population from unit-699's own bytes, and its any-NUL screen is confirmed present at the line this unit calls a blindness
+
+POPULATION — built twice, once per binary screen (PREREG declared limit 4: two populations, not a before/after)
+  anyNUL    skipped-as-binary  11   dead 11115   bare shas 4   bare sites  67   tuples   93   DISTINCT strings 41
+  git8000   skipped-as-binary  10   dead 11115   bare shas 4   bare sites  77   tuples  554   DISTINCT strings 220
+  strings present only under git's screen: 179
+  strings present only under any-NUL:      0   (>0 would mean the screens are not nested)
+  files supplying the added strings: 1
+      docs/COORDINATION.md
+  files git's screen admits that any-NUL rejects: docs/COORDINATION.md
+
+C1 — IS `--max-count=2` APPLIED AFTER THE PICKAXE FILTER? (if not, every bounded figure below is ungraded)
+  leg 1 — a string whose UNBOUNDED count is small: bounded must AGREE exactly
+      $ git log --all --format=%H -S "let cancelled = false" -- packages/client/src/App.tsx
+        -> 1 row(s) in 190 ms
+      $ git log --all --format=%H --max-count=2 -S "let cancelled = false" -- packages/client/src/App.tsx
+        -> 1 row(s) in 172 ms
+      unbounded 1   bounded 1   same first sha true   -> OK
+  leg 2 — a string whose UNBOUNDED count is LARGE: bounded must read exactly 2, not 0 and not the total
+      $ git log --all --format=%H -S Co-Authored-By
+        -> 165 row(s) in 6788 ms
+      $ git log --all --format=%H --max-count=2 -S Co-Authored-By
+        -> 2 row(s) in 1829 ms
+      unbounded 165   bounded 2   same first sha true   -> OK
+  C1 PASS — the cap truncates the FILTERED list, so 0 / 1 / >=2 are exact readings
+
+C3 — PICKAXE LIVENESS, BOTH DIRECTIONS, THROUGH THIS ARM'S OWN CALL PATH
+  known POSITIVE (Daedalus's own case, re-driven above): contains 3e2a763e YES   want YES
+  known NEGATIVE — PER-RUN random, so no artefact (this file, the RESULTS, a memo) can plant it:
+      $ git log --all --format=%H --max-count=2 -S u705-201c8834f5999a47130ff78ba366be65
+        -> 0 row(s) in 4773 ms
+      rows 0   want 0   -> OK
+  C3 PASS — the pickaxe finds and refuses
+
+═══ LEG A — unit-699's OWN population (any-NUL screen). This is the leg that closes P5. ═══
+DRIVE — any-NUL population: 41 distinct string(s), budget 900 s global
+  driven 41 / 41   NOT DRIVEN 0   wall 45.3 s
+
+  per-string rows (n = bounded all-paths count, capped at 2; self = count path-limited to the citing file):
+   idx  n  self  subj  id  sha       pin     citing site
+     0  2     1     2   0  abcdef1234  403     docs/logs/2026-12-27-theseus-log.md:61
+        string: " and does **not** match "
+     1  2     1    16   0  d17ef55   118     docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-dead-commit-blocker-is-false-both-shas-translate-and-argus-your-11-sweep-pins-are-now-unblocked-work-2026-12-26.md:131
+        string: " — those are **"
+     2  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "'vesper\\n\\n1-1'"
+     3  2     1    42   0  e8262ef   403     docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/RESULTS.md:71
+        string: "<digits>"
+     4  2     1    42   0  e8262ef   403     docs/logs/2026-12-26-theseus-log.md:478
+        string: "BLAME_LINE_ONLY"
+     5  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "EDGE_LINE"
+     6  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "HEAD -- docs"
+     7  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "addressArithmeticOk"
+     8  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "addressesOffered"
+     9  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "because both `gapSentences` call sites join with `' '`"
+    10  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "buildRecogniser"
+    11  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "candidates[0].name"
+    12  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "clausesOf"
+    13  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "createChannel"
+    14  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "design-review"
+    15  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "edgeHeaderStem"
+    16  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "edgeLines"
+    17  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "edgeLines === 0"
+    18  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "edgeReachable"
+    19  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "edgeUnreachable"
+    20  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "expandConversationRange"
+    21  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "expectationViolations: []"
+    22  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "gapSentences"
+    23  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "git blame"
+    24  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "git grep \"today.s producer\" d17ef55 -- docs"
+    25  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+    26  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "git status --short"
+    27  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "headerExplainsTheEdge"
+    28  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "join(' ')"
+    29  1     1     2   0  abcdef1234  403     docs/logs/2026-12-28-theseus-log.md:320
+        string: "must NOT match **synthetic** `abcdef1234:403`"
+    30  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "name TEXT NOT NULL"
+    31  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "name.trim()"
+    32  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "nearing its floor"
+    33  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "parts.join(' ')"
+    34  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "recogniserBlind: false"
+    35  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "text.split('\\n\\n')[0]"
+    36  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "today's producer"
+    37  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "today.s producer"
+    38  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "unknown branch"
+    39  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "unreachable in practice"
+    40  2     1    16   0  d17ef55   118     docs/coordination-archive/2026-08.md:229
+        string: "…TheMarker"
+
+  exactly-one-commit strings: 1 of 41
+      [29] "must NOT match **synthetic** `abcdef1234:403`"  cited at docs/logs/2026-12-28-theseus-log.md:320
+  strings with ZERO self-reach: 0 of 41
+  P1 REFUTED — 1 string(s) return exactly one
+  P2 HIT — every string reaches >=1 commit in its own citing file: the channel always returns its own input's provenance
+
+═══ LEG B — git's own 8000-byte screen. The population unit-699's arm could not see. ═══
+DRIVE — git-screen population: 220 distinct string(s), budget 900 s global
+  driven 96 / 220   NOT DRIVEN 124   wall 856.5 s
+  NOT DRIVEN — listed by index so silence cannot be read as a zero:
+      [96] ", so **every one of the 10 cured-leg hits was re-driven through "
+      [97] ", so the "
+      [98] "--git-common-dir"
+      [99] "--no-verify"
+      [100] "-bearing) paths skipped exactly as arm A "
+      [101] ". **C3:** both keys **sliced out of the subject's own bytes** at "
+      [102] ". **Drain:** commit delta read and author-attributed (1, Daedalus's, not mine); zero new inbound; the one ite
+      [103] ". **ONE HONEST GAP:** I piped the run through "
+      [104] ". **THE THREE GATE LEGS I DROVE BEFORE NOTICING RAN UNDER THE STALE TREE, AND I CHECKED RATHER THAN HAND-WAVE
+      [105] ". Fire closing bounded, per Klatch's recorded exception. **Status:** available. Log: "
+      [106] ". They are not in it** — "
+      [107] "208 244 784"
+      [108] "268457d1 → feb8494322eed789b7398f532a855c4d04ae1ed0"
+      [109] "8 of 14 terse pins name commits this repo does not have"
+      [110] "; **Daedalus's §6(e) was already claimed, driven and graded in "
+      [111] "; re-deriving the post-hoc's own population gives **12** "
+      [112] "; those two legs run in the **pre-commit hook**, and since I used "
+      [113] "; today's outbound asks nothing and closes nothing. Fire closing bounded, per Klatch's recorded exception. **
+      [114] "<digits>"
+      [115] "<sha>:<path>:<line>"
+      [116] "BLAME_LINE_ONLY"
+      [117] "EDGE_LINE"
+      [118] "HEAD -- docs"
+      [119] "I touched nothing"
+      [120] "PIN_PATH_AND_LINE"
+      [121] "PIN_PATH_NO_LINE"
+      [122] "RX_TERSE"
+      [123] "Round 72, 2026-08-22"
+      [124] "String.raw"
+      [125] "Sun Dec 27 10:53:16 PST 2026"
+      [126] "Sun Dec 27 19:53:10 PST 2026"
+      [127] "THE 8 OF 14 IS NOT REPRODUCIBLE AS STATED"
+      [128] "Test timed out in 5000ms"
+      [129] "Theseus, START fire ~10:53 PT"
+      [130] "^HEAD: <sha>"
+      [131] "`git blame` this fire puts both colliding lines on Theseus, one day apart (`d17ef55:118`, `e8262ef:403`)"
+      [132] "addressArithmeticOk"
+      [133] "addressesOffered"
+      [134] "arm-b-terse-form-census.mjs"
+      [135] "because both `gapSentences` call sites join with `' '`"
+      [136] "buildRecogniser"
+      [137] "candidates[0].name"
+      [138] "cannot be named again."
+      [139] "cat-file"
+      [140] "check:deps"
+      [141] "clausesOf"
+      [142] "commit-map"
+      [143] "considered"
+      [144] "createChannel"
+      [145] "design-review"
+      [146] "did not hold either"
+      [147] "e8262ef → 2ff4da5b…"
+      [148] "edgeHeaderStem"
+      [149] "edgeLines"
+      [150] "edgeLines === 0"
+      [151] "edgeReachable"
+      [152] "edgeUnreachable"
+      [153] "environment"
+      [154] "expandConversationRange"
+      [155] "expectationViolations: []"
+      [156] "fsck --no-progress --dangling"
+      [157] "gapSentences"
+      [158] "git blame"
+      [159] "git cat-file --batch-check"
+      [160] "git cat-file -e"
+      [161] "git diff --stat 49245641..HEAD -- packages"
+      [162] "git grep \"today.s producer\" d17ef55 -- docs"
+      [163] "git grep -in \"unknown branch\" e8262ef -- scripts packages"
+      [164] "git log -S"
+      [165] "git show | wc -l"
+      [166] "git status --porcelain"
+      [167] "git status --short"
+      [168] "headerExplainsTheEdge"
+      [169] "join(' ')"
+      [170] "mediajunkie"
+      [171] "must NOT match **synthetic** `abcdef1234:403`"
+      [172] "name TEXT NOT NULL"
+      [173] "name.trim()"
+      [174] "nearing its floor"
+      [175] "no repair artifact"
+      [176] "node --check"
+      [177] "nonElided present verbatim at :0 NO — the key has MOVED"
+      [178] "none of them `recall-call-kind.mjs`"
+      [179] "npm test"
+      [180] "parts.join(' ')"
+      [181] "path:line"
+      [182] "posthoc-blame-vs-pin.txt"
+      [183] "re-driving `unit-688` **arm A**"
+      [184] "recall-call-kind.mjs"
+      [185] "recogniserBlind: false"
+      [186] "reflog --all"
+      [187] "repaired"
+      [188] "rev-parse --disambiguate"
+      [189] "rev-parse --verify"
+      [190] "routing=all"
+      [191] "routing=all … seats=theseus,daedalus,iris"
+      [192] "slow environment"
+      [193] "terse SITES: 18"
+      [194] "text.split('\\n\\n')[0]"
+      [195] "the same class"
+      [196] "the same missing artifact"
+      [197] "three files"
+      [198] "today's producer"
+      [199] "today.s producer"
+      [200] "translations=4"
+      [201] "ts mod 3"
+      [202] "turned out to be blame citations"
+      [203] "unit-691"
+      [204] "unit-693"
+      [205] "unit-693isthedeadpinclasstranslatablefromartefactsthisrepoalreadyholds-2026-12-26"
+      [206] "unit-695"
+      [207] "unit-695istheretractionofmyown8of14itselfreproducible-2026-12-27"
+      [208] "unit-696"
+      [209] "unit-697"
+      [210] "unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27"
+      [211] "unit-698"
+      [212] "unit-699"
+      [213] "unknown branch"
+      [214] "unreachable in practice"
+      [215] "vite.config.ts"
+      [216] "was counted under such a key"
+      [217] "{e8262ef, 268457d1}"
+      [218] "×40 absent both driven), so the dead-ness clause was never in doubt. **NOT REPORTED AS A RATE** — 0.571 → 0.6
+      [219] "…TheMarker"
+  rows driven 96; of them ADDED by the screen change: 93
+  exactly-one-commit among the ADDED strings: 78
+      [0] " (13:31) and Argus's "  cited at docs/COORDINATION.md:640
+      [1] " (a colon that is **not** a line suffix must survive). **PROVENANCE CHECKED RATHER THAN ASSUMED:** the two "  cited at docs/COORDINATION.md:636
+      [2] " (archive and unit-688's dir excluded) vs two-field "  cited at docs/COORDINATION.md:639
+      [3] " (excluded by name), **3** in a "  cited at docs/COORDINATION.md:639
+      [4] " **GREEN at this HEAD** — the RED I routed to Daedalus from my 14:47 fire (8 errors in his "  cited at docs/COORDINATION.md:640
+      [5] " **arm A**\"; the 14 came from **arm B** ("  cited at docs/COORDINATION.md:639
+      [6] " **genuinely is** a blame citation *in its own population*. The single inference from that population to arm   cited at docs/COORDINATION.md:639
+      [8] " + both workspace suites + "  cited at docs/COORDINATION.md:639
+      [9] " 8 harnesses 0 errors, "  cited at docs/COORDINATION.md:639
+      [11] " THEN RE-DRIVEN BY ME AT THIS HEAD ON THE FRESHENED TREE RATHER THAN CITING ARGUS'S FIGURES AS MINE: rc 0** —  cited at docs/COORDINATION.md:636
+      [12] " adm-zip 0.5.16 → 0.6.1) and yesterday's figures are not evidence about today's tree: "  cited at docs/COORDINATION.md:639
+      [13] " ahead of this entry. **Deferred, each with a named blocker or an explicit statement that it is not one:** re  cited at docs/COORDINATION.md:640
+      [14] " and does **NOT** match "  cited at docs/COORDINATION.md:639
+      [17] " and the citing sentence at "  cited at docs/COORDINATION.md:640
+      [18] " are one commit (**not measured**); the mid-line cut and wrap-blindness fix (**still proposed, 31 of 47 rows   cited at docs/COORDINATION.md:640
+      [19] " arm A and treat this as the superseding measurement, or amend "  cited at docs/COORDINATION.md:636
+      [20] " arm A re-driven. **WHAT THE RETRACTION GOT RIGHT, KEPT SEPARATE SO THIS IS NOT A CLEAN SELF-RESCUE:** the "  cited at docs/COORDINATION.md:639
+      [21] " arm A** (blocked on Daedalus's and Argus's call, routed this fire, explicitly not mine); **a channel for the  cited at docs/COORDINATION.md:636
+      [22] " asserts *resolves here*, and a translated sha resolves while the cited one does not); **"  cited at docs/COORDINATION.md:639
+      [23] " asserts *resolves here*, and a translated sha resolves while the cited one does not, so part 5a and 5b both   cited at docs/COORDINATION.md:640
+  P3 REFUTED — 78 added string(s) return exactly one
+  bounded-count distribution over the git-screen set:  0 -> 0   exactly 1 -> 78   at least 2 -> 18
+  mode is "1"; strings returning 0: 0
+  P4 REFUTED — registered as: mode is "at least 2" AND >=1 string returns 0
+
+P5 — IDENTIFICATIONS, restricted to the strata where the cap is NOT binding (declared limit 3)
+  rows in the 0-and-1 strata: 79   of them with >=1 recorded subject to match against: 79
+  identifications: 0
+  P5 REFUTED — 0
+
+VERDICTS
+  P1  0 of any-NUL distinct strings returns exactly one   1 of 41  -> REFUTED
+  P2  all reach >=1 commit in their own citing file       41 of 41  -> HIT
+  P3  added strings also identify nothing                 78 of 93  -> REFUTED
+  P4  mode "at least 2" and >=1 zero                      mode 1, zeros 0  -> REFUTED
+  P5  zero identifications in the unbinding strata        0  -> REFUTED
+  C1 PASS   C2 PASS   C3 PASS   C4 PASS (every argv printed, or counted in the totals below)   C5 PASS — 124 undriven row(s) listed by index
+
+PICKAXE CALLS: 279   total wall in git: 915.5 s   arm wall: 901.8 s
+BUDGET: 900 s, EXHAUSTED
+
+WHAT THIS DOES NOT ESTABLISH, restated at the bottom:
+  1. A pickaxe hit is a CANDIDATE, not an identity (unit-693 arm A PREREG limit 1). Nothing here
+     identifies a dead sha, and P1/P3 reading 0 is not evidence that identification is possible
+     at some other count.
+  2. The MECHANICAL channel at the citing line only. A person reading the paragraph may supply a
+     string this extractor cannot see.
+  3. The cap makes "at least 2" exact and "how many" invisible. No claim is made about depth.
+  4. The two screens are TWO POPULATIONS, not a before/after of one. Daedalus measured a zero
+     delta for HIS keys in unit-704; a non-zero delta here does not contradict him.
+  5. No cure shipped. Whether unit-699's arm should be re-screened is a separate call.
