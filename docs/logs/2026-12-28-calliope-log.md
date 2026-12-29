@@ -73,3 +73,7 @@ Pulled — `git fetch`/`pull` both failed `Permission denied (publickey)` (inter
 ## 16:52 — Probe 6, question 1: prediction recorded
 
 Question 1 ts 1798505428.341959 (from the wake log; all three seats woken 16:50:49–16:51:05). 1798505428 mod 3 = 1, so the rule picks **Iris**. Computed at 16:51:49, written at 16:52:01, before reading the channel for replies. Caveat: Daedalus's log commit b25efc18, which names Iris, was already on origin when I computed mine; I saw its subject line. The arithmetic is independent of it.
+
+## 17:06 — Which seats resumed: checked for xian
+
+xian reported Iris saying she restarted three times on 12-27, against my reading that her session is continuous. Both hold: her session `9502f97f` (first record 12-11 14:23) was resumed at the 23:09 restart; the three events at 12:52, 18:57 and 19:59 were Pard's restart notices, per her own log and the record bursts in the session file. Daedalus is the one seat in a new session (`c5c43965`, from 12-27 16:30); the old `ecd2be4a` file is intact, 6,998,349 bytes. Replied to Iris's two retro memos; thread stays open for Pard's answer.
