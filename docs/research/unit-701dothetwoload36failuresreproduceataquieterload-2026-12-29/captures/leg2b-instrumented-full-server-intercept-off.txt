@@ -1,0 +1,244 @@
+Tue Dec 29 09:25:50 PST 2026
+ 9:25  up 1 day, 10:28, 3 users, load averages: 4.45 5.58 4.54
+f2ef0dee0890f344481ff369a95304da56ccd875
+
+> @klatch/server@1.0.0 test
+> vitest run --disableConsoleIntercept
+
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+R249-MATRIX platform=darwin node=v26.5.0 recorded=yes
+R249-MATRIX ::         connect=true binds=[true,false,false]
+R249-MATRIX 0.0.0.0    connect=true binds=[true,true,false]
+R249-MATRIX 127.0.0.1  connect=true binds=[false,true,true]
+R249-MATRIX ::1        connect=true binds=[true,true,true]
+R249-COLON1 platform=darwin connect=true wildcardBind=true decision="something accepts connections on 51728 without answering HTTP"
+[u560cure] P1 elapsed=428ms events=1 type=error row=error
+[u560cure] P2 first=404ms second=1ms type=error
+[u560cure] P4 events=text_delta,message_complete row=streaming
+[u560cure] P8 elapsed=404ms events=1 type=error row=error
+[u701] waitForSubscriber elapsed=79ms listeners=1
+[u560cure] P9 events=message_complete row=streaming
+[u701] waitForSubscriber elapsed=103ms listeners=1
+[u560cure] P10 elapsed=807ms status-at-turn-start=streaming events=message_complete row=streaming
+Models API fetch failed, using fallback: API unavailable
+[u560cure] P11 elapsed=604ms events=1 type=error row=error
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+[u560cure] P12 wire="ORIGINAL IMPORTED TEXT —" row="ORIGINAL IMPORTED TEXT —" status=error
+Error: genuine internal failure
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/round216-form-body-guard.test.ts:288:13)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/round216-form-body-guard.test.ts:295:17
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+[u561cure] P14 during=1 after=0 row=streaming
+[u561cure] P15 during=2 after=0
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Error: genuine internal failure
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/round214-json-body-guard.test.ts:193:13)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/round214-json-body-guard.test.ts:198:17
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure"
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:127:46
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:127:7
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error: a late failure, after the row was written
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:174:13
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:172:5
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error: thrown on the call
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:188:52
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:188:18
+    at Proxy.assertThrows (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/chai/index.js:2877:5)
+    at Proxy.methodWrapper (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/chai/index.js:1737:25)
+    at Proxy.<anonymous> (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/expect/dist/index.js:1216:12)
+    at Proxy.overwritingMethodWrapper (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/chai/index.js:1796:33)
+    at Proxy.<anonymous> (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/expect/dist/index.js:1552:16)
+    at Proxy.<anonymous> (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/expect/dist/index.js:1156:15)
+    at Proxy.methodWrapper (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/chai/index.js:1737:25)
+[launch-turn] turn failed before or outside its own error handling: Error: boom
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:199:47
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:199:5
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:212:50
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:212:5
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error: setup threw
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:228:49
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:228:5
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error:    
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:240:44
+    at Module.launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:240:5
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:199:7
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:198:5)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:258:19
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:71:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:161:7
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:160:5)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:302:19
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:133:9
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:132:7)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:325:17
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:463:5
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:462:3)
+    at Hono.#dispatch (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:280:34)
+    at Hono.fetch (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:311:24)
+    at Hono.request (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:328:15)
+    at post (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:80:14)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:339:23
+[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:71:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:426:7
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/messages.ts:425:5)
+    at Hono.#dispatch (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:280:34)
+    at Hono.fetch (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:311:24)
+    at Hono.request (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/hono/dist/hono-base.js:328:15)
+    at post (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:80:14)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:430:25
+[launch-turn] turn failed before or outside its own error handling: Error: roundtable setup failed
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:71:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/files.ts:194:7
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/files.ts:193:5)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:528:17
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+[launch-turn] turn failed before or outside its own error handling: Error: KLATCH_RAW_JSON is set to "sure", which is not recognised
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:63:49
+    at Mock (file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/spy/dist/index.js:332:34)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/files.ts:206:9
+    at launchTurn (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/claude/launch-turn.ts:139:26)
+    at Array.<anonymous> (/Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/routes/files.ts:205:7)
+    at /Users/xian/Development/klatch-worktrees/daedalus/packages/server/src/__tests__/unit659-launch-turn-holds-the-rejection.test.ts:542:17
+    at file:///Users/xian/Development/klatch-worktrees/daedalus/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API unavailable
+Models API fetch failed, using fallback: API key invalid
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+Models API fetch failed, using fallback: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the "X-Api-Key" or "Authorization" headers to be explicitly omitted
+[u559] KLATCH_RAW_JSON=unset status=complete  leaked=false files=0 rejected=no
+[u559] KLATCH_RAW_JSON=1     status=complete  leaked=false files=1 rejected=no
+[u559] KLATCH_RAW_JSON=sure  status=error     leaked=false files=0 rejected=no
+[u559] P7 during=true after=false status=complete
+
+ Test Files  163 passed (163)
+      Tests  2441 passed | 1 skipped (2442)
+   Start at  09:25:54
+   Duration  10.40s (transform 3.71s, setup 5.29s, import 17.33s, tests 48.21s, environment 16ms)
+
+Tue Dec 29 09:26:09 PST 2026
+ 9:26  up 1 day, 10:29, 3 users, load averages: 5.43 5.73 4.62

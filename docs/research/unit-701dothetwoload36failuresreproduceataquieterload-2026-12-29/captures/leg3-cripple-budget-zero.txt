@@ -1,0 +1,65 @@
+Tue Dec 29 09:26:37 PST 2026
+ 9:26  up 1 day, 10:29, 3 users, load averages: 8.74 6.46 4.92
+7dfe78500cd606268048264d7a667f69f935107d
+
+> @klatch/server@1.0.0 test
+> vitest run unit560cure-orphan-observer --disableConsoleIntercept
+
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+[u560cure] P1 elapsed=424ms events=1 type=error row=error
+[u560cure] P2 first=406ms second=1ms type=error
+[u560cure] P4 events=text_delta,message_complete row=streaming
+[u560cure] P8 elapsed=404ms events=1 type=error row=error
+[u701] waitForSubscriber elapsed=0ms listeners=0
+[u701] waitForSubscriber elapsed=0ms listeners=0
+[u560cure] P11 elapsed=605ms events=1 type=error row=error
+[u560cure] P12 wire="ORIGINAL IMPORTED TEXT —" row="ORIGINAL IMPORTED TEXT —" status=error
+[u561cure] P14 during=1 after=0 row=streaming
+[u561cure] P15 during=2 after=0
+ ❯ src/__tests__/unit560cure-orphan-observer.test.ts (14 tests | 2 failed) 4009ms
+     × P9 — an emitter appearing inside the wait is picked up and the row is left alone 139ms
+     × P10 — a claimed row is still `streaming` when its turn finally starts, past the deadline 711ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/unit560cure-orphan-observer.test.ts > unit-560 cure: an observed orphan is marked, not reported complete > P9 — an emitter appearing inside the wait is picked up and the row is left alone
+AssertionError: expected 0 to be greater than 0
+ ❯ waitForSubscriber src/__tests__/unit560cure-orphan-observer.test.ts:170:41
+    168|       `listeners=${emitter.listenerCount('data')}`,
+    169|   );
+    170|   expect(emitter.listenerCount('data')).toBeGreaterThan(0);
+       |                                         ^
+    171| }
+    172|
+ ❯ src/__tests__/unit560cure-orphan-observer.test.ts:353:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/unit560cure-orphan-observer.test.ts > unit-560 cure: an observed orphan is marked, not reported complete > P10 — a claimed row is still `streaming` when its turn finally starts, past the deadline
+AssertionError: expected 0 to be greater than 0
+ ❯ waitForSubscriber src/__tests__/unit560cure-orphan-observer.test.ts:170:41
+    168|       `listeners=${emitter.listenerCount('data')}`,
+    169|   );
+    170|   expect(emitter.listenerCount('data')).toBeGreaterThan(0);
+       |                                         ^
+    171| }
+    172|
+ ❯ src/__tests__/unit560cure-orphan-observer.test.ts:400:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  09:26:41
+   Duration  4.46s (transform 253ms, setup 61ms, import 295ms, tests 4.01s, environment 0ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+npm error workspace @klatch/server@1.0.0
+npm error location /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+npm error command failed
+npm error command sh -c vitest run unit560cure-orphan-observer --disableConsoleIntercept

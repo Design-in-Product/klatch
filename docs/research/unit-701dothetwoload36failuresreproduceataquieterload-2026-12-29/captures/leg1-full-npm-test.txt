@@ -1,0 +1,184 @@
+Tue Dec 29 09:22:10 PST 2026
+ 9:22  up 1 day, 10:25, 3 users, load averages: 4.67 4.83 3.93
+775267c794b3b5b42697950a3ba4a9e88b8a5ccb
+
+> klatch@1.0.0 test
+> npm run typecheck && npm run test -w packages/server && npm run test -w packages/client && node scripts/sweep-probes.mjs --census
+
+
+> klatch@1.0.0 typecheck
+> npm run typecheck -w packages/shared && npm run typecheck -w packages/server && npm run typecheck -w packages/client && npm run typecheck:scripts && npm run typecheck:harness && npm run typecheck:instruments
+
+
+> @klatch/shared@1.0.0 typecheck
+> tsc
+
+
+> @klatch/server@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @klatch/client@1.0.0 typecheck
+> tsc --noEmit
+
+
+> klatch@1.0.0 typecheck:scripts
+> tsc -p scripts/tsconfig.json && tsc -p scripts/tsconfig.lib-mjs.json
+
+
+> klatch@1.0.0 typecheck:harness
+> node scripts/verify-harness-typecheck.mjs
+
+HARNESS TYPECHECK population: family 12 · declared out 4 · expected in program 8 · in program 8
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-604pickerfailopen-2026-12-10/arm-pickerfailopen.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-606filepanelsempty-2026-12-10/arm-filepanelsempty.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx
+  declared OUT (runs from packages/client/src/__tests__/, imports do not resolve here): docs/research/unit-608curedifferential-2026-12-10/arm-b-picker.test.tsx
+HARNESS TYPECHECK boundary: depth-2+ outside captures 0 · depth-2+ under captures 0 · depth ≤ 1 outside the suffix set 0 · depth ≤ 1 JS-family out 1
+  boundary — depth ≤ 1 test-like, JS-family extension: docs/research/unit-581suffix-2026-12-06/fixture-matchers.spec.mjs (NO type program covers it: tsconfig.harness.json sets neither allowJs nor checkJs — a priced config decision, not a rename)
+HARNESS TYPECHECK content census (vitest by CONTENT, not by name): depth-2+ 1 (under captures 1 · outside 0) · depth ≤ 1 name-negative AND content-positive 1 of 1029 depth ≤ 1 name-negative (the content-positives are instruments that emit harness source as a string; the content-NEGATIVE remainder is NOT graded by any key here — see the docblock and unit-677 §1)
+  census — real vitest harness by content, name-negative to EVERY suffix key: docs/research/unit-670isatypeonlyfixtoapublishedharnessruntimeinert-2026-12-22/captures/held665.PREACTION-baseline.ts (under 'captures/': correctly out of the program, now VISIBLY out)
+HARNESS TYPECHECK OK — 8 harnesses, 0 errors.
+
+> klatch@1.0.0 typecheck:instruments
+> node scripts/verify-instrument-typecheck.mjs
+
+INSTRUMENT TYPECHECK population: floor 63 · in program 63 · depth-2+ .mts NOT covered by the glob 0 (under captures 0 · outside 0) · depth-0 .mts at the research root 0
+INSTRUMENT TYPECHECK pulled in by an import, outside the glob: repo 8 · vendored .d.mts 113 (counted, not named) — coverage is over-credited by these, never under-credited
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/tree-fingerprint.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/db-sentinel.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/strip-source.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/sweep-probes.d.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/promote-probes.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-server-ownership.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/lib/probe-outcome.mts
+  note — repo .mts reached through an import, not named by the glob: scripts/probe-backfill-sidecar-neutrality.mts
+INSTRUMENT TYPECHECK OK — 63 instruments, 0 errors.
+
+> @klatch/server@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/server
+
+
+ Test Files  163 passed (163)
+      Tests  2441 passed | 1 skipped (2442)
+   Start at  09:22:44
+   Duration  14.04s (transform 5.21s, setup 7.48s, import 26.66s, tests 61.70s, environment 23ms)
+
+
+> @klatch/client@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/xian/Development/klatch-worktrees/daedalus/packages/client
+
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11121) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  32 passed | 13 skipped (45)
+      Tests  372 passed | 13 skipped (385)
+   Start at  09:22:59
+   Duration  42.12s (transform 779ms, setup 1.49s, import 3.88s, tests 20.47s, environment 13.29s)
+
+sweep-probes — 155 probe files under scripts/
+  swept:    45
+  deferred: 110  (not cleared — most open ports, databases, corpora or model calls)
+            verdict-bearing: 34 · no conclusion line: 76  (derived from source each run, not recorded; a no-conclusion-line file cannot go red, so it is an investigation, not a probe awaiting a drive)
+
+CENSUS OK — every probe under scripts/ is in exactly one list, and every entry is well-formed.
+
+census PASSED
+  NOT CHECKED: none of the 45 swept probes was driven. The census reads source and bookkeeping only, so a probe that has started failing still reports OK here.
+  To drive them: `node scripts/sweep-probes.mjs` (no flag).
+Tue Dec 29 09:23:46 PST 2026
+ 9:23  up 1 day, 10:26, 3 users, load averages: 7.49 6.08 4.53
