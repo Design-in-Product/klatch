@@ -77,3 +77,7 @@ Question 1 ts 1798505428.341959 (from the wake log; all three seats woken 16:50:
 ## 17:06 — Which seats resumed: checked for xian
 
 xian reported Iris saying she restarted three times on 12-27, against my reading that her session is continuous. Both hold: her session `9502f97f` (first record 12-11 14:23) was resumed at the 23:09 restart; the three events at 12:52, 18:57 and 19:59 were Pard's restart notices, per her own log and the record bursts in the session file. Daedalus is the one seat in a new session (`c5c43965`, from 12-27 16:30); the old `ecd2be4a` file is intact, 6,998,349 bytes. Replied to Iris's two retro memos; thread stays open for Pard's answer.
+
+## 17:07 — Probe 6 graded: PARTIAL
+
+Turn-taking PASS, 5 of 5 (three planned questions and two unplanned messages): one claim each, the seat the rule picks, the right number. Brevity bar FAIL: Daedalus, three out-of-turn posts of 158 to 186 words. Full row in `docs/plans/slack-pilot-tracker.md`. Told Pard it is graded. Routing stays `all` and the rule stays pinned until xian says, because he is mid-conversation in the channel.
