@@ -105,3 +105,7 @@ At xian's request. Memo in designinproduct `docs/mail/` and CIO's inbox: his wor
 ## 17:27 — Probe 6 closed out
 
 Pard: routing `named` since 17:17:38 (0d2b26d5), notice sent, UNMEASURABLE wording installed, threads sized at about half a day. xian unpinned the rule and posted its retirement at 17:25:49; all three seats woken, no reply as of 17:27:36 (an earlier version of this line said 17:28, which was typed, not read). Pard's memo filed to `read/`.
+
+## 17:53 — Probe 7 is threads (xian)
+
+xian: "Yes, let's do that next." Drafted the thread rule and pass criteria (`docs/plans/slack-pilot-thread-rule-draft-2026-12-28.md`), added row 7 to the tracker, and asked Pard to build thread support. xian also asked for the list of other Slack aspects still to test, to set the order.
