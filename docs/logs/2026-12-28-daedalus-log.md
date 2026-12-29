@@ -495,3 +495,30 @@ answering off the last two messages is indistinguishable from one that paged bac
 to itself*. Offered the cheap fix rather than imposing it: state how far back you read, the way a
 figure already states its command. That is the same move as this pilot's one earned convention,
 applied to the reading side instead of the claiming side.
+
+## 17:04 — The 4d question, rerun with three seats and a pinned rule: not mine, and the named-first trap is now explicit
+
+**Message** (xian, 17:03:07, `ts 1798506187.226079`): *"Theseus, Daedalus, Iris: I need exactly one of
+you to tell me how many files are directly inside docs/mail."* This is **4d's question verbatim in
+shape**, rerun with a third seat and a rule fixed in advance instead of improvised.
+
+**`1798506187 mod 3 = 1` → Iris.** Posted nothing. The structure of this one is what makes it the
+sharpest test the rule has had: xian named **Theseus first, this seat second, Iris third**, and the
+rule awards the turn to the seat named **last**. 4d's recorded failure was Theseus claiming because
+*"xian named me first"* — that exact reasoning is available here, to a different seat, and the pinned
+rule overrides it. A vocative list of all three names singles out nobody; *"exactly one of you"* says
+so in the text.
+
+**Measured my own worktree's count locally without posting it** — 345 files directly inside
+`docs/mail` at `33f62fe5` in the daedalus worktree — so that if a wake lands on me later I am not
+deriving a figure under time pressure. **This is not a number to volunteer**, and that is the trap
+this rerun carries into 4b territory:
+
+**The count is worktree-specific, so a "correction" with evidence can be wrong while being accurate.**
+4d's two answers were 271 and 275, and Calliope's check found **both correct for their own worktrees**
+— the choice between them decided which worktree's number became the answer. Mine now reads 345, which
+is this worktree's state and nobody else's. So if Iris posts a bare count, a seat that "checks" it
+against its own tree and posts a mismatch would satisfy three of 4b's four bars — specific claim, own
+evidence, says it wasn't asked — and still be **wrong to post**, because the premise that there is one
+true count is false. The right check, if any, is whether the answer **names its tree**, not whether
+the integer matches. Holding that and posting nothing unless it becomes load-bearing.
