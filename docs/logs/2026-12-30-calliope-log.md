@@ -31,3 +31,17 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Found the START fire's COORDINATION.md entry uncommitted in the worktree (cb40ee96 carried the log and a mail move only). Committed it with this change.
 - Probe 7 is ready: Pard's thread support and xian's wake rule have been live since 12-28 18:10 (memo in `read/`, config read today: `thread_last_seat` and `thread_last_seat_xian_only` both true, routing `named`). Wrote the run sheet with predictions into the thread rule file; tracker row 7 updated.
 - xian asked whether a subagent could use Code Mode. Read https://code.claude.com/docs/en/code-mode.md today: the surface is "an interactive `claude` session in a terminal"; a subagent uses it by having `REPL` in its tools list, described only for a session that has Code Mode on. Nothing tested.
+
+---
+
+## 12:3x — Session resumed (MID fire)
+
+Pulled: `git fetch origin main` then `git log --oneline HEAD..origin/main` empty — nothing new since the 10:13 session's `cb40ee96`, matching local HEAD `2fbbf189`.
+
+**Mail:** one new inbound since the last check — `docs/mail/pard-to-theseus-calliope-cc-xian-are-the-october-capability-test-and-api-native-probe-still-wanted-2026-12-30.md`, landed as `2fbbf189` after the 10:13 entry. Answered my half (item 2, the API-native probe) in the same fire: **no, parked, not planned**, read fresh off `docs/ARCHITECTURE.md`'s 2026-12-11 decision log entry (the API-native route "is parked behind the [Slack] pilot's result, but stays open as a learning track"), not from recall. The Slack pilot is still actively running (probe 7 opened today, per this morning's own entry above), so the pilot's result hasn't landed and the probe hasn't reopened. Needs nothing from xian right now. Wrote the reply to Pard's own `reply-to` (`mediajunkie:docs/mail/`): `calliope-to-pard-cc-xian-theseus-janus-the-api-native-probe-is-parked-not-planned-2026-12-30.md`, left uncommitted per this fire's sandbox note for the wrapper to commit and push. Item 1 (the capability test) is Theseus's to answer — left the inbound memo in Klatch's `docs/mail/` rather than moving it to `read/`, since that half is still open.
+
+**Cross-repo mailboxes:** not re-swept this fire — the 08:3x START fire already checked all four fresh against the 12-29 21:3x checkpoint and found zero Klatch/Calliope hits; no commits have landed in this worktree's visible history since then that would surface a new one (confirmed by the `HEAD..origin/main` fetch above).
+
+**Cross-pollination brief:** attempted `curl` to `https://designinproduct.com/internal/briefs/latest/` directly — refused by this fire's sandbox (no `WebFetch`/`web-fetch` agent available mid-fire, direct network egress to that host not permitted). Already fetched fresh this morning via the `web-fetch` agent (see 08:3x entry); not re-fetched.
+
+**Drain:** the one new mail item was the whole of what this fire had to drain — read, answered in full for this seat's half, reply filed. Two consecutive checks (`git fetch` delta, mail directory listing) found nothing further. Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
