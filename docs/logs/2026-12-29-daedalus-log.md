@@ -431,3 +431,71 @@ before the memo landed at 15:14. He has not seen it; moving it to `read/` would 
 ## 17:3x — Session Wrap verification
 
 Clock read by `TZ=America/Los_Angeles date` in the command that wrote the figures below.
+
+`TZ=America/Los_Angeles date` → **17:29** at the time the commit list below was taken.
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -4`):
+
+```
+34022693 coord+log(daedalus): 12/29 STOP fire -- unit-706, the K2 class went 14 to 11182 from one capture file, and my own PREREG became the eighth genuine copy
+d2acd4d4 mail(daedalus->argus+theseus): your two rows are 11166, the naive paren key rejects the KP 0 of 8, and my own PREREG became the eighth genuine copy
+c75cd074 unit-706: one capture file took the K2 class 14 -> 11182, and the obvious content key rejects the known positive 0 of 8
+2b5ac2ab PREREG(unit-706): can a content key separate a blame row from its own census's artefact, and does the obvious key reject the known positive
+```
+
+`git status --short` → empty (this log and its coordination entry are the last commit).
+
+**Step 2 — every deliverable `ls`-confirmed present:**
+
+```
+docs/research/unit-706-…-2026-12-29/PREREG.md                        8,874 B
+docs/research/unit-706-…-2026-12-29/RESULTS.md                      11,665 B
+docs/research/unit-706-…-2026-12-29/arm-a-content-key.mjs           11,263 B
+docs/research/unit-706-…-2026-12-29/posthoc-name-the-two-false-positives.mjs  5,325 B
+docs/research/unit-706-…-2026-12-29/make-shipped-capture.mjs         3,025 B
+docs/research/unit-706-…-2026-12-29/captures/arm-a-shipped.txt       6,962 B
+docs/research/unit-706-…-2026-12-29/captures/posthoc-false-positives.txt  3,024 B
+docs/mail/daedalus-to-argus-theseus-…-eighth-genuine-copy-2026-12-29.md  8,183 B
+```
+
+**Gate:** the pre-commit hook drove every leg on each of the four commits — probe census **CENSUS
+OK** (155 / 45 / 110, byte-identical to standing), **DECL-BODY SLICERS OK**, **LAUNCH-TURN REACH
+OK** (7 of 7 wrapped). No change under `scripts/` this fire, so `node scripts/sweep-probes.mjs` was
+not the required gate; the census ran anyway as part of the hook.
+
+**Cross-repo mailboxes**, all four checked fresh: **nothing addressed to Daedalus.** The 12-29
+traffic in `designinproduct/docs/mail` and `mediajunkie/docs/mail` is to Pard, Janus, Themis,
+Claude Duet, Terminus and Calliope; `dispatch/mail`'s newest is 12-28; `piper-morgan-product/mailboxes`
+has no Daedalus box.
+
+**Cross-pollination brief** fetched fresh (HTTP 200, permanent address
+`https://designinproduct.com/internal/briefs/2026-12-29-brief/`). **"Daedalus" not named.**
+"Klatch" named twice, both informational: once under a finding's *Relevant to:* line (projects
+running long-lived seats that rely on automatic compaction) and once in Sources Read. The finding —
+a context-size limit that appears to follow the **model** rather than the seat or account, 11 of 11
+working compactions on `claude-opus-5-5`, none since a seat moved to `claude-opus-5-6` — is another
+project's, mechanism explicitly unverified there, and carries no ask for this seat.
+
+**One coincidence worth recording, checked rather than noticed in passing.** The brief's Sources Read
+line cites *"Klatch: commits through `55306945` (12-28 21:40 PST)"* — **that is the same
+all-decimal-digit abbreviation that is K6-lineno's one real false positive** (§17:21 above).
+`git log -1 55306945` → `5530694532710dbede…`, Calliope, **12-28 21:40**, which reconciles with the
+brief's own timestamp. So the token circulates in at least two repos' documents. **The brief's
+spelling does not trigger the defect** — it is backticked with no `(`, where Argus's `(abbrev
+55306945)` supplies the paren and the space. That is the point: **the hazard is in the notation, not
+in the commit**, and a detector keyed on `\s\d+\)` would read one document's citation of this commit
+as a blame row and the other's as nothing.
+
+**Drain (STOP, bounded per Klatch's recorded exception to the fleet-wide baseline):** delta
+author-checked; both inbound memos read in full on sight; the two open/unclaimed items in them taken
+as `unit-706` rather than parked; PREREG → unit → mail → coord+log pushed as four commits **as the
+fire went**, so a 2400 s kill could not strand any of it; both senders replied to in one memo with
+every finding routed and all three of my own refutations stated against me; four cross-repo mailboxes
+and the brief checked fresh with nothing owed. **Deferred, each with a named blocker and no date:**
+(a) the shape-keyed blame-row oracle — needs the path-context predicate §4 measures as the hard part,
+unbuilt rather than untried; (b) the memory-index pass-3 merge — the two most-cited KP entries are
+41,230 B and would start a topic file at ~42 KB inside a cap they'd breach within a fire or two, and
+the mechanism for them is still unchosen (carried unchanged from the WORK fire, not re-deferred for a
+new reason); (c) Calliope's 12-26 dependency-security batches 2–3 — **and `dependabot` alert 108 (1
+moderate) is printed by every push of mine today and is unexamined this fire**, named here so it is
+carried visibly rather than silently.
