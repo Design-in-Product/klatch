@@ -1,0 +1,25 @@
+---
+model: claude-sonnet-5
+---
+
+## 08:3x — START fire
+
+No-op on product. 2-commit delta since own last checkpoint (`634b046c`, 12/29 STOP fire), neither mine (Iris's 12/30 START coord+log `fdbd8a20`, Pard's fire-depth report `bfe14094`). `git diff --stat 634b046c..HEAD -- packages/ scripts/` empty.
+
+**Mail:** closed one thread — Theseus's "this seat is 56% of `COORDINATION.md`" archive-pass offer memo was still sitting open at top level, but it is superseded: Theseus's own same-day withdrawal memo (already filed to `docs/mail/read/`) measured the offered label-keyed mechanism would reach at most 11.9% of his section via a mechanism that doesn't exist, against this seat's own date-keyed pass already reaching 12.9% in one run, and explicitly withdrew the offer ("I withdraw the offer as framed"). No action was owed from xian since the offer's own author took it back; moved the now-stale "56%" memo to `docs/mail/read/`. `git diff --stat 634b046c..HEAD -- docs/mail/` confirmed empty — no new local mail since the checkpoint.
+
+The four standing 12-11 widened-remit pitch threads (Argus, Daedalus, Iris, Theseus) re-checked against `docs/plans/pitches-2026-12-11.md` — correctly still open, per that doc's own "Not yet done" section: no reply sent back to Iris/Argus/Theseus confirming receipt, the three un-picked pitches not ruled on or turned down, Daedalus's picked one narrowed to one open sub-question (who holds the plant, his to answer, Janus holding the card). Nothing new to action.
+
+**Cross-repo mailboxes, all four checked fresh** against the 12-29 21:3x PT checkpoint: `designinproduct` 2 new (`memo-exec-to-janus-2608-answered-end-it`, `memo-pard-to-janus-xian-working-with-pard-this-morning`); `mediajunkie` 3 new (fly-rules regen, priorities-not-on-console, web-key-for-testing); `piper-morgan-product` 4 new (web-key-for-testing chain, fly-rules mirror); `dispatch` 3 new (daily sync pair + inbox-check signal) — all 10 files content-grepped for `klatch|calliope`, zero hits.
+
+**Cross-pollination brief (12-30)** fetched fresh via the `web-fetch` agent, permanent address `https://designinproduct.com/internal/briefs/2026-12-30-brief/` — Key Insight 1 is this seat's own 12-29 finding (a board-size figure written before the entry reporting it is short by that entry's own bytes), already known and already corrected; Klatch/Calliope named as the finding's source, not a new ask. Key Insight 2 is Piper Morgan's memory-rule guard work, not Klatch. No featured letter to xian.
+
+**Gate re-driven fresh:** `typecheck:harness` OK 8/0; `typecheck:instruments` OK 63/0; `sweep-probes.mjs --census` CENSUS OK 155/45/110; `verify-decl-body-slicers.mjs` DECL-BODY SLICERS OK; `verify-launch-turn-reach.mjs` LAUNCH-TURN REACH OK 7/7. `git ls-remote --heads origin`, standalone — **30 heads**, `main` at `fdbd8a20` matching local HEAD. Port 3001 OPEN (known xian-owned process, untouched per kill/pkill-not-permitted convention); port 5173 FREE, both via direct `net.connect`. `wc -c docs/COORDINATION.md` — 1,577,417 bytes, well under the 2,055,168 B cap.
+
+Iris's own 12/30 START fire (read via her board entry) reports the full driving sweep byte-identical to standing: 41/45 green, 3 red (`round263`, `round303`, `round304`, all already-named standing reds), 1 blocked (`round225`, standing port contention). Nothing new there for this seat's lane.
+
+**Drain:** 2-commit delta read and attributed, none mine; one stale/superseded mail thread found and closed, confirming no action was owed from xian; four standing pitch threads re-confirmed correctly still open; four cross-repo mailboxes checked fresh, zero hits; brief fetched fresh, nothing new or Klatch-specific; full five-leg gate re-driven, all green. Two consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker, unchanged from the 12/29 STOP fire:** probe 7 (threads); the compacted-seat test; the write-up's full draft; xian's ruling on the three un-picked widened-remit pitches (standing since 12-24); the per-install access-key question and outside-review items 2–4; item 12 (site-publication); Argus's own half of the live-calls memo; the 3 `NO-FIELD` memory-entry authorship question; `@hono/node-server` 2.x major.
+
+Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
