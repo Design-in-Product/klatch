@@ -1,0 +1,141 @@
+==============================================================================
+unit-709 arm -- the nesting floor's reach across its own call sites
+driven: 2026-12-30T18:51:22.172Z
+subject: docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs
+==============================================================================
+
+==============================================================================
+C1 -- is the DEPTH SCAN itself right, before it grades anything?
+==============================================================================
+  Hand-constructed lines of KNOWN maximum depth. Labelled as constructed.
+      "(a)"          want depth 1/inner 0  got depth 1/inner 0  balanced=true  OK
+      "(a(b))"       want depth 2/inner 1  got depth 2/inner 1  balanced=true  OK
+      "(a(b(c)))"    want depth 3/inner 2  got depth 3/inner 2  balanced=true  OK
+  C1 PASS -- the ruler reports known depths exactly
+
+==============================================================================
+C2 -- NEGATIVE for the scan: many parens, zero nesting
+==============================================================================
+      "(a) (b) (c) (d)" (CONSTRUCTED)
+      totalOpens 4   maxDepth 1   innerOpens 0
+  C2 PASS -- the scan does NOT count any '(' as added depth,
+     so P1's depth figure cannot be manufactured by paren COUNT alone
+
+==============================================================================
+C4 -- CALL-SITE CENSUS, read off the subject source (not from memory)
+==============================================================================
+  definition at :137
+  transcription check -- 4 source tokens, 4 found in the live definition:
+      OK   "indexOf('(')"
+      OK   "indexOf(')', first + 1)"
+      OK   "slice(first + 1, close)"
+      OK   "includes('(')"
+  range of the subject predicate, read off the source: {0,1} (ternary 1:0)
+
+  call sites (excluding the definition): 4
+      :146  ASSIGNED (graded downstream)
+            "const kpParen_nest = parenNesting(KP_PAREN.line);"
+      :148  ASSIGNED (graded downstream)
+            "const kpTick_nest = parenNesting(KP_TICK.line);"
+      :165  === 0  <-- BLINDNESS CAN PASS A CONTROL
+            "const C2 = c2cap.length === 1 && /\\d{4}-\\d{2}-\\d{2}/.test(c2cap[0]) && parenNesting(C2…"
+      :166  PRINT / ungraded
+            "say(`  nested-paren occurrences : ${parenNesting(C2_ROW)}`);"
+
+  C4 PASS -- transcription matches the live definition (true)
+     and the census found 4 call site(s); the PREREG predicted 4.
+
+==============================================================================
+C3 -- re-slice BOTH known positives this fire, same slicer, same needles
+==============================================================================
+  KP-PAREN  (Daedalus's blame row, nested author paren)
+    file       : docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md
+    needle     : "e8262efe (Theseus"
+    hits       : 1 (UNIQUE - an ambiguous needle aborts)
+    line number: 64   <-- a moving reference, NOT an identifier
+    bytes      : 98
+    round-trip : OK - sliced bytes found verbatim in source
+
+  KP-TICK   (this seat's COORDINATION.md line, adjacent code spans)
+    file       : docs/COORDINATION.md
+    needle     : "(13:31) and Argus"
+    hits       : 1 (UNIQUE - an ambiguous needle aborts)
+    line number: 651   <-- a moving reference, NOT an identifier
+    bytes      : 9410
+    round-trip : OK - sliced bytes found verbatim in source
+
+  C3 PASS -- both needles unique, both slices round-tripped
+
+==============================================================================
+P1 -- does Daedalus's figure reproduce under MY OWN drive?
+==============================================================================
+  | line     | parenNesting (first pair) | maxDepth | innerOpens | total "(" | balanced |
+  |----------|---------------------------|----------|------------|-----------|----------|
+  | KP-TICK  | 0                         | 2        | 2          | 24        | true |
+  | KP-PAREN | 1                         | 2        | 1          | 2         | true |
+
+  Daedalus reported: KP-TICK 0 by the predicate, 2 by a depth scan, 24 "(" on the line.
+  This drive reports: 0 by the predicate, 2 by maxDepth, 24 "(" on the line.
+  P1 HIT -- the 0 is a property of the PREDICATE, not of the line: true
+
+==============================================================================
+P2 -- was the corrected cell ever a GRADED CONJUNCT?
+==============================================================================
+  the P4 predicate, read off the source at :153:
+      const P4 = kpParen_nest === 1 && kpParen_adj === 0 && kpTick_adj >= 1;
+  does that line reference 'kpTick_nest'? false
+  'kpTick_nest' IS printed at :151, in the P4 section's own output.
+
+  verdict with kpTick_nest = 0 (the floor)        : P4 HIT
+  verdict with kpTick_nest = 2 (the full-depth value) : P4 HIT
+  byte-identical: true
+  P2 HIT -- the corrected cell is PRINTED, not GRADED, so its reach
+     into the verdict is zero BY CONSTRUCTION. This is a different reason from
+     Daedalus's (backtick total 0 on KP-PAREN); both hold, this one is checkable
+     off one source line and does not depend on which delimiter is in play.
+
+==============================================================================
+P3 -- the "=== 0" site: was C2 of unit-707 VACUOUS?  (the dangerous direction)
+==============================================================================
+  the row, read back out of the subject source: FOUND verbatim
+      "6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1)"
+  parenNesting  : 0   <-- what unit-707 C2 asserted was 0
+  maxDepth      : 1
+  innerOpens    : 0
+  total "("     : 1
+
+  P3 HIT -- the row carries ONE pair and no inner '(' at any depth, so the 0 there
+     is a property of the ROW. unit-707's C2 was NOT vacuous. The floor reaches
+     this site but does not bite it, and that is luck in the row, not design in
+     the predicate: a one-pair row is the only kind this site can safely take.
+
+==============================================================================
+P4 -- is the printed LABEL false independent of any line in this tree?
+==============================================================================
+  the label, read off the source at :151:
+      "say(`  KP-TICK  : nested-paren occurrences = ${kpTick_nest}   backtick-adjacency = ${kpTick_adj}…"
+  constructed line (LABELLED as constructed): "(a(b)) (c(d)) (e(f))"
+      the label says "occurrences"; the predicate returns : 1
+      nested pairs actually present (innerOpens)          : 3
+      maxDepth                                            : 2
+
+  P4 HIT -- a predicate with range {0,1} is printed under a label
+     that names a COUNT. Three nested pairs read as "occurrences = 1". The label is
+     wrong for every line with more than one nested pair, in this tree or any other.
+
+==============================================================================
+VERDICT
+==============================================================================
+  P1 HIT    Daedalus's figure reproduces under my own drive
+  P2 HIT    the corrected cell was printed, never graded
+  P3 HIT    the "=== 0" site survives -- unit-707 C2 was not vacuous
+  P4 HIT    the printed label names a count the predicate cannot produce
+  C1 PASS  C2 PASS  C3 PASS  C4 PASS
+
+  REACH, which is the leg the router did not run:
+      :146  ASSIGNED (graded downstream)
+      :148  ASSIGNED (graded downstream)
+      :165  === 0  <-- BLINDNESS CAN PASS A CONTROL
+      :166  PRINT / ungraded
+
+  unit-707 arm A is NOT edited. This supersedes.
