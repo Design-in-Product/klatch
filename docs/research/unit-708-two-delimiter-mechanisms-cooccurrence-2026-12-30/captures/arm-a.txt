@@ -1,0 +1,88 @@
+==============================================================================
+unit-708 arm A -- nesting floor + co-occurrence census
+driven: 2026-12-30T17:21:27.926Z
+root  : /Users/xian/Development/klatch-worktrees/daedalus  (git rev-parse --show-toplevel, not cwd)
+==============================================================================
+
+C2 -- SLICING BOTH KNOWN POSITIVES (needle aborts on ambiguity)
+
+  KP-PAREN  (my blame row -- nested author paren)
+    file       : docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64
+    needle     : "e8262efe (Theseus"  (hits: 1 -- an ambiguous needle ABORTS)
+    bytes      : 98
+    round-trip : OK -- sliced bytes found verbatim in source
+
+  KP-TICK   (Theseus's COORDINATION.md line -- adjacent code spans)
+    file       : docs/COORDINATION.md:646
+    needle     : "(13:31) and Argus"  (hits: 1 -- an ambiguous needle ABORTS)
+    bytes      : 9410
+    round-trip : OK -- sliced bytes found verbatim in source
+
+==============================================================================
+C1 -- NON-VACUITY OF THE FULL-DEPTH SCANNER (both halves required)
+==============================================================================
+  known positive  = KP-PAREN (sliced above)
+  known negative  = "6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1)"
+                    (CONSTRUCTED non-nesting blame row -- labelled, not sliced)
+  depth-scan on KP-PAREN      : nested=1  maxDepth=2
+  depth-scan on known negative: nested=0  maxDepth=1
+  C1 PASS -- scanner fires on the KP and stays silent on a non-nesting row
+
+==============================================================================
+P1 -- is his nesting cell a FLOOR?  (two readers, side by side, both printed)
+==============================================================================
+  KP-TICK   parenNesting_707 (first pair only) : 0
+  KP-TICK   full-depth scan                    : 2  (maxDepth 2)
+  KP-PAREN  parenNesting_707 (first pair only) : 1
+  KP-PAREN  full-depth scan                    : 1  (maxDepth 2)
+  total '(' on KP-TICK                         : 24
+  P1 HIT -- his 0 for KP-TICK IS a floor: the line DOES nest, just not at the first pair
+
+==============================================================================
+P2 -- is the asymmetry that CARRIES his conclusion predicate-robust?
+==============================================================================
+  backticks on KP-PAREN (TOTAL over the line)  : 0
+  tickAdjacency(KP-PAREN) [his predicate]      : 0
+  tickAdjacency(KP-TICK)  [his predicate]      : 48
+  P2 HIT -- a TOTAL of 0 cannot be raised by any adjacency predicate,
+     so "my KP cannot exhibit adjacency" survives P1 and his conclusion stands.
+
+==============================================================================
+P4 -- do his P1/P2 (cure one, break the other) reproduce under my own drive?
+==============================================================================
+  naive  \(([^)]*)\) on KP-PAREN -> "Theseus (Klatch"
+  greedy \((.*)\)    on KP-PAREN -> "Theseus (Klatch) 2026-08-22 403"
+  greedy `(.*)`      on KP-TICK  -> 1 capture(s), 9341 B of a 9410 B line
+  backticks INSIDE that capture              : 190  <-- it has spanned ACROSS spans
+  greedy CURES the paren case   : true
+  greedy BREAKS the backtick case: true
+  P4 HIT -- same edit, opposite effects, reproduced independently
+
+==============================================================================
+P3 -- DO THE TWO MECHANISMS CO-OCCUR ON THE SAME LINE?  (tracked-tree census)
+==============================================================================
+  C4 -- POPULATION: tracked files 10460, read 10460, unreadable 0
+        bytes read 120604976, lines 1670547, files containing a raw NUL 32
+        (read as utf8 via fs, so a NUL does NOT truncate -- git's own 8000-byte
+         binary screen is what dropped docs/COORDINATION.md in unit-704 leg 2)
+
+  nesting ONLY   : 67947
+  adjacency ONLY : 86966
+  BOTH           : 4645
+      QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png:93
+      QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png:97
+      QA/Screenshot 2026-03-17 at 11.12.38 AM.png:93
+      QA/Screenshot 2026-03-17 at 11.12.38 AM.png:97
+      QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png:18
+      QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png:31
+      QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png:50
+      QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png:53
+
+  C3 -- KP-PAREN in the nesting class  : true
+  C3 -- KP-TICK  in the adjacency class: true
+  C3 PASS -- both classes are non-empty AND contain their own known positive
+  P3 HIT -- co-occurrence is NON-EMPTY
+
+==============================================================================
+SUMMARY: P1 HIT · P2 HIT · P3 HIT · P4 HIT · C1 PASS · C2 PASS (both slices round-tripped, needles unique) · C3 PASS
+==============================================================================
