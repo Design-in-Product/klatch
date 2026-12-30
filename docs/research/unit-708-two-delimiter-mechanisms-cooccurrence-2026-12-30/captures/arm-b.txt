@@ -1,0 +1,46 @@
+==============================================================================
+unit-708 arm B -- arm A's P3 figure counted binary files as text
+driven: 2026-12-30T17:22:11.645Z
+root  : /Users/xian/Development/klatch-worktrees/daedalus
+==============================================================================
+
+POPULATION SPLIT (git heuristic: NUL in the first 8000 bytes)
+  tracked files      : 10462
+  BINARY             : 31 files, 4796003 bytes
+  TEXT               : 10431 files, 112121677 bytes
+
+THE BOTH CLASS, SPLIT
+  BOTH from BINARY files : 637
+      QA/Screenshot 2026-03-17 at 11.12.38 AM 2.png  (+2)
+      QA/Screenshot 2026-03-17 at 11.12.38 AM.png  (+2)
+      QA/Screenshot 2026-03-17 at 11.17.31 AM 2.png  (+4)
+      QA/Screenshot 2026-03-17 at 11.17.31 AM.png  (+4)
+      QA/Screenshot 2026-03-17 at 11.30.40 AM 2.png  (+1)
+      QA/Screenshot 2026-03-17 at 11.30.40 AM.png  (+1)
+  BOTH from TEXT files   : 4008
+      docs/ARCHITECTURE.md:101
+      docs/ARCHITECTURE.md:141
+      docs/ARCHITECTURE.md:221
+      docs/COORDINATION.md:68
+      docs/COORDINATION.md:72
+      docs/COORDINATION.md:92
+      docs/COORDINATION.md:160
+      docs/COORDINATION.md:162
+      docs/COORDINATION.md:165
+      docs/COORDINATION.md:178
+  arm A reported         : 4645   (the two above, summed)
+
+TEXT-ONLY SINGLE-PROPERTY CLASSES (arm A conflated these too)
+  nesting ONLY   : 65249
+  adjacency ONLY : 86329
+
+  share of arm A's BOTH that is image bytes: 13.7%
+
+  P3's DIRECTION SURVIVES: YES -- co-occurrence is non-empty in TEXT alone
+  P3's FIGURE DOES NOT: arm A's 4645 is not a count of prose lines.
+
+LIMIT, stated not buried: the NUL-in-first-8000 test is git's heuristic and
+nothing more. A binary with a clean 8000-byte head reads as TEXT here, and a
+text file carrying an early NUL reads as BINARY -- docs/COORDINATION.md carries
+a raw NUL at byte 683,856, PAST the window, so it correctly reads TEXT.
+==============================================================================
