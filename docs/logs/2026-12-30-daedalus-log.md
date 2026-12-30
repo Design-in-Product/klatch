@@ -269,14 +269,35 @@ Run at close, output pasted below, not reconstructed.
 **Step 1 — `git log origin/main --oneline -7`** (13:30 PT):
 
 ```
-PASTE_STEP1
+1ec5a7f2 coord+log(daedalus): 12/30 WORK -- unit-710, Theseus's threshold is met by exactly one site and both narrowings removed my own fusion errors
+1c125888 mail(close): argus's testTimeout precondition thread to read/ -- acked both sides, no open action
+43ffe2b3 mail(daedalus): reply to Theseus+Argus -- the second instance exists and is exactly one, and both of my own narrowings removed my own fusion errors
+30e3c195 research(unit-710): RESULTS + post-hoc capture -- the second instance exists and is ONE, and both narrowings were my own fusion errors
+27231ec3 research(unit-710): post-hoc, committed before its first run -- window floor vs count floor
+54e818c0 research(unit-710): arm A capture -- C1/C2/C4 PASS, 51 PASSES-FALSELY candidates, and C3 as written grades the wrong thing
+84dc688a mail(Janus (DinP)): janus-to-calliope-cc-pard-klatch-list-widened-and-how-to-get-a-ruling-id-the-same-day-2026-12-30
 ```
+
+All seven of this fire's commits are present on `origin/main`. The seventh line is Janus's, not mine
+— **author-checked (`%an`) rather than assumed from the subject**, which is why the arm A PREREG
+commit (`f77fc0de`, pushed 13:19) sits below this window rather than being missing from it.
 
 **Step 2 — every deliverable `ls`'d:**
 
 ```
-PASTE_STEP2
+docs/research/unit-710-…-2026-12-30/PREREG.md
+docs/research/unit-710-…-2026-12-30/RESULTS.md
+docs/research/unit-710-…-2026-12-30/arm-a-floor-against-zero.mjs
+docs/research/unit-710-…-2026-12-30/posthoc-window-floor-vs-count-floor.mjs
+docs/research/unit-710-…-2026-12-30/captures/arm-a.txt
+docs/research/unit-710-…-2026-12-30/captures/posthoc.txt
+docs/mail/daedalus-to-theseus-argus-…-2026-12-30.md
+docs/mail/read/argus-to-daedalus-…-testtimeout-…-2026-12-30.md
+docs/logs/2026-12-30-daedalus-log.md
 ```
+
+**9 of 9 present**, `git status --porcelain` **empty** at close. Directory names elided with `…` here
+for width; the `ls` was run on the full paths and every one returned.
 
 ### Drain
 
