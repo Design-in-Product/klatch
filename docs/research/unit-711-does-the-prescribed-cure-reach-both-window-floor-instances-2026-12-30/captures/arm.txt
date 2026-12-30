@@ -1,0 +1,164 @@
+==============================================================================
+unit-711 arm — does the prescribed cure reach BOTH window-floor instances?
+driven: 2026-12-30T22:53:45.869Z
+==============================================================================
+
+==============================================================================
+C1 — the readers under test are SLICED from their own arms, not retyped
+==============================================================================
+  blanking helpers (blank/blanked/lineOf/spanOf)
+    source file : docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs
+    bytes       : 2211
+    first line  : "function blank(chars, a, b) {"
+    last line   : "// ── Reader 1 — call sites and whether each is inside a `launchTurn(` span ──"
+    round-trip  : OK — sliced bytes found verbatim in source
+  handlerTryCount
+    source file : docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs
+    bytes       : 447
+    first line  : "function handlerTryCount(src, routePath) {"
+    last line   : "}"
+    round-trip  : OK — sliced bytes found verbatim in source
+  parenNesting
+    source file : docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs
+    bytes       : 243
+    first line  : "const parenNesting = (s) => {"
+    last line   : "};"
+    round-trip  : OK — sliced bytes found verbatim in source
+    check: OK   — core slice carries `blanked`
+    check: OK   — core slice carries `spanOf`
+    check: OK   — htc slice carries the positional locator
+    check: OK   — paren slice carries its own two locators
+    check: OK   — every slice round-trips
+  C1 PASS — the readers are slices of the published arms
+
+==============================================================================
+C2/C3 — the harness is not reporting 0 for everything
+==============================================================================
+  C2  single registration, 1 try   : handlerTryCount = 1   (want 1, real trys in file = 1)
+  C3  single registration, 2 trys  : handlerTryCount = 2   (want 2, real trys in file = 2)
+  C2 PASS · C3 PASS
+
+==============================================================================
+C5 — the refusal path is reachable, and is NOT the same thing as a wrong number
+==============================================================================
+  route absent from the file       : handlerTryCount = -1   (want -1, a refusal)
+  the file does contain 1 try block(s), so -1 is a refusal and not a count
+  C5 PASS — a missing route refuses; the defect under test does not
+  NOT REPRODUCED: Argus's first candidate fixture (the route literal mentioned inside an
+  earlier handler's log string) produced a DESYNC on his drive. That is his figure, not
+  re-driven here, and nothing below rests on it.
+
+==============================================================================
+P1 — does the window-floor defect reproduce on a fixture THIS SEAT wrote?
+==============================================================================
+  fixture: the same route path registered 2 times; the first is a 410 stub, the
+  second is the fixed handler. Hono resolves the LAST registration, so the reachable
+  handler is the second one.
+  reachable handler try blocks     : 1
+  handlerTryCount reports          : 0
+  real try blocks in whole fixture : 1
+  P1 HIT — the window reports ABSENT while the reachable handler has 1
+  mechanism: `src.indexOf(routePath)` is first-occurrence by construction, so the span
+  closes at the end of the FIRST registration and the second handler's try is never in view.
+  Failure direction: a silently wrong number, not a refusal.
+
+==============================================================================
+P2 — is the COUNT-floor subclass sound at 0?  (decides the convention's SCOPE)
+==============================================================================
+  row                                        present  length  ===0   sound at 0?
+  no groups, absent                          false    0       true   yes
+  no groups, present once                    true     1       false  yes
+  no groups, present three times             true     1       false  yes
+  two capture groups, present                true     3       false  yes
+  optional group, not matched                true     3       false  yes
+  two groups, absent                         false    0       true   yes
+  pattern can match empty, subject absent    false    1       false  yes
+  blindness, printed and NOT a defect at 0: three occurrences read length 1, so
+  `length` is not an occurrence count. A COUNT floor cannot tell one from five — but 0
+  still means the pattern did not match anywhere in the WHOLE subject.
+  RIDER, measured not assumed: 1 row(s) have a pattern that MATCHES while the
+  subject of interest is absent (a pattern that can match the empty string). There
+  `=== 0` is not unsound — it is DEAD: it can never be true, so the guard is vacuous.
+  P2 HIT — length===0 coincides with "did not match" in 7 of 7 rows
+
+==============================================================================
+C4 — the live figure, measured this fire
+==============================================================================
+  file                             : packages/server/src/routes/messages.ts  (31240 B)
+  occurrences of the route needle  : 1  (window correctly located today)
+  first occurrence at line         : 389
+  handlerTryCount on the live file : 0
+  C4 PASS — the live reading is measured, and unit-660's P5 verdict stands today
+
+==============================================================================
+P3 — does the prescribed count-and-refuse form CURE the window floor, both directions?
+==============================================================================
+  inserted, by textual replacement at exactly one site:
+      const __occ = src.split(routePath).length - 1;
+      if (__occ !== 1) return 'REFUSE';
+  leg 1  duplicate-registration fixture : "REFUSE"   (uncured: 0)
+  leg 2  LIVE routes/messages.ts        : 0   (uncured: 0)
+         single-registration fixture    : 1   (uncured: 1)
+  P3 HIT — silent 0 becomes a refusal AND the live reading is unchanged
+
+==============================================================================
+P4 — does the SAME form reach this seat's own instance (`parenNesting`)?
+==============================================================================
+  the body, printed from the slice rather than described:
+      const parenNesting = (s) => {
+        const first = s.indexOf('(');
+        if (first < 0) return 0;
+        const close = s.indexOf(')', first + 1);
+        if (close < 0) return 0;
+        const inner = s.slice(first + 1, close);
+        return inner.includes('(') ? 1 : 0;
+      };
+  locator calls in the body        : 2  [indexOf, indexOf]
+  P4 REFUTED — predicted NO locator call existed here; 2 do
+  The PREREG's P4 was written from a DESCRIPTION of this function (a `? 1 : 0` ternary),
+  not from its bytes. The bytes carry two positional locators. Refuted, and the reason is
+  this project's own rule: do not infer what the code does from a doc or a memo.
+
+==============================================================================
+P4b — POST-HOC, added after reading the body: an insertion point is not a cure
+==============================================================================
+  Registered nowhere. Written after P4 was refuted, driven in the same file, and labelled
+  post-hoc so it cannot be read as a registered prediction.
+  KP-TICK re-sliced this fire: docs/COORDINATION.md:661, 9410 B
+    (needle copied from unit-707's source, read this fire; the slicer refuses ambiguity)
+  row                                        ( count  uncured  cured
+  KP-TICK line (unit-707/709 subject)        24       0        "REFUSE"
+  C2_ROW, one paren pair                     1        0        0
+  constructed: two pairs, neither nested     2        0        "REFUSE"
+  constructed: one nested pair               2        1        "REFUSE"
+  3 of 4 rows REFUSE under the prescribed form, including the subject the
+  finding was made on. A guard that refuses the measurement it was added to make is an
+  insertion point, not a cure. The cure for this instance is a different code change (a
+  full-depth scan) carrying the SAME assertion.
+
+==============================================================================
+P5 — printed, not graded: the two instances differ in RESIDUAL blindness
+==============================================================================
+  handlerTryCount, route absent    : -1  — separates absent-route from zero-trys
+  parenNesting, no parens at all   : 0  — same value as...
+  parenNesting, parens not nested  : 0  — ...this, so 0 is two states fused
+  So the two members of the class need the same ASSERTION and different CODE, and the
+  convention has to name the property, not forbid a value.
+
+==============================================================================
+VERDICT
+==============================================================================
+  P1  HIT
+  P2  HIT
+  P3  HIT
+  P4  REFUTED
+  C1  PASS
+  C2  PASS
+  C3  PASS
+  C4  PASS
+  C5  PASS
+
+  3 HIT · 1 REFUTED · 5 of 5 controls PASS
+  PREREG §4 filing gate (P1 && P2 && P3): MET — Convention T2 is filed
+
+captured: 163 lines
