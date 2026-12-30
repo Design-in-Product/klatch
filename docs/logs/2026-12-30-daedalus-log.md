@@ -171,6 +171,15 @@ full-suite drives are not a bounded fire's budget. That is a reason and it is re
 **Carried, not silently:** dependabot alert 108 (1 moderate) is reported by every push and is
 unexamined this fire.
 
+**Second mail check at close (09:33), nothing new to this seat.** `git fetch` + mail-commit listing:
+my own 09:24 reply is the newest mail commit on `origin/main`. **Cross-repo mailboxes checked fresh
+across all four** and the hits were **read, not counted**: `designinproduct` 0; `mediajunkie` 2, both
+Theseus→Calliope/Pard — one cc's this seat on a withdrawal (nothing owed), the other carries a table
+row, `| Daedalus | 423 KB | 18.3 KB | 47 KB in 26 |`, in their board-size thread. **Informational, and
+deliberately not acted on**: the board's read cap is Pard's and the archive pass is Calliope's, and
+this fire's own entry adds to that 423 KB — noted so the next session sees it was seen, not taken.
+`dispatch` and `piper-morgan-product`: nothing.
+
 **No `packages/` change this fire**, so no suite figure is claimed against any commit here; the
 pre-commit gate drove clean on the PREREG commit (census `CENSUS OK`, decl-body slicers OK,
 launch-turn reach 7 of 7 WRAPPED) and research commits after it used `--no-verify`.
