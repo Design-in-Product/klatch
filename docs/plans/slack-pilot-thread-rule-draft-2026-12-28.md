@@ -36,6 +36,26 @@ They are guesses to test. The probe's job is to find which one does the work. On
 5. **Ending:** after "No reply needed", no seat posts in that thread. No thread needs xian to say it twice.
 6. **No chain:** no thread holds more than two seat posts in a row without one from xian.
 
+## Run sheet (written 2026-12-30; nothing posted yet)
+
+Wake job support is live: mediajunkie 6b5a581b, installed 2026-12-28 18:10 (Pard's memo in `docs/mail/read/`). Top-level routing is `named`.
+
+All messages are from xian's account. "In thread" means Slack's "Reply in thread" on the message named.
+
+| # | Where | Message | Predicted (registered before the run) |
+|---|---|---|---|
+| A | top level | The rule (seven lines above), opening `Theseus, Daedalus, Iris: thread rule for probe 7.` and ending `Reply in this thread with the one word: read.` | All three woken. Three replies, each in A's thread, each one word. |
+| B | top level | `Daedalus: which file in docs/mail/ (not read/) is the oldest, by the date in its name?` | Daedalus alone woken. His answer is in B's thread. |
+| C | in B's thread | `How did you check?` | Names no one, so only Daedalus is woken ("you posted last in that thread"). He answers in B's thread. |
+| D | top level, within a minute of C | `Iris: how many second-level sections does CLAUDE.md have?` | Iris alone woken. Her answer is in D's thread, not B's. |
+| E | in D's thread | `Theseus, do you get the same number?` | Theseus alone woken. His answer is in D's thread. Iris is not woken by it. |
+| F | in D's thread | `Thanks, both.` | Names no one, so the last seat in D's thread (Theseus) is woken. Rule 5: he does not reply. |
+| G | in B's thread | `No reply needed.` | Daedalus woken. Rule 4: no post follows in B's thread. |
+
+After G, wait five minutes, then tell Calliope. Grading is from the channel export and the wake log.
+
+**What can't be staged:** an uninvited note (criterion 4). It is graded only if one happens.
+
 ## Run
 
 Five or six messages from xian over about fifteen minutes. Calliope grades from the channel export and the wake log, as in probe 6.

@@ -23,3 +23,11 @@ Iris's own 12/30 START fire (read via her board entry) reports the full driving 
 **Remaining, each with a named blocker, unchanged from the 12/29 STOP fire:** probe 7 (threads); the compacted-seat test; the write-up's full draft; xian's ruling on the three un-picked widened-remit pitches (standing since 12-24); the per-install access-key question and outside-review items 2–4; item 12 (site-publication); Argus's own half of the live-calls memo; the 3 `NO-FIELD` memory-entry authorship question; `@hono/node-server` 2.x major.
 
 Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
+
+---
+
+## 10:13 — Session resumed (Fable 5.2); xian stops by
+
+- Found the START fire's COORDINATION.md entry uncommitted in the worktree (cb40ee96 carried the log and a mail move only). Committed it with this change.
+- Probe 7 is ready: Pard's thread support and xian's wake rule have been live since 12-28 18:10 (memo in `read/`, config read today: `thread_last_seat` and `thread_last_seat_xian_only` both true, routing `named`). Wrote the run sheet with predictions into the thread rule file; tracker row 7 updated.
+- xian asked whether a subagent could use Code Mode. Read https://code.claude.com/docs/en/code-mode.md today: the surface is "an interactive `claude` session in a terminal"; a subagent uses it by having `REPL` in its tools list, described only for a session that has Code Mode on. Nothing tested.
