@@ -1,0 +1,120 @@
+unit-710 post-hoc — WINDOW floor vs COUNT floor, and C3 re-graded at the offsets
+
+## C3, re-graded (supersedes arm A's containment test)
+
+  block-bodied declarations checked                  : 3883
+  offsets index the raw bytes (same span, same length): 3883
+  length mismatch (would invalidate every offset)     : 0
+  of the passes, bodies whose raw text DIFFERS from the stripped one
+  only at blanked positions — i.e. arm A's 40 'FAIL's : 3204
+
+  C3 VERDICT: the slicer is sound and arm A's control was testing something else.
+
+## The KP, classified under both discriminators
+
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:137
+  raw body (true bytes, not the stripped slice):
+      {
+        const first = s.indexOf('(');
+        if (first < 0) return 0;
+        const close = s.indexOf(')', first + 1);
+        if (close < 0) return 0;
+        const inner = s.slice(first + 1, close);
+        return inner.includes('(') ? 1 : 0;
+      
+
+  windowFloor : YES
+  countFloor  : NO
+
+  C5 (this post-hoc's own liveness): the KP must classify WINDOW and NOT COUNT.
+  C5: PASS
+
+## Every distinct subject arm A flagged in the PASSES-FALSELY direction, re-split
+
+  distinct (file, subject) pairs read back out of arm A's capture: 32
+
+  docs/research/round352-valuation-leg-key.mjs:65  codeParenCount
+      WINDOW: no   COUNT: no
+      { let n = 0; for (let i = 0; i < s.rhs.length; i += 1) { if (s.rhs[i] === '(' && s.rhsBlanked[i] === '(') n += 1; } return n;
+  docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs::codeCatch  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs::count  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/round389-instruments/grade-the-census-key-and-the-asymmetric-pins.mjs::count  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs::count  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/round396-instruments/grade-the-grade-that-reddens-on-its-own-routed-cure.mjs:79  exitOf
+      WINDOW: no   COUNT: YES
+      { const m = out.match(/^# exit code: (-?\d+)$/m); return m === null ? null : Number(m[1]);
+  docs/research/round397-instruments/grade-the-anchor-that-is-not-guarded.mjs:79  exitOf
+      WINDOW: no   COUNT: YES
+      { const m = out.match(/^# exit code: (-?\d+)$/m); return m === null ? null : Number(m[1]);
+  docs/research/round407-instruments/census-the-fixture-as-string-class.mjs:126  literalBodies
+      WINDOW: YES   COUNT: no
+      { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === "'" || c === '"') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; // unterminated: stop rather tha …
+  docs/research/round408-instruments/stratify-the-live-interval.mjs:157  literalBodies
+      WINDOW: YES   COUNT: no
+      { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === "'" || c === '"') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; out.push({ body: src.slice(i + 1 …
+  docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs::hits  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/unit-464absorb-2026-10-31/drive-kp.mjs:110  diffLines
+      WINDOW: no   COUNT: no
+      { const a = x.split('\n'); const b = y.split('\n'); let n = 0; for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) n += 1; return n;
+  docs/research/unit-464absorb-2026-10-31/drive.mjs:113  diffLines
+      WINDOW: no   COUNT: no
+      { const a = x.split('\n'); const b = y.split('\n'); let n = 0; for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) n += 1; return n;
+  docs/research/unit-464absorb-2026-10-31/grade-filed-maps.INSTRUMENTED.mjs:282  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-464mapkey-2026-10-30/grade-filed-maps.mjs:279  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.CURED.mjs:275  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.DEAD.mjs:275  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.SCRATCH.mjs:275  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.TOKCENSUS.mjs:291  field
+      WINDOW: no   COUNT: YES
+      { const f = body.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')); return f === null ? null : f[1].trim();
+  docs/research/unit-465guard-2026-11-08/census-registry-bangs.mjs:38  hitsIn
+      WINDOW: no   COUNT: no
+      { PATTERN.lastIndex = 0; const out = []; let m; while ((m = PATTERN.exec(line)) !== null) out.push(`${m[1]}.${m[2]}!`); return out;
+  docs/research/unit-465rekey377-2026-11-09/grade-the-headline-rekey.mjs::countIn  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/unit-466limitreach-2026-11-15/enumerate.mjs:86  headingLevel
+      WINDOW: no   COUNT: YES
+      { const m = line.match(/^(#+)\s/); return m ? m[1].length : 0;
+  docs/research/unit-494lineendingreach-2026-11-20/arm-lineending-reach.mjs::partialWriteHits  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:112  sitesOfCured
+      WINDOW: no   COUNT: no
+      { const code = stripSource(src, true); const kept = stripSource(src, false); const out = []; for (const m of code.matchAll(CURED_KEY(name))) { const nameAt = m.index + m[1].length; const at = m.index + m[0].length; const end = H.valueSpanV2 …
+  docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:94  countOcc
+      WINDOW: YES   COUNT: no
+      { let n = 0; for (let i = s.indexOf(needle); i !== -1; i = s.indexOf(needle, i + 1)) n += 1; return n;
+  docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs::countWorktree  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs:171  lev
+      WINDOW: no   COUNT: no
+      { const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] = …
+  docs/research/unit-643theassertionsidehop-2026-12-18/arm-theassertionsidehop.mjs:118  minDepth
+      WINDOW: no   COUNT: no
+      { for (let d = 0; d <= DEPTH_CAP; d++) if (classifyAt(rel, varName, d).kind === 'ABSENCE-CONTROL') return d; return null;
+  docs/research/unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:174  probe
+      WINDOW: no   COUNT: no
+      { const hits = sec2.split('\n').filter((l) => re.test(l)); out(` ${label.padEnd(34)} ${hits.length} hit(s)${hits.length ? ':' : ''}`); for (const h of hits) out(` ${h.trim().slice(0, 110)}`); return hits.length;
+  docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs:207  handlerTryCount
+      WINDOW: YES   COUNT: no
+      { if (CRIPPLE === 'notryscan') return 0; const b = blanked(src); const at = src.indexOf(routePath); if (at < 0) return -1; // Handler body: from the route declaration's own paren span start to its end. const end = spanOf(b, b.indexOf('(', b …
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:123  exitOf
+      WINDOW: no   COUNT: YES
+      { const m = read(label).match(/^--- exit: (-?\d+) ---$/m); return m ? Number(m[1]) : null;
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:57  parenNesting
+      WINDOW: YES   COUNT: no
+      { const first = s.indexOf('('); if (first < 0) return 0; const close = s.indexOf(')', first + 1); if (close < 0) return 0; const inner = s.slice(first + 1, close); return inner.includes('(') ? 1 : 0;
+  scripts/sweep-probes.mjs::measurementLines  -> NOT BLOCK-BODIED (concise arrow; arm A's slice stands, re-read there)
+
+## P2, re-asked on the split population
+
+  WINDOW floor (Theseus's class — '=== 0' unsound) : 5
+  COUNT floor  ('=== 0' SOUND, 0 still means absent): 10
+  neither / not block-bodied                        : 17
+
