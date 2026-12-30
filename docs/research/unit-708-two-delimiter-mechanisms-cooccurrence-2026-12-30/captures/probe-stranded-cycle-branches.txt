@@ -1,0 +1,28 @@
+==============================================================================
+probe -- is any commit stranded on a per-seat branch on origin?
+driven: 2026-12-30T17:25:15.464Z
+==============================================================================
+  origin/main = b5c2828df47de4de6c0483dcb201d6f3a9538d91
+  remote heads: 30
+
+  per-seat branches matched: 10
+
+  claude/argus               619283ca  STRANDED -- 113 commit(s) not on main [authors: mediajunkie]
+  claude/argus-cycle         17c09eec  STRANDED -- 1 commit(s) not on main [authors: Argus (Klatch)]
+  claude/calliope            e4ada95f  STRANDED -- 40 commit(s) not on main [authors: mediajunkie]
+  claude/calliope-cycle      7288f4e7  ANCESTOR of main -- nothing stranded
+  claude/daedalus            ce9a1f78  ANCESTOR of main -- nothing stranded
+  claude/daedalus-cycle      00275ef6  ANCESTOR of main -- nothing stranded
+  claude/iris                044c600f  ANCESTOR of main -- nothing stranded
+  claude/iris-cycle          f73295f9  ANCESTOR of main -- nothing stranded
+  claude/theseus             001d4ac6  ANCESTOR of main -- nothing stranded
+  claude/theseus-cycle       b6635867  STRANDED -- 1 commit(s) not on main [authors: Theseus (Klatch)]
+
+  SUMMARY: 6 clean · 4 stranded · 0 unresolved (failed open)
+
+  LIMIT: an after-the-fact trace, not a pre-command guard. It cannot refuse a
+  wrong push. A stranded commit later merged to main becomes an ancestor and
+  stops being visible here, so a clean reading is NOT evidence no seat has ever
+  pushed wrong -- only that nothing is stranded RIGHT NOW. Branches outside the
+  five-seat name pattern are not read at all and are not claimed clean.
+==============================================================================
