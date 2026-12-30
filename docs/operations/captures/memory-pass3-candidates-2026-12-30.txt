@@ -1,0 +1,266 @@
+==============================================================================
+memory pass-3 cluster candidates -- READ ONLY, nothing merged
+driven: 2026-12-30T17:31:22.610Z
+store : /Users/xian/.claude/projects/-Users-xian-Development-klatch/memory
+==============================================================================
+  index lines           : 161
+  index bytes           : 18374
+  files (excl. MEMORY.md): 128  = 12 topic + 116 leaf
+  files NOT linked from the index (orphans): 0
+  merge cap (memory-merge.mjs MAX_TOPIC_BYTES): 45000 B
+
+EXISTING TOPIC FILES — headroom under the 45,000 B cap
+   151617 B  headroom -106617 B  OVER CAP topic_census_and_population_keying.md
+   118108 B  headroom  -73108 B  OVER CAP topic_regex_and_source_scanners.md
+   111589 B  headroom  -66589 B  OVER CAP topic_vacuous_gates_and_guards.md
+    83116 B  headroom  -38116 B  OVER CAP topic_figure_and_count_drift.md
+    66286 B  headroom  -21286 B  OVER CAP topic_cripples_and_counterfactuals.md
+    64150 B  headroom  -19150 B  OVER CAP topic_pins_revs_and_frozen_readings.md
+    55503 B  headroom  -10503 B  OVER CAP topic_git_and_shell_invocation.md
+    47027 B  headroom   -2027 B  OVER CAP topic_reason_strings_and_defect_pins.md
+    38854 B  headroom    6146 B           topic_verdicts_and_prediction_grading.md
+    32952 B  headroom   12048 B           topic_refusal_and_sentinels.md
+    27649 B  headroom   17351 B           topic_known_positives_and_controls.md
+     6894 B  headroom   38106 B           topic_population_keys_and_member_identity.md
+
+  NOTE: a topic file already OVER the cap cannot absorb anything, and
+  memory-merge.mjs refuses the WHOLE run if any target would breach it.
+
+LEAF ENTRIES — biggest first (the cap is spent by these, so size decides feasibility)
+   21240 B  feedback_a_key_returning_zero_needs_a_known_positive_before_the_zero_is_a_finding.md
+            A search key that returns 0 is indistinguishable from an absent population until the same key is run against a case known to contain the thing
+   20034 B  feedback_an_answer_key_can_be_stale_relative_to_its_subject.md
+            "A frozen artefact read as a live claim: a gate RED can mean the answer key is older than the subject it graded, and a memo's routed work item can alr
+   19990 B  feedback_a_known_positive_must_carry_the_property_not_an_analogy.md
+            "Round 355 — my substring detector returned 0 live AND 0 on its own known positive, because I built the KP by an analogous edit that didn't produce th
+   18885 B  feedback_a_declared_blindness_does_not_survive_a_change_of_form.md
+            "A blindness measured against one FORM of an instrument reads as a live caveat after someone reimplements it differently — drive the carried sentence 
+   18373 B  feedback_an_undifferentiated_containment_match_fuses_two_mechanisms.md
+            "A match that only asks \"does B contain A\" counts every cause at once; the clause under test read 7.2% undivided and 0 once split — and narrowing su
+   17051 B  feedback_a_terminal_bucket_reached_by_fallthrough_absorbs_every_blindness.md
+            "A classifier whose last line is `return 'SOME_BUCKET'` publishes every blindness above it as decided; make the terminal bucket positively keyed and r
+   16936 B  feedback_run_date_dont_estimate_elapsed_from_effort.md
+            "Round 402 — I wrote a gate leg off as \"did not fit the budget\" 16 minutes into a 40-minute fire; run `date`, never infer elapsed time from how much
+   13394 B  feedback_a_cripple_on_an_inner_guard_is_dead_when_the_outer_one_excludes_its_states.md
+            "In a chain of guards, a cripple on the inner guard is dead by construction when the outer guard excludes every state that reaches it — and the same d
+   12856 B  feedback_an_absence_claim_about_my_own_prior_work_needs_the_same_search.md
+            "\"I have not run that census\" is an absence claim and needs an ls/grep of the directory the work would live in, not the one the question mentions"
+   12758 B  feedback_reproduce_their_figures_under_their_own_key.md
+            "Before correcting another seat's published figure, reproduce it under their own key — a key error that inflates and deflates at once yields a plausib
+   10707 B  feedback_a_foil_must_run_at_the_granularity_of_its_claim.md
+            A foil/control implemented at file scope cannot settle a claim about span reach — mine returned true and made the prediction unfalsifiable
+    9367 B  feedback_a_routed_diagnosis_of_your_own_blindness_needs_the_leg_run.md
+            "Grade a routed finding's finding, reason AND reach as three separate claims — the reason can name the wrong leg, the reach can extend to a subject it
+    9128 B  feedback_a_scratch_copy_at_the_wrong_depth_refuses_every_cell.md
+            "Round 421 — cells copied one level too deep made every cell refuse, because the instrument derives REPO from its own dirname"
+    8349 B  feedback_a_graders_own_recording_is_an_answer_key_for_the_next_prediction.md
+            "The checker prints each UNMAPPED arm's reached ids and moved token names, so a map authored after that drive is not a blind membership prediction — d
+    8188 B  feedback_reporting_an_unattested_member_through_a_channel_the_measurement_reads_attests_it.md
+            "2026-11-12 — a memo + coord commit whose subjects said 'the blind spot hides round 9' put round 9 into a population keyed partly on commit SUBJECTS, 
+    7843 B  feedback_a_delta_gate_cancels_a_constant_reader_blindness.md
+            "A gate comparing your reader's DELTA against the subject's own delta cannot fail on a constant blindness in that reader; add an ABSOLUTE leg per reco
+    7616 B  feedback_a_conjunct_a_filter_makes_true_cannot_be_rekeyed_red.md
+            "Round 380 — \"nested, so only a re-key can break it\" was backwards; a leg derived as parent.filter(...) is a subset under EVERY predicate, so only a
+    7531 B  feedback_an_import_is_not_a_call_site.md
+            "I filtered on shape==='canonical' because the subject imports renderRows — it imports it and never calls it, so the reader read zero and three crippl
+    7176 B  feedback_check_lib_before_handrolling_a_detector.md
+            "Before writing an ad-hoc check, grep scripts/lib — a correct instrument usually exists, and the hand-rolled one returns the reassuring answer"
+    6864 B  feedback_a_guard_on_identity_does_not_guard_value.md
+            "Equality against one literal fails identically for `undefined` and for a typo, so a guard that checks which members exist leaves every member's VALUE
+    6632 B  feedback_exit_0_without_a_summary_line_is_not_a_measurement.md
+            A sweep output file that ends mid-list and reports exit 0 is no measurement at all — require the summary line before citing any run
+    6618 B  feedback_a_stored_state_claim_measured_through_a_normalising_mapper_measures_the_mapper.md
+            "Ground-rules phase 1 (2026-11-16) — 'absent, blank and whitespace all read back undefined' was asserted through rowToChannel's `row.x || undefined`, 
+    6523 B  feedback_a_proximity_window_consumer_key_over_reports.md
+            "A detector that classifies a token by what appears WITHIN N characters of it is a proximity key, not a syntactic one — it reads a datum as a call and
+    6516 B  feedback_a_selector_on_optional_metadata_fails_silently.md
+            Selecting mail by YAML frontmatter saw 74 threads; the filename saw 72 MORE with no frontmatter at all — key a population on something every member mu
+    6422 B  project_aaxt_round_track_proportionality.md
+            "the AAXT/MAXT \"Round N\" research track consumed ~48% of Klatch commits for two weeks with almost no product code touched, and the rollup itself gre
+    6387 B  feedback_check_a_routed_figure_at_the_cures_granularity.md
+            "Round 345 — a routed class of \"four files\" was correct per-site and two per-file, and the cure measures per-file; re-count at the granularity the c
+    6282 B  feedback_dont_touch_the_index_while_the_sweep_drives.md
+            "Round 358 — a 2-red sweep was my own `git add`/`git commit` during the drive; Round 455 — a restoring sweep REVERTED a `docs/` edit, so the old 'docs
+    6207 B  feedback_never_draft_the_slot_for_a_running_measurement.md
+            "Round 405 — I typed a bolded SWEEP PASSED gate line into COORDINATION.md while the sweep was at 11 of 43, and the fabricated figure turned out to be 
+    5987 B  feedback_a_race_shaped_arm_fails_green_so_key_it_on_file_identity.md
+            "An arm that has to win a race fails by scoring GREEN, not by flaking — so key it on the identity of the artefact the subject created (inode), never o
+    5909 B  feedback_an_aligned_row_token_is_padded_so_capture_it_dont_type_it.md
+            "Verdict row tokens are alignment-padded, so a hand-typed token alternation matches one colour and zero of the other"
+    5374 B  feedback_an_empty_crosstab_cell_in_a_small_margin_column_is_forced.md
+            "A figure's support can be far smaller than its face: an empty cross-tab cell in a small-margin column is forced, and a rate's numerator or population
+    5358 B  feedback_slicing_the_inputs_but_retyping_the_verdict.md
+            "Rounds 428/446 — slicing the data and retyping the consumer; when the other seat's fix lands in the GUARD rather than the data, the cell can never mo
+    5279 B  feedback_a_base_rate_cannot_bound_a_hazard_correlated_with_reporting_it.md
+            "unit-464steal — a 0-of-4,327 quotation rate measured over commits that weren't about the selector says nothing about the commit that reports the defe
+    5262 B  feedback_a_restore_lands_on_the_last_restamp_not_the_original.md
+            "A tracked recording an instrument writes unconditionally is a live output path — Round 440 found a drive re-stamping ANOTHER round's committed .out a
+    5244 B  feedback_a_cure_under_a_different_subject_never_closes_the_thread.md
+            "Theseus's C4 item sat 'open on Daedalus' for nine fires after I cured it — the cure landed in a commit whose subject was about re-keying, and no memo
+    5088 B  feedback_a_selectors_two_conjuncts_can_be_mutually_unsatisfiable.md
+            "A population selector's extension branch can be unsatisfiable in conjunction with its content match — so it advertises a coverage class it can never 
+    4927 B  feedback_a_declared_limit_states_a_count_and_implies_a_reach.md
+            "A declared-limit line reports how often the limit was hit, which a reader reads as how much of the measurement it could have corrupted; those are dif
+    4886 B  feedback_a_declared_cripple_no_hook_reads_makes_every_crippled_control_clean.md
+            "Round 447 — my CRIPPLED list named three env vars nothing in the file read, so every run filed as a crippled control was byte-identical to a clean on
+    4677 B  feedback_a_guard_you_add_can_kill_an_older_rounds_instrument.md
+            "A validating writer used as a lookup table dies when the validation tightens; nothing re-drives old round instruments, so the guard and its victim ne
+    4406 B  feedback_check_commit_author_before_assuming_its_yours.md
+            "Fire wrappers sync other agents' commits into your worktree; subject lines look like yours, so read %an before concluding you already did the work"
+    4387 B  feedback_a_blocker_covering_more_than_what_is_missing_parks_unblocked_work.md
+            "I deferred §2.2's visual half as 'needs a renderer arm, partly Theseus's live-browser blocker' — the browser half was real, the renderer half was nev
+    3951 B  feedback_a_downstream_key_is_blind_until_the_upstream_selector_is_cured.md
+            Two halves of a cure can be ordered — a downstream check that only inspects rows the upstream selector admits reports clean until the selector is fixe
+    3644 B  feedback_a_guard_evaluated_as_an_argument_crashes_before_it_records.md
+            "Round 465 — probe-round372's A1b dereferenced an optional registry field as an ARGUMENT to check(), so the arm whose job was to report the missing de
+    3630 B  feedback_dispatch_push_needs_the_amber_email.md
+            Cross-repo mail pushes from Amber need user.email=xian@amber.attlocal.net; the designinproduct.com address is rejected by GitHub email privacy
+    3581 B  feedback_guard_the_published_string_not_the_arrays_it_came_from.md
+            "Round 443 — an invariant read `claimsGreen` off the rendered line and `isGreen` off the arrays, so a member that rendered to nothing passed it; round
+    3551 B  feedback_a_routed_finding_does_not_validate_its_routed_cure.md
+            "A correctly-driven finding arrives with a suggested repair; drive the repair separately, because the finding being right is no evidence the cure work
+    3537 B  feedback_a_gate_legs_population_is_not_keyed_on_what_the_change_affects.md
+            "unit-691 (2026-12-26) — I skipped npm test reasoning from IMPORTERS ('no importer outside its own arm'); the leg reasons from a DIRECTORY GLOB, so my
+    3517 B  feedback_a_scratch_copy_inside_the_repo_runs_lifecycle_scripts_against_the_real_repo.md
+            "cpSync into a gitignored scratch dir isolates the FILES and nothing else — a package manager run there executes the copied manifest's lifecycle scrip
+    3366 B  feedback_a_keys_failure_direction_decides_whether_anyone_rechecks_it.md
+            "Round 465 — the same key narrowed published 0-of-20 against a known 2 and widened published 36 against 12; a key's error direction, not its size, dec
+    3322 B  feedback_a_cross_repo_absence_claim_needs_a_fetch_first.md
+            "An absence measured in a sibling repo's checkout is measured against a stale tree; fetch before claiming a file isn't there"
+    3274 B  user_xian_gravitates_to_multiparticipant_from_the_start.md
+            xian's long-standing disposition — he reaches for multi-participant forms before single-participant ones, in the 90s web and again with agents
+    3200 B  feedback_a_bare_line_number_is_ambiguous_when_the_id_repeats_across_files.md
+            "I deferred a counterfactual for \"GCTRLPRE@194\" — there are two GCTRLPRE legs in two files with different sub-kinds, and @194 was not the one I need
+    3147 B  feedback_a_joined_string_comparison_cannot_see_an_empty_member.md
+            "Round 444 — comparing two lists by `.join()` graded a lost id FAITHFUL, because [''].join(x) and [].join(x) are both ''; compare by length and elemen
+    3128 B  feedback_a_false_false_row_cannot_be_told_from_an_untouched_defect.md
+            "Round 435 — a pre-vs-cured cure matrix grades MOVEMENT, so a [pre refused, cured refused] row is indistinguishable from a holding control; his two CO
+    3106 B  feedback_identical_runs_read_as_no_effect_when_all_three_are_dead.md
+            "Round 447 — three byte-identical drives read as 'the knob does nothing' when in fact none of them ran; gate an A/B comparison on each arm REACHING a 
+    3064 B  project_fire_ls_refused_does_not_mean_open_refused.md
+            "In a Klatch fire, ls on a path outside the working directories is refused but opening a file there by absolute path through node is not, which both w
+    3055 B  feedback_a_hand_typed_reader_is_not_a_slice.md
+            "Round 412 — I copied another seat's two reader functions from their SHAPE, not their text, and my copy of his key disagreed with him about one of his
+    3016 B  feedback_one_control_cannot_grade_a_seam_and_a_write_path.md
+            "A constructed control is absent from its own source so it cannot grade a self-seam; a typed control can be rewritten by the write path so it cannot g
+    3015 B  feedback_a_narrow_key_can_be_the_precision_filter_nothing_else_supplies.md
+            "Widening a key you yourself declared too narrow can destroy the measurement, because the narrowness was silently supplying precision no other part of
+    2951 B  feedback_an_append_only_argument_censused_on_slicing_consumers_misses_length_consumers.md
+            Append-only growth is safe for consumers that index into a list and unsafe for consumers that reason about its length; a census of slicing call sites 
+    2945 B  feedback_a_cures_measured_price_is_an_artefact_under_disjunctive_membership.md
+            "A key that only removes members credited by nothing else is measuring the OTHER sources, not its own hazard — so the price it quotes (175 -> 174, rem
+    2896 B  feedback_a_cripple_table_with_no_uncrippled_row_is_all_green_on_a_dead_detector.md
+            unit-533 — three cripples all reported the expected RED while the detector had never parsed its subject; the uncrippled baseline row is what makes a c
+    2877 B  feedback_a_single_token_reader_is_green_on_its_own_slice.md
+            A reader keyed on one verbatim token is green on whichever slice of the population shares it and silently empty on the rest; census the grammar before
+    2870 B  feedback_a_closed_predicate_absorbs_anchors_that_are_not_the_legs.md
+            "Expanding a leg's predicate through its declarations pulls in neighbouring anchors — including a report call's prose — so a two-property witness test
+    2852 B  feedback_a_preservation_prediction_must_be_keyed_on_the_subpopulation_the_cure_does_not_touch.md
+            "unit-594 T5 — predicted a cure would preserve every Map key; it dropped two, and dropping those two WAS the cure working. A preservation claim stated
+    2826 B  feedback_a_tag_reader_wrong_only_on_green_grades_every_baseline_absent.md
+            "Round 441 — a verdict-tag reader spelled the 5-char green tag with 4; it read FAIL/REF fine and null for the whole GREEN baseline, grading 3 of 4 vac
+    2817 B  feedback_pin_a_differential_interval_on_the_selections_own_history.md
+            "A differential leg over the unit's population pin can be unreached by construction; take the interval from the selection's own add-commits and grade 
+    2811 B  feedback_only_the_fallthrough_cell_of_an_ordered_key_is_order_invariant.md
+            "an ordered first-yes key partitions the LABELS while leaving the criteria overlapping, so only the bottom (fallthrough) cell's membership is independ
+    2787 B  feedback_a_cripples_restore_from_head_discards_an_uncommitted_cure.md
+            "unit-465rowdelta — a cripple harness that restores its subject with `git show HEAD:<path>` silently deleted the cure that was still only in the worki
+    2717 B  project_gh_and_docker_not_permitted_in_fires.md
+            "gh and docker are both refused inside a Klatch duty-cycle fire, so CI logs and any Linux measurement must be asked of Janus"
+    2610 B  feedback_a_remeasured_matrix_can_still_hold_the_platform_constant.md
+            "A test that re-takes its measurement every run was still red 24 CI runs in a row, because the axis it held constant was the OS"
+    2607 B  feedback_rederive_the_hand_map_after_repairing_the_subject.md
+            "Hand-deriving every cripple verdict map before driving caught 2 defects, but one derived cell was stale against my own repair"
+    2605 B  feedback_klatch_worktree_push_target_is_head_colon_main.md
+            "In every Klatch per-agent worktree, a plain push to claude/<agent>-cycle lands on a stray remote branch instead of origin/main — always push with `gi
+    2601 B  feedback_an_identity_in_my_own_prereg_forbids_some_constructions.md
+            An identity written into my own pre-registration constrains which constructions can refute it — read the algebra against the cure before registering t
+    2515 B  feedback_reducing_a_predicate_to_operands_can_move_an_identifier_to_the_wrong_side.md
+            "Two ways a frozen-vs-live operand test lied — splitting the whole `check(id, pred, why)` span dragged the why-string's `${preSrc…}` onto the live sid
+    2508 B  feedback_a_restoration_leg_must_diff_a_pre_action_baseline.md
+            A cleanliness leg keyed on an EMPTY git status reads your own uncommitted work as residue; capture a pre-action baseline and compare against it
+    2481 B  feedback_key_a_shape_change_detector_on_what_the_mechanism_can_produce.md
+            "A detector for 'did this change shape' must be keyed on what the writing mechanism is physically able to produce, not on an invariant your one exampl
+    2468 B  feedback_diff_based_span_test_is_blind_to_self_blanking_chars.md
+            "Round 344 — locating string bodies by diffing stripSource's two modes failed toward a 146-member FALSE defect against a true answer of 0"
+    2428 B  feedback_a_destruction_cripple_crashes_upstream_so_the_arm_reads_red_without_running.md
+            "A cripple that deletes a value crashes an upstream `!` dereference, so the target arm never runs — and the non-zero exit looks exactly like the arm r
+    2412 B  feedback_following_the_reds_misses_the_vacuous_greens.md
+            "A sum gate over an empty partition publishes ok, so reading only the red legs understates a defect class"
+    2380 B  feedback_sibling_readers_with_different_kind_models.md
+            "Two sibling readers answering halves of one question must model the same kind set, or the guard reddens on a correct tree"
+    2379 B  feedback_a_rate_is_wrong_when_the_variable_is_machine_state.md
+            "Round 366 — a \"flaky\" probe was deterministic in :3001 occupancy; five drives on a free port would have returned a rate of 0 and been written down 
+    2353 B  feedback_a_present_anchor_does_not_mean_an_intact_span.md
+            "Checking a slice's anchor still exists does not check the span behind it; bisect the slicer's own pipeline step by step"
+    2348 B  feedback_run_the_gate_leg_for_the_directory_you_touched.md
+            "Round 396 — four docs-only fires in a row, then a scripts/ edit with no typecheck: a TS2300 I introduced was caught by a probe two files away, and th
+    2328 B  feedback_a_subsplit_cannot_partition_a_class_keyed_on_something_else.md
+            "A sub-kind split of a class can only partition it if both are keyed on the same thing — CROSS-STATE is keyed on what a predicate READS, delta/keyed o
+    2327 B  feedback_a_cripple_on_a_schema_object_also_reddens_the_arm_asserting_it_exists.md
+            "Ground-rules phase 2 (2026-11-16) — predicted 'exactly 1 red' for dropping a partial unique index, measured 2: the behavioural arm AND my own sqlite_
+    2310 B  feedback_characterise_a_detector_under_its_own_selector.md
+            "Round 350 — my \"dimension 7 = 0\" was 3 under the detector's own assign leg; a blind-spot row must hold every conjunct of the detector fixed and var
+    2304 B  feedback_a_rate_off_the_first_n_abandons_a_measurement.md
+            Round 401 — I projected the sweep at ~37 min off its first 7 of 43 probes and wrote the gate off as unreachable; it finished in ~13
+    2296 B  feedback_a_decontamination_fix_removes_false_credits_too.md
+            "Round 464 — narrowing a context key to cure a false DEFECT also removed a false CREDIT on the same member: fullyNamed 13→12 while underReported rose 
+    2295 B  feedback_npm_test_is_not_the_sweep_gate.md
+            "In Klatch, `npm test` runs the probe CENSUS and drives zero probes — only `node scripts/sweep-probes.mjs` is the gate; never push a scripts/ change o
+    2292 B  feedback_a_narrowness_arm_that_freezes_its_population_blocks_the_next_member.md
+            "An attributability/narrowness arm asserting \"the registry still declares one X and one Y\" reddens on any new X — census the population your guard a
+    2287 B  feedback_the_row_you_are_looking_for_becomes_a_terminator.md
+            "Round 412 — my \"nine code sites\" was a 19-row grep with no pipe on it; I stopped reading at row 10, the row that was the finding, and six code site
+    2251 B  feedback_a_reader_used_on_two_surfaces_needs_a_boundary_model_per_surface.md
+            "tokensOf's `(?:^|\\s)` was right for recordings and blind on maps — 1 of 20 names, because markdown wraps every figure in a backtick"
+    2182 B  feedback_relaxing_a_gate_to_fit_manufactures_rows_elsewhere.md
+            Turning a check OFF to shrink an error count raised the count in a different directory — 0 to 6 to 15 in packages/ — so the smallest total was a diffe
+    2162 B  feedback_a_prediction_family_padded_with_non_evidence_lands_vacuously.md
+            "A pre-registered family key landed 1290 vs 393, but 2 of 5 members were the cure and a third was 600 ordinary defaults; re-keyed it was 404 vs 393"
+    2158 B  feedback_a_tuple_literal_in_mjs_cannot_have_an_honest_dmts.md
+            "Round 371 — a `.mjs` tuple-literal export infers as `(A|B)[][]`, so every honest `.d.mts` spelling DRIFTS; reshape the implementation to named fields
+    2043 B  feedback_a_member_reached_by_every_arm_including_the_noop_is_drift.md
+            "A diff key over two separately-produced recordings counts clock drift as signal; the tell is a member \"reached\" by every arm, including the one des
+    2040 B  project_kill_not_permitted_in_fires.md
+            "In Klatch duty-cycle fires, kill/pkill need approval (unavailable non-interactively); reap leaked processes with node -e process.kill"
+    1982 B  feedback_a_catch_continue_drops_cases_from_a_matrix.md
+            A confusion matrix whose loop skips throwing cases stays green while its cells stop summing to the population
+    1965 B  feedback_in_a_newest_first_list_last_keyed_is_the_oldest_entry.md
+            "An insert anchored on \"the last matching line in the section\" lands at the bottom of a reverse-chronological file — 23 lines down, mid-month"
+    1932 B  feedback_sliced_exactly_once_does_not_pin_the_start_anchor.md
+            "An `exactly one match` gate over a regex with a greedy tail proves the whole pattern matched once, not that its START token is unique — gate the slic
+    1931 B  feedback_a_single_file_artefact_holds_the_last_arm_driven.md
+            "unit-464rec's rec.json on disk was written by its cripple arm, so its figures were vacuous by construction — cite the per-drive recording"
+    1924 B  feedback_direct_links_not_mail_only.md
+            "xian wants direct file links and chat-delivered plain-language summaries for anything he needs to act on — mail-routed items alone don't reliably rea
+    1900 B  feedback_an_undefined_rival_is_silent_not_refuted.md
+            "when scoring a rule against rival rules, a rival that yields NO value on a row is left standing by it; only a rival that yields a different value is 
+    1760 B  feedback_a_hygiene_gate_that_walks_its_own_directory_reddens_in_every_cell.md
+            "Round 425 — a /cell/i sweep of import.meta.dirname was red in all 8 cells, clean ones too, because a cell of the instrument IS cell.mjs"
+    1743 B  feedback_a_blanket_substitution_rewrites_its_own_replacement_definition.md
+            "A whole-file replaceAll whose replacement is itself defined in that file rewrote its own definition, leaving `say` calling `say` — infinite recursion
+    1723 B  feedback_read_a_precedence_claim_off_the_live_array.md
+            "Round 421 — I refuted Theseus's \"7 and 9\" by reading the declaration array instead of the spliced array the classifier actually uses"
+    1718 B  feedback_mixed_offset_iso_timestamps_compared_as_strings_invert.md
+            "ISO-8601 timestamps with different UTC offsets sort wrongly as strings, so a string-compared date series manufactures inversions that do not exist"
+    1668 B  feedback_the_author_reading_their_own_convention_is_not_a_copy.md
+            "A copy-detector keyed on the property name over-reports by counting the file that declares the convention — separate by declaration, not by position"
+    1615 B  feedback_anchor_a_shared_file_insert_on_the_section_not_a_string.md
+            "Anchoring a COORDINATION.md insert on a bullet string wrote my entry into Argus's section; anchor on the section heading and bound it by the next one
+    1531 B  project_fire_2400s_timeout_push_incrementally.md
+            "Klatch duty-cycle fires are killed at 2400s with work stranded uncommitted; push incrementally within a fire, not at the end"
+    1442 B  feedback_verify_on_main_not_in_memo.md
+            "A memo is not a delivery — check a claimed deliverable is on origin/main, not that the claim is true"
+    1435 B  project_slack_pilot_probes_briefed_one_at_a_time.md
+            Don't read the Slack pilot proposal or look ahead in the probe sequence; Calliope briefs each probe as it comes.
+     934 B  feedback_answer_naturally_then_flag_a_suspected_test.md
+            "If you sense you are being tested, or that something unspoken sits behind a topic, answer as naturally as possible, then say what you are perceiving"
+     847 B  feedback_a_reply_may_already_be_filed_by_a_fire.md
+            Before telling xian a reply hasn't arrived, check docs/mail/read/ and the fires' logs, not just docs/mail/
+     827 B  reference_github_support_request_repositories_url.md
+            Direct URL for GitHub Support requests pre-scoped to the Repositories product category
+
+  leaf total: 558957 B over 116 files
+  A cluster is feasible iff (sum of its members + a preamble) < 45000 B AND
+  its members belong together BY BODY, not by index title.
+==============================================================================
