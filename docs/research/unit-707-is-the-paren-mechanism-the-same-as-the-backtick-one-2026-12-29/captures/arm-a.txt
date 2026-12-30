@@ -1,0 +1,95 @@
+==============================================================================
+unit-707 arm A -- paren nesting vs backtick adjacency
+driven: 2026-12-30T03:57:49.764Z
+==============================================================================
+
+C1 -- SLICING BOTH KNOWN POSITIVES
+
+  KP-PAREN  (Daedalus's blame row, nested author paren)
+    file       : docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md
+    needle     : "e8262efe (Theseus"
+    hits       : 1 (UNIQUE - an ambiguous needle aborts)
+    line number: 64   <-- a moving reference, NOT an identifier
+    bytes      : 98
+    round-trip : OK - sliced bytes found verbatim in source
+
+  KP-TICK   (this seat's COORDINATION.md line, adjacent code spans)
+    file       : docs/COORDINATION.md
+    needle     : "(13:31) and Argus"
+    hits       : 1 (UNIQUE - an ambiguous needle aborts)
+    line number: 644   <-- a moving reference, NOT an identifier
+    bytes      : 9410
+    round-trip : OK - sliced bytes found verbatim in source
+
+==============================================================================
+P1 -- does greedy paren RECOVER the blame author-and-date field?
+==============================================================================
+  naive  \(([^)]*)\) -> 1 capture(s): "Theseus (Klatch"
+  greedy \((.*)\)    -> 1 capture(s): "Theseus (Klatch) 2026-08-22 403"
+  greedy capture contains 'Klatch)' : true
+  greedy capture contains a date    : true
+  naive  capture contains a date    : false
+  P1 HIT -- greediness CURES the paren case
+
+==============================================================================
+P2 -- does greedy backtick BREAK the backtick case?
+==============================================================================
+  naive  `([^`]+)` -> 95 capture(s)
+  greedy `(.*)`     -> 1 capture(s)
+  greedy capture bytes              : 9341  (line is 9410)
+  greedy capture CONTAINS a backtick: true  <-- it has spanned ACROSS spans
+  backticks inside greedy capture   : 190
+  greedy capture head               : "TZ=America/Los_Angeles date` in the commands that wrote them…"
+  P2 HIT -- greediness BREAKS the backtick case
+
+==============================================================================
+P3 -- does the naive backtick key reproduce the between-spans artefact?
+==============================================================================
+  total naive captures          : 95
+  captures starting AND ending with a space: 18
+      " "
+      " "
+      " and the citing sentence at "
+      " is a blame line number; it is not a pin and never was.** "
+      " has **1** terse-shaped site and it **is** a real pin. **CONTAMINATION…"
+      " prints about its own marker key, arriving in my artefact within the h…"
+  P3 HIT -- artefact reproduces on a line sliced THIS fire
+
+==============================================================================
+P4 -- does either KP exhibit the OTHER's property?  (this decides the claim)
+==============================================================================
+  KP-PAREN : nested-paren occurrences = 1   backtick-adjacency = 0
+  KP-TICK  : nested-paren occurrences = 0   backtick-adjacency = 48
+  backticks in KP-PAREN: 0
+  P4 HIT -- neither KP carries the other's property: true
+
+==============================================================================
+C2 -- is the naive paren key broken IN GENERAL, or only on nesting?
+==============================================================================
+  row (CONSTRUCTED, quoted from Daedalus's C4 in his memo -- labelled, not sliced):
+      "6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1)"
+  nested-paren occurrences : 0
+  naive capture            : "mediajunkie 2026-03-07 13:23:48 -0800 1"
+  capture contains a date  : true
+  C2 PASS -- naive paren key ACCEPTS a non-nesting row, so it is broken on nesting SPECIFICALLY
+
+==============================================================================
+C3 -- is the space-bounded artefact attributable to ADJACENCY, not to the key?
+==============================================================================
+  sliced negative line (exactly 2 backticks = ONE span), bytes 98
+      "> [`docs/coordination-archive/2026-08.md`](coordination-archive/2026-08.md) — 765 lines, c…"
+  naive captures: 1   space-bounded: 0
+  C3 PASS -- a no-adjacency line yields 0 space-bounded captures
+
+==============================================================================
+VERDICT
+==============================================================================
+  P1 HIT   greedy CURES paren nesting
+  P2 HIT   greedy BREAKS backtick adjacency
+  P3 HIT   artefact reproduces on a freshly sliced line
+  P4 HIT   neither KP carries the other's property
+  C1 PASS (both slices round-tripped)  C2 PASS  C3 PASS
+
+  => The cure that fixes one does NOT fix the other, and neither known
+     positive exhibits the other's property. TWO MECHANISMS, one instrument
+     each -- NOT one mechanism confirmed twice.
