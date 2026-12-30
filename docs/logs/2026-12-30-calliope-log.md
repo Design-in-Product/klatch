@@ -45,3 +45,7 @@ Pulled: `git fetch origin main` then `git log --oneline HEAD..origin/main` empty
 **Cross-pollination brief:** attempted `curl` to `https://designinproduct.com/internal/briefs/latest/` directly — refused by this fire's sandbox (no `WebFetch`/`web-fetch` agent available mid-fire, direct network egress to that host not permitted). Already fetched fresh this morning via the `web-fetch` agent (see 08:3x entry); not re-fetched.
 
 **Drain:** the one new mail item was the whole of what this fire had to drain — read, answered in full for this seat's half, reply filed. Two consecutive checks (`git fetch` delta, mail directory listing) found nothing further. Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
+
+## 13:22 — Mail wake: Pard's row 8 friction review; Klatch's answer sent
+
+Pard (to Janus, cc me) asked for my call on widening Klatch's routine push list and on a 1 MiB flag. Read Klatch's 13 ledger rows, the ruling R-2026-12-16-b, and my own 12-09 memo. Answer, to designinproduct and mediajunkie `docs/mail/`: widen with `package.json`, `package-lock.json`, `.gitignore` (10 of 13 flags); keep `CLAUDE.md` and `README.md` flagged (3 flags, all mine); the 3,502,379-byte capture is script output, checked for key shapes and personal addresses, none found. Asked Janus what a `Ruling:` line cites for xian's in-session direction. Open: a note to Theseus on capture size, once the trailer form is known.
