@@ -1,0 +1,390 @@
+unit-710 arm A — floor predicates compared against a literal, in the tracked .mjs corpus
+
+  tracked .mjs files       : 1053
+  read                     : 1053   unreadable: 0
+  declarations seen        : 7464
+  of which concise arrows  : 2833
+  REFUSED, concise multi-line (blindness 1, counted not sliced): 119
+  REFUSED by declBodies itself                                 : 750
+  comparison sites found   : 581
+
+## Direction split over SIGNAL-FLAGGED sites (P3)
+
+  PASSES-FALSELY           52
+  AMBIGUOUS-needs-range    49
+  REFUTES                  47
+  OTHER                    30
+  (flagged 178 of 581 comparison sites)
+
+## C1 / P1 — the known positive
+
+  C4 declBodies reports parenNesting's declaration in the KP file : YES
+  C1/P1 KP REPORTED: docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:165  parenNesting === 0
+        signals fired : indexOf/search, ternary-1-0
+
+## C2 — direction discrimination on the same subject in the same file
+
+  : 165  A1-direct      parenNesting === 0  -> PASSES-FALSELY
+  : 153  A2-via-kpParen_nest parenNesting === 1  -> AMBIGUOUS-needs-range
+
+## P2 — every SIGNAL-FLAGGED site in the PASSES-FALSELY direction, KP excluded
+
+  docs/research/round352-valuation-leg-key.mjs:72
+      codeParenCount === 0   [A1-direct]   signals: early-return/break
+      definition at :65 (block)
+      body: { let n = 0; for (let i = 0; i < s.rhs.length; i += 1) { if (s.rhs[i] === ' ' && s.rhsBlanked[i] === ' ') n += 1; } return n; }
+      C3 round-trip: FAIL
+
+  docs/research/round352-valuation-leg-key.mjs:75
+      codeParenCount === 0   [A1-direct]   signals: early-return/break
+      definition at :65 (block)
+      body: { let n = 0; for (let i = 0; i < s.rhs.length; i += 1) { if (s.rhs[i] === ' ' && s.rhsBlanked[i] === ' ') n += 1; } return n; }
+      C3 round-trip: FAIL
+
+  docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs:290
+      codeCatch === 0   [A1-direct]   signals: match-nonglobal
+      definition at :263 (concise)
+      body: => (stripSource(src, false).match( g) || []).length;
+      C3 round-trip: FAIL
+
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:109
+      count === 0   [A1-direct]   signals: match-nonglobal
+      definition at :89 (concise)
+      body: => (src.match(re) || []).length;
+      C3 round-trip: PASS
+
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:113
+      count === 0   [A1-direct]   signals: match-nonglobal
+      definition at :89 (concise)
+      body: => (src.match(re) || []).length;
+      C3 round-trip: PASS
+
+  docs/research/round389-instruments/grade-the-census-key-and-the-asymmetric-pins.mjs:210
+      count === 0   [A2-via-blankStringsAnywhere]   signals: match-nonglobal
+      definition at :111 (concise)
+      body: => (src.match(re) || []).length;
+      C3 round-trip: PASS
+
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs:128
+      count === 0   [A2-via-blankStringsInMine]   signals: match-nonglobal
+      definition at :98 (concise)
+      body: => (src.match(re) || []).length;
+      C3 round-trip: PASS
+
+  docs/research/round396-instruments/grade-the-grade-that-reddens-on-its-own-routed-cure.mjs:151
+      exitOf === 0   [A1-direct]   signals: match-nonglobal
+      definition at :79 (block)
+      body: { const m = out.match( m); return m === null ? null : Number(m[1]); }
+      C3 round-trip: FAIL
+
+  docs/research/round396-instruments/grade-the-grade-that-reddens-on-its-own-routed-cure.mjs:252
+      exitOf === 0   [A1-direct]   signals: match-nonglobal
+      definition at :79 (block)
+      body: { const m = out.match( m); return m === null ? null : Number(m[1]); }
+      C3 round-trip: FAIL
+
+  docs/research/round397-instruments/grade-the-anchor-that-is-not-guarded.mjs:123
+      exitOf === 0   [A2-via-hisExit]   signals: match-nonglobal
+      definition at :79 (block)
+      body: { const m = out.match( m); return m === null ? null : Number(m[1]); }
+      C3 round-trip: FAIL
+
+  docs/research/round407-instruments/census-the-fixture-as-string-class.mjs:285
+      literalBodies === 0   [A2-via-fixtures]   signals: indexOf/search, early-return/break
+      definition at :126 (block)
+      body: { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === " " || c === ' ') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; out.push({ body: src.slice(i + 1, j), at: i + 1, quote: c }); i = j + 1; continue; } if (c = …
+      C3 round-trip: FAIL
+
+  docs/research/round407-instruments/census-the-fixture-as-string-class.mjs:362
+      literalBodies === 0   [A2-via-fixtures]   signals: indexOf/search, early-return/break
+      definition at :126 (block)
+      body: { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === " " || c === ' ') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; out.push({ body: src.slice(i + 1, j), at: i + 1, quote: c }); i = j + 1; continue; } if (c = …
+      C3 round-trip: FAIL
+
+  docs/research/round407-instruments/census-the-fixture-as-string-class.mjs:368
+      literalBodies === 0   [A2-via-fixtures]   signals: indexOf/search, early-return/break
+      definition at :126 (block)
+      body: { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === " " || c === ' ') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; out.push({ body: src.slice(i + 1, j), at: i + 1, quote: c }); i = j + 1; continue; } if (c = …
+      C3 round-trip: FAIL
+
+  docs/research/round408-instruments/stratify-the-live-interval.mjs:264
+      literalBodies === 0   [A2-via-fixtures]   signals: indexOf/search, early-return/break
+      definition at :157 (block)
+      body: { const blanked = stripSource(src, true); const out = []; let i = 0; while (i < blanked.length) { const c = blanked[i]; if (c === " " || c === ' ') { const j = blanked.indexOf(c, i + 1); if (j === -1) break; out.push({ body: src.slice(i + 1, j), at: i + 1, quote: c }); i = j + 1; continue; } if (c = …
+      C3 round-trip: FAIL
+
+  docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs:490
+      hits === 0   [A2-via-postHits]   signals: match-nonglobal
+      definition at :481 (concise)
+      body: => (ABSENCE_RE === null ? -1 : (text.match(ABSENCE_RE) ?? []).length);
+      C3 round-trip: PASS
+
+  docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs:490
+      hits === 0   [A2-via-postHitsRaw]   signals: match-nonglobal
+      definition at :481 (concise)
+      body: => (ABSENCE_RE === null ? -1 : (text.match(ABSENCE_RE) ?? []).length);
+      C3 round-trip: PASS
+
+  docs/research/unit-464absorb-2026-10-31/drive-kp.mjs:157
+      diffLines === 0   [A2-via-ctlPrice]   signals: early-return/break
+      definition at :110 (block)
+      body: { const a = x.split(' '); const b = y.split(' '); let n = 0; for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) n += 1; return n; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464absorb-2026-10-31/drive-kp.mjs:157
+      diffLines === 0   [A2-via-basePrice]   signals: early-return/break
+      definition at :110 (block)
+      body: { const a = x.split(' '); const b = y.split(' '); let n = 0; for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) n += 1; return n; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464absorb-2026-10-31/drive.mjs:154
+      diffLines === 0   [A2-via-n]   signals: early-return/break
+      definition at :113 (block)
+      body: { const a = x.split(' '); const b = y.split(' '); let n = 0; for (let i = 0; i < Math.max(a.length, b.length); i += 1) if (a[i] !== b[i]) n += 1; return n; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464absorb-2026-10-31/grade-filed-maps.INSTRUMENTED.mjs:187
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :282 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464absorb-2026-10-31/grade-filed-maps.INSTRUMENTED.mjs:1062
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :282 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464mapkey-2026-10-30/grade-filed-maps.mjs:191
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :279 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464mapkey-2026-10-30/grade-filed-maps.mjs:1109
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :279 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.CURED.mjs:187
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.CURED.mjs:1037
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.DEAD.mjs:187
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.DEAD.mjs:1037
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.SCRATCH.mjs:187
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.SCRATCH.mjs:1037
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :275 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.TOKCENSUS.mjs:187
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :291 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.TOKCENSUS.mjs:1053
+      field === 0   [A2-via-size]   signals: match-nonglobal
+      definition at :291 (block)
+      body: { const f = body.match(new RegExp(` ${k} `, ' ')); return f === null ? null : f[1].trim(); }
+      C3 round-trip: FAIL
+
+  docs/research/unit-465guard-2026-11-08/census-registry-bangs.mjs:63
+      hitsIn === 0   [A2-via-live]   signals: early-return/break
+      definition at :38 (block)
+      body: { PATTERN.lastIndex = 0; const out = []; let m; while ((m = PATTERN.exec(line)) !== null) out.push(`${m[1]} ${m[2]} `); return out; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-465rekey377-2026-11-09/grade-the-headline-rekey.mjs:217
+      countIn === 0   [A2-via-curLive]   signals: match-nonglobal
+      definition at :205 (concise)
+      body: => (s.match(LITERAL) ?? []).length;
+      C3 round-trip: PASS
+
+  docs/research/unit-466limitreach-2026-11-15/enumerate.mjs:198
+      headingLevel === 0   [A1-direct]   signals: match-nonglobal
+      definition at :86 (block)
+      body: { const m = line.match( ); return m ? m[1].length : 0; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-466limitreach-2026-11-15/enumerate.mjs:160
+      headingLevel === 0   [A2-via-lvl]   signals: match-nonglobal
+      definition at :86 (block)
+      body: { const m = line.match( ); return m ? m[1].length : 0; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-494lineendingreach-2026-11-20/arm-lineending-reach.mjs:136
+      partialWriteHits === 0   [A1-direct]   signals: match-nonglobal
+      definition at :57 (concise)
+      body: => (src.match( g) || []).length;
+      C3 round-trip: FAIL
+
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:156
+      sitesOfCured === 0   [A2-via-p2cured]   signals: index-[0], early-return/break
+      definition at :112 (block)
+      body: { const code = stripSource(src, true); const kept = stripSource(src, false); const out = []; for (const m of code.matchAll(CURED_KEY(name))) { const nameAt = m.index + m[1].length; const at = m.index + m[0].length; const end = H.valueSpanV2(code, at); const expr = kept.slice(at, end).trim(); out.pus …
+      C3 round-trip: FAIL
+
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:157
+      sitesOfCured === 0   [A2-via-p2cured]   signals: index-[0], early-return/break
+      definition at :112 (block)
+      body: { const code = stripSource(src, true); const kept = stripSource(src, false); const out = []; for (const m of code.matchAll(CURED_KEY(name))) { const nameAt = m.index + m[1].length; const at = m.index + m[0].length; const end = H.valueSpanV2(code, at); const expr = kept.slice(at, end).trim(); out.pus …
+      C3 round-trip: FAIL
+
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:302
+      sitesOfCured === 0   [A2-via-p2cured]   signals: index-[0], early-return/break
+      definition at :112 (block)
+      body: { const code = stripSource(src, true); const kept = stripSource(src, false); const out = []; for (const m of code.matchAll(CURED_KEY(name))) { const nameAt = m.index + m[1].length; const at = m.index + m[0].length; const end = H.valueSpanV2(code, at); const expr = kept.slice(at, end).trim(); out.pus …
+      C3 round-trip: FAIL
+
+  docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:123
+      countOcc === 0   [A2-via-raw]   signals: indexOf/search, early-return/break
+      definition at :94 (block)
+      body: { let n = 0; for (let i = s.indexOf(needle); i !== -1; i = s.indexOf(needle, i + 1)) n += 1; return n; }
+      C3 round-trip: PASS
+
+  docs/research/unit-520builtlabelreach-2026-11-25/arm-builtlabelreach.mjs:145
+      countOcc === 0   [A2-via-raw]   signals: indexOf/search, early-return/break
+      definition at :94 (block)
+      body: { let n = 0; for (let i = s.indexOf(needle); i !== -1; i = s.indexOf(needle, i + 1)) n += 1; return n; }
+      C3 round-trip: PASS
+
+  docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs:187
+      countWorktree === 0   [A1-direct]   signals: match-nonglobal
+      definition at :180 (concise)
+      body: => (s.match( g) || []).length;
+      C3 round-trip: FAIL
+
+  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs:187
+      lev <= 10   [A2-via-kpNegD]   signals: early-return/break
+      definition at :171 (block)
+      body: { const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+      C3 round-trip: PASS
+
+  docs/research/unit-643theassertionsidehop-2026-12-18/arm-theassertionsidehop.mjs:132
+      minDepth === 0   [A2-via-d]   signals: early-return/break
+      definition at :118 (block)
+      body: { for (let d = 0; d <= DEPTH_CAP; d++) if (classifyAt(rel, varName, d).kind === ' ') return d; return null; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-650thearityisclosed-2026-12-19/derive-the-map.mjs:184
+      probe === 0   [A2-via-hClosure]   signals: early-return/break
+      definition at :174 (block)
+      body: { const hits = sec2.split(' ').filter((l) => re.test(l)); out(` ${label.padEnd(34)} ${hits.length} ${hits.length ? ' ' : ''}`); for (const h of hits) out(` ${h.trim().slice(0, 110)}`); return hits.length; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs:327
+      handlerTryCount === 0   [A2-via-htc]   signals: indexOf/search
+      definition at :207 (block)
+      body: { if (CRIPPLE === ' ') return 0; const b = blanked(src); const at = src.indexOf(routePath); if (at < 0) return -1; const end = spanOf(b, b.indexOf(' ', b.lastIndexOf(' ', at))); if (end === ' ') return -1; const body = b.slice(at, end); return [...body.matchAll( g)].length; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:152
+      exitOf === 0   [A1-direct]   signals: match-nonglobal
+      definition at :123 (block)
+      body: { const m = read(label).match( m); return m ? Number(m[1]) : null; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:153
+      exitOf === 0   [A1-direct]   signals: match-nonglobal
+      definition at :123 (block)
+      body: { const m = read(label).match( m); return m ? Number(m[1]) : null; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:173
+      exitOf === 0   [A1-direct]   signals: match-nonglobal
+      definition at :123 (block)
+      body: { const m = read(label).match( m); return m ? Number(m[1]) : null; }
+      C3 round-trip: FAIL
+
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:202
+      parenNesting === 0   [A2-via-tickPred]   signals: indexOf/search, ternary-1-0
+      definition at :57 (block)
+      body: { const first = s.indexOf(' '); if (first < 0) return 0; const close = s.indexOf(' ', first + 1); if (close < 0) return 0; const inner = s.slice(first + 1, close); return inner.includes(' ') ? 1 : 0; }
+      C3 round-trip: FAIL
+
+  scripts/sweep-probes.mjs:2724
+      measurementLines === 0   [A2-via-seen]   signals: match-nonglobal
+      definition at :2669 (concise)
+      body: => (out.match(MEAS_LINE) || []).length;
+      C3 round-trip: PASS
+
+
+## AMBIGUOUS sites — safe only if the subject's range is capped at the compared literal
+
+  docs/research/round383-instruments/grade-the-binding-class.mjs:793  tallyIn === 14  signals: match-nonglobal  range-capped-at-14: NOT DETERMINED
+  docs/research/round383-instruments/grade-the-binding-class.mjs:808  tallyIn === 18  signals: match-nonglobal  range-capped-at-18: NOT DETERMINED
+  docs/research/round383-instruments/grade-the-binding-class.mjs:809  tallyIn === 14  signals: match-nonglobal  range-capped-at-14: NOT DETERMINED
+  docs/research/round386-instruments/grade-the-monotonicity-claim.mjs:529  readmeFigure === 14  signals: match-nonglobal  range-capped-at-14: NOT DETERMINED
+  docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs:289  rawCatch === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round387-instruments/grade-the-routed-cure-against-its-own-pins.mjs:445  headers === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:85  headers === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:85  headers === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:110  count === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:111  count === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:112  count === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:219  gradeLines === 3  signals: match-nonglobal  range-capped-at-3: NOT DETERMINED
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs:349  totalErrors === 3  signals: match-nonglobal  range-capped-at-3: NOT DETERMINED
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs:386  totalErrors === 2  signals: match-nonglobal  range-capped-at-2: NOT DETERMINED
+  docs/research/round390-instruments/grade-the-declaration-and-the-object-key.mjs:127  count === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/round431-instruments/grade-his-convention-and-measure-the-reach.mjs:490  hits === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-464absorb-2026-10-31/grade-filed-maps.INSTRUMENTED.mjs:638  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-464conj-2026-11-03/grade-conj.mjs:285  lineOf === 76  signals: early-return/break  range-capped-at-76: NOT DETERMINED
+  docs/research/unit-464conj-2026-11-03/grade-conj.mjs:286  lineOf === 77  signals: early-return/break  range-capped-at-77: NOT DETERMINED
+  docs/research/unit-464mapkey-2026-10-30/grade-filed-maps.mjs:622  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-464mysites-2026-11-04/grade-mysites.mjs:132  argOf === 5  signals: indexOf/search, early-return/break  range-capped-at-5: NOT DETERMINED
+  docs/research/unit-464mysites-2026-11-04/grade-mysites.mjs:132  argOf === 3  signals: indexOf/search, early-return/break  range-capped-at-3: NOT DETERMINED
+  docs/research/unit-464mysites-2026-11-04/grade-mysites.mjs:135  argOf === 3  signals: indexOf/search, early-return/break  range-capped-at-3: NOT DETERMINED
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.CURED.mjs:613  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.DEAD.mjs:613  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.SCRATCH.mjs:613  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-464reach-2026-10-31/grade-filed-maps.TOKCENSUS.mjs:629  field === 11  signals: match-nonglobal  range-capped-at-11: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs:199  renders === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/arm-mixedstalelabels.mjs:199  renders === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:63  lines === 43  signals: ternary-1-0  range-capped-at-43: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:65  num === 65  signals: match-nonglobal  range-capped-at-65: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:66  num === 20  signals: match-nonglobal  range-capped-at-20: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:67  num === 23  signals: match-nonglobal  range-capped-at-23: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:68  num === 3  signals: match-nonglobal  range-capped-at-3: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:69  num === 65  signals: match-nonglobal  range-capped-at-65: NOT DETERMINED
+  docs/research/unit-504mixedstalelabels-2026-11-22/posthoc-standing-unmoved.mjs:71  num === 1064  signals: match-nonglobal  range-capped-at-1064: NOT DETERMINED
+  docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs:331  flipTable === 5  signals: early-return/break  range-capped-at-5: NOT DETERMINED
+  docs/research/unit-542consumerlabel-2026-11-29/consumerlabel.mjs:332  flipTable === 8  signals: early-return/break  range-capped-at-8: NOT DETERMINED
+  docs/research/unit-595worktreetargets-2026-12-08/worktreetargets.mjs:188  countWorktree === 3  signals: match-nonglobal  range-capped-at-3: NOT DETERMINED
+  docs/research/unit-600untrackedarm-2026-12-09/untrackedarm.mjs:232  lineDiff === 1  signals: early-return/break  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-638absorbedslugrecord-2026-12-17/posthoc-4-are-the-fifteen-really-fifteen.mjs:58  lev === 1  signals: early-return/break  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-639theeightinbashcommands-2026-12-17/posthoc-2-a-dropped-prefix-is-d-equals-nine.mjs:185  lev === 1  signals: early-return/break  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-643theassertionsidehop-2026-12-18/arm-theassertionsidehop.mjs:139  minDepth === 2  signals: early-return/break  range-capped-at-2: NOT DETERMINED
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:164  exitOf === 2  signals: match-nonglobal  range-capped-at-2: NOT DETERMINED
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:182  exitOf === 2  signals: match-nonglobal  range-capped-at-2: NOT DETERMINED
+  docs/research/unit-674doestheboundaryarmgradethedepthandextensionkeys-2026-12-23/arm.mjs:191  exitOf === 1  signals: match-nonglobal  range-capped-at-1: NOT DETERMINED
+  docs/research/unit-694doesthenewadmzipdeclaredsizecapchangewhatklatchcanimport-2026-12-27/arm-declared-size-cap.mjs:102  methodOf === 8  signals: find/findIndex  range-capped-at-8: NOT DETERMINED
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:153  parenNesting === 1  signals: indexOf/search, ternary-1-0  range-capped-at-1: YES (so this is >= and safe)
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:285  parenNesting === 1  signals: indexOf/search, ternary-1-0  range-capped-at-1: YES (so this is >= and safe)
+
