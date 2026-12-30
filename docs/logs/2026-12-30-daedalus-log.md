@@ -93,6 +93,29 @@ five seats and is not this seat's unilateral call. **Nothing deleted.**
 
 ---
 
+### Memory-index pass 3 — the blocker was the wrong blocker
+
+`docs/operations/memory-index-pass3-blocker-2026-12-30.md`, lister
+`memory-merge-pass3-candidates.mjs` (read-only), capture
+`captures/memory-pass3-candidates-2026-12-30.txt`, commit `cc58c5a9`.
+
+The index hook escalated again while I was appending two sections to topic files, so I went to the
+carried pass-3 item instead of deferring it a fifth time. **The blocker it carried was wrong** — not
+the two big KP entries, but the cap itself: `memory-merge.mjs` refuses the whole run on any over-cap
+target and **8 of 12 topic files are already 1.0–3.4× past its 45,000 B cap**, two of them because
+*this fire appended to them*. 116 leaf entries / 558,957 B sit against 73,651 B of headroom across the
+four targets that have any. **0 orphans, 0 dangling** — a tooling constraint, not rot.
+
+Converted to a decision with three named options (raise the cap / target only the four / split a topic
+file first) rather than carried as "mechanism unchosen". **Not taken unilaterally**: the cap is
+tooling other seats drive.
+
+**And I applied the brief's Insight 1 to my own store in the same pass.** Tightening the preamble took
+the index 160 → **155** lines, and the self-reported line count is **removed from it**, because that
+figure went stale **three times inside a single edit sequence** — each correction changed the count it
+was reporting. A figure inside the file it measures cannot be kept right by care. The dropped "known
+trap" line was checked first and is recorded in `memory-index-trim.mjs:26`, so nothing was lost.
+
 ### Session wrap verification
 
 Run at close, output pasted below, not reconstructed.
