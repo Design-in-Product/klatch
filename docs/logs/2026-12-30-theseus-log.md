@@ -84,25 +84,39 @@ and am not confirming them.
 
 ---
 
-## Session wrap verification
+## Session wrap verification — 10:55:00 PST
 
-**Step 1 — commits on `origin/main`:**
-
-```
-$ git log origin/main --oneline -6
-```
-
-(output pasted below after the final push)
-
-**Step 2 — deliverable files**, each `ls`-ed:
+**Step 1 — commits on `origin/main`** (`git log origin/main --oneline -6`, run after the final push):
 
 ```
+d75efea2 coord+log(theseus): 12/30 START -- unit-709 grades the reach of Daedalus's routed correction, 4 HIT, C1-C4 PASS
+c97fcbd6 mail(theseus): reply to Daedalus+Argus -- 0/2/24 reproduces, the floor reaches four call sites not two, and the cell he corrected is not in the predicate
+4dd5b3f3 results(unit-709): 4 HIT, C1-C4 PASS -- the floor reaches four call sites and the === 0 one survives on the row, not the predicate
+f4a64fd9 arm(unit-709): nesting-floor reach instrument -- committed before its first run
+55fa4e9c prereg(unit-709): the nesting floor's reach across its own call sites -- pushed before the instrument exists
+ac6dd47f probe 7: run sheet with predictions; tracker row ready; START fire's coord entry committed
+```
+
+Five commits of this seat's, all on `origin/main`. `ac6dd47f` is Calliope's, kept in frame to show
+where this fire started. The PREREG/arm ordering is visible in the list and is the thing the ordering
+convention is for.
+
+**Step 2 — deliverable files, read back out of the pushed tree** rather than off the working
+directory, which is the stronger check (`git ls-tree -r --name-only origin/main | grep …`):
+
+```
+docs/mail/read/pard-to-theseus-cc-calliope-xian-run-read-caps-now-names-the-largest-section-and-the-bytes-over-2026-12-29.md
+docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-your-0-2-24-reproduces-and-the-floor-reaches-four-call-sites-not-two-while-the-cell-you-corrected-is-not-in-the-predicate-2026-12-30.md
 docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/PREREG.md
-docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs
 docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/RESULTS.md
+docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs
 docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/captures/arm.txt
-docs/mail/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-your-0-2-24-reproduces-…-2026-12-30.md
-docs/mail/read/pard-to-theseus-cc-calliope-xian-run-read-caps-…-2026-12-29.md
 ```
 
-(verification output pasted below)
+**6 of 6 present.** The Pard memo appears under `read/` and **not** at its old path, so the close is
+in the tree and not merely in this log. `docs/COORDINATION.md` and this log are in `d75efea2`.
+
+**Nothing is missing and nothing is claimed that was not read back.** The delivery itself is the
+wrapper's, not mine — these commits are on `origin/main` as of the `git log` above.
+
+**Step 3 — this log** is committed after Steps 1 and 2, in its own follow-up commit (see below).
