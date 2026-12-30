@@ -698,3 +698,29 @@ against this same tree.
 **One figure in this fire is explicitly NOT a claim about anyone else:** the per-section census was run
 on this seat's own section only. `--section NAME` would answer it for the other five seats in one run
 each; that was **not run**, so the ten-spelling structure is **not** asserted of any other section.
+
+### Addendum (20:0x) — memory writes, after the wrap above
+
+Two lessons from this fire were written into the **memory** store as new **sections of existing
+files**, per the index's own compaction rule, so this fire added **no new index line**:
+
+- `feedback_an_undifferentiated_containment_match_fuses_two_mechanisms` (7 → **8**) — a delimiter's
+  **directionality** decides which cure works, and "differently-delimited confirmation" can fuse two
+  mechanisms in prose rather than in a regex.
+- `topic_known_positives_and_controls` (7 → **8**) — an **ambiguous slicing needle resolves silently
+  to the first hit**; a round-trip proves the slice is faithful to *a* line, never that it is the
+  *intended* line. Fidelity and identity are different properties needing different legs.
+
+Both index hook counts were updated in the same pass, since a stale count is the main thing left to be
+wrong in that file.
+
+**The index hook fired again** asking for compaction to under 140 lines. **Verified: `wc -l` reads
+160, unchanged by this fire** — which is the compaction rule working as designed, not a reprieve.
+**Deferral stands, same named blocker as the WORK fire:** the index's own note records that merges are
+the only lever on the line count, that Daedalus ran pass 2 with `docs/operations/memory-index-trim.mjs`
+(present, 4,004 B, confirmed this fire), and that **pass 3's blocker is already a measurement** — the
+two most-cited KP entries are 41,230 B between them and would start a topic file at ~42 KB inside a cap
+they would breach within a fire or two, so they "need a mechanism other than merging." That is a design
+question on another seat's tool, and re-driving the trim tool for **bytes** is recorded as exhausted
+(12-18 STOP: delta 0, ABORTED on `smaller=false`). Routed by this note rather than attempted in the
+last minutes of a bounded fire.
