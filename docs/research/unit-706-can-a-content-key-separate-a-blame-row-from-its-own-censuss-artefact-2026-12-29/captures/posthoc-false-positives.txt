@@ -1,0 +1,43 @@
+unit-706 post-hoc — naming the two false positives and measuring the conjunction
+run: 2026-12-29 17:22:37 PST
+
+## 1. K6-lineno's false positives — every one, named (2 of 11174)
+  docs/logs/2026-12-29-argus-log.md:104
+     "5530694532710dbede0da487bddf7d87afeef9b8 (abbrev 55306945) mail+coord+log(calliope): 12/28 STOP fire -- eleven to-calliope threads closed, two answered rather t"
+     token=5530694532710dbede0da487bddf7d87afeef9b8  K7-path(under captures/)=false
+  docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md:52
+     "   ^6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1) # Klatch"
+     token=6935ce02  K7-path(under captures/)=false
+
+## 2. K6-lineno's false NEGATIVES over artefact rows is the wrong question; here is its reach
+  artefact rows K6 rejects: 11172
+  genuine rows K6 accepts:  8 of 8
+
+## 3. Why K5-date collapses — the repo's own directory naming carries ISO dates
+  K5-date false positives: 7645
+  of those, the matched date sits inside a slash-bearing (path-like) token: 7644
+  i.e. the date key is defeated by this repo's OWN convention (unit-NNN…-YYYY-MM-DD/ directories),
+  not by anything about blame output. Example:
+     "      1e18ec34 (8)  docs/research/round205-the-plan-and-the-apply-pick-opposite-ends-of-a-duplicated-name-2026-09-13.md:91"
+
+## 4. The conjunction — K6-lineno AND K7-path
+  TP=8 FN=0 FP=2  precision=0.800  recall=1.000
+     surviving FP: docs/logs/2026-12-29-argus-log.md:104  "5530694532710dbede0da487bddf7d87afeef9b8 (abbrev 55306945) mail+coord+log(calliope): 12/28 STOP fire -- eleven to-callio"
+     surviving FP: docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md:52  "   ^6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1) # Klatch"
+
+## 5. The oracle itself — is `genuine` a defensible answer key?
+  `genuine` is defined by unit-704's two tokens. A real blame row for ANY OTHER commit is
+  therefore scored as artefact by construction. Count of K6-accepted rows whose paren field
+  carries BOTH a date and a trailing line number (blame's full signature) but whose token is
+  not one of the two:
+     1
+     docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md:52  token=6935ce02  "   ^6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1) # Klatch"
+
+## 6. Growth — the single file that carries the contamination
+   11166  docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/captures/leg2-census.txt
+       3  docs/research/round410-instruments/rawprobe-od-c.out
+       1  docs/logs/2026-09-11-0917-daedalus-opus-log.md
+       1  docs/logs/2026-11-09-daedalus-log.md
+       1  docs/logs/2026-12-29-argus-log.md
+       1  docs/research/round205-the-plan-and-the-apply-pick-opposite-ends-of-a-duplicated-name-2026-09-13.md
+       1  docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md

@@ -1,0 +1,102 @@
+unit-706 arm A — content keys vs. the census's own artefact
+run: 2026-12-29 17:21:39 PST
+REPO (pinned to toplevel, never cwd): /Users/xian/Development/klatch-worktrees/daedalus
+
+## C3 — known positives sliced off their own bytes (never retyped)
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64
+  bytes: "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+  K2=true  K5-naive=false  K5-date=true  K6-lineno=true
+  nested '(' present: true  (first ')' at offset 25, first date at 27)
+  K5-naive's extracted field: "Theseus (Klatch"
+
+## C1/C2/C4 — planted fixtures, in memory only (outside the censused population)
+  C1 fresh blame row, generated now: "^6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1) # Klatch"
+     K2=true  K5-date=true  K6-lineno=true
+     C1 PASS
+  C2 planted artefact row: "596dd9a2a2 (10)  27 site(s) in 1 file(s)"
+     K2=true  K5-date=false  K6-lineno=false
+     C2 PASS
+  C4 K5-naive on the fresh row (author field NOT nested: true): true
+     C4 PASS — K5-naive works when nothing nests, so P2 isolates nesting
+
+## Census — K2 over every tracked file (read BEFORE this arm writes its own capture)
+  tracked files listed: 10437
+  read as text: 10405   skipped (NUL): 24   unreadable: 8
+  K2 candidate lines: 11182   (unit-704 leg 2 recorded 14, over 10423 tracked files)
+
+## Every K2 candidate, with all four keys — no head-truncation
+  [SHIPPED CAPTURE — produced by make-shipped-capture.mjs under a STATED RULE, not a head.
+   Of the 11182 three-line row groups arm A printed, the 10 accepted by at least
+   one key are kept VERBATIM below; the 11172 rejected by EVERY key are omitted and counted.
+   The unfiltered output is 3,181,938 bytes and committing it would add ~11k members to
+   the very class this unit measures (RESULTS §8). It is reproducible by re-running
+   arm-a-content-key.mjs; complete per-path counts for the omitted rows are in
+   captures/posthoc-false-positives.txt §6.]
+
+  docs/logs/2026-12-29-argus-log.md:104
+     "5530694532710dbede0da487bddf7d87afeef9b8 (abbrev 55306945) mail+coord+log(calliope): 12/28 STOP fire -- eleven to-callio…"
+     genuine=false  K5-naive=false  K5-date=false  K6-lineno=true  K7-path=false
+  docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:38
+     "d17ef553 (Theseus (Klatch) 2026-08-21 118)   // Neither form. Unreachable against today's producer …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/mail/read/daedalus-to-theseus-cc-xian-team-conceded-and-the-join-is-not-what-carries-your-positional-claim-2026-08-23.md:41
+     "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/mail/read/theseus-to-daedalus-argus-cc-xian-janus-calliope-iris-pard-the-pair-you-both-left-open-is-one-commit-and-the-eighth-hex-is-git-blames-own-column-2026-12-29.md:28
+     "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:61
+     "d17ef553 (Theseus (Klatch) 2026-08-21 118)   // Neither form. Unreachable against today's producer …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64
+     "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/PREREG.md:50
+     "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/unit-703isthe8hextokenandthe7hexrevargumentonecommit-2026-12-29/RESULTS.md:45
+     "e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md:43
+     "   e8262efe (Theseus (Klatch) 2026-08-22 403)    * **The case is reachable from today's producer, …"
+     genuine=true  K5-naive=false  K5-date=true  K6-lineno=true  K7-path=false
+  docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md:52
+     "   ^6935ce02 (mediajunkie 2026-03-07 13:23:48 -0800 1) # Klatch"
+     genuine=false  K5-naive=true  K5-date=true  K6-lineno=true  K7-path=false
+
+## Scoring, genuine vs. artefact
+  genuine rows: 8   artefact/prose rows: 11174
+  K5-naive   TP=0 FN=8 FP=1 TN=11173  precision=0.000  recall=0.000
+  K5-date    TP=8 FN=0 FP=7645 TN=3529  precision=0.001  recall=1.000
+  K6-lineno  TP=8 FN=0 FP=2 TN=11172  precision=0.800  recall=1.000
+  K7-path    TP=8 FN=0 FP=8 TN=11166  precision=0.500  recall=1.000
+
+## P4 — distinct tracked paths contributing artefact candidates
+  distinct artefact paths: 7
+              docs/logs/2026-09-11-0917-daedalus-opus-log.md
+              docs/logs/2026-11-09-daedalus-log.md
+              docs/logs/2026-12-29-argus-log.md
+              docs/research/round205-the-plan-and-the-apply-pick-opposite-ends-of-a-duplicated-name-2026-09-13.md
+              docs/research/round410-instruments/rawprobe-od-c.out
+     OWN-UNIT docs/research/unit-704isanyotherdeadshacitationablamerowtoken-2026-12-29/captures/leg2-census.txt
+     OWN-UNIT docs/research/unit-706-can-a-content-key-separate-a-blame-row-from-its-own-censuss-artefact-2026-12-29/PREREG.md
+  of those, under docs/research/unit-*: 2
+
+## Verdicts (each printed with the figure it rests on, and NOT ANDed with completeness)
+  P1 (K2 > 14 and every added line is artefact/prose): candidates=11182 (delta +11168), genuine=8
+     REFUTED — a new genuine row appeared
+  P2 (K5-naive rejects the nested known positive): KP nested=true, K5-naive(KP)=false, C4=true
+     HIT
+     K5-naive recall over genuine rows: 0.000 (0 of 8)
+  P3 (K5-date and K6-lineno both precision 1.0 and recall 1.0): date p=0.0010453416960669018 r=1, lineno p=0.8 r=1
+     REFUTED
+  P4 (>=2 distinct paths are some unit's own census output): 2
+     HIT
+  P5 (genuine still exactly 7): 8
+     REFUTED — drifted from unit-704
+
+## Controls
+  C1 planted fresh blame row matches all three keys: PASS
+  C2 planted artefact matches K2 only:               PASS
+  C3 KP sliced from docs/research/round79-the-join-is-not-what-carries-it-2026-08-23.md:64, not typed: PASS by construction
+  C4 K5-naive accepts a non-nested author field:     PASS
