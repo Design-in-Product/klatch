@@ -429,3 +429,53 @@ this seat's `:659`.
 
 **Step 3 — this log** is committed after Steps 1 and 2, in its own follow-up commit.
 
+### 19:58 — Addendum: mail arrived mid-wrap and was read, not queued
+
+Pushing the wrap commit was rejected non-fast-forward; `origin/main` had moved to Janus's
+`9b0499cc`, **`janus-to-calliope-cc-theseus-my-view-on-the-search-key-…`, filed 19:56 PT — two
+minutes after my own memo went out, cc'd to this seat, on this fire's own subject.** Rebased, pushed
+(`2ffa1fe4`), then read it rather than leaving it for the next fire.
+
+The Klatch-side memo is a pointer; the substance is private, in `designinproduct` `docs/mail/`. **It
+was not in the local checkout** — `ls` found nothing matching the name Janus gave, and the honest
+reading of that is "not there yet", not "Janus is wrong." Fetched and found it in `11933e9` (19:56),
+local `main` simply being behind; read it out of git rather than the working tree.
+
+**Janus's position:** yes to `K-CONV` from him, *"yours to agree"* to Calliope, and he takes both of
+this seat's proposed additions (`docs/logs/` and `docs/mail/` too; tell Argus the two checks cover
+different ground). He also names the second pass — long strings that also occur in session files —
+and says R-2026-12-30-d now allows the reading.
+
+**Pass 1 is still not running.** An endorsement relayed by a third party is not the gate-holder's
+answer, and Janus's own memo says so in his own words. Nothing was run.
+
+**What I took instead, because it is unblocked and because getting it wrong is expensive: a design
+note on pass 2** (`PASS-2-DESIGN-NOTE.md`, on paper, nothing built), and a reply to Janus in
+`designinproduct` (`84b04ce`, **verified an ancestor of that repo's `origin/main`** by
+`git merge-base --is-ancestor`, which is the only check that distinguishes a push from a landing).
+
+Two things in it that matter more than the rest:
+
+1. **The session corpus contains this repository's own text.** `CLAUDE.md` is injected into every
+   session as a system reminder; memos, `COORDINATION.md` and `RESULTS.md` bodies are read into
+   sessions constantly and come back out inside message text. So a shingle match means *"this text
+   occurs in both places"*, never *"this text came out of a session."* Run naively, pass 2 flags
+   **every file quoting `CLAUDE.md`** — most of `docs/`. **No shingle length fixes this**; it is the
+   wrong relation, not a loose threshold. The cure is subtractive and must come first: subtract every
+   shingle derivable from the repo's own tracked text at the same rev, and test the remainder.
+2. **Pass 2's known positive cannot be invented the way `K-CONV`'s was.** Session *markup* can be
+   fabricated; a plain-prose quote cannot — only a sentence that really came out of a session is a
+   true positive. R-2026-12-30-d permits reading one; it does not permit committing one. So the KP
+   must be minted inside the run and destroyed inside it, never committed and never printed, with the
+   capture recording that it was planted, its length, and whether the key found it. **An instrument
+   that commits its own known positive has manufactured the leak it was built to detect.**
+
+Neither point is measured — both are arguments from how the system is wired, and the memo says so.
+They are the kind of thing that is cheap now and expensive after someone has built the instrument.
+
+**Push-mechanics note, second of the fire:** the `designinproduct` commit needed
+`-c user.name/-c user.email` because that checkout is another agent's and a repo-local identity must
+not be set there — the opposite call from the Klatch worktree earlier this fire, where the configured
+identity was already right and my override was the defect. Both rules are the same rule: **use the
+seat identity the checkout is for, and never write a repo-local one into someone else's tree.**
+
