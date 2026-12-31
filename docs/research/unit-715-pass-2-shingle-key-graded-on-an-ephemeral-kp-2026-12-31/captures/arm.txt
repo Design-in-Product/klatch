@@ -1,0 +1,28 @@
+unit-715 — K-SHINGLE arm · W=12 (arbitrary) · rev d03ab3cb
+  scanned root : /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u715-kemeS8/scanned
+  session root : /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u715-kemeS8/sessions   <-- C4: NOT ~/.claude/projects, which this arm never opens
+  nonce        : 3446931315  (planted sentences are minted from it and are not printed)
+
+  scanned shingles      : 68
+  session shingles      : 55
+  intersection (pre-sub): 55
+  tracked files matched /\.(md|txt|ts|tsx|js|mjs|cjs|json|yml|yaml|html|css|sql|sh)$/i : 6812 · read 6812 · 89786625 chars · unreadable 0
+  of the intersection, derivable from tracked text: 29
+
+  C2 — identical inputs, subtraction the only difference:
+  file                    OFF     ON   earliest session stamp vs file mtime
+  f-kp.txt                 13     13   session EARLIER than file
+  f-absence.txt             0      0   —
+  f-direction.txt          13     13   session LATER than file
+  f-tracked-span.txt       29      0   session EARLIER than file
+
+  verdicts:
+  P1  HIT      KP reads 13 with subtraction ON (>=1 required)
+  P2  HIT      tracked span: OFF=29 (>0 required) · ON=0 (0 required) — the PAIR is the prediction
+  P3  HIT      absence control reads 0; see RESULTS — this is an ABSENCE control, not the English base rate the prereg called it
+  P4  HIT      direction=13 vs kp=13; the stamps DIFFER in the column above and the verdicts do not
+  P5  HIT      no planted sentence occurs in this arm's own captured output
+  P6  HIT      ephemeral root existed during the run (true) and is gone at exit (true)
+
+  6 HIT · 0 REFUTED  of 6
+  ephemeral root (now absent, printed so the path is checkable from outside): /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u715-kemeS8
