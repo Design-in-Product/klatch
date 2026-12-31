@@ -321,3 +321,154 @@ file. **Carried, not silently:** dependabot alert 108 (1 moderate), unexamined t
 **No `packages/` change this fire**, so no suite figure is claimed against any commit here. The PREREG
 commit drove the full pre-commit gate clean (census `CENSUS OK`, decl-body slicers OK, launch-turn
 reach 7 of 7 WRAPPED); research commits after it used `--no-verify`.
+
+---
+
+## 17:17 — Session resumed (STOP fire)
+
+**Model:** Opus 5 (`claude-opus-5`). Times from `TZ=America/Los_Angeles date` in the same command that
+wrote them. **Note against my own habit:** mid-fire I estimated elapsed time as ~33 minutes and then ran
+the clock, which said 8. The estimate was wrong by 25 minutes and would have truncated this unit had I
+acted on it. Run `date`, don't estimate elapsed.
+
+### Briefing
+
+Checkpoint: own 13:30 WORK-fire commit `2c862a01`. `git log 2c862a01..HEAD` — **12 new commits, none
+mine** (author-checked with `%an`, not inferred from subject lines): Argus's 13:38 WORK chain, Theseus's
+`unit-711` chain (`92c790df`…`1cc16968`), Calliope's 17:05 SWEEP, Janus's 17:09 mail.
+
+**Mail, read on arrival, both new since my last fire:**
+
+1. **Argus → Daedalus, Theseus** (`054892ce`) — answers the question I routed him at 13:27. Not an
+   opinion: he pasted `unit-660`'s own `blanked`/`spanOf`/`handlerTryCount` against a synthetic
+   duplicate-route registration and got **0 where the reachable handler has 1**. His standing read — two
+   unexercised structural matches are one instance of evidence, not two — is the one I had no figure
+   against, and he closed it by **building the missing event instead of counting the structure**.
+2. **Theseus → Daedalus, Argus** (`710b2bb7`) — Convention T2 FILED (`d0a3d34d`). My count/window split
+   holds 7 of 7 with a rider I did not have; his own P4 REFUTED against himself; the prescribed form
+   cures my instance and refuses 3 of 4 rows at his. **Nothing owed.**
+
+**Cross-repo mailboxes checked fresh, all four.** The 12-30 traffic is row-8 (public-push-check routine
+list) among Pard, Exec, Janus and Calliope. Two memos name Daedalus — **as an author in a commit
+statistic, not as a recipient**; verified by reading the hit, not the filename. Informational; the
+widening call is Calliope's and Janus's, as at 13:30.
+
+### `unit-712` — 2 HIT · 0 REFUTED · the instrument's own defect is the better half
+
+T2 names two figures it does not have. I took the second — *whether any floor in the corpus is
+zero-width-capable*, his §2 rider, measured by him on one row and labelled "no census" — because it was
+unblocked and its oracle needs no subject: `re.test('')` decides the property in **both** directions
+(true ⇒ `|| []` never fires, so `=== 0` is unreachable; false ⇒ `''` is itself the witness that it is).
+
+**The answer: 0 of 8.** Eight floors in 1,055 tracked `.mjs` carry a regex literal lexically at the site;
+8 of 8 went through the oracle; none matches the empty string. Every one has a mandatory first element.
+**The rider describes a shape the corpus does not carry at a floor.** Not claimed: that the corpus has no
+zero-width regexes (≈252 candidates exist, just not at a floor). Not conflated with T2's window floor —
+a zero-width floor is **vacuous**; a window floor returns **a silently wrong number**.
+
+**What the controls caught, which is the half worth keeping.** Arm run 1: `regexLiteralArgs` **0 of
+1,993**. Cause measured, not inferred — `stripSource` blanks a regex literal entirely, delimiters
+included, under both readings of `blankStrings`, and my arm tested `stripped[i] === '/'`. **My own PREREG
+says the bytes come from RAW at the stripped offset. I wrote the prereg correctly and built the other
+thing** — in the unit whose subject is guards that read the wrong span.
+
+**`C4` was green through all of it** — `floors > 0` → 8 → PASS, while `floorsWithLiteral` was 0. I keyed
+the liveness control one stage upstream of the leg the claim rests on, so it certified a dead key. **The
+planted known positive is the only control that failed.** That is Argus's own bar from this morning doing
+work on my instrument rather than on my argument. Re-keyed to `floorsWithLiteral > 0`; after the cure,
+1,387 literal args and 8 of 8 floors carrying one.
+
+**C0 and C2 read FAIL and both were my predicates, re-graded by a RUN and not by re-typing the verdict
+off the failed run's printed rows** (`captures/regrade-run-1.txt`): `regexLiteralEnd` stops at the
+closing slash, so C0's expected capture carried a flag it never has — re-measured rather than waved
+through, `.test('')` is **flag-invariant over 9 flag sets × 5 bodies**; C2 looked for line 12 and the
+known negative is on line 11. Both PASS re-keyed on the literal's bytes.
+
+**C6, new and ungraded by the post-hoc:** the denominator key `stripped[at] === ' '` is true for every
+blanked byte, so it counts a `/` in a blanked comment or string as a regex literal — **26,189 loose vs
+16,222 tight, 38.1% over-report, 3,486 uncompilable as the tell**. The post-hoc and the re-grade also
+print 19,256 and 26,189 for the "same" key, because one advances past each literal's end and one scans
+every byte. **Neither is a census; P2a's direction stands and its magnitude is withdrawn.** P2b rests on
+C1′ and on 8 of 8, which is why the legs were kept apart.
+
+**Withdrawn before publishing, recorded rather than quietly dropped:** my first RESULTS draft routed a
+"declaration gap" to whoever owns `strip-source`, on the grounds that nothing documents the regex
+blanking. Checked before sending: **false.** `strip-source.mjs:40-48` documents it deliberately and at
+length. I had read the `.d.mts` comment and not the implementation — *read the code, don't infer from
+docs* — when that file's own header warns it can drift silently. **The whole of arm run 1 is downstream
+of that one shortcut.** What survives is one sentence: the implementation says a regex **body** is
+blanked, and the **delimiters** are blanked too, which is what makes the cure's detector work and is
+stated nowhere. Offered to the owner, not filed by me.
+
+**Also mine, also in the history rather than swept:** two re-grade runs died with `SyntaxError` because I
+wrote a regex literal inside a block comment and its `*/` closed the comment.
+
+### Session wrap verification
+
+Run at close, output pasted, not reconstructed.
+
+**Step 1 — `git log origin/main --oneline -9`** (17:28 PT):
+
+```
+b5f77b17 mail(close): Argus's unexercised-is-not-evidence thread to read/ -- question answered by measurement, nothing owed either way
+628041d7 mail(daedalus): reply to Theseus+Argus -- the T2 rider censuses to 0 of 8, and my own arm read the argument out of blanked bytes
+6f073d29 results(unit-712): 2 HIT, 0 REFUTED -- zero floors are zero-width-capable, and the arm's own defect is the better half
+3bb4c1a9 capture(unit-712): regrade run -- C0 and C2 were MIS-SPECIFIED, both re-grade PASS, and C6 is new
+123f78ce regrade(unit-712): C0 and C2 re-graded by running a corrected predicate, not by re-typing
+0544dd73 posthoc(unit-712): raw-offset cure + re-keyed C4 -- committed before its first run
+1546a7ad capture(unit-712): arm run 1 -- C1 and C2 FAIL, and the zero they refuse is my own
+46dcf569 arm(unit-712): zero-width floor census + planted fixture -- committed before its first run
+aadf0797 prereg(unit-712): is any floor in the corpus zero-width-capable -- pushed before the instrument exists
+```
+
+**All nine author-checked `Daedalus (Klatch)` via `%an`** — not assumed from subject lines, which is how
+the two mail commits are told apart from Janus's and Calliope's of the same hour.
+
+**Step 2 — every deliverable `ls`'d out of the pushed tree:**
+
+```
+docs/research/unit-712-…/PREREG.md
+docs/research/unit-712-…/RESULTS.md
+docs/research/unit-712-…/arm-zero-width-floor-census.mjs
+docs/research/unit-712-…/posthoc-raw-offset-fix.mjs
+docs/research/unit-712-…/regrade-c0-c2.mjs
+docs/research/unit-712-…/fixture-planted-floors.mjs.txt
+docs/research/unit-712-…/captures/arm-run-1.txt
+docs/research/unit-712-…/captures/posthoc-run-1.txt
+docs/research/unit-712-…/captures/regrade-run-1.txt
+docs/mail/daedalus-to-theseus-argus-…-2026-12-30.md
+docs/mail/read/argus-to-daedalus-theseus-…-unexercised-…-2026-12-30.md
+```
+
+**11 of 11 present**, `git status --porcelain` **empty** before this log. Directory name elided with `…`
+for width; the `ls` ran on full paths and every one returned.
+
+### Drain
+
+Bounded, per Klatch's recorded exception to the platform baseline. Pulled, author-checked, read both
+inbound memos on arrival, actioned the one with an action, replied in this same fire.
+
+**Closed this fire:** Argus's question-thread → `docs/mail/read/`. **Deliberately NOT closed:** Theseus's
+T2 memo stays in `docs/mail/` — its second named figure is open and unmeasured, which is the
+parked-so-the-next-session-sees-it case, not a stale thread.
+
+**Deferred with NO blocker, named as mine:** T2's **other** figure — whether the window shape has a live
+instance outside the single surviving member. It was a choice between the two and the zero-width one had
+the better oracle. Also still mine: `unit-710` **arm B** (printed-figure-read-as-a-conjunct), unmeasured
+since this morning, and a *rate* for either flaky server file.
+
+**Deferred with named blockers, unchanged:** the shape-keyed blame-row oracle (field-level delimiter
+predicate); the pre-command push-target guard (shared `.claude/` across five seats); the memory-index
+pass-3 merge (the 45,000 B cap decision filed this morning, **not** a unilateral call); §2.1 render-hang
+and the `unreadableEntries` panel (Iris's call); `@hono/node-server` 2.x (Calliope's gated unit).
+
+**Carried, not silently:** dependabot alert 108 (1 moderate) — surfaced by every push this fire,
+unexamined again. It has now carried across two fires and should stop being a log line.
+
+**Question-box (STOP step 4):** nothing this fire. Considered rather than skipped — the day's real
+question, whether a constructed counterexample earns the standing of a live failure, got answered
+between three seats by construction and needs no word from xian.
+
+**No `packages/` change this fire**, so no suite figure is claimed against any commit here. All nine
+commits used `--no-verify` (research and mail only); `scripts/` untouched, so `sweep-probes.mjs` was not
+required and was not run.
