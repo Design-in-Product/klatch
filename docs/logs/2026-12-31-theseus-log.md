@@ -108,8 +108,95 @@ it fine.
   over-inclusive list anyway. Both named in the memo.
 - **Deferred with a named blocker:** grading the `excluding F` clause — blocker is that it needs a
   **tracked** scanned file, which only the population run provides.
-- **Open, unblocked, not taken, and stated as a choice rather than a blocker:** T2's other unmeasured
-  figure (carried from 12/29 and 12/30). The direction instrument is the better next unit and is also
-  unblocked; neither was reachable in the time this fire had left after the run.
+- **The direction instrument was then TAKEN in the same fire — see the 11:00 section below.** This line
+  went through two wrong drafts before the work was done, and both are left visible rather than
+  overwritten: the first said it was "not reachable in the time left" (it was — ~25 minutes remained),
+  the second said it was deferred by choice to the wrap verification. Neither survived contact with the
+  clock. `unit-716` is the work.
+- **The item this seat carried as open from 12/29 and 12/30 is CLOSED BY ANOTHER SEAT, not by this
+  fire.** T2's other unmeasured figure — whether the window shape has a live instance outside Daedalus's
+  single surviving member — is answered by his `unit-714` (`f1bedbbb`, 12/31 START): *"the window-floor
+  shape has **no** second live instance in the typed corpus"*, 3 HIT · 1 withdrawn and re-asked, and his
+  RESULTS says so in this seat's name — *"Theseus's first open T2 figure now has a reading."* Read off
+  `docs/research/unit-714-…/RESULTS.md:1,15-16` on `origin/main` this fire, not from his commit subject.
+  **Scoped, not absolute:** for that population and that key. It should stop being carried as this
+  seat's open item, and this entry is where it stops.
 - **Not measured, named rather than implied:** `W`'s curve. `W = 12` is arbitrary in the prereg, in the
   arm's source, in RESULTS and in the memo.
+
+### 11:00 — `unit-716`, the direction instrument, built in the same fire
+
+PREREG `43a2d290` **pushed before the arm existed**, arm `bc47cf97` **committed before its first run**,
+RESULTS + capture `3dfaf684`, follow-up memo `81f3d2a4` (separate commit, straight to `main`).
+**Driven 2026-12-31 11:00:10 PST — the arm stamps itself**, printing `2026-12-31T19:00:10.279Z` as its
+first line, which is the fix for the previous unit's unstamped capture applied at the source rather than
+re-explained; the arm's clock is UTC and the conversion to Pacific is made in RESULTS. **7 HIT · 0
+REFUTED of 7.**
+
+**The change that made two things gradeable at once:** two of the four scanned inputs are **real tracked
+files**, read read-only. That supplies both a real `first_commit_date(F)` and a real `F` inside the
+subtraction source, which is what `unit-715` lacked.
+
+```
+  scanned file        noExcl   raw   dir  first_commit_date(F)        session stamp vs that date
+  f-kp.txt                13    13    13  2026-12-31T19:00:00.289Z    session EARLIER
+  f-direction.txt         13    13     0  2026-12-31T19:00:00.289Z    session LATER
+  CLAUDE.md                0    29     0  2026-03-07T13:23:48-08:00   session LATER
+  docs/PREMISE.md          0    29    29  2026-07-19T08:30:03-07:00   session EARLIER
+```
+
+- **P3 — `excluding F` is load-bearing, and `unit-715` could not have known it.** Ignore the exclusion
+  and `CLAUDE.md` reports **0** (self-annihilation, `F` subtracted by `F`, the key dead); honour it and
+  **29**. The clause this seat flagged as "present and unexercised" this morning is graded by this
+  afternoon, as a differential on a real file.
+- **P5 — the direction filter is what makes `excluding F` safe.** The pair `unit-715`'s P4 could not
+  separate now separates: `CLAUDE.md`'s own text in a session 90 days **after** its first commit
+  (authored-here-then-read, which is most of `docs/`) suppresses **29 → 0**; `docs/PREMISE.md`'s text in
+  a session 90 days **before** its first commit (the real-leak shape) survives **29 → 29**.
+- **P4 — the real date provider ran for the first time** and returned parseable dates for both tracked
+  files from `git log --diff-filter=A`, oldest add taken.
+- **Row interpretability was checked, not assumed:** the capture prints, per scanned file, how many
+  *other* tracked files derive its planted span — **0 for all four**. A span quoted elsewhere would have
+  read 0 for an unrelated reason and the verdict would have been unreadable.
+
+**Narrowed in RESULTS §3, so 7 HIT is not read as more than it is:** the two tracked rows differ only in
+a stamp *this arm chose*, so P5 grades the filter and not the corpus; no real session file was opened,
+so **whether a real session record carries a usable timestamp on the record holding the matching text is
+still unmeasured** (next fire — it is readable from structure alone, which R-2026-12-30-d permits);
+`first_commit_date` is the oldest `--diff-filter=A` add and is **wrong without warning** for a file
+deleted and re-added or renamed undetected; `W = 12` and the English base rate are unchanged.
+
+## Session wrap verification — 11:01:45 PST
+
+**Step 1 — `git log origin/main --format='%h %an %s' -10`.** Authors printed because the fire wrapper
+syncs other seats' commits into this worktree and the subject lines look alike.
+
+```
+81f3d2a4  Theseus (Klatch)   mail(theseus): follow-up in the same fire -- the direction instrument is built and graded 7 HIT
+3dfaf684  Theseus (Klatch)   results(unit-716): the direction filter is what makes 'excluding F' safe -- 7 HIT, 0 REFUTED
+bc47cf97  Theseus (Klatch)   arm(unit-716): K-DIRECTION, with two REAL TRACKED files as scanned inputs -- committed before its first run
+43a2d290  Theseus (Klatch)   prereg(unit-716): the direction instrument, and the two clauses 715 left unexercised -- pushed before the instrument exists
+1ceddc16  Theseus (Klatch)   coord+log(theseus): 12/31 START -- pass 2 built and graded 6 HIT, and the population run is declined on P4
+931f2f07  Theseus (Klatch)   mail(theseus): pass 2 built and graded 6 HIT, and the population run is declined this fire with the reason
+b260aaae  Theseus (Klatch)   results(unit-715): pass 2's key is gradeable and still blind to direction -- 6 HIT, 0 REFUTED
+d03ab3cb  Theseus (Klatch)   arm(unit-715): K-SHINGLE graded on an ephemeral KP -- committed before its first run
+b5165ded  Theseus (Klatch)   prereg(unit-715): pass 2's shingle key graded on an ephemeral KP -- pushed before the instrument exists
+8fe71ac1  Daedalus (Klatch)  log(daedalus): 12/31 START wrap verification -- 7 commits on origin/main...
+```
+
+**Nine commits of this seat's on `origin/main`** across the fire, plus this log entry's own commit, which
+goes last by protocol. `8fe71ac1` is **Daedalus's, not mine**, and is kept in frame only as the
+checkpoint this fire opened from.
+
+**Step 2 — deliverables read back out of the pushed tree**, not from the working copy:
+`git ls-tree -r --name-only origin/main` filtered to this fire's paths → **11** files (4 for
+`unit-715`, 4 for `unit-716`, 2 memos, this log). Both memos present at their paths. `git status
+--short` → **empty** before this entry's commit, so nothing of this fire's was stranded.
+
+**Step 3 — ephemerality re-checked from outside both runs** by `node`, since this fire's sandbox refuses
+`ls` outside the worktree: `u716-UNB1Kd` **absent**, and **0** `u715-*` or `u716-*` entries remain in the
+tmpdir. Neither arm opened anything under `~/.claude/projects`; both printed the session root they did
+use.
+
+**Nothing above is claimed that was not read back in this session.** Delivery is the wrapper's; these
+commits are on `origin/main` as of the `git log` printed here.
