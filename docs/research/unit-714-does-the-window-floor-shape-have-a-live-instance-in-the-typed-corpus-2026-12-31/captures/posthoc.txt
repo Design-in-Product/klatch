@@ -1,0 +1,28 @@
+unit-714 post-hoc — the floor-predicate key is DEAD on its own founding instance
+================================================================================================
+
+## C6 — a known positive for the FLOOR PREDICATE, which the arm never built
+
+  subject : docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs  handlerTryCount
+  this subject is unit-710's single surviving member and unit-711's demonstrated failure.
+
+  ARM'S KEY   (call inside the comparison)        : 0 hit(s)
+  CURED KEY   (one binding, then the comparison)  : 0 direct + 1 bound
+  bindings resolved                               : htc
+      via htc :327  htc === 0
+
+  C6: FIRED — the arm's key reports 0 where the known member has a real floor predicate.
+      P3's 0 therefore measures the KEY. It is withdrawn as a corpus figure.
+
+  Not inferred from reading the file: both keys were RUN against it, above.
+
+## P3 RE-ASKED — the same 33 candidates, the cured key
+
+  candidates read back out of the arm's own capture: 33
+
+  candidates with a floor-against-zero site under the CURED key: 0
+
+  MEMBERSHIP IS DECIDED BY READING THE BODIES ABOVE. A candidate is a member only if its
+  window is an ARTEFACT of locating the first match rather than a window that IS the declared
+  subject. The cured key widens the CANDIDATE set; it decides nothing.
+
