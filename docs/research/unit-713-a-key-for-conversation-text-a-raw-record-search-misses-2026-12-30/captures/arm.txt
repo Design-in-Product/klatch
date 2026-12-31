@@ -1,0 +1,42 @@
+run at 19:52:25 PT
+unit-713 arm — K-CONV graded on planted fixtures only
+C4 — scanned root, printed so P5 is checkable from the artefact:
+  unit-713-a-key-for-conversation-text-a-raw-record-search-misses-2026-12-30/fixtures   (5 files)
+  no other root is reachable from this file.
+
+per-file × per-needle counts (C3 — no fall-through bucket; every file lands in a row)
+  kn-empty-of-property.txt           N1=0 N2=0 N3=0 N4=0 N5=0 N6=0  TOTAL=0  [no-match]
+  kn-klatch-own-content-block.ts.txt N1=0 N2=0 N3=0 N4=0 N5=0 N6=0  TOTAL=0  [no-match]
+  kn-memo-prose.txt                  N1=0 N2=0 N3=0 N4=0 N5=0 N6=0  TOTAL=0  [no-match]
+  kp-conversation-text.txt           N1=2 N2=2 N3=1 N4=6 N5=1 N6=1  TOTAL=13
+  p4-reversed-key-order.txt          N1=0 N2=0 N3=0 N4=0 N5=0 N6=0  TOTAL=0  [no-match]
+
+C1 — per-needle liveness on the known positive (six rows, not one aggregate)
+  N1  hits=2  LIVE  (JSON content-block head {"type":"text","text":")
+  N2  hits=2  LIVE  (thinking block)
+  N3  hits=1  LIVE  (summary record (file-scoped co-occurrence, NOT a proximity window))
+  N4  hits=6  LIVE  (inline tags that occur only inside message content)
+  N5  hits=1  LIVE  (record envelope immediately above content)
+  N6  hits=1  LIVE  (string-valued toolUseResult)
+  C1: 6 of 6 needles live on their own planted spelling
+  C1 verdict: PASS
+
+C2 — the KP holds text in the text-bearing position (value recovered, NOT printed)
+  recovered a value of length 47 with internal whitespace: true
+  C2 verdict: PASS
+
+C3 — files with TOTAL=0, named rather than dropped
+  no-match: kn-empty-of-property.txt
+  no-match: kn-klatch-own-content-block.ts.txt
+  no-match: kn-memo-prose.txt
+  no-match: p4-reversed-key-order.txt
+  C3 verdict: PASS (5 rows for 5 files)
+
+predictions, graded on the predicate registered in PREREG.md §5
+  P1  HIT      live=6                       K-CONV hits the KP on 6 of 6 needles, each credited by its own spelling
+  P2  HIT      kn1Total=0                   K-CONV reports 0 on KN1 (Klatch's own TS content block)
+  P3  HIT      kn2=0 kn3=0                  K-CONV reports 0 on KN2 and 0 on KN3
+  P4  HIT      n1OnReversed=0               N1 does NOT match the key-order-reversed spelling (the named blindness is real)
+
+SUMMARY: 4 HIT · 0 REFUTED · controls C1 PASS · C2 PASS · C3 PASS · C4 printed above
+P5 — no population figure is produced by this file, by construction: fixtures/ is its only root.
