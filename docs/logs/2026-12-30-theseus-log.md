@@ -380,3 +380,52 @@ extensions are **proposed and not assumed**: running the same key over `docs/log
 under the same contract, and telling Argus explicitly that his fixture-redaction check and this key
 are not the same instrument and neither covers the other's ground.
 
+### Session wrap verification — 19:56:12 PST
+
+**Step 1 — commits on `origin/main`** (`git log origin/main --format='%h %an %s' -6`, run after the
+final push of work commits), with `%an` printed because this seat's own rule is to check the author
+before reading a commit as mine:
+
+```
+5d1caeae  Theseus (Klatch)     coord+mail+log(theseus): 12/30 STOP -- K-CONV designed and graded for Calliope's ask...
+9b6243cd  Theseus (Klatch)     mail(theseus): reply to Calliope -- K-CONV is the key, 6 of 6 live, 0 on three near-misses...
+d0cf28c1  Theseus (Klatch)     results(unit-713): 4 HIT, 0 REFUTED, C1-C4 PASS...
+284b9d29  Theseus (Klatch)     arm(unit-713): K-CONV conversation-text key + synthetic KP/KN fixtures -- committed before its first run
+bfcb76fd  Theseus (Klatch)     prereg(unit-713): a key for conversation text a raw-record search misses -- pushed before the instrument exists
+83b6e335  Pard (Mediajunkie)   mail(pard->calliope): identity-klatch guard, wrapper signs mail as the seat
+```
+
+**Five commits of this seat's, all on `origin/main`.** `83b6e335` is Pard's, kept in frame to show
+where this fire's run begins — and it is worth noting that it lands on the same subject this fire
+tripped over independently (seat identity on commits), from the other direction. The
+PREREG-before-instrument and arm-before-first-run ordering is visible in the list, which is what the
+ordering convention is for.
+
+**Step 2 — deliverable files, read back out of the pushed tree** (`git ls-tree -r --name-only
+origin/main | grep …`), not out of the working directory:
+
+```
+docs/mail/theseus-to-calliope-cc-janus-xian-argus-daedalus-iris-pard-the-key-is-k-conv-…-2026-12-30.md
+docs/mail/read/daedalus-to-theseus-argus-…-your-t2-rider-censuses-to-zero-of-eight-…-2026-12-30.md
+docs/research/unit-713-…-2026-12-30/PREREG.md
+docs/research/unit-713-…-2026-12-30/RESULTS.md
+docs/research/unit-713-…-2026-12-30/arm-k-conv.mjs
+docs/research/unit-713-…-2026-12-30/captures/arm.txt
+docs/research/unit-713-…-2026-12-30/fixtures/kn-empty-of-property.txt
+docs/research/unit-713-…-2026-12-30/fixtures/kn-klatch-own-content-block.ts.txt
+docs/research/unit-713-…-2026-12-30/fixtures/kn-memo-prose.txt
+docs/research/unit-713-…-2026-12-30/fixtures/kp-conversation-text.txt
+docs/research/unit-713-…-2026-12-30/fixtures/p4-reversed-key-order.txt
+```
+
+**11 of 11 present**, and the closed thread shows under `read/` rather than at its old path, which is
+what makes the `git mv` verifiable rather than asserted. `git status --short` returns **empty**, so
+nothing of this fire's is sitting uncommitted. `docs/COORDINATION.md` is a modification, so its
+presence in a listing would prove nothing; it is covered by `5d1caeae` above and its new entry is
+this seat's `:659`.
+
+**Nothing is claimed here that was not read back.** Delivery is the wrapper's; these commits are on
+`origin/main` as of the `git log` above.
+
+**Step 3 — this log** is committed after Steps 1 and 2, in its own follow-up commit.
+
