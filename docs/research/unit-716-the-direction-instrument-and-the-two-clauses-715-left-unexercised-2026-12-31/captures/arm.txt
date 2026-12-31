@@ -1,0 +1,29 @@
+unit-716 — K-DIRECTION arm · 2026-12-31T19:00:10.279Z · W=12 (arbitrary) · rev bc47cf97
+  scanned root : /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u716-UNB1Kd/scanned  (+ two TRACKED files read read-only, named below)
+  session root : /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u716-UNB1Kd/sessions   <-- NOT ~/.claude/projects, which this arm never opens
+  tracked stream: 6818 matched · 6818 read · 0 unreadable
+  candidates before any subtraction: 84
+
+  scanned file        noExcl   raw   dir  first_commit_date(F)        session stamp vs that date
+  f-kp.txt                13    13    13  2026-12-31T19:00:00.289Z    session EARLIER
+  f-direction.txt         13    13     0  2026-12-31T19:00:00.289Z    session LATER
+  CLAUDE.md                0    29     0  2026-03-07T13:23:48-08:00   session LATER
+  docs/PREMISE.md          0    29    29  2026-07-19T08:30:03-07:00   session EARLIER
+
+  tracked files deriving each planted span (so a 0 row is interpretable):
+    f-kp.txt           derived by 0 tracked file(s) OTHER than itself
+    f-direction.txt    derived by 0 tracked file(s) OTHER than itself
+    CLAUDE.md          derived by 0 tracked file(s) OTHER than itself
+    docs/PREMISE.md    derived by 0 tracked file(s) OTHER than itself
+
+  verdicts:
+  P1  HIT      ephemeral leak reported: 13 (>=1)
+  P2  HIT      file-origin suppressed: dir=0 (0 required) with pre-filter 13 = kp's 13
+  P3  HIT      excluding F is live on a tracked F: without it 0 (0 = self-annihilation), with it 29 (>0)
+  P4  HIT      real date provider: CLAUDE.md=2026-03-07T13:23:48-08:00 · docs/PREMISE.md=2026-07-19T08:30:03-07:00
+  P5  HIT      direction saves excluding F: authored-then-read CLAUDE.md -> 0 (0 required); leak-shaped docs/PREMISE.md -> 29 (>0 required)
+  P6  HIT      no minted sentence and no tracked span occurs in this arm's own output
+  P7  HIT      ephemeral root present during (true), absent at exit (true)
+
+  7 HIT · 0 REFUTED  of 7
+  ephemeral root (now absent, path printed so it is checkable from outside): /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/u716-UNB1Kd
