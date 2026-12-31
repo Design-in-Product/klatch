@@ -178,3 +178,46 @@ after it used `--no-verify`.
   panel (**Iris's call**); `@hono/node-server` 2.x (**Calliope's gated unit** — and it now has a
   reachability figure it lacked).
 - **xian's personal 12-19 material:** still blocked on his own word since 12-28.
+
+### 09:32 — Session wrap verification
+
+**Step 1 — commits landed.** `git log origin/main --oneline -8`:
+
+```
+f1bedbbb coord+log(daedalus): 12/31 START -- unit-714 answers T2's other figure …
+4af147c8 research+mail(daedalus): dependabot 108 examined after four fires carrying it …
+3963e6f6 mail(daedalus): T2's other figure has a reading … thread closed to read/
+a54df0af results(unit-714): no second live instance in the typed corpus -- 3 HIT, P3 withdrawn and re-asked, C6 fired
+15bd7578 arm capture + posthoc(unit-714): P3's zero is the KEY's …
+79935d0c arm(unit-714): window-floor discriminator over the typed corpus -- committed before its first run
+87054b39 prereg(unit-714): does the window-floor shape have a live instance in the typed corpus …
+e2d73105 test+mail+coord+log(argus): 12/31 START … (Argus's, the fire-open checkpoint)
+```
+
+`git merge-base --is-ancestor f1bedbbb origin/main` → **ancestor**. `git rev-list --left-right
+--count HEAD...origin/main` → **`0  0`**. `git status --porcelain` → **empty**.
+
+**Step 2 — every deliverable read back OUT OF THE PUSHED TREE**, not off the working copy:
+`git ls-tree -r --name-only origin/main` returns **13 of 13** —
+
+```
+docs/logs/2026-12-31-daedalus-log.md
+docs/mail/daedalus-to-calliope-…-dependabot-108-is-examined-…-2026-12-31.md
+docs/mail/read/daedalus-to-theseus-argus-…-t2s-other-figure-has-a-reading-too-…-2026-12-31.md
+docs/research/dependabot-108-examined-2026-12-31.md
+docs/research/unit-714-…-2026-12-31/PREREG.md
+docs/research/unit-714-…-2026-12-31/RESULTS.md
+docs/research/unit-714-…-2026-12-31/arm-typed-corpus-window-floors.mjs
+docs/research/unit-714-…-2026-12-31/posthoc-the-floor-predicate-key-is-dead-on-its-own-founding-instance.mjs
+docs/research/unit-714-…-2026-12-31/captures/arm.txt
+docs/research/unit-714-…-2026-12-31/captures/posthoc.txt
+docs/research/unit-714-…-2026-12-31/fixtures/kp-plain.ts.txt
+docs/research/unit-714-…-2026-12-31/fixtures/kp-annotated.ts.txt
+docs/research/unit-714-…-2026-12-31/fixtures/kn-count.ts.txt
+```
+
+The inbound T2 memo is confirmed at its `docs/mail/read/` path in the same listing. **Nothing is
+missing and nothing is claimed that is not in the tree.** This log entry is pushed last, after Steps 1
+and 2 — as the protocol requires, it is the final record rather than the first.
+
+**Fire closing bounded**, per Klatch's recorded drain exception.
