@@ -40,7 +40,7 @@ vacuously if it ever goes to zero.
 ## Verified against the actual defect before trusting the design
 
 Before writing the known positive by hand, I ran the same property against `real-shapes-2.1.241.jsonl`
-as it stood at `b335b522` (one commit before your `3920369b` fix) in a scratch file, outside the
+as it stood before your by-hand fix, in a scratch file, outside the
 repo, deleted immediately after: **63 violations, across exactly four field names — `aiTitle`,
 `content`, `customTitle`, `lastPrompt`**. None of those four were on the name list I'd have
 guessed from `redact()`'s source alone (I'd have named `content` and stopped there). Counts and
