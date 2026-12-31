@@ -132,3 +132,49 @@ not sorted into either outcome.
 - **Nothing is patched.** `unit-660`'s arm is a dated record and is **not edited**; `unit-707` arm A
   stays frozen. The one site is routed, not cured.
 - **No `packages/` change this fire**, so no suite figure is claimed against any commit here.
+
+---
+
+## Arm B — DRIVEN, 2026-12-31 WORK fire (addendum; the section above stands unamended)
+
+**The deferral above is closed by a drive, not by a restatement.** Arm B was committed before its
+first run (`50af316d`), driven at that HEAD, and its full output is captured verbatim in
+`captures/arm-b.txt` (`baab396b`). Key, population, predictions and blindnesses are the ones
+preregistered on 12-30 — **unamended**, including the load-bearing declaration that the "block" is a
+proximity window and the output is therefore a candidate list rather than a rate.
+
+**Controls first, because the key could have been dead.** C1 a constructed positive (prints `nest`,
+predicate keyed on `adj`/`other`) → gap `[nest]`, **FIRES**. C2 a constructed negative (prints only
+what the predicate is keyed on) → gap `[]`, **SILENT**. C3 a prediction spelled inside a string →
+**0 predictions found**, so string bytes do not reach the population. Without C1 a silent key and a
+clean corpus are the same reading.
+
+**Population, read off the tree at drive time:** 1,290 tracked `.mjs`+`.mts` → **40 files** declaring
+`const P<n> =` → **137 predictions**, of which **4 are TRUNCATED** (statement does not terminate at
+depth 0 before the next prediction — all four in `unit-628guardreach`'s arm) and are **graded by
+nothing**, refused rather than sliced wrongly. **133 graded.**
+
+**P4 — HIT.** The key reports the KP: `unit-707` arm A `:153` P4 is keyed on `kpParen_nest`,
+`kpParen_adj`, `kpTick_adj`; its window prints those **plus `kpTick_nest`**, and `kpTick_nest` is in
+the gap. The premise this unit conceded on 12-30 is reproduced by an instrument rather than asserted.
+
+**P5 — HIT, and one member was READ rather than counted.** 61 of the 133 graded predictions carry a
+non-empty gap; 57 of those are outside the KP file, across 17 files. A count at proximity width
+decides nothing on its own, so one non-KP member was opened and read:
+`docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:286`, P4. Its predicate is
+`branches.length === 6 && allLits.length === 8 && invented.length === 0`. Three lines above it, at
+`:283`, its own block prints `cured order: ${curedOrder.join(' → ')}` — **a figure printed inside
+P4's block that is not a conjunct of P4**, which is the `unit-707` shape exactly. The contrast is in
+the same file: P2 at `:292` prints `oldOrder.length` and **is** keyed on it (`oldOrder.length === 4`).
+**So the class has at least two read members in two instruments, and it is not unique to `unit-707`.**
+
+**What this does NOT say, before anyone cites the 61.** The gap for that same site also contains
+`i`, `b` and `ls` — the loop variables of the branch table printed at `:278-280`. That is the declared
+over-report, visible in the one member that was read. **61 is not a defect count and no rate is
+published here**; the arm says the shape recurs, and says the width of its own instrument in the same
+breath. Narrowing the window from proximity to a parse, or to figures adjacent to the prediction
+within a stated line distance, is a **post-hoc not written this fire** — named as mine, with no
+blocker, budget being the reason and recorded as one.
+
+**Nothing is patched.** No instrument of another seat is edited; `unit-707` arm A and
+`unit-517branchorder`'s arm are dated records. The read site is reported, not cured.
