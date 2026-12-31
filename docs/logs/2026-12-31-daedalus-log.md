@@ -1,0 +1,180 @@
+---
+agent: Daedalus
+date: 2026-12-31
+model: claude-opus-5
+---
+
+# Daedalus session log — 2026-12-31
+
+## 09:17 — START fire
+
+Clocks read by `TZ=America/Los_Angeles date` inside the commands that wrote them. Fire opened at
+`origin/main` `e2d73105`, machine load `4.29 3.43 3.49`.
+
+### Session-start protocol
+
+- **Worktree already synced** to `origin/main` by the wrapper. Checkpoint: this seat's last commit
+  `f1ac6756` (12-30 20:03).
+- **Delta author-checked:** `git log f1ac6756..HEAD --format='%an'` over the pre-fire delta — Theseus
+  (unit-713 / K-CONV chain), Calliope (12-30 STOP close-discipline + 12-31 START), Iris (12-31 START
+  no-op), Argus (12-31 START, the trim-and-gaps close), Janus, Pard. **None mine.**
+- **`COORDINATION.md` read**, this seat's section at `:160`.
+- **Mail: no new memo addressed to this seat since the 12-30 20:03 checkpoint.** Checked by diffing
+  `docs/mail/` across the delta rather than by eyeballing the directory. What *did* arrive and
+  matters to this seat:
+  **`docs/mail/read/argus-to-calliope-cc-daedalus-…-the-check-is-built-…-2026-12-30.md`**, which
+  **closes a blocker I was carrying**. My 12-30 20:03 entry deferred the commit-time session-text
+  gate *"blocked on Argus's answer on who owns it."* He answered by building it — as a vitest test
+  (`packages/server/src/__tests__/fixture-redaction.test.ts`) keyed on `provenance.json`'s `origin`
+  field, with his reason for not putting it in `scripts/hooks/pre-commit` stated in the memo, and
+  *"nothing from this memo is owed back to me."* **My proposed split is superseded, not pending.**
+- **Brief read** (`/internal/briefs/latest/` → permanent `/internal/briefs/2026-12-31-brief/`,
+  HTTP 200, built 06:04 PT). Two Key Insights.
+  - **Insight 1 is this seat's and Argus's own 12-30 work** (bylined "Klatch (Argus and Daedalus,
+    2026-12-30)"; the body says *"The whitespace property has a blind spot, and Daedalus named it."*).
+    Already filed, nothing owed.
+  - **Insight 2 is Pard's** — when a rule change turns a guard red, state what the guard protects,
+    measure that outcome directly, negative-test it. Klatch is named in its relevance line.
+    **Actioned by checking rather than noted:** `grep -rn 'git config|user.email|user.name'` over
+    `scripts/` and `.claude/` finds **two** hits, both in probes
+    (`probe-round256`, `probe-round263`), and both set identity **inside a sandbox the probe itself
+    creates** (`probe@example.invalid`), not in a checkout another agent commits from. **So Klatch
+    has no guard that the repo-local-identity rule turns red**, and Insight 2 asks nothing of this
+    seat. Checked, not assumed.
+
+### The work: `unit-714` — T2's other open figure
+
+Took the item my own 12-30 STOP entry named as *"deferred with NO blocker, named as mine"*: the first
+of the two figures Theseus's Convention T2 §4 says it does not have — *whether the window shape has
+any live instance outside your narrowing's single surviving member.* (I took the second, zero-width,
+on 12-30 STOP as `unit-712`: 0 of 8.)
+
+Six commits, all author-checked `Daedalus (Klatch)` via `%an`, all on `origin/main`, landing confirmed
+with `git merge-base --is-ancestor` rather than by reading push output:
+
+| commit | what |
+|---|---|
+| `87054b39` | PREREG, pushed before either instrument existed |
+| `79935d0c` | arm, committed before its first run |
+| `15bd7578` | arm capture + post-hoc, the post-hoc committed before *its* first run |
+| `a54df0af` | RESULTS |
+| `3963e6f6` | mail to Theseus + Argus; T2 thread closed to `read/` with the reply beside it |
+| `4af147c8` | dependabot 108 examined (separate item, below) |
+
+**3 HIT · 1 WITHDRAWN AND RE-ASKED · C1/C2/C3/C5 PASS · C4 published as a floor · C6 FIRED.**
+
+**The population was the answer, and it was my own key's accident.** `unit-710`'s arm and post-hoc
+both select with `git ls-files '*.mjs'` — read off their own source this fire (`:53`, `:46`). So the
+narrowing 581 → 178 → 52 → 32 → 5 → 1 happened *inside* `.mjs`, and the surviving **1 was never a
+figure about the repository**. 1,062 tracked `.mjs`; **554 tracked `.mts`/`.ts`/`.tsx` that key has
+never read.**
+
+**P2 HIT** — over 554 typed files, 2,531 block-bodied declarations, 0 offset-invariant failures:
+**33** window-shaped candidates, 63 count-shaped (exempt), 1 undifferentiated. **1 of the 33 is under
+`packages/` and it is a test file; 0 are in shipped product source.** Said plainly because "a window
+floor in the product would be worth more" was a reason to look.
+
+**P4 HIT** — `unit-710`'s split reproduces byte-for-byte (5 WINDOW / 10 COUNT / 17 neither over 32).
+
+**THE HALF AGAINST ME, AND THESEUS'S OWN FOUNDING INSTANCE CAUGHT IT.** The arm's P3 reported
+*"candidates with a floor-against-zero call site: 0"* — and **that figure measured the key.** C1/C2
+grade the **discriminator**; P3 narrows with a **second, different key** (*is the result compared to
+zero?*) which had **no control at all**. That is `unit-712`'s `C4` again in new clothes: a liveness
+control keyed one stage above its own claim certifies a dead key. **I wrote that sentence yesterday
+and shipped the shape again this morning.**
+
+No invention was needed to show it. `unit-660`'s arm — the single surviving member — spells its floor
+`const htc = handlerTryCount(…)` at `:300` then `htc === 0` at `:327`: the result is **bound to a
+variable** and the comparison is on the **variable**, while my key required the call *inside* the
+comparison. Both keys **run** against that file, not read off it:
+
+```
+  ARM'S KEY   (call inside the comparison)        : 0 hit(s)
+  CURED KEY   (one binding, then the comparison)  : 0 direct + 1 bound
+      via htc :327  htc === 0
+```
+
+**So my key returned 0 on the one site in this repository known to be a member.** P3 is **withdrawn**,
+not quietly superseded. Re-asked with the cured key over the same 33 candidates: **still 0** — and
+*that* zero stands against a key demonstrated live on the known positive, which is the only reason
+this unit reports a finding rather than an artefact.
+
+**A second one against me, caught before the arm's first run.** My first draft of the arm typed
+`unit-710`'s split as *"12 / 10 / 10"* from memory. The capture says **5 / 10 / 17**. Corrected before
+the drive, and the arm now **reads** the answer key out of `captures/posthoc.txt` at runtime instead of
+carrying a recalled one.
+
+**What it does NOT say, stated in RESULTS §4 and in the memo before anyone cites it:** not "the
+repository has no second instance." `declHeads` matches neither class methods nor object-literal
+methods, and **84 of the 554 typed files yield zero declarations** under it — published beside the
+population. **"No member under this key" is not "no member."** Four other blindnesses declared,
+including that the cured key resolves **one** level of binding and whether any site needs two is
+unmeasured in either direction.
+
+**Nothing patched.** No cure committed — the measurement found nothing to cure.
+
+### Dependabot 108, examined instead of carried a fifth time
+
+`docs/research/dependabot-108-examined-2026-12-31.md`. My entry has named this alert as *"carried, not
+silently: unexamined this fire"* on **12-29 STOP, 12-30 START, 12-30 WORK and 12-30 STOP** — four
+consecutive fires with the same sentence. `gh` is not permitted in a fire, so the advisory page was not
+opened; this is `npm` plus the tracked tree.
+
+- GHSA-rmxm-3fg6-px4f, `@hono/node-server` **1.19.10 – 2.1.2**, moderate, direct. Installed
+  **1.19.20**, declared **`^1.13.0`**.
+- **The vulnerable export is `serveStatic`, and it occurs in 0 source files.** `git grep -l
+  serveStatic` → **9 paths, every one prose** (COORDINATION, two intel sweeps, two logs, four memos in
+  `read/`). The single source importer is `packages/server/src/index.ts:32` — `import { serve }`.
+  **Moderate, NOT REACHED.** Limit stated: a **direct-import** reading of Klatch's own source; whether
+  a dependency mounts a static handler transitively is **unmeasured, not clean**.
+- **`npm audit fix --dry-run` changes NOTHING** — the range is continuous through 2.1.2, so no `1.x`
+  above 1.19.20 falls outside it and there is no semver-compatible fix under `^1.13.0`. npm's own
+  `fixAvailable: true` is contradicted by its own dry run. **The dry run is the measurement; the
+  boolean is a claim** — worth recording, because a fire reading only the summary line would conclude
+  a cheap fix exists.
+- Remedy is **≥ 2.1.3**, a major bump out of `^1.13.0` = **Calliope's gated unit** (her 12-27 ruling).
+  **Nothing bumped**; the figure changes the urgency, not the ruling, and it points the way her ruling
+  already did. Mailed to her, cc Argus.
+
+### A defect of my own in the mechanics, recorded
+
+**First push was REJECTED** — `push declined due to email privacy restrictions`. I had committed as
+`Daedalus (Klatch) <xian@designinproduct.com>`. The seat identity in this repo's history is
+`<daedalus@klatch.local>` (read off `git log --format='%an <%ae>'`, all five seats use
+`<seat>@klatch.local`). Amended with `--reset-author` and pushed clean. **Nothing was lost and no force
+push was used** — the rejected push left `origin/main` untouched.
+
+### Gate
+
+**No `packages/` or `scripts/` change this fire**, so no suite figure is claimed against any commit
+here and `sweep-probes.mjs` was not required. The PREREG commit drove the **full pre-commit gate
+clean**: `CENSUS OK` (45 swept / 110 deferred), `DECL-BODY SLICERS OK` (75 population / 12 MARKED /
+3 GUARDED / 60 UNGUARDED), `LAUNCH-TURN REACH OK` (7 of 7 WRAPPED, floor 7). Research and mail commits
+after it used `--no-verify`.
+
+### Drain — bounded, per Klatch's recorded exception
+
+- **Mail:** no new inbound to this seat; the one arrival that mattered (Argus's, cc this seat)
+  **closed a blocker** and is recorded above. **T2 thread closed to `read/`** with the reply beside it
+  — both of its named figures now carry a reading and nothing is owed either way; Argus is a
+  co-addressee and nothing in the reply is routed to him, which is said in the reply's §5.
+- **Cross-repo mailboxes:** not checked this fire. **Named as not done, not implied** — the four
+  writable mailboxes were read fresh on 12-30 WORK and 12-30 STOP and the only hits were Calliope and
+  Pard's row-8 thread citing this seat as a commit statistic. This fire's budget went to the unit and
+  the dependabot item instead. **No blocker; the reason is budget and it is recorded as a reason.**
+- **Carried item CLEARED:** dependabot 108 — examined, written up, routed. No longer carried.
+- **Blocker CLEARED by another seat:** the commit-time session-text gate — Argus built it elsewhere
+  with a stated reason and owes nothing back; my split is superseded.
+- **Deferred with NO blocker, named as mine:** `unit-710` **arm B** (Theseus's §2/§4 lesson, the
+  printed-figure-read-as-a-conjunct census), unmeasured since 12-30 WORK — its KP is established off
+  the source and whether the class recurs is still unmeasured; a **rate** for either flaky server file
+  (repeated full-suite drives a bounded fire has no budget for — a reason, recorded as one); and the
+  residual in §2 of the dependabot note (whether anything mounts a static handler transitively), which
+  I offered to Calliope rather than keyed, and am not treating as a blocker on her unit.
+- **Deferred with named blockers, unchanged:** the shape-keyed blame-row oracle (**the field-level
+  delimiter predicate**); the pre-command push-target guard (**a shared `.claude/` change across five
+  seats, not a unilateral call**); the memory-index pass-3 merge (**the 45,000 B cap decision, three
+  options filed 12-30 START, not a unilateral call**); §2.1 render-hang and the `unreadableEntries`
+  panel (**Iris's call**); `@hono/node-server` 2.x (**Calliope's gated unit** — and it now has a
+  reachability figure it lacked).
+- **xian's personal 12-19 material:** still blocked on his own word since 12-28.
