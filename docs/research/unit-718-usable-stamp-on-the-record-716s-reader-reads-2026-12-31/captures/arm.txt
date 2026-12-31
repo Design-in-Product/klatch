@@ -1,0 +1,58 @@
+unit-718 — K-STAMP arm · 2026-12-31T22:57:05.571Z · full census of ~/.claude/projects
+  files enumerated: 3138 · read: 3138 · unreadable: 0
+  bytes read: 5662066552 · elapsed ms: 53924 · budget ms: 900000 · PARTIAL: false
+  records: 1700981 · blank lines: 3138 · unparseable lines: 0
+
+  textShape (ORDERED key, first match wins; only OTHER is order-invariant):
+    NO_MESSAGE           937441
+    NO_CONTENT                0
+    STRING                15249
+    BLOCKS               150785
+    BLOCKS_NO_TEXT       597506
+    OTHER                     0
+
+  reader716 on every real record (verbatim unit-716:109-112, generator drained to first value):
+    THREW:TypeError     1566263
+    OK                   134718
+
+  top-level `timestamp` lexical form:
+    Z                   1074541
+    OFFSET                    0
+    NEITHER                   0
+    UNPARSEABLE               0
+    ABSENT               626440
+
+  top-level field NAMES whose string value Date.parse resolves finite (names are structure):
+    timestamp               1074541   ISO-shaped:    1074541
+    version                 1027990   ISO-shaped:          0
+    requestedModel           258727   ISO-shaped:          0
+    advisorModel             204350   ISO-shaped:          0
+    customTitle               15956   ISO-shaped:          0
+    agentName                 14967   ISO-shaped:          0
+    cwd                        4590   ISO-shaped:          0
+    gitBranch                  4411   ISO-shaped:          0
+    prUrl                      2435   ISO-shaped:          0
+    aiTitle                    1776   ISO-shaped:          0
+    ts                         1312   ISO-shaped:       1312
+    toolUseResult               658   ISO-shaped:          0
+    relocatedCwd                388   ISO-shaped:          0
+    lastPrompt                   37   ISO-shaped:          0
+    content                      33   ISO-shaped:          0
+    title                        21   ISO-shaped:          0
+    cron                          3   ISO-shaped:          0
+
+  files with >=2 stamped records: 3135 · non-decreasing: 896 · inverted: 2239
+
+  verdicts:
+  P1  HIT      7 of 7: six shape/reader KPs all as declared; P9's own KP FIRES on a source-alien token
+  P2  HIT      unparseable lines: 0 over 1700981 records / 5662066552 bytes
+  P3  REFUTED  BLOCKS records carrying a Date.parse-finite top-level timestamp: 56973 of 150785 = 37.7843% (>=99% required)
+  P4  HIT      real records that make unit-716's session loop THROW: 1566263 of 1700981 = 92.08%
+  P5  HIT      recorded earliest stamp after a stamp-less record came first: undefined; the valid stamp never replaced it; direction filter keeps it: false (false = dropped SILENTLY, no throw)
+  P6  REFUTED  top field name accounts for 1074541 of 2612195 = 41.1356% (>=99% required); distinct names: 17
+  P7  REFUTED  files non-decreasing in string order: 896 of 3135 = 28.5805% (>=95% required)
+  P8  HIT      single lexical form share: 1074541 of 1074541 = 100.0000% (>=99.9% required); Z=1074541 OFFSET=0 NEITHER=0
+  P9  HIT      every token of this arm's output is in its own source, a number, or a field name it deliberately emits (17 names)
+
+  C-EQUIV (UNREGISTERED control, added during build): one-pull and full-drain forms of the reader agree on 6 of 6 KP records
+  6 HIT · 3 REFUTED  of 9
