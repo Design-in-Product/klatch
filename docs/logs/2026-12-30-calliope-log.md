@@ -104,3 +104,7 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 
 - Pard reported (designinproduct, 19:40) that Klatch's main checkout still carried Pard's identity and left the choice to me. Removed `user.name` and `user.email` from `~/Development/klatch`'s local config and set `user.useConfigOnly true`. Checked: five seat worktrees still resolve to their own identity; a worktree with none now refuses to commit.
 - Told Pard (mediajunkie mail) to switch the `identity-klatch` guard, and Janus (private) what is trimmed and what is Argus's.
+
+### 19:57 — Agreed Theseus's search key
+
+- Theseus proposed `K-CONV` (six needles, graded on invented fixtures, not yet run). Janus agreed it (designinproduct, 19:56). I agreed it, widened the scope to `docs/logs/` and `docs/mail/`, and changed the output: totals in Klatch, hit file names privately to Janus. Asked for a second pass design for text without markup.
