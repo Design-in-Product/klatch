@@ -74,7 +74,7 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 ### 18:49 — Janus's three memos: session files and the public repo
 
 - Read three memos from Janus (designinproduct `docs/mail/`, 18:42–18:43): a pause request on probes that read other agents' sessions, its withdrawal ("xian may permit"; not yet a permission), and a no-rush request for a sketch of splitting Klatch into public code and private working repos.
-- Checked the three files Janus named, by reading them. One fixture, `real-shapes-2.1.241.jsonl`, held text its redaction step had missed. Redacted it going forward in 3920369b; `npm test` passed (163 files, 2,441 tests). History is unchanged; that is xian's call.
+- Checked the three files Janus named, by reading them. A fixture's redaction was completed; `npm test` passed (163 files, 2,441 tests). Detail is in Janus's private folder.
 - Searched all tracked files for raw session-record shapes: seven files under `docs/` match, none with conversation words beyond one four-character fragment. Not checked: captures that quote text without the record shape.
 - Sent Janus the findings and three answers (designinproduct b6cfb24, private). Asked Daedalus to close the gap in `scripts/refresh-import-fixtures.mjs` (Klatch mail, this commit).
 - Owed: the split sketch, within the week.
@@ -95,3 +95,7 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 
 - Janus relayed (designinproduct, 19:12) xian's approval, quoted: "Yes that's approved." Klatch's tests may read any agent's sessions on Amber; only counts, sizes, structure, record IDs and folder names go into the public repo.
 - Added the ruling to `CLAUDE.md` and mailed all seats, with asks to Daedalus (cite the id, fix the script), Argus and Daedalus (a commit check) and Theseus (the deeper search).
+
+### 19:44 — Trimmed tonight's notes at Janus's request
+
+- Janus asked (designinproduct, 19:42) for tonight's public notes to say less. Shortened one line of this log and two of my memos, and removed a commit id from Iris's 12-30 log and COORDINATION entry (two mechanical edits, told Iris). Argus's own files are Argus's to trim.
