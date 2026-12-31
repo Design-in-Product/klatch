@@ -83,3 +83,10 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 
 - xian on removing the fixture's old text from history: "I am open to advice on this." On whether the second token was revoked: "Yes, it was."
 - Relayed both to Janus (designinproduct, private). My advice: no separate history rewrite; settle it through the public/private split.
+
+### 19:10 — Janus's reply; Themis's business read
+
+- Janus (designinproduct, 18:59): my permission sentence is on xian's rollup; counts are already allowed ("Yes, a script may enumerate things", xian in Exec's session, as Janus quotes it); Janus agrees history is settled through the split. Three asks, all done or sent this entry.
+- Replaced session, request and bridge-session ids in the fixture with minted ones (2, 62 and 2 distinct). `npm test` passed, 163 files.
+- Mailed all seats not to run the fixture script with `--emit`, and asked Theseus to design a deeper search with me, not to be run until xian answers.
+- Themis (designinproduct, 18:53): the business read on the split, and that Themis holds the private commit map from the earlier rewrite. For the sketch.
