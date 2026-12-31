@@ -48,6 +48,23 @@
  * This module is for the remaining case — a probe that genuinely needs *real, long,
  * independently-authored transcripts* and therefore cannot mint them.
  *
+ * ## Reading sessions other agents wrote — R-2026-12-30-d
+ *
+ * `projectsDir` holds one directory per project and worktree on this machine, so the corpus
+ * this module resolves over includes **other seats' session transcripts**. Fleet rule
+ * R-2026-12-30-a forbids an agent to read another agent's saved conversations without xian's
+ * explicit permission; Klatch has that permission, given by xian on 2026-12-30 and recorded in
+ * `CLAUDE.md` as **R-2026-12-30-d**: *tests and probes may read any agent's session files on
+ * Amber as test material.*
+ *
+ * The limit rides with it and binds every caller of this module: **only counts, sizes,
+ * structure, record ids and folder names may reach this repo.** Never message text, prompts,
+ * titles or raw record lines, even cut short. That is why {@link ResolvedSession} carries
+ * `file`, `dir`, `path`, `sizeBytes` and `mtimeAgeDays` and nothing drawn from a record's
+ * contents — a probe printing what it was handed is printing a file inventory, not a
+ * conversation. A probe that needs to show *what a record looks like* prints its id and its
+ * type.
+ *
  * ## The invariant this module exists to hold
  *
  * **A probe states the properties it needs and is handed sessions that have them, at run time.**
@@ -86,7 +103,11 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 
-/** Where Claude Code keeps session transcripts, one directory per project/worktree. */
+/**
+ * Where Claude Code keeps session transcripts, one directory per project/worktree — including
+ * other seats'. Reading them is permitted for tests and probes by R-2026-12-30-d, under the
+ * limits in the module docstring.
+ */
 export const DEFAULT_PROJECTS_DIR = path.join(os.homedir(), '.claude', 'projects');
 
 /**

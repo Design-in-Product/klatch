@@ -18,6 +18,12 @@
  *
  * It never writes to ~/.claude, and `--emit` REDACTS all message text: only structure,
  * flags, versions and block types are preserved, so the output is safe to commit.
+ *
+ * Reading sessions at all is governed by xian's ruling R-2026-12-30-d (CLAUDE.md, "Reading
+ * Other Agents' Sessions"): tests and probes may read any agent's session files as test
+ * material, and only counts, sizes, structure, record ids and folder names may land in this
+ * repo. `--emit` is the one path here that writes into the repo, so the redaction below is
+ * what keeps this script inside that ruling, not a courtesy.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,6 +50,55 @@ const KNOWN_BLOCK_TYPES = new Set(['text', 'tool_use', 'tool_result', 'thinking'
 const KNOWN_USER_FLAGS = new Set(['isMeta', 'isCompactSummary', 'isVisibleInTranscriptOnly',
   'permissionMode', 'sourceToolUseID', 'sourceToolAssistantUUID', 'isSidechain',
   'isApiErrorMessage']);
+
+/**
+ * Top-level fields that carry conversation-derived text. Redacted **by name**, whatever they
+ * hold, because the whitespace test below cannot see a one-word title or a one-word prompt.
+ *
+ * Why both tests: on 2026-12-30 `redact()` ended with `out[k] = v`, so every top-level string
+ * reached the fixture unchanged. Calliope found it and redacted the committed fixture by hand
+ * (3920369b). What it had let out was exactly `lastPrompt`, `customTitle`, `aiTitle` and a
+ * top-level `content` — four fields the message-level redaction below never looks at, because
+ * they do not sit under `message`.
+ */
+const TEXT_FIELDS = new Set(['content', 'lastPrompt', 'customTitle', 'aiTitle', 'summary',
+  'title', 'description', 'text', 'thinking', 'prompt', 'toolUseResult']);
+
+/**
+ * Account-scoped identifiers. Zeroed rather than minted: minting keeps equal ids equal, and
+ * every record in a corpus shares one owner, so there is nothing to keep distinct.
+ */
+const ZERO_UUID_FIELDS = new Set(['ownerAccountUuid', 'ownerOrganizationUuid']);
+const ZERO_UUID = '00000000-0000-4000-8000-000000000000';
+
+/**
+ * A value this redactor already produced. Recognised so that re-running `--emit` over an
+ * already-redacted file is a fixed point rather than `[redacted 19 chars]` over the top of
+ * `[redacted 412 chars]` — which would be harmless but makes the invariant below unreadable,
+ * since the marker itself contains whitespace.
+ */
+const REDACTION_MARKER = /^\[redacted \d+ chars\]$/;
+
+/**
+ * Minted one to one, so equal ids stay equal and a test can still group records by session or
+ * by request. Per field, per run; the templates match the ones already in the committed
+ * fixture. `uuid`, `parentUuid`, `leafUuid`, `promptId` and `sourceToolAssistantUUID` are left
+ * alone: they are record ids, which R-2026-12-30-d allows in this repo, and the parser's
+ * turn-boundary logic walks `parentUuid` chains.
+ */
+const MINTS = {
+  sessionId: (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
+  requestId: (n) => `req_redacted${String(n).padStart(4, '0')}`,
+  bridgeSessionId: (n) => `cse_redacted${String(n).padStart(4, '0')}`,
+};
+const mintedIds = new Map();
+function mintId(field, value) {
+  let m = mintedIds.get(field);
+  if (!m) { m = new Map(); mintedIds.set(field, m); }
+  let out = m.get(value);
+  if (out === undefined) { out = MINTS[field](m.size + 1); m.set(value, out); }
+  return out;
+}
 
 function collectFiles() {
   if (INPUT) return [INPUT];
@@ -138,6 +193,13 @@ function redact(e) {
     if (k === 'message') continue;
     if (k === 'cwd') { out[k] = '/redacted/project'; continue; }
     if (k === 'gitBranch' || k === 'slug') { out[k] = 'redacted'; continue; }
+    if (ZERO_UUID_FIELDS.has(k)) { out[k] = ZERO_UUID; continue; }
+    if (typeof v === 'string' && MINTS[k]) { out[k] = mintId(k, v); continue; }
+    if (typeof v === 'string' && !REDACTION_MARKER.test(v)
+        && (TEXT_FIELDS.has(k) || /\s/.test(v))) {
+      out[k] = `[redacted ${v.length} chars]`;
+      continue;
+    }
     if (typeof v === 'object' && v !== null) {
       // Keep the shape, drop the values: a new event type is only diagnosable if you can
       // see what fields it carries. The first --emit run stripped `attachment` payloads
