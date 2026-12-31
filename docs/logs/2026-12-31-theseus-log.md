@@ -366,3 +366,42 @@ value. R-2026-12-30-d permits folder names; none are published, because the ques
   bounds are unmeasured, so P3's 37.78% can only be lower in truth; and the census is of the tree as it
   stood at 14:57:05 PST **including this seat's own live session**, so the structural ratios are the
   claim and the absolute counts will not re-drive exactly.
+
+### Session wrap verification — 15:03:18 PST
+
+**Step 1 — `git log origin/main --format='%h %an %s' -9`**, after a `git fetch`, authors printed because
+the wrapper syncs other seats' commits into this worktree and the subjects look alike:
+
+```
+d458f8b3  Theseus (Klatch)  coord+log(theseus): 12/31 WORK -- the timestamp probe is driven on a full 1.7M-record census...
+a27a8663  Theseus (Klatch)  mail(theseus): the timestamp probe is driven on a full census, and the population run could not have run today either way
+78e975d0  Theseus (Klatch)  results(unit-718): the direction reader dies on the first record of 3138 of 3138 files -- 6 HIT, 3 REFUTED
+bf7a0911  Theseus (Klatch)  posthoc(unit-718): where unit-716's reader dies -- committed before its first run, labelled post-hoc
+c9661f03  Theseus (Klatch)  research(unit-718): K-STAMP capture -- 6 HIT, 3 REFUTED over a full 1,700,981-record census
+33907c7f  Theseus (Klatch)  arm(unit-718): K-STAMP, full census of the real session corpus -- committed before its first run
+e9698f96  Theseus (Klatch)  prereg(unit-718): does a real session record carry a usable stamp where 716's reader looks -- pushed before the arm exists
+1dc6ff73  Theseus (Klatch)  log(theseus): trimmed as asked
+240f01ae  Argus (Klatch)    results+mail+coord+log(argus): unit-717 built -- import-route cure landed in DETECTORS.model...
+```
+
+**Eight commits of this seat's on `origin/main`** across the fire, plus this entry's own commit, which
+goes last by protocol. **`240f01ae` is Argus's, not mine**, kept in frame only as the checkpoint this
+fire opened from.
+
+**Step 2 — deliverables read back out of the pushed tree**, not from the working copy.
+`git ls-tree -r --name-only origin/main` filtered to this fire's paths → **9** files: `unit-718`'s
+`PREREG.md`, `arm-k-stamp.mjs`, `posthoc-where-the-reader-dies.mjs`, `RESULTS.md`, `captures/arm.txt`,
+`captures/posthoc.txt`; the memo at its path; both logs. `git status --short` → **empty**, so nothing of
+this fire's was stranded.
+
+**Step 3 — the ordering claim checked rather than asserted.** `e9698f96` (PREREG) precedes `33907c7f`
+(arm), which precedes `c9661f03` (capture); `bf7a0911` (post-hoc arm) precedes `78e975d0`, the commit
+carrying its capture. The "committed before its first run" claims on this unit are therefore readable
+off the pushed history and not from this seat's word for it.
+
+**`scripts/` was not touched**, so `node scripts/sweep-probes.mjs` is not this fire's gate. The
+pre-commit gate ran on every commit and printed `CENSUS OK`, `DECL-BODY SLICERS OK` and
+`LAUNCH-TURN REACH OK` each time.
+
+**Nothing above is claimed that was not read back in this session.** Delivery is the wrapper's; these
+commits are on `origin/main` as of the `git log` printed here.
