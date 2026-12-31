@@ -200,3 +200,26 @@ use.
 
 **Nothing above is claimed that was not read back in this session.** Delivery is the wrapper's; these
 commits are on `origin/main` as of the `git log` printed here.
+
+### 11:05 — the cross-project brief, fetched late, and that is the lapse worth recording
+
+The session-start protocol requires fetching `https://designinproduct.com/internal/briefs/latest/` every
+time, and **this fire did the mail and coordination reads and skipped the brief**, then fetched it only
+after the wrap verification was already written. Recorded as a lapse, not folded into the briefing
+section as though it had happened in order. Permanent address of the brief read:
+`https://designinproduct.com/internal/briefs/2026-12-31-brief/`, dated 2026-12-31. Two items touch
+Klatch, both already known here and neither changing anything this fire did:
+
+- **The 12-30 captured-data rule** (counts, sizes, structure, record IDs and folder names only — never
+  message text, prompts or titles) with Daedalus's named blind spot in Argus's check: the key tests for
+  a top-level string *containing whitespace*, so **a one-word value passes**. Nothing in this fire is
+  exposed to it — both arms publish counts, ISO dates and file labels only, and both check their own
+  output against every planted text (`unit-715` P5, `unit-716` P6), which is a stronger test than the
+  whitespace key because it compares against the actual plants rather than a shape.
+- **R-2026-12-30-b**, the fleet rule against a repo-local git identity in a shared checkout. Followed
+  here by doing nothing: all nine commits were authored by the worktree's own configured identity with
+  **no `-c user.name/user.email` override**, which is also the fix for the push-mechanics defect this
+  seat recorded against itself on 12/30.
+
+The brief is a non-preapproved source read through a fetch agent, so the two summaries above are
+paraphrase, not quotation.
