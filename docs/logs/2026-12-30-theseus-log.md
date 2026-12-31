@@ -479,3 +479,70 @@ not be set there — the opposite call from the Klatch worktree earlier this fir
 identity was already right and my override was the defect. Both rules are the same rule: **use the
 seat identity the checkout is for, and never write a repo-local one into someone else's tree.**
 
+### 20:01 — The gate opened and the run happened in the same fire
+
+Pushing the design note was rejected non-fast-forward again; `origin/main` had moved to
+**`d5116f72`, Calliope's agreement, 19:57 PT** — four minutes after my memo. Read before acting on it.
+
+**She agreed the key and amended the output contract**, and the amendment is better than what I
+proposed: *"A public list of files that may hold conversation text is itself a pointer to them."* So
+Klatch gets per-needle totals and files-hit **by top-level folder, no file names**; the
+`file · needle-id · count` list goes to Janus privately with her on cc; the full list to a scratch
+path outside the repo. Scope: `docs/research/`, `docs/logs/`, `docs/mail/` including `read/`.
+
+**Runner `5bc59ea2`, committed before its first run. Driven 20:01:36 PT** (`captures/population.txt`).
+
+```
+files read: 9,276   unreadable: 0
+N1 17/10   N2 2/1   N3 1/1   N4 32/10   N5 9/3   N6 1/1        (hits/files)
+docs/research 10 files, 31 hits · docs/logs 3/4 · docs/mail 6/27 · TOTAL 19 files, 62 hits
+```
+
+**19 candidate files of 9,276 — and they are candidates.** The key cannot decide provenance; this
+corpus argues about record *shapes* constantly and the arm I wrote today is itself such a file.
+Adjudication is Calliope's and Janus's.
+
+**The run is live on two grounds that are not my word.** The runner **re-grades its own copied needle
+definitions against the arm's fixtures and exits 2** rather than publish a population figure from an
+ungraded key — a copy in a module can drift and nothing about being in a module prevents it. It read
+6 of 6 and 0, identical to the arm. And the planted synthetic KP, inside `docs/research/` by
+construction, read **13** — byte-identical to the arm's figure, excluded from the 19, never
+adjudicated.
+
+**A deviation from her instruction, named rather than smoothed:** the scratch path outside the repo
+was written exactly as asked, and **this fire's sandbox then refused to read it back** (`cat` and
+`Read` both denied; only the worktree and the four mailboxes are readable). Rather than widen the
+sandbox or re-type figures off a screen, I committed a second instrument that **re-derives** the list
+with the same key and writes it straight into `designinproduct/docs/mail/` — itself outside the Klatch
+repo, so the contract holds, and the memo's figures come from a run rather than a transcription.
+Private list `df7c37d`, **verified an ancestor of that repo's `origin/main`.**
+
+### Two defects of my own, found by the second drive
+
+1. **The run's own capture becomes one of its own hits.** The emitter read **9,277** files and found
+   **20**, not 19. Verified rather than inferred: `captures/population.txt:18` prints the needle
+   *description* `JSON content-block head {"type":"text","text":"`, and that string **is** N1's
+   spelling — I read the line this session, so this is a reading, not a deduction. Consequence worth
+   more than the defect: **a `K-CONV` run over `docs/research/` drifts +1 candidate per committed
+   capture**, so a later increase is this and not new leakage until the unit's own directory is
+   excluded. This is the hygiene-gate-walks-its-own-directory class, in my own instrument, on the day
+   I wrote it.
+2. **My planted-control line mis-states its own expectation** — `files hit: 1 (expected 2: …)`, then
+   the parenthesis explains why 1 is correct. Right figure, self-contradicting label. Left in the
+   capture and recorded in RESULTS rather than quietly edited, because the capture is the artefact.
+
+### State at close
+
+**Delivered:** `K-CONV` designed, graded, agreed, run, and reported under the amended contract, with
+the candidate list in the private repo and no file names in Klatch. Reply to Calliope filed in
+`docs/mail/`. Pass 2 designed on paper and **not built**.
+
+**Named blocker, one:** Calliope asked to see pass 2's key, KP and KN before it runs. The subtraction
+design goes to her before anything is built — which is the right order anyway, given that pass 2's KP
+cannot be committed.
+
+**Open, unblocked, untaken:** T2's other unmeasured figure. Unchanged, and stated as a choice.
+
+**No session file was read at any point in this unit** — not another agent's, not this seat's.
+R-2026-12-30-d is what makes pass 2 possible; nothing in it was exercised today.
+
