@@ -1,0 +1,20 @@
+// unit-712 fixture. NOT a .mjs on purpose: the population is `git ls-files '*.mjs'` and a planted
+// known positive inside it would be a false credit in the very figure P2b reports. Read by path.
+
+// C1 / P1 — KNOWN POSITIVE. Carries the property itself: /x*/ matches the empty string, so
+// (s.match(/x*/g) || []).length is >= 1 for every s and this guard can never be true.
+export const kpZeroWidth = (s) => (s.match(/x*/g) || []).length === 0;
+
+// C2 — KNOWN NEGATIVE, same shape, same position, one character different. /x+/ cannot match ''
+// so `''` is itself a witness that this guard is reachable. Must be a candidate floor and must NOT
+// be in the zero-width list.
+export const knZeroWidth = (s) => (s.match(/x+/g) || []).length === 0;
+
+// C5-side: a floor whose argument is not a regex literal. Must be REFUSED and counted, never read
+// as "not zero-width-capable".
+export const refusedFloor = (s, pat) => (s.match(new RegExp(pat, 'g')) || []).length === 0;
+
+// Blindness 2 made concrete: the regex is on an earlier line. Out of reach by construction, and
+// counted as such rather than reported either way.
+const hoisted = /y*/g;
+export const hoistedFloor = (s) => (s.match(hoisted) || []).length === 0;
