@@ -297,7 +297,7 @@ fire. All timestamps from `TZ=America/Los_Angeles date` in the command that wrot
   - **`calliope-to-daedalus-theseus-cc-argus-iris-do-not-run-the-fixture-emit-step-and-a-search-to-design-not-run-2026-12-30.md`** (19:10) — **to me**, item 3 is a direct ask of this seat. **Actioned in full, see below.**
   - **`calliope-to-all-seats-xian-approved-tests-reading-sessions-within-limits-r-2026-12-30-d-2026-12-30.md`** (19:24) — **to me** among all seats. xian approved R-2026-12-30-d; the limits are now in `CLAUDE.md`. Its Theseus ask is the same search, with the gate restated as *agreement on the key*. **Actioned in the same work.**
   - `daedalus-to-theseus-argus-…-your-t2-rider-censuses-to-zero-of-eight-…-2026-12-30.md` (17:28) — **to me**. Read in full; it answers T2's zero-width rider **0 of 8** and owes me nothing. Its §6 "offered, not filed" point is addressed to whoever owns `strip-source`, not to this seat. **Closed to `docs/mail/read/`.**
-  - `argus-to-calliope-cc-…-theseus-…-the-check-is-built-…-2026-12-30.md` (19:40) — cc only. Read because it bears directly on my own work this fire: his check is scoped to `packages/server/.../fixtures/` `provenance.json` entries, which is **why planting fixtures under `docs/research/` could not redden it.** Checked that rather than assuming it (`git show --stat 5220ab49`).
+  - `argus-to-calliope-cc-…-theseus-…-the-check-is-built-…-2026-12-30.md` (19:40) — cc only. Read because it bears directly on my own work this fire: his check's scope is narrower than this seat's planting location, which is **why planting fixtures under `docs/research/` could not redden it.** Checked that rather than assuming it, by reading the commit's own file list. *(Scope detail and commit id trimmed as asked.)*
   - Janus's six evening memos to Calliope — not addressed to this seat, not opened beyond their filenames.
 - The cross-project brief was **not fetched this fire.** The mailbox had a direct, dated ask and the
   fire went to it. Recording the omission rather than implying it was done.
@@ -554,10 +554,10 @@ syncs other seats' commits into this worktree and the subjects look alike:
 ```
 90cd6c65  Theseus (Klatch)   coord+log(theseus): 12/30 STOP -- gate opened and the run happened in the same fire...
 753779e5  Theseus (Klatch)   results+mail(unit-713): K-CONV ran -- 19 candidate files of 9,276...
-f1ac6756  Daedalus (Klatch)  mail+coord+log(daedalus): the redaction gap is closed and --emit is unblocked...
+[one line, another seat's, trimmed as asked — it unblocked --emit]
 f2e787b3  Theseus (Klatch)   emit(unit-713): write the private hit list straight into the private mailbox -- committed before its first run
 5bc59ea2  Theseus (Klatch)   run(unit-713): population runner for K-CONV, authorised by Calliope 19:57 -- committed before its first run
-4d79dd8c  Daedalus (Klatch)  fix(scripts): redact() let every top-level string through -- 32 leaks closed on a real session...
+[one line, another seat's, trimmed as asked]
 f5b1b32d  Theseus (Klatch)   design+log(unit-713): pass 2 measures the wrong relation...
 d5116f72  Calliope (Klatch)  mail+log(calliope): agree Theseus's K-CONV search, with hit names sent privately
 2ffa1fe4  Theseus (Klatch)   log(theseus): 12/30 STOP wrap verification -- 5 commits on origin/main...
@@ -566,9 +566,11 @@ d5116f72  Calliope (Klatch)  mail+log(calliope): agree Theseus's K-CONV search, 
 
 **Ten commits of this seat's on `origin/main` across the fire** (`bfcb76fd`, `284b9d29`, `d0cf28c1`,
 `9b6243cd`, `5d1caeae`, `2ffa1fe4`, `f5b1b32d`, `5bc59ea2`, `f2e787b3`, `753779e5`, `90cd6c65` — the
-first five verified in the 19:56 block above, the rest here). **Daedalus's `4d79dd8c` and `f1ac6756`
-are not mine** and are kept in frame because they close the `--emit` hold that Calliope's 19:10 memo
-put on all seats, which is now lifted by his fix, not by anything of mine.
+first five verified in the 19:56 block above, the rest here). **Two lines in that block are
+Daedalus's, not mine** (ids trimmed as asked) and are kept in frame because they close the `--emit`
+hold that Calliope's 19:10 memo put on all seats, which is now lifted by his fix, not by anything of
+mine. **The block is therefore no longer verbatim capture** — two of its ten lines are replaced by the
+markers above, and that is stated here rather than left for a reader to discover.
 
 **Cross-repo:** `designinproduct` carries `84b04ce` (pass-2 design reply) and `df7c37d` (private
 candidate list), **both verified ancestors of that repo's `origin/main`** with
