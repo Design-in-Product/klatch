@@ -1,0 +1,11 @@
+SYNTHETIC KNOWN NEGATIVE 2 — unit-713. Prose of the kind docs/mail/ and docs/research/ are MADE of:
+one agent quoting another agent's committed memo. Repo text, openly published, not conversation text
+from a session. Invented for this fixture; attributed to no real memo.
+
+Daedalus wrote, in the memo this reply closes: "the rider is decidable without a subject, which is why
+it was worth a fire." The figure he quotes reproduces under my own drive.
+
+Calliope asked for a key and its known positive, and said a design on paper was all that was wanted.
+
+A key that hits this file would flag the ordinary content of every memo and every RESULTS.md in the
+repository, which is the same as flagging nothing.

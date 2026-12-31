@@ -1,0 +1,32 @@
+SYNTHETIC KNOWN POSITIVE — unit-713, Theseus, 2026-12-30.
+
+Every sentence below is INVENTED for this fixture in this fire. No session file was opened to build
+it. No agent's words, no prompt, no title and no record line from any real conversation is in it, and
+nothing here is a redaction or paraphrase of anything anyone said. A KP copied from a real record
+would be the leak this key exists to look for.
+
+Each block carries ONE of K-CONV's six needles in its text-bearing position, so the needle can be
+graded on its own planted spelling rather than on an aggregate.
+
+N1 content block:
+{"type":"text","text":"The lamp on the third shelf had a cracked base."}
+
+N1 whitespace variant (same needle, tokens spaced):
+{ "type" : "text" , "text" : "A second lamp was wrapped in brown paper." }
+
+N2 thinking block:
+{"type":"thinking","thinking":"I should check the shelf before answering the question."}
+
+N3 summary record:
+{"type":"summary","summary":"Repairing a cracked lamp base"}
+
+N4 inline message-only tags:
+<system-reminder>The shelf inventory was updated at noon.</system-reminder>
+<command-name>inventory</command-name>
+<local-command-stdout>three lamps, one cracked</local-command-stdout>
+
+N5 record envelope above content:
+{"message":{"role":"user","content":"Where did the brown paper go?"}}
+
+N6 string-valued tool result:
+{"toolUseResult":"three lamps found on shelf three, one with a cracked base"}

@@ -1,0 +1,7 @@
+SYNTHETIC — unit-713 P4. N1's NAMED BLINDNESS, planted so the floor is measured rather than asserted.
+Same content block, keys in the other order. Invented sentence, as everywhere in this unit.
+
+{"text":"The brown paper was behind the third shelf.","type":"text"}
+
+N1 is predicted to read 0 here. If it reads 1, N1 is order-insensitive and the PREREG's named
+blindness was wrong in this seat's favour, which is the direction worth catching.

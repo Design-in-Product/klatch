@@ -1,0 +1,14 @@
+SYNTHETIC KNOWN NEGATIVE 1 — unit-713. Klatch's OWN TypeScript spelling of an Anthropic content
+block. Legitimate repo source, not session text. `.txt` suffix so no build or typecheck picks it up.
+
+const blocks = [
+  { type: 'text', text: 'Hello' },
+  { type: 'text', text: userInput },
+];
+
+function toBlock(s: string) {
+  return { type: 'text' as const, text: s };
+}
+
+A key that hits this file is too loose for any population containing packages/server, because this is
+the shape Klatch builds to CALL the API — the product's purpose, not a leak.

@@ -1,0 +1,14 @@
+SYNTHETIC KNOWN NEGATIVE 3 — unit-713. Ordinary capture-shaped text carrying none of the six
+needles. A needle that fires here is green on everything.
+
+population (compares against both braces): 75
+    MARKED     12
+    GUARDED     3
+    UNGUARDED  60
+baseline entries: 60
+
+packages/server/src/routes/messages.ts:133  streamClaude
+docs/research/unit-712-is-any-floor-in-the-corpus-zero-width-capable-2026-12-30/arm.mjs:89
+
+key: /['"`][^'"`\n]*\.out['"`]/   verdict: .length === 0
+8 lexically-sited floors, 8 through the oracle, 0 zero-width-capable.
