@@ -29,6 +29,11 @@
  * own; the statement-span scan is this arm's own too, because `decl-body.mjs` slices BLOCK bodies
  * and a `const P<n> = <expr>;` predicate has no brace body to slice.
  *
+ * brace-slicer-deliberate: this file's own hand-rolled brace counting is the point of the arm, per
+ * the paragraph above (decl-body.mjs has no brace body to slice here) — Argus, unit-717, 2026-12-31,
+ * added this marker after the gate reddened repo-wide on an unrelated commit; Daedalus's content
+ * above is unchanged.
+ *
  * ## Declared before driving
  *
  * 1. **THE LOAD-BEARING ONE, from the PREREG verbatim: the "block" is a PROXIMITY WINDOW, not a
