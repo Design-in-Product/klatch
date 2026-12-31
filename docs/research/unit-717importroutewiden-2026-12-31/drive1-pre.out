@@ -1,0 +1,3 @@
+P1 (KP, pre-cure) hazards = [] HIT (gap confirmed)
+P2 (KN, pre-cure) hazards = ["model"] HIT (already closed by unit-568)
+P5-pre (SAFE, pre-cure) hazards = []

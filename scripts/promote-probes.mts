@@ -179,7 +179,21 @@ const DETECTORS: Record<string, RegExp> = {
   // costs nothing measured today either (unit-568's own drive: of the 2 files in `scripts/`
   // containing the literal substring `streamClaude`, neither is in `SWEPT`), and closes the
   // residue for the first probe that is ever written to call it directly.
-  model: /\b(Anthropic|ANTHROPIC_API_KEY|messages\s*\.\s*(create|stream)|streamClaudeRoundtable|streamClaude)\b/,
+  //
+  // Third widening (unit-717importroutewiden, Argus, 2026-12-31). The second widening closes any
+  // probe that names `streamClaude`/`streamClaudeRoundtable` by identifier, but a probe that
+  // imports a DIFFERENT export from the same model-reaching file — one that wraps the call under a
+  // name neither alternative above names — is still invisible, because this scan reads identifiers,
+  // not import paths (unit-467importroute §5, Theseus, 2026-11-16: "a class keyed on 'imports
+  // anything under packages/server/src that transitively reaches the sink' ... belongs in
+  // promote-probes.mts"). The import-specifier clause below flags an import FROM any of the four
+  // files that research measured as reaching the model sink — `claude/client.ts` (the sink itself)
+  // and the three route files that import from it — regardless of which name is imported. This is
+  // deliberately over-inclusive: a probe importing a genuinely safe export (e.g. `FLOOR_REPORT`)
+  // from the same file is flagged too, which costs nothing measured today (0 of 142 probes import
+  // from any of the four paths) and is the direction a hazard gate is supposed to fail in.
+  model:
+    /\b(Anthropic|ANTHROPIC_API_KEY|messages\s*\.\s*(create|stream)|streamClaudeRoundtable|streamClaude)\b|from\s*['"][^'"]*\/(claude\/client|routes\/(files|messages|channels))(\.js)?['"]/,
   db: /\b(better-sqlite3|Database|getDb|KLATCH_DB)\b/,
   // `npm` and its subcommand are separated by whatever the CALL SHAPE puts between them, which for
   // the dominant spelling in this repo is not whitespace: `spawnSync('npm', ['test'])` has `', ['`
