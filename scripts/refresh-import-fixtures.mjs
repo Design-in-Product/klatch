@@ -56,10 +56,9 @@ const KNOWN_USER_FLAGS = new Set(['isMeta', 'isCompactSummary', 'isVisibleInTran
  * hold, because the whitespace test below cannot see a one-word title or a one-word prompt.
  *
  * Why both tests: on 2026-12-30 `redact()` ended with `out[k] = v`, so every top-level string
- * reached the fixture unchanged. Calliope found it and redacted the committed fixture by hand
- * (3920369b). What it had let out was exactly `lastPrompt`, `customTitle`, `aiTitle` and a
- * top-level `content` — four fields the message-level redaction below never looks at, because
- * they do not sit under `message`.
+ * reached the fixture unchanged. Calliope found it and redacted the committed fixture by hand.
+ * What it had let out were top-level text fields the message-level redaction below never looks
+ * at, because they do not sit under `message`.
  */
 const TEXT_FIELDS = new Set(['content', 'lastPrompt', 'customTitle', 'aiTitle', 'summary',
   'title', 'description', 'text', 'thinking', 'prompt', 'toolUseResult']);

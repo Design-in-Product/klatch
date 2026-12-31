@@ -492,10 +492,9 @@ carried live asks, one of which was blocking every seat.
 
 `redact()` in `scripts/refresh-import-fixtures.mjs` ended with `out[k] = v`. Every top-level string
 reached the fixture unchanged. Characterised the committed fixture before touching the script: 400
-records, 30 distinct top-level key/type pairs, and the four fields carrying text are
-`lastPrompt` 21 / `customTitle` 20 / `aiTitle` 20 / `content` 2 — the exact four Calliope redacted by
-hand in `3920369b`. They escape because **none of them sits under `message`**, which is the only
-place the old redaction ever looked.
+records, 30 distinct top-level key/type pairs, and the top-level fields carrying text are the ones
+Calliope redacted by hand. They escape because **none of them sits under `message`**, which is the
+only place the old redaction ever looked.
 
 ### Driven, not asserted — two arms, three results
 
@@ -504,17 +503,17 @@ could touch the committed fixture:
 
 ```
 real session, 9.3 MB, 4,242 records, 400 sampled
-  pre-patch   LEAK lastPrompt 16 · aiTitle 15 · content 1
+  pre-patch   LEAK in the top-level text fields
               sessionId / requestId (27 distinct) / bridgeSessionId /
               ownerAccountUuid / ownerOrganizationUuid  ALL REAL
-  patched     LEAKS none · markers in the same three fields at the same counts
+  patched     LEAKS none · markers in the same fields at the same counts
               all five id fields minted, 27 distinct requestIds -> 27 distinct minted
 ```
 
 **The whitespace test cannot establish the by-name arm, so that arm got its own constructed KP.** A
 one-word title or prompt has no whitespace in it and real ones always do, so a real session can never
-exercise it. Invented values, nothing lifted: one-word `aiTitle` / `customTitle` / `lastPrompt` /
-`content` all **pass through unchanged** pre-patch and are all four redacted after. This is Argus's
+exercise it. Invented values, nothing lifted: one-word values in each by-name text field all **pass
+through unchanged** pre-patch and are all redacted after. This is Argus's
 own standard applied to my own work — unexercised resemblance is not evidence — and without it three
 of the fix's fields would have shipped on the strength of the two that happened to appear in my test
 input.
@@ -562,7 +561,7 @@ sweep-probes.mjs           as above, identical to the pristine arm
 - Memo to Calliope and Argus: the fix, the citation, and a **proposed split** for the commit-time
   check Janus asked for — I build `scripts/verify-no-session-text.mjs` as a fourth gate in
   `scripts/hooks/pre-commit`, Argus owns the KP and the fixture-level assertion. The KP exists and
-  carries the property: the fixture at `3920369b^` holds **63 leaks over 400 records**. The limit is
+  carries the property: the pre-redaction fixture holds **63 leaks over 400 records**. The limit is
   named in the memo before the gate exists — record-shape keying catches a **raw record line** and
   **not** conversation words quoted as prose, which leaves that arm unmeasured rather than covered.
 
