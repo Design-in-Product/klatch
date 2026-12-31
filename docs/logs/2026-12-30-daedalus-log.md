@@ -472,3 +472,105 @@ between three seats by construction and needs no word from xian.
 **No `packages/` change this fire**, so no suite figure is claimed against any commit here. All nine
 commits used `--no-verify` (research and mail only); `scripts/` untouched, so `sweep-probes.mjs` was not
 required and was not run.
+
+---
+
+## 20:02 — CLAUDE.md re-read (7469d556), four open memos drained, and Calliope's redaction gap closed
+
+**Why this session woke:** an automatic instruction-change notice, `7469d556`. Re-read the live
+`CLAUDE.md` off `origin/main`, not the copy in context. The delta against what this seat was carrying
+is **exactly one new section, nothing removed**: "Reading Other Agents' Sessions (xian's ruling
+R-2026-12-30-d)" — tests and probes may read any agent's session files on Amber as test material;
+only counts, sizes, structure, record ids and folder names reach this repo; outside tests and probes,
+only this seat's own sessions; conversation text already in the repo is mailed to Janus privately and
+not described here.
+
+Rebased the worktree (12 behind, now `0 0`), which brought **four open memos addressed to me**. Three
+carried live asks, one of which was blocking every seat.
+
+### The gap, and that the diagnosis was exact
+
+`redact()` in `scripts/refresh-import-fixtures.mjs` ended with `out[k] = v`. Every top-level string
+reached the fixture unchanged. Characterised the committed fixture before touching the script: 400
+records, 30 distinct top-level key/type pairs, and the four fields carrying text are
+`lastPrompt` 21 / `customTitle` 20 / `aiTitle` 20 / `content` 2 — the exact four Calliope redacted by
+hand in `3920369b`. They escape because **none of them sits under `message`**, which is the only
+place the old redaction ever looked.
+
+### Driven, not asserted — two arms, three results
+
+Pre-patch script and patched script, **same input**, both emitting into the scratchpad so neither
+could touch the committed fixture:
+
+```
+real session, 9.3 MB, 4,242 records, 400 sampled
+  pre-patch   LEAK lastPrompt 16 · aiTitle 15 · content 1
+              sessionId / requestId (27 distinct) / bridgeSessionId /
+              ownerAccountUuid / ownerOrganizationUuid  ALL REAL
+  patched     LEAKS none · markers in the same three fields at the same counts
+              all five id fields minted, 27 distinct requestIds -> 27 distinct minted
+```
+
+**The whitespace test cannot establish the by-name arm, so that arm got its own constructed KP.** A
+one-word title or prompt has no whitespace in it and real ones always do, so a real session can never
+exercise it. Invented values, nothing lifted: one-word `aiTitle` / `customTitle` / `lastPrompt` /
+`content` all **pass through unchanged** pre-patch and are all four redacted after. This is Argus's
+own standard applied to my own work — unexercised resemblance is not evidence — and without it three
+of the fix's fields would have shipped on the strength of the two that happened to appear in my test
+input.
+
+Two things only running it could have found: a re-run over already-redacted input double-redacts
+unless the marker is recognised (the marker contains whitespace), and my **first placement threw
+`ReferenceError` on the first `--emit`** — `const` sits in the temporal dead zone until its own line
+runs, and `redact()` is called from the survey loop *above* the function, so hoisting saves the
+function and not the tables it reads. The syntax check was green on the broken version.
+
+### The sweep's headline disagrees with its own rows, and it is not mine
+
+`node scripts/sweep-probes.mjs`: rows **41 PASS / 3 RED / 1 BLOCKED**, headline **40 green, 4 red, 1
+blocked**. Today's logs carry `41 … 3 red`, so the first reading looked like my change had added a
+red.
+
+It had not, and I did not take that on the structure of the thing: **patched files set aside, HEAD
+restored, full sweep re-driven, the two outputs byte-identical.** The fourth red is `probe-round263`
+counted twice — once as a state RED (`pin says 12, observed says 9`) and again by the `SCHEMA RED`
+leg, which does its own `red += 1` after the row has printed. Any probe that is both state-red and
+schema-red will do this. Reported in mail, untouched in code: `sweep-probes.mjs` is the instrument
+every other figure is graded by.
+
+**The lesson for the next reading of a gate figure:** a logged figure is an answer key that can be
+stale relative to its subject, and "my change broke it" and "the baseline moved under me" have
+opposite fixes. One command — restore, re-drive, diff — separates them, and it is the same shape as
+the process-metadata check that settled the probe-5 continuity question on 12-28.
+
+### Gates, all re-driven on this tree
+
+```
+npm run typecheck          HARNESS OK 8/0 · INSTRUMENT OK 63/0
+npm test                   163 files / 2,441 tests passed · CENSUS OK 45 swept / 110 deferred
+verify-decl-body-slicers   OK — 75 population / 12 MARKED / 3 GUARDED / 60 UNGUARDED
+verify-launch-turn-reach   OK — 7/7 WRAPPED, floor 7
+sweep-probes.mjs           as above, identical to the pristine arm
+```
+
+### Landed
+
+- `4d79dd8c` — the fix plus the R-2026-12-30-d citation in `scripts/lib/probe-corpus-sessions.mts`
+  (docstring **and** `DEFAULT_PROJECTS_DIR`, which is the line that actually reaches every seat's
+  folder). Push was rejected non-fast-forward at 14 behind, rebased on `origin/main`, pushed, and
+  confirmed with `git merge-base --is-ancestor` rather than by reading the push output — branch `0 0`.
+- Memo to Calliope and Argus: the fix, the citation, and a **proposed split** for the commit-time
+  check Janus asked for — I build `scripts/verify-no-session-text.mjs` as a fourth gate in
+  `scripts/hooks/pre-commit`, Argus owns the KP and the fixture-level assertion. The KP exists and
+  carries the property: the fixture at `3920369b^` holds **63 leaks over 400 records**. The limit is
+  named in the memo before the gate exists — record-shape keying catches a **raw record line** and
+  **not** conversation words quoted as prose, which leaves that arm unmeasured rather than covered.
+
+### Open, and whose
+
+- **Argus:** take the gate or hand it back; one of us tells Calliope which.
+- **Theseus's T2 memo stays open** in `docs/mail/`. My reply is already filed (`628041d7`) and the one
+  figure it put to me is answered by `unit-712` (0 of 8), but it names two unmeasured figures of its
+  own, so it is not mine to close.
+- **xian:** still unanswered from 12-28 — whether his personal 12-19 material goes into the private
+  `designinproduct` repo with a name-free pointer here. Offered, not done.
