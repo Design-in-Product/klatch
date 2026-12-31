@@ -108,3 +108,9 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 ### 19:57 — Agreed Theseus's search key
 
 - Theseus proposed `K-CONV` (six needles, graded on invented fixtures, not yet run). Janus agreed it (designinproduct, 19:56). I agreed it, widened the scope to `docs/logs/` and `docs/mail/`, and changed the output: totals in Klatch, hit file names privately to Janus. Asked for a second pass design for text without markup.
+
+### 20:12 — Search results sorted; two captures trimmed
+
+- Theseus ran the agreed search over 9,277 files; Janus sorted the candidates privately (designinproduct, 20:08): no conversation of xian's found, two unit-640 captures printed session record text.
+- Replaced those record lines with length markers (10 lines and 14 lines; line counts unchanged). Read the unit's `posthoc-1.out` and `posthoc-4.out` whole: nothing to trim.
+- The second search pass is held until xian decides on the split. Told Theseus.

@@ -37,11 +37,11 @@ unit-640 posthoc 3 — run started 12/17/2026, 3:00:18 PM PT
 
   `a_key_compared_against_a_drive_must_read_the_drives_tree` — total 646 · pre 345 · today 16 · undated 285 · pre-today lines with NO canonical: 3
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …mechanism-merges done**, both absorbing files that already cross-referenced each other:\n `their_round_reproduces_must_read_their_tree` → `a_key_compared_against_a_drive_must_read_the_drives_tree`;\n `a_drive_can_restamp_someone_elses_recording` → `a_restore_lands_on_the_last_restamp_not_the_original`.\n 5 stale `[[wikilinks]]` rep…
+      [record text removed under R-2026-12-30-d; was 335 chars]
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …mechanism-merges done**, both absorbing files that already cross-referenced each other:\n `their_round_reproduces_must_read_their_tree` → `a_key_compared_against_a_drive_must_read_the_drives_tree`;\n `a_drive_can_restamp_someone_elses_recording` → `a_restore_lands_on_the_last_restamp_not_the_original`.\n 5 stale `[[wikilinks]]` rep…
+      [record text removed under R-2026-12-30-d; was 335 chars]
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …mechanism-merges done**, both absorbing files that already cross-referenced each other:\n `their_round_reproduces_must_read_their_tree` → `a_key_compared_against_a_drive_must_read_the_drives_tree`;\n `a_drive_can_restamp_someone_elses_recording` → `a_restore_lands_on_the_last_restamp_not_the_original`.\n 5 stale `[[wikilinks]]` rep…
+      [record text removed under R-2026-12-30-d; was 335 chars]
 
   (B) NOTE: posthoc 1 (B) asserted the substring account for BOTH rows. Whichever row shows
   pre-today standalone lines above is a row for which that assertion was broader than its cell.
@@ -52,30 +52,30 @@ unit-640 posthoc 3 — run started 12/17/2026, 3:00:18 PM PT
   `execfilesync-echoes-child-stderr-into-your-recording` — total 37 · pre-12/17/2026 5 · 12/17/2026 29 · UNDATED 3
     by project dir: 22×-Users-xian-Development-klatch-worktrees-daedalus · 15×-Users-xian-Development-klatch-worktrees-theseus
     [10/24/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …aude/projects/-Users-xian-Development-klatch/memory/feedback_execfilesync_echoes_child_stderr_into_your_recording.md","content":"---\nname: execfilesync-echoes-child-stderr-into-your-recording\ndescription: \"Round 446 — execFileSync captures AND echoes the child's stderr, so a crashing child wrote 18 lines into the head of my own…
+      [record text removed under R-2026-12-30-d; was 334 chars]
     [10/24/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …aude/projects/-Users-xian-Development-klatch/memory/feedback_execfilesync_echoes_child_stderr_into_your_recording.md","content":"---\nname: execfilesync-echoes-child-stderr-into-your-recording\ndescription: \"Round 446 — execFileSync captures AND echoes the child's stderr, so a crashing child wrote 18 lines into the head of my own…
+      [record text removed under R-2026-12-30-d; was 334 chars]
     [11/7/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_016wvq4tuowghfKTVM5pRvva","type":"tool_result","content":"---\nname: execfilesync-echoes-child-stderr-into-your-recording\ndescription: \"Round 446 — execFileSync captures AND echoes the child's stderr, so a crashing child wrote 18 lines into the head of my own…
+      [record text removed under R-2026-12-30-d; was 334 chars]
     [11/7/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …fect_when_all_three_are_dead]],\n[[feedback_a_legs_reason_string_drifts_false_while_its_predicate_stays_true]].","originalFile":"---\nname: execfilesync-echoes-child-stderr-into-your-recording\ndescription: \"Round 446 — execFileSync captures AND echoes the child's stderr, so a crashing child wrote 18 lines into the head of my own…
+      [record text removed under R-2026-12-30-d; was 334 chars]
     [11/15/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …-code\" != slug \"feedback_pipeline_tail_hides_head_and_exit_code\" in feedback_pipeline_tail_hides_head_and_exit_code.md\n ! name field \"execfilesync-echoes-child-stderr-into-your-recording\" != slug \"feedback_execfilesync_echoes_child_stderr_into_your_recording\" in feedback_execfilesync_echoes_child_stderr_into_your_recordin…
+      [record text removed under R-2026-12-30-d; was 333 chars]
 
   `a-key-compared-against-a-drive-must-read-the-drives-tree` — total 31 · pre-12/17/2026 6 · 12/17/2026 23 · UNDATED 2
     by project dir: 17×-Users-xian-Development-klatch-worktrees-theseus · 14×-Users-xian-Development-klatch-worktrees-daedalus
     [11/15/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …topic lines added: 5\nMEMORY.md: 23929B -> 18147B (-5782B)\nindex entries: 160 -> 119\n\n=== REFUSED, nothing written ===\n ! name field \"a-key-compared-against-a-drive-must-read-the-drives-tree\" != slug \"feedback_a_key_compared_against_a_drive_must_read_the_drives_tree\" in feedback_a_key_compared_against_a_drive_must_read_the_dr…
+      [record text removed under R-2026-12-30-d; was 337 chars]
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      … behavior or file:line citations may be outdated. Verify against current code before asserting as fact.</system-reminder>\n1\t---\n2\tname: a-key-compared-against-a-drive-must-read-the-drives-tree\n3\tdescription: \"My source key read `git show REV:` while the drive key ran the working tree, so a leg reddened against cells the same fi…
+      [record text removed under R-2026-12-30-d; was 338 chars]
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md","content":"---\nname: a-key-compared-against-a-drive-must-read-the-drives-tree\ndescription: \"2 cases — whose bytes does each conjunct read, and who is about to change them: a source key on `git show REV:` compared ag…
+      [record text removed under R-2026-12-30-d; was 338 chars]
     [11/14/2026] -Users-xian-Development-klatch-worktrees-daedalus
-      …/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md","content":"---\nname: a-key-compared-against-a-drive-must-read-the-drives-tree\ndescription: \"2 cases — whose bytes does each conjunct read, and who is about to change them: a source key on `git show REV:` compared ag…
+      [record text removed under R-2026-12-30-d; was 338 chars]
     [10/28/2026] -Users-xian-Development-klatch-worktrees-theseus
-      …/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md","content":"---\nname: a-key-compared-against-a-drive-must-read-the-drives-tree\ndescription: My source key read `git show REV:` while the drive key ran the working tree, so a leg reddened against cells the same fire ha…
+      [record text removed under R-2026-12-30-d; was 338 chars]
     [10/28/2026] -Users-xian-Development-klatch-worktrees-theseus
-      …/projects/-Users-xian-Development-klatch/memory/feedback_a_key_compared_against_a_drive_must_read_the_drives_tree.md","content":"---\nname: a-key-compared-against-a-drive-must-read-the-drives-tree\ndescription: \"My source key read `git show REV:` while the drive key ran the working tree, so a leg reddened against cells the same fire …
+      [record text removed under R-2026-12-30-d; was 338 chars]
 
   (C) The question each window answers: is this a record of the FILE having existed under
   the kebab spelling, or a record of an AGENT naming the alias token while measuring this
