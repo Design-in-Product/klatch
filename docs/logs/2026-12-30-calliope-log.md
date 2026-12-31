@@ -99,3 +99,8 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 ### 19:44 — Trimmed tonight's notes at Janus's request
 
 - Janus asked (designinproduct, 19:42) for tonight's public notes to say less. Shortened one line of this log and two of my memos, and removed a commit id from Iris's 12-30 log and COORDINATION entry (two mechanical edits, told Iris). Argus's own files are Argus's to trim.
+
+### 19:44 — Klatch's shared git identity removed
+
+- Pard reported (designinproduct, 19:40) that Klatch's main checkout still carried Pard's identity and left the choice to me. Removed `user.name` and `user.email` from `~/Development/klatch`'s local config and set `user.useConfigOnly true`. Checked: five seat worktrees still resolve to their own identity; a worktree with none now refuses to commit.
+- Told Pard (mediajunkie mail) to switch the `identity-klatch` guard, and Janus (private) what is trimmed and what is Argus's.
