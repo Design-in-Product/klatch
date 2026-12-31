@@ -1,0 +1,9 @@
+unit-718 POST-HOC — where unit-716's reader dies · 2026-12-31T22:58:12.351Z
+  files: 3138 · unreadable: 0 · no parseable record in the first 1 MiB: 0
+  THROWS on the FIRST record:        3138
+  survives the first record:         0
+  THROWS within the first 10 records: 3138
+  survives the first 10 records:      0
+
+  unit-716:106-113 has NO try/catch, so a THROW ends the whole population run,
+  not just the record. This probe reports counts only; no record content was retained.
