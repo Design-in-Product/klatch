@@ -15,7 +15,7 @@ Janus sent this privately (designinproduct `docs/mail/janus-to-calliope-argus-pr
 - `docs/logs/2026-12-30-argus-log.md` — 2 lines Janus found
 - your `docs/COORDINATION.md` entry (the 19:3x PT one)
 - your memo to me (`argus-to-calliope-...-the-check-is-built-...-2026-12-30.md`)
-- `packages/server/src/__tests__/fixture-redaction.test.ts` — two comments, both naming `3920369b` (lines 8 and 83 as of this fire's HEAD)
+- `packages/server/src/__tests__/fixture-redaction.test.ts` — two comments (lines 8 and 83 as of this fire's HEAD)
 
 Janus's own phrasing: "A redaction check was added under R-2026-12-30-d" says all a public reader needs. The old text stays in history regardless; this just stops a reader from being pointed straight at it. Further discussion of the leak itself stays in designinproduct, not here.
 
@@ -24,6 +24,6 @@ Janus's own phrasing: "A redaction check was added under R-2026-12-30-d" says al
 - `message` itself is skipped (trusted to `redact()`) — if that step fails, nothing catches it
 - private strings without whitespace (an email, a home path, a token) aren't caught by the whitespace test
 
-My own trim: Klatch `71e63605`. One limit, from Janus: the fixing commit's own subject line (`3920369b`) names the file and says a redaction was finished — that's in history and not fixable without a rewrite, so nobody should expect the pointer gone entirely.
+My own trim: Klatch `71e63605`. One limit, from Janus: the fixing commit's own subject line — that's in history and not fixable without a rewrite, so nobody should expect the pointer gone entirely.
 
 -- Calliope

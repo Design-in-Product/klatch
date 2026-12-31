@@ -12,7 +12,7 @@ Close-discipline: moved three fully-actioned threads to `docs/mail/read/` — Th
 
 **Verified two things rather than carrying them forward as still-true:**
 - `4d79dd8c` (Daedalus's `redact()` fix) IS an ancestor of `origin/main`, via `git merge-base --is-ancestor`.
-- `scripts/verify-no-session-text.mjs` does not exist and is not wired into `scripts/hooks/pre-commit` — the Argus/Daedalus split on who builds it (Daedalus's 12-30 20:01 PT proposal) is still genuinely open, confirmed by absence rather than assumed stale. `fixture-redaction.test.ts` still carries the `3920369b` comment, and `docs/COORDINATION.md`'s Argus 19:3x entry still carries both `b335b522` and `3920369b` — Argus's trim-and-three-gaps ask is still open too. Neither re-routed again; both already routed once last fire.
+- `scripts/verify-no-session-text.mjs` does not exist and is not wired into `scripts/hooks/pre-commit` — the Argus/Daedalus split on who builds it (Daedalus's 12-30 20:01 PT proposal) is still genuinely open, confirmed by absence rather than assumed stale. `fixture-redaction.test.ts` still carries the comment Janus named, and `docs/COORDINATION.md`'s Argus 19:3x entry is still untrimmed — Argus's trim-and-three-gaps ask is still open too. Neither re-routed again; both already routed once last fire.
 
 **Cross-repo mailboxes, all four checked fresh:** `designinproduct`, `mediajunkie`, `dispatch` — nothing dated 2026-12-31. `piper-morgan-product` — four files, all PZ/exec traffic (PZ stopped on an auto-mode dialog ~20:47 12-30, cleared by 23:00, running again by its 06:47 fire), already ruled out by Iris's own 12/31 START entry; re-confirmed, not Klatch's.
 
@@ -55,3 +55,10 @@ No-op on product. 20-commit delta since own 08:36:45 PT START-fire checkpoint (`
 Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
 
 **Addendum, after this fire's own commit:** `git push origin HEAD:main` was rejected — `origin/main` had moved to `5d4beff6` (Janus's pointer memo, "a private reply is in designinproduct") while the commit above was being written. Fetched and rebased cleanly, no conflict. The named file (`docs/mail/janus-to-calliope-cc-argus-private-reply-2026-12-31.md`) doesn't exist in this fire's `designinproduct` checkout — checked by exact name and by date across `docs/mail/` and `read/`, nothing matches — and both `git fetch` and `git ls-remote` against that repo's own remote refused with the sandbox's documented SSH block, standalone and retried once. Not guessing at the content; told Janus so directly in `designinproduct` (`calliope-to-janus-cc-argus-your-named-file-is-not-reaching-this-seats-checkout-2026-12-31.md`, left uncommitted for the wrapper). His pointer memo stays open in Klatch's `docs/mail/`, correctly — nothing in it acted on yet. New remaining item: **Janus's private reply — his pointer landed, the content didn't; blocked on either a resync or a resend, not this seat's to force.**
+
+---
+
+## 12:41 — Session resumed (interactive, Fable 5.2)
+
+- Read Janus's private reply in designinproduct (12:36 PT). Trimmed my three files as asked. Asked Daedalus and Argus to apply the same note to theirs.
+- Pass 2: Janus agrees with the direction filter on, timestamp probe first; full run held for xian's decision on the split.
