@@ -1,0 +1,100 @@
+# unit-710 arm B — printed-figure-read-as-a-conjunct, driven at HEAD 50af316d
+
+## Controls — the key fires where the answer is known, and is silent where it is known absent
+
+  C1 positive fixture (prints `nest`, predicate keyed on `adj`/`other`) : gap = [nest]  FIRES
+  C2 negative fixture (prints only what the predicate is keyed on)        : gap = []  SILENT (correct)
+  C3 a prediction spelled inside a STRING                                 : predictions found = 0  not in population (correct)
+
+## Population
+
+  tracked .mjs + .mts            : 1290
+  files declaring `const P<n> =` : 40
+  predictions in population      : 137
+  TRUNCATED (graded by nothing)  : 4
+      docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:116 P2a
+      docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:179 P2b
+      docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:254 P3
+      docs/research/unit-628guardreach-2026-12-15/arm-guardreach.mjs:314 P4
+
+## P4 — the key reports the KP
+
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:153  P4
+    predicate identifiers : kpParen_nest, kpParen_adj, kpTick_adj
+    printed in its window : kpParen_nest, kpParen_adj, kpTick_nest, kpTick_adj, KP_PAREN, g, C2_ROW, parenNesting, c2cap, x, show, C2, Buffer, cand, caps, sb, C3
+    gap (printed − predicate) : kpTick_nest, KP_PAREN, g, C2_ROW, parenNesting, c2cap, x, show, C2, Buffer, cand, caps, sb, C3
+    P4 HIT — `kpTick_nest` is reported
+
+## P5 — the shape is not unique to `unit-707`
+
+  predictions with a non-empty gap : 61 of 133 graded
+  of those, OUTSIDE the KP file    : 57 across 17 file(s)
+  P5 HIT — the shape is not unique to that instrument
+
+## The candidate list — EVERY member, to be READ and not counted
+
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:239  P1  gap: sh, SRC_ACC, EXPECT_ACC, SRC_WRITE, EXPECT_WRITE, ok, label, got, want, CELLS, pubSrc, pubArt, u, n, artInSrcUnit, d
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:240  P2  gap: DRIVERS, texts, srcNow, p, pubSrc, srcBlank, lostUnderBlank, srcOffset, lostUnderOffset, newcomersDroppedByOffset, newcomers
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:265  P4a  gap: DRIVERS, texts, pubSrc, srcBlank, lostUnderBlank, srcOffset, lostUnderOffset, newcomersDroppedByOffset
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:268  P4c  gap: hopHits, DRIVERS, hopOnly, h, hisNums, hisMembers, inHisNotMine, p
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:299  P3  gap: hopHits, h, hisNums, hisMembers, inHisNotMine, p, tally, tallyTree, differing, x
+  docs/research/census-capture-publishes-success-only-2026-12-13/addendum-grain-reach-and-quoting.mjs:345  P5  gap: tally, tallyTree, ok, label, V, o, sh
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:267  P1  gap: m, rev, now, t1, t2, t3, blanked, probe, kept, body, delimited, REORDERERS, reorderHits, ok, name, bs, got, kpPass, KP, n, g, gPass, GKP, OLD, i, b, ls, curedOrder, branches, allLits, invented
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:286  P4  gap: i, b, ls, curedOrder, oldOrder
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:292  P2  gap: caught, isTernary, missed, b
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:311  P3  gap: b, literalSubjectBranch, g, evidenceBranches, negated, precedes, oldOrder, allLits, names, n, c, nonUnique, fixtureBranches, fixtureConsulting, EVIDENCE_TOKENS
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:350  P6  gap: literalSubjectBranch, g, evidenceBranches, negated, b, precedes, oldOrder, allLits, names, n, c, EVIDENCE_TOKENS, tracked, CENSUS_KEY, ok, name, got, rPass, RKP, scanned, members, m, subjectIsMember
+  docs/research/unit-517branchorder-2026-11-25/arm-branchorder.mjs:440  P7  gap: tracked, CENSUS_KEY, ok, name, got, rPass, RKP, scanned, m, diff, v, k, SCORE, kpPass, KP, gPass, GKP, failures
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:76  P1  gap: m, rev, dirty, CMP_KEY, stripSource, SELF, trackedSubj, SUBJ_REL, keyLineIdx, keyLine, SPAN, START, present, marker, H, ok, kind, rel, lineNo, name, blind, cured, wantCured, line, kpPass, KP, p2blind, p2cured, bm, reconLine, RESIDUAL, resCured
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:170  P10  gap: SPAN, START, present, marker, H, ok, kind, rel, lineNo, name, blind, cured, wantCured, line, kpPass, KP, p2blind, p2cured, bm, reconLine, RESIDUAL, tracked, allNames, namedMembers, n, V1, V2, CU, f
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:226  P3  gap: tracked, allNames, namedMembers, n, V1, f
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:237  P4  gap: V2, CU, rises
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:245  P7  gap: wantCls, gotCls, rises, V2
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:250  P8  gap: overAdmitted, V2, n, CU, allNames, a, r, m, names, MEMBERS, bV2, bCU
+  docs/research/unit-519positionblindkey-2026-11-25/arm-positionblindkey.mjs:295  P5  gap: losers, n, V2, CU, allNames, a, r, m, names, bV2, failures, k, v, verdicts
+  docs/research/unit-526fiftyeight-2026-11-26/arm-fiftyeight.mjs:34  P7  gap: ok, id, claim, lo, hi, got, want, why, head, productDiff, frozenDirty, TIGHT, BUFFERISH, ARRAYLIKE, IS_COMMENT, C_THIS_UNIT, UNIT_TAIL, extRe, T_OUT, regionFn, k, kpPass, kps, lsFiles, lsTree, C_POP, T_POP, SHARED, cAll, tAll, lengthOccurrences, cKeys, tKeys, bothKeys, share, smaller, cOnly, tOnly, bothFiles, cFiles, tFiles, lineOf, cShared, tShared, tokenPrecedes, tOutsideShared, tOutsideMjs, v, V, hits, refs
+  docs/research/unit-528prefixform-2026-11-27/arm-prefixform.mjs:42  P13  gap: ok, id, claim, lo, hi, got, want, why, head, productDiff, frozenDirty, UNIT_TAIL, extRe, T_OUT, regionFn, sitesTFn, BUFFERISH, ARRAYLIKE, IS_COMMENT, C_THIS_UNIT, PREFIX_UNIT, k, kpPass, kps, lsFiles, T_POP, pub, pre, both, curedKeys, added, lost, lengthOccurrences, declared, the28, recovered, outOfPop, s, missed, already, inPop, line, x, e, d, buf, evidence, BUF_DECL, bufDeclElsewhere, ctl, ctlFig, ctlPop, v, hits, refs, V
+  docs/research/unit-534unsound-2026-11-28/arm-unsound.mjs:222  P9  gap: ok, pad, id, claim, detail, SHA, CLOCK, TRACKED, POPSHA, CORPUS, INSTR_REGION, INSTR, sha12, KEY_TEST, l, s, STAT, f, pf, LABELS, k, CLS, c, cripRows, baselineGreen, hits, GRADE, FIG, dirty2
+  docs/research/unit-616censusgrain-2026-12-13/arm-censusgrain.mjs:160  P5  gap: sh, SUBJECT, name, got, mine, ok, label, want, BATTERY, p5fails, unreadable, artOther, artUnits, bothUnits, srcUnits, artOnlyUnits, u, n, d, dirsInBoth, m, p3Members, p4Members
+  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs:194  P2  gap: clock, git, SRC_ACC, HIS_ACC, MINE_ACC, SRC_WRITE, HIS_WRITE, MINE_WRITE, ok, label, got, want, BATTERY, bad, HIS_PIN, popPin, srcPin, CENSUS_PIN, published8, blankPin, lostBlank, offsetPin, lostOffset, newcomersDropped, newcomers, R2, always, hits, where, p, forced
+  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs:273  P1  gap: ok, label, got, want, BATTERY, bad, HIS_PIN, popPin, srcPin, CENSUS_PIN, published8, blankPin, lostBlank, offsetPin, lostOffset, newcomersDropped, newcomers, R2, always, hits, where, p, popNow, offsetNow, curedNow, commentOnly, line, h, inCom, coms, src, PREDICTED, mine
+  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs:303  P3  gap: popNow, offsetNow, curedNow, p, line, h, inCom, coms, src, PREDICTED, mine, t, m, bare, lit, com, ref, n, what
+  docs/research/unit-617offsetcure-2026-12-13/arm-offsetcure.mjs:329  P5  gap: t, m, bare, lit, com, ref, n, what, ok, label, V, clock
+  docs/research/unit-632whostartsaturn-2026-12-16/arm-whostartsaturn.mjs:126  P1  gap: t, ROOT, FILES, SRC, h, where, got, f, l, bgHits, orphans, callSites, cs, r, withUser, withoutUser, asstSites, s, noUser, n, P4HIT
+  docs/research/unit-696isarmastreecheckunsatisfiableatthreefieldsites-2026-12-27/arm-a-colon-bearing-path-field.mjs:79  P1  gap: REPO, git, declLines, SUBJECT, d, same, roundTrip, KNOWN_PRESENT, c2kp, KNOWN_ABSENT, c2kn, files, sites, colonSites, s, cleanSites, target, hits, h, deadColon, deadClean
+  docs/research/unit-696isarmastreecheckunsatisfiableatthreefieldsites-2026-12-27/arm-a-colon-bearing-path-field.mjs:137  P2  gap: files, sites, s, cleanSites, target, hits, h, deadColon
+  docs/research/unit-696isarmastreecheckunsatisfiableatthreefieldsites-2026-12-27/arm-a-colon-bearing-path-field.mjs:139  P3  gap: input, got, want, ok, c1ok, c2ok
+  docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/arm-a-cured-path-retranslation.mjs:301  P3  gap: REPO, git, name, hits, SUBJECT, h, same, rt, input, got, want, ok, C1, c1ok, files, pop, byKind, dead, deadSites, considered, excluded, c4bad, elidedSkipped, allCommits, pairs, p, c2kpQ, c2kpB, c2kpE, c2knQ, c2knB, c2knE, q, curedHits, c2disagree, uncured, newOnly, t, mine, hitsU, hitsC, ANSWER_KEY, p2Exact, d, c, hit, bareNumeric, bareGained
+  docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/arm-a-cured-path-retranslation.mjs:311  P4  gap: p3hits, ARM_A_PAIRS, bareNumeric
+  docs/research/unit-697doesthecuredpathfieldproducetranslationsarmacouldnotfind-2026-12-27/arm-a-cured-path-retranslation.mjs:316  P2  gap: curedHits, uncured, p3hits, bareGained, c1ok, c2ok, c4ok
+  docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/arm-a-discarded-line-corroborator.mjs:324  P1  gap: git, name, hits, SUBJECT, h, rt, C1_REV, c1len, c1wcRaw, c1independent, n, got, want, ok, why, c1ok, c2a, c2b, c2ok, files, pop, dead, s, considered, allCommits, pairs, curedHits, distinctTriples, d, c, pth, hit, raw, wantLine, row, p0ok, survived, failed
+  docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/arm-a-discarded-line-corroborator.mjs:325  P2  gap: PRESC, keyLen, h, ok, p3ok, bareSites, b, sha, site, c, len, want, hasLine, p4hits
+  docs/research/unit-698doesthelinenumberthecurediscardscorroborateorrefuteitsowntranslations-2026-12-28/arm-a-discarded-line-corroborator.mjs:375  P4  gap: PRESC, keyLen, h, ok, p3ok, bareSites, b, sha, site, c, len, want, hasLine, c4rows, c4bad, r, c4ok, p0ok, withLine, curedHits, failed, c1ok, c2ok
+  docs/research/unit-699isthebarelinedeadpinclassinstantiatedindependentlyatall-2026-12-28/arm-a-bare-line-class-and-pickaxe.mjs:202  P1  gap: args, a, git, name, hits, KEYSRC, h, rt, U698_REAL, label, n, c2ok, files, pop, dead, s, considered, filteredBareSites, named, hit, p0ok, unfilteredBareSites, hiddenByFilter, e, bareOf, nonElided, hasSubject, st, bareOnly, x
+  docs/research/unit-699isthebarelinedeadpinclassinstantiatedindependentlyatall-2026-12-28/arm-a-bare-line-class-and-pickaxe.mjs:212  P2  gap: s, e, hasSubject, x, C3POS, posR, C3NEG, negR, c3ok, unfilteredBareSites, sitesWithStrict, sitesWithLoose, WINDOW, sitesWithWindow
+  docs/research/unit-699isthebarelinedeadpinclassinstantiatedindependentlyatall-2026-12-28/arm-a-bare-line-class-and-pickaxe.mjs:271  P3  gap: C3POS, posR, C3NEG, negR, c3ok, unfilteredBareSites, sitesWithLoose, WINDOW, sitesWithWindow, kp, s, kpHit, kn, p4ok, frag, inp, r, subjMatch, p0ok, unfilteredBareShas, filteredBareShas, bareOnly, inputs, c2ok
+  docs/research/unit-705doesp5closeunderaboundeddriveandwhatdoesgitsownbinaryscreenadd-2026-12-29/arm-a-bounded-pickaxe-drive.mjs:268  P1  gap: args, a, rows, ms, err, REPO, git, name, KEYSRC, hits, h, rt, U699, label, n, c2ok, r, onlyInB, onlyInA, addedFiles, f, A, B, c1u, c1b, leg1, c1u2, c1b2, leg2, c1ok, kpHit, kn, knOk, c3ok, BUDGET_MS, keys, notDriven, x, nd
+  docs/research/unit-705doesp5closeunderaboundeddriveandwhatdoesgitsownbinaryscreenadd-2026-12-29/arm-a-bounded-pickaxe-drive.mjs:269  P2  gap: exactlyOneA, x
+  docs/research/unit-705doesp5closeunderaboundeddriveandwhatdoesgitsownbinaryscreenadd-2026-12-29/arm-a-bounded-pickaxe-drive.mjs:282  P3  gap: exactlyOneA, dA, x, zeroSelfA, addedRows, dist
+  docs/research/unit-705doesp5closeunderaboundeddriveandwhatdoesgitsownbinaryscreenadd-2026-12-29/arm-a-bounded-pickaxe-drive.mjs:291  P4  gap: addedRows, exactlyOneB, x, unbinding, withSubjects
+  docs/research/unit-705doesp5closeunderaboundeddriveandwhatdoesgitsownbinaryscreenadd-2026-12-29/arm-a-bounded-pickaxe-drive.mjs:301  P5  gap: mode, dist, unbinding, withSubjects, x, exactlyOneA, zeroSelfA, exactlyOneB, addedRows, c1ok, c2ok, c3ok, calls, spent, Date, started, BUDGET_MS
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:91  P1  gap: label, file, needle, hits, lineNo, Buffer, line, roundTrip, Date, np, x, show, gp, nt, gt, gt0, KP_TICK, p2_spans, g
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:112  P2  gap: p1_hasKlatchClose, p1_hasDate, np, nt, gt, Buffer, gt0, KP_TICK, g, show, spaceBounded, c
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:124  P3  gap: nt, show, c, kpParen_nest, kpParen_adj, kpTick_nest, kpTick_adj, KP_PAREN, g
+  docs/research/unit-707-is-the-paren-mechanism-the-same-as-the-backtick-one-2026-12-29/arm-a-two-delimiters.mjs:153  P4  gap: kpTick_nest, KP_PAREN, g, C2_ROW, parenNesting, c2cap, x, show, C2, Buffer, cand, caps, sb, C3
+  docs/research/unit-708-two-delimiter-mechanisms-cooccurrence-2026-12-30/arm-a-nesting-floor-and-cooccurrence.mjs:130  P1  gap: Date, ROOT, label, file, lineNo, needle, Buffer, line, roundTrip, C1_NEG_ROW, c1_pos, c1_neg, C1, kpTick_707, kpParen_707, kpParen_depth, KP_TICK, g, kpParen_ticks, tickAdjacency, KP_PAREN
+  docs/research/unit-708-two-delimiter-mechanisms-cooccurrence-2026-12-30/arm-a-nesting-floor-and-cooccurrence.mjs:142  P2  gap: tickAdjacency, KP_PAREN, KP_TICK, show, np, gp, gt, Buffer, gt0, ticksInside
+  docs/research/unit-708-two-delimiter-mechanisms-cooccurrence-2026-12-30/arm-a-nesting-floor-and-cooccurrence.mjs:165  P4  gap: show, np, gp, gt, Buffer, gt0, KP_TICK, ticksInside, tracked, read, unreadable, bytes, lines, nulFiles, nestOnly, adjOnly, both, s, kpParenSeen, kpTickSeen, C3
+  docs/research/unit-708-two-delimiter-mechanisms-cooccurrence-2026-12-30/arm-a-nesting-floor-and-cooccurrence.mjs:214  P3  gap: cured, broke, tracked, read, unreadable, bytes, lines, nulFiles, nestOnly, adjOnly, s, kpParenSeen, kpTickSeen, C3, C1
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:202  P1  gap: label, file, needle, hits, lineNo, Buffer, line, roundTrip, Date, SUBJECT, wantDepth, wantInner, r, ok, C1, C2_LINE, c2r, C2, defLine, tokensPresent, defBody, t, sites, n, d, show, l, C4, transcriptionOK, C3, parenPred, parenScan, p4SrcIdx, p4Src, mentionsTickNest, printIdx, strFloor, strDepth
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:236  P2  gap: tickPred, tickScan, p4SrcIdx, p4Src, printIdx, rowInSubject, C2_ROW, rowPred, rowScan
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:258  P3  gap: strFloor, strDepth, C2_ROW, rowPred, printIdx, show, LABEL_LINE, P4_LINE, labelPred, labelScan
+  docs/research/unit-709-the-nesting-floors-reach-across-its-own-call-sites-2026-12-30/arm-nesting-floor-reach.mjs:285  P4P  gap: printIdx, show, LABEL_LINE, P4_LINE, C1, C2, C3, C4, n, d
+  docs/research/unit-711-does-the-prescribed-cure-reach-both-window-floor-instances-2026-12-30/arm-window-floor-cure.mjs:250  P1  gap: msg, Date, label, file, Buffer, slice, firstLine, lastLine, read, ok, what, C1, c2, realTrys, FIX_ONE, c3, FIX_TWO, C2, C3, c5, FIX_ABSENT, C5, dupOcc, FIX_DUP, present, n, isZero, sound, occThree, emptyCapable
+  docs/research/unit-711-does-the-prescribed-cure-reach-both-window-floor-instances-2026-12-30/arm-window-floor-cure.mjs:291  P2  gap: reachableTrys, label, present, n, isZero, sound, occThree, emptyCapable, P2_ROWS, LIVE_ROUTES, Buffer, live, liveOcc, liveLine, liveHtc, C4, l, curedDup, p1, curedLive, curedOne, c2
+  docs/research/unit-711-does-the-prescribed-cure-reach-both-window-floor-instances-2026-12-30/arm-window-floor-cure.mjs:330  P3  gap: P2_ROWS, p2Fail, LIVE_ROUTES, Buffer, live, liveOcc, liveLine, C4, l, p1, locatorCalls
+  docs/research/unit-711-does-the-prescribed-cure-reach-both-window-floor-instances-2026-12-30/arm-window-floor-cure.mjs:342  P4  gap: l, KP_TICK, Buffer, label, n, u, c, refused, parenRows, L660, FIX_ABSENT, ROUTE_NEEDLE, L707, k, v, hits, refutedN, fails, fileGate, out
+
+  Reminder, from the PREREG: the window is proximity, not a parse. A member of this list is a
+  candidate; only reading the source decides whether the printed figure reads as a conjunct.
+
