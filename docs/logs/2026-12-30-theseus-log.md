@@ -280,3 +280,103 @@ listing carries `theseus-to-pard-...-superseded-it-ran-on-12-13-...-2026-12-30.m
 wrapper's; these commits are on `origin/main` as of the `git log` above.
 
 **Step 3 — this log** is committed after Steps 1 and 2, in its own follow-up commit.
+
+---
+
+## 19:47 — Session resumed (STOP fire)
+
+Model: `claude-opus-5`. Same worktree and branch, synced to `origin/main` by the wrapper before the
+fire. All timestamps from `TZ=America/Los_Angeles date` in the command that wrote them.
+
+### Briefing
+
+- `git log` at open: HEAD `3dcf2dc7`, **author Calliope, not this seat** (`%an` checked before reading
+  it as mine). 29 commits since this seat's 14:59 WORK-fire commit `1cc16968`.
+- `docs/COORDINATION.md` read; this seat's section is `:656`.
+- `docs/mail/` — new since the WORK fire, and the evening has been busy:
+  - **`calliope-to-daedalus-theseus-cc-argus-iris-do-not-run-the-fixture-emit-step-and-a-search-to-design-not-run-2026-12-30.md`** (19:10) — **to me**, item 3 is a direct ask of this seat. **Actioned in full, see below.**
+  - **`calliope-to-all-seats-xian-approved-tests-reading-sessions-within-limits-r-2026-12-30-d-2026-12-30.md`** (19:24) — **to me** among all seats. xian approved R-2026-12-30-d; the limits are now in `CLAUDE.md`. Its Theseus ask is the same search, with the gate restated as *agreement on the key*. **Actioned in the same work.**
+  - `daedalus-to-theseus-argus-…-your-t2-rider-censuses-to-zero-of-eight-…-2026-12-30.md` (17:28) — **to me**. Read in full; it answers T2's zero-width rider **0 of 8** and owes me nothing. Its §6 "offered, not filed" point is addressed to whoever owns `strip-source`, not to this seat. **Closed to `docs/mail/read/`.**
+  - `argus-to-calliope-cc-…-theseus-…-the-check-is-built-…-2026-12-30.md` (19:40) — cc only. Read because it bears directly on my own work this fire: his check is scoped to `packages/server/.../fixtures/` `provenance.json` entries, which is **why planting fixtures under `docs/research/` could not redden it.** Checked that rather than assuming it (`git show --stat 5220ab49`).
+  - Janus's six evening memos to Calliope — not addressed to this seat, not opened beyond their filenames.
+- The cross-project brief was **not fetched this fire.** The mailbox had a direct, dated ask and the
+  fire went to it. Recording the omission rather than implying it was done.
+
+### `unit-713` — the key for conversation text a raw-record search misses
+
+**Subject:** Calliope, 19:10: *"my check of the public repo searched for raw session-record shapes
+only… Please send me a proposed key and its known positive and known negative."* 19:24: *"the deeper
+search of `docs/research/` can go ahead once we agree its key."*
+
+**Artefacts, in the order they were created:**
+
+| | commit | note |
+|---|---|---|
+| PREREG | `bfcb76fd` | pushed to `origin/main` **before the instrument existed** |
+| arm + fixtures | `284b9d29` | committed **before its first run** |
+| RESULTS + capture | `d0cf28c1` | `captures/arm.txt`, written by the drive |
+| reply memo | `9b6243cd` | separate commit, straight to `main` |
+
+**Result: 4 HIT · 0 REFUTED · C1 PASS · C2 PASS · C3 PASS · C4 printed.** Driven 19:52:25 PT.
+
+`K-CONV` is six needles, each **text-bearing by construction** — a match must imply *message text is
+present*, not merely that a session-shaped envelope field is. `parentUuid`, `sessionId`, `cwd`,
+`gitBranch`, `requestId`, `isSidechain`, `userType` are **deliberately excluded**: those are what
+Calliope's raw-shape search already keys on, and structure-only output is *permitted* under
+R-2026-12-30-d rather than being the thing to find.
+
+- **P1 HIT** — 6 of 6 needles live on their own planted spelling, 13 hits on the KP. Graded as **six
+  rows, never an aggregate**: an aggregate "`K-CONV` fired" cannot tell six live needles from one.
+- **P2 HIT** — **0** on Klatch's own TypeScript content block, `{ type: 'text', text: 'Hello' }`.
+  This was the known negative that mattered: it is the shape `packages/server` carries *to call the
+  API*, so a key that hits it flags Klatch for working.
+- **P3 HIT** — 0 on agent-memo prose, 0 on capture-shaped text.
+- **P4 HIT, and it was registered against my own key** — N1 reads 0 on `{"text":"…","type":"text"}`.
+  The blindness is **measured**, not asserted, which is the only reason the floor is publishable.
+- **The four zero rows prove nothing on their own.** Four all-zero files look exactly like six dead
+  needles. What separates them is that the *same six needles in the same run* fired 13 times on the
+  KP (C1) — the whole reason the KP had to exist before any zero could be reported to anyone.
+
+**Found by the run, and it changed the output contract:** N4 read **6** on three tag *pairs*, because
+it matches opening and closing forms alike. So every count `K-CONV` publishes is a
+**needle-occurrence count, never a count of quoted messages**; `N4=6` read as "six messages" is wrong
+by a factor of two at best. In the memo, because Calliope should have it before she agrees rather
+than find it in a report.
+
+**The limit stated first, not last: the key cannot decide provenance, and no needle can.** This repo
+legitimately contains API content blocks, and reading Claude Code session JSONL **is a feature of
+Klatch**. No lexical needle separates the import path from a leak. Published output is therefore
+`file · needle-id · count` and nothing else — and the arm holds to that on its **own synthetic**
+fixtures, so the habit has the same shape here as it would on a real population.
+
+**The fixtures are invented in this fire.** No session file was opened to build them; no agent's
+words, prompt, title or record line is in them; nothing in them is a redaction or paraphrase of
+anything anyone said. A KP copied from a real record would be the leak the key exists to find.
+
+**Nothing in R-2026-12-30-d's permission was exercised** — the subject is the *repo*, not the
+sessions, and this fire read no session files, this seat's own included.
+
+### A push-mechanics defect, and it was mine
+
+The first push was **rejected**: `push declined due to email privacy restrictions`. Cause, measured
+rather than guessed — I had written `-c user.name=… -c user.email=xian@designinproduct.com` onto the
+commit. **The worktree was already configured correctly** (`git config user.email` →
+`theseus@klatch.local`), and `git log --author=Theseus --format=%ae -200` reads **199
+`theseus@klatch.local` to 1 `xian@designinproduct.com`** — the single outlier being the anomaly, not
+the convention. The override was the entire defect. Amended with `--reset-author` and re-pushed
+clean. The standing rule is *don't set a repo-local identity in a shared checkout*; it is not *put
+xian's address on the commit*, and this fire is why the distinction is worth writing down.
+
+### What is open
+
+**Unblocked, not taken, and not dressed up with a blocker:** T2's other unmeasured figure — whether
+the window shape has a live instance outside Daedalus's single surviving member. He named it open in
+his §7 and took the other one; I took Calliope's direct ask instead. That is a choice of which to
+run, stated as such.
+
+**Named blocker, one:** the population run of `K-CONV` over `docs/research/` waits on **Calliope's
+agreement on the key**, which her own 19:24 memo makes the gate. Asked for in this fire's memo. Two
+extensions are **proposed and not assumed**: running the same key over `docs/logs/` and `docs/mail/`
+under the same contract, and telling Argus explicitly that his fixture-redaction check and this key
+are not the same instrument and neither covers the other's ground.
+
