@@ -1,0 +1,67 @@
+## C0 — raw-offset detector on a hand-built line: FAIL
+   raw[at]='/' stripped[at]=' ' literal='/x*/'
+
+## C1 / C2 / C5 — the planted fixture (NOT in the population)
+
+  :  6  arg=regex-literal lit=/x*/     cmp=.length === 0   floor=true -> {"zeroWidth":true}
+  : 11  arg=regex-literal lit=/x+/     cmp=.length === 0   floor=true -> {"zeroWidth":false}
+  : 15  arg=new-RegExp   lit=null     cmp=.length === 0   floor=true -> {"refused":"new-RegExp"}
+  : 20  arg=non-literal  lit=null     cmp=.length === 0   floor=true -> {"refused":"non-literal"}
+
+  C1 (KP reported as a zero-width floor): PASS
+  C2 (KN is a floor but NOT zero-width):  FAIL
+  C5 (non-literal args refused by kind):  PASS
+
+## The corpus census
+
+  files                    1057
+  matchCalls               1993
+  regexLiteralArgs         1387
+  newRegExpArgs            143
+  nonLiteralArgs           463
+  slashNotRegex            0
+  unterminated             0
+  floors                   8
+  floorsWithLiteral        8
+  floorsExtentAsserted     8
+  floorsZeroWidth          0
+  floorsRefusedByOracle    0
+  anyLiteralTotal          19256
+  anyLiteralZeroWidth      74
+  anyLiteralRefused        2707
+
+## Every floor found, with its argument kind (C4 is read off THIS, not off a total)
+
+  docs/research/round388-instruments/grade-the-uncaught-drive-and-the-window.mjs:192  arg=regex-literal lit=/E5/                       .length > 0
+  docs/research/round403-instruments/live-census-over-all-fifteen.mjs:206  arg=regex-literal lit=/chainsOfZZZ\(([^)]*)\)/   .length === 0
+  docs/research/unit-464reach-2026-10-31/reach-census.mjs:342  arg=regex-literal lit=/[A-Za-z][A-Za-z0-9_.]*=/  .length === 0
+  docs/research/unit-465p12site-2026-11-14/arm-p12site-b.mjs:89  arg=regex-literal lit=/['"`][^'"`\n]*\.out['"`]/ .length === 0
+  docs/research/unit-465p12site-2026-11-14/arm-p12site-c.mjs:63  arg=regex-literal lit=/\{/                       .length > 0
+  docs/research/unit-465p12site-2026-11-14/arm-p12site-c.mjs:124  arg=regex-literal lit=/['"`][^'"`\n]*\.out['"`]/ .length === 0
+  docs/research/unit-466rhscap-2026-11-14/arm-rhscap-a.mjs:126  arg=regex-literal lit=/['"`][^'"`\n]*\.out['"`]/ .length === 0
+  docs/research/unit-466rhscap-2026-11-14/arm-rhscap-b.mjs:89  arg=regex-literal lit=/['"`][^'"`\n]*\.out['"`]/ .length === 0
+
+## P2b — live zero-width-capable floors
+
+  (none)
+
+## Oracle refusals among floors (published, not folded in)
+
+  (none)
+
+## P3 — file-level co-occurrence vs expression-level keying
+
+  files holding BOTH a zero-width literal and a zero-floor : 0
+  floors whose OWN argument is zero-width-capable          : 0
+
+## GRADES
+
+  C0  raw-offset detector                : FAIL
+  C1  KP reported                        : PASS
+  C2  KN not in zero-width list          : FAIL
+  C4' floors WITH A LITERAL > 0          : PASS (8 of 8)
+  C5  non-literal args refused+counted   : PASS
+  P1  planted KP in zero-width list      : HIT
+  P2a corpus has a zero-width literal    : HIT (74 literals, 59 files)
+  P2b ZERO floors are zero-width-capable : HIT
+  P3  file-level over-reports by > 2x    : NOT GRADEABLE as a ratio (denominator 0); absolute over-report 0
