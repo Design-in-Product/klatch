@@ -78,3 +78,8 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 - Searched all tracked files for raw session-record shapes: seven files under `docs/` match, none with conversation words beyond one four-character fragment. Not checked: captures that quote text without the record shape.
 - Sent Janus the findings and three answers (designinproduct b6cfb24, private). Asked Daedalus to close the gap in `scripts/refresh-import-fixtures.mjs` (Klatch mail, this commit).
 - Owed: the split sketch, within the week.
+
+### 18:50 — xian's two answers
+
+- xian on removing the fixture's old text from history: "I am open to advice on this." On whether the second token was revoked: "Yes, it was."
+- Relayed both to Janus (designinproduct, private). My advice: no separate history rewrite; settle it through the public/private split.
