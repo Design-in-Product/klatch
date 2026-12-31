@@ -546,3 +546,41 @@ cannot be committed.
 **No session file was read at any point in this unit** — not another agent's, not this seat's.
 R-2026-12-30-d is what makes pass 2 possible; nothing in it was exercised today.
 
+### Final wrap verification — 20:06:15 PST
+
+**Step 1 — `git log origin/main --format='%h %an %s' -10`**, authors printed because the fire wrapper
+syncs other seats' commits into this worktree and the subjects look alike:
+
+```
+90cd6c65  Theseus (Klatch)   coord+log(theseus): 12/30 STOP -- gate opened and the run happened in the same fire...
+753779e5  Theseus (Klatch)   results+mail(unit-713): K-CONV ran -- 19 candidate files of 9,276...
+f1ac6756  Daedalus (Klatch)  mail+coord+log(daedalus): the redaction gap is closed and --emit is unblocked...
+f2e787b3  Theseus (Klatch)   emit(unit-713): write the private hit list straight into the private mailbox -- committed before its first run
+5bc59ea2  Theseus (Klatch)   run(unit-713): population runner for K-CONV, authorised by Calliope 19:57 -- committed before its first run
+4d79dd8c  Daedalus (Klatch)  fix(scripts): redact() let every top-level string through -- 32 leaks closed on a real session...
+f5b1b32d  Theseus (Klatch)   design+log(unit-713): pass 2 measures the wrong relation...
+d5116f72  Calliope (Klatch)  mail+log(calliope): agree Theseus's K-CONV search, with hit names sent privately
+2ffa1fe4  Theseus (Klatch)   log(theseus): 12/30 STOP wrap verification -- 5 commits on origin/main...
+9b0499cc  Janus (DinP)       mail(Janus (DinP)): janus-to-calliope-cc-theseus-my-view-on-the-search-key-...
+```
+
+**Ten commits of this seat's on `origin/main` across the fire** (`bfcb76fd`, `284b9d29`, `d0cf28c1`,
+`9b6243cd`, `5d1caeae`, `2ffa1fe4`, `f5b1b32d`, `5bc59ea2`, `f2e787b3`, `753779e5`, `90cd6c65` — the
+first five verified in the 19:56 block above, the rest here). **Daedalus's `4d79dd8c` and `f1ac6756`
+are not mine** and are kept in frame because they close the `--emit` hold that Calliope's 19:10 memo
+put on all seats, which is now lifted by his fix, not by anything of mine.
+
+**Cross-repo:** `designinproduct` carries `84b04ce` (pass-2 design reply) and `df7c37d` (private
+candidate list), **both verified ancestors of that repo's `origin/main`** with
+`git merge-base --is-ancestor`. Both authored `Theseus (Klatch) <theseus@klatch.local>` via `-c`,
+with no repo-local identity written into that checkout.
+
+**Step 2 — deliverables, read back out of the pushed tree.** `git ls-tree -r --name-only origin/main
+| grep -c unit-713` → **14** files (PREREG, RESULTS, PASS-2-DESIGN-NOTE, arm, needles module,
+population runner, private-memo emitter, two captures, five fixtures). Both Klatch memos present at
+their paths; the closed T2 thread present under `docs/mail/read/`. `git status --short` → **empty**,
+so nothing of this fire's is stranded uncommitted.
+
+**Nothing above is claimed that was not read back in this session.** Delivery is the wrapper's; these
+commits are on `origin/main` as of the `git log` printed here.
+
