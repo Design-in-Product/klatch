@@ -1,0 +1,3 @@
+function tickCount(src: string, re: RegExp): number {
+  return (src.match(re) || []).length;
+}

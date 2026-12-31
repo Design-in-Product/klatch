@@ -1,0 +1,105 @@
+unit-714 arm — the WINDOW-floor shape in the TYPED corpus, the population unit-710 never read
+================================================================================================
+
+  HEAD                        : 79935d0c
+  tracked *.mjs  (unit-710's) : 1063
+  tracked *.mts/*.ts/*.tsx    : 554
+
+## C5 — self-contamination screen (registered in the PREREG, asserted here)
+
+  typed-corpus paths inside this unit's own directory: 0
+  C5: PASS — this unit's fixtures carry .ts.txt and cannot enter a *.ts population
+
+## C1 / C2 — liveness and the known negative, on TypeScript syntax
+
+  KP lifted from docs/research/unit-660doesthecurereachallsevencallsites-2026-12-20/arm-reachcensus.mjs:207 — 445 B, round-tripped into its own source
+
+  KP-PLAIN      (lifted bytes, unchanged) : WINDOW YES · COUNT no  · offsets OK · as registered
+  KP-ANNOTATED  (lifted body, TS head)    : WINDOW YES · COUNT no  · offsets OK · as registered
+  KN-COUNT      (canonical count floor)   : WINDOW no  · COUNT YES · offsets OK · as registered
+
+  C1 (the known member classifies WINDOW in TS, both forms) : PASS
+  C2 (the known negative classifies COUNT and not WINDOW)    : PASS
+
+## C3 / C4 — the offset invariant and the population floor, on the typed corpus
+
+  typed files censused (C5-screened)                  : 554
+  unreadable                                          : 0
+  block-bodied declarations found                     : 2531
+  concise arrows (no brace body; refused, not sliced)  : 868
+  offsets index the raw bytes (same length, blanks only): 2531
+  offset-invariant failures (COUNTED, not skipped)     : 0
+  of the passes, bodies differing only at blanked spans: 2217
+  typed files yielding ZERO block-bodied declarations  : 84  <- the tell for a head key that does not reach this language
+
+  refusals by reason:
+        414  no-body-brace-after-the-parameter-list
+          3  unbalanced-body-brace
+          1  unbalanced-parameter-list
+
+  C3: PASS — stripSource is length-preserving on this syntax, every span below is readable
+  C4: FLOOR, not a census. declHeads matches neither class methods nor object-literal
+      methods (decl-body.mjs's own declared limit) and those are a larger share of .ts
+      than of .mjs. Every figure below is a floor over what this head key reaches.
+
+## P2 — does the discriminator fire at all on the typed corpus?
+
+  WINDOW-shaped, not COUNT (candidates) : 33
+  COUNT-shaped, not WINDOW (exempt)     : 63
+  both signals fired (undifferentiated) : 1
+  P2: HIT — the key fires on this language
+
+      docs/research/unit-465scanopts-2026-11-12/arm-scanopts.mts:54  occurrences
+      docs/research/unit-467importprice-2026-11-16/arm-importprice-a.mts:92  bodyFrom
+      docs/research/unit-477ddlcolumns-2026-11-18/arm-schemaagreement.test.ts:330  topLevelClauses
+      docs/research/unit-560orphanrestart-2026-12-02/drive.mts:96  readSSE
+      docs/research/unit-560orphanrestart-2026-12-02/posthoc-the-hang-repeats.mts:65  returnsWithin
+      docs/research/unit-561falseorphan-2026-12-03/drive.mts:105  readSSE
+      docs/research/unit-562claimedhang-2026-12-03/drive.mts:142  readSSE
+      docs/research/unit-564sharedb-2026-12-03/drive.mts:144  readSSE
+      docs/research/unit-569abortcure-2026-12-04/drive-mixed-cell.mts:180  observe
+      docs/research/unit-569abortcure-2026-12-04/drive.mts:165  observe
+      docs/research/unit-571streamhalf-2026-12-04/posthoc-operand-reading.mts:47  filterExpression
+      docs/research/unit-608curedifferential-2026-12-10/arm-b-filepanels.test.tsx:320  effectOf
+      packages/server/src/__tests__/schema-fixture-agreement.test.ts:32  topLevelClauses
+      scripts/backfill-entity-bindings.mts:224  didYouMean
+      scripts/backfill-entity-bindings.mts:270  flagValue
+      scripts/lib/skipped-shape-census.mts:219  censusArgumentShapes
+      scripts/probe-once-anchor-duplication.mts:208  bodyOf
+      scripts/probe-round256-an-emptiness-assertion-grades-the-operator-and-a-sole-blocker-ranking-cannot-see-a-coupled-class.mts:864  providerExports
+      scripts/probe-round257-the-scanner-had-no-model-of-interpolation.mts:67  declText
+      scripts/probe-round258-three-readers-are-two-questions-and-the-shared-one-is-already-in-lib.mts:128  declText
+      scripts/probe-round260-a-census-pin-has-two-axes-and-the-round-number-in-a-filename-is-not-one-of-them.mts:134  declTextFrom
+      scripts/probe-round262-the-population-is-a-tree-not-a-filename-convention.mts:121  sliceFn
+      scripts/probe-round264-a-census-of-one-spelling-and-the-extraction-that-moved-the-rest-out-of-reach.mts:119  sliceFn
+      scripts/probe-round265-the-census-already-follows-imports-on-the-other-axis.mts:159  sliceFn
+      scripts/probe-round269-blocked-is-a-third-outcome-and-the-exit-code-that-carries-it-dies-one-level-down.mts:423  measStringLiteralLines
+      scripts/probe-round280-the-client-half-of-the-pair-and-what-it-leaves-behind.mts:149  main
+      scripts/probe-round281-a-probe-that-only-runs-where-it-was-written-and-how-big-that-class-actually-is.mts:67  main
+      scripts/probe-round299-admission-is-per-file-and-the-repair-that-missed-its-own-motivating-case.mts:396  importBlockOf
+      scripts/probe-round303-typecheck-grades-the-declaration-and-never-the-thing-it-describes.mts:371  argsAt
+      scripts/probe-round309-the-drop-one-reach-census-over-reported-three-where-the-population-is-one-because-a-predicate-does-not-carry-its-corpus.mts:174  extract
+      scripts/probe-round327-the-pin-purpose-label-is-a-property-of-the-edge-and-retirability-is-a-property-of-the-target-line.mts:153  arrayBody
+      scripts/probe-round328-the-distinct-target-line-figure-is-keyed-on-the-pin-text-so-one-line-pinned-in-two-spellings-reads-as-two.mts:163  arrayBody
+      scripts/promote-probes.mts:111  arg
+
+## P3 — of the candidates, which are compared to ZERO? (the floor predicate)
+
+  Both operand orders are keyed EXPLICITLY. Reducing a predicate to its operands can move an
+  identifier to the wrong side, so `f(x) === 0` and `0 === f(x)` are separate patterns here.
+
+  candidates with a floor-against-zero call site in their OWN file: 0
+  (a subject compared to 0 in ANOTHER file is outside this key — declared blindness 2)
+
+  VERDICT IS READ OFF THE BODIES ABOVE, NEVER OFF THE COUNT. A candidate is a member only if
+  its window is an ARTEFACT of locating the first match rather than the declared subject.
+
+## P4 — unit-710's own split, re-driven at today's HEAD
+
+  distinct (file, subject) pairs read back out of unit-710's capture: 32
+  WINDOW floor : 5
+  COUNT floor  : 10
+  neither / not block-bodied : 17
+  unit-710 PUBLISHED (read out of captures/posthoc.txt): WINDOW 5 · COUNT 10 · neither 17
+  P4: HIT — the split reproduces unchanged at today's HEAD
+

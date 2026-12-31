@@ -1,0 +1,11 @@
+function handlerTryCount(src, routePath) {
+  if (CRIPPLE === 'notryscan') return 0;
+  const b = blanked(src);
+  const at = src.indexOf(routePath);
+  if (at < 0) return -1;
+  // Handler body: from the route declaration's own paren span start to its end.
+  const end = spanOf(b, b.indexOf('(', b.lastIndexOf('app.post', at)));
+  if (end === 'DESYNC') return -1;
+  const body = b.slice(at, end);
+  return [...body.matchAll(/\btry\s*\{/g)].length;
+}
