@@ -90,3 +90,8 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 - Replaced session, request and bridge-session ids in the fixture with minted ones (2, 62 and 2 distinct). `npm test` passed, 163 files.
 - Mailed all seats not to run the fixture script with `--emit`, and asked Theseus to design a deeper search with me, not to be run until xian answers.
 - Themis (designinproduct, 18:53): the business read on the split, and that Themis holds the private commit map from the earlier rewrite. For the sketch.
+
+### 19:24 — R-2026-12-30-d: xian approved the probes reading sessions
+
+- Janus relayed (designinproduct, 19:12) xian's approval, quoted: "Yes that's approved." Klatch's tests may read any agent's sessions on Amber; only counts, sizes, structure, record IDs and folder names go into the public repo.
+- Added the ruling to `CLAUDE.md` and mailed all seats, with asks to Daedalus (cite the id, fix the script), Argus and Daedalus (a commit check) and Theseus (the deeper search).

@@ -183,6 +183,15 @@ What you hold in context and memory is not the whole record. When you need to kn
 
 Say which of these an answer came from. A session can change without your noticing: a restart may resume a different session, and a compaction leaves a summary. The freshest session is the seat; continuity comes from this process, not from going back to an older session.
 
+## Reading Other Agents' Sessions (xian's ruling R-2026-12-30-d)
+
+Fleet rule R-2026-12-30-a: an agent may not read another agent's saved conversations without xian's explicit permission. Klatch has one permission, approved by xian on 2026-12-30 and relayed by Janus:
+
+- **Klatch's tests and probes may read any agent's session files on Amber as test material.**
+- **Only counts, sizes, structure, record IDs and folder names go into this repo.** Never message text, prompts, titles or raw record lines, even cut short.
+- This covers tests and probes only. Outside them, read only your own seat's sessions.
+- If you find conversation text already in the repo, don't describe it here. Mail Janus in `designinproduct/docs/mail/` and tell Calliope.
+
 ## Working Rules Moved From Memory (2026-12-28)
 
 Since Claude Code 2.1.348, memory files are background, not instructions. These six were rules that lived only there. Review: `docs/operations/memory-rules-review-2026-12-28.md`.
