@@ -1,0 +1,69 @@
+## C3 — oracle against hand-computed answers
+
+  OK    /x*/       want true  got {"zeroWidth":true}
+  OK    /x+/       want false got {"zeroWidth":false}
+  OK    /(?:)/     want true  got {"zeroWidth":true}
+  OK    /^$/       want true  got {"zeroWidth":true}
+  OK    /a?b?/     want true  got {"zeroWidth":true}
+  OK    /[a-z]/    want false got {"zeroWidth":false}
+  OK    /\s*$/     want true  got {"zeroWidth":true}
+  OK    /foo/      want false got {"zeroWidth":false}
+
+  C3: 8 of 8 PASS
+
+## C1 / C2 / C5 — the planted fixture (NOT in the population)
+
+  :  6  arg=non-literal  lit=null     cmp=.length === 0    floor=true extentAsserted=true -> {"refused":"non-literal"}
+  : 11  arg=non-literal  lit=null     cmp=.length === 0    floor=true extentAsserted=true -> {"refused":"non-literal"}
+  : 15  arg=new-RegExp   lit=null     cmp=.length === 0    floor=true extentAsserted=true -> {"refused":"new-RegExp"}
+  : 20  arg=non-literal  lit=null     cmp=.length === 0    floor=true extentAsserted=true -> {"refused":"non-literal"}
+
+  C1 (KP reported as a zero-width floor): FAIL
+  C2 (KN is a floor but NOT zero-width):  FAIL
+  C5 (non-literal args refused by kind):  PASS
+
+## The corpus census
+
+  files                      1056
+  filesRead                  1056
+  readErrors                 0
+  matchCalls                 1993
+  regexLiteralArgs           0
+  newRegExpArgs              143
+  nonLiteralArgs             1850
+  unterminated               0
+  floors                     8
+  floorsWithLiteral          0
+  floorsExtentAsserted       8
+  floorsExtentUnasserted     0
+  floorsZeroWidth            0
+  floorsRefusedByOracle      0
+  anyLiteralZeroWidth        0
+  anyLiteralTotal            10
+  anyLiteralRefused          5
+
+## P2b — live zero-width-capable floors
+
+  (none)
+
+## Oracle refusals among floors (C5 — published, not folded in)
+
+  (none)
+
+## P3 — file-level co-occurrence vs expression-level keying
+
+  files holding BOTH a zero-width literal and a zero-floor : 0
+  floors whose OWN argument is zero-width-capable          : 0
+  ratio                                                   : 0 / 0 (unbounded)
+
+## GRADES
+
+  C3  oracle 8 of 8                      : PASS
+  C1  KP reported                        : FAIL
+  C2  KN not reported as zero-width      : FAIL
+  C4  extractor not dead on real corpus  : PASS (8 live floors)
+  C5  non-literal args refused+counted   : PASS
+  P1  planted KP in zero-width list      : REFUTED
+  P2a corpus has a zero-width literal    : REFUTED
+  P2b ZERO floors are zero-width-capable : HIT
+  P3  file-level over-reports by > 2x    : NOT GRADEABLE as a ratio (denominator 0); absolute over-report 0
