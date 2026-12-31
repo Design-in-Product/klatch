@@ -1,0 +1,36 @@
+population run at 20:01:36 PT
+unit-713 — K-CONV population run
+LIVENESS GATE (the key actually used here, re-graded against the arm's own fixtures)
+  needles live on the known positive: 6 of 6
+  total hits across the three known negatives: 0  (expected 0)
+  GATE PASSED — reproduces the arm's 6-of-6 / 0 result, so the key below is the graded key.
+
+SCANNED
+  roots: docs/research, docs/logs, docs/mail  (recursive, includes docs/mail/read/)
+  files read: 9276   unreadable: 0
+
+PLANTED CONTROL — this unit's own fixtures sit inside docs/research/ by construction
+  files hit: 1  (expected 2: the known positive and the P4 reversed-order file is expected NOT to hit)
+  total hits: 13
+  A run that misses these has not run. They are never adjudicated as findings.
+
+POPULATION RESULT — per-needle totals and FILES HIT BY TOP-LEVEL FOLDER. No file names.
+  N1  hits=    17  files=  10   JSON content-block head {"type":"text","text":"
+  N2  hits=     2  files=   1   thinking block
+  N3  hits=     1  files=   1   summary record (file-scoped co-occurrence, NOT a proximity window)
+  N4  hits=    32  files=  10   inline tags that occur only inside message content
+  N5  hits=     9  files=   3   record envelope immediately above content
+  N6  hits=     1  files=   1   string-valued toolUseResult
+
+  docs/research  files hit:   10   total hits: 31
+  docs/logs      files hit:    3   total hits: 4
+  docs/mail      files hit:    6   total hits: 27
+  TOTAL          files hit:   19   total hits: 62
+
+REMINDER, and it is the whole reading: a hit is a CANDIDATE, not a leak. K-CONV cannot
+decide provenance — packages/server builds API content blocks and reading session JSONL is
+a feature of this product. Adjudication is Calliope's and Janus's.
+
+PRIVATE LIST written OUTSIDE the repo, per the amended output contract:
+  /var/folders/jl/g34tk0xx7nj20xbjvyq6bskc0000gn/T/klatch-unit713-HIZ3PM/k-conv-hit-list.txt
+  19 candidate line(s). Not written to captures/, not printed here.
