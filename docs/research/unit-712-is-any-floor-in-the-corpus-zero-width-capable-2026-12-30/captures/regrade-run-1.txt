@@ -1,0 +1,27 @@
+## C0′ — regexLiteralEnd’s extent, stated rather than assumed
+
+  captured            : "/x*/"
+  next byte in source : "g"   <- the flag, OUTSIDE the capture
+  C0′a capture is the literal without flags : PASS
+  C0′b .test('') is flag-invariant over 9 flag sets x 5 bodies : PASS
+  => dropping flags is immaterial to THIS oracle. C0 re-graded MIS-SPECIFIED, detector sound.
+
+## C2′ — the known negative, keyed on its own bytes and not on a line number
+
+  fixture lines found : 6, 11, 15, 20  (C2 as written looked for 12)
+  KP /x*/ : line 6 floor=true zeroWidth=true
+  KN /x+/ : line 11 floor=true zeroWidth=false
+  C1′ : PASS
+  C2′ : PASS — the two directions split
+
+## C6 — the denominator key counts blanked COMMENT/STRING slashes as regex literals
+
+  loose key (stripped[at] === ' ')                : 26189 candidates, 3486 uncompilable, 289 zero-width
+  tight key (blanked under BOTH stripSource reads): 16222 candidates, 252 zero-width
+  over-report of the loose key                   : 9967 candidates (38.1%)
+
+  C6 : the loose key DOES over-report — P2a’s 19,256/74 are not a count of regex literals
+  P2a re-read under the tight key : HIT (252 zero-width candidates)
+
+  NOTE: neither key touches P2b. P2b’s liveness rests on C1′ + the 8-of-8 floors that
+  carried a literal and went through the oracle, not on this denominator.

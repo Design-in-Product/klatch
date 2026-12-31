@@ -4,8 +4,8 @@
  * control predicates, not in the thing they grade. Re-graded by RUNNING a corrected predicate, not
  * by re-typing the verdict off the printed row.
  *
- * C0 asserted the captured literal equals `/x*/g`. `regexLiteralEnd` returns the index just past the
- * CLOSING SLASH and does NOT include flags — so the capture is `/x*/`, and C0's expectation was wrong.
+ * C0 asserted the captured literal equals slash-x-star-slash-g. `regexLiteralEnd` returns the index just past the
+ * CLOSING SLASH and does NOT include flags — so the capture has no `g`, and C0's expectation was wrong.
  * This is material and is re-measured here, not waved through: does dropping the flags change the
  * oracle's answer on the whole flag set?
  *
