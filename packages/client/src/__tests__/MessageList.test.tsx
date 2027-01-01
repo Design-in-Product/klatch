@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import { MessageList } from '../components/MessageList';
 import type { Message, Entity } from '@klatch/shared';
 
@@ -190,7 +190,7 @@ describe('MessageList — message rendering', () => {
     expect(screen.getByText('Opus 4.6')).toBeInTheDocument();
   });
 
-  it('shows "..." for streaming messages with no content', () => {
+  it('shows "..." for streaming messages with no content, just started', () => {
     const messages = [
       makeMessage({
         id: 'msg-1',
@@ -198,10 +198,41 @@ describe('MessageList — message rendering', () => {
         content: '',
         status: 'streaming',
         entityId: 'ent-1',
+        createdAt: new Date().toISOString(),
       }),
     ];
     render(<MessageList {...defaultProps} messages={messages} />);
     expect(screen.getByText('...')).toBeInTheDocument();
+  });
+
+  it('shows elapsed time once a streaming turn looks stalled rather than just slow', () => {
+    vi.useFakeTimers();
+    try {
+      const start = new Date('2026-06-01T00:00:00Z');
+      vi.setSystemTime(start);
+      const messages = [
+        makeMessage({
+          id: 'msg-1',
+          role: 'assistant',
+          content: '',
+          status: 'streaming',
+          entityId: 'ent-1',
+          createdAt: start.toISOString(),
+        }),
+      ];
+      render(<MessageList {...defaultProps} messages={messages} />);
+      expect(screen.getByText('...')).toBeInTheDocument();
+
+      act(() => {
+        vi.setSystemTime(new Date(start.getTime() + 15_000));
+        vi.advanceTimersByTime(15_000);
+      });
+
+      expect(screen.getByText(/Still working/)).toBeInTheDocument();
+      expect(screen.queryByText('...')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows error indicator for error status messages', () => {

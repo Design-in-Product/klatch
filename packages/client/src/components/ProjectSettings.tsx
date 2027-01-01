@@ -71,17 +71,27 @@ export function ProjectSettings({ projectId, onClose, onUpdated }: Props) {
     }
   };
 
-  // Load project data
+  // Load project data.
+  // Guarded against a superseded fetch if projectId changes before this
+  // resolves (unit-609, Daedalus 2026-12-11 ASK 2).
   useEffect(() => {
+    let cancelled = false;
     fetchProject(projectId)
       .then((p) => {
+        if (cancelled) return;
         setProject(p);
         setName(p.name);
         setInstructions(p.instructions);
         setMemory(p.memory);
         setDirty(false);
       })
-      .catch((err) => setError(err.message));
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err.message);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [projectId]);
 
   const handleChange = () => setDirty(true);

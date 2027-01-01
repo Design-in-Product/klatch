@@ -32,18 +32,26 @@ export function ExportReviewPanel({ channelId, onClose }: Props) {
   const [reviewedNotes, setReviewedNotes] = useState<Map<string, Map<number, FieldNote>>>(new Map());
   const [rejectedIndices, setRejectedIndices] = useState<Map<string, Set<number>>>(new Map());
 
+  // Guarded against a superseded fetch if channelId changes before this
+  // resolves (unit-609, Daedalus 2026-12-11 ASK 2).
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     setError(null);
     fetchExportPreview(channelId, { briefing: true, extract: true })
       .then((data) => {
+        if (cancelled) return;
         setManifest(data);
         setLoading(false);
       })
       .catch((err) => {
+        if (cancelled) return;
         setError(err.message);
         setLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, [channelId]);
 
   const handleDownload = () => {

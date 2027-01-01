@@ -188,9 +188,19 @@ describe('unit-609 P3 — one row carrying both turns is the only renderer-reach
   });
 });
 
-describe('unit-609 P4 — an unresolved speaker is labelled with a name that did not speak', () => {
-  it('labels BOTH entities’ rows "Claude" when channelEntities is empty', () => {
-    const { container, getAllByText, queryByText } = render(
+/**
+ * POST-HOC (Iris, 2026-12-31): P4 and P5 were registered against the pre-cure
+ * fallback (`entity?.name || 'Claude'`, MessageList.tsx:397 at capture time) —
+ * the exact defect this unit's ASK 1 (Daedalus, 2026-12-11) asked Iris to make
+ * a copy call on. The cure replaced it with `'Unknown Speaker'`, so the two
+ * arms below now assert what the cured renderer does, not retyped prose —
+ * the measurements are still the runner's, taken after the cure landed
+ * rather than before it, same as run-3/run-4's superseded `firstSpanReading`
+ * column above.
+ */
+describe('unit-609 P4 — an unresolved speaker is labelled honestly, not with a name that did not speak', () => {
+  it('labels BOTH entities’ rows "Unknown Speaker" when channelEntities is empty', () => {
+    const { container, getAllByText, queryByText, queryAllByText } = render(
       <MessageList {...baseProps} messages={TWO_ROW_ROUND} channelEntities={[]} />
     );
     const m = measure(container);
@@ -198,30 +208,32 @@ describe('unit-609 P4 — an unresolved speaker is labelled with a name that did
       ...(capture.arms as object),
       P4: {
         ...m,
-        claudeHits: getAllByText('Claude').length,
+        claudeHits: queryAllByText('Claude').length,
+        unknownSpeakerHits: queryAllByText('Unknown Speaker').length,
         aureliaPresent: queryByText('Aurelia') !== null,
         borgesPresent: queryByText('Borges') !== null,
         anyUnknownAttributionSignal:
-          queryByText(/unknown/i) !== null || queryByText(/unattributed/i) !== null,
+          queryAllByText(/unknown/i).length > 0 || queryAllByText(/unattributed/i).length > 0,
       },
     };
 
     expect(m.bubbleCount).toBe(3);
-    // Two assistant rows from two different entities, both asserting the same wrong speaker.
-    expect(getAllByText('Claude')).toHaveLength(2);
-    expect(m.labels).toEqual(['You', 'Claude', 'Claude']);
+    // The old wrong-speaker assertion is gone; both rows are honest instead.
+    expect(queryAllByText('Claude')).toHaveLength(0);
+    expect(getAllByText('Unknown Speaker')).toHaveLength(2);
+    expect(m.labels).toEqual(['You', 'Unknown Speaker', 'Unknown Speaker']);
     // No avatar on either: the fallback bubble carries LESS signal, not wrong signal, here.
     expect(m.avatars).toEqual([null, null, null]);
     expect(queryByText('Aurelia')).toBeNull();
     expect(queryByText('Borges')).toBeNull();
-    // Nothing on the surface says the attribution is a fallback.
-    expect(queryByText(/unknown/i)).toBeNull();
-    expect(queryByText(/unattributed/i)).toBeNull();
+    // The surface now does say the attribution is unresolved (both rows match).
+    expect(queryAllByText(/unknown/i)).toHaveLength(2);
+    expect(queryAllByText(/unattributed/i)).toHaveLength(0);
   });
 });
 
-describe('unit-609 P5 — partial resolution is silent', () => {
-  it('names the resolvable entity and falls back for the other, with no visible difference in kind', () => {
+describe('unit-609 P5 — partial resolution is no longer silent', () => {
+  it('names the resolvable entity and is honest about the other, with a visible difference in kind', () => {
     const { container, getByText, queryByText } = render(
       <MessageList {...baseProps} messages={TWO_ROW_ROUND} channelEntities={[AURELIA]} />
     );
@@ -233,20 +245,22 @@ describe('unit-609 P5 — partial resolution is silent', () => {
         aureliaPresent: queryByText('Aurelia') !== null,
         borgesPresent: queryByText('Borges') !== null,
         claudePresent: queryByText('Claude') !== null,
+        unknownSpeakerPresent: queryByText('Unknown Speaker') !== null,
       },
     };
 
-    expect(m.labels).toEqual(['You', 'Aurelia', 'Claude']);
+    expect(m.labels).toEqual(['You', 'Aurelia', 'Unknown Speaker']);
     expect(getByText('Aurelia')).toBeInTheDocument();
-    expect(getByText('Claude')).toBeInTheDocument();
+    expect(getByText('Unknown Speaker')).toBeInTheDocument();
     expect(queryByText('Borges')).toBeNull();
+    expect(queryByText('Claude')).toBeNull();
 
     /**
      * P5 as REGISTERED said a reader "cannot tell the second bubble's label is a fallback."
-     * Found by post-hoc 2 and recorded against that claim: there IS one differentiator, and it
-     * is not the label. The resolved row carries a coloured avatar whose `title` is the real
-     * name; the fallback row carries none. So P5's mechanism holds and its *strength* is
-     * overstated: the difference is visible, unlabelled, and explained nowhere.
+     * Post-hoc 2 found a first differentiator before any cure existed: the resolved row
+     * carries a coloured avatar whose `title` is the real name; the fallback row carries none.
+     * This unit's own cure (see the POST-HOC above P4) adds a second, now in the label text
+     * itself — `'Unknown Speaker'` is no longer silent about being a fallback. Both checked.
      */
     expect(m.avatars).toEqual([null, 'Aurelia', null]);
   });

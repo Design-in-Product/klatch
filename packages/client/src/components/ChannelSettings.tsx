@@ -58,9 +58,14 @@ export function ChannelSettings({
     setLastEntityPromptId(null);
   }, [channel.id]);
 
-  // Load projects for the assignment dropdown
+  // Load projects for the assignment dropdown.
+  // Guarded against setting state after unmount (unit-609, Daedalus 2026-12-11 ASK 2).
   useEffect(() => {
-    fetchProjects().then(setProjects).catch(() => {});
+    let cancelled = false;
+    fetchProjects().then((projects) => !cancelled && setProjects(projects)).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleChange = () => setDirty(true);

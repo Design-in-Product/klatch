@@ -81,12 +81,18 @@ export default function App() {
 
   const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
 
-  // Load channels and entities on mount
+  // Load channels and entities on mount.
+  // Guarded against setting state after unmount — same shape as the
+  // channel-entities effect below (unit-609, Daedalus 2026-12-11 ASK 2).
   useEffect(() => {
-    fetchChannels().then(setChannels).catch(console.error);
-    fetchEntities().then(setAllEntities).catch(console.error);
-    fetchProjects().then(setProjects).catch(console.error);
-    fetchGroundRulesPresets().then(setGroundRulesPresets).catch(console.error);
+    let cancelled = false;
+    fetchChannels().then((data) => !cancelled && setChannels(data)).catch(console.error);
+    fetchEntities().then((data) => !cancelled && setAllEntities(data)).catch(console.error);
+    fetchProjects().then((data) => !cancelled && setProjects(data)).catch(console.error);
+    fetchGroundRulesPresets().then((data) => !cancelled && setGroundRulesPresets(data)).catch(console.error);
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Load channel entities when active channel changes.
@@ -115,14 +121,26 @@ export default function App() {
 
   // Cross-reference: for a 1-1 role chat (one agent), surface the klatches that agent is also in.
   // Suppressed on #general (id 'default') — the workspace home isn't a role-relationship chat (Iris, 6/23).
+  // Guarded against a superseded fetch — same shape as the channel-entities
+  // effect above (unit-609, Daedalus 2026-12-11 ASK 2).
   useEffect(() => {
+    let cancelled = false;
     if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChannel?.id !== 'default') {
       fetchKlatchesForEntity(channelEntities[0].id)
-        .then(setRelatedKlatches)
-        .catch(() => setRelatedKlatches([]));
+        .then((klatches) => {
+          if (cancelled) return;
+          setRelatedKlatches(klatches);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setRelatedKlatches([]);
+        });
     } else {
       setRelatedKlatches([]);
     }
+    return () => {
+      cancelled = true;
+    };
   }, [channelEntities, activeChannel?.type, activeChannel?.id]);
 
   // Multi-stream handling

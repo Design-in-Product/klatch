@@ -46,11 +46,19 @@ export function useModels() {
       });
     }
 
+    // Guarded against setting state after this instance unmounts — the
+    // shared `fetchPromise`/`cachedResponse` module state still resolves and
+    // caches normally for any other instance (unit-609, Daedalus 2026-12-11 ASK 2).
+    let cancelled = false;
     fetchPromise.then((response) => {
       cachedResponse = response;
+      if (cancelled) return;
       setData(response);
       setLoading(false);
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return { ...data, loading };

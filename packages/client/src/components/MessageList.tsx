@@ -354,6 +354,30 @@ function ForkMarker({ date }: { date?: string }) {
   );
 }
 
+/**
+ * After this many seconds, name what the plain "..." otherwise hides: a
+ * stalled-looking turn is either slow or dead, and the client can say which
+ * second it's on even though it can't say which of those two it is — that
+ * distinction is server-side (the SSE route's own 120s timeout). Copy and
+ * affordance decision per §2.1, Daedalus 2026-12-10: Iris.
+ */
+const WAITING_ELAPSED_THRESHOLD_MS = 10_000;
+
+function WaitingIndicator({ since }: { since: string }) {
+  const startMs = new Date(since).getTime();
+  const [elapsedMs, setElapsedMs] = useState(() => Date.now() - startMs);
+
+  useEffect(() => {
+    const interval = setInterval(() => setElapsedMs(Date.now() - startMs), 1000);
+    return () => clearInterval(interval);
+  }, [startMs]);
+
+  if (elapsedMs < WAITING_ELAPSED_THRESHOLD_MS) {
+    return <span className="text-muted">...</span>;
+  }
+  return <span className="text-muted">Still working{'\u2026'} {Math.floor(elapsedMs / 1000)}s</span>;
+}
+
 function EntityAvatar({ entity }: { entity: Entity }) {
   return (
     <span
@@ -393,8 +417,11 @@ function MessageBubble({
   const canCopy = !isUser && !isBubbleStreaming && !!displayContent;
   const hasActions = !isBubbleStreaming && (onDelete || onRegenerate || canCopy);
 
-  // Entity or model info for assistant messages
-  const entityName = entity?.name || 'Claude';
+  // Entity or model info for assistant messages. Falls back to a name-free
+  // label, not a real entity's name — unlike the avatar (which the line below
+  // already drops when `entity` is absent), a bare "Claude" here would assert
+  // a speaker that may not have spoken (Daedalus, unit-609, 2026-12-11).
+  const entityName = entity?.name || 'Unknown Speaker';
   const msgModelLabel = !isUser ? modelLabel(message.model) : undefined;
 
   return (
@@ -421,7 +448,7 @@ function MessageBubble({
           ) : displayContent ? (
             <MarkdownContent content={displayContent} theme={theme} />
           ) : isWaiting ? (
-            <span className="text-muted">...</span>
+            <WaitingIndicator since={message.createdAt} />
           ) : null}
         </div>
         {/* Artifacts: tool use, thinking, files, images */}

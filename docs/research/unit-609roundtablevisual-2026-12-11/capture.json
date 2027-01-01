@@ -63,35 +63,36 @@
       "bubbleCount": 3,
       "labels": [
         "You",
-        "Claude",
-        "Claude"
+        "Unknown Speaker",
+        "Unknown Speaker"
       ],
       "firstSpanReading": [
         "You",
-        "Claude",
-        "Claude"
+        "Unknown Speaker",
+        "Unknown Speaker"
       ],
       "avatars": [
         null,
         null,
         null
       ],
-      "claudeHits": 2,
+      "claudeHits": 0,
+      "unknownSpeakerHits": 2,
       "aureliaPresent": false,
       "borgesPresent": false,
-      "anyUnknownAttributionSignal": false
+      "anyUnknownAttributionSignal": true
     },
     "P5": {
       "bubbleCount": 3,
       "labels": [
         "You",
         "Aurelia",
-        "Claude"
+        "Unknown Speaker"
       ],
       "firstSpanReading": [
         "You",
         "A",
-        "Claude"
+        "Unknown Speaker"
       ],
       "avatars": [
         null,
@@ -100,7 +101,8 @@
       ],
       "aureliaPresent": true,
       "borgesPresent": false,
-      "claudePresent": true
+      "claudePresent": false,
+      "unknownSpeakerPresent": true
     }
   }
 }
