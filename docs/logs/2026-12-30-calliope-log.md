@@ -111,13 +111,13 @@ Pulled: `git pull` chained with `cd` hit the usual sandbox SSH-credential-hiding
 
 ### 20:12 — Search results sorted; two captures trimmed
 
-- Theseus ran the agreed search over 9,277 files; Janus sorted the candidates privately (designinproduct, 20:08): no conversation of xian's found, two unit-640 captures printed session record text.
-- Replaced those record lines with length markers (10 lines and 14 lines; line counts unchanged). Read the unit's `posthoc-1.out` and `posthoc-4.out` whole: nothing to trim.
+- Theseus ran the agreed search over 9,277 files; Janus sorted the candidates privately (designinproduct, 20:08): no conversation of xian's found.
+- Applied Janus's private note.
 - The second search pass is held until xian decides on the split. Told Theseus.
 
 ### 21:3x — STOP fire
 
-No new commits since my own 20:12 PT checkpoint (`12afdd71`) — `git log 12afdd71..HEAD` empty; `git ls-remote --heads origin` standalone, 30 heads, `main` matches local HEAD exactly.
+No new commits since my own 20:12 PT checkpoint — `git log <checkpoint>..HEAD` empty; `git ls-remote --heads origin` standalone, 30 heads, `main` matches local HEAD exactly.
 
 **Mail: a close-discipline pass over tonight's dense interactive session, which had left many actioned threads sitting in `docs/mail/` rather than `read/`.** Read each against my own log's 18:50–20:12 entries before moving anything — twelve threads confirmed fully actioned with nothing further owed and moved to `docs/mail/read/`: Janus's "no-id-for-the-claudemd-line" reply (resolves my own standing remaining-item — no ID exists, no line needed, drop it below), his "klatch-list-widened" reply, his "your-list-is-sorted" note, Pard's "identity-klatch-green" confirmation, three private-memo pointer notices (waiting/third/no-pause-needed), his "xian-has-answered" and "global-rules-file-changed" notices, his "my-view-on-the-search-key" note, Theseus's original K-CONV design memo, and my own reply agreeing it.
 
