@@ -1,0 +1,89 @@
+unit-719 POST-HOC — what the stamp-less BLOCKS cell carries · 2027-01-01T03:54:15.164Z
+  files: 3156
+
+  top-level field NAMES on BLOCKS records with NO usable stamp (94330 records):
+    type                          94330   100.00%
+    sessionId                     94330   100.00%
+    hash                          94330   100.00%
+    message                       94330   100.00%
+    agentId                        1136   1.20%
+
+  top-level field NAMES on BLOCKS records WITH a usable stamp (57109 records):
+    parentUuid                    57109   100.00%
+    isSidechain                   57109   100.00%
+    message                       57109   100.00%
+    type                          57109   100.00%
+    uuid                          57109   100.00%
+    timestamp                     57109   100.00%
+    userType                      57109   100.00%
+    entrypoint                    57109   100.00%
+    cwd                           57109   100.00%
+    sessionId                     57109   100.00%
+    version                       57109   100.00%
+    gitBranch                     57109   100.00%
+    requestId                     56186   98.38%
+    effort                        56108   98.25%
+    apiBlockIndex                 47486   83.15%
+    perTurnEffort                 44841   78.52%
+    requestedModel                35885   62.84%
+    requestRef                    27875   48.81%
+    advisorModel                  27664   48.44%
+    session_id                    25034   43.84%
+    promptCacheRequested          22038   38.59%
+    slug                          21772   38.12%
+    dataFlowOn                    16333   28.60%
+    madeBy                        16090   28.17%
+    serverClassifierRequest       15932   27.90%
+    attributionMcpServer           1469   2.57%
+    attributionMcpTool             1469   2.57%
+    agentId                         929   1.63%
+    attributionAgent                880   1.54%
+    promptId                        850   1.49%
+    permissionMode                  441   0.77%
+    origin                          441   0.77%
+    promptSource                    441   0.77%
+    turnOrigin                      370   0.65%
+    queueSkipSlashCommands          360   0.63%
+    isMeta                          350   0.61%
+    turnCompanion                   309   0.54%
+    imagePasteIds                   279   0.49%
+    turnPosition                    226   0.40%
+    attributionSkill                205   0.36%
+    toolLimits                      174   0.30%
+    sentAtMs                        142   0.25%
+    turnPromptId                    142   0.25%
+    isApiErrorMessage               121   0.21%
+    error                           100   0.18%
+    rowSource                        89   0.16%
+    sourceToolUseID                  48   0.08%
+    apiErrorStatus                   48   0.08%
+    errorDetails                     19   0.03%
+    serverClassifierContext          11   0.02%
+    failedResponseHadNoToolCall         10   0.02%
+    interruptedMessageId              8   0.01%
+    apiError                          8   0.01%
+    queuePriority                     6   0.01%
+    fromConnector                     6   0.01%
+    brief                             4   0.01%
+    textAuthors                       4   0.01%
+    quotaLimits                       3   0.01%
+    wireToolInputs                    2   0.00%
+    invokedSkill                      2   0.00%
+    apiErrorType                      2   0.00%
+    apiErrorParams                    1   0.00%
+    isAbortedMidStream                1   0.00%
+    wireIngestContext                 1   0.00%
+    truncatedAfterOutput              1   0.00%
+    textNotTyped                      1   0.00%
+    apiErrorCode                      1   0.00%
+
+  what `parentUuid` IS on the stamp-less cell:
+    ABSENT          94330
+    NULL                0
+    STRING              0
+    OTHER               0
+
+  file-level separation (are the two cells the same producer's files?):
+    files holding >=1 stamp-less BLOCKS record: 1923
+    files holding >=1 stamped    BLOCKS record: 2968
+    files holding BOTH:                        1787
