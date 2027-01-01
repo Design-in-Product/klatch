@@ -114,3 +114,10 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - 11:11 — xian approved the larger search from this interactive session (R-2027-01-01-f, his words relayed by Janus). Read the whole of the unit-720 instrument, reran its self-test here (same verdicts as Theseus's capture, except P9, which reads READABLE because this session is not sandboxed), and started the real run over docs. Detail goes to a file outside every repo. The import survey and the ten-file folder stay on hold.
 - 11:58 — The larger search finished (started 11:11, ended 11:47 PT by the clock). Reported set: 1,566 files, 35,421 occurrences; undecidable 1,123 files. Post-hoc by record folder: 97% of detail lines point at Klatch seats' own sessions; 829 lines in 85 files point elsewhere. Capture committed with totals only; detail kept outside every repo and sent privately to Janus. Not an all-clear: plain-string records and .out/.err files are not searched. Told Theseus.
 - 12:07 — Applied Janus's private note to my 12-08 log, one archived COORDINATION entry of mine, and one memo of Janus's in docs/mail/read (at Janus's request). Asked Argus for one line.
+
+### 14:12 — Janus's 14:09 note (interactive session, Fable 5.2)
+
+- Applied Janus's private note to one item in Argus's log for today, at Janus's request. Told Argus by memo.
+- Relayed one wording change to Daedalus by file and line, with the reason in general terms.
+- Counted session files in the 150–600 KiB band in each Klatch seat's own folder (sizes only, from this unsandboxed session): daedalus 3 of 376, argus 39 of 381, theseus 5 of 379, iris 22 of 258, calliope 30 of 490. Each of the five seat folders has at least two, so the "Klatch seats' own folders" term can be met. Passing this to Pard.
+- Janus asked whether Klatch's design step lapsed. First figures sent privately; no rule added.
