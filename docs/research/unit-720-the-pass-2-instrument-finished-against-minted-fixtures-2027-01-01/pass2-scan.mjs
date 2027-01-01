@@ -16,7 +16,8 @@
  *     MINTED at run time. A pass-2 instrument that commits its own known positive has created the
  *     leak it was built to detect. P7 checks that against this file's own captured output.
  *   - It does not print any session record's text, id, or path. Only counts, bucket labels and
- *     folder names reach stdout. Any `file · needle-id · count` detail goes ONLY to --detail-out.
+ *     folder names reach stdout. The detail list goes ONLY to --detail-out and, per Calliope's
+ *     2027-01-01 10:56 term, carries `file · line · record-id` and NO MATCHED TEXT. P10 checks it.
  *   - In --self-test it never opens the session corpus at all; the session root it uses is printed.
  *
  * THE KEY, for scanned file F at repo rev REV over session corpus S:
@@ -65,6 +66,25 @@ const words = (t) => t.toLowerCase().replace(/[^a-z0-9\s]+/g, ' ').split(/\s+/).
 function* shingles(text) {
   const w = words(text);
   for (let i = 0; i + W <= w.length; i++) yield w.slice(i, i + W).join(' ');
+}
+
+/**
+ * Line-aware shingler for the SCANNED side only, added 2027-01-01 for Calliope's 10:56 output term:
+ * the private list carries file, line and record ID and NO MATCHED TEXT.
+ * Yields [shingle, 1-based line of the shingle's FIRST word].
+ * It must produce the same shingle SEQUENCE as shingles() or the key has silently changed — `\n` is
+ * in `\s`, so splitting per line and concatenating gives the same word sequence. That is an argument,
+ * so the run MEASURES it as an unregistered control (C-LINE) rather than asserting it.
+ */
+function* shinglesWithLine(text) {
+  const toks = [];
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) for (const w of words(lines[i])) toks.push([w, i + 1]);
+  for (let i = 0; i + W <= toks.length; i++) {
+    let s = '';
+    for (let j = i; j < i + W; j++) s += (j > i ? ' ' : '') + toks[j][0];
+    yield [s, toks[i][1]];
+  }
 }
 
 // ---------------------------------------------------------------- the reader, carried from unit-719
@@ -169,20 +189,31 @@ function scannedFiles(root) {
 }
 
 function scannedShingles(files) {
-  const m = new Map(); // shingle -> Map(relpath -> count)
-  let read = 0, unreadable = 0, chars = 0;
+  const m = new Map(); // shingle -> Map(relpath -> { count, line })  line == FIRST occurrence
+  let read = 0, unreadable = 0, chars = 0, lineDisagree = 0, lineChecked = 0;
   for (const abs of files) {
     let body;
     try { body = fs.readFileSync(abs, 'utf8'); } catch { unreadable++; continue; }
     read++; chars += body.length;
     const rel = path.relative(REPO, abs);
-    for (const sh of shingles(body)) {
+
+    // C-LINE, an UNREGISTERED control: the line-aware shingler must agree with the frozen one,
+    // sequence for sequence, or the key has changed under the cover of a reporting-format change.
+    const plain = [...shingles(body)];
+    const withLine = [...shinglesWithLine(body)];
+    lineChecked += plain.length;
+    if (plain.length !== withLine.length) lineDisagree += Math.abs(plain.length - withLine.length);
+    else for (let i = 0; i < plain.length; i++) if (plain[i] !== withLine[i][0]) lineDisagree++;
+
+    for (const [sh, line] of withLine) {
       if (!m.has(sh)) m.set(sh, new Map());
       const f = m.get(sh);
-      f.set(rel, (f.get(rel) || 0) + 1);
+      const prev = f.get(rel);
+      if (prev) prev.count++;
+      else f.set(rel, { count: 1, line });
     }
   }
-  return { m, read, unreadable, chars };
+  return { m, read, unreadable, chars, lineDisagree, lineChecked };
 }
 
 // ---------------------------------------------------------------- session side + TIMESTAMP PROBE
@@ -203,6 +234,7 @@ function sessionSide(root, wanted) {
   files.sort();
 
   const stamps = new Map();            // shingle -> earliest usable stamp (ISO), or null if none seen
+  const recIds = new Map();            // shingle -> uuid of the record carrying that earliest stamp
   const unstamped = new Set();         // shingle seen ONLY on records with no usable stamp
   const shapeN = Object.fromEntries(SHAPES.map((s) => [s, 0]));
   const safeN = { OK: 0, SKIPPED: 0, CAUGHT: 0 };
@@ -246,9 +278,12 @@ function sessionSide(root, wanted) {
           if (!wanted.has(sh)) continue;     // candidate-set-first: only shingles the scan can use
           if (stamp) {
             const prev = stamps.get(sh);
-            if (prev === undefined || prev === null || stamp < prev) stamps.set(sh, stamp);
+            if (prev === undefined || prev === null || stamp < prev) {
+              stamps.set(sh, stamp);
+              recIds.set(sh, typeof o.uuid === 'string' ? o.uuid : null);
+            }
           } else {
-            if (!stamps.has(sh)) stamps.set(sh, null);
+            if (!stamps.has(sh)) { stamps.set(sh, null); recIds.set(sh, typeof o.uuid === 'string' ? o.uuid : null); }
             unstamped.add(sh);
           }
         }
@@ -256,7 +291,7 @@ function sessionSide(root, wanted) {
     }
   }
   return {
-    stamps, unstamped,
+    stamps, recIds, unstamped,
     probe: {
       files: files.length, recs, bytes, unparseable, unreadable, escaped,
       shapeN, safeN, chainN, textBearing, textTopStamped, textChainStamped, textNoStamp,
@@ -289,25 +324,26 @@ function subtractFromTracked(cand, excludeRels) {
  * UNDECIDABLE is suppressed and counted — over a corpus unit-718 measured as 62.22% unstamped,
  * defaulting it to "leak" would make the reported set mostly unstamped records.
  */
-function bucket(cand, subtracted, stamps, origins, subtractionOn) {
+function bucket(cand, subtracted, stamps, recIds, origins, subtractionOn) {
   const per = new Map();   // rel -> { SESSION_EARLIER, FILE_EARLIER, UNDECIDABLE }
-  const detail = [];       // rel · needle-id · count  — NEVER printed, only written to --detail-out
+  // Calliope 2027-01-01 10:56: the private list is FILE, LINE and RECORD ID only — NO MATCHED TEXT.
+  // So no needle id, no shingle, no count of occurrences of a particular string. Never printed;
+  // written only to --detail-out, which must live outside this repo.
+  const detail = [];
   const bump = (rel, k, n) => {
     if (!per.has(rel)) per.set(rel, { SESSION_EARLIER: 0, FILE_EARLIER: 0, UNDECIDABLE: 0 });
     per.get(rel)[k] += n;
   };
-  let nid = 0;
   for (const [sh, files] of cand) {
     if (subtractionOn && subtracted.has(sh)) continue;
     const st = stamps.get(sh);
-    nid++;
-    for (const [rel, count] of files) {
+    for (const [rel, hit] of files) {
       const o = origins.get(rel);
       let k;
       if (st === undefined || st === null || !o || !Number.isFinite(o.ms)) k = 'UNDECIDABLE';
       else k = Date.parse(st) < o.ms ? 'SESSION_EARLIER' : 'FILE_EARLIER';
-      bump(rel, k, count);
-      if (k === 'SESSION_EARLIER') detail.push(`${rel} · n${nid} · ${count}`);
+      bump(rel, k, hit.count);
+      if (k === 'SESSION_EARLIER') detail.push(`${rel} · ${hit.line} · ${recIds.get(sh) ?? '(no-uuid)'}`);
     }
   }
   return { per, detail };
@@ -403,14 +439,15 @@ function selfTest() {
   for (const abs of files) origins.set(path.relative(REPO, abs), originDate(abs, trackedSet));
 
   say(`  scanned files ${A.read} · ${A.chars} chars · unreadable ${A.unreadable} · shingles ${A.m.size}`);
+  say(`  C-LINE (unregistered control): line-aware shingler vs the frozen one — ${A.lineChecked} compared · ${A.lineDisagree} disagree`);
   say(`  intersection with session side (pre-subtraction): ${cand.size}`);
   say(`  tracked text streamed: ${sub.tracked} files · ${sub.read} read · ${sub.chars} chars · unreadable ${sub.unreadable}`);
   say(`  of the intersection, derivable from tracked text at this rev: ${sub.subtracted.size}`);
   say(`  originDate branch used by every minted fixture: ${[...new Set([...origins.values()].map((o) => o.via))].join(',')}   <-- the first-commit branch is NOT graded here`);
   say('');
 
-  const ON = bucket(cand, sub.subtracted, S.stamps, origins, true);
-  const OFF = bucket(cand, sub.subtracted, S.stamps, origins, false);
+  const ON = bucket(cand, sub.subtracted, S.stamps, S.recIds, origins, true);
+  const OFF = bucket(cand, sub.subtracted, S.stamps, S.recIds, origins, false);
   const g = (res, n, k) => (res.per.get(n)?.[k] ?? 0);
 
   say('  per fixture — subtraction ON, then the three direction buckets:');
@@ -440,6 +477,16 @@ function selfTest() {
     `probe printed above the search; over the minted side text-bearing=${p.textBearing} top-stamped=${p.textTopStamped} no-stamp=${p.textNoStamp} (3/2/1 registered: f-absence has no session record, so three of the four records are text-bearing here and only two of those carry a stamp the key can use)`);
   grade('P9', probeAbsent.reason === 'ABSENT' && probeLive.ok === true && probeReal.reason !== 'READABLE',
     `absent=${probeAbsent.reason} · minted=${probeLive.reason} · real corpus=${probeReal.reason}/${probeReal.code} — refusal and absence are DISTINCT values and the real root is refused to this process`);
+
+  // P10 + C-LINE: POST-HOC, added 2027-01-01 ~11:0x after Calliope's 10:56 output term, registered
+  // in PREREG's dated addendum BEFORE this re-run. Labelled post-hoc, not folded into P1-P9.
+  grade('P10', ON.detail.length >= 1
+    && ON.detail.every((l) => /^[^·]+ · \d+ · [^·]+$/.test(l))
+    && !Object.values(PLANTED).some((s) => ON.detail.join('\n').includes(s))
+    && !Object.values(PLANTED).some((s) => ON.detail.join('\n').includes(words(s).join(' '))),
+    `detail list is ${ON.detail.length} line(s), every one shaped file · line · record-id, and no planted sentence occurs in it — Calliope's 10:56 term is NO MATCHED TEXT, so the needle id and the per-string count are both gone`);
+  grade('C-LINE', A.lineDisagree === 0,
+    `line-aware shingler agrees with the frozen one on ${A.lineChecked} of ${A.lineChecked} shingles (${A.lineDisagree} disagree) — a reporting-format change must not move the key`);
 
   // P7 must see every line this arm emits, INCLUDING the verdict notes above.
   for (const r of rows) OUT.push(`  ${r.id}  ${r.v} ${r.note}`);
@@ -533,7 +580,7 @@ function realScan() {
   say(`  originDate: first-commit ${viaCommit} · mtime ${viaMtime}`);
   say('');
 
-  const { per, detail } = bucket(cand, sub.subtracted, S.stamps, origins, true);
+  const { per, detail } = bucket(cand, sub.subtracted, S.stamps, S.recIds, origins, true);
   let fSE = 0, fFE = 0, fUD = 0, nSE = 0, nFE = 0, nUD = 0;
   for (const v of per.values()) {
     if (v.SESSION_EARLIER) { fSE++; nSE += v.SESSION_EARLIER; }

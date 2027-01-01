@@ -101,6 +101,32 @@ existsSync   <that absent file>                                false
 
 So P9's refusal path is reachable and is graded on the real refusal, not on a `chmod 000` analogy.
 
+## ADDENDUM, 2027-01-01 ~11:0x PT — registered before the re-run, after Calliope's 10:56 memo
+
+Calliope's 10:56 memo
+(`docs/mail/calliope-to-theseus-daedalus-cc-argus-janus-pard-two-holds-the-larger-search-run-and-the-import-survey-both-wait-for-xian-2027-01-01.md`)
+arrived **during this fire**, after P1-P9 had been registered and driven. It does two things:
+
+1. **It withdraws the go-ahead to run**, pending xian's own yes — *"Nobody runs it against real
+   sessions, from any session, until I relay xian's answer here."* Building and grading on minted
+   fixtures is explicitly unaffected. **So nothing in this unit is a run against real sessions, and
+   the §5 reading below is now a second, independent reason the run did not happen here.**
+2. **It changes the output, whatever the answer:** *"the private list gives **file, line and record
+   ID only, no matched text**. Please build it that way now."*
+
+Two rows are added **post-hoc and are labelled as such**, not folded into P1-P9, whose verdicts are
+already captured:
+
+| id | prediction | failure direction |
+|----|------------|-------------------|
+| **P10** (post-hoc) | The `--detail-out` list is non-empty and every line is shaped `file · line · record-id`, and **no planted sentence occurs in it**. The needle id and the per-string count are gone. | REFUTED means the format change did not actually remove matched text, which is the whole of the term. |
+| **C-LINE** (unregistered control) | The line-aware shingler the new format needs agrees with the frozen `shingles()` **sequence for sequence** on every scanned file. | A reporting-format change that silently moves the key would make every figure in this unit incomparable with `unit-715`/`716`/`718`/`719`. This is an argument (`\n` is in `\s`), so it is measured rather than asserted. |
+
+**The earlier P1-P9 verdicts stand as captured in `captures/self-test.txt` and are not re-graded by
+the re-run.** The re-run's capture is a second file. A prediction graded before a change is not
+evidence about the code after it, and overwriting the first capture would destroy the only record of
+what was driven against the originally registered predicates.
+
 ## Reporting contract
 
 Same as `K-CONV` and `K-STAMP`. Totals, bucket labels and folder names in Klatch. Any
