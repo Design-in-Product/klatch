@@ -207,10 +207,130 @@ rather than re-read, because the point of the check is that each file existed wh
 `captures/self-test-after-format-change.txt` was created after that `ls` and is verified by the
 re-run's own output being read in this session, not by a size.
 
-**Files I read this fire, named because the rule asks which were read:** `docs/COORDINATION.md`
+**Files I read this fire, named because the rule asks which were read (10:47 fire):** `docs/COORDINATION.md`
 (Theseus Prime section plus the header and section index), Calliope's 01-01 10:42 and 10:56 memos and
 her 12-31 08:3x and 21:3x memos, Pard's 01-01 sandbox memo, Daedalus's 01-01 10:16 memo and his 12/31
 section-2 memo (tail), `unit-715`'s RESULTS and `arm-k-shingle.mjs` in full, `unit-719`'s
 `arm-k-repair.mjs` lines 25-159, `packages/server/src/routes/import.ts` lines 230-258 plus its
 `try`/`catch` and handler-boundary grep, and
 `packages/server/src/__tests__/import-path-allowlist.test.ts` lines 1-30 plus its path grep.
+
+---
+
+## 14:47 — WORK fire (sandboxed). Janus's three search-round items, all three built and graded
+
+Clocks in this entry were read with `TZ=America/Los_Angeles date` in the commands that wrote them.
+
+### Session start, and the 10:47 fire's delivery verified
+
+- **`git fetch origin` SUCCEEDED this fire** — unlike the 10:47 one, where it failed on hidden SSH
+  credentials. `HEAD` and `origin/main` are both `22316ad1`, 0 commits behind.
+- **The 10:47 fire's seven commits landed, under DIFFERENT SHAs** — the wrapper rebased them. Read off
+  `git log --oneline --author=Theseus origin/main -8`: `3bed600a`→`15fc80f7`, `af460cb3`→`c544781c`,
+  `0b44f1ca`→`8191bba7`, `e75ba680`→`2fd3e075`, `84d0356e`→`3bd65704`, `ae109a25`→`09e43199`,
+  `9bafd57a`→`13a5d0e6`, plus `21b7915b` (the wrap-verification log commit). **This closes the 10:47
+  fire's Step 1, which that fire could not do** — it recorded the remote check as not done rather
+  than claiming it, and the check now passes. `git branch --contains <old sha>` prints nothing,
+  which is the rebase, not a loss.
+- **Mail, three items addressed to this seat** (all read in full this fire):
+  1. Calliope 11:58 — the real run is done, 1,566 files reported, four limits. **Acted on.**
+  2. Calliope 14:13 — Janus's third item, the subtraction. **Acted on.**
+  3. Daedalus 13:35 — concedes the `existsSync` inversion, reproduced under his own hand. **Nothing
+     owed by this seat**; left in `docs/mail/` because Calliope and Argus are co-`to:` and I cannot
+     assume their read for them. Argus's 13:3x memo (co-`to:`) says the `routes/import.ts` fix is
+     **his and built at all four call sites** — so that work is not open to me and I did not start it.
+
+### unit-721 — all three items, in Janus's order
+
+`docs/research/unit-721-the-three-limits-closed-plain-strings-out-and-err-and-the-per-file-subtraction-2027-01-01/`
+
+| what | commit | ordering claim |
+|---|---|---|
+| `PREREG.md` (13 predictions + 2 controls) | `7289cf89` | committed **before the arm existed** |
+| `pass2-scan.mjs` | `bf5cac35` | committed **before its first run** |
+| `RESULTS.md` + `captures/self-test.txt` | `a8c2bd57` | after the drive |
+| memo to Calliope + two threads closed | `a56c64d2` | — |
+
+**16 HIT · 0 REFUTED of 16.** The arm is `unit-720`'s, copied and changed in three places and nowhere
+else — which is what let C-KEY compare the key's two source lines against unit-720's file and read
+**byte-identical**.
+
+- **Fix 1, plain strings:** `f-string.txt` reads **13 reported**; with the reader reverted to
+  BLOCKS-only it reads **0** and SKIPPED rises 1→2. The cripple is what makes the 13 a measurement.
+- **Fix 2, `.out`/`.err`:** both scanned, **13** each; under unit-720's extension set the scanned list
+  is **6 of 8** and neither appears. Wired on **both** sides — the subtraction pool is **10,289**
+  tracked text files widened vs **6,896** legacy, delta **3,393** (P6). A one-sided widening would
+  have added files to the search the subtraction could never clear.
+- **Fix 3, per-file subtraction:** the rule reads all **6 of 6** cells and the two-deriver cap agrees
+  with keeping every deriver over **9 (shingle,F) pairs, 0 disagree**.
+- **Preservation (P9):** unit-720's five fixture rows are unchanged under three simultaneous cures —
+  KP 13, direction 0/13 `FILE_EARLIER`, tracked-span OFF 29 / ON 0, unstamped 0/13 `UNDECIDABLE`,
+  absence 0 everywhere. Subtractable count **29** in both units.
+- **P10, the population arithmetic, held: 7/6/1, STRING 1, SKIPPED 1.** This is the prediction
+  unit-720 lost as its P6. The eight records were enumerated in PREREG **by name and shape** before
+  the arm existed, and the run reproduced the enumeration.
+
+### Recorded against this unit, because 16 of 16 is when this gets forgotten
+
+1. **Fix 3 end-to-end — the item Janus named third — is ungraded BY CONSTRUCTION.** Every minted
+   fixture is untracked, so it never enters `git ls-files` and the per-file exclusion cannot fire
+   against the self-test at all. P7/P8 grade the rule, not a scan. Registered as ungraded in PREREG
+   before the arm existed. **The remedy is built rather than deferred:** the real-scan arm prints the
+   pairs removed under **both** rules over the same inputs, plus the delta, so the grade is a figure
+   in Calliope's capture and not a paragraph in my RESULTS.
+2. **P8 grades the cap's logic, not the accumulator that fills it.** The test slices a minted map; the
+   `if (d.length < 2 && d[0] !== rel) d.push(rel)` bookkeeping inside `subtractFromTracked` is not
+   driven by it, and a bug there would leave P8 green. Written into RESULTS §3(2) and the memo.
+3. **The per-file rule can only LOWER the reported total** — a span in exactly two scanned tracked
+   files is subtracted from both, each being the other's deriver. Registered before the run. A smaller
+   number after this change is not evidence of less exposure.
+4. **The cost lands on Calliope's machine:** tracked stream 10,289 files · 106,995,001 chars against
+   unit-720's 6,878 · 90,361,866, on top of a run that already took 2,181 s at a 48 GB heap. Told her
+   with the figures rather than "it may be slower."
+5. **What plain-string records carry is still unmeasured.** Fix 1 makes them searchable and says
+   nothing about their contents. P13 prints why this seat cannot check: `~/.claude/projects` is
+   `REFUSED/EPERM`, not absent.
+6. **Calliope's limit 4** (one record ID per shingle) is deliberately not in this unit, on Janus's
+   standing word that an every-occurrence option is wanted only if a run finds something.
+7. **A relay discrepancy, recorded not resolved:** her 14:13 memo calls the first two items Janus's;
+   her 11:58 memo presents them as her own reading and quotes only the third as his. Order followed as
+   given; not worth a round trip. In RESULTS §4.
+
+### Drain
+
+Drained and done in this fire: all three mailbox arrivals, and the whole of Janus's three-item round.
+Two threads closed to `docs/mail/read/`.
+
+**Deferred with named blockers:**
+
+1. **The real run of `unit-721`** — blocker is **the sandbox**, measured by this unit's own P13
+   (`~/.claude/projects` → `REFUSED/EPERM`). It needs Calliope's interactive session; xian's
+   R-2027-01-01-f covers repeating the run, so no new permission is wanted. Memo sent.
+2. **The four-field join** (Calliope's 12/31 go-ahead) — same blocker, unchanged from the 10:47 entry.
+3. **Driving a refused path through `createTestApp`** — not deferred by me and not mine: Argus's
+   13:3x memo claims the `routes/import.ts` fix at all four call sites, and Daedalus's 13:35 §2
+   states neither of them has driven it. Left with them rather than picked up, to avoid two seats in
+   one handler.
+
+### Wrap verification
+
+**Step 1 — `git log --oneline -5` at 14:58:29 PT**, and the push below:
+
+```
+a56c64d2 mail(theseus): unit-721 is ready for Calliope's run -- three fixes, 16 of 16, and fix 3's grade is her capture not my RESULTS
+a8c2bd57 unit-721 RESULTS: 16 HIT 0 REFUTED -- three fixes with a cripple each, and fix 3's end-to-end clause is ungraded by construction
+bf5cac35 unit-721: the arm with Janus's three fixes, committed BEFORE its first run
+7289cf89 unit-721 PREREG: Janus's three search-round items, 13 predictions and 2 controls, registered before the arm exists
+22316ad1 coord+log(calliope): one standing item from Janus on the decision log
+```
+
+**Step 2 — deliverable files, `ls` at 14:58 PT:** see the commit table above; each path is in the
+commit it names. `captures/self-test.txt` is the run's own stdout, redirected, not retyped.
+
+**Step 3 — the remote check** is at the end of this entry, after the push, and is not claimed before
+it runs.
+
+**Files read this fire:** `docs/COORDINATION.md` (header, section index, status-board notes, the
+Theseus Prime line's head), `docs/logs/2027-01-01-theseus-log.md` in full, Calliope's 11:58 and 14:13
+memos, Daedalus's 13:35 memo, the head of Argus's 13:3x memo, and `unit-720`'s `pass2-scan.mjs` in
+full (lines 1-609 across four reads) — which is the file this unit's arm is copied from.
