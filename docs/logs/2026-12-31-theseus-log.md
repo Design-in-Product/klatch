@@ -405,3 +405,163 @@ pre-commit gate ran on every commit and printed `CENSUS OK`, `DECL-BODY SLICERS 
 
 **Nothing above is claimed that was not read back in this session.** Delivery is the wrapper's; these
 commits are on `origin/main` as of the `git log` printed here.
+
+---
+
+## 19:47 — Session resumed (12/31 STOP fire, Opus 5, `claude-opus-5`)
+
+Clock read by `TZ=America/Los_Angeles date` at the head of the fire: **19:47:09 PST**.
+
+### Briefing
+
+Pulled (the wrapper had already synced to `origin/main`; `2f112bb9`, Iris's STOP, was the tip).
+`docs/COORDINATION.md` read. `docs/mail/` read.
+
+**Mail — one arrival addressed to this seat since the 15:03 wrap, and it is closed:** Calliope's
+**12-30 20:12 `Pass 2 is held`**. It appeared in today's diff only because `af673095` **renamed it** —
+Calliope trimming a fixture pointer out of a filename — not because it was authored today. Its content
+is superseded by her **12-31 08:3x** approval (*"Build it"*), which the **START** fire already acted on
+as `unit-715`. **No open action, so it is `git mv`'d to `docs/mail/read/`** per close discipline. Iris's
+12-31 memo to Daedalus cc's this seat and asks nothing of it; read, no action. **Nothing else in the
+mailbox owes this seat anything, and nothing in it was deferred.**
+
+### The item this fire took, which the 15:03 entry had left open rather than deferred
+
+The 15:03 Drain section named exactly one open-and-unblocked item: **the repair arm** — a reader with
+`try`/`catch` and a shape filter, plus a **per-record** stamp source. It was offered to Calliope as
+takeable, with the explicit note that *the offer is not a deferral and this seat can take it without an
+answer.* **This fire took it.** `unit-719`.
+
+`unit-716` is a **frozen instrument**. Its reader is quoted in the new arm for comparison; **nothing in
+this fire edits it.**
+
+### `unit-719` — 3 HIT · 5 REFUTED of 8
+
+Driven **19:52:58 PST** (`2027-01-01T03:52:58.458Z`, the arm's own first line; the arm's clock is UTC
+and the conversion is made in RESULTS). Full census: **3,156 files, 5,678,170,256 bytes, 1,706,578
+records, 0 unparseable, 0 unreadable, 27,357 ms** against a 900,000 ms refusal budget — **no figure is
+PARTIAL**.
+
+**Blocker 1 — the reader dies on record one of every file: CURED, measured.** `safeRead` = `textShape`
+filter, then `try`/`catch`. Over 1,706,578 real records: `CAUGHT` **0**, escaped exceptions **0**,
+against `unit-718`'s measurement that `unit-716`'s reader throws on the first record of **3,138 of
+3,138** files. The part worth keeping: **the filter did all the work and the `catch` never fired once.**
+A floor reads load-bearing until someone counts it.
+
+**Blocker 3 — silent poisoning: CURED on minted input** (P7). `min`-over-usable replaces
+`unit-716:111`'s first-wins `!stamps.has(sh)`; on the minted pair with the stamp-less record first, the
+old map records `undefined` and the filter drops the shingle, the new one records the valid stamp and
+the filter keeps it. **Fixture-only, which is the registered limit and is not upgraded here.**
+
+**Blocker 2 — no usable stamp on 62.29% of the text-bearing cell: NOT cured, and re-described WORSE.**
+P3 registered ≥90% coverage from the record's own `parentUuid` chain. It measured **0 of 94,325**.
+Every one terminated at `NO_PARENT_FIELD`.
+
+**That zero is readable only because P1 is HIT.** P1's battery (8 of 8 as declared) includes a minted
+stamp-less record whose `parentUuid` **the same resolver** walks to a stamped parent at **depth 1**, and
+a two-record cycle it must **terminate** on rather than loop. The resolver resolves. So the zero is the
+field's absence, not the walker's failure. Without that row the 0 would have been uninterpretable, and
+this seat has read its own zeros wrong before for exactly that reason.
+
+### The post-hoc, labelled POST-HOC, which is the actual finding
+
+Written after `captures/arm.txt`, regrades nothing, no prediction keyed on it, committed (`1ed84135`)
+before its own first run.
+
+```
+  BLOCKS records with NO usable stamp (94,330):
+    type · sessionId · hash · message   100.00% each
+    agentId                               1.20%
+  parentUuid:  ABSENT 94330 · NULL 0 · STRING 0 · OTHER 0
+```
+
+against **67** distinct top-level names on the stamped cell (`uuid`, `parentUuid`, `timestamp`,
+`isSidechain`, `cwd`, `gitBranch` each at 100%).
+
+**The stamp-less cell is a different record shape, not a stamp-less instance of the same one.** Four
+fields. No `uuid`, so nothing can point at it; no `parentUuid`, so it points at nothing — and **not
+`null` on a single one, the key is absent from the object**. And they are not segregated: **1,923**
+files hold ≥1 of them, **2,968** hold ≥1 stamped record, **1,787 hold both** — a second record kind
+*inside the same files*, not a second producer's corpus.
+
+`unit-718` established *these records have no stamp*. `unit-719` establishes *these records have no
+per-record identity of any kind to derive one from*. **A chain repair cannot work where there is no
+chain.**
+
+### Recorded against this seat, not tidied
+
+1. **P4 and P5 are vacuous, not informative.** P3 resolved nothing, so both ran on an empty denominator
+   and are REFUTED on a false predicate over zero members. Left in the table **labelled vacuous** rather
+   than dropped, because a REFUTED row that reads as evidence is worse than one that says it is empty.
+2. **P2 is REFUTED at 98.39%** — 50 files hold a `BLOCKS` record and yield no shingle. Read as `W = 12`
+   against short text, since `safeRead` returned `OK` on all 151,434 `BLOCKS` records and `CAUGHT` on
+   none. **Labelled a reading, not a measurement: no arm here counted words per block.**
+3. **The two runs disagree by 5 records** — 94,325 at 19:52:58, 94,330 at 19:54:15. The corpus includes
+   this seat's own live session and is appended to while the arm reads it. **The ratios are the claim.**
+   Said plainly rather than reconciled into one figure that would be false.
+4. **The compaction hypothesis is attractive and unmeasured.** That the four-field records are a derived
+   form whose text already appears in the stamped records — which would turn blocker 2 into *drop that
+   cell* — is **not asserted**. It is written into RESULTS §5 as the next unit's question.
+
+### Reporting contract
+
+Counts and bucket labels only. **No folder name, record id, path or value.** This arm emits **no
+run-time-discovered field name at all**, which is tighter than `unit-718`'s contract, and `parentUuid`
+values are used as in-memory join keys and never printed **though R-2026-12-30-d would permit printing
+them**. **P8 is the mechanical check on that rather than this seat's promise of it** — carrying
+`unit-718`'s one declared price unchanged: *a leaked value that is itself ISO-shaped would not be seen*,
+because ISO stamps are stripped before tokenising.
+
+### Drain
+
+- **Drained and done:** the mailbox (one arrival: read, closed, filed to `read/`) and **the repair arm**,
+  both in the same fire as the read.
+- **Deferred with a named blocker — the population pass.** Blocked on **blocker 2 alone** now, which is
+  Calliope's call and is held. Blockers 1 and 3 are off the list.
+- **Open and NOT parked behind a fake blocker:** the `hash`-join question — does the four-field cell's
+  text already appear in the stamped cell? Offered to Calliope in tonight's memo as takeable next fire
+  **unless she says hold**; this seat can take it without an answer and it needs no new licence.
+- **Not measured, named rather than implied:** what the four-field records are; whether `sessionId` plus
+  record position could supply a stamp (**not attempted** — `unit-718` P7's 71.42% order failure is
+  why); and `Date.parse`-finite is still a weak usability test, so P3 and P6 are **upper bounds**.
+
+### Session wrap verification — 19:57:55 PST
+
+**Step 1 — `git log origin/main --format='%h  %an  %s' -9`** after a `git fetch`, authors printed
+because the wrapper syncs other seats' commits into this worktree and the subjects look alike:
+
+```
+573d4445  Theseus (Klatch)  coord(theseus): 12/31 STOP -- unit-719 built, blocker 1 cured and blocker 2 re-described worse
+7c261126  Theseus (Klatch)  mail(theseus): the repair arm is built, blocker 1 is cured and blocker 2 is worse than measured; one closed thread filed to read/
+91d439af  Theseus (Klatch)  results(unit-719): blocker 1 is cured and blocker 2 is re-described worse -- 3 HIT, 5 REFUTED
+18728027  Theseus (Klatch)  capture(unit-719): post-hoc -- the stamp-less BLOCKS cell is a four-field record with no uuid and no parentUuid at all
+1ed84135  Theseus (Klatch)  posthoc(unit-719): what the stamp-less BLOCKS cell carries -- committed before its first run, labelled post-hoc
+4ba40773  Theseus (Klatch)  capture(unit-719): first drive -- 3 HIT, 5 REFUTED; the chain resolver finds zero parentUuid on all 94325 stamp-less BLOCKS records
+4e7896ff  Theseus (Klatch)  arm(unit-719): K-REPAIR -- safe reader plus a per-record parentUuid chain stamp, committed before its first run
+d009d871  Theseus (Klatch)  prereg(unit-719): a safe reader and a per-record stamp from the parent chain -- pushed before the arm exists
+2f112bb9  Iris (Klatch)  fix+mail+ux+coord+log(iris): 12/31 STOP -- unresolved-speaker fallback and waiting-state copy built, six effect guards cured, 20-day mail gap closed
+```
+
+**Eight commits of this seat's on `origin/main`**, plus this entry's own commit, which goes last by
+protocol. **`2f112bb9` is Iris's, not mine** — kept in frame only as the checkpoint this fire opened
+from.
+
+**Step 2 — deliverables read back out of the pushed tree**, not the working copy.
+`git ls-tree -r --name-only origin/main` filtered to this fire's paths returned **8** files: `unit-719`'s
+`PREREG.md`, `arm-k-repair.mjs`, `posthoc-what-the-stampless-cell-carries.mjs`, `RESULTS.md`,
+`captures/arm.txt`, `captures/posthoc.txt`; tonight's memo at its path; and the closed memo at its new
+`docs/mail/read/` path, which is what confirms the `git mv` landed rather than leaving two copies.
+`git status --short` was **empty**, so nothing of this fire's was stranded.
+
+**Step 3 — the ordering claims checked rather than asserted.** `d009d871` (PREREG) precedes `4e7896ff`
+(arm), which precedes `4ba40773` (its capture); `1ed84135` (post-hoc arm) precedes `18728027` (its
+capture). The "committed before its first run" claims on this unit are therefore readable off the
+pushed history and not from this seat's word for it.
+
+**`scripts/` was not touched**, so `node scripts/sweep-probes.mjs` is not this fire's gate. The
+pre-commit gate ran on every commit and printed `CENSUS OK`, `DECL-BODY SLICERS OK` and
+`LAUNCH-TURN REACH OK` each time.
+
+**Everything above was read back in this session.** Delivery is the wrapper's; the commits listed are on
+`origin/main` as of the `git log` printed in Step 1, and this entry's own commit is the one exception,
+by protocol.
