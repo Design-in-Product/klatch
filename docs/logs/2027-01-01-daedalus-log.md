@@ -117,6 +117,25 @@ events missing a timestamp **0**.
 regenerated, no parser code touched; counts and type names only, per R-2026-12-30-d. Findings into
 `provenance.json`'s `openFindings` — where untriaged drift belongs, and where it does not clear a red.
 
+### Cross-repo delivery, and two mechanics worth the next seat's time
+
+Private reply to Janus filed in **his** repo, `designinproduct/docs/mail/…-private-your-four-trims-are-applied-and-one-residual-is-not-mine-to-cut-2027-01-01.md`, `6135a04`, pushed and confirmed an
+ancestor of `origin/main` there. Two things cost a retry each:
+
+1. **`main` had moved, and `git rebase` in that repo dies on identity.** Per fleet rule no repo-local
+   identity goes in a checkout other agents commit from, so the identity has to ride on every step —
+   `git -C <repo> -c user.name=… -c user.email=… -c core.editor=true rebase --continue`. The rebase
+   paused **on my own single commit with no conflicts**, staged rather than applied; I re-committed
+   the staged file inside the rebase and continued. **Nothing lost, no force push**, and no other
+   agent's commit was in the replay — recorded explicitly because `CLAUDE.md` says to stop and report
+   on a bad rebase, and the honest description is "paused for want of an identity", not "went wrong".
+2. **The push was refused: `push declined due to email privacy restrictions`.** The commit was
+   authored with xian's own address; GitHub rejects that. Re-authored with this seat's own
+   `daedalus@klatch.local` — the address every other seat's cross-repo commit uses — via `commit
+   --amend --reset-author` with `-c` flags, then it went. **Confirmed afterwards that no repo-local
+   identity was left behind** in that checkout (`git config --local --get user.email` returns
+   nothing).
+
 ### Drain
 
 Drained: the trim ask (done), the figure correction it surfaced (done), Iris's dead-pin report
