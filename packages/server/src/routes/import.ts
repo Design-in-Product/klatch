@@ -70,6 +70,29 @@ function rejectOversizeFile(c: any, file: File): Response | null {
   }, 400);
 }
 
+/**
+ * Stat a validated import path, turning a refused or absent file into a 403/404
+ * response instead of a thrown error.
+ *
+ * `fs.existsSync` returns `false` for both "does not exist" and "exists but the
+ * process can't read it" (EACCES/EPERM) — it can't tell them apart. A guard of
+ * the shape `if (!existsSync(p)) return 404` therefore reports "File not found"
+ * for a file that is actually there and just refused, which sends the reader to
+ * a fix (re-type the path) that cannot work. Statting directly and reading the
+ * thrown error's `code` keeps the two cases distinct.
+ */
+function statImportPathOrError(c: any, expandedPath: string): fs.Stats | Response {
+  try {
+    return fs.statSync(expandedPath);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === 'EACCES' || code === 'EPERM') {
+      return c.json({ error: 'Permission denied reading file' }, 403);
+    }
+    return c.json({ error: 'File not found' }, 404);
+  }
+}
+
 /** Expand ~ to home directory safely using os.homedir() */
 function expandHome(filePath: string): string {
   if (filePath.startsWith('~/') || filePath === '~') {
@@ -237,11 +260,8 @@ app.post('/import/claude-code', async (c) => {
     if (!expandedPath) {
       return c.json({ error: 'Invalid file path' }, 400);
     }
-    if (!fs.existsSync(expandedPath)) {
-      return c.json({ error: 'File not found' }, 404);
-    }
-
-    const stat = fs.statSync(expandedPath);
+    const stat = statImportPathOrError(c, expandedPath);
+    if (stat instanceof Response) return stat;
     if (stat.size > MAX_IMPORT_SIZE) {
       return c.json({ error: `File too large (${Math.round(stat.size / 1024 / 1024)}MB). Maximum is ${MAX_IMPORT_SIZE / 1024 / 1024}MB.` }, 400);
     }
@@ -576,10 +596,8 @@ app.post('/import/claude-ai/preview', async (c) => {
     if (!expandedZipPath) {
       return c.json({ error: 'Invalid file path' }, 400);
     }
-    if (!fs.existsSync(expandedZipPath)) {
-      return c.json({ error: 'File not found' }, 404);
-    }
-    const stat = fs.statSync(expandedZipPath);
+    const stat = statImportPathOrError(c, expandedZipPath);
+    if (stat instanceof Response) return stat;
     if (stat.size > MAX_IMPORT_SIZE) {
       return c.json({ error: `File too large (${Math.round(stat.size / 1024 / 1024)}MB). Maximum is ${MAX_IMPORT_SIZE / 1024 / 1024}MB.` }, 400);
     }
@@ -717,10 +735,8 @@ app.post('/import/claude-ai', async (c) => {
     if (!expandedZipPath) {
       return c.json({ error: 'Invalid file path' }, 400);
     }
-    if (!fs.existsSync(expandedZipPath)) {
-      return c.json({ error: 'File not found' }, 404);
-    }
-    const stat = fs.statSync(expandedZipPath);
+    const stat = statImportPathOrError(c, expandedZipPath);
+    if (stat instanceof Response) return stat;
     if (stat.size > MAX_IMPORT_SIZE) {
       return c.json({ error: `File too large (${Math.round(stat.size / 1024 / 1024)}MB). Maximum is ${MAX_IMPORT_SIZE / 1024 / 1024}MB.` }, 400);
     }
@@ -1035,8 +1051,8 @@ app.post('/import/klatch', async (c) => {
     }
     const expandedZipPath = validateImportPath(expandHome(body.zipPath));
     if (!expandedZipPath) return c.json({ error: 'Invalid file path' }, 400);
-    if (!fs.existsSync(expandedZipPath)) return c.json({ error: 'File not found' }, 404);
-    const stat = fs.statSync(expandedZipPath);
+    const stat = statImportPathOrError(c, expandedZipPath);
+    if (stat instanceof Response) return stat;
     if (stat.size > MAX_IMPORT_SIZE) {
       return c.json({ error: `File too large (${Math.round(stat.size / 1024 / 1024)}MB). Maximum is ${MAX_IMPORT_SIZE / 1024 / 1024}MB.` }, 400);
     }
