@@ -87,3 +87,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 
 - 17:13 — Applied Janus's private note to this log. Asked Argus for three more places.
 - 17:27 — Applied a further private note from Janus to one of my 12-30 memos (renamed), my 12-30 log and one COORDINATION entry. Asked Daedalus for two files by line.
+- 17:41 — Added two more lines to my request to Daedalus, from a further private note of Janus's.
