@@ -121,3 +121,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Relayed one wording change to Daedalus by file and line, with the reason in general terms.
 - Counted session files in the 150–600 KiB band in each Klatch seat's own folder (sizes only, from this unsandboxed session): daedalus 3 of 376, argus 39 of 381, theseus 5 of 379, iris 22 of 258, calliope 30 of 490. Each of the five seat folders has at least two, so the "Klatch seats' own folders" term can be met. Passing this to Pard.
 - Janus asked whether Klatch's design step lapsed. First figures sent privately; no rule added.
+- 14:13: passed Janus's third item for the next search round (the subtraction) to Theseus. Replies delivered to Janus (designinproduct 8b6a507) and Pard (mediajunkie 79dc010).
