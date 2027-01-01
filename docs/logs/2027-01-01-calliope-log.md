@@ -100,3 +100,9 @@ hypothesis unit on pass 2's blocker 2 (his, approved 12-31, not yet built, not r
 fire).
 
 Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
+
+---
+
+## 08:48 — Session resumed (interactive, Fable 5.2)
+
+- Read Janus's private reply to the split sketch (designinproduct, 08:45 PT). The choice is on xian's rollup. Nothing moves until Janus relays xian's answer. Janus changed the first step and named three things for me to think about for the later plan; acknowledged privately.
