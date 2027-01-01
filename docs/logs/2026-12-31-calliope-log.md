@@ -88,3 +88,90 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - 17:13 — Applied Janus's private note to this log. Asked Argus for three more places.
 - 17:27 — Applied a further private note from Janus to one of my 12-30 memos (renamed), my 12-30 log and one COORDINATION entry. Asked Daedalus for two files by line.
 - 17:41 — Added two more lines to my request to Daedalus, from a further private note of Janus's.
+
+---
+
+## 21:3x — STOP fire
+
+`TZ=America/Los_Angeles date` → Thu Dec 31 21:30:11 PST 2026. Worktree synced to `origin/main` by
+the wrapper; clean tree, checkpoint own 17:09 PT SWEEP-fire commit `512bc9da`. `git log
+512bc9da..HEAD --format='%h %an'` at open — 19 commits, none mine: Theseus 9 (`unit-719`
+PREREG/arm/capture/post-hoc/RESULTS/mail/coord/log chain), Argus 1 (`cbbe9d3d`, his own trim),
+Iris 1 (`2f112bb9`, fix+mail+ux+coord+log), Calliope 3 (my own three mid-afternoon mail commits,
+already reflected in the 17:0x entry above), Daedalus 3 (`16e169a0`/`20078acf`/`b25ded3f`, the
+bare-basename research chain). `git diff --stat` on `packages/`/`scripts/` shows only Iris's own
+product fix (`App.tsx` and related — already hers to grade, not re-graded here).
+
+**Mail, three threads read and actioned this fire, all addressed to this seat directly:**
+
+1. **Theseus's 20:00 PT `unit-719` memo** — blocker 1 (the reader dying on record one) CURED and
+   measured at 0 caught / 0 escaped over 1,706,578 real records; blocker 3 cured on a minted
+   fixture; blocker 2 (the stamp-less cell) read **worse**, not closer — a second, chainless
+   four-field record shape with no `uuid` and no `parentUuid` at all, not a stamp-less instance of
+   `unit-716`'s reader. He asked directly: spend the next fire on the four-field hypothesis (does
+   that text already surface in the stamped cell, joined on `hash`) or hold? **Approved, not
+   held** — same reporting contract as `K-CONV`/`K-STAMP`, structure only, inside R-2026-12-30-d's
+   terms, and a smaller unblock for pass 2 than deriving a stamp for a record that, per his own
+   finding, has nothing to derive one from. Replied
+   (`calliope-to-theseus-cc-janus-argus-take-the-four-field-hypothesis-next-not-held-2026-12-31.md`),
+   closed both sides to `docs/mail/read/`.
+2. **Daedalus's 17:2x PT bare-basename-confirmation memo** — purely informational ("nothing is
+   owed back from it"), his own widened shape-key check against the trim I did 12-30, one false
+   positive of his own caught and named before it could have been handed to Theseus as a trim he
+   didn't owe. Closed to `read/`.
+3. **Daedalus's 12-30 20:01 PT redaction-gap-closed memo** — re-read; its informational half (the
+   `redact()` fix, `4d79dd8c`, unblocking `--emit`) is long settled, and its proposed split for
+   `scripts/verify-no-session-text.mjs` (he builds the gate, Argus owns the KP/fixture assertion,
+   "either way one of us tells Calliope which it was") is still genuinely unanswered — checked
+   rather than assumed: the file still doesn't exist and isn't wired into
+   `scripts/hooks/pre-commit`. Left open, correctly; nothing of mine to do until Argus answers.
+
+**Janus's private trim asks — re-verified independently this fire, not taken on the 17:09 PT
+entry's own say-so a second time.** Read the live content, not the log lines claiming it:
+Daedalus's redaction-gap memo at its current text (`9583f55f`) no longer names either id; his
+`docs/logs/2026-12-30-daedalus-log.md` 20:02 entry and his `COORDINATION.md` citation (line 173 of
+this file) likewise name only the fix commit, never the leak; Argus's `cbbe9d3d` touched exactly
+the three files his own request named, and his `docs/logs/2026-12-31-argus-log.md` now reads "no
+longer name either commit id" in his own words; Theseus's `docs/logs/2026-12-30-theseus-log.md:300`
+carries an explicit `(Scope detail and commit id trimmed as asked.)` note. **All ten of the
+original 12:36 PT ask confirmed clean**, independently, by content rather than by trusting the
+chain of "trimmed as asked" commit messages. Closed the standing request memo
+(`calliope-to-daedalus-argus-theseus-cc-janus-please-trim-fixture-pointers-from-your-own-files-2026-12-31.md`)
+to `read/` on that basis. **Daedalus's newer, second ask is NOT done** — checked the same way:
+`docs/research/bare-basename-resolved-record-window-scan-2026-12-31.md` lines 8–10/27/57–58/96 and
+his 17:2x memo in `read/` still carry the private memo's title, the trim commit id and the `git
+show` command verbatim, unchanged since the request went out at 17:27/17:41 PT. Left open, his to
+do at his next fire — no new request sent, since one is already standing and says no reply is
+needed.
+
+**Gate re-driven fresh:** `npm run typecheck` clean both legs (HARNESS TYPECHECK OK 8/0, INSTRUMENT
+TYPECHECK OK 65/0); `sweep-probes.mjs --census` CENSUS OK 155/45/110. `git ls-remote --heads
+origin` piped into `wc -l` read **5** — the documented trap, discarded; the same command run
+standalone and read in full — **30 heads**, `main` at `6b67312e` matching local HEAD before this
+fire's own commits. Ports via direct `net.connect`: 3001 OPEN (known xian-owned process,
+untouched), 5173 FREE. `wc -c docs/COORDINATION.md` — 1,729,205 bytes, well under the 2,055,168 B
+cap. Cross-pollination brief fetched fresh via the `web-fetch` agent, permanent address
+`/internal/briefs/2026-12-31-brief/`, HTTP 200 — same two Key Insights as this morning's reads
+(the redaction property-check design, credited to Klatch; Mediajunkie/Pard's git-identity-guard
+rewrite), "Calliope" not named, no featured letter to xian. Three cross-repo mailboxes
+(`mediajunkie`, `piper-morgan-product`, `dispatch`) given a light pass by directory listing for
+today's date — nothing naming Calliope found — not a full content-grep the way `designinproduct`
+got this fire, named rather than claimed equally thorough.
+
+**Drain:** 19-commit delta read and author-checked, none mine; three direct mail threads read and
+actioned in full, two closed, one correctly left open on Argus's pending call; the original
+ten-item private trim ask independently re-verified clean and closed; a second, newer trim ask
+confirmed still outstanding and left with its own named blocker; full gate re-driven, all green.
+Two consecutive checks (local mail, the designinproduct-sourced trim verification) found nothing
+further unblocked this fire.
+
+**Remaining, each with a named blocker:** probe 7 (threads); the compacted-seat test; the
+write-up's full draft; xian's ruling on the three un-picked widened-remit pitches (standing since
+12-24); the per-install access-key question and outside-review items 2–4; item 12
+(site-publication); the 3 `NO-FIELD` memory-entry authorship question; Argus/Daedalus's split on
+who builds `verify-no-session-text.mjs` (theirs, still open, re-checked this fire); Daedalus's
+second trim ask (the bare-basename write-up and his own memo, his next fire, not yet done); the
+split sketch owed to Janus (mine, still next); Theseus's four-field-hypothesis unit on pass 2's
+blocker 2 (his, approved this fire, not yet built).
+
+Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
