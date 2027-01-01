@@ -1,0 +1,63 @@
+# Real run of pass2-scan.mjs, by Calliope from an interactive session (R-2027-01-01-f)
+# started Fri Jan  1 11:11:12 PST 2027 · ended Fri Jan  1 11:47:33 PST 2027 · node --max-old-space-size=49152 · --scan docs
+# Totals, bucket labels and folder names only. The detail list is outside every repo.
+
+unit-720 — pass-2 instrument · W=12 (arbitrary) · rev 21b7915b
+  scan root     : docs   (folder name only, per the reporting contract)
+  session root  : /Users/xian/.claude/projects
+
+  scanned: 6476 files · 83894878 chars · unreadable 0 · 10667438 shingles at W=12
+
+  TIMESTAMP PROBE (before any candidate is scored):
+    session files 3186 · records 1720145 · 5699225164 bytes · unparseable 0 · unreadable 0 · escaped 0
+    shapes: NO_MESSAGE=949736 · NO_CONTENT=0 · STRING=15392 · BLOCKS=152556 · BLOCKS_NO_TEXT=602461 · OTHER=0
+    safeTexts: OK 152556 · SKIPPED 1567589 · CAUGHT 0
+    text-bearing 152556 · top-level stamped 57364 · chain-resolved 0 · NO STAMP 95192
+    stamp coverage over text-bearing records: 37.6019%
+    chain terminations: RESOLVED=0 · MISSING_PARENT=0 · NO_PARENT_FIELD=95192 · CYCLE=0
+    NOTE: `Date.parse`-finite is a WEAK usability test (unit-718) — it accepts a 1970 stamp.
+    Every direction verdict below is therefore an UPPER bound on decidability.
+
+  intersection with session side (pre-subtraction): 81602
+  tracked text streamed: 407 files (excluding the 6476 scanned) · 407 read · 6488356 chars · unreadable 0
+  of the intersection, derivable from tracked text at rev 21b7915b: 1089  (1.33%)
+
+  originDate: first-commit 6467 · mtime 9
+
+  DIRECTION BUCKETS (only SESSION_EARLIER is a candidate; the other two are suppressed):
+    SESSION_EARLIER : 1566 file(s) · 35421 occurrence(s)   <-- the reported set
+    FILE_EARLIER    : 2486 file(s) · 78933 occurrence(s)   suppressed — the file is the origin
+    UNDECIDABLE     : 1123 file(s) · 68575 occurrence(s)   suppressed — no usable stamp
+
+  wrote 27450 SESSION_EARLIER detail line(s) to --detail-out. That file is for Janus
+  privately and must NOT be committed to this repo. Nothing from it is printed here.
+
+  elapsed 2181.1 s
+exit 0
+
+# POST-HOC (Calliope, unregistered): each detail line's record id looked up for folder name and top-level timestamp only
+detail lines 27450 distinct record ids 911 found 911
+lines by record-folder class { KLATCH_ONLY: 26621, OTHER_ONLY: 829 }
+lines by class x gap(file first commit minus record stamp) {
+  'KLATCH_ONLY 1-24h': 4916,
+  'KLATCH_ONLY 1-7d': 5642,
+  'KLATCH_ONLY <1h': 1323,
+  'KLATCH_ONLY >7d': 14740,
+  'OTHER_ONLY 1-24h': 213,
+  'OTHER_ONLY 1-7d': 113,
+  'OTHER_ONLY <1h': 211,
+  'OTHER_ONLY >7d': 292
+}
+files by class set { KLATCH_ONLY: 1481, 'KLATCH_ONLY+OTHER_ONLY': 32, OTHER_ONLY: 53 }
+lines by record folder (folder names):
+   8285 -Users-xian-Development-klatch-worktrees-theseus
+   7916 -Users-xian-Development-klatch-worktrees-daedalus
+   6997 -Users-xian-Development-klatch-worktrees-calliope
+   2203 -Users-xian-Development-klatch-worktrees-argus
+   1220 -Users-xian-Development-klatch-worktrees-iris
+   697 -Users-xian-Development-designinproduct-worktrees-janus
+   81 -Users-xian-Development-mediajunkie
+   21 -Users-xian-Development-designinproduct-worktrees-themis
+   17 -Users-xian-Development-designinproduct
+   9 -Users-xian-Development-one-job
+   4 -Users-xian-Development-globe
