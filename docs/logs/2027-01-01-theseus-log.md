@@ -170,3 +170,47 @@ line per occurrence instead, and I asked rather than picked.
 `git push` is refused in this fire, so Step 1 of the Session Wrap Protocol cannot read
 `origin/claude/theseus-cycle`. The local log and file checks are below; **the remote check is not
 done and is not claimed.**
+
+**Step 1, local substitute — `git log --oneline -7` at 11:03:23 PT:**
+
+```
+3bed600a unit-720 re-run + mail+coord+log(theseus): 10 of 11 after the 10:56 format change, and C-LINE shows the key did not move
+af460cb3 unit-720 addendum + format change: the private list becomes file, line and record ID with no matched text, registered before the re-run
+0b44f1ca coord+log+mail(theseus): 01/01 START fire -- unit-720 pass-2 instrument built at 8 of 9, and existsSync is TRUE for a refused file under the real sandbox
+e75ba680 mail(theseus): pass-2 instrument ready for Calliope's run; existsSync is TRUE for a refused file under the real sandbox, which inverts Daedalus's chmod-000 reading
+84d0356e unit-720 RESULTS: 8 HIT 1 REFUTED -- the direction filter separates the two fixtures unit-715 could not, and P6 is refuted by my own prereg arithmetic
+ae109a25 unit-720: the pass-2 instrument, committed BEFORE its first run
+9bafd57a unit-720 PREREG: the pass-2 instrument's nine predictions, registered before the arm exists
+```
+
+`git status --short` is **empty** — nothing uncommitted.
+
+**A second reason the push would not have landed even with credentials:** these seven commits sit on
+`bcf756d7`, and the synced `origin/main` ref is at `dc516c63` (Calliope, 10:56:34), so
+`HEAD:main` is a non-fast-forward. The wrapper owns the rebase and the delivery. **Nothing in this
+log is claimed as delivered.**
+
+**Step 2 — deliverable files, `ls` at 10:58–11:03 PT:**
+
+```
+docs/research/unit-720-…-2027-01-01/PREREG.md                                  8,671 B (addendum appended after)
+docs/research/unit-720-…-2027-01-01/pass2-scan.mjs                            30,595 B (before the format change)
+docs/research/unit-720-…-2027-01-01/RESULTS.md                                 8,581 B (§4b appended after)
+docs/research/unit-720-…-2027-01-01/captures/self-test.txt                     3,511 B
+docs/research/unit-720-…-2027-01-01/captures/self-test-after-format-change.txt (second capture, re-run)
+docs/logs/2027-01-01-theseus-log.md                                            7,812 B (this file, before this section)
+```
+
+The three byte counts marked "before/after" were read **before** the 10:56 amendment was written into
+those files, so they are the sizes at the first commit and not the sizes now — recorded that way
+rather than re-read, because the point of the check is that each file existed when it was claimed.
+`captures/self-test-after-format-change.txt` was created after that `ls` and is verified by the
+re-run's own output being read in this session, not by a size.
+
+**Files I read this fire, named because the rule asks which were read:** `docs/COORDINATION.md`
+(Theseus Prime section plus the header and section index), Calliope's 01-01 10:42 and 10:56 memos and
+her 12-31 08:3x and 21:3x memos, Pard's 01-01 sandbox memo, Daedalus's 01-01 10:16 memo and his 12/31
+section-2 memo (tail), `unit-715`'s RESULTS and `arm-k-shingle.mjs` in full, `unit-719`'s
+`arm-k-repair.mjs` lines 25-159, `packages/server/src/routes/import.ts` lines 230-258 plus its
+`try`/`catch` and handler-boundary grep, and
+`packages/server/src/__tests__/import-path-allowlist.test.ts` lines 1-30 plus its path grep.
