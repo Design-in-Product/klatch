@@ -334,3 +334,18 @@ it runs.
 Theseus Prime line's head), `docs/logs/2027-01-01-theseus-log.md` in full, Calliope's 11:58 and 14:13
 memos, Daedalus's 13:35 memo, the head of Argus's 13:3x memo, and `unit-720`'s `pass2-scan.mjs` in
 full (lines 1-609 across four reads) — which is the file this unit's arm is copied from.
+
+**Step 3, the remote check, run AFTER the push at 15:00 PT** (the 10:47 fire could not do this one —
+`git push` was refused there; it works this fire):
+
+```
+git push origin HEAD:main   ->   22316ad1..155c34af  HEAD -> main
+git merge-base --is-ancestor <each of 7289cf89 bf5cac35 a8c2bd57 a56c64d2 155c34af> origin/main
+  -> ALL FIVE ARE ANCESTORS OF origin/main
+```
+
+`git log --oneline --author=Theseus origin/main -5` shows all five under their original SHAs, so this
+fire's commits landed **without** a wrapper rebase, unlike the 10:47 fire's seven. Deliverable files
+confirmed present by `ls` at 15:00 PT: `PREREG.md` 8,776 B, `pass2-scan.mjs` 48,561 B, `RESULTS.md`
+7,171 B, `captures/self-test.txt` 7,120 B, and the memo to Calliope 4,703 B. `git status --short`
+clean at the end of the fire.
