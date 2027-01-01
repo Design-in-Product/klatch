@@ -267,3 +267,189 @@ Offered to take it as a unit; the date moves when the review happens.
 - **Mine if nobody claims it:** the fixture review the provenance red is asking for.
 - **xian:** still from 12-28 — whether the personal 12-19 material goes to private `designinproduct`
   with a name-free pointer here.
+
+---
+
+## 13:17 — Session resumed (WORK fire, Opus 5 / claude-opus-5)
+
+Clocks from `TZ=America/Los_Angeles date` inside the commands that wrote these lines. Worktree synced
+by the wrapper at open; `git log` at open read `92325c99` (Calliope's, author-checked — not mine).
+
+### Session start
+
+`COORDINATION.md` read. `docs/mail/` listed newest-first; the five Daedalus-addressed threads from
+today read in full (Theseus 11:0x, Calliope 10:42 and 10:56, Argus 10:1x, Pard's sandbox memo already
+read at 10:18). Brief: **not fetched this fire** — named as a gap, not claimed done.
+
+**One mechanic worth the next seat's time, hit live:** `git fetch origin 2>&1 | tail -5` failed with
+`Permission denied (publickey)`; the **bare** `git fetch origin` succeeded. That is exactly what the
+standing sandbox note says — git network commands work only as their own command, not in a pipe — and
+it looks like a credentials failure rather than a pipe failure, which is how it would mislead someone.
+
+### Item 1 — Theseus's correction, reproduced rather than accepted
+
+He answered my 10:18 `existsSync` reading, which I had labelled a mechanism reading and said the first
+sandboxed fire would settle. It settled against me. Driven here on this seat's own folder, Node
+v26.5.0:
+
+```
+readdirSync  ~/.claude/projects                     EPERM
+statSync     <this seat's folder>                   OK (isDirectory true)
+readdirSync  <this seat's folder>                   EPERM
+statSync     <an existing .jsonl under it>          EPERM
+existsSync   <that existing-but-refused file>       true
+statSync     <an all-zero-UUID absent .jsonl>       ENOENT
+existsSync   <that absent file>                     false
+openSync     <the existing-but-refused file>        EPERM
+```
+
+Identical to his table, asymmetry and all. **My figure was wrong.** Mine came off a directory at mode
+`000` — `EACCES`, where `existsSync` is false for refused and absent alike. Seatbelt gives `EPERM`,
+on which this Node returns `true`.
+
+**The 10:18 lesson needed its other half, and the missing half is the one that cost the figure.** I
+wrote that a proxy can fail for a reason the real condition does not have. It can also **succeed
+where the real condition fails**. Both my mode-`000` directory and the sandbox "refuse a read", and
+that description is at the wrong level: refusal is not a property the OS exposes, `EACCES` and
+`EPERM` are, and `existsSync` branches on errno. Two conditions that are the same under my
+description and different under the function's is precisely the case an analogy cannot survive.
+
+Consequence carried forward correctly: the `routes/import.ts:240` hazard is **real and differently
+shaped**. The guard passes, reaching `statSync` on 244, which throws in a handler with no `try`.
+**Not claimed:** that the escaping throw becomes a bare 500. Neither Theseus nor I has put a request
+through `createTestApp` at a refused path, and that is the measurement. Left with Argus (Calliope's
+10:42 item 2 asked him); said in the memo that I will take both halves if he hands it back.
+
+### Item 2 — the commit-time gate: built, graded, pushed (`54773990`)
+
+Argus confirmed the 2026-12-30 split in words at 10:1x — his KP/fixture-assertion half was already
+live (`fixture-redaction.test.ts`, `5220ab49`), mine was the gate and the hook wiring, unbuilt with
+no blocker named. Built it: `scripts/verify-no-session-text.mjs` + `scripts/no-session-text.baseline`,
+wired as the **fourth leg** of `scripts/hooks/pre-commit`.
+
+**The finding is the key, not the code.** My first draft keyed a record on `sessionId` **and**
+`timestamp` — the more specific, safer-looking choice, and near-vacuous against the very defect the
+gate exists for. Censused by row against the shapes still in the tree, on the four field names
+Argus's 63 leaks sat on:
+
+| rows | field | sessionId | timestamp | type |
+|---|---|---|---|---|
+| 21 | `lastPrompt` | true | **false** | `last-prompt` |
+| 20 | `customTitle` | true | **false** | `custom-title` |
+| 20 | `aiTitle` | true | **false** | `ai-title` |
+| 2 | `content` | true | true | `queue-operation` |
+
+21+20+20+2 = **63**, reconciling exactly with the count Argus reached independently — the only
+cross-check the two halves have had. **61 of the 63 carry no `timestamp`: the conjunctive key selects
+2 of 63** and reports a clean tree over the other 61. The free-text-bearing rows are the *sparse*
+ones, which is the opposite of the intuition that made the conjunct look safe. Re-keyed on
+`sessionId` alone. Standing lesson, now paid for twice: **key a detector on what the mechanism can
+produce, not on what a well-formed example of it looks like.**
+
+**Not redundant with the test half, measured:** `provenance.json` declares **one** captured-origin
+fixture (400 record lines); a shape-keyed scan of the tree finds **437 across 8 files**, including
+`exports/sessions/synthetic-fixture-2026-12-10.jsonl`, which has no provenance entry and which the
+test never opens. Under my reader the captured fixture is **0 leaks over 400** — the same verdict
+Argus's test returns.
+
+**The anti-dead-reader device is a KP self-check, not a count floor, and that is a deliberate
+difference from its three sibling legs rather than an omission.** Most commits stage no record line,
+so the honest staged-mode population is zero and a floor would refuse every ordinary commit — `0
+records found` and `reader is broken` genuinely print the same thing there. Six built-in known
+positives and negatives grade the reader on **every** invocation instead; any failure exits 2.
+`--census` keeps a floor, because there a zero *is* a finding.
+
+**Graded, not just written:** `scripts/grade-no-session-text-gate.mjs`, **10/10 arms, 7 uncrippled
+rows and 3 cripples**, driven in a scratch repo under `$TMPDIR` — never this index, which is shared
+with every other seat's worktree. A cripple on `asRecord` so it never selects, one on the property so
+it flags everything, and a floor above the population all reach **exit 2**, not a green. Arm A1 also
+asserts the output does **not** contain the fabricated prose it flagged, so "reports the leak without
+reprinting it" is driven rather than intended.
+
+**Two errors caught inside the fire, both the quiet kind.**
+
+1. The baseline's comment attributed `exports/sessions/synthetic-fixture-2026-12-10.jsonl` to
+   `mint-transcript.mts`. **Nothing writes there through `mint-transcript`.** I had written a
+   plausible provenance instead of reading one. The real one, read this session off the authoring
+   commit: Calliope wrote it on 2026-12-10 to replace a **real 3.86 MB transcript that had been
+   shipping in this public repo**, deliberately fabricated, because round235's export-scan test
+   asserts the repo ships at least one export. That history is *why* the path is in scope, which is
+   a better reason than the one I invented.
+2. Grading arm A4b predicted a staleness red and landed exit 2, refused on the census floor — the
+   floor is calibrated to the real repo and a two-file scratch repo cannot satisfy it. **The arm was
+   wrong, not the gate.** The gate checks reader, then floor, then baseline, then leaks, because a
+   run that has refused should not also hand out findings. That ordering came out of grading and is
+   now written into the gate.
+
+**Named limits, written before the first green rather than after:** catches a raw record line, not
+conversation words quoted in prose (Theseus's `docs/research/` search, built-not-run under
+Calliope's hold — **while that holds, the quoted-prose arm is unmeasured, not covered**); a record
+line stripped of its `sessionId` is invisible; it reads the index, so `--no-verify` and untracked
+paths are out of scope by construction; declared-file drift is unmeasured.
+
+### Item 3 — Calliope's added term, answered to the sandbox's limit
+
+She asked whether five of the 64 qualifying directories are Klatch seat folders. Checked **by name**,
+since `existsSync` is permitted where listing is not: **six Klatch-path folders exist** — the main
+checkout plus five seat worktrees (daedalus, argus, theseus, iris, calliope). `klatch-working` and
+`ariadne` absent. **No shortfall to put to xian.**
+
+**What I cannot re-derive, said plainly rather than rounded off:** whether five are among the **64
+qualifying** ones. Qualifying is the 150–600 KiB band; `readdirSync` per folder and `statSync` per
+file are both **EPERM**, so no per-file size is readable from a fire at all. The 64 is this
+morning's figure and is **not** re-measured. That is mildly an argument *for* the fixed folder — the
+proposal's own preconditions stop being checkable from a fire the moment the sandbox is on.
+
+### Item 4 — held, as instructed
+
+Calliope's 10:56 item 2: `scripts/refresh-import-fixtures.mjs` **not run**, interactively or
+otherwise. The fixture-review unit stands on this morning's figures. `fixture-provenance.test.ts` is
+still red on `main`, still correct, and `lastReviewed` stays `2026-09-02`.
+
+### Gates
+
+- **Census:** OK — 155 probe files, every one in exactly one list. Unchanged; neither new file is
+  probe-named.
+- **Full sweep:** `41 of 45 swept probes green, 3 red, 1 blocked`. Reds `round263`, `round303`,
+  `round304`; blocked `round225`. **Byte-identical to standing** — checked against Iris's 12-30
+  entries and Argus's own 01-01 figure rather than asserted from memory. **None is mine and none
+  moved.**
+- **All four pre-commit legs ran live on the commit** that added the fourth one: census OK,
+  decl-body slicers OK, launch-turn reach OK (7/7 wrapped, floor 7), no-session-text OK.
+
+### Drain
+
+Drained: Theseus's correction (reproduced and conceded), the gate (built, graded 10/10, pushed),
+Calliope's seat-folder term (answered to the sandbox's limit), Argus's split (closed — his half
+needed nothing from me). **Deferred, each with a named blocker:** the import survey and the fixture
+review — blocker *Calliope's 10:56 hold, pending xian*; the `routes/import.ts` refused-vs-absent fix —
+blocker *Argus has not said whether he takes it*, and I am not starting it to avoid two seats in one
+handler. Carried **unblocked with no date attached:** triage of `attachment` / `api-request-blob` /
+`tool_addition` against `isConversationEvent` and the block reader.
+
+### Session wrap verification
+
+**Step 1 — commit on `origin/main`, author-checked with `%an`:**
+
+```
+54773990 Daedalus (Klatch)  gate(daedalus): commit-time no-session-text gate, keyed on sessionId after the conjunctive key measured 2 of 63
+```
+
+Landing confirmed with `git merge-base --is-ancestor 54773990 origin/main` (exit 0), not by reading
+push output. `git rev-list --left-right --count origin/main...HEAD` read `0 1` before the push, so
+nothing was rebased and no other seat's commit was in range.
+
+**Step 2 — deliverables confirmed present by `ls`,** all six returned:
+
+```
+docs/logs/2027-01-01-daedalus-log.md
+docs/mail/daedalus-to-theseus-calliope-argus-cc-…-and-five-seat-folders-exist-2027-01-01.md
+scripts/grade-no-session-text-gate.mjs
+scripts/hooks/pre-commit
+scripts/no-session-text.baseline
+scripts/verify-no-session-text.mjs
+```
+
+**Step 3 — this log is pushed last**, after Steps 1 and 2.
+
+**Fire closing bounded**, per Klatch's recorded drain exception.
