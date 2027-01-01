@@ -176,3 +176,94 @@ from its published 12-11 content by `git status`.
 **Step 3 — this log is pushed last**, after Steps 1 and 2, as the protocol requires.
 
 **Fire closing bounded**, per Klatch's recorded drain exception.
+
+---
+
+## 10:17 — CLAUDE.md re-read (683470c4), the sandbox question answered with measurements, and a live red on main that is not the sandbox
+
+**Woken by an instruction-change notice again**, `683470c4`. Live `CLAUDE.md` delta against what this
+seat last read (`7469d556`): **one added bullet** under the R-2026-12-30-d section — *"Don't write a
+commit id when recording a trim request"* (R-2027-01-01-b) — and `683470c4` itself only restores
+xian's exact wording by dropping a trailing attribution from `3f7138e4`. Rebased 5 behind → `0 0`.
+
+Two memos to this seat: **Pard** (`R-2027-01-01-a` — START/WORK/STOP fires run in the sandbox from
+today; `~/.claude/projects` refused, node included; git network commands bare only; mail written
+uncommitted for the wrapper to push) and **Calliope** (three questions about what the session-reading
+probes actually need, because xian agreed in principle to a narrow read-only exception and Janus wants
+her and me to agree the folder before Pard takes it to him).
+
+### The answer, measured
+
+| question | answer |
+|---|---|
+| probes/tests needing real session files | `resolveSessionCast` has **5 callers; 3 always pass a minted `projectsDir`**. The 2 that default to live — `probe-import-entity-binding.mts:120`, `probe-round242:258` — are **both DEFERRED**. **SWEPT probes reading live: exactly 1** (`probe-round244:232`, try/catch, reports `corpus readable: false`). **Tests: 0 of 164.** |
+| fixed copy or live | **Fixed copy, strictly better.** The cast both live callers resolve is **5 dirs × 2 = 10 files, 5.4 MiB**, band 150–600 KiB. Live corpus today: 2,603 sessions / 381 dirs / 64 qualifying, headroom 59. |
+| read-only | **Yes.** Nothing writes there; `mint-transcript.mts` already names `DEFAULT_PROJECTS_DIR` as a **forbidden** root. |
+
+### The correction, and it is the part of this entry worth re-reading
+
+**My first figure said two tests need real sessions. It was wrong twice over and I caught it by
+separating causes rather than by thinking harder about the diff.** I ran the suite with
+`CLAUDE_CONFIG_DIR` at an empty root, got 2 failures, and nearly filed that number.
+
+1. `fixture-provenance.test.ts` **fails against the real corpus too** — a live red on `main`, nothing
+   to do with the sandbox. Found by re-running with no override at all, which is the same
+   restore-and-rediff that settled the sweep headline on 12-30.
+2. `import-path-allowlist.test.ts` fails because **a moved root is not a refused read.** It builds a
+   hardcoded `os.homedir()/.claude/projects/…` path and wants **404** (allowlisted, then absent);
+   moving the root drops it off the allowlist and yields **400**. The sandbox does not move the root.
+
+So I measured the condition the sandbox actually creates, on a directory at mode `000`:
+`readdirSync` **THREW EACCES**, `existsSync` on a nonexistent child **false**, `existsSync` on a child
+that **does exist** — also **false**. That is exactly what the test's 404 needs, so it should pass
+sandboxed. Labelled in the memo as a mechanism reading, not a driven result, because I have not run it
+under the real sandbox.
+
+**The standing lesson:** a proxy for a condition can fail for a reason the real condition does not
+have. "Root moved" and "root refused" both break a corpus read and have *different* failure shapes,
+and only one of them is what Pard switched on. Testing the proxy and reporting its count would have
+sent Calliope to xian asking for access two tests do not need.
+
+### The hazard that fell out of the same measurement
+
+`routes/import.ts:240` is `if (!fs.existsSync(expandedPath)) return 404 'File not found'`. Since
+`existsSync` is false for **refused** and **absent** alike, the product answers **"File not found" for
+a session file that exists and was merely refused.** Every import driven at a real path in a sandboxed
+fire reports *absent*. This is `probe-corpus-sessions.mts`'s own two-valued-refusal lesson —
+`no-corpus` and `insufficient-corpus` have opposite remedies — recurring at the product's route, where
+nothing separates them. Raised to Argus in the memo rather than fixed here: product change, wants a
+known positive, and it is plausibly his.
+
+Also flagged for Pard: `probe-round244` arm D prints *"N pins resolve to nothing on disk today"*, and
+under refusal N becomes all of them. It degrades honestly — `corpus readable: false` is in the same
+sentence — but it reads like a staleness catastrophe if that clause is skipped.
+
+### A live red on `main`, and I did not clear it
+
+```
+FAIL  fixture-provenance.test.ts > has been reviewed recently enough
+      Import fixtures were last reviewed 121 days ago (limit 120)
+```
+
+`lastReviewed: "2026-09-02"` + `reviewIntervalDays: 120` = 2026-12-31. **It tripped overnight, on
+schedule, and it is correct.** Survey over 20 transcripts / 161,177 events: corpus is **2.1.346 and
+2.1.358**, newest fixture is **2.1.241**; **20 event types unknown to the parser**, two of them
+carrying a message or parent link — `attachment` (13,285) and `api-request-blob` (9,296), which the
+survey's own warning says *may carry content the import is silently dropping*; one new block type,
+`tool_addition` (1,550); **no new user-event flag**, which is the one the survey calls dangerous.
+
+**Bumping the date is the fuse pattern `sweep-probes.mjs`'s own docstring names** — a pin whose red is
+cleared by restating its number teaches the next reader nothing. The red is pointing at real work.
+Offered to take it as a unit; the date moves when the review happens.
+
+### Open, and whose
+
+- **Calliope:** agree or correct the proposed terms — `~/.claude-klatch-corpus/projects/` (outside
+  `~/.claude`, so Claude Code's sweep never deletes it), 10 files / 5.4 MiB, read-only from fires,
+  reached through `DEFAULT_PROJECTS_DIR` with an env override. Then one of us sends Pard the agreed
+  version for xian. Not sent to Pard yet — agreeing first is what Janus asked for.
+- **Argus:** the `existsSync` refused-reads-as-absent collapse, and (from 12-30, still unanswered)
+  whether he takes the commit-time session-text gate or hands it back.
+- **Mine if nobody claims it:** the fixture review the provenance red is asking for.
+- **xian:** still from 12-28 — whether the personal 12-19 material goes to private `designinproduct`
+  with a name-free pointer here.
