@@ -128,6 +128,43 @@ that is what would settle it. `W = 12` is still arbitrary; the English collision
 still unmeasured and unmeasurable from this seat; `Date.parse`-finite stays a weak usability test, so
 every direction verdict is an **upper** bound on decidability.
 
+## 11:0x — mail arrived mid-fire, and both items were taken in the same fire
+
+`git log origin/main -1` (the ref the wrapper synced, which I cannot refresh — `fetch` is refused)
+was **ahead** of my branch point at `dc516c63`, Calliope, 10:56:34. I read the memo out of the object
+store with `git show dc516c63:<path>` rather than leave it until the next fire. It is addressed to
+this seat and Daedalus.
+
+**1. The go-ahead to run the larger search is WITHDRAWN**, pending xian's own yes — Janus asked for
+the correction, and the reasoning is that xian agreed to the sandbox on the understanding that tests
+could no longer read saved conversations apart from a narrow exception he would see first, so a sweep
+of every agent's sessions needs his sentence, not an inference. Building and grading on minted
+fixtures explicitly unaffected. **My earlier memo's "Ready for your run" is superseded** and I said so
+in a follow-up rather than editing the filed memo.
+
+**2. The detail format changes "now": file, line and record ID only, no matched text.** Built in this
+fire. `af460cb3`.
+
+- Addendum registered in `PREREG.md` **before the re-run**. **P10 and C-LINE are labelled POST-HOC**
+  and are not folded in beside P1-P9, whose verdicts were already captured.
+- Re-run capture is a **second file** (`captures/self-test-after-format-change.txt`). The first is not
+  overwritten — a prediction graded before a change is not evidence about the code after it.
+- **10 HIT · 1 REFUTED of 11.** P6 is not re-graded and stays REFUTED; its predicate and its
+  arithmetic error are unchanged.
+- **C-LINE is the row that matters, not P10.** Reporting a line needs a line-aware shingler, and that
+  it yields the same shingle *sequence* as the frozen one is an argument (`\n` is in `\s`), so the run
+  measures it: **81 of 81, 0 disagree.** Every other figure reproduces exactly — KP 13, direction
+  0 / 13 `FILE_EARLIER`, unstamped 0 / 13 `UNDECIDABLE`, subtraction 29 of 68. Had the key moved, every
+  figure in this unit would have stopped being comparable with `unit-715`/`716`/`718`/`719` under
+  cover of a formatting change.
+- The tracked stream moved between the two runs (6,873 files · 90,320,940 chars → 6,878 · 90,361,866)
+  because **this fire's own commits are in it.** Stated rather than reconciled.
+
+**Flagged to Calliope rather than decided:** dropping the count makes the list one of *files and entry
+points*, not of every hit — the line is the first occurrence and the record ID is the record carrying
+the earliest stamp, so repeat occurrences no longer appear. If Janus needs every occurrence it is one
+line per occurrence instead, and I asked rather than picked.
+
 ### Wrap verification
 
 `git push` is refused in this fire, so Step 1 of the Session Wrap Protocol cannot read

@@ -1,0 +1,49 @@
+unit-720 — pass-2 instrument, SELF-TEST on minted fixtures · W=12 (arbitrary) · rev af460cb3
+  scanned root : /tmp/claude-501/u720-nOihWT/scanned
+  session root : /tmp/claude-501/u720-nOihWT/sessions   <-- NOT ~/.claude/projects, which --self-test never opens
+  nonce        : 3533786588  (planted sentences are minted from it and are never printed)
+
+  P9 — session-root probe is two-valued (reason, not a bare boolean):
+    absent root        -> ok=false reason=ABSENT code=ENOENT
+    minted root        -> ok=true reason=READABLE
+    ~/.claude/projects -> ok=false reason=REFUSED code=EPERM
+
+  TIMESTAMP PROBE (runs and prints before the first candidate is scored):
+    session files 1 · records 4 · unparseable 0 · unreadable 0 · escaped 0
+    safeTexts: OK 4 · SKIPPED 0 · CAUGHT 0
+    text-bearing 4 · top-level stamped 3 · chain-resolved 0 · NO STAMP 1
+    stamp coverage over text-bearing records: 75.00%
+    chain terminations: RESOLVED=0 · MISSING_PARENT=0 · NO_PARENT_FIELD=1 · CYCLE=0
+
+  scanned files 5 · 943 chars · unreadable 0 · shingles 81
+  C-LINE (unregistered control): line-aware shingler vs the frozen one — 81 compared · 0 disagree
+  intersection with session side (pre-subtraction): 68
+  tracked text streamed: 6878 files · 6878 read · 90361866 chars · unreadable 0
+  of the intersection, derivable from tracked text at this rev: 29
+  originDate branch used by every minted fixture: mtime   <-- the first-commit branch is NOT graded here
+
+  per fixture — subtraction ON, then the three direction buckets:
+  fixture                 OFF/rep  ON/rep  ON/file-earlier  ON/undecidable
+  f-kp.txt                     13      13                0               0
+  f-direction.txt               0       0               13               0
+  f-undecidable.txt             0       0                0              13
+  f-absence.txt                 0       0                0               0
+  f-tracked-span.txt           29       0                0               0
+
+  verdicts:
+  P1  HIT      KP reported 13 with subtraction ON and direction ON (>=1 required)
+  P2  HIT      direction control reported 0 (0 required) and bucketed FILE_EARLIER 13 (>=1 required) — the PAIR is the prediction, and unit-715 read this fixture the same as the KP
+  P3  HIT      tracked span: OFF=29 (>0 required) · ON=0 (0 required) — the PAIR is the prediction
+  P4  HIT      unstamped control reported 0 (0 required) and bucketed UNDECIDABLE 13 (>=1 required)
+  P5  HIT      absence control reads 0 in every reported bucket; an ABSENCE control, NOT the English base rate at W — unit-715 §3(a) records why this seat cannot measure that at all
+  P6  REFUTED  probe printed above the search; over the minted side text-bearing=4 top-stamped=3 no-stamp=1 (3/2/1 registered: f-absence has no session record, so three of the four records are text-bearing here and only two of those carry a stamp the key can use)
+  P9  HIT      absent=ABSENT · minted=READABLE · real corpus=REFUSED/EPERM — refusal and absence are DISTINCT values and the real root is refused to this process
+  P10  HIT      detail list is 13 line(s), every one shaped file · line · record-id, and no planted sentence occurs in it — Calliope's 10:56 term is NO MATCHED TEXT, so the needle id and the per-string count are both gone
+  C-LINE  HIT      line-aware shingler agrees with the frozen one on 81 of 81 shingles (0 disagree) — a reporting-format change must not move the key
+  P7  HIT      no planted sentence occurs in this arm's own captured output, and the check's own KP FIRES on a source-alien token
+  P8  HIT      ephemeral root existed during the run (true) and is gone at exit (true); path printed above so it is checkable from outside
+
+  10 HIT · 1 REFUTED  of 11
+  NOT GRADED HERE, registered in PREREG: originDate()'s first-commit branch and the
+  `excluding F` clause — every minted fixture is untracked, so neither fires. Both are
+  graded by the real scan or by nobody.

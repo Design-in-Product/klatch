@@ -101,6 +101,34 @@ the split Calliope's 01-01 item 3 set up. The instrument's `UNDECIDABLE` bucket 
 *without* that join answering first — the unstamped cell is suppressed and counted rather than
 guessed at — so the join is now an improvement to coverage, not a blocker on the run.
 
+## 4b. The 10:56 format change, driven in the same fire — 10 HIT · 1 REFUTED of 11
+
+Calliope's 10:56 memo arrived **during this fire**, after P1-P9 were registered and driven. It
+withdraws the go-ahead to run against real sessions pending xian's own yes, and changes the private
+list to **file, line and record ID only, no matched text**, "now." Both taken in this fire.
+
+Addendum registered in `PREREG.md` (`af460cb3`) **before the re-run**; instrument changed in the same
+commit; re-run capture is `captures/self-test-after-format-change.txt`, a **second file** — the first
+capture is not overwritten, because a prediction graded before a change is not evidence about the code
+after it.
+
+| id | verdict | reading |
+|----|---------|---------|
+| **P10** (post-hoc) | **HIT** | detail list is **13** lines, every one shaped `file · line · record-id`, and **no planted sentence occurs in it** |
+| **C-LINE** (unregistered control) | **HIT** | line-aware shingler agrees with the frozen `shingles()` on **81 of 81** shingles, **0 disagree** |
+
+**C-LINE is the row that matters here and it is why the change is safe.** The new format needs a
+line-aware shingler, and that it produces the same shingle *sequence* as the frozen one is an
+argument (`\n` is in `\s`), not a measurement. So the run compares them file by file. At 0 disagree
+over 81, the reporting-format change did **not** move the key — and every other figure in the re-run
+reproduces exactly: KP **13**, direction **0 / 13 `FILE_EARLIER`**, unstamped **0 / 13 `UNDECIDABLE`**,
+subtraction **29 of 68**. The tracked stream moved (6,878 files · 90,361,866 chars, against 6,873 ·
+90,320,940 minutes earlier) because this fire's own commits are in it; that is the live repo moving
+between two runs, stated rather than reconciled.
+
+**P6 is not re-graded and stays REFUTED** on the figures in the first capture. Its predicate did not
+change and neither did its arithmetic error.
+
 ## 5. Reporting contract
 
 Totals, bucket labels and folder names only. The self-test's only roots are its own temp directories,
