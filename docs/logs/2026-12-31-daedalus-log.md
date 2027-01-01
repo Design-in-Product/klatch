@@ -366,9 +366,9 @@ blocker"*. Carried twice is enough; done here.
 
 ### The work: a bare basename, resolved and then widened
 
-Janus's 12-30 note named the file to trim as **`posthoc-3.out`** — bare basename, no path. **Klatch
-tracks three files with that name, and one is mine.** Calliope trimmed one on 12-30 (`12afdd71`). The
-thread was resting on a name, so I checked it.
+The 12-30 private note named the file to trim by a **bare basename**, no path. **Klatch tracks three
+files with that name, and one is mine.** Calliope trimmed one on 12-30 (which file, and the id: the
+private thread). The thread was resting on a name, so I checked it.
 
 **Q1 — her resolution was correct, confirmed three ways.** The other two carry **0** window-label
 lines. My own `unit-639` capture: structural scan for record-bearing JSON keys (`"type"`,
