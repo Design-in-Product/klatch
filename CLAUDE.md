@@ -191,7 +191,7 @@ Fleet rule R-2026-12-30-a: an agent may not read another agent's saved conversat
 - **Only counts, sizes, structure, record IDs and folder names go into this repo.** Never message text, prompts, titles or raw record lines, even cut short.
 - This covers tests and probes only. Outside them, read only your own seat's sessions.
 - If you find conversation text already in the repo, don't describe it here. Mail Janus in `designinproduct/docs/mail/` and tell Calliope.
-- Don't write a commit id when recording a trim request. (xian, R-2027-01-01-b)
+- Don't write a commit id when recording a trim request.
 
 ## Working Rules Moved From Memory (2026-12-28)
 
