@@ -83,4 +83,43 @@ if [ "$reach_status" -ne 0 ]; then
   exit "$reach_status"
 fi
 
+# Fourth leg: no raw session record line enters this repo unredacted.
+#
+# R-2026-12-30-d (CLAUDE.md) lets Klatch's tests and probes read any agent's session files as test
+# material, and lets counts, sizes, structure, record IDs and folder names into this repo -- never
+# message text, prompts, titles or raw record lines. This is the commit-time half of the check
+# Janus asked for on 2026-12-30; Argus built the test-level half the same evening
+# (fixture-redaction.test.ts, 5220ab49) and the split was confirmed in words 2027-01-01.
+#
+# This leg is here and not in the suite for a reason the other three share but that bites hardest
+# here: the thing being prevented is a COMMIT. Once a record line is in a commit it is in the
+# history, and CLAUDE.md is explicit that taking it out again is a rewrite -- xian's call together
+# with Calliope, not something the next fire fixes forward. A suite red tells you afterwards.
+#
+# It is not redundant with Argus's test, and the figure says by how much: provenance.json declares
+# ONE fixture with a captured origin (400 record lines), while a shape-keyed scan of this tree finds
+# 437 across 8 files, including exports/sessions/ -- which has no provenance entry and which the
+# test never opens.
+#
+# Exit 1 = an undeclared record line carrying unredacted text, or a baseline entry that has stopped
+# qualifying. Reported by file, line and FIELD PATH only; printing the value would put the leak in
+# the terminal and in the hook's own output, which is the thing being prevented. Exit 2 = the reader
+# failed its own built-in known positives, or --census came in under its floor; a finding, not an OK.
+# Unlike the three legs above this one carries NO count floor in its default mode, because most
+# commits stage no record line at all and a floor would refuse every ordinary commit -- the
+# known-positive self-check is what stands in for it. Bypass with --no-verify, same as above.
+node scripts/verify-no-session-text.mjs
+session_text_status=$?
+
+if [ "$session_text_status" -ne 0 ]; then
+  echo ""
+  echo "pre-commit: the no-session-text gate is red (see above). Redact the text"
+  echo "(scripts/refresh-import-fixtures.mjs --emit does this for a capture), or -- if the"
+  echo "record lines are invented rather than real session text -- append the path to"
+  echo "scripts/no-session-text.baseline with a comment saying which. If the gate REFUSED"
+  echo "(exit 2), fix the reader; it is not reporting on your files at all."
+  echo "Bypass with git commit --no-verify."
+  exit "$session_text_status"
+fi
+
 exit 0

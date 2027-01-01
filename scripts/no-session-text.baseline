@@ -1,0 +1,45 @@
+# Files whose record-shaped lines are NOT real session text.
+#
+# Read by scripts/verify-no-session-text.mjs. One repo-relative path per line; `#` starts a comment.
+#
+# An entry here is a claim that the file's record lines carry INVENTED prose — text written to give
+# the parser something to parse — and not text lifted from any agent's saved conversation. The
+# reader cannot tell the two apart, and nothing textual can: it is a provenance question. That is
+# the whole reason this file exists rather than the gate simply reddening on every fixture.
+#
+# Each entry below was checked against packages/server/src/__tests__/fixtures/provenance.json on
+# 2027-01-01, which is where the origin claim actually lives. Do not add a path here on the strength
+# of its name looking synthetic.
+#
+# NOT listed, deliberately: real-shapes-2.1.241.jsonl, the one fixture provenance.json declares with
+# a "captured" origin. It holds 400 record lines from 20 live transcripts and measures 0 leaks under
+# this gate's reader today — it passes on being redacted, which is the property the gate is for, and
+# it must keep having to. Declaring it would excuse exactly the file that needs checking.
+#
+# A baseline entry that has stopped qualifying — the file is gone, or no longer carries a
+# record-shaped line — is RED under `--census`. See the gate's docblock, "The baseline".
+
+# provenance.json: origin "hand-written"
+packages/server/src/__tests__/fixtures/simple-session.jsonl
+packages/server/src/__tests__/fixtures/malformed.jsonl
+packages/server/src/__tests__/fixtures/subagent-session.jsonl
+packages/server/src/__tests__/fixtures/tool-heavy-session.jsonl
+packages/server/src/__tests__/fixtures/compaction-subagent.jsonl
+
+# provenance.json: origin "structural — synthetic text, shapes transcribed from
+# exports/sessions/theseus-2026-03-22.jsonl". Synthetic TEXT on transcribed SHAPES, so the prose is
+# invented even though the field layout is real.
+packages/server/src/__tests__/fixtures/real-shapes-2.1.81.jsonl
+
+# No provenance.json entry — it is not under fixtures/. Carries 2 record lines, 1 of which trips
+# the property. Declared on its authoring commit, read this session rather than inferred from the
+# filename: Calliope wrote it on 2026-12-10 to replace a REAL 3.86 MB transcript that had been
+# shipping in this public repo, deliberately "clearly labeled, fabricated sessionId, no real
+# content", per docs/operations/open-source-without-private-data-2026-12-10.md section 3. It exists
+# because round235's export-scan test asserts the repo ships at least one export — a deliberate
+# non-vacuity guard — so the invariant had to be satisfied without reintroducing real data.
+#
+# That history is the reason this path is in scope for the gate at all: exports/sessions/ is a
+# directory the import route browses AND one that has carried a real transcript before. It is the
+# entry to re-check first if anything in this file is ever doubted.
+exports/sessions/synthetic-fixture-2026-12-10.jsonl
