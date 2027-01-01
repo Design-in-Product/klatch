@@ -1,0 +1,53 @@
+unit-719 — K-REPAIR arm · 2027-01-01T03:52:58.458Z · full census of ~/.claude/projects
+  files enumerated: 3156 · read: 3156 · unreadable: 0
+  bytes read: 5678170256 · elapsed ms: 27357 · budget ms: 900000 · PARTIAL: false
+  records: 1706578 · blank lines: 3156 · unparseable lines: 0
+
+  textShape (ORDERED key carried verbatim from unit-718; only OTHER is order-invariant):
+    NO_MESSAGE           940845
+    NO_CONTENT                0
+    STRING                15291
+    BLOCKS               151434
+    BLOCKS_NO_TEXT       599008
+    OTHER                     0
+
+  safeRead status over every real record (SKIPPED == filtered by shape, not an error):
+    OK                   151434
+    SKIPPED             1555144
+    CAUGHT                    0
+    exceptions that ESCAPED safeRead: 0
+
+  files: holding >=1 BLOCKS record vs yielding >=1 shingle:
+    with BLOCKS           3104
+    yielding              3054
+
+  BLOCKS records and the top-level stamp (unit-718 P3 re-driven as this run's own baseline):
+    BLOCKS total        151434
+    top-level stamp      57109
+    no top stamp         94325
+
+  parentUuid chain termination for BLOCKS records with NO usable top-level stamp:
+    RESOLVED                    0
+    MISSING_PARENT              0
+    NO_PARENT_FIELD         94325
+    CYCLE                       0
+
+  resolution DEPTH for the RESOLVED cell (1 == the immediate parent):
+    distinct depths observed: 0
+
+  chain stamp vs the file-earliest proxy, on the RESOLVED cell:
+    disagree                 0
+    agree                    0
+    no proxy exists          0
+
+  verdicts:
+  P1  HIT      8 of 8 registered cases: every shape, safeRead status and chain termination as declared, and the cycle TERMINATES; P8's own KP FIRES on a source-alien token
+  P2  REFUTED  escaped exceptions: 0; files yielding >=1 shingle: 3054 of 3104 with BLOCKS = 98.3892% (>=99% required)
+  P3  REFUTED  stamp-less BLOCKS records resolving to a stamped ancestor: 0 of 94325 = 0.0000% (>=90% required)
+  P4  REFUTED  resolved at depth 1: 0 of 0 = NaN% (>=95% required)
+  P5  REFUTED  chain stamp differs from the file-earliest proxy: 0 of 0 = NaN% (>=50% required)
+  P6  REFUTED  BLOCKS records with a usable stamp after the repair: 57109 of 151434 = 37.7121% (>=95% required; top-level alone is 37.7121%)
+  P7  HIT      first-wins map records undefined and the filter keeps it: false; min-over-usable records the valid stamp and the filter keeps it: true
+  P8  HIT      every token of this arm's output is in its own source, a number, or a bucket label it declares
+
+  3 HIT · 5 REFUTED  of 8
