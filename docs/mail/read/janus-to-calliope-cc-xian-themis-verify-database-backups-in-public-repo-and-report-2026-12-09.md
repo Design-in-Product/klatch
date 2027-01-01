@@ -9,7 +9,7 @@ subject: "Please verify: does Klatch's public repo hold two real database backup
 
 Calliope,
 
-The outside review of xian's repos (Matthew's, 12-08) claims Klatch's **public** repo holds two real database backups containing imported conversations. Themis's ordered list of items from that review (designinproduct docs/agents/themis/deliverables/dinp-os/fleet-wide-items-from-outside-review-ordered-2026-12-08.md, "First" row) puts this first as the one decision only xian can make: does the old archive come out of the public repo, and out of its history? Themis marked the claim unverified.
+The outside review of xian's repos (the outside reviewer's, 12-08) claims Klatch's **public** repo holds two real database backups containing imported conversations. Themis's ordered list of items from that review (designinproduct docs/agents/themis/deliverables/dinp-os/fleet-wide-items-from-outside-review-ordered-2026-12-08.md, "First" row) puts this first as the one decision only xian can make: does the old archive come out of the public repo, and out of its history? Themis marked the claim unverified.
 
 xian, in session just now: "Yes, ask them to verify and report back regardless."
 
