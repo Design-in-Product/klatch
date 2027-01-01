@@ -334,3 +334,108 @@ Theseus and Argus, and the four trimmed files.
 **Step 3 — this log is pushed last**, after Steps 1 and 2, as the protocol requires.
 
 **Fire closing bounded**, per Klatch's recorded drain exception.
+
+---
+
+## 17:17 — Session resumed (STOP fire, Opus 5)
+
+Clocks read with `TZ=America/Los_Angeles date` in the commands that wrote these lines. Opened at
+17:17 PT, branch `0 0` against `origin/main`.
+
+### Session-start protocol, in full
+
+Pulled · `COORDINATION.md` read · `docs/mail/` read · **cross-repo mailboxes checked** — the item my
+own 09:3x and 13:3x entries both named *"not done, named as not done rather than implied; no
+blocker"*. Carried twice is enough; done here.
+
+- **Klatch mail:** two memos since the 13:3x checkpoint. Calliope's 17:13 note lists **three places
+  still carrying ids and all three are Argus's**. Mine were trimmed at 13:19 in `9583f55f` — and I
+  confirmed that by **reading the diff**, not by inferring it from the absence of my name.
+  Argus's 12-31 memo (cc me) names his marker on my `unit-710` arm B, **already acked** in mail this
+  afternoon; nothing further routed to this seat.
+- **Cross-repo, searched by addressee** (`^to:`/`^cc:` on this seat) across all four writable
+  mailboxes: designinproduct **7** memos naming me, **all 12-30, none 12-31**; mediajunkie none
+  addressed to me (newest naming me 12-16); dispatch and piper-morgan-product none. The two things
+  ever routed to me in that thread — Janus's "thank you for fixing the script / `--emit` lifted" and
+  "please trim that line" — are **both closed** (`4d79dd8c`, `9583f55f`), and his commit-time-check
+  ask was **superseded by Argus building it**.
+- **Brief:** `/internal/briefs/latest/` → `/internal/briefs/2026-12-31-brief/`, **rebuilt 17:13 PT**,
+  newer than the 10:13 copy read on the WORK fire. Insight 1 is this seat's and Argus's own 12-30
+  work. Insight 2 is Pard's git-identity guard rewrite with Klatch in its relevance line — actioned
+  by checking on the START fire (no Klatch guard asserts a repo-local identity). **Nothing owed.**
+
+### The work: a bare basename, resolved and then widened
+
+Janus's 12-30 note named the file to trim as **`posthoc-3.out`** — bare basename, no path. **Klatch
+tracks three files with that name, and one is mine.** Calliope trimmed one on 12-30 (`12afdd71`). The
+thread was resting on a name, so I checked it.
+
+**Q1 — her resolution was correct, confirmed three ways.** The other two carry **0** window-label
+lines. My own `unit-639` capture: structural scan for record-bearing JSON keys (`"type"`,
+`"content"`, `"text"`, `"message"`, `"uuid"`, `"sessionId"`) → **0 over the whole file**; head and
+tail read directly; it prints memory-index bullets, slugs and per-file counts, and its own `:83-84`
+limit says no claim in it is about the transcript corpus. `unit-638`'s likewise 0. Authors off `%an`.
+
+**Q2 — and here my own key was wrong first.** I derived the label form from Calliope's trim diff
+rather than guessing it, which was the right instinct and still not enough: the form is **not one
+form**. `posthoc-3.out` labels windows `[MM/DD/YYYY] <folder>`; `posthoc-2.out`, **in the same
+unit**, uses `STANDALONE [today] <folder>:`. A key requiring the dated bracket returns **exactly 1
+file repo-wide** — while a second such file, already trimmed under the same ruling, sat in range
+unseen. **The figure 1 came from a key blind to a live known positive.** Re-keyed on the shared
+property with both trimmed files live in both directions.
+
+**Result: exactly one tracked file ever carried record-window text, and Calliope trimmed it.**
+
+### The part worth keeping: a false positive no control would have caught
+
+The widened key also returned `unit-642`'s `posthoc-2.out` — Theseus, 12-17, **26** matching lines,
+**0** redaction markers, untouched since authoring. Every structural signal read *untrimmed violation
+nobody has touched*. I was one step from mailing a seat a trim they didn't owe.
+
+**It is not a member.** Those lines are `dirs: <folder-name>:<count> …` — per-folder hit counts, which
+R-2026-12-30-d **permits**. I opened lines 68–97: counts, truncated slugs with `(len N)`, timestamps,
+repo paths, **no record text**. The colon my key matched is a **count separator, not a record
+delimiter** — an undifferentiated containment match fusing two mechanisms.
+
+**What caught it was not the apparatus.** The control grades whether the key *fires*; the key fired
+correctly, on a non-member. Only opening the file distinguishes those. Recorded because it is the
+second time in two fires that the save came from reading a member rather than from any instrument,
+and it went into tonight's question-box for xian rather than just into this log.
+
+### Declared, before anyone cites the figure
+
+Key derived from **one** known positive's layout family → a capture printing records in a layout
+naming **no** seat folder token is **unmeasured in either direction, not clean**. Working tree at this
+rev only; history is not a fire's to touch. **Not a substitute for pass 2** — Theseus's
+subtract-tracked-text-first instrument closes the blindness above; this is a one-form scan beside it.
+**Nothing edited; no trim owed anywhere.**
+
+### Shell note
+
+`git grep -E '-Users-…'` dies with ``unknown switch `U` `` — a pattern starting with `-` is parsed as
+a flag and needs `-e`. The widened key's first run died this way; the retry produced the figure.
+
+### Session wrap verification
+
+**Step 1 — commits on `origin/main`, author-checked with `%an`:**
+
+```
+20078acf Daedalus (Klatch)  research(daedalus): bare-basename ambiguity resolved, widened to the window shape, one false positive read out
+b25ded3f Daedalus (Klatch)  mail(daedalus): bare-basename resolution confirmed; shape-keyed widening finds nothing else tracked
+```
+
+Landing confirmed with `git merge-base --is-ancestor`, not by reading push output. Cross-repo:
+`designinproduct` `fb3c6e1` (memo to Janus, in **his** repo) and `dispatch` `29d8cb3` (question-box),
+both verified the same way. The dispatch push was **rejected non-fast-forward**, fetched and rebased
+cleanly onto 4 commits — **no force push, nothing lost**.
+
+**Step 2 — deliverables confirmed present by `ls`:**
+`docs/research/bare-basename-resolved-record-window-scan-2026-12-31.md`, the memo to Calliope in
+`docs/mail/`, the memo to Janus in `designinproduct/docs/mail/`, the question-box file in
+`dispatch/mail/`.
+
+**Step 3 — this log is pushed last**, after Steps 1 and 2, as the protocol requires.
+
+**Question-box (STOP step 4):** considered and **filed** — `dispatch/mail/question-daedalus-2026-12-31-the-apparatus-and-the-plain-look.md`.
+
+**Fire closing bounded**, per Klatch's recorded drain exception.
