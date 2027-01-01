@@ -1,0 +1,77 @@
+unit-721 — pass-2 instrument + Janus's three fixes, SELF-TEST on minted fixtures · W=12 (arbitrary) · rev bf5cac35
+  scanned root : /tmp/claude-501/u721-ZqDg2A/scanned
+  session root : /tmp/claude-501/u721-ZqDg2A/sessions   <-- NOT ~/.claude/projects, which --self-test never opens
+  nonce        : 3547788793  (planted sentences are minted from it and are never printed)
+
+  P9 — session-root probe is two-valued (reason, not a bare boolean):
+    absent root        -> ok=false reason=ABSENT code=ENOENT
+    minted root        -> ok=true reason=READABLE
+    ~/.claude/projects -> ok=false reason=REFUSED code=EPERM
+
+  TIMESTAMP PROBE (runs and prints before the first candidate is scored):
+    session files 1 · records 8 · unparseable 0 · unreadable 0 · escaped 0
+    safeTexts: OK 7 · SKIPPED 1 · CAUGHT 0
+    text-bearing 7 · top-level stamped 6 · chain-resolved 0 · NO STAMP 1
+    stamp coverage over text-bearing records: 85.71%
+    chain terminations: RESOLVED=0 · MISSING_PARENT=0 · NO_PARENT_FIELD=1 · CYCLE=0
+
+  scanned files 8 · 1469 chars · unreadable 0 · shingles 120
+  C-LINE (unregistered control): line-aware shingler vs the frozen one — 120 compared · 0 disagree
+  intersection with session side (pre-subtraction): 107
+  tracked text streamed: 10289 files · 10289 read · 106995001 chars · unreadable 0
+  candidate shingles with at least one tracked deriver: 29
+  originDate branch used by every minted fixture: mtime   <-- the first-commit branch is NOT graded here
+
+  CRIPPLE ARMS (one fix reverted each, same pipeline otherwise):
+    fix-1 reverted (BLOCKS-only reader): text-bearing 6 · SKIPPED 2 · STRING shape 1
+    fix-2 reverted (unit-720 extension set): scanned file list 6 of 8 · .out present false · .err present false
+
+  FIX 3 — per-file rule, driven on a minted deriver map (LOGIC control, NOT end-to-end):
+    only-a       F=a.md   want=false got=false
+    only-a       F=b.md   want=true  got=true
+    a-and-b      F=a.md   want=true  got=true
+    a-and-b      F=b.md   want=true  got=true
+    no-deriver   F=a.md   want=false got=false
+    no-deriver   F=b.md   want=false got=false
+    two-deriver cap vs keeping every deriver: 9 (shingle,F) pairs compared · 0 disagree
+
+  P6 — subtraction pool over this repo at this rev: widened 10289 tracked text file(s) vs legacy 6896 (delta 3393)
+  C-KEY — `const W =` and `const words =` vs unit-720: byte-identical
+
+  per fixture — subtraction ON, then the three direction buckets:
+  fixture                 OFF/rep  ON/rep  ON/file-earlier  ON/undecidable
+  f-kp.txt                     13      13                0               0
+  f-direction.txt               0       0               13               0
+  f-undecidable.txt             0       0                0              13
+  f-absence.txt                 0       0                0               0
+  f-tracked-span.txt           29       0                0               0
+  f-string.txt                 13      13                0               0
+  f-out.out                    13      13                0               0
+  f-err.err                    13      13                0               0
+
+  verdicts:
+  P1  HIT      FIX 1 KP — f-string.txt reported 13 (>=1 required); its ONLY session source is a record whose message.content is a plain string, the shape unit-720 skipped 15,392 times
+  P2  HIT      FIX 1 CRIPPLE — with the reader re-keyed to BLOCKS-only, f-string.txt reports 0 (0 required) and SKIPPED rises to 2 (2 required: the BLOCKS_NO_TEXT record plus the string one). P1's hit is attributable to the reader change and to nothing else
+  P3  HIT      FIX 1 PRESERVATION — the widened reader still SKIPS what it should: SKIPPED=1 (1 required, the BLOCKS_NO_TEXT record) over BLOCKS_NO_TEXT=1. Widening to STRING did not widen to every shape
+  P4  HIT      FIX 2 KP — .out scanned=true reported=13 · .err scanned=true reported=13 — both halves of both files are the prediction
+  P5  HIT      FIX 2 CRIPPLE — under unit-720's extension set the scanned list is 6 file(s) (6 required, of 8) and neither .out (false) nor .err (false) is in it. P4's hits are attributable to the extension change
+  P6  HIT      FIX 2 BOTH SIDES — the SUBTRACTION pool over this repo at this rev is widened 10289 vs legacy 6896 (delta 3393, >0 required). A widening applied only to the scanned walk would leave this figure unchanged and the new file types unsubtractable
+  P7  HIT      FIX 3 LOGIC — all 6 cells of the per-file rule: only-a/a.md=false · only-a/b.md=true · a-and-b/a.md=true · a-and-b/b.md=true · no-deriver/a.md=false · no-deriver/b.md=false. NOT end-to-end: every minted fixture is untracked, so the per-file exclusion cannot fire against this scan at all
+  P8  HIT      FIX 3 CAP — keeping the first two distinct derivers answers identically to keeping every deriver over 9 (shingle,F) pairs including a 3-deriver shingle · 0 disagree (0 required)
+  P9  HIT      PRESERVATION of unit-720 P1-P5 — kp=13 · direction 0/13 · tracked-span OFF 29 ON 0 · unstamped 0/13 · absence 0/0. Three cures did not break the five rows they do not touch
+  P10  HIT      POPULATION — text-bearing=7 (7) top-stamped=6 (6) no-stamp=1 (1) STRING=1 (1) SKIPPED=1 (1), registered in PREREG by enumerating the eight minted records BEFORE this arm existed. unit-720's P6 was refuted by exactly this arithmetic
+  P13  HIT      absent=ABSENT · minted=READABLE · real corpus=REFUSED/EPERM — refusal and absence are DISTINCT values and the real root is refused to this process
+  C-KEY  HIT      the shingle key did not move: `const W =` and `const words =` are byte-identical to unit-720's. Three cures changed the population and the reporting surface; moving the key as well would make every figure from unit-715/716/718/719/720 incomparable under cover of a bug fix
+  C-FORMAT  HIT      CARRIED from unit-720's post-hoc P10, not registered in this unit's PREREG: detail list is 52 line(s), every one shaped file · line · record-id, and no planted sentence occurs in it — Calliope's 10:56 term is NO MATCHED TEXT
+  C-LINE  HIT      line-aware shingler agrees with the frozen one on 120 of 120 shingles (0 disagree) — a reporting-format change must not move the key
+  P11  HIT      no planted sentence occurs in this arm's own captured output, and the check's own KP FIRES on a source-alien token
+  P12  HIT      ephemeral root existed during the run (true) and is gone at exit (true); path printed above so it is checkable from outside
+
+  16 HIT · 0 REFUTED  of 16
+  NOT GRADED HERE, registered in PREREG §"Registered as NOT GRADED here":
+   - FIX 3 END-TO-END. Every minted fixture is untracked, so it never enters the
+     subtraction pool and the per-file exclusion CANNOT fire against this scan. P7/P8
+     grade the LOGIC. The real-scan arm prints both rules' figures so a run measures it.
+   - originDate()'s first-commit branch — untracked fixtures again, mtime 8 of 8.
+   - WHAT is in plain-string records. Fix 1 makes them searchable; nobody has measured
+     which records have that shape or what they carry.
