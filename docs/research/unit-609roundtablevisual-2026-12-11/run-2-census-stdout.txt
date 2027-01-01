@@ -1,0 +1,40 @@
+unit-609 P6 — fetch-then-set effects in tracked client sources
+  files read:   20
+  useEffect(:   25
+  population:   10
+    GUARDED     10
+    PARTIAL     0
+    UNGUARDED   0
+
+  GUARDED   packages/client/src/App.tsx:87  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchChannels().then((data) => !cancelled && setChannels(data)).catch(console.er
+  GUARDED   packages/client/src/App.tsx:104  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(activeChannelId)
+  GUARDED   packages/client/src/App.tsx:126  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChan
+  GUARDED   packages/client/src/components/ChannelSettings.tsx:63  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchProjects().then((projects) => !cancelled && setProjects(projects)).catch(()
+  GUARDED   packages/client/src/components/ChannelSettings.tsx:105  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');
+  GUARDED   packages/client/src/components/ExportReviewPanel.tsx:37  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ setLoading(true);
+  GUARDED   packages/client/src/components/ImportDialog.tsx:1454  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)
+  GUARDED   packages/client/src/components/ProjectSettings.tsx:30  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');
+  GUARDED   packages/client/src/components/ProjectSettings.tsx:77  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ let cancelled = false; ⏎ fetchProject(projectId)
+  GUARDED   packages/client/src/hooks/useModels.ts:39  flag=cancelled decl=true read=true cleanup=true
+            () => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {
+
+  KNOWN POSITIVE: PASS
+    packages/client/src/components/ImportDialog.tsx — 1 GUARDED of 1 member(s)
+    packages/client/src/components/ChannelSettings.tsx — 2 GUARDED of 2 member(s)
+    packages/client/src/components/ProjectSettings.tsx — 2 GUARDED of 2 member(s)
+
+  P7 renderer last commit:  2f112bb9 2026-12-31 fix+mail+ux+coord+log(iris): 12/31 STOP -- unresolved-speaker fallback and waiting-state copy built, six effect guards cured, 20-day mail gap closed
+  P7 unit-607 cure commit:  3170f2c5 2026-12-10 unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory, compaction's mixed reading declared, unit-603's P2 re-pointed in the same commit
+  P7 client files in cure:  none
+
+  App.tsx channel-entities effect rows matched by name: 1
+  census-run-2-2027-01-01.json written

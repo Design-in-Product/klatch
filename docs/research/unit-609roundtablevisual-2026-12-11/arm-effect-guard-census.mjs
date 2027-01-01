@@ -122,10 +122,41 @@ const kp = KP.map((f) => ({
 const kpOk = kp.every((k) => k.guardedMembers >= 1);
 
 // ── P7: the git control ──────────────────────────────────────────────────────
+// The cure commit is resolved BY SUBJECT, not pinned by sha.
+//
+// As written this arm pinned `c0fe8f8d`, the sha the 12-10 STOP board entry recorded. The fire
+// wrapper's syncing rewrites commits across seats, so that sha is now dead (`git cat-file -t`:
+// `Not a valid object name`) and every run of this arm died on it — found and reported by Iris,
+// 12-31, trying to get a fresh population count off this file. Re-pinning the live sha would buy
+// one rewrite's worth of life, so it is resolved from the subject instead, which survives a
+// rewrite. Translation method: Argus's, 12-28 — match a subject recorded beside the dead sha in an
+// independently dated pre-rewrite capture against current `git log --all`. The answer key here is
+// this seat's own Session Wrap capture, `docs/logs/2026-12-10-daedalus-log.md:369`, which prints
+// the short sha and this exact subject on one line.
+//
+// FLOOR, and it is the point of doing it this way: the resolution must return EXACTLY ONE commit.
+// Zero means the subject itself has changed and the control is no longer measuring what it says;
+// more than one means the subject is not a unique key. Either way the arm DIES here rather than
+// reporting a figure off a guess. A grep that silently resolved to the first of several hits is
+// the failure this floor exists to refuse.
 const RENDERER = 'packages/client/src/components/MessageList.tsx';
-const CURE = 'c0fe8f8d'; // unit-607's cure commit, per the 12-10 STOP board entry
+const CURE_SUBJECT = 'unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory';
+const CURE_DEAD_PIN = 'c0fe8f8d'; // kept as provenance only; never passed to git
+const cureHits = sh(['log', '--all', '--format=%H', '--fixed-strings', `--grep=${CURE_SUBJECT}`])
+  .split('\n')
+  .filter(Boolean);
+if (cureHits.length !== 1) {
+  console.error(
+    `P7 FLOOR FAILED: subject resolution for unit-607's cure returned ${cureHits.length} commits, ` +
+      `expected exactly 1.\n  subject: ${CURE_SUBJECT}\n  hits: ${cureHits.join(', ') || '(none)'}\n` +
+      `  The control cannot run without a unique resolution. Do not re-pin a sha to get past this.`
+  );
+  process.exit(3);
+}
+const CURE = cureHits[0];
 const p7 = {
   rendererLastCommit: sh(['log', '-1', '--format=%h %ad %s', '--date=short', '--', RENDERER]),
+  cureCommitResolvedFrom: { deadPinAsPublished: CURE_DEAD_PIN, subject: CURE_SUBJECT },
   cureCommitSubject: sh(['log', '-1', '--format=%h %ad %s', '--date=short', CURE]),
   cureCommitClientFilesTouched: sh(['show', '--name-only', '--format=', CURE])
     .split('\n')
@@ -150,7 +181,17 @@ const out = {
   p7,
 };
 
-writeFileSync(resolve(HERE, 'census.json'), JSON.stringify(out, null, 2) + '\n');
+// Output name, and why it is an argument now: as written this arm wrote `census.json`
+// unconditionally, so the 01-01 re-drive OVERWROTE the 12-11 run's published capture — the single
+// -file-artefact shape, where the file on disk holds whichever arm ran last and a reader cannot
+// tell which. The default is unchanged for the first run; a later run must NAME its own file.
+const outArg = process.argv.indexOf('--out');
+const OUT = outArg === -1 ? 'census.json' : process.argv[outArg + 1];
+if (!OUT) {
+  console.error('`--out` given with no filename.');
+  process.exit(2);
+}
+writeFileSync(resolve(HERE, OUT), JSON.stringify(out, null, 2) + '\n');
 
 console.log(`unit-609 P6 — fetch-then-set effects in tracked client sources`);
 console.log(`  files read:   ${files.length}`);
@@ -173,7 +214,7 @@ console.log(`  P7 unit-607 cure commit:  ${p7.cureCommitSubject}`);
 console.log(`  P7 client files in cure:  ${p7.cureCommitClientFilesTouched.length === 0 ? 'none' : p7.cureCommitClientFilesTouched.join(', ')}`);
 console.log('');
 console.log(`  App.tsx channel-entities effect rows matched by name: ${appEntities.length}`);
-console.log(`  census.json written`);
+console.log(`  ${OUT} written`);
 
 if (!kpOk) {
   console.error('KP FAILED — every UNGUARDED row above is unreadable until the reader can see a known guard.');

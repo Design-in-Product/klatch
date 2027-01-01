@@ -1,0 +1,143 @@
+{
+  "unit": "unit-609roundtablevisual-2026-12-11",
+  "arm": "P6 census + P7 git control",
+  "filesRead": 20,
+  "effectsSeen": 25,
+  "population": 10,
+  "grades": {
+    "GUARDED": 10,
+    "PARTIAL": 0,
+    "UNGUARDED": 0
+  },
+  "members": [
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 87,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannels().then((data) => !cancelled && setChannels(data)).catch(console.er"
+    },
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 104,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(activeChannelId)"
+    },
+    {
+      "file": "packages/client/src/App.tsx",
+      "line": 126,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ if (activeChannel?.type === 'chat' && channelEntities.length === 1 && activeChan"
+    },
+    {
+      "file": "packages/client/src/components/ChannelSettings.tsx",
+      "line": 63,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchProjects().then((projects) => !cancelled && setProjects(projects)).catch(()"
+    },
+    {
+      "file": "packages/client/src/components/ChannelSettings.tsx",
+      "line": 105,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setChannelFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ExportReviewPanel.tsx",
+      "line": 37,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setLoading(true);"
+    },
+    {
+      "file": "packages/client/src/components/ImportDialog.tsx",
+      "line": 1454,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchChannelEntities(channelId)"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 30,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ setProjectFilesStatus('loading');"
+    },
+    {
+      "file": "packages/client/src/components/ProjectSettings.tsx",
+      "line": 77,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ let cancelled = false; ⏎ fetchProject(projectId)"
+    },
+    {
+      "file": "packages/client/src/hooks/useModels.ts",
+      "line": 39,
+      "grade": "GUARDED",
+      "flag": "cancelled",
+      "declared": true,
+      "read": true,
+      "cleanup": true,
+      "head": "() => { ⏎ if (cachedResponse) return; // Already fetched ⏎ if (!fetchPromise) {"
+    }
+  ],
+  "knownPositive": {
+    "sites": [
+      {
+        "file": "packages/client/src/components/ImportDialog.tsx",
+        "guardedMembers": 1,
+        "members": 1
+      },
+      {
+        "file": "packages/client/src/components/ChannelSettings.tsx",
+        "guardedMembers": 2,
+        "members": 2
+      },
+      {
+        "file": "packages/client/src/components/ProjectSettings.tsx",
+        "guardedMembers": 2,
+        "members": 2
+      }
+    ],
+    "pass": true
+  },
+  "p7": {
+    "rendererLastCommit": "2f112bb9 2026-12-31 fix+mail+ux+coord+log(iris): 12/31 STOP -- unresolved-speaker fallback and waiting-state copy built, six effect guards cured, 20-day mail gap closed",
+    "cureCommitResolvedFrom": {
+      "deadPinAsPublished": "c0fe8f8d",
+      "subject": "unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory"
+    },
+    "cureCommitSubject": "3170f2c5 2026-12-10 unit-607 CURE: cross-round speaker labels restored at buildRoundtableHistory, compaction's mixed reading declared, unit-603's P2 re-pointed in the same commit",
+    "cureCommitClientFilesTouched": []
+  }
+}
