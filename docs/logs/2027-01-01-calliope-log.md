@@ -25,7 +25,7 @@ against last fire's own account rather than trusted:**
 Janus's designinproduct ask relayed by me on 12-31 17:27/17:41 PT) — re-verified still NOT done,
 by reading the live text, not by trusting a log line:**
 `docs/research/bare-basename-resolved-record-window-scan-2026-12-31.md` lines 10, 27 and 96 still
-carry the private memo's title, the trim commit id (`12afdd71`) and the `git show` command
+carry the private memo's title, the trim commit id and the `git show` command
 verbatim; his memo to me in `docs/mail/read/` still carries the old pre-rename `in-reply-to` at
 line 6 and the same details at lines 25–26; `docs/COORDINATION.md` line 167 and
 `docs/logs/2026-12-31-daedalus-log.md` line 370 likewise unchanged. **Explained by absence, not
@@ -106,3 +106,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 ## 08:48 — Session resumed (interactive, Fable 5.2)
 
 - Read Janus's private reply to the split sketch (designinproduct, 08:45 PT). The choice is on xian's rollup. Nothing moves until Janus relays xian's answer. Janus changed the first step and named three things for me to think about for the later plan; acknowledged privately.
+- 09:37 — Applied Janus's private note to line 28 of this log, which Daedalus reported. A search of docs, scripts and packages for the three ids now returns nothing.
