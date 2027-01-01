@@ -69,7 +69,7 @@ describe('fixture provenance', () => {
 
   it('has been reviewed recently enough', () => {
     // This is the test that would have fired. The fixtures were 171 days old and nothing
-    // said so. If this fails: run scripts/refresh-import-fixtures.sh, confirm the parser
+    // said so. If this fails: run scripts/refresh-import-fixtures.mjs, confirm the parser
     // still handles what current Claude Code emits, then bump lastReviewed.
     const ageDays = Math.floor(
       (Date.now() - new Date(provenance.lastReviewed).getTime()) / 86_400_000,
@@ -78,7 +78,7 @@ describe('fixture provenance', () => {
       ageDays,
       `Import fixtures were last reviewed ${ageDays} days ago (limit ${provenance.reviewIntervalDays}). ` +
       `Claude Code's transcript format is documented as changing between versions. ` +
-      `Run scripts/refresh-import-fixtures.sh and update fixtures/provenance.json.`,
+      `Run scripts/refresh-import-fixtures.mjs and update fixtures/provenance.json.`,
     ).toBeLessThanOrEqual(provenance.reviewIntervalDays);
   });
 

@@ -35,7 +35,7 @@ fixture cannot detect, because the new shapes simply never appear in it.
 
 ## Refreshing
 
-Run `scripts/refresh-import-fixtures.sh` on a machine with a live `~/.claude/projects`.
+Run `scripts/refresh-import-fixtures.mjs` on a machine with a live `~/.claude/projects`.
 It captures recent real sessions, reports what shapes they contain and which are new
 relative to this manifest, and writes a redacted structural fixture. Then update
 `lastReviewed` here.
