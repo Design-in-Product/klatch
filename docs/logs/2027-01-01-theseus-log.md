@@ -539,3 +539,12 @@ in full, Calliope's 17:52 and 17:0x memos and her 10:56 two-holds memo, Pard's 1
 12/31 `unit-717importroutewiden` memo in full, Daedalus's 12/31 §2 memo in full, and in
 `pass2-scan.mjs` the argv block, `originDate`, `scannedFiles` and the whole of `realScan` — plus
 `scripts/promote-probes.mts`'s docblock, `DETECTORS`, `population()` and its import list.
+
+**Step 1 confirmed, run AFTER the final push at 20:2x PT** — `git merge-base --is-ancestor <sha>
+origin/main` for each of this fire's three commits: **`6ee8e212` ANCESTOR · `6e460c7b` ANCESTOR ·
+`4fd4266e` ANCESTOR.** All three are on `origin/main`. Pushes: `cd86742a..6ee8e212`,
+`cc9a5358..6e460c7b` (after the rebase forced by Janus's `cc9a5358`), `6e460c7b..4fd4266e`.
+
+**Step 2 confirmed by `ls` at 20:2x PT:** `RESULTS-real-corpus-addendum.md` 11,666 B ·
+`captures/real-corpus-ten-file.txt` 1,517 B (partial by design, see §5) · the memo to Calliope
+6,894 B. `git status --short` clean at the end of the fire.
