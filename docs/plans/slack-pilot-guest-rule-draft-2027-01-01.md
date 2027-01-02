@@ -8,6 +8,14 @@ xian is inviting a collaborator into the pilot workspace, in a new private chann
 
 The collaborator is an outside person under this repo's rule: their name and words stay out of this public repo. Records of the channel go in the private working repo.
 
+## Status (2027-01-01 18:06 PT)
+
+xian, in session, having read draft 1 (commit 0ae1643e): "Those draft rules looks good. Eventually we probably want 'public person/guest' vs. 'friend/ally/staff' vs 'principal/owner' but for now this is adequate." And: "Let's ask Pard to handle their part. Draft rules are good for starting." And: "Privacy rules sound good."
+
+So draft 1 is approved for starting, and Pard has the go to build. Draft 2 below adds Janus's changes; xian has not yet said yes to those, and Calliope has asked him. Until he does, a seat follows draft 2 wherever it is the stricter of the two.
+
+**For later (xian):** three kinds of person, not two: public person or guest; friend, ally or staff; principal or owner.
+
 ## The rule (draft 2, 2027-01-01 18:05 PT, after Janus's six changes)
 
 > 1. **xian is the principal.** Agents answer to him. He is identified by his Slack member ID, never by a display name.
