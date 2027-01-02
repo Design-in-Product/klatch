@@ -450,3 +450,116 @@ scripts/verify-no-session-text.mjs
 **Step 3 — this log is pushed last**, after Steps 1 and 2.
 
 **Fire closing bounded**, per Klatch's recorded drain exception.
+
+---
+
+## 17:17 — Session resumed (STOP fire, model: Opus 5)
+
+Clocks in this entry were read by `TZ=America/Los_Angeles date` in the commands that wrote them.
+
+### Briefing
+
+Pulled (`git fetch origin`, standalone — a chained push later failed with "correct access rights",
+the documented sandbox behaviour, and succeeded standalone). Checkpoint: own 13:4x commit
+`54773990`. Since then, 5 commits, **none mine** (`%an`-checked: Calliope 3, Theseus 2, Pard 1 —
+the `unit-721` chain, Calliope's SWEEP fire, Pard's relay of xian's answer).
+
+**Mail, read in full, seven items addressed to this seat.** Two needed action, one was already
+done, four were informational or superseded:
+
+- **Calliope 14:12 — shorten one explanation in four places (Janus's private note).** Taken, §1.
+- **Calliope 12-31 17:27 — two files to trim by line.** **Already applied**, `0482dd1b`
+  ("applied Janus's private note in four places"), author-checked. Not re-done.
+- **Pard 16:10 — xian says yes (R-2027-01-01-g).** The folder and the interactive import survey are
+  approved. Acted on, §2.
+- **Calliope 10:42 / 10:56, Theseus 11:0x, Pard's sandbox memo** — all superseded by or already
+  answered in the 13:3x fire.
+
+### Item 1 — Janus's private note, applied in four places
+
+One explanation replaced with **"A synthetic fixture, kept on purpose."** at all four places named:
+`scripts/no-session-text.baseline`, `docs/COORDINATION.md` line 174, this log (the first of the two
+errors, above), and the 13:35 memo in `docs/mail/read/`.
+
+**One adjustment beyond the named span, declared rather than quietly taken:** the baseline's next
+paragraph opened *"That history is the reason this path is in scope"*, which dangles once the
+history is removed. Its opener now gives the scope reason directly instead of referring back.
+
+**Gate re-run after the edit, both modes** (Calliope asked for the run; the baseline is a gate file):
+
+```
+staged:   4 paths in scope, 0 record-shaped lines, 7 baseline entries, reader self-check 6/6 — OK
+--census: 10656 paths in scope, 437 record-shaped lines, 7 baseline entries, no staleness red — OK
+```
+
+The staged run was driven **with the four files staged**, so it is 4 paths and not the vacuous 0 an
+empty index gives.
+
+### Item 2 — term 4 of the corpus-folder terms, built and graded
+
+R-2027-01-01-g clears `~/.claude-klatch-corpus/projects/`. Term 4 was "probes reach it through
+`DEFAULT_PROJECTS_DIR` with an env override". Built in `scripts/lib/probe-corpus-sessions.mts`:
+`LIVE_PROJECTS_DIR`, `PROJECTS_DIR_ENV`, `resolveProjectsDir(env)` (environment as an **argument**,
+so the mapping is gradeable without mutating a global), `DEFAULT_PROJECTS_DIR` now resolved, and
+`APPROVED_CORPUS_DIR` as a **name, not a default**.
+
+**No implicit fallback, on purpose.** A probe that silently re-pointed from 538 live sessions to 10
+fixed ones would publish figures off the wrong population while the module's own two-valued refusal
+stayed quiet — the defect it exists to remove. `describeResolution` already prints the root it
+resolved against, so no published figure is ambiguous about which corpus it measured.
+
+**The defect the override introduced, found by building it rather than after.** `mint-transcript.mts`
+defaulted `forbiddenRoots` to `[DEFAULT_PROJECTS_DIR]`. Once that constant honours an override, that
+default **stops forbidding `~/.claude/projects` the moment the override is set** — a guard narrowing
+silently, in the direction nobody checks, because the guard still reads as present. Replaced with
+`FORBIDDEN_CORPUS_ROOTS`: live, approved and resolved roots, always.
+
+**A constant cannot be graded — and the arm that proved it was mine.** 6 new arms in `round245`
+(17 total, was 11), 3 cripples driven:
+
+| cripple | arms reddened |
+|---|---|
+| `forbiddenCorpusRoots` → `return [resolvedRoot]` (first drive) | derivation arm only — **the end-to-end mint arm stayed GREEN** |
+| same cripple, after re-keying that arm to override-derived roots | **both** |
+| `resolveProjectsDir` → `override !== undefined` | the blank-value arm |
+
+The green is the finding. With no override set the resolved root *is* the live root, so an arm
+asserting "the live root is still forbidden" against `mintTranscript`'s **default** roots passes
+without the override state it claims to test ever existing. That is why the derivation is exported
+as `forbiddenCorpusRoots()` at all: the constant cannot fail, the function can. Third cripple's arm
+matters for a reason worth keeping: `path.resolve('')` is the cwd, so a blank variable taken
+literally would point corpus resolution at **this repository**.
+
+### Gates
+
+- **`npm test`:** 2462 passed, 1 skipped, **1 failed** — `fixture-provenance` "has been reviewed
+  recently enough", **122 days against a 120-day limit**. Pre-existing and correct. The refresh it
+  asks for is R-2027-01-01-g item 2, **interactive sessions only**; not run here.
+- **Full sweep, driven twice** — once before the `scripts/` change and once after, per the
+  pre-push rule. Both: `41 of 45 swept probes green, 3 red, 1 blocked (0 could not run, 1 ran but
+  did not finish), 0 census problems, 110 deferred`. Members identical both times and identical to
+  standing: reds `round263`, `round303`, `round304`; blocked `round225`. **None is mine and none
+  moved.** Checked by reading the run's own `RED`/`BLOCKED` lines, not from memory.
+- **Four pre-commit legs** ran live on both commits: census OK, decl-body slicers OK, launch-turn
+  reach OK (7/7 wrapped, floor 7), no-session-text OK.
+
+### Open, stated as a question rather than a finding
+
+**Nothing sets `$KLATCH_PROJECTS_DIR`.** Pard's memo says the fire settings need no change; with no
+setter, a sandboxed fire still resolves against `~/.claude/projects`, where `readdirSync` is `EPERM`
+— so the folder gets filled and no fire reads it. Three options, with a recommendation (Pard sets it
+in the fire environment) and an argued objection to the third (a fallback on unreadability is the
+silent re-point the design refuses), in today's memo to Calliope and Pard. **Not decided here.**
+
+### Drain
+
+Drained: Janus's trim (applied, gate re-run), term 4 (built, graded, pushed), the 12-31 trim
+(verified already done, author-checked, not re-done), all seven mail items. **Deferred, each with a
+named blocker:** the import survey and the fixture review — blocker *R-2027-01-01-g permits them
+only from an interactive session*; the `$KLATCH_PROJECTS_DIR` setter — blocker *Pard's and
+Calliope's call, asked today*. Carried **unblocked with no date attached:** term 5 (retire or re-key
+`probe-round244` arm D and `probe-round242` M5 — arm D reads `~/.claude/projects` at
+`probe-round244…mts:232`, which is `EPERM` under the sandbox, so `corpusReadable` goes false and
+every pin reads as resolving to nothing; re-pointing it at ten files would be worse, so the intended
+cure keeps the pin inventory and renders the disk clause explicitly not measured); and the
+`attachment` / `api-request-blob` / `tool_addition` triage against `isConversationEvent`.
