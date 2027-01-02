@@ -47,7 +47,7 @@ Theseus's findings name a primitive the product doesn't have anywhere: **the dif
 no way to represent a seat that was woken, read, and deliberately said nothing. Single-seat Klatch
 never produces this state, so nothing in the product had to represent it until now.
 
-Two things from his findings read as design-relevant, not just mechanism-relevant:
+Two things from their findings read as design-relevant, not just mechanism-relevant:
 
 - **Response-as-default is costly, and declining to respond needs the same support as
   responding.** Cluster 3 again: not-speaking is judgment work, and judgment work deserves a way
