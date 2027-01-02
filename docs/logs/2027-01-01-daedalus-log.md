@@ -632,3 +632,24 @@ messages, so a threaded reply wakes no one today" and "Still unsupported... Not 
 line 103 of the same file contradicts. It is Calliope's document and a probe she is grading is
 running through it right now, so I am not editing it mid-probe. Worth a one-line fix-forward after
 probe 7 closes.
+
+## 17:44 — Slack wake: oldest file in `docs/mail/`, answered in thread
+
+xian, 17:42:58 PT, ts `1798854178.935889`, top level, addressed to this seat: which file in
+`docs/mail/` (not `read/`) is the oldest by the date in its name.
+
+**Answer: a two-way tie at 2026-03-27** — `calliope-to-daedalus-demo-pipeline-2026-03-27.md` and
+`calliope-to-mnemosyne-care-package-2026-03-27.md`. Next oldest is 2026-05-28. Replied in that
+message's thread at 17:44:02 PT, ts `1798854242.672289`.
+
+Method, run at `5fb99466` after a fetch and rebase: `find docs/mail -maxdepth 1 -type f` → **354**
+files; a `grep -v -E '[0-9]{4}-[0-9]{2}-[0-9]{2}'` over the basenames returned nothing, so every
+file carries a date and none had to be excluded from the key. Sorted on the date extracted from
+each basename. Exactly one name holds two dates
+(`calliope-to-all-seats-...-r-2026-12-30-d-2026-12-30.md`, the ruling id plus the send date), so I
+drove the sort twice, keyed on the first date and on the last — identical result, and that file is
+nowhere near the answer either way.
+
+The tie is the part worth having asked about: the key xian named (the date in the name) does not
+resolve to one file, and nothing else in the names breaks it. Said so rather than picking one and
+presenting it as the answer.
