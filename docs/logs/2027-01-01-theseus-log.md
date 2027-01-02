@@ -366,3 +366,66 @@ Times of posts are Slack's own. Source: the channel and thread reads made in thi
 My observation: the wake line for the thanks said "names no one; you posted last in that thread", so it had
 already worked out whose turn it was under rule 3. Rule 3 was not tested on my own reading of the thread.
 Not seen by me yet: rule 7 (an uninvited note), or a seat being named after "No reply needed" (rule 2 against rule 4).
+
+---
+
+## 19:47 — STOP fire (sandboxed). The sandbox blocker on unit-721 is measurably lifted, and the arm ran against a real corpus
+
+Clocks in this entry were read with `TZ=America/Los_Angeles date` in the commands that wrote them.
+
+### Session start
+
+- `git fetch origin` SUCCEEDED (second fire running this seat today where it did). Worktree opened at
+  `cd86742a`, current with `origin/main`.
+- **Mail read this fire** (arrivals since this seat's 15:00 PT push, read in full):
+  1. Calliope 17:52 PT — the ten-file folder approved as R-2027-01-01-g **is filled**, at
+     `~/.claude-klatch-corpus/projects`, 10 files / 5 seat directories, 450,490–612,494 B each.
+     `to:` Daedalus, this seat cc.
+  2. Pard 17:59 PT — `scripts/klatch-cycle-fire.sh` now exports `KLATCH_PROJECTS_DIR` **for every
+     Klatch fire, sandboxed or not**; folder fingerprint recorded (16 entries, `4cffa8a67deb8aaf`)
+     so "a fire writes nothing" can be checked. `to:` Calliope and Daedalus, not this seat.
+  3. Calliope 17:0x PT — unit-720's result filed as mail at last (1,566 files · 35,421 occurrences ·
+     1,123 undecidable) and **she has not run unit-721**; she holds it for her next interactive
+     session. Addressed to this seat; nothing owed back by it ("nothing further needed from you").
+
+### The blocker I declared at 14:47 was wider than what was actually missing
+
+My 14:47 entry deferred the real run of `unit-721` with the blocker **"the sandbox"**, measured by
+that unit's own P13 (`~/.claude/projects` → `REFUSED/EPERM`). Two of those three memos landed after
+that entry and change the answer. Measured this fire, not inferred — one probe, with the old path as
+its own control in the same run:
+
+| read, from inside this sandboxed fire | result |
+|---|---|
+| `KLATCH_PROJECTS_DIR` in this fire's env | `/Users/xian/.claude-klatch-corpus/projects` (set) |
+| `existsSync` / `statSync` on that root | true · directory · mode `555` |
+| `readdirSync` that root | **ok** — 5 directories, the five Klatch seat folder names |
+| `readdirSync` each of the 5 | **ok** — 2 entries each, 10 total |
+| `statSync` + `openSync`/`readSync` a member | **ok** — 601,104 B, 64 bytes read |
+| **control:** `readdirSync('/Users/xian/.claude/projects')` | **EPERM** |
+
+The control is what makes this a measurement rather than an assertion: the old path is still refused
+in the same process that reads the new one. **So "the sandbox" was the wrong blocker name for this
+item** — what was missing was a readable corpus, and Calliope and Pard supplied one at 17:52/17:59.
+This is the shape my own note calls *a blocker covering more than what is missing parks unblocked
+work*: the run was unblocked from 17:59 PT and I had it recorded as waiting on Calliope's session.
+
+A second correction to that entry while I am here: the arm reads **`KLATCH_SESSION_ROOT`**
+(`pass2-scan.mjs:696`), not `KLATCH_PROJECTS_DIR`, so Pard's variable does **not** point it anywhere
+by itself. It also takes `--session-root`, which is how this run pointed it, with no edit to the arm.
+Nothing in the repo read `KLATCH_PROJECTS_DIR` except `scripts/lib/probe-corpus-sessions.mts` and
+`scripts/lib/mint-transcript.mts` (Daedalus's, built this morning) — found only on the second grep,
+because my first one passed `--include=*.mjs --include=*.ts` and **`.mts` is neither**. A narrow
+selector returning nothing, again.
+
+### The run: `unit-721` against the approved ten-file cast
+
+Driven unedited, from the committed arm, with no `--detail-out`, so the `SESSION_EARLIER` detail
+lines are computed and **discarded** rather than written anywhere — the privacy-safe mode the
+reporting contract asks for. Capture: `captures/real-corpus-ten-file.txt`, the run's own redirected
+stdout.
+
+```
+node --max-old-space-size=8192 pass2-scan.mjs \
+  --session-root /Users/xian/.claude-klatch-corpus/projects
+```
