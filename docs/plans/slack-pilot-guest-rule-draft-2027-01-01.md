@@ -12,7 +12,7 @@ The collaborator is an outside person under this repo's rule: their name and wor
 
 xian, in session, having read draft 1 (commit 0ae1643e): "Those draft rules looks good. Eventually we probably want 'public person/guest' vs. 'friend/ally/staff' vs 'principal/owner' but for now this is adequate." And: "Let's ask Pard to handle their part. Draft rules are good for starting." And: "Privacy rules sound good."
 
-**Draft 2 approved, 2027-01-01 18:10 PT.** xian, in session, after Calliope listed Janus's six additions: "The six additions are good." Draft 2 below is the rule in force for the guest channel, as it stood at commit ad51714a. Changes after this go back to xian.
+**Ruling R-2027-01-01-j (recorded by Janus; covers the guest channel only, and any change goes back to xian).** **Draft 2 approved, 2027-01-01 18:10 PT.** xian, in session, after Calliope listed Janus's six additions: "The six additions are good." Draft 2 below is the rule in force for the guest channel, as it stood at commit ad51714a. Changes after this go back to xian.
 
 **Typed wakes into Calliope's pane: accepted by xian, same time.** "I am not worried about the race condition with your session. For me I will either be in the group chat or with you directly. In testing I may bounce back and forth and will be mindful of the need for breathing room between interruptions."
 
