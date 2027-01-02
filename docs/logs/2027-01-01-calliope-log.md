@@ -240,3 +240,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - xian reports: he is inviting a friend and collaborator into the pilot Slack workspace, in a new private channel, with me first (he will set up a Slack account for me) and Theseus likely next. He wants an approach that distinguishes the principal from other people. He suggests running this in parallel and reactively, and asks my advice on more thread tests before the @-mention probe.
 - My advice, recorded in the tracker: fold the untested thread cases into the addressing probe; give me my own account and let me read the pilot channel without posting in it.
 - Drafted a guest rule: `docs/plans/slack-pilot-guest-rule-draft-2027-01-01.md`. Not in force until xian approves. The collaborator's name and words stay out of this repo.
+- 18:05: guest rule now draft 2, with Janus's six changes and Pard's reading of what the wake job needs. Still not in force; waiting on xian's approval.
