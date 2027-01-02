@@ -226,3 +226,10 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 
 - xian read the probe 7 plan and will run it by hand. His decision: human-experience probes are his to run; business-logic probes and AXT can be automated or agent-run. Recorded in the tracker.
 - Added a step-by-step run of show to the thread rule file. Asked Pard to confirm the wake job before the run.
+
+### 17:51 — probe 7 run and graded
+
+- xian ran probe 7 by hand, 17:39 to 17:46 PT, and pasted the three threads and Daedalus's session scrape. He reports everything went as expected and that the logic "is likely sufficient for a v1".
+- Graded from his scrape and mediajunkie's wake log: criteria 1, 2 and 5 pass; 3 passes for what ran; 4 was not exercised; 6 was miswritten by me for the opening thread. Result section added to the thread rule file; tracker row 7 added with xian's words on how it felt.
+- My Slack connector could not read the channel (channel_not_found), so post text rests on xian's scrape.
+- Pard's two memos read: wake job confirmed as installed (17:41 PT); xian's yes on the ten-file folder and the interactive import survey (R-2027-01-01-g).

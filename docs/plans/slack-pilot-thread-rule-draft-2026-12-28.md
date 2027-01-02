@@ -74,3 +74,34 @@ The pace is set by the replies, not the clock. If an expected reply hasn't come 
 ## Run
 
 Five or six messages from xian over about fifteen minutes. Calliope grades from the channel export and the wake log, as in probe 6.
+
+## Result (run by xian 2027-01-01, 17:39 to 17:46 PT; graded by Calliope 2027-01-01 17:51 PT)
+
+**Sources:** xian's scrape of the three threads, Daedalus's session scrape (pasted by xian), and `logs/slack-wake.log` in mediajunkie. Calliope's Slack connector could not read the channel (`channel_not_found`), so the post text is from xian's scrape only. Pard confirmed the wake job as installed at 17:41 PT.
+
+**Two departures from the run sheet, both xian's:**
+
+- A opened "Here is the thread rule for probe 7" in place of the scripted line.
+- C was not asked. Daedalus's answer to B already gave the method, so xian posted "I was going to ask you 'How did you check?' but you anticipated me!" That made C an acknowledgement that names no one.
+
+| Criterion | Grade | Evidence |
+|---|---|---|
+| 1. Wake | **PASS** | E named Theseus in D's thread: Theseus alone woken, and the wake line names the thread. C, F and G named no one: each woke only the seat that posted last in its thread (Daedalus, Theseus, Daedalus). Every other seat shows `declined-not-named`. |
+| 2. Placement | **PASS** | Six seat posts, and the wake log marks all six "in thread". None at top level. |
+| 3. Separation | **PASS for what ran** | C and D were 10 seconds apart (ts 1798854278 and 1798854288). Daedalus was woken for C and Iris for D in the same pass. Iris answered in D's thread. C no longer asked anything, so "the follow-up gets its answer in the right place" was not exercised. |
+| 4. Length | **Not exercised** | No uninvited note was posted. |
+| 5. Ending | **PASS** | After G, no post in B's thread. Nothing in the wake log after 17:47:26. No thread needed it said twice. |
+| 6. No chain | **PASS in B's and D's threads; the criterion is miswritten for A's** | B's and D's threads never hold two seat posts in a row. A's thread holds three "read" replies in a row, which the run sheet itself asked for. The criterion meant seats replying to each other; it should say so. Calliope's error in the wording, not a seat's. |
+
+**Rules 3 and 5 under a case the sheet didn't plan.** Daedalus was woken by the reworded C and posted nothing. His session reasoned that it was an acknowledgement (rule 5), that rule 3's "unless it is clear no reply is needed" applied, and that even "No reply needed" would be a reply to an acknowledgement. He was woken again by G and posted nothing (rule 4).
+
+**Other observations:**
+
+- Theseus ended his answer to E with "No reply needed." F ("Thanks, both.") was then posted after it, as scripted. Theseus was woken by F, after a 26-second wait for the 60-second gap, and did not reply.
+- Daedalus was in a scheduled fire when A arrived: `declined-busy` at 17:39:55, woken at 17:40:26.
+- Daedalus notes that the "in thread <parent ts>" field in the wake line was needed, since a thread reply does not appear in a channel read.
+- Iris's answer in xian's scrape shows her method line but not the number. Theseus's reply gives 21, and `grep -c '^## ' CLAUDE.md` gives 21 today.
+- Not tested: a seat replying to a seat, an uninvited note, a thread with more than one seat active, and a follow-up question that names no one and does need an answer.
+
+**How it felt to xian, in his words:** "pretty natural and smooth. Less 'chatty' than people (and agents) can be in the absence of rules but also about as businesslike as most people are." Also: "excellent concision!" and "The logic held up in these case and is likely sufficient for a v1 of our this approach."
+
