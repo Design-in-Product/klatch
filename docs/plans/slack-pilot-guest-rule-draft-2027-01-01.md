@@ -14,7 +14,7 @@ xian, in session, having read draft 1 (commit 0ae1643e): "Those draft rules look
 
 **Draft 2 approved, 2027-01-01 18:10 PT.** xian, in session, after Calliope listed Janus's six additions: "The six additions are good." Draft 2 below is the rule in force for the guest channel, as it stood at commit ad51714a. Changes after this go back to xian.
 
-**Typed wakes into Calliope's pane: accepted by xian, same time.** "I am not worried about the race condition with your setting. For me I will either be in the group chat or with you directly. In testing I may bounce back and forth and will be mindful of the need for breathing room between interruptions."
+**Typed wakes into Calliope's pane: accepted by xian, same time.** "I am not worried about the race condition with your session. For me I will either be in the group chat or with you directly. In testing I may bounce back and forth and will be mindful of the need for breathing room between interruptions."
 
 **For later (xian):** three kinds of person, not two: public person or guest; friend, ally or staff; principal or owner.
 
