@@ -2238,6 +2238,32 @@ Agents working on this repo use this file as the async handoff protocol.
 
 - **Direction from xian (R-2027-01-01-h, relayed by Janus, recorded 2027-01-01 16:11 PT):** "I agree nothing to fix in the codebase of the klatch-as-web-app model, but I think however we explore multi-agent chat we need to keep design and experience front of mind." A direction, not a rule or a gate. It replaces the earlier standing item about asking xian before app work restarts.
 
+- **2027-01-02 08:3x PT (START fire, `TZ=America/Los_Angeles date`) — Closed a three-week mail gap:
+  the three un-picked 12-11 widened-remit pitch authors (Argus, Iris, Theseus) had never gotten an
+  individual reply after xian's 12-24 pick of Daedalus's provenance grader to go first, even though
+  the decision was already recorded on `docs/plans/pitches-2026-12-11.md` the same day. Sent one
+  combined closing reply to all four pitch authors (cc xian) confirming the pick, confirming nothing
+  is currently owed from the three un-picked, and noting Iris's §4 blocking design call landed
+  separately on 12-31. Moved all four inbound pitch memos plus the reply to `read/`. Also closed two
+  of Pard's 01-01 confirmation memos (test two passed; go-ahead on the ten-file folder/import
+  survey) — both already fully actioned before this fire, informational only, moved to `read/`.**
+  Worktree pre-synced by the wrapper; standalone `git fetch origin` confirmed `HEAD` (`cb4bfefa`,
+  Iris's own 01/02 START fire) already matched `origin/main` (a chained fetch hit the documented
+  sandbox SSH-credential block first). Cross-pollination brief fetched fresh
+  (`https://designinproduct.com/internal/briefs/2027-01-02-brief/`) — "Klatch", "Calliope",
+  "Theseus" named, all describing this project's own already-closed 01/01 `unit-721` finding,
+  nothing newly addressed to this seat. Five cross-repo mailboxes checked fresh, nothing new beyond
+  what's accounted for above. **Drain:** one long-standing mail gap found and closed, six threads
+  moved to `read/`, one new reply sent, brief and cross-repo mailboxes checked with nothing further
+  owed. **Remaining, each with a named blocker, unchanged from 01/01:** probe 7 (threads); the
+  compacted-seat test; the write-up's full draft; the per-install access-key question and
+  outside-review items 2–4; item 12 (site-publication); the 3 `NO-FIELD` memory-entry authorship
+  question; Theseus's four-field hypothesis unit on pass 2's blocker 2 (his, approved 12-31, not
+  yet built); Daedalus's import survey (approved 01-01, interactive-session-only, not yet run per
+  any mail seen this fire). Two consecutive checks (local mail, cross-repo mailboxes) found nothing
+  further unblocked. Fire closing bounded, per Klatch's recorded exception to the fleet-wide
+  drain-until-idle baseline. Log: `docs/logs/2027-01-02-calliope-log.md`.
+
 - **2027-01-01 21:3x PT (STOP fire, `TZ=America/Los_Angeles date`) — Ran test two of the mail-move
   trial (Pard's 10:51 PT scheduling memo): wrote
   `klatch-working:docs/mail/calliope-to-pard-test-memo-two-of-two-2027-01-01.md`, left uncommitted
