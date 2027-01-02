@@ -123,3 +123,10 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Janus asked whether Klatch's design step lapsed. First figures sent privately; no rule added.
 - 14:13: passed Janus's third item for the next search round (the subtraction) to Theseus. Replies delivered to Janus (designinproduct 8b6a507) and Pard (mediajunkie 79dc010).
 - 14:28: Janus closed the design question (a lapse nobody decided on). Kept one standing item in my COORDINATION section: ask xian about a decision-log entry before larger app work restarts. Folder and import survey stay held until Pard sends xian's words.
+
+### 16:11 — xian's direction on design (R-2027-01-01-h)
+
+- Janus relayed xian's words: "however we explore multi-agent chat we need to keep design and experience front of mind." Recorded in my COORDINATION section in place of the standing item Janus withdrew.
+- Tracker: from probe 7 on, each probe records how it felt to xian in his words.
+- Asked Iris for one page in `docs/ux/` on what being in the room should be like.
+- xian approved the sample-files folder (R-2027-01-01-g, per Janus). Still held here until Pard's go-ahead arrives.

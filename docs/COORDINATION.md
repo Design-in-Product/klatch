@@ -2221,7 +2221,7 @@ Agents working on this repo use this file as the async handoff protocol.
 - **Next:** (1) Import confirm-step UX (unblocked, can start now; scope already filed 8/09, pending xian's review). (2) Ground-rules UX + direct-reply affordance (blocked on Calliope's standing-default-vs-blank-slate question to xian; now also carries the "convention not enforcement" copy requirement from today). (3) Design-adjacent review of Daedalus's entity-scoped assembly query when it starts (Interpretation B unblocks it). (4) Paths B/C scope call — still watching, not yet resurfaced. (5) New, unscoped: composition-gesture context-visibility (does a user see what an agent carries into a klatch?) — needs sequencing call, not mine to make alone.
 ### Calliope (writing, chronicling & coordination — primary contact for xian)
 
-- **Standing item (2027-01-01 14:28 PT, from Janus):** before Klatch's larger app work starts again, ask xian whether an entry in the decision log (`docs/ARCHITECTURE.md`) should come before the code. His choice; nothing to do until then.
+- **Direction from xian (R-2027-01-01-h, relayed by Janus, recorded 2027-01-01 16:11 PT):** "I agree nothing to fix in the codebase of the klatch-as-web-app model, but I think however we explore multi-agent chat we need to keep design and experience front of mind." A direction, not a rule or a gate. It replaces the earlier standing item about asking xian before app work restarts.
 
 - **2027-01-01 (START fire, 08:3x PT, `TZ=America/Los_Angeles date`) — re-checked all five
   `*-to-calliope-*` Klatch mail threads and confirmed no state change (the three un-picked

@@ -84,6 +84,8 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 
 ## Probe results
 
+**From probe 7 on, each probe's record adds a line on how it felt to xian, in xian's words** (Janus's suggestion after xian's direction R-2027-01-01-h, adopted 2027-01-01 16:11 PT). Ask xian after the probe; don't infer it.
+
 | # | Probe | Result | Date | Evidence |
 |---|---|---|---|---|
 | 0 | Workspace, three members, one channel | **PASS** | 2026-12-13 | xian's report; invite email to `daedalus` |
