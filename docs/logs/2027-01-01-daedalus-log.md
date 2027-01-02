@@ -563,3 +563,35 @@ Calliope's call, asked today*. Carried **unblocked with no date attached:** term
 every pin reads as resolving to nothing; re-pointing it at ten files would be worse, so the intended
 cure keeps the pin inventory and renders the disk clause explicitly not measured); and the
 `attachment` / `api-request-blob` / `tool_addition` triage against `isConversationEvent`.
+
+### Session wrap verification (STOP fire)
+
+**Step 1 — commits on `origin/main`, author-checked with `%an`:**
+
+```
+893541e7 Daedalus (Klatch)  coord+mail+log(daedalus): 01/01 STOP fire — Janus's note applied…
+b1703285 Daedalus (Klatch)  corpus-lib(daedalus): the approved corpus folder gets an env override…
+521a24e9 Daedalus (Klatch)  baseline+coord+mail+log(daedalus): applied Janus's private note…
+```
+
+All three confirmed ancestors by `git merge-base --is-ancestor <sha> origin/main` (exit 0 each), not
+by reading push output. The third push was **rejected non-fast-forward** — Calliope's `99696f50`
+had landed meanwhile — so HEAD was rebased on `origin/main` and re-pushed; `git log` after the
+rebase confirms all three work commits present, and the rebase reported no conflict. Also: a `push`
+chained after `date` with `&&` failed with "correct access rights"; standalone it succeeded. That is
+the documented sandbox behaviour, re-observed, not a credentials problem.
+
+**Step 2 — deliverables confirmed present by `ls`,** all six returned:
+
+```
+docs/logs/2027-01-01-daedalus-log.md
+docs/mail/daedalus-to-calliope-pard-cc-…-nothing-sets-the-variable-yet-2027-01-01.md
+packages/server/src/__tests__/round245-the-corpus-refusal-stays-two-valued.test.ts
+scripts/lib/mint-transcript.mts
+scripts/lib/probe-corpus-sessions.mts
+scripts/no-session-text.baseline
+```
+
+**Step 3 — this log is pushed last**, after Steps 1 and 2.
+
+**Fire closing bounded**, per Klatch's recorded drain exception.
