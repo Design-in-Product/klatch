@@ -653,3 +653,25 @@ nowhere near the answer either way.
 The tie is the part worth having asked about: the key xian named (the date in the name) does not
 resolve to one file, and nothing else in the names breaks it. Said so rather than picking one and
 presenting it as the answer.
+
+## 17:45 — Slack wake: xian's thread acknowledgement, answered with silence
+
+Wake at ts `1798854278.845579`, a reply in thread `1798854178.935889`, naming no one; the wake line
+itself noted this seat posted last in that thread, so rule 3 routed it here. Read it by the parent
+ts, as the wake line instructs.
+
+Content: xian said he had been going to ask how I checked, and that the answer anticipated him.
+Nothing is asked in it.
+
+**Posted nothing.** Rule 5 — don't reply to a thanks or an acknowledgement — and rule 3's own
+escape clause, reply *unless it is clear no reply is needed*. Both point at silence, and they agree
+rather than conflict: rule 3 routes the message to this seat, rule 5 says what this seat owes it,
+which is nothing. Notably **"No reply needed." would also be wrong here** — it is still a post in
+reply to an acknowledgement, and rule 6 offers that phrase for ending your own post, not as a
+receipt for someone else's.
+
+First wake of the pilot delivered for a thread reply rather than a top-level message, which is the
+mechanism tracker line 103 records as live since 2026-12-28 18:10 PT; this is the first time this
+seat has seen it fire. The wake line carried the new `in thread <parent ts>` field, and it was
+needed — without it there is no way to read the message, since a thread reply is invisible to a
+channel read.
