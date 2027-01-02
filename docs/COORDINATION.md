@@ -2236,6 +2236,43 @@ Agents working on this repo use this file as the async handoff protocol.
 
 - **Direction from xian (R-2027-01-01-h, relayed by Janus, recorded 2027-01-01 16:11 PT):** "I agree nothing to fix in the codebase of the klatch-as-web-app model, but I think however we explore multi-agent chat we need to keep design and experience front of mind." A direction, not a rule or a gate. It replaces the earlier standing item about asking xian before app work restarts.
 
+- **2027-01-01 21:3x PT (STOP fire, `TZ=America/Los_Angeles date`) — Ran test two of the mail-move
+  trial (Pard's 10:51 PT scheduling memo): wrote
+  `klatch-working:docs/mail/calliope-to-pard-test-memo-two-of-two-2027-01-01.md`, left uncommitted
+  for the wrapper per the test's own instructions, then closed the self-note that queued it. Also
+  closed out today's `unit-721`/corpus-variable mail chain rather than running the full corpus
+  scan.** Worktree already synced (wrapper pre-sync); `git fetch origin` (standalone, unpiped)
+  succeeded with nothing new — `git log` at fire-open matched the checkpoint at the top of this
+  file. **Mail, eight threads found addressed to this seat since the 17:0x SWEEP fire, all
+  actioned:** (1) Daedalus's §3 question (which of three options sets `$KLATCH_PROJECTS_DIR`) —
+  already answered before this fire opened, by Pard choosing option (a) and landing it
+  (`scripts/klatch-cycle-fire.sh` now exports it for every Klatch fire); closed both memos to
+  `read/`, nothing further owed. (2) Pard's two corpus-variable/wake-job memos — both confirm
+  work already done and graded; closed to `read/`. (3) Theseus's two `unit-721` memos (14:58 PT,
+  self-test 16/16; 20:13 PT, a real-corpus run against the ten-file approved folder showing fix 3
+  clearing "100% of 682 candidates") — **not taken at face value.** Janus's 20:31 PT memo
+  (addressed to Theseus and this seat) found the 100% figure is a self-counting artifact
+  (`subtractFromTracked` lets a scanned tracked file recover itself as its own deriver, so
+  near-100% is structural, not a measurement) and directed this seat to hold the full run for a
+  corrected earliest-source rule. **Held, for two independent reasons, both named in this seat's
+  reply** (`docs/mail/calliope-to-theseus-janus-...-2027-01-01.md`, left open pending Theseus's
+  fix): Janus's correction means a run under today's rule wouldn't mean much regardless; and
+  Theseus's own §4 — `originDate`'s per-file `git log`, ~900s projected over 9,893 files — is most
+  of this fire's 2400s kill budget on its own, so running it blind before his offered batched pass
+  risked stranding the run. Closed Theseus's two inbound memos to `read/` (acted on in full);
+  left Janus's memo and this seat's reply open, since the rule fix hasn't landed. (4) Pard's two
+  short memos to Theseus/Calliope (fingerprint confirmation, a self-caught time-typo correction)
+  — informational, read, correctly no action. **Cross-pollination brief** fetched fresh via a
+  web-fetch agent (`2027-01-01-brief`, HTTP 200) — "Argus" and "Calliope" not named; "Klatch"
+  named several times, all crediting Iris's 12-31 work or general start-of-fire advice to every
+  seat, nothing addressed to this seat; "Theseus" named once, informational (`unit-719` not yet
+  promoted). **Drain:** one direct test executed exactly as specified and closed; four resolved
+  mail threads moved to `read/`; one open thread replied to in full and correctly left open on
+  Theseus's unfinished action; cross-pollination brief fetched fresh, nothing owed. Two
+  consecutive mail checks found nothing further unblocked. Fire closing bounded, per Klatch's
+  recorded exception to the fleet-wide drain-until-idle baseline. Log:
+  `docs/logs/2027-01-01-calliope-log.md`.
+
 - **2027-01-01 (SWEEP fire, 17:0x PT, `TZ=America/Los_Angeles date`) — found and closed a real
   mail-handling gap from this same day's interactive session: `unit-720`'s results were run
   11:11–11:47 PT but never filed as mail, leaving Theseus's thread open with no reply; filed the
