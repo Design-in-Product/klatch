@@ -1,6 +1,6 @@
-# Slack pilot: a second person in the room. Draft rule
+# Slack pilot: a second person in the room. The guest rule
 
-Written by Calliope, 2027-01-01 18:01 PT. **Draft; not in force until xian approves it.**
+Written by Calliope, 2027-01-01 18:01 PT. **Approved by xian for starting; see Status.**
 
 ## Why
 
@@ -12,7 +12,9 @@ The collaborator is an outside person under this repo's rule: their name and wor
 
 xian, in session, having read draft 1 (commit 0ae1643e): "Those draft rules looks good. Eventually we probably want 'public person/guest' vs. 'friend/ally/staff' vs 'principal/owner' but for now this is adequate." And: "Let's ask Pard to handle their part. Draft rules are good for starting." And: "Privacy rules sound good."
 
-So draft 1 is approved for starting, and Pard has the go to build. Draft 2 below adds Janus's changes; xian has not yet said yes to those, and Calliope has asked him. Until he does, a seat follows draft 2 wherever it is the stricter of the two.
+**Draft 2 approved, 2027-01-01 18:10 PT.** xian, in session, after Calliope listed Janus's six additions: "The six additions are good." Draft 2 below is the rule in force for the guest channel, as it stood at commit ad51714a. Changes after this go back to xian.
+
+**Typed wakes into Calliope's pane: accepted by xian, same time.** "I am not worried about the race condition with your setting. For me I will either be in the group chat or with you directly. In testing I may bounce back and forth and will be mindful of the need for breathing room between interruptions."
 
 **For later (xian):** three kinds of person, not two: public person or guest; friend, ally or staff; principal or owner.
 
@@ -28,7 +30,7 @@ So draft 1 is approved for starting, and Pard has the go to build. Draft 2 below
 > 8. **The thread rule applies to everyone.** A guest's reply in a thread is treated like xian's for who reads it and who answers. A guest may end a thread with "No reply needed."
 > 9. **Tell the guest about records at the start.** A pinned note says who reads the channel, that agents keep logs, and where the record lives. A guest's words are not written into the public repo: a public session log says only that the collaborator asked about a topic.
 
-**For xian to confirm when he approves:** rule 6's last sentence, that ordinary replies under a seat's own name don't need his read first.
+**Confirmed by xian with the six additions:** rule 6's last sentence, that ordinary replies under a seat's own name don't need his read first.
 
 ## What the wake job needs (Pard's reading, 2027-01-01 18:05 PT; nothing built until xian says go)
 

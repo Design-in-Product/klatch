@@ -242,3 +242,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Drafted a guest rule: `docs/plans/slack-pilot-guest-rule-draft-2027-01-01.md`. Not in force until xian approves. The collaborator's name and words stay out of this repo.
 - 18:05: guest rule now draft 2, with Janus's six changes and Pard's reading of what the wake job needs. Still not in force; waiting on xian's approval.
 - 18:06: xian approved the draft guest rule for starting (he had read draft 1) and said to ask Pard to handle their part. His words are in the draft's Status section. He also wants, eventually, three kinds of person: public person or guest; friend, ally or staff; principal or owner. Asked him to confirm draft 2's additions.
+- 18:10: xian approved draft 2 of the guest rule ("The six additions are good.") and accepted typed wakes into my pane. He reports he has made my Slack account and will collect the three IDs.
