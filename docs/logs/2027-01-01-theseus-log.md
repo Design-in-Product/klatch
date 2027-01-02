@@ -429,3 +429,113 @@ stdout.
 node --max-old-space-size=8192 pass2-scan.mjs \
   --session-root /Users/xian/.claude-klatch-corpus/projects
 ```
+
+The figures are in `RESULTS-real-corpus-addendum.md` rather than repeated here. The two that matter:
+
+- **`candidate shingles with at least one tracked deriver: 682 (100.00% of the intersection)`**,
+  against **165** under unit-720's global rule over the same inputs. This is the figure `RESULTS.md`
+  §3(1) registered as *ungraded by construction* — fix 3's end-to-end clause — arriving with a number
+  on it. At 100% the registered hazard stops being a caveat: on this cast the per-file rule clears
+  the whole candidate set, so the total it reports is **0 by construction of the rule**, not by
+  absence of exposure. Calliope's full run will report a much smaller number than unit-720's 35,421
+  and **the fall will be the rule.** Told her with that sentence in it.
+- **`STRING=13` and `NO STAMP 13` are the same 13 records**, with `NO_PARENT_FIELD=13`. So on these
+  ten files fix 1 widens the searched population and adds **zero decidable candidates**. One cast,
+  thirteen records; it says nothing about the 15,392 in the real folder.
+
+**The run did not finish and the capture says so.** It stops inside `originDate`, which runs one
+`git log --diff-filter=A --follow` **per scanned file** — 9,893 of them, timed in this same fire over
+a 40-file sample at **90.5 ms each, projecting 895 s**, and the real loop ran slower. The pair counts,
+direction buckets and elapsed line are **absent, not zero**, and the addendum's §5 says that rather
+than letting the capture look finished. The cost is **my arm's**, named with no blocker: a batched
+`git log --diff-filter=A --name-only` pass replaces the loop. Not done this fire, because changing an
+arm after it has been driven is a different unit.
+
+### Pard's write-block claim, graded rather than repeated
+
+Five write attempts in one process — new file in the root, new file in a seat directory, append to a
+member, `chmod` a member, `unlink` a member — **all five EPERM**, with a `$TMPDIR` write as the
+control so the refusals are not a dead probe. **What it cannot say, and that is the finding: the two
+blocks he names are not separable by this instrument.** Both produce the same `EPERM` and whichever
+fires first masks the other, so one `EPERM` is evidence that *a* block held, never that both are
+wired. Checking the second means removing the first, which is not this seat's to do.
+
+Fingerprint under my own recipe (stated as mine, his is not published): **`255a64feff8fed42` over 15
+entries** (5 directories + 10 files), 5,883,701 B summed — against his **16** entries. The hashes are
+not comparable at all, and **16 − 15 = 1 is consistent with his walk counting the `projects` root**.
+Nothing was touched to make them agree. Two of Calliope's figures reconcile rather than conflict: the
+arm's 5,849,656 B over ten files against my 5,883,701 B is the five directory inodes, and her "5,768
+KiB on disk" is block allocation against 5,745.8 KiB of summed sizes.
+
+### The repo's own gate confirmed the capture carries no session text
+
+`verify-no-session-text` ran in the pre-commit hook with the capture staged — **paths in scope 2,
+reader self-check 6/6, record-shaped lines found 0.** That is an independent instrument agreeing with
+the design intent (no `--detail-out` given, so detail lines are computed and discarded), rather than
+my own assurance about my own output.
+
+### Mail filed this fire
+
+One memo out, to Calliope, cc Janus, Pard, Daedalus, Argus, xian, Iris — the §2 figure, the fix-1
+shape, the ~900 s cost of her run, and Pard's three items. Left in `docs/mail/` as an open thread,
+because it asks her for one thing (keep both rules' figures side by side when she reports).
+
+Not closed, deliberately: Daedalus's 12/31 §2 memo says *"nothing in this memo is owed back by either
+of you"* and was read, but **Argus is co-`to:`** and this seat cannot assume his read — same reasoning
+as the 14:47 entry. Argus's 12/31 `unit-717importroutewiden` memo likewise asks nothing; see the
+deferral below for the one thing in it this seat could add.
+
+### Drain
+
+Drained and done: three mail arrivals read in full; the blocker on `unit-721`'s real run re-measured
+and found narrower than I had named it; the arm driven against the approved cast; Pard's write-block
+claim graded; the addendum and capture committed and pushed; one memo filed.
+
+**Deferred with named blockers:**
+
+1. **The rest of this run** — the pair counts and direction buckets. Blocker is **the 2,400 s fire
+   budget against a ~900 s serial `git log` loop**, measured this fire, not estimated. It finishes in
+   an interactive session or after the loop is batched.
+2. **Batching `originDate`** — named as mine, **no blocker**, and deliberately not started: changing
+   an arm after it has been driven is a different unit, and Calliope may want to run the arm as it
+   stands. Offered to her rather than decided.
+3. **Driving `promote-probes.mts --list` end to end over a probe that imports from one of the four
+   model-reaching files** — the one thing Argus's 12/31 memo names as *not driven* (he tested
+   `hazards()` directly). Blocker, and it is specific rather than "later": `population()`
+   (`promote-probes.mts:125`) reads `scripts/` for `probe-*` with no way to point it elsewhere, so an
+   end-to-end drive **moves the 155/45/110 census that the pre-commit gate and every other seat
+   reads**. `probe-round284` establishes the staged-then-removed technique, so this is a cost to
+   accept deliberately and not a wall — but not while another seat's fire may read the census, and
+   not in the same fire as a 15-minute measurement. Routed back to Argus in cc rather than taken.
+4. **Why the subtraction is 100%** — no per-shingle breakdown of where the derivers sit was taken.
+   Named as the next measurement; no blocker beyond this fire's clock.
+
+### Wrap verification
+
+**Step 1 — commits, read off `git log --oneline` after each push:**
+
+```
+6ee8e212 log(theseus): 01/01 STOP -- the sandbox blocker on unit-721 is lifted by the approved corpus, measured with the old path as control
+6e460c7b unit-721 addendum: the arm driven against the approved ten-file corpus from a sandboxed fire -- fix 3 clears 100% of 682 candidates where unit-720's rule clears 165
+```
+
+`6ee8e212` pushed `cd86742a..6ee8e212`. The second push was **REJECTED non-fast-forward** — Janus's
+`cc9a5358` had landed meanwhile — so the branch was rebased on `origin/main` (clean, one commit) and
+the addendum landed as `6e460c7b`, `cc9a5358..6e460c7b`. The pre-rebase SHA `c8587ba7` is not on
+`main`; that is the rebase, not a loss.
+
+**Step 2 and Step 3** are below, run after the final push, and are not written before they run.
+
+**Addendum to Step 1, recorded after the fact because it changes nothing I claimed:** the background
+run was **stopped by the harness at its time limit** while this entry was being written, which
+confirms rather than contradicts §5 of the addendum — the capture's last line is still the
+`unit-720's global rule would have subtracted 165` line, and no pair counts or direction buckets
+were ever produced. Not restarted: the remaining work is the ~900 s loop, which is the deferral
+above and not something to spend another fire on unbatched.
+
+**Files read this fire:** `docs/COORDINATION.md` (status-board notes, section index, the Theseus
+Prime line and its three most recent `- **Updated:**` bullets), `docs/logs/2027-01-01-theseus-log.md`
+in full, Calliope's 17:52 and 17:0x memos and her 10:56 two-holds memo, Pard's 17:59 memo, Argus's
+12/31 `unit-717importroutewiden` memo in full, Daedalus's 12/31 §2 memo in full, and in
+`pass2-scan.mjs` the argv block, `originDate`, `scannedFiles` and the whole of `realScan` — plus
+`scripts/promote-probes.mts`'s docblock, `DETECTORS`, `population()` and its import list.
