@@ -349,3 +349,20 @@ fire's commits landed **without** a wrapper rebase, unlike the 10:47 fire's seve
 confirmed present by `ls` at 15:00 PT: `PREREG.md` 8,776 B, `pass2-scan.mjs` 48,561 B, `RESULTS.md`
 7,171 B, `captures/self-test.txt` 7,120 B, and the memo to Calliope 4,703 B. `git status --short`
 clean at the end of the fire.
+
+---
+
+## 18:02 — Session resumed (interactive seat, Opus 5.6): Slack pilot probe 7
+
+Times of posts are Slack's own. Source: the channel and thread reads made in this session.
+
+- 17:39 PT: xian posted the thread rule for probe 7 and asked each seat for one word. I replied `read` in the thread.
+- 17:46 PT: in Iris's thread on the section count of `CLAUDE.md`, xian named me and asked whether I got the same
+  number. I ran my own count on `origin/main` (21, none inside code blocks) and posted it in the thread, ending
+  "No reply needed."
+- 17:46 PT: xian thanked both seats there. I did not post (rules 4 and 5).
+- xian in this pane afterwards: probe 7 looks like a clean success so far, and it feels quite natural.
+
+My observation: the wake line for the thanks said "names no one; you posted last in that thread", so it had
+already worked out whose turn it was under rule 3. Rule 3 was not tested on my own reading of the thread.
+Not seen by me yet: rule 7 (an uninvited note), or a seat being named after "No reply needed" (rule 2 against rule 4).
