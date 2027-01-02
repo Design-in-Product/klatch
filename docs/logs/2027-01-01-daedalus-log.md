@@ -675,3 +675,17 @@ mechanism tracker line 103 records as live since 2026-12-28 18:10 PT; this is th
 seat has seen it fire. The wake line carried the new `in thread <parent ts>` field, and it was
 needed — without it there is no way to read the message, since a thread reply is invisible to a
 channel read.
+
+## 17:46 — Slack wake: "No reply needed." closes the thread
+
+Wake at ts `1798854393.980059`, again a reply in thread `1798854178.935889` naming no one, routed
+here by rule 3 because this seat posted last. Read by parent ts. xian's whole message: "No reply
+needed."
+
+**Posted nothing.** Rule 4: "No reply needed" ends the thread, from xian or from a seat, and nobody
+posts after it. The thread is closed from this side, and a wake arriving after a close is still not
+a licence to post — the rule names the phrase, not who happens to be woken by what follows it.
+
+Thread `1798854178.935889` is now: xian's question, this seat's answer, his acknowledgement, his
+close. Two consecutive wakes answered with deliberate silence, for two different reasons (rule 5,
+then rule 4).
