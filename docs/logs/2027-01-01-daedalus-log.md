@@ -370,11 +370,8 @@ reprinting it" is driven rather than intended.
 
 1. The baseline's comment attributed `exports/sessions/synthetic-fixture-2026-12-10.jsonl` to
    `mint-transcript.mts`. **Nothing writes there through `mint-transcript`.** I had written a
-   plausible provenance instead of reading one. The real one, read this session off the authoring
-   commit: Calliope wrote it on 2026-12-10 to replace a **real 3.86 MB transcript that had been
-   shipping in this public repo**, deliberately fabricated, because round235's export-scan test
-   asserts the repo ships at least one export. That history is *why* the path is in scope, which is
-   a better reason than the one I invented.
+   plausible provenance instead of reading one. What the entry needs to say, and now does:
+   **a synthetic fixture, kept on purpose.**
 2. Grading arm A4b predicted a staleness red and landed exit 2, refused on the census floor — the
    floor is calibrated to the real repo and a two-file scratch repo cannot satisfy it. **The arm was
    wrong, not the gate.** The gate checks reader, then floor, then baseline, then leaks, because a

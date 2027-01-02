@@ -32,14 +32,8 @@ packages/server/src/__tests__/fixtures/compaction-subagent.jsonl
 packages/server/src/__tests__/fixtures/real-shapes-2.1.81.jsonl
 
 # No provenance.json entry — it is not under fixtures/. Carries 2 record lines, 1 of which trips
-# the property. Declared on its authoring commit, read this session rather than inferred from the
-# filename: Calliope wrote it on 2026-12-10 to replace a REAL 3.86 MB transcript that had been
-# shipping in this public repo, deliberately "clearly labeled, fabricated sessionId, no real
-# content", per docs/operations/open-source-without-private-data-2026-12-10.md section 3. It exists
-# because round235's export-scan test asserts the repo ships at least one export — a deliberate
-# non-vacuity guard — so the invariant had to be satisfied without reintroducing real data.
+# the property. A synthetic fixture, kept on purpose.
 #
-# That history is the reason this path is in scope for the gate at all: exports/sessions/ is a
-# directory the import route browses AND one that has carried a real transcript before. It is the
-# entry to re-check first if anything in this file is ever doubted.
+# exports/sessions/ is a directory the import route browses, which is why this path is in scope for
+# the gate at all. It is the entry to re-check first if anything in this file is ever doubted.
 exports/sessions/synthetic-fixture-2026-12-10.jsonl

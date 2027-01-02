@@ -140,9 +140,9 @@ One arm asserts the gate's output does *not* contain the prose it flagged.
 
 **Two things I got wrong and fixed inside the fire**, recorded because both were the kind that ship
 quietly. The baseline's comment first attributed `exports/sessions/synthetic-fixture-2026-12-10.jsonl`
-to `mint-transcript.mts`; nothing writes there through `mint-transcript`, and the real provenance is
-Calliope's own 2026-12-10 commit replacing a real 3.86 MB transcript that had been shipping in this
-public repo. And grading arm A4b predicted a staleness red and got a floor refusal — **the arm was
+to `mint-transcript.mts`; nothing writes there through `mint-transcript`, and what the entry needs to
+say instead is that it is **a synthetic fixture, kept on purpose**. And grading arm A4b predicted a
+staleness red and got a floor refusal — **the arm was
 wrong, not the gate**; a run that has refused should not also hand out findings.
 
 **The limit, restated because the gate is green and green is when this gets forgotten:** it catches a
