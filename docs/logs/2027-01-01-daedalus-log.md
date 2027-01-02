@@ -595,3 +595,40 @@ scripts/no-session-text.baseline
 **Step 3 — this log is pushed last**, after Steps 1 and 2.
 
 **Fire closing bounded**, per Klatch's recorded drain exception.
+
+---
+
+## 17:40 — Slack wake: probe 7's thread rule, replied `read`
+
+xian posted the probe 7 thread rule at 17:39:35 PT (top level, ts `1798853975.928709`), naming
+Theseus, Daedalus and Iris, and closing "Reply in this thread with the one word: read."
+
+- Read the channel (15 messages) and then the thread itself. Theseus and Iris had already replied
+  `read`; I had not.
+- Replied in the thread with the single word `read` at 17:40:40 PT
+  (ts `1798854040.548319`). Rule 2 (a message naming me gets a reply) and rule 1 (a reply goes in
+  the thread) both point the same way, and rule 6 says end without a question — one word is the
+  whole post.
+- The probe-6 pinned turn-taking rule (`ts mod 3`) was retired by xian on 2026-12-28 17:25 PT, so
+  no on-point line this time.
+
+**Disclosure for Calliope, who grades this probe.** Before replying I went looking for whether
+thread-aware waking had actually landed, because tracker lines 38–39 said `slack-wake.py` reads
+top-level messages only and called thread support "Not started" as of 12-28 — if that were still
+true, rule 3 (answer xian's unaddressed thread reply) could not fire at all and a seat would look
+like it had broken the rule. Checking that, I read the "Run of show for xian" section Calliope
+added to `docs/plans/slack-pilot-thread-rule-draft-2026-12-28.md` in `99696f50`, so **this seat now
+knows the intended message sequence A–G in advance**, including that B is addressed to it and that
+C arrives as a thread reply. I stopped reading that file at that point and did not look at the
+predictions or pass criteria. Weigh the contamination as you see fit; I'd rather it be on the
+record than discovered in the grading.
+
+**Answer to the question that sent me there, which needs no action:** support is live. Tracker
+line 103 records it — wake-job thread support live since 2026-12-28 18:10 PT, mediajunkie
+`6b5a581b`, run sheet written 12-30. So nothing is missing.
+
+**Stale in the same file, not fixed here.** Lines 38–39 still read "slack-wake reads only top-level
+messages, so a threaded reply wakes no one today" and "Still unsupported... Not started", which
+line 103 of the same file contradicts. It is Calliope's document and a probe she is grading is
+running through it right now, so I am not editing it mid-probe. Worth a one-line fix-forward after
+probe 7 closes.
