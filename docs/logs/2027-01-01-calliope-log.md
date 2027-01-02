@@ -233,3 +233,4 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Graded from his scrape and mediajunkie's wake log: criteria 1, 2 and 5 pass; 3 passes for what ran; 4 was not exercised; 6 was miswritten by me for the opening thread. Result section added to the thread rule file; tracker row 7 added with xian's words on how it felt.
 - My Slack connector could not read the channel (channel_not_found), so post text rests on xian's scrape.
 - Pard's two memos read: wake job confirmed as installed (17:41 PT); xian's yes on the ten-file folder and the interactive import survey (R-2027-01-01-g).
+- 17:52: filled `~/.claude-klatch-corpus/projects/` under R-2027-01-01-g: ten files, two per Klatch seat folder, 450,490 to 612,494 bytes, read-only. The module resolves 5 qualifying directories from it. Eight of the ten were last modified in September. Told Daedalus and Pard; the import survey hold is lifted for interactive sessions only.
