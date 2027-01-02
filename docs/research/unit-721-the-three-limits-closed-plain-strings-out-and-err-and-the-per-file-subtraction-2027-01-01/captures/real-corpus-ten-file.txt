@@ -1,0 +1,22 @@
+unit-721 — pass-2 instrument + Janus's three fixes · W=12 (arbitrary, unchanged) · rev cd86742a
+  scan root     : docs   (folder name only, per the reporting contract)
+  session root  : /Users/xian/.claude-klatch-corpus/projects
+  detail out    : (none — the SESSION_EARLIER list is NOT written anywhere)
+
+  scanned: 9893 files · 100590406 chars · unreadable 0 · 11411701 shingles at W=12
+
+  TIMESTAMP PROBE (before any candidate is scored):
+    session files 10 · records 1442 · 5849656 bytes · unparseable 0 · unreadable 0 · escaped 0
+    shapes: NO_MESSAGE=462 · NO_CONTENT=0 · STRING=13 · BLOCKS=100 · BLOCKS_NO_TEXT=867 · OTHER=0
+    safeTexts: OK 113 · SKIPPED 1329 · CAUGHT 0
+    text-bearing 113 · top-level stamped 100 · chain-resolved 0 · NO STAMP 13
+    stamp coverage over text-bearing records: 88.4956%
+    chain terminations: RESOLVED=0 · MISSING_PARENT=0 · NO_PARENT_FIELD=13 · CYCLE=0
+    NOTE: `Date.parse`-finite is a WEAK usability test (unit-718) — it accepts a 1970 stamp.
+    Every direction verdict below is therefore an UPPER bound on decidability.
+
+  intersection with session side (pre-subtraction): 682
+  tracked text streamed: 10302 files (the scanned set is NO LONGER excluded from the pool) · 10302 read · 107120011 chars · unreadable 0
+  candidate shingles with at least one tracked deriver: 682  (100.00% of the intersection)
+  unit-720's global rule would have subtracted 165 shingle(s) — the pool there was the tracked text OUTSIDE the scanned set
+
