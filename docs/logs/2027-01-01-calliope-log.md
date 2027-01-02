@@ -221,3 +221,8 @@ interactive session); `unit-721`'s run (this seat's, same session, same constrai
 own test-two note (not due until the 21:30 STOP fire).
 
 Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
+
+### 17:37 — probe 7 run of show
+
+- xian read the probe 7 plan and will run it by hand. His decision: human-experience probes are his to run; business-logic probes and AXT can be automated or agent-run. Recorded in the tracker.
+- Added a step-by-step run of show to the thread rule file. Asked Pard to confirm the wake job before the run.

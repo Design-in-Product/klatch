@@ -56,6 +56,21 @@ After G, wait five minutes, then tell Calliope. Grading is from the channel expo
 
 **What can't be staged:** an uninvited note (criterion 4). It is graded only if one happens.
 
+## Run of show for xian (written 2027-01-01 17:37 PT)
+
+xian runs this by hand. His decision, 2027-01-01 17:37 PT: a probe that tests the human experience is run by him; a probe of business logic, or AXT, can be automated or run by an agent.
+
+The pace is set by the replies, not the clock. If an expected reply hasn't come after five minutes, stop and tell Calliope; don't nudge the seat.
+
+1. Post **A** at top level. Wait for "read" from Theseus, Daedalus and Iris in A's thread.
+2. Post **B** at top level. Wait for Daedalus's answer in B's thread.
+3. Reply in B's thread with **C**.
+4. Within a minute of C, and without waiting for Daedalus, post **D** at top level. Wait for Iris's answer in D's thread and Daedalus's answer to C in B's thread.
+5. Reply in D's thread with **E**. Wait for Theseus's answer in D's thread.
+6. Reply in D's thread with **F**. Expect no reply.
+7. Reply in B's thread with **G**. Expect no reply.
+8. Wait five minutes. Tell Calliope it's done, and say how it felt.
+
 ## Run
 
 Five or six messages from xian over about fifteen minutes. Calliope grades from the channel export and the wake log, as in probe 6.

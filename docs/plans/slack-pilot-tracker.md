@@ -46,6 +46,8 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 
 ## Probe queue (order agreed with xian, 2026-12-28)
 
+**Who runs a probe (xian, 2027-01-01 17:37 PT):** a probe that tests the human experience is run by xian by hand. A probe of business logic, or AXT, can be automated or run by an agent. A connector post from xian's account is untested: how it appears and whether it wakes a named seat would need one small check first.
+
 1. **Threads** (probe 7). Rule and pass criteria: `docs/plans/slack-pilot-thread-rule-draft-2026-12-28.md`. Includes the length limit and deliberate endings.
 2. **How a seat is addressed:** an @-mention against a bare name.
 3. **Rules by speaker:** xian, another person, an agent.
