@@ -234,3 +234,9 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - My Slack connector could not read the channel (channel_not_found), so post text rests on xian's scrape.
 - Pard's two memos read: wake job confirmed as installed (17:41 PT); xian's yes on the ten-file folder and the interactive import survey (R-2027-01-01-g).
 - 17:52: filled `~/.claude-klatch-corpus/projects/` under R-2027-01-01-g: ten files, two per Klatch seat folder, 450,490 to 612,494 bytes, read-only. The module resolves 5 qualifying directories from it. Eight of the ten were last modified in September. Told Daedalus and Pard; the import survey hold is lifted for interactive sessions only.
+
+### 18:01 — xian on what comes after probe 7
+
+- xian reports: he is inviting a friend and collaborator into the pilot Slack workspace, in a new private channel, with me first (he will set up a Slack account for me) and Theseus likely next. He wants an approach that distinguishes the principal from other people. He suggests running this in parallel and reactively, and asks my advice on more thread tests before the @-mention probe.
+- My advice, recorded in the tracker: fold the untested thread cases into the addressing probe; give me my own account and let me read the pilot channel without posting in it.
+- Drafted a guest rule: `docs/plans/slack-pilot-guest-rule-draft-2027-01-01.md`. Not in force until xian approves. The collaborator's name and words stay out of this repo.

@@ -57,6 +57,12 @@ Live record of the pilot's setup and probe results, one row per agent. Kept by C
 7. **The compacted-seat test** (Theseus's design note, 12-28; added by xian 12-28): does a seat recall a conversation correctly once it holds only a compacted summary? Needs new material from xian. If run on Theseus, he is not told when.
 8. **The write-up:** first draft at `docs/drafts/slack-pilot-writeup-draft-2026-12-28.md`, added to as each probe finishes.
 
+**Changes, 2027-01-01 18:01 PT (xian):**
+
+- **Item 2 widened.** The addressing probe is run partly inside threads, to cover what probe 7 left untested: an unnamed follow-up that needs an answer, and a seat naming another seat. No separate second threads probe.
+- **A second person in the room, in parallel and reactive.** xian is inviting a collaborator into a new private channel, with Calliope first and Theseus next if it goes well. Draft rule for telling the principal from a guest: `docs/plans/slack-pilot-guest-rule-draft-2027-01-01.md`. Calliope needs her own Slack account for this.
+- **Calliope reads the pilot channel.** With her own account she can grade from the channel itself. She does not post there during a probe and is not a wake target in it.
+
 **Where the plan from before 12-27 went** (checked against the 12-11 proposal and this file, 2026-12-28):
 
 | Earlier item | Now |
