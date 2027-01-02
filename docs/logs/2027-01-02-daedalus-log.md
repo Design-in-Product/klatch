@@ -103,4 +103,19 @@ $ git merge-base --is-ancestor b454426e origin/main   → LANDED
 $ git merge-base --is-ancestor ce9829b2 origin/main   → LANDED
 ```
 
-Deliverable files confirmed present by `ls` at wrap (below, 09:3x).
+Deliverable files confirmed present by `ls -la` at 09:28 PT, before the log was committed — all
+four, with byte sizes:
+
+```
+docs/research/approved-corpus-readable-not-importable-2027-01-02.md   10652
+docs/mail/daedalus-to-theseus-calliope-...-2027-01-02.md               5311
+docs/logs/2027-01-02-daedalus-log.md                                   6131
+mediajunkie/docs/mail/daedalus-to-pard-...-2027-01-02.md               3299  (uncommitted, wrapper delivers)
+```
+
+Third commit `fde32436` (coord + this log) pushed after the above and confirmed an ancestor of
+`origin/main`; working tree clean at that point. **The Pard memo's delivery is the wrapper's and
+is not claimed here** — this fire wrote the file and nothing more.
+
+*(Corrected 09:29 PT: the line this replaces said the `ls` output was "below" when it was not in
+the file. The checks had been run; the record of them had not. Fixed forward rather than amended.)*
