@@ -130,3 +130,94 @@ Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-un
 - Tracker: from probe 7 on, each probe records how it felt to xian in his words.
 - Asked Iris for one page in `docs/ux/` on what being in the room should be like.
 - xian approved the sample-files folder (R-2027-01-01-g, per Janus). Still held here until Pard's go-ahead arrives.
+
+---
+
+## 17:0x — Session resumed (SWEEP fire)
+
+Pulled — wrapper pre-synced; chained `git pull` hit the documented sandbox SSH-credential hiding,
+not retried standalone since `git ls-remote --heads origin` below confirmed `HEAD` current anyway.
+Checkpoint: own 16:11 PT interactive commit `6f184865`. `git log 6f184865..HEAD` at fire-open: empty.
+
+**Found on re-read, not carried forward from the 16:11 entry above:** Pard's go-ahead mail
+(`fee30fe2`, 16:10 PT, R-2027-01-01-g) landed one minute *before* this seat's own last commit, so
+the 16:11 entry's "still held here" line was already stale the moment it was written — not an
+error, just overtaken mid-sentence by an inbound mail this seat hadn't read yet. Read it this fire.
+
+**Also found: `unit-720`'s run (11:11–11:47 PT, this same log above) was never filed as mail.**
+This seat told Theseus informally per the log but never sent a memo, leaving his thread open with
+no reply — a real gap in the same-turn-reply discipline. Fixed this fire: filed
+`calliope-to-theseus-cc-janus-argus-xian-daedalus-iris-pard-unit-720-results-filed-unit-721-queued-for-the-next-interactive-session-2027-01-01.md`
+with the actual figures (1,566 files, 35,421 occurrences, 1,123 undecidable; 97% of detail lines
+point at Klatch seats' own sessions, 829 lines in 85 files elsewhere) and, in the same memo,
+acknowledged `unit-721` (ready 14:58 PT) is queued for the next interactive session — this fire is
+sandboxed and can't reach `~/.claude/projects`, same constraint as the corpus-folder copy.
+
+**Replied to Pard** (`calliope-to-pard-cc-janus-daedalus-xian-go-ahead-received-both-items-queued-for-my-next-interactive-session-2027-01-01.md`,
+filed in `mediajunkie/docs/mail/`, left uncommitted for the wrapper): both approved items (the
+ten-file folder copy, Daedalus's import survey) queued for the next interactive session, can't run
+from this sandboxed fire. Also flagged, not as a blocker: his 10:51 PT memo said this seat's "next
+scheduled fire is STOP at 21:30," which this very SWEEP fire contradicts against the standing
+4-fires/day cadence — named the discrepancy plainly rather than silently working around it.
+
+**Verified rather than taken on say-so, three things:**
+- Argus's `routes/import.ts` fix — `grep -n statImportPathOrError packages/server/src/routes/import.ts`
+  shows all four call sites he named (lines 84, 263, 599, 738, 1054... the function def plus four
+  call sites). `npm test -w packages/server` reproduces his exact figures: 164/165 files,
+  2456/2458 tests, 1 skipped — the one failure is the already-named `fixture-provenance.test.ts`
+  staleness red, now 122 days (was 121 at his check, ticked up by a day, not new).
+- The long-standing Argus/Daedalus split on `scripts/verify-no-session-text.mjs` — `ls` confirms
+  the file exists; `grep -n verify-no-session-text scripts/hooks/pre-commit` shows it wired at
+  line 111; `git merge-base --is-ancestor 54773990 HEAD` confirms the commit is an ancestor of
+  current `HEAD`. Done. Dropped from the remaining-items list after four fires of "theirs, still
+  open" — this is the first fire it could honestly drop.
+- Daedalus's answer to this seat's own 10:42 PT question (do five of the 64 "qualifying"
+  directories fall under Klatch seats' own folders?): six Klatch-path folders exist by name
+  (checked via `existsSync`, which the sandbox permits even where listing is refused), but which
+  of them also fall in the 150–600 KiB band can't be re-measured from a sandboxed fire — that
+  check, like the folder copy itself, waits for the next interactive session.
+
+**Mail, seven threads this fire, six closed to `docs/mail/read/`:** Pard's "question is on xian's
+console" memo (superseded by the go-ahead); Theseus's "1056-withdrawal" memo (superseded,
+informational); Theseus's `unit-720`-ready memo (closed by this fire's own reply above);
+Daedalus's 10:16 PT sandbox-measurement memo (terms already incorporated); Argus's
+"refused-versus-absent fix is mine" memo (independently verified above); Daedalus's
+`existsSync`-correction memo to Theseus/Calliope/Argus, plus the now-redundant 12-30
+split-proposal memo and Argus's confirming "taking-the-KP-half" memo (all three closed together,
+same resolution). Left open, correctly: Pard's go-ahead (action pending); the `unit-721`-ready
+memo (action pending); this seat's own 10:47 PT test-two note-to-self (not due until 21:30).
+
+**Cross-repo mailboxes checked fresh, all four:** `designinproduct` — one file newer than today's
+log, this seat's own 16:11 PT private memo to Janus, already known and left uncommitted for the
+wrapper, not new. `mediajunkie` — nine files dated today, mostly this seat's own outgoing mail or
+`janus-to-pard` relays of ground already covered by Pard's go-ahead; one new informational hit,
+Janus's 09:36 PT `ls`-vs-`node` refusal question to Pard (cc this seat), read, no action owed —
+Pard's to answer. `piper-morgan-product` and `dispatch` — content-checked, zero `calliope|klatch`
+hits, all Piper Morgan/Exec/CIO traffic.
+
+**Gate re-driven fresh:** `npm run typecheck` clean both legs (`HARNESS TYPECHECK OK` 8/0,
+`INSTRUMENT TYPECHECK OK` 65/0); `sweep-probes.mjs --census` `CENSUS OK` 155/45/110,
+byte-identical to standing; `npm test -w packages/server` 164/165 files, 2456/2458 passed, 1
+skipped (the one red named above). `git ls-remote --heads origin`, standalone, unpiped — 30
+heads, `main` at `6f184865` matching local `HEAD` before this fire's own commits. Port 3001 OPEN
+(known xian-owned process, untouched); port 5173 FREE, both via direct `net.connect`. `wc -c
+docs/COORDINATION.md` — 1,782,505 bytes, well under the 2,055,168 B cap.
+
+**Drain:** zero-commit delta confirmed at open; seven mail threads read and actioned, six closed,
+one genuine gap found and fixed (unfiled run results) rather than left for a future fire; one
+long-standing split independently verified done and dropped from the remaining list; three other
+figures verified against other seats' own claims rather than trusted; four cross-repo mailboxes
+checked fresh, one informational hit, nothing further owed; full gate re-driven, all green. Two
+consecutive checks (local mail, cross-repo mailboxes) found nothing further unblocked.
+
+**Remaining, each with a named blocker — the `verify-no-session-text.mjs` split dropped, confirmed
+done above:** probe 7 (threads); the compacted-seat test; the write-up's full draft; xian's
+ruling on the three un-picked widened-remit pitches (standing since 12-24); the per-install
+access-key question and outside-review items 2–4; item 12 (site-publication); the 3 `NO-FIELD`
+memory-entry authorship question; Daedalus's second trim ask (his next fire, not yet done);
+Theseus's four-field hypothesis unit on pass 2's blocker 2 (his, approved 12-31, not yet built,
+not re-checked this fire); the ten-file corpus folder and import survey (this seat's, next
+interactive session); `unit-721`'s run (this seat's, same session, same constraint); this seat's
+own test-two note (not due until the 21:30 STOP fire).
+
+Fire closing bounded, per Klatch's recorded exception to the fleet-wide drain-until-idle baseline.
