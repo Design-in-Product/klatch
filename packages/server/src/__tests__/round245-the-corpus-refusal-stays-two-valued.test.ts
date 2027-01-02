@@ -35,7 +35,13 @@ import {
   describeResolution,
   CorpusUnavailable,
   SESSION_RETENTION_DAYS,
+  resolveProjectsDir,
+  forbiddenCorpusRoots,
+  LIVE_PROJECTS_DIR,
+  APPROVED_CORPUS_DIR,
+  PROJECTS_DIR_ENV,
 } from '../../../../scripts/lib/probe-corpus-sessions.mts';
+import { mintTranscript } from '../../../../scripts/lib/mint-transcript.mts';
 
 const TMP_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'klatch-round245-corpus-'));
 
@@ -55,6 +61,65 @@ function corpus(name: string): string {
 
 afterAll(() => {
   fs.rmSync(TMP_ROOT, { recursive: true, force: true });
+});
+
+/**
+ * The corpus-root override, added 2027-01-01 under R-2027-01-01-g.
+ *
+ * Every arm here takes its environment as an argument. None mutates `process.env`, because the
+ * claim is about the mapping from environment to root, and a test that sets a global to observe
+ * it measures the global too.
+ */
+describe('the corpus root honours an explicit override and nothing implicit', () => {
+  it('resolves to the live root when the variable is unset', () => {
+    expect(resolveProjectsDir({})).toBe(LIVE_PROJECTS_DIR);
+  });
+
+  it('resolves to the override when the variable is set', () => {
+    const elsewhere = path.join(TMP_ROOT, 'override-target');
+    expect(resolveProjectsDir({ [PROJECTS_DIR_ENV]: elsewhere })).toBe(path.resolve(elsewhere));
+  });
+
+  it('treats an empty or whitespace-only value as unset, not as the repo root', () => {
+    // `path.resolve('')` is the cwd, so a blank variable taken literally would point corpus
+    // resolution at the repository. Both spellings fall back instead.
+    expect(resolveProjectsDir({ [PROJECTS_DIR_ENV]: '' })).toBe(LIVE_PROJECTS_DIR);
+    expect(resolveProjectsDir({ [PROJECTS_DIR_ENV]: '   ' })).toBe(LIVE_PROJECTS_DIR);
+  });
+
+  it('does NOT fall back to the approved copy on its own', () => {
+    // The approved folder is a name, not a default: a silent re-point would publish figures off
+    // ten files while the resolver's own refusal stayed quiet.
+    expect(resolveProjectsDir({})).not.toBe(APPROVED_CORPUS_DIR);
+  });
+
+  it('keeps the live root forbidden to minting WHEN the override is in force', () => {
+    // The arm that would have caught the regression this override introduced. Driven against
+    // an override-shaped root, where it can fail — asserting it against the module constant
+    // with no override set would pass on a state the test never reached.
+    const overridden = path.join(TMP_ROOT, 'override-target');
+    const roots = forbiddenCorpusRoots(overridden);
+    expect(roots).toContain(LIVE_PROJECTS_DIR);
+    expect(roots).toContain(APPROVED_CORPUS_DIR);
+    expect(roots).toContain(path.resolve(overridden));
+  });
+
+  it('refuses a mint into the live root even though resolution points elsewhere', () => {
+    // End-to-end on the guard, not just its input list. The roots are derived from an
+    // OVERRIDE-shaped value and handed in, because `mintTranscript`'s own default is computed
+    // from `DEFAULT_PROJECTS_DIR`, which in this process equals the live root: driving the
+    // default here would pass under a `forbiddenCorpusRoots` crippled to drop the live root,
+    // which is exactly the regression the arm is for. MEASURED, not reasoned: with that cripple
+    // in place this arm fails and the default-wired spelling of it did not.
+    expect(() =>
+      mintTranscript({
+        id: 'klatch-override-guard',
+        turns: 1,
+        dir: LIVE_PROJECTS_DIR,
+        forbiddenRoots: forbiddenCorpusRoots(path.join(TMP_ROOT, 'override-target')),
+      }),
+    ).toThrow(/refusing to mint/);
+  });
 });
 
 describe('the refusal stays two-valued', () => {

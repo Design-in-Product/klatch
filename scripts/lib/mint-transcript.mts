@@ -45,7 +45,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { DEFAULT_PROJECTS_DIR } from './probe-corpus-sessions.mts';
+import { FORBIDDEN_CORPUS_ROOTS } from './probe-corpus-sessions.mts';
 
 export interface MintOptions {
   /**
@@ -60,7 +60,11 @@ export interface MintOptions {
   /** Recorded as the transcript's `cwd` basename. Cosmetic; the import derives a channel name from it. */
   project?: string;
   model?: string;
-  /** Corpus roots this transcript must not land inside. Defaults to the live one. */
+  /**
+   * Corpus roots this transcript must not land inside. Defaults to every root in
+   * {@link FORBIDDEN_CORPUS_ROOTS} — the live one, the approved read-only copy, and whatever
+   * `$KLATCH_PROJECTS_DIR` points at — not to whichever one resolution happens to be using.
+   */
   forbiddenRoots?: string[];
 }
 
@@ -87,7 +91,7 @@ export function mintTranscript(opts: MintOptions): MintedTranscript {
   if (turns < 1) throw new RangeError(`turns must be >= 1, got ${turns}`);
 
   const dir = path.resolve(opts.dir);
-  const roots = (opts.forbiddenRoots ?? [DEFAULT_PROJECTS_DIR]).map((r) => path.resolve(r));
+  const roots = (opts.forbiddenRoots ?? FORBIDDEN_CORPUS_ROOTS).map((r) => path.resolve(r));
   for (const root of roots) {
     if (dir === root || dir.startsWith(root + path.sep)) {
       throw new Error(

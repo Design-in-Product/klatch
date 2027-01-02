@@ -107,8 +107,78 @@ import os from 'os';
  * Where Claude Code keeps session transcripts, one directory per project/worktree — including
  * other seats'. Reading them is permitted for tests and probes by R-2026-12-30-d, under the
  * limits in the module docstring.
+ *
+ * **This is the LIVE root and it is not what a probe should resolve against from a scheduled
+ * fire.** Since 2026-12-26 fires run under Seatbelt, where `readdirSync` here is `EPERM`; since
+ * R-2027-01-01-a that covers the Daedalus and Theseus seats too. Use
+ * {@link resolveProjectsDir}/{@link DEFAULT_PROJECTS_DIR}, which honour the override below, and
+ * keep this export for the one thing only a fixed path can do — be a root nothing may write into
+ * ({@link FORBIDDEN_CORPUS_ROOTS}).
  */
-export const DEFAULT_PROJECTS_DIR = path.join(os.homedir(), '.claude', 'projects');
+export const LIVE_PROJECTS_DIR = path.join(os.homedir(), '.claude', 'projects');
+
+/** Environment variable that redirects corpus resolution. See {@link resolveProjectsDir}. */
+export const PROJECTS_DIR_ENV = 'KLATCH_PROJECTS_DIR';
+
+/**
+ * The read-only corpus folder xian approved on 2027-01-01 (R-2027-01-01-g): one copy of ten
+ * session files, two from each of five Klatch seats' own folders, 150–600 KiB each. Fires may
+ * read it and never change it.
+ *
+ * Exported as a **name, not a default.** Nothing here falls back to it, and that is deliberate:
+ * a probe that silently re-pointed from 538 live sessions to 10 fixed ones would publish figures
+ * off the wrong population while its own refusal machinery stayed quiet. The redirection has to
+ * be an explicit act by whoever runs the probe, and {@link describeResolution} prints the root it
+ * used so no published figure is ambiguous about which corpus it measured.
+ */
+export const APPROVED_CORPUS_DIR = path.join(os.homedir(), '.claude-klatch-corpus', 'projects');
+
+/**
+ * The corpus root to resolve against: `$KLATCH_PROJECTS_DIR` when set and non-empty, else
+ * {@link LIVE_PROJECTS_DIR}.
+ *
+ * Takes the environment as an argument so the rule is gradeable without mutating
+ * `process.env` — the thing a caller wants to assert is the mapping, not the side effect.
+ */
+export function resolveProjectsDir(env: NodeJS.ProcessEnv = process.env): string {
+  const override = env[PROJECTS_DIR_ENV];
+  return override && override.trim() !== '' ? path.resolve(override) : LIVE_PROJECTS_DIR;
+}
+
+/**
+ * The corpus root probes resolve against, read once at module load.
+ *
+ * A module-load constant is right for a probe (one process, one corpus) and wrong for a test
+ * that wants to vary the root — those pass `projectsDir` to {@link resolveSessionCast}
+ * explicitly, or call {@link resolveProjectsDir} with their own environment.
+ */
+export const DEFAULT_PROJECTS_DIR = resolveProjectsDir();
+
+/**
+ * Every root an instrument must refuse to write into — the live corpus **and** whatever the
+ * override points at, deduped.
+ *
+ * This export exists because of a hazard the override introduces rather than removes.
+ * `mintTranscript` defaulted its `forbiddenRoots` to `DEFAULT_PROJECTS_DIR`; once that constant
+ * honours an override, the same default would have stopped forbidding `~/.claude/projects` the
+ * moment the override was set — a guard narrowing silently, in the exact direction nobody
+ * checks, because the guard still reads as present. Both roots are forbidden, always, whichever
+ * one a probe happens to be reading.
+ */
+export const FORBIDDEN_CORPUS_ROOTS: string[] = forbiddenCorpusRoots(DEFAULT_PROJECTS_DIR);
+
+/**
+ * The derivation behind {@link FORBIDDEN_CORPUS_ROOTS}, exported because **a constant cannot be
+ * graded.**
+ *
+ * With no override set, `resolvedRoot` *is* `LIVE_PROJECTS_DIR`, so an arm asserting "the live
+ * root is still forbidden" against the constant passes without the override state it claims to
+ * test ever existing — green on a case it never reached. Driving this function with an
+ * override-shaped argument is the same question asked where it can fail.
+ */
+export function forbiddenCorpusRoots(resolvedRoot: string): string[] {
+  return [...new Set([LIVE_PROJECTS_DIR, path.resolve(resolvedRoot), APPROVED_CORPUS_DIR])];
+}
 
 /**
  * Measured retention horizon, in days, for a Claude Code session file — keyed on **mtime**,
